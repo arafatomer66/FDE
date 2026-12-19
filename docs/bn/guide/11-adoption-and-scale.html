@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>11. Adoption আর scale · FDE ফিল্ড গাইড</title>
-<meta name="description" content="Pilot কাজ করছে কিন্তু কেউ ব্যবহার করছে না, তার মানে pilot ব্যর্থ। এই module-টা মানুষ নিয়ে।">
+<meta name="description" content="Pilot ঠিকঠাক চলে কিন্তু কেউ ব্যবহার করে না, সেটা ফেল করা pilot। এই মডিউলটা মানুষ নিয়ে: কারা আছে, কার কী দরকার, আর scale করার আগে কী কী জায়গামতো থাকতে হবে।">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
 <meta property="og:title" content="11. Adoption আর scale">
-<meta property="og:description" content="Pilot কাজ করছে কিন্তু কেউ ব্যবহার করছে না, তার মানে pilot ব্যর্থ। এই module-টা মানুষ নিয়ে।">
+<meta property="og:description" content="Pilot ঠিকঠাক চলে কিন্তু কেউ ব্যবহার করে না, সেটা ফেল করা pilot। এই মডিউলটা মানুষ নিয়ে: কারা আছে, কার কী দরকার, আর scale করার আগে কী কী জায়গামতো থাকতে হবে।">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/guide/11-adoption-and-scale.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -54,6 +54,7 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -73,16 +74,20 @@
 <a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link active" aria-current="page" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
+<a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
 <a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../../bn/guide/25-remote-and-freelance-routes.html">25 · রিমোট আর ফ্রিল্যান্স পথ</a>
 <a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
 </div>
 <div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
 <a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
 <a class="nav-link" href="../../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/case-study/documents.html">কেস স্টাডির সব ডকুমেন্ট</a>
 <a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
 <a class="nav-link" href="../../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
 </div>
@@ -95,67 +100,416 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">ডেলিভারি</div>
-      <h1 id="11-adoption-আর-scale">11. Adoption আর scale<a class="anchor" href="#11-adoption-আর-scale" title="Permanent link">#</a></h1>
-<p>Pilot কাজ করছে কিন্তু কেউ ব্যবহার করছে না, তার মানে pilot ব্যর্থ। এই module-টা মানুষ নিয়ে।</p>
-<h2 id="একট-account-এ-adoption-curve">একটা account-এ adoption curve<a class="anchor" href="#একট-account-এ-adoption-curve" title="Permanent link">#</a></h2>
+      <h1 id="11-adoption-and-scale">11. Adoption আর scale<a class="anchor" href="#11-adoption-and-scale" title="Permanent link">#</a></h1>
+<blockquote>
+<p><strong>সময়:</strong> প্রায় 3 ঘণ্টা · <strong>আগে পড়ো:</strong> মডিউল 10, 13 · <strong>শেষে পারবে:</strong> একটা pilot এর আশেপাশের মানুষগুলোর ম্যাপ বানাতে, প্রথম wave কে দিয়ে tool টা ব্যবহার করাতে, আর কাজ হওয়ার পরে ট্রেনিং, সাপোর্ট আর বড় করার প্ল্যান করতে</p>
+</blockquote>
+<p>Pilot ঠিকঠাক চলে কিন্তু কেউ ব্যবহার করে না, সেটা ফেল করা pilot। এই মডিউলটা মানুষ নিয়ে: কারা আছে, কার কী দরকার, আর scale করার আগে কী কী জায়গামতো থাকতে হবে।</p>
+<h2 id="the-adoption-curve-on-an-account">একটা account এ adoption এর ধাপগুলো<a class="anchor" href="#the-adoption-curve-on-an-account" title="Permanent link">#</a></h2>
 <div class="codehilite"><pre><span></span><code>Activation  →  First wave  →  Proven value  →  Rollout  →  Next workload  →  Platform
 </code></pre></div>
 
 <ul>
-<li><strong>Activation:</strong> account তৈরি, access কাজ করছে, প্রথম user-রা log in করছে</li>
-<li><strong>First wave:</strong> ছোট একটা দল আসল কাজে এটা ব্যবহার করছে</li>
-<li><strong>Proven value:</strong> সংখ্যাগুলো baseline ছাড়িয়ে গেছে</li>
-<li><strong>Rollout:</strong> আরও team, আরও user</li>
-<li><strong>Next workload:</strong> দ্বিতীয় একটা use case, যেটা প্রায়ই user-রা নিজেরাই খুঁজে বের করে</li>
-<li><strong>Platform:</strong> AI ওদের কাজের ধরনের একটা স্বাভাবিক অংশ হয়ে গেছে, ওদের নিজেদের internal owner সহ</li>
+<li><strong>Activation:</strong> account খোলা হয়েছে, access কাজ করছে, প্রথম ইউজাররা লগইন করছে</li>
+<li><strong>First wave:</strong> ছোট একটা দল এটা দিয়ে আসল কাজ করছে</li>
+<li><strong>Proven value:</strong> সংখ্যাগুলো baseline কে হারিয়ে দিচ্ছে</li>
+<li><strong>Rollout:</strong> আরও টিম, আরও ইউজার</li>
+<li><strong>Next workload:</strong> দ্বিতীয় একটা use case, যেটা প্রায়ই ইউজাররা নিজেরাই খুঁজে বের করে</li>
+<li><strong>Platform:</strong> AI ওদের কাজের একটা স্বাভাবিক অংশ হয়ে গেছে, আর ভেতরে ওদের নিজেদের owner আছে</li>
 </ul>
-<h2 id="পরথম-wave-ক-যকত-কর">প্রথম wave-কে যুক্ত করা<a class="anchor" href="#পরথম-wave-ক-যকত-কর" title="Permanent link">#</a></h2>
+<h2 id="map-the-stakeholders-in-week-one">প্রথম সপ্তাহেই stakeholder দের ম্যাপ বানাও<a class="anchor" href="#map-the-stakeholders-in-week-one" title="Permanent link">#</a></h2>
+<p>কিছু বানানোর আগে লিখে ফেলো: কে pilot টাকে সাহায্য করতে পারে, কে থামিয়ে দিতে পারে, আর কাকে এটা নিয়ে রোজ চলতে হবে। <a href="../../bn/templates/stakeholder-map.html">templates/stakeholder-map.md</a> টা ব্যবহার করো।</p>
+<h3 id="the-roles-to-find">যে role গুলো খুঁজে বের করতে হবে<a class="anchor" href="#the-roles-to-find" title="Permanent link">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>কে সে</th>
+<th>তোমার কাছে তার কী দরকার</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sponsor</strong></td>
+<td>যে exec ব্যবসার লক্ষ্যটার মালিক আর pilot প্ল্যানে সই করে</td>
+<td>সংখ্যাটা, কোনো চমক না, আর প্রতি সপ্তাহে ছোট একটা নোট</td>
+</tr>
+<tr>
+<td><strong>Economic buyer</strong></td>
+<td>Scale এর টাকা যে approve করে। কখনও sponsor নিজেই, তবে বেশিরভাগ সময় অন্য কেউ</td>
+<td>এমন একটা business case যেটার পক্ষে সে দাঁড়াতে পারে (<a href="../../bn/guide/15-engagement-playbook.html">মডিউল 15</a>)</td>
+</tr>
+<tr>
+<td><strong>Champion</strong></td>
+<td>কাস্টমারের দিকে রোজকার কাজটা যে চালায় আর মন থেকে চায় এটা সফল হোক</td>
+<td>ঝটপট উত্তর, কৃতিত্ব, আর টিমকে দেখানোর মতো কিছু</td>
+</tr>
+<tr>
+<td><strong>Technical owner</strong></td>
+<td>ওদের যে ইঞ্জিনিয়ার তোমার পরে সিস্টেমটার দায়িত্ব নেবে</td>
+<td>ওদের নিয়ম মেনে লেখা পরিষ্কার কোড, একসাথে বসে কাজ, একটা runbook</td>
+</tr>
+<tr>
+<td><strong>Security / IT</strong></td>
+<td>ডেটা access আর go live approve করে</td>
+<td>আগেভাগে খবর, সোজা উত্তর, একটা data flow (<a href="../../bn/guide/23-security-procurement-legal.html">মডিউল 23</a>)</td>
+</tr>
+<tr>
+<td><strong>Blocker</strong></td>
+<td>যার না বলার ক্ষমতাও আছে, কারণও আছে। প্রায়ই তার কথায় যুক্তি থাকে</td>
+<td>শুরুতেই তার কথা শোনা হোক, আর তার দুশ্চিন্তার একটা সত্যিকারের উত্তর</td>
+</tr>
+<tr>
+<td><strong>ইউজার</strong></td>
+<td>যাদের কাজ বদলে যাচ্ছে</td>
+<td>বাড়তি খাটুনি কমা, নিজের কথা বলার সুযোগ, সবচেয়ে বড় অভিযোগটার সমাধান</td>
+</tr>
+</tbody>
+</table></div>
+<p>একজন মানুষ দুইটা role এ থাকতে পারে। আর যে role এর পাশে কোনো নাম নেই, সেটা একটা রিস্ক: risk register এ লিখে রাখো।</p>
+<h3 id="the-power-interest-grid">Power / interest grid<a class="anchor" href="#the-power-interest-grid" title="Permanent link">#</a></h3>
+<p>প্রত্যেককে বসাও দুইটা হিসাবে: pilot এর ওপর তার ক্ষমতা কতটা, আর এটা নিয়ে তার আগ্রহ কতটা। কোন ঘরে পড়ল, সেটাই বলে দেবে তার সাথে কীভাবে কাজ করবে:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>আগ্রহ কম</th>
+<th>আগ্রহ বেশি</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ক্ষমতা বেশি</strong></td>
+<td><strong>খুশি রাখো।</strong> ছোট, কম, কাজের আপডেট। ওরা যেন কখনও চমকে না যায়</td>
+<td><strong>কাছে কাছে রাখো।</strong> প্রতি সপ্তাহে যোগাযোগ, সিদ্ধান্তে ওদের সাথে রাখো</td>
+</tr>
+<tr>
+<td><strong>ক্ষমতা কম</strong></td>
+<td><strong>নজরে রাখো।</strong> হালকা যোগাযোগ, মাঝে মাঝে খোঁজ নাও</td>
+<td><strong>জানিয়ে রাখো।</strong> নিয়মিত আপডেট দাও, মতামত চাও। এরাই তোমার দলের লোক, আর বিপদের আগাম খবরও এদের কাছ থেকেই আসে</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="worked-example-harbor-freight-co">উদাহরণ ধরে দেখি: Harbor Freight Co.<a class="anchor" href="#worked-example-harbor-freight-co" title="Permanent link">#</a></h3>
+<p>এটা কাল্পনিক pilot টার জন্য বানানো একটা ম্যাপ। নামগুলো <a href="../../bn/case-study/documents.html#1-stakeholder-map">case study</a> এর চরিত্রদের, পুরো ভার্সনটা ওখানে ভরা আছে।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>মানুষ</th>
+<th>Role</th>
+<th>ক্ষমতা</th>
+<th>আগ্রহ</th>
+<th>কী নিয়ে তার মাথাব্যথা</th>
+<th>অবস্থান</th>
+<th>আমি কীভাবে তার সাথে কাজ করব</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dana Whitfield, COO</td>
+<td>Sponsor</td>
+<td>বেশি</td>
+<td>বেশি</td>
+<td>20 জন temp না নিয়েই peak season পার করা</td>
+<td>পক্ষে</td>
+<td>কাছে কাছে রাখা: প্রতি শুক্রবার পাঁচ লাইনের নোট, দুই সপ্তাহে একবার 20 মিনিটের কল</td>
+</tr>
+<tr>
+<td>Li Chen, CFO</td>
+<td>Scale এর economic buyer</td>
+<td>বেশি</td>
+<td>কম</td>
+<td>Payback, আর সাশ্রয়টা cash নাকি capacity</td>
+<td>নিরপেক্ষ</td>
+<td>খুশি রাখা: সপ্তাহ 1 এ তার সাথে rate গুলো মিলিয়ে নেওয়া, readout এর আগে এক পাতার business case টা তাকে বুঝিয়ে দেওয়া</td>
+</tr>
+<tr>
+<td>Marcus Oyelaran, support lead</td>
+<td>Champion</td>
+<td>বেশি</td>
+<td>বেশি</td>
+<td>Agent দের কাজের চাপ, QA স্কোর, ভুল উত্তরের জন্য লজ্জায় না পড়া</td>
+<td>জোরালোভাবে পক্ষে</td>
+<td>কাছে কাছে রাখা: রোজ চ্যাট, সোমবারে একসাথে সংখ্যা দেখা</td>
+</tr>
+<tr>
+<td>Tom Becker, IT security lead</td>
+<td>Security reviewer</td>
+<td>বেশি</td>
+<td>কম</td>
+<td>কাস্টমারের ডেটা কোম্পানির বাইরে যাওয়া, audit trail, service account এর scope</td>
+<td>সন্দিহান</td>
+<td>খুশি রাখা: সপ্তাহ 0 তেই one pager আর data flow, এক দিনের মধ্যে উত্তর</td>
+</tr>
+<tr>
+<td>Elena Ruiz, QA team lead</td>
+<td>সম্ভাব্য blocker</td>
+<td>মাঝারি</td>
+<td>বেশি</td>
+<td>Draft এর কারণে উত্তরের মান পড়ে যাওয়া, QA এর ভূমিকা ছোট হয়ে যাওয়া</td>
+<td>শুরুতে সন্দিহান</td>
+<td>কাছে কাছে রাখা: তাকেই বলা eval set টা grade করতে আর "ভালো উত্তর" কাকে বলে ঠিক করে দিতে</td>
+</tr>
+<tr>
+<td>Priya Nair, platform engineer</td>
+<td>Technical owner</td>
+<td>বেশি</td>
+<td>বেশি</td>
+<td>এমন কিছু ঘাড়ে না পড়া যেটা সে maintain করতে পারবে না</td>
+<td>নিরপেক্ষ, আস্তে আস্তে পক্ষে আসছে</td>
+<td>কাছে কাছে রাখা: সপ্তাহে দুইবার pairing, সবকিছুতে তার code review</td>
+</tr>
+<tr>
+<td>Jo Park, Team B lead</td>
+<td>প্রথম wave এর ইউজারদের lead, backup champion</td>
+<td>মাঝারি</td>
+<td>বেশি</td>
+<td>নতুন tool শিখতে গিয়ে Team B এর টার্গেট যেন না ফসকায়</td>
+<td>পক্ষে</td>
+<td>জানিয়ে রাখা: প্রতি সপ্তাহে সামনাসামনি দেখা, ট্রেনিং এর আগে queue কে সামলাবে সেটা ঠিক করা</td>
+</tr>
+<tr>
+<td>Team B এর agent রা (15 জন)</td>
+<td>ইউজার</td>
+<td>কম</td>
+<td>বেশি</td>
+<td>Copy paste কমা, চাকরি না যাওয়া</td>
+<td>মিশ্র</td>
+<td>জানিয়ে রাখা: হাতে কলমে kickoff, office hours, চোখে পড়ার মতো fix</td>
+</tr>
+</tbody>
+</table></div>
+<p>QA team lead Elena কে নিয়ে চালটা খেয়াল করো। যার আটকে দেওয়ার সম্ভাবনা সবচেয়ে বেশি, পুরো অফিসে মান বিচার করার সেরা লোকটাও সে। তাই ম্যাপে তাকেই grader বানানো হয়েছে। যে blocker নিজে মানদণ্ড ঠিক করতে সাহায্য করেছে, সে ফলাফলটা আটকায় খুব কমই।</p>
+<p>প্রতি দুই সপ্তাহে ম্যাপটা আবার দেখো। মানুষের অবস্থান বদলায়, আর scale এর সময় নতুন মুখ হাজির হয়।</p>
+<h2 id="a-change-model-you-can-actually-use-adkar">কাজে লাগানোর মতো একটা change model: ADKAR<a class="anchor" href="#a-change-model-you-can-actually-use-adkar" title="Permanent link">#</a></h2>
+<p>ADKAR হলো Prosci এর একটা মডেল, একজন মানুষ কীভাবে একটা পরিবর্তনের ভেতর দিয়ে যায় সেটা নিয়ে। এটা বলে, একজন মানুষের পাঁচটা জিনিস লাগে, এই ক্রমেই:</p>
+<ol>
+<li><strong>Awareness:</strong> পরিবর্তনটা কেন দরকার সেটা জানা</li>
+<li><strong>Desire:</strong> এতে যোগ দেওয়ার আর পাশে থাকার ইচ্ছা</li>
+<li><strong>Knowledge:</strong> কীভাবে বদলাতে হবে সেটা জানা</li>
+<li><strong>Ability:</strong> নতুন দক্ষতা আর অভ্যাস বাস্তবে কাজে লাগাতে পারা</li>
+<li><strong>Reinforcement:</strong> পরিবর্তনটা যেন টিকে থাকে তার ব্যবস্থা</li>
+</ol>
+<p>আসল কাজের জিনিস হলো ক্রমটা। দেখো, একজন মানুষ বা একটা দল প্রথম কোন ধাপে দুর্বল। ওটাই বাধা, আর ওটা ঠিক না হওয়া পর্যন্ত পরের ধাপে যত খাটবে সব জলে যাবে। যার ইচ্ছাই (desire) নেই, তাকে ট্রেনিং (knowledge) দিয়ে কোনো লাভ হয় না।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ধাপ</th>
+<th>না থাকার লক্ষণ</th>
+<th>Harbor Freight এ তুমি কী করো</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Awareness</td>
+<td>"আমরা এটা করছি কেন?"</td>
+<td>তুমি না, Dana (COO) নিজে Team B কে বলে কেন: peak season এর চাপ, আর এর জন্য কারও চাকরি যাচ্ছে না</td>
+</tr>
+<tr>
+<td>Desire</td>
+<td>"এটা ম্যানেজমেন্টের জন্য, আমার জন্য না"</td>
+<td>Agent দের দেখাও ওদের লাভটা কোথায়: দুইটা সিস্টেম থেকে tracking এর তথ্য আর copy করতে হবে না। প্রথম wave এ সন্দিহানদেরও রাখো, ওদের অভিযোগগুলো সবার আগে ঠিক করো</td>
+</tr>
+<tr>
+<td>Knowledge</td>
+<td>"কখন draft কে বিশ্বাস করব বুঝি না"</td>
+<td>আসল টিকেট নিয়ে এক ঘণ্টার হাতে কলমে সেশন, ভালো আর খারাপ উদাহরণসহ এক পাতার tips doc</td>
+</tr>
+<tr>
+<td>Ability</td>
+<td>জানে কীভাবে করতে হয়, কিন্তু ধীর বা এড়িয়ে চলে</td>
+<td>Office hours, বৃহস্পতিবার ওদের পাশে বসা, যেখানে আটকাচ্ছে সেটা ঠিক করা (draft বেশি লম্বা, tone ঠিক না)</td>
+</tr>
+<tr>
+<td>Reinforcement</td>
+<td>সপ্তাহ 3 এর পরে ব্যবহার কমে আসে</td>
+<td>সোমবারের review তে agent ধরে ধরে usage, support lead ভালো ব্যবহারের প্রশংসা করে, "তোমরা বলেছিলে, আমরা ঠিক করেছি" পোস্ট, champion রা কৃতিত্ব পায়</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pilot এর সপ্তাহ 2 এ যখন তিনজন agent tool টা পাত্তাই দিচ্ছিল না, তখন মন চাইছিল আরেক দফা ট্রেনিং দিই। কিন্তু আসল বাধা ছিল desire: draft গুলো এত formal ছিল যে edit করে কাজে লাগানোর মতো মনে হচ্ছিল না। Draft ঠিক করতেই usage বাড়ল। বাড়তি ট্রেনিং দিলে বাড়ত না।</p>
+<h2 id="bringing-on-the-first-wave">প্রথম wave কে নিয়ে আসা<a class="anchor" href="#bringing-on-the-first-wave" title="Permanent link">#</a></h2>
 <ul>
-<li>10 থেকে 30 জন বেছে নিন। উৎসাহী মানুষ আর সবাই যাদের কথা মানে এমন সন্দেহবাদী, দুই ধরনেরই</li>
-<li>ওদের manager-এর সম্মতি নিন, যাতে ওরা চেষ্টা করে দেখার সময় পায়</li>
-<li>Kickoff session: এটা কী করে, কী করে না, feedback কীভাবে দিতে হবে। Hands on, ওদের নিজেদের আসল কাজের ওপর</li>
-<li>ওরা যেখানে আগে থেকেই কাজ করে সেখানেই এটা বসান (ওদের tool, Slack, IDE)। প্রতিটা বাড়তি click adoption মেরে ফেলে</li>
-<li>প্রথম দুই সপ্তাহ সপ্তাহে দুবার office hours</li>
-<li>একটা feedback channel, যেখানে আপনি সত্যিই এক দিনের মধ্যে উত্তর দেন</li>
-<li>ওদের প্রথম বড় অভিযোগটা দ্রুত ঠিক করুন, আর এমনভাবে যাতে সবাই দেখতে পায়। "আপনারা X বলেছিলেন, আমরা ঠিক করে দিয়েছি" কথাটা যেভাবে আস্থা তৈরি করে, আর কিছুই তা পারে না</li>
+<li>10 থেকে 30 জন বেছে নাও। কিছু উৎসাহী, কিছু এমন সন্দিহান যাদের সবাই মানে</li>
+<li>ওদের ম্যানেজারের সম্মতি নাও, যাতে চেষ্টা করে দেখার সময়টা ওরা পায়</li>
+<li>Kickoff সেশন: এটা কী করে, কী করে না, feedback কীভাবে দেবে। হাতে কলমে, ওদের আসল কাজ দিয়ে</li>
+<li>ওরা যেখানে আগে থেকেই কাজ করে সেখানেই বসাও (ওদের tool, Slack, IDE)। প্রতিটা বাড়তি ক্লিক adoption মেরে ফেলে</li>
+<li>প্রথম দুই সপ্তাহ, সপ্তাহে দুইবার office hours</li>
+<li>একটা feedback চ্যানেল, যেখানে তুমি সত্যিই এক দিনের মধ্যে উত্তর দাও</li>
+<li>ওদের প্রথম বড় অভিযোগটা সবার চোখের সামনে আর তাড়াতাড়ি ঠিক করো। "তোমরা X বলেছিলে, আমরা ঠিক করে দিয়েছি", এর মতো করে ভরসা আর কিছুতে তৈরি হয় না</li>
 </ul>
+<h2 id="the-training-plan">ট্রেনিং প্ল্যান<a class="anchor" href="#the-training-plan" title="Permanent link">#</a></h2>
+<p>প্রথম সেশনের আগেই লিখে ফেলো (<a href="../../bn/templates/training-plan.html">templates/training-plan.md</a>)। প্রতি audience এর জন্য একটা করে সারি, কারণ agent, team lead আর technical owner এর দরকার আলাদা আলাদা।</p>
+<p>Harbor Freight এর উদাহরণ (বোঝানোর জন্য):</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Audience</th>
+<th>কী করতে পারা দরকার</th>
+<th>ধরন</th>
+<th>কতক্ষণ</th>
+<th>কখন</th>
+<th>কে চালাবে</th>
+<th>কাজ হয়েছে বুঝব কীভাবে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Team B এর agent রা</td>
+<td>Draft বাটন ব্যবহার করা, cite করা policy মিলিয়ে দেখা, edit করা, খারাপ draft রিপোর্ট করা</td>
+<td>Live টিকেট নিয়ে হাতে কলমে সেশন</td>
+<td>1 ঘণ্টা</td>
+<td>সপ্তাহ 2 এর শুরুতে</td>
+<td>FDE আর support lead</td>
+<td>সেশনের মধ্যেই প্রত্যেক agent draft ব্যবহার করে 5 টা টিকেট পাঠায়</td>
+</tr>
+<tr>
+<td>Team lead রা</td>
+<td>Usage dashboard পড়া, কম ব্যবহারকারীদের coach করা, "AI ভুল করেছে" সামলানো</td>
+<td>Walkthrough</td>
+<td>30 মিনিট</td>
+<td>সপ্তাহ 2</td>
+<td>FDE</td>
+<td>সপ্তাহ 4 এর মধ্যে lead রা সোমবারের usage review একাই চালায়</td>
+</tr>
+<tr>
+<td>QA টিম</td>
+<td>Draft করা উত্তরগুলো একই rubric এ স্কোর করা, pattern ধরিয়ে দেওয়া</td>
+<td>Working session</td>
+<td>45 মিনিট</td>
+<td>সপ্তাহ 2</td>
+<td>FDE আর QA lead</td>
+<td>সপ্তাহ 2 থেকে QA sample এ draft করা উত্তরও থাকে</td>
+</tr>
+<tr>
+<td>Technical owner</td>
+<td>Prompt বদলানো, eval চালানো, deploy করা, roll back করা</td>
+<td>Pairing</td>
+<td>3 টা সেশন</td>
+<td>সপ্তাহ 3 থেকে 6</td>
+<td>FDE</td>
+<td>তুমি দেখছ, আর সে একাই একটা পরিবর্তন করে ফেলছে</td>
+</tr>
+<tr>
+<td>পরে যারা নতুন আসবে</td>
+<td>Agent দের মতোই</td>
+<td>5 মিনিটের recording আর tips doc</td>
+<td>নিজে নিজে</td>
+<td>চলতে থাকবে</td>
+<td>Support lead</td>
+<td>প্রথম সপ্তাহের মধ্যেই ব্যবহার শুরু</td>
+</tr>
+</tbody>
+</table></div>
+<p>যে নিয়মগুলো সব জায়গায় খাটে: ওদের আসল কাজ দিয়ে শেখাও, ছোট রাখো, record করে রাখো, আর সবসময় শেখাও tool টা কোথায় ভুল করে আর তখন কী করতে হবে।</p>
 <h2 id="enablement">Enablement<a class="anchor" href="#enablement" title="Permanent link">#</a></h2>
 <ul>
-<li>ওদের নিজেদের কাজ থেকে নেওয়া আসল উদাহরণ সহ ছোট একটা tips doc</li>
-<li>ওদের নিয়মিত কাজগুলোর জন্য prompt library / skills</li>
-<li>Champions program: power user-রা, যারা সহকর্মীদের সাহায্য করে, আগেভাগে access পায়, কৃতিত্বও পায়</li>
-<li>যারা session-এ থাকতে পারেনি তাদের জন্য 5 মিনিটের একটা demo record করে রাখুন</li>
+<li>ওদের নিজেদের কাজ থেকে নেওয়া আসল উদাহরণ দিয়ে ছোট একটা tips doc</li>
+<li>ওদের রোজকার কাজগুলোর জন্য prompt library / skills</li>
+<li>Champions program: power user রা সহকর্মীদের সাহায্য করে, আগে access পায়, কৃতিত্ব পায়</li>
+<li>যারা সেশন মিস করেছে তাদের জন্য 5 মিনিটের একটা ডেমো record করে রাখো</li>
 </ul>
-<h2 id="success-team">Success team<a class="anchor" href="#success-team" title="Permanent link">#</a></h2>
-<p>Customer-এর দিকে আপনি যাদের চান:</p>
-<ul>
-<li><strong>Exec sponsor:</strong> business goal-এর মালিক, budget আর রাজনীতির জট খোলেন</li>
-<li><strong>Champion / program lead:</strong> প্রতিদিনের কাজটা চালায়</li>
-<li><strong>Technical owner:</strong> ওদের engineer, যে system-টার দায়িত্ব নেবে</li>
-<li><strong>Security / IT partner:</strong> শুরু থেকেই যুক্ত, শেষে এসে না</li>
-<li><strong>Power users:</strong> user-দের কণ্ঠস্বর</li>
-</ul>
-<p>প্রথম সপ্তাহেই এদের চিহ্নিত করে ফেলুন। এখানে কোনো ফাঁক থাকা মানেই risk।</p>
 <h2 id="launch">Launch<a class="anchor" href="#launch" title="Permanent link">#</a></h2>
-<p>প্রথম wave ছাড়িয়ে যখন বড় পরিসরে যাবেন:</p>
+<p>প্রথম wave ছাড়িয়ে যখন আরও বড় হচ্ছ:</p>
 <ul>
-<li>User-রা সম্মান করে এমন একজন leader-এর কাছ থেকে ঘোষণা</li>
-<li>বড় পরিসরে training (session, recording, doc)</li>
-<li>Support plan (প্রশ্নের উত্তর কে দেবে, কত দ্রুত)</li>
-<li>Team অনুযায়ী usage dashboard</li>
-<li>Pilot user-দের গল্প</li>
+<li>ঘোষণাটা আসুক এমন একজন leader এর কাছ থেকে যাকে ইউজাররা মানে</li>
+<li>বড় আকারে ট্রেনিং (সেশন, recording, docs)</li>
+<li>প্রথম দিনের আগেই support model তৈরি (পরের সেকশন)</li>
+<li>টিম ধরে ধরে usage dashboard</li>
+<li>Pilot এর ইউজারদের গল্প, ওদের নিজেদের মুখেই</li>
 </ul>
-<h2 id="পরর-workload-খজ-বর-কর">পরের workload খুঁজে বের করা<a class="anchor" href="#পরর-workload-খজ-বর-কর" title="Permanent link">#</a></h2>
-<p>পরের সেরা use case গুলো আসে user-দের কাছ থেকে। প্রতিটা check in-এ জিজ্ঞেস করুন: "এটা দিয়ে আর কী করা গেলে আপনার ভালো হতো?" একটা list রাখুন, use case scorecard দিয়ে score দিন, আর সেরা দুটো pilot-এর ফলাফলের সাথে sponsor-এর কাছে নিয়ে যান।</p>
-<h2 id="বসতব-দনয-থক">বাস্তব দুনিয়া থেকে<a class="anchor" href="#বসতব-দনয-থক" title="Permanent link">#</a></h2>
+<h2 id="support-after-go-live">Go live এর পরে সাপোর্ট<a class="anchor" href="#support-after-go-live" title="Permanent link">#</a></h2>
+<p>Pilot চলার সময় সাপোর্ট মানে তুমি নিজে। ওটা scale করে না, আর তুমি চলে যাওয়ার পরে ওটা টিকে থাকাও চলবে না। Rollout এর আগেই একটা support model ঠিক করে নাও (<a href="../../bn/templates/support-model.html">templates/support-model.md</a>)।</p>
+<p><strong>Tier।</strong> কে কোন প্রশ্নের উত্তর দেবে:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>কে</th>
+<th>কী সামলায়</th>
+<th>উদাহরণ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>নিজে নিজে</td>
+<td>Tips doc, recording, FAQ</td>
+<td>"Draft আবার generate করব কীভাবে?"</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Champion আর team lead রা</td>
+<td>কীভাবে করব ধরনের প্রশ্ন, "এই draft টা ঠিক আছে?", খারাপ উদাহরণ জমা করা</td>
+<td>"Draft ভুল policy cite করেছে", এটা টিকেট নম্বরসহ লগ হয়</td>
+</tr>
+<tr>
+<td>2</td>
+<td>কাস্টমারের technical owner</td>
+<td>Bug, prompt বদলানো, access, integration বন্ধ</td>
+<td>Draft বাটনে error, tracking API fail করছে</td>
+</tr>
+<tr>
+<td>3</td>
+<td>তোমার কোম্পানির সাপোর্ট (আর hypercare চলার সময় তুমি)</td>
+<td>Product এর ত্রুটি, platform incident</td>
+<td>Model API outage, product এর একটা bug</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hypercare।</strong> Go live এর পরের প্রথম কয়েক সপ্তাহ, যখন তুমি ইচ্ছা করেই সাপোর্টে স্বাভাবিকের চেয়ে বেশি লোক রাখো: তুমি চ্যানেলে আছ, office hours চলছে, issue গুলো রোজ review হচ্ছে, আর fix দ্রুত ship হচ্ছে। শুরুতেই তিনটা জিনিস ঠিক করে নাও: কতদিন চলবে, response time কত, আর exit criteria কী (যেমন, কোনো গুরুতর issue খোলা নেই, tier 1 আর 2 তোমাকে ছাড়াই প্রশ্ন সামলাচ্ছে, usage স্থির)। তাহলে hypercare শেষ হবে একটা তারিখে, মানুষ প্রশ্ন করা থামালে না।</p>
+<p><strong>কে কিসের উত্তর দেবে, লিখিতভাবে।</strong> Support model এ একটাই টেবিল: issue এর ধরন, প্রথমে কাকে জানাবে, response time, escalation। Response time ঠিক করবে কাস্টমার। তোমার কাজ হলো প্রতিটা সারিতে একটা নাম আছে কি না নিশ্চিত করা।</p>
+<h2 id="the-expansion-plan-after-the-pilot">Pilot এর পরে বড় করার প্ল্যান<a class="anchor" href="#the-expansion-plan-after-the-pilot" title="Permanent link">#</a></h2>
+<p>Scale এর সিদ্ধান্তের জন্য শুধু একটা "হ্যাঁ" যথেষ্ট না, একটা প্ল্যান লাগে। Readout এ এটা নিয়ে যাও:</p>
+<ol>
+<li><strong>Wave।</strong> কে কখন যাবে, আর এই ক্রমে কেন। Harbor Freight: Team B (হয়ে গেছে), তারপর আরও দুইটা টিম, তারপর বাকিরা, সব peak season এর আগে। বছরের সবচেয়ে ব্যস্ত সপ্তাহে শেষ wave টা launch করো না</li>
+<li><strong>Wave এর মাঝখানে gate।</strong> Pilot এর সেই একই guardrail। Wave 2 তে QA স্কোর সর্বনিম্ন সীমার নিচে নামলে wave 3 অপেক্ষা করবে</li>
+<li><strong>Scale এ কী বদলায়।</strong> পুরো volume এ মাসিক খরচ, rate limit, monitoring, on call, আর ওপরের support model</li>
+<li><strong>মানুষ।</strong> প্রতি wave এর ট্রেনিং প্ল্যান, প্রতিটা টিমে champion, আর ঘোষণা যে leader দেবে</li>
+<li><strong>Ownership।</strong> লম্বা সময়ের জন্য technical owner আর champion এর নাম ঠিক করা, আর তোমার বিদায়ের তারিখ প্ল্যানে লেখা</li>
+<li><strong>পরের workload গুলো।</strong> Phase 2 লিস্টের ওপরের দুইটা, স্কোরসহ, আর পরে কোনটার pilot হবে তার একটা প্রস্তাব</li>
+</ol>
+<h2 id="finding-the-next-workload">পরের workload খুঁজে বের করা<a class="anchor" href="#finding-the-next-workload" title="Permanent link">#</a></h2>
+<p>সেরা নতুন use case গুলো আসে ইউজারদের কাছ থেকে। প্রতিটা check in এ জিজ্ঞেস করো: "এটা আর কী করতে পারলে ভালো হতো?" একটা লিস্ট রাখো, <a href="../../bn/templates/use-case-scorecard.html">use case scorecard</a> দিয়ে স্কোর করো, আর pilot এর ফলাফলের সাথে ওপরের দুইটা sponsor এর কাছে নিয়ে যাও। Harbor Freight এ support lead সপ্তাহ 5 এ routing চেয়েছিল। ওটা লিস্টে উঠল, স্কোর পেল 72, আর phase 2 এর প্রস্তাব হয়ে গেল।</p>
+<h2 id="practice">হাতে কলমে<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<ol>
+<li>একটা আসল প্রজেক্টের জন্য, বা তোমার চেনা কোনো ইন্ডাস্ট্রির বানানো কাস্টমারের জন্য একটা stakeholder map বানাও: অন্তত সাতজন মানুষ, প্রত্যেকের role, ক্ষমতা, আগ্রহ, অবস্থান আর তার সাথে তুমি কীভাবে কাজ করবে। সম্ভাব্য blocker কে চিহ্নিত করো আর তার জন্য তোমার প্ল্যানটা লেখো।</li>
+<li>তোমার দেখা এমন একটা ইউজার দল বেছে নাও যারা গড়িমসি করছিল। ADKAR এর কোন ধাপটা বাধা ছিল বের করো, আর যে একটা কাজ করলে সেটা কাটত সেটা লেখো।</li>
+<li>20 জন ইউজারের প্রথম wave এর জন্য একটা ট্রেনিং প্ল্যান লেখো, অন্তত তিনটা audience নিয়ে।</li>
+<li>এক পাতার একটা support model লেখো, যাতে চারটা tier, একটা hypercare সময় আর তার exit criteria থাকে।</li>
+<li>তিন wave এর একটা expansion প্ল্যান লেখো, প্রতি দুই wave এর মাঝে একটা gate রেখে।</li>
+</ol>
+<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<ol>
+<li>দুই সপ্তাহ পরে প্রথম wave এ usage 35%। Champion চায় ট্রেনিং সেশনটা আবার হোক। তুমি সবার আগে কী দেখবে?</li>
+<li>IT security lead এর ক্ষমতা বেশি, কিন্তু তোমার pilot এ আগ্রহ কম। তার সাথে কত ঘন ঘন যোগাযোগ করবে, আর কী নিয়ে?</li>
+<li>Hypercare ছিল "সব একটু থিতু হওয়া পর্যন্ত"। এখন সপ্তাহ 9, আর তুমি এখনও প্রতিটা প্রশ্নের উত্তর দিচ্ছ। ভুলটা কোথায় হয়েছে আর ঠিক করবে কীভাবে?</li>
+<li>বাছাই করা 15 জন agent নিয়ে pilot সব টার্গেট ছুঁয়েছে। Sponsor চায় সামনের সোমবারেই 60 জন সবাই এতে আসুক। তুমি কী বলবে?</li>
+<li>Sponsor আর economic buyer দুইজন আলাদা মানুষ। Readout এ এটা কেন গুরুত্বপূর্ণ?</li>
+</ol>
+<details>
+<summary>উত্তর দেখো</summary>
+<ol>
+<li>ADKAR এর কোন ধাপটা বাধা। যারা কম ব্যবহার করছে তাদের পাশে বসো আর জিজ্ঞেস করো। ওরা যদি লাভটাই না দেখে, বা output ব্যবহার করার মতো না হয় (desire), তাহলে আরও ট্রেনিং দিয়ে কিছু বদলাবে না। আগে সবচেয়ে বড় অভিযোগটা ঠিক করো, তারপর দেখো knowledge এ এখনও ফাঁক আছে কি না।</li>
+<li>কম, আর শুধু যেটা নিয়ে তার মাথাব্যথা সেটা নিয়ে: সপ্তাহ 0 তে data flow আর one pager, ডেটার scope বা access এ যেকোনো পরিবর্তন, আর কোনো security incident হলে সেদিনই। তাকে খুশি রাখো আর কখনও চমকে দিও না। সাপ্তাহিক টুকটাক আলাপে তাকে ঢুকিও না।</li>
+<li>শেষ হওয়ার কোনো তারিখ ছিল না, exit criteria ও ছিল না, তাই সাপোর্ট কখনও কাস্টমারের tier গুলোতে সরেনি। এখনই ঠিক করো: একটা তারিখ ঠিক করো, tier 1 আর tier 2 এর owner দের নাম বসাও, চ্যানেলটা বুঝিয়ে দাও, আর শুধু tier 3 হিসেবে একটা নির্দিষ্ট সময় পর্যন্ত থাকো।</li>
+<li>বলবে, pilot এর বাছাই করা ইউজার দেখে পুরো ফ্লোর কেমন করবে বোঝা যায় না, আর scale এর জন্য support model, ট্রেনিং আর gate লাগে। Wave ধরে এগোনোর প্রস্তাব দাও, pilot এর guardrail গুলোই gate হবে, আর পুরো rollout এর এমন একটা তারিখ দাও যেটা ওদের ডেডলাইনের আগেই পড়ে।</li>
+<li>Sponsor এর মাথায় থাকে ফলাফলটা। Economic buyer কে খরচটার পক্ষে দাঁড়াতে হয়, তাই সে জিজ্ঞেস করবে সাশ্রয়টা cash নাকি capacity, চালাতে কত লাগে, আর adoption কম হলে কী হবে। সে যদি business case টা প্রথমবার readout এ এসেই দেখে, সিদ্ধান্ত পিছিয়ে যায়। আগেই তার হাতে পৌঁছে দাও।</li>
+</ol>
+</details>
+<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
 <ul>
-<li>Morgan Stanley জানিয়েছে, eval first rollout-এর পর advisor team গুলোর মধ্যে adoption 98%-এর বেশি (vendor-এর দেওয়া তথ্য)। দেখুন <a href="../../bn/real-world.html#4-morgan-stanley-builds-evals-before-shipping">Real world #4</a></li>
-<li>Support study-তে সবচেয়ে বেশি লাভ হয়েছিল নতুন কর্মীদের, তাই ওদের আপনার প্রথম wave-এ রাখুন। দেখুন <a href="../../bn/real-world.html#3-a-real-baseline-5000-support-agents">#3</a></li>
+<li>Morgan Stanley জানাচ্ছে, eval আগে করে তারপর rollout করায় advisor টিমগুলোর মধ্যে 98% এর বেশি adoption হয়েছে (vendor এর দেওয়া তথ্য)। দেখো <a href="../../bn/real-world.html#4-morgan-stanley-builds-evals-before-shipping">সত্যি ঘটনা #4</a></li>
+<li>Support নিয়ে করা গবেষণাটায় সবচেয়ে বেশি লাভ পেয়েছিল নতুন কর্মীরা, তাই ওদের প্রথম wave এ রাখো। দেখো <a href="../../bn/real-world.html#3-a-real-baseline-5000-support-agents">#3</a></li>
+<li>Scale এ গিয়ে মান পড়ে যাওয়ার পরে Klarna আবার মানুষ agent ফিরিয়ে এনেছিল। Pilot এর guardrail গুলোকে wave এর মাঝখানে gate হিসেবে রেখে দাও। দেখো <a href="../../bn/real-world.html#5-klarna-big-numbers-then-a-rethink">#5</a></li>
 </ul>
-<h2 id="কখন-বঝবন-শষ-হযছ">কখন বুঝবেন শেষ হয়েছে<a class="anchor" href="#কখন-বঝবন-শষ-হযছ" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/11-adoption-and-scale.html#c02dc778" ><span>আপনি 20 জন user-এর প্রথম wave-এর জন্য একটা enablement plan লিখেছেন</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/11-adoption-and-scale.html#04ea211c" ><span>Customer-এর success team-এর পাঁচটা role-এর নাম আপনি বলতে পারেন, আর প্রতিটা কেন জরুরি সেটাও</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/11-adoption-and-scale.html#2f6cfafa" ><span>তুমি একটা stakeholder map বানিয়েছ, যাতে প্রত্যেকের power / interest অবস্থান আর তার জন্য একটা প্ল্যান আছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/11-adoption-and-scale.html#8ba769f3" ><span>তুমি ADKAR ক্রম ধরে বোঝাতে পারো, আর গড়িমসি করা একটা দলের বাধার ধাপটা খুঁজে বের করতে পারো</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/11-adoption-and-scale.html#6978505a" ><span>তুমি 20 জন ইউজারের প্রথম wave এর জন্য একটা ট্রেনিং প্ল্যান আর একটা enablement প্ল্যান লিখেছ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/11-adoption-and-scale.html#b7eb056c" ><span>তুমি tier, hypercare সময় আর exit criteria সহ একটা support model লিখেছ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/11-adoption-and-scale.html#b2a47c3c" ><span>তুমি wave আর gate সহ একটা expansion প্ল্যান লিখেছ</li>
 </ul>
       <nav class="prev-next"><a class="pn prev" href="../../bn/guide/15-engagement-playbook.html"><small>আগের</small><span>15 · Engagement playbook</span></a><a class="pn next" href="../../bn/guide/12-production-readiness.html"><small>পরের</small><span>12 · Production প্রস্তুতি</span></a></nav>
       <footer class="doc-foot">
@@ -168,14 +522,25 @@
     <div class="toc-title">এই পেজে</div>
     <div class="toc">
 <ul>
-<li><a href="#একট-account-এ-adoption-curve">একটা account-এ adoption curve</a></li>
-<li><a href="#পরথম-wave-ক-যকত-কর">প্রথম wave-কে যুক্ত করা</a></li>
+<li><a href="#the-adoption-curve-on-an-account">একটা account এ adoption এর ধাপগুলো</a></li>
+<li><a href="#map-the-stakeholders-in-week-one">প্রথম সপ্তাহেই stakeholder দের ম্যাপ বানাও</a><ul>
+<li><a href="#the-roles-to-find">যে role গুলো খুঁজে বের করতে হবে</a></li>
+<li><a href="#the-power-interest-grid">Power / interest grid</a></li>
+<li><a href="#worked-example-harbor-freight-co">উদাহরণ ধরে দেখি: Harbor Freight Co.</a></li>
+</ul>
+</li>
+<li><a href="#a-change-model-you-can-actually-use-adkar">কাজে লাগানোর মতো একটা change model: ADKAR</a></li>
+<li><a href="#bringing-on-the-first-wave">প্রথম wave কে নিয়ে আসা</a></li>
+<li><a href="#the-training-plan">ট্রেনিং প্ল্যান</a></li>
 <li><a href="#enablement">Enablement</a></li>
-<li><a href="#success-team">Success team</a></li>
 <li><a href="#launch">Launch</a></li>
-<li><a href="#পরর-workload-খজ-বর-কর">পরের workload খুঁজে বের করা</a></li>
-<li><a href="#বসতব-দনয-থক">বাস্তব দুনিয়া থেকে</a></li>
-<li><a href="#কখন-বঝবন-শষ-হযছ">কখন বুঝবেন শেষ হয়েছে</a></li>
+<li><a href="#support-after-go-live">Go live এর পরে সাপোর্ট</a></li>
+<li><a href="#the-expansion-plan-after-the-pilot">Pilot এর পরে বড় করার প্ল্যান</a></li>
+<li><a href="#finding-the-next-workload">পরের workload খুঁজে বের করা</a></li>
+<li><a href="#practice">হাতে কলমে</a></li>
+<li><a href="#check-yourself">নিজেকে যাচাই করো</a></li>
+<li><a href="#real-world">সত্যি ঘটনা থেকে</a></li>
+<li><a href="#youre-done-when">কখন বুঝবে শেষ</a></li>
 </ul>
 </div>
 

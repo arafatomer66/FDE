@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Use case qualification scorecard · FDE ফিল্ড গাইড</title>
-<meta name="description" content="প্রতিটাকে 1 (খারাপ) থেকে 5 (দারুণ) এর মধ্যে score দিন। Weight দিয়ে গুণ করুন। যার total সবচেয়ে বেশি সেটা আগে যাবে। তবে Data access, Sponsor বা Risk এ কোথাও…">
+<title>Use case বাছাইয়ের স্কোরকার্ড · FDE ফিল্ড গাইড</title>
+<meta name="description" content="প্রতিটা candidate এর স্কোর দাও champion কে পাশে বসিয়ে, একা একা না। প্রতিটা criterion এ 1 (খারাপ) থেকে 5 (দারুণ) দাও, তারপর weight দিয়ে গুণ করো। যার মোট…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
-<meta property="og:title" content="Use case qualification scorecard">
-<meta property="og:description" content="প্রতিটাকে 1 (খারাপ) থেকে 5 (দারুণ) এর মধ্যে score দিন। Weight দিয়ে গুণ করুন। যার total সবচেয়ে বেশি সেটা আগে যাবে। তবে Data access, Sponsor বা Risk এ কোথাও…">
+<meta property="og:title" content="Use case বাছাইয়ের স্কোরকার্ড">
+<meta property="og:description" content="প্রতিটা candidate এর স্কোর দাও champion কে পাশে বসিয়ে, একা একা না। প্রতিটা criterion এ 1 (খারাপ) থেকে 5 (দারুণ) দাও, তারপর weight দিয়ে গুণ করো। যার মোট…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/templates/use-case-scorecard.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -54,6 +54,7 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -73,16 +74,20 @@
 <a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
+<a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
 <a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../../bn/guide/25-remote-and-freelance-routes.html">25 · রিমোট আর ফ্রিল্যান্স পথ</a>
 <a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
 </div>
 <div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
 <a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
 <a class="nav-link" href="../../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/case-study/documents.html">কেস স্টাডির সব ডকুমেন্ট</a>
 <a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
 <a class="nav-link" href="../../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
 </div>
@@ -95,37 +100,44 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রেফারেন্স</div>
-      <h1 id="use-case-qualification-scorecard">Use case qualification scorecard<a class="anchor" href="#use-case-qualification-scorecard" title="Permanent link">#</a></h1>
-<p>প্রতিটাকে 1 (খারাপ) থেকে 5 (দারুণ) এর মধ্যে score দিন। Weight দিয়ে গুণ করুন। যার total সবচেয়ে বেশি সেটা আগে যাবে। তবে Data access, Sponsor বা Risk এ কোথাও 1 পড়লে সেটা red flag, total যা ই হোক।</p>
+      <h1 id="use-case-qualification-scorecard">Use case বাছাইয়ের স্কোরকার্ড<a class="anchor" href="#use-case-qualification-scorecard" title="Permanent link">#</a></h1>
+<p>প্রতিটা candidate এর স্কোর দাও champion কে পাশে বসিয়ে, একা একা না। প্রতিটা criterion এ 1 (খারাপ) থেকে 5 (দারুণ) দাও, তারপর weight দিয়ে গুণ করো। যার মোট সবচেয়ে বেশি সে আগে যাবে, কিন্তু Data access, ভুলের রিস্ক বা Sponsor এ কোথাও 1 পড়লে মোট যা-ই হোক সেটা red flag। পূরণ করা উদাহরণ: <a href="../../bn/case-study/documents.html#5-use-case-scorecard">কেস স্টাডি ডকুমেন্ট</a>।</p>
+<p><strong>কাস্টমার:</strong>  <strong>তারিখ:</strong>  <strong>স্কোর দিয়েছেন:</strong>  <strong>যাঁর সাথে মিলিয়ে নেওয়া:</strong></p>
+<h2 id="score-one-candidate">একটা candidate এর স্কোর<a class="anchor" href="#score-one-candidate" title="Permanent link">#</a></h2>
+<p><strong>Candidate:</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Criterion</th>
 <th>Weight</th>
 <th>প্রশ্ন</th>
-<th>Score</th>
-<th>Weighted</th>
+<th>স্কোর (1 থেকে 5)</th>
+<th>Weight সহ</th>
+<th>প্রমাণ (যা দেখেছ বা যা শুনেছ)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Value</td>
 <td>3</td>
-<td>কতটা সময়, টাকা বা risk? কতজন মানুষ?</td>
+<td>কতটা সময়, টাকা বা রিস্ক? কয়জন মানুষ?</td>
+<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td>Model fit</td>
 <td>3</td>
-<td>Text/code পড়া, draft করা, extract করা, classify করা, তার উপর reasoning?</td>
+<td>পড়া, খসড়া লেখা, তথ্য বের করা, ভাগ করা, টেক্সট বা কোড নিয়ে reasoning?</td>
+<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td>Data access</td>
 <td>2</td>
-<td>Pilot এর সময়ের মধ্যে data পাওয়া যাবে?</td>
+<td>Pilot এর সময়ের মধ্যে ডেটা পাওয়া যাবে?</td>
+<td></td>
 <td></td>
 <td></td>
 </tr>
@@ -135,82 +147,203 @@
 <td>পরিষ্কার baseline আর metric আছে?</td>
 <td></td>
 <td></td>
+<td></td>
 </tr>
 <tr>
-<td>Risk of errors</td>
+<td>ভুলের রিস্ক</td>
 <td>2</td>
-<td>মানুষ কি ভুল ধরতে পারবে? (5 = কম risk)</td>
+<td>একজন মানুষ কি ভুল ধরতে পারবেন? (5 = রিস্ক কম)</td>
+<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td>Sponsor</td>
 <td>2</td>
-<td>এমন exec যিনি গুরুত্ব দেন + এমন champion যিনি কাজটা করবেন?</td>
+<td>এমন exec যাঁর এতে আগ্রহ আছে আর এমন champion যিনি কাজটা করবেন?</td>
+<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td>Users</td>
+<td>ইউজার</td>
 <td>2</td>
-<td>আসল user রা কি চেষ্টা করতে রাজি?</td>
+<td>সত্যিকারের ইউজার যাঁরা চেষ্টা করে দেখতে রাজি?</td>
+<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td>Time to value</td>
 <td>1</td>
-<td>Slice one কি 2 সপ্তাহে ship করা যাবে?</td>
+<td>Slice এক কি 2 সপ্তাহে ship করা যাবে?</td>
+<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td>Expansion</td>
 <td>1</td>
-<td>সফল হলে কি পরের workload গুলোর দরজা খোলে?</td>
+<td>সফল হলে কি পরের কাজগুলোর দরজা খোলে?</td>
+<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><strong>Total</strong></td>
-<td></td>
+<td><strong>মোট</strong></td>
+<td><strong>18</strong></td>
 <td></td>
 <td></td>
 <td><strong>/ 90</strong></td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="উদহরণ">উদাহরণ<a class="anchor" href="#উদহরণ" title="Permanent link">#</a></h2>
+<p>সর্বোচ্চ 90 (সব স্কোর 5, weight গুলোর যোগফল 18)।</p>
+<h2 id="what-the-scores-mean">স্কোরের মানে কী<a class="anchor" href="#what-the-scores-mean" title="Permanent link">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Use case</th>
-<th>Total</th>
+<th>স্কোর</th>
+<th>Value</th>
+<th>Data access</th>
+<th>ভুলের রিস্ক</th>
+<th>Sponsor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>মাসে কয়েক ঘণ্টা</td>
+<td>ডেটা কোথায় কেউ জানে না, অথবা নতুন চুক্তি লাগবে</td>
+<td>ভুল output নিজে থেকেই কাজ করে ফেলে আর ফেরানো যায় না</td>
+<td>সিনিয়র কেউ এটা চাননি</td>
+</tr>
+<tr>
+<td>3</td>
+<td>একটা টিমের সমান ঘণ্টা</td>
+<td>আছে, তবে access এর জন্য টিকেট কেটে অপেক্ষা করতে হয়</td>
+<td>একজন মানুষ রিভিউ করেন, কিন্তু ভুল সহজেই চোখ এড়িয়ে যায়</td>
+<td>একজন ম্যানেজার চান, exec জানেন</td>
+</tr>
+<tr>
+<td>5</td>
+<td>exec যে সংখ্যার রিপোর্ট দেন সেটাই বদলে দেয়</td>
+<td>এই সপ্তাহেই নমুনা হাতে</td>
+<td>প্রতিটা output একজন মানুষ রিভিউ করেন, ভুল চোখে পড়ে আর শোধরানো সস্তা</td>
+<td>Exec নিজে চেয়েছেন আর champion এর সময় book করা আছে</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="compare-candidates">Candidate গুলোর তুলনা<a class="anchor" href="#compare-candidates" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Value ×3</th>
+<th>Fit ×3</th>
+<th>Data ×2</th>
+<th>Measure ×2</th>
+<th>Risk ×2</th>
+<th>Sponsor ×2</th>
+<th>Users ×2</th>
+<th>Speed ×1</th>
+<th>Expand ×1</th>
+<th>মোট /90</th>
 <th>Red flag</th>
 <th>সিদ্ধান্ত</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Reply draft করা, billing ticket</td>
-<td>74</td>
-<td>নেই</td>
-<td>আগে এটার pilot</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
 <tr>
-<td>Loan application auto approve করা</td>
-<td>48</td>
-<td>Risk = 1</td>
-<td>এখন নয়</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
 <tr>
-<td>পুরো company র জন্য knowledge assistant</td>
-<td>55</td>
-<td>Measurability কম</td>
-<td>আগে সরু করুন</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
+<p>ঘরগুলোতে 1 থেকে 5 এর কাঁচা স্কোর লেখো। মোট হলো স্কোর × weight এর যোগফল।</p>
+<h2 id="how-to-read-the-total">মোট দেখে কী বুঝবে<a class="anchor" href="#how-to-read-the-total" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>70 বা বেশি, কোনো red flag নেই:</strong> pilot এর জন্য ভালো candidate</li>
+<li><strong>50 থেকে 69:</strong> ছোট করে আনলে চলবে। জিজ্ঞেস করো, কোন একটা বদল সবচেয়ে দুর্বল স্কোরটা তুলে দেবে</li>
+<li><strong>50 এর নিচে, অথবা কোনো red flag:</strong> এখন না। কারণসহ পরের তালিকায় রেখে দাও</li>
+</ul>
+<p>এই ভাগগুলো আমার নিজের মোটা দাগের নিয়ম, কোনো standard না। কাস্টমার চাইলে ওদের সাথে বসে নিজেদের মতো ঠিক করে নাও।</p>
+<h2 id="example">উদাহরণ<a class="anchor" href="#example" title="Permanent link">#</a></h2>
+<p>বানানো সংখ্যা, শুধু চেহারাটা দেখানোর জন্য।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Use case</th>
+<th>মোট</th>
+<th>Red flag</th>
+<th>সিদ্ধান্ত</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reply এর খসড়া, billing টিকেট</td>
+<td>74</td>
+<td>নেই</td>
+<td>আগে pilot</td>
+</tr>
+<tr>
+<td>Loan application এর auto approve</td>
+<td>48</td>
+<td>Risk = 1</td>
+<td>এখন না</td>
+</tr>
+<tr>
+<td>পুরো কোম্পানির knowledge assistant</td>
+<td>55</td>
+<td>Measurability কম</td>
+<td>আগে ছোট করো</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="decision">সিদ্ধান্ত<a class="anchor" href="#decision" title="Permanent link">#</a></h2>
+<p><strong>যে use case বাছা হলো:</strong>  <strong>কেন এটাই:</strong>  <strong>দ্বিতীয় পছন্দ (phase 2 তালিকা):</strong>  <strong>সম্মতি দিয়েছেন (sponsor):</strong>  <strong>তারিখ:</strong></p>
       <nav class="prev-next"><a class="pn prev" href="../../bn/templates/index.html"><small>আগের</small><span>টেমপ্লেট</span></a><span></span></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/bn/templates/use-case-scorecard.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
@@ -222,7 +355,12 @@
     <div class="toc-title">এই পেজে</div>
     <div class="toc">
 <ul>
-<li><a href="#উদহরণ">উদাহরণ</a></li>
+<li><a href="#score-one-candidate">একটা candidate এর স্কোর</a></li>
+<li><a href="#what-the-scores-mean">স্কোরের মানে কী</a></li>
+<li><a href="#compare-candidates">Candidate গুলোর তুলনা</a></li>
+<li><a href="#how-to-read-the-total">মোট দেখে কী বুঝবে</a></li>
+<li><a href="#example">উদাহরণ</a></li>
+<li><a href="#decision">সিদ্ধান্ত</a></li>
 </ul>
 </div>
 

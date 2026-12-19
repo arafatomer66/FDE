@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pilot plan: [Customer] / [Use case] · FDE ফিল্ড গাইড</title>
-<meta name="description" content="এক বাক্যে। উদাহরণ: &quot;Billing ticket এ প্রথম reply র draft করার গড় সময় 9 মিনিট থেকে 4 মিনিটের নিচে নামানো, QA score একটুও না কমিয়ে।&quot;">
+<title>Pilot প্ল্যান: [কাস্টমার] / [Use case] · FDE ফিল্ড গাইড</title>
+<meta name="description" content="এটা লেখো প্রথম সপ্তাহের শেষে, আর বানানো শুরুর আগেই সই করিয়ে নাও। তিন চার পাতার মধ্যে রাখো। কোনো অংশ ফাঁকা থাকলে সেটা বাদ দেওয়ার জিনিস না, sponsor কে…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
-<meta property="og:title" content="Pilot plan: [Customer] / [Use case]">
-<meta property="og:description" content="এক বাক্যে। উদাহরণ: &quot;Billing ticket এ প্রথম reply র draft করার গড় সময় 9 মিনিট থেকে 4 মিনিটের নিচে নামানো, QA score একটুও না কমিয়ে।&quot;">
+<meta property="og:title" content="Pilot প্ল্যান: [কাস্টমার] / [Use case]">
+<meta property="og:description" content="এটা লেখো প্রথম সপ্তাহের শেষে, আর বানানো শুরুর আগেই সই করিয়ে নাও। তিন চার পাতার মধ্যে রাখো। কোনো অংশ ফাঁকা থাকলে সেটা বাদ দেওয়ার জিনিস না, sponsor কে…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/templates/pilot-plan.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -54,6 +54,7 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -73,16 +74,20 @@
 <a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
+<a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
 <a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../../bn/guide/25-remote-and-freelance-routes.html">25 · রিমোট আর ফ্রিল্যান্স পথ</a>
 <a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
 </div>
 <div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
 <a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
 <a class="nav-link" href="../../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/case-study/documents.html">কেস স্টাডির সব ডকুমেন্ট</a>
 <a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
 <a class="nav-link" href="../../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
 </div>
@@ -95,35 +100,75 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রেফারেন্স</div>
-      <h1 id="pilot-plan-customer-use-case">Pilot plan: [Customer] / [Use case]<a class="anchor" href="#pilot-plan-customer-use-case" title="Permanent link">#</a></h1>
-<p><strong>Version:</strong> 0.1  <strong>তারিখ:</strong>  <strong>Owner (FDE):</strong>  <strong>Sponsor sign off:</strong> বাকি</p>
-<h2 id="1-সমসয">1. সমস্যা<a class="anchor" href="#1-সমসয" title="Permanent link">#</a></h2>
-<ul>
-<li><strong>Task:</strong> ঠিক কোন কাজ</li>
-<li><strong>এখন কে করেন:</strong> team, কতজন</li>
-<li><strong>এখন কীভাবে হয়:</strong> ধাপ, tool, সময়</li>
-<li><strong>কেন গুরুত্বপূর্ণ:</strong> খরচ, দেরি, risk, quality</li>
-</ul>
-<h2 id="2-লকষয">2. লক্ষ্য<a class="anchor" href="#2-লকষয" title="Permanent link">#</a></h2>
-<p>এক বাক্যে। উদাহরণ: "Billing ticket এ প্রথম reply র draft করার গড় সময় 9 মিনিট থেকে 4 মিনিটের নিচে নামানো, QA score একটুও না কমিয়ে।"</p>
-<h2 id="3-slice-one-য-আমর-সবর-আগ-ship-করব">3. Slice one (যা আমরা সবার আগে ship করব)<a class="anchor" href="#3-slice-one-য-আমর-সবর-আগ-ship-করব" title="Permanent link">#</a></h2>
-<ul>
-<li>Scope এর ভেতরে:</li>
-<li><strong>Scope এর বাইরে (phase 2 list):</strong></li>
-</ul>
-<h2 id="4-baseline">4. Baseline<a class="anchor" href="#4-baseline" title="Permanent link">#</a></h2>
+      <h1 id="pilot-plan-customer-use-case">Pilot প্ল্যান: [কাস্টমার] / [Use case]<a class="anchor" href="#pilot-plan-customer-use-case" title="Permanent link">#</a></h1>
+<p>এটা লেখো প্রথম সপ্তাহের শেষে, আর বানানো শুরুর আগেই সই করিয়ে নাও। তিন চার পাতার মধ্যে রাখো। কোনো অংশ ফাঁকা থাকলে সেটা বাদ দেওয়ার জিনিস না, sponsor কে জিজ্ঞেস করার প্রশ্ন। পূরণ করা উদাহরণ: <a href="../../bn/case-study/documents.html#8-pilot-plan">কেস স্টাডি ডকুমেন্ট</a>।</p>
+<p><strong>ভার্সন:</strong> 0.1  <strong>তারিখ:</strong>  <strong>Owner (FDE):</strong>  <strong>অবস্থা:</strong> খসড়া / sponsor এর কাছে / সই হয়েছে</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Metric</th>
-<th>কীভাবে মাপা</th>
-<th>সময়কাল</th>
-<th>মান</th>
-<th>সম্মতি দিয়েছেন</th>
+<th>ভার্সন</th>
+<th>তারিখ</th>
+<th>কী বদলেছে</th>
+<th>কে বদলেছেন</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>0.1</td>
+<td></td>
+<td>প্রথম খসড়া</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-problem">1. সমস্যা<a class="anchor" href="#1-problem" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>কাজ:</strong> ঠিক কোন কাজটা</li>
+<li><strong>এখন কে করেন:</strong> টিম, লোকসংখ্যা</li>
+<li><strong>এখন কীভাবে হয়:</strong> ধাপ, tool, সময় (<a href="../../bn/templates/process-map.html">প্রসেস ম্যাপ</a> এর লিংক দাও)</li>
+<li><strong>কেন জরুরি:</strong> খরচ, দেরি, রিস্ক, মান</li>
+<li><strong>এখনই কেন:</strong> এই চাওয়ার পেছনের ডেডলাইন বা ঘটনা</li>
+</ul>
+<h2 id="2-goal">2. লক্ষ্য<a class="anchor" href="#2-goal" title="Permanent link">#</a></h2>
+<p>এক বাক্য, যাতে একটা সংখ্যা, একটা ইউজার দল আর একটা তারিখ থাকবে। উদাহরণ: "billing টিকেটে প্রথম reply এর খসড়া লেখার গড় সময় 9 মিনিট থেকে 4 মিনিটের নিচে নামানো, QA স্কোর না কমিয়ে, billing টিমের 12 জন agent এর জন্য, 6 সপ্তাহে।"</p>
+<h2 id="3-scope">3. Scope<a class="anchor" href="#3-scope" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Scope এর ভেতরে (slice এক)</th>
+<th>Scope এর বাইরে (phase 2 তালিকা)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Scope এর ভেতরে লেখা নেই এমন সবকিছু scope এর বাইরে, যতক্ষণ না একটা <a href="../../bn/templates/change-request.html">change request</a> অনুমোদন পায়।</p>
+<h2 id="4-baseline">4. Baseline<a class="anchor" href="#4-baseline" title="Permanent link">#</a></h2>
+<p>মাপা শুরু হয় সপ্তাহ 0 তে, কেউ নতুন tool দেখার আগে। পুরো পদ্ধতি আছে <a href="../../bn/templates/baseline-capture.html">baseline মাপা</a> তে।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>সংজ্ঞা</th>
+<th>কীভাবে মাপা</th>
+<th>সময়কাল</th>
+<th>নমুনার সংখ্যা</th>
+<th>মান</th>
+<th>কে সম্মতি দিয়েছেন</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -132,7 +177,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="5-success-measure-build-শরর-আগই-সমমত">5. Success measure (build শুরুর আগেই সম্মত)<a class="anchor" href="#5-success-measure-build-শরর-আগই-সমমত" title="Permanent link">#</a></h2>
+<h2 id="5-success-measures-agreed-before-building">5. সাফল্যের মাপ (বানানোর আগেই ঠিক করা)<a class="anchor" href="#5-success-measures-agreed-before-building" title="Permanent link">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -141,11 +186,21 @@
 <th>Baseline</th>
 <th>Target</th>
 <th>ন্যূনতম গ্রহণযোগ্য</th>
+<th>কীভাবে মাপা হবে, কে মাপবেন</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Primary</td>
+<td>মূল</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Guardrail</td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -154,12 +209,6 @@
 <tr>
 <td>Guardrail</td>
 <td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>Guardrail</td>
 <td></td>
 <td></td>
 <td></td>
@@ -171,92 +220,339 @@
 <td></td>
 <td></td>
 <td></td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Decision rule:</strong> primary ≥ target আর guardrail ঠিক থাকলে → scale। ন্যূনতম আর target এর মাঝে থাকলে → ঠিকঠাক করে সময় বাড়ান। ন্যূনতমের নিচে হলে → থামুন আর কী শিখলেন তা লিখে ফেলুন।</p>
+<p>Guardrail এর বেলায় "ন্যূনতম গ্রহণযোগ্য" মানেই সীমা। ওটা পার হলেই guardrail ভেঙে গেল।</p>
+<p><strong>সিদ্ধান্তের নিয়ম।</strong></p>
+<ul>
+<li>Target পূরণ হয়েছে আর guardrail ঠিক আছে → scale</li>
+<li>ন্যূনতম আর target এর মাঝামাঝি → adjust করে সময় বাড়ানো</li>
+<li>ন্যূনতমের নিচে অথবা কোনো একটা guardrail ভেঙেছে → stop করে রিভিউ</li>
+</ul>
+<p><strong>মাপার সময়:</strong> চূড়ান্ত সংখ্যার জন্য কোন সপ্তাহগুলো ধরা হবে (সাধারণত শেষ দুই সপ্তাহ)।</p>
+<p><strong>কে সিদ্ধান্ত নেবেন, আর কবে:</strong> নাম, মিটিং এর তারিখ।</p>
 <h2 id="6-solution">6. Solution<a class="anchor" href="#6-solution" title="Permanent link">#</a></h2>
 <ul>
-<li>Entry point / model / features / context (module 05 এর decision record দেখুন)</li>
-<li>Human in the loop: কোথায় একজন মানুষ review বা approve করেন</li>
-<li>Data source আর access এর পদ্ধতি</li>
-<li>Architecture diagram এর link</li>
+<li>Entry point / model / ফিচার / context (মডিউল 05 এর চার সিদ্ধান্ত, প্রতিটার কারণসহ)</li>
+<li>Human in the loop: কোথায় একজন মানুষ রিভিউ বা অনুমোদন করেন</li>
+<li>ডেটার উৎস আর access এর উপায়</li>
+<li>Architecture diagram এর লিংক, <a href="../../bn/templates/solution-spec.html">solution spec</a> এর লিংক, <a href="../../bn/templates/security-one-pager.html">সিকিউরিটি one pager</a> এর লিংক</li>
 </ul>
-<h2 id="7-first-wave-এর-user">7. First wave এর user<a class="anchor" href="#7-first-wave-এর-user" title="Permanent link">#</a></h2>
+<h2 id="7-first-wave-users">7. প্রথম দলের ইউজার<a class="anchor" href="#7-first-wave-users" title="Permanent link">#</a></h2>
 <ul>
-<li>কারা (নাম / role), কতজন, কেন বাছা হলো</li>
-<li>Onboarding plan: kickoff এর তারিখ, training, office hours</li>
-<li>Feedback channel</li>
+<li>কারা (নাম / role), কয়জন, কেন বাছা হলো</li>
+<li>Onboarding: সেশনের তারিখ, কতক্ষণ, কে চালাবেন (<a href="../../bn/templates/training-plan.html">ট্রেনিং প্ল্যান</a> এর লিংক দাও)</li>
+<li>Office hours আর ফিডব্যাক দেওয়ার channel</li>
+<li>ওঁদের ম্যানেজার যতটা সময় ছেড়ে দিতে রাজি হয়েছেন</li>
 </ul>
-<h2 id="8-timeline">8. Timeline<a class="anchor" href="#8-timeline" title="Permanent link">#</a></h2>
+<h2 id="8-timeline">8. সময়সূচি<a class="anchor" href="#8-timeline" title="Permanent link">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>সপ্তাহ</th>
 <th>Milestone</th>
+<th>Owner</th>
+<th>কীসের ওপর নির্ভর করে</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>0</td>
-<td>Access, security review শুরু, baseline capture শুরু</td>
+<td>Access চাওয়া হয়েছে, সিকিউরিটি রিভিউ শুরু, baseline মাপা শুরু</td>
+<td></td>
+<td></td>
 </tr>
 <tr>
 <td>1</td>
-<td>তাদের environment এ prototype, eval set v1</td>
+<td>ওঁদের environment এ prototype, eval set v1, প্ল্যান এ সই</td>
+<td></td>
+<td></td>
 </tr>
 <tr>
 <td>2</td>
-<td>First wave onboard হয়েছে</td>
+<td>প্রথম দল onboard হয়েছে</td>
+<td></td>
+<td></td>
 </tr>
 <tr>
 <td>3 থেকে 5</td>
-<td>প্রতি সপ্তাহে iterate আর মাপা</td>
+<td>প্রতি সপ্তাহে মাপা, ঠিক করা, আপডেট</td>
+<td></td>
+<td></td>
 </tr>
 <tr>
 <td>6</td>
-<td>Results readout আর সিদ্ধান্ত</td>
+<td>ফলাফলের readout আর সিদ্ধান্ত</td>
+<td></td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="9-roles">9. Roles<a class="anchor" href="#9-roles" title="Permanent link">#</a></h2>
+<h2 id="9-roles-and-time-commitment">9. Role আর সময় দেওয়ার কথা<a class="anchor" href="#9-roles-and-time-commitment" title="Permanent link">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Role</th>
 <th>নাম</th>
+<th>সপ্তাহে কত ঘণ্টা</th>
+<th>Backup</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Exec sponsor</td>
 <td></td>
+<td></td>
+<td></td>
 </tr>
 <tr>
 <td>Champion</td>
+<td></td>
+<td></td>
 <td></td>
 </tr>
 <tr>
 <td>Technical owner</td>
 <td></td>
+<td></td>
+<td></td>
 </tr>
 <tr>
-<td>Security / IT</td>
+<td>সিকিউরিটি / IT</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Eval এর জন্য domain expert</td>
+<td></td>
+<td></td>
 <td></td>
 </tr>
 <tr>
 <td>FDE</td>
 <td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Account lead (আমাদের দিকের)</td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="10-risks">10. Risks<a class="anchor" href="#10-risks" title="Permanent link">#</a></h2>
-<p>Risk register এর link।</p>
-<h2 id="11-sign-off">11. Sign off<a class="anchor" href="#11-sign-off" title="Permanent link">#</a></h2>
+<h2 id="10-assumptions">10. যা ধরে নেওয়া হয়েছে<a class="anchor" href="#10-assumptions" title="Permanent link">#</a></h2>
+<p>এগুলোর কোনো একটা ভুল বের হলে প্ল্যান বদলাবে। যেদিন জানবে সেদিনই বলে দাও।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>যা ধরে নেওয়া হয়েছে</th>
+<th>কে নিশ্চিত করেছেন</th>
+<th>ভুল হলে কী হবে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="11-dependencies">11. Dependency<a class="anchor" href="#11-dependencies" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>আমাদের যা লাগবে</th>
+<th>কার কাছ থেকে</th>
+<th>কবের মধ্যে</th>
+<th>অবস্থা</th>
+<th>দেরি হলে বিকল্প</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ডেটা / সিস্টেম access</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Pilot এর জন্য সিকিউরিটি অনুমোদন</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Onboarding এর জন্য ইউজারদের সময়</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Eval set এর জন্য domain expert</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="12-commercial-terms">12. ব্যবসায়িক শর্ত<a class="anchor" href="#12-commercial-terms" title="Permanent link">#</a></h2>
+<p>চুক্তির দায়িত্ব account টিমের। এই অংশে শুধু লেখা থাকে pilot কোন শর্তে চলছে, যাতে পরে কেউ অবাক না হন।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>বিষয়</th>
+<th>যা ঠিক হয়েছে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>চুক্তি / order form এর reference</td>
+<td></td>
+</tr>
+<tr>
+<td>Pilot fee আর তাতে কী কী পড়ে</td>
+<td></td>
+</tr>
+<tr>
+<td>Pilot চলার সময় ব্যবহারের খরচ (কে দেবেন, কোনো সীমা আছে কি না)</td>
+<td></td>
+</tr>
+<tr>
+<td>"scale" হলে কী হবে: দামের ভিত্তি, কে সই করবেন</td>
+<td></td>
+</tr>
+<tr>
+<td>"stop" হলে কী হবে: নোটিশ, ডেটা মুছে ফেলা, কোড কার কাছে থাকবে</td>
+<td></td>
+</tr>
+<tr>
+<td>কাস্টমার এর নিজের খরচ (কর্মীদের সময়, infrastructure)</td>
+<td></td>
+</tr>
+<tr>
+<td>Intellectual property আর যা বানানো হলো তা আবার ব্যবহার</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="13-change-control">13. Change control<a class="anchor" href="#13-change-control" title="Permanent link">#</a></h2>
 <ul>
-<li>Sponsor:      তারিখ:</li>
-<li>Champion:     তারিখ:</li>
+<li>যে অনুরোধে scope, মাপ, ইউজার বা তারিখ বদলায়, সেটা যাবে একটা <a href="../../bn/templates/change-request.html">change request</a> এ</li>
+<li>FDE দুই কর্মদিবসের মধ্যে প্রভাবটা লিখে দেবেন (সময়, খরচ, মাপগুলোর ওপর রিস্ক)</li>
+<li>Sponsor অনুমোদন করবেন, পিছিয়ে দেবেন বা বাতিল করবেন। চুক্তি বদলাতে হলে account lead কেও লাগবে</li>
+<li>ঠিক করা scope এর ভেতরের ছোটখাটো fix এর জন্য request লাগে না। সেগুলো সাপ্তাহিক আপডেট এ যায়</li>
+<li>প্রতিটা সিদ্ধান্ত <a href="../../bn/templates/decision-log.html">সিদ্ধান্তের লগ</a> এ লেখা থাকে</li>
 </ul>
+<h2 id="14-risks">14. রিস্ক<a class="anchor" href="#14-risks" title="Permanent link">#</a></h2>
+<p>এখানে সবচেয়ে বড় তিনটা, বাকিগুলো <a href="../../bn/templates/risk-register.html">রিস্ক রেজিস্টার</a> এ।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>রিস্ক</th>
+<th>সামলানোর উপায়</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="15-communication">15. যোগাযোগ<a class="anchor" href="#15-communication" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>কী</th>
+<th>কে পাবেন</th>
+<th>কখন</th>
+<th>Channel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../bn/templates/weekly-status.html">সাপ্তাহিক আপডেট</a></td>
+<td>Sponsor, champion, account lead</td>
+<td>প্রতি শুক্রবার</td>
+<td>ইমেইল</td>
+</tr>
+<tr>
+<td>কাজের সেশন</td>
+<td>Champion, technical owner</td>
+<td>সপ্তাহে দুইবার</td>
+<td></td>
+</tr>
+<tr>
+<td>খারাপ খবর</td>
+<td>Sponsor</td>
+<td>সেদিনই</td>
+<td>আগে call, তারপর ইমেইল</td>
+</tr>
+<tr>
+<td><a href="../../bn/templates/exec-readout.html">ফলাফলের readout</a></td>
+<td>Sponsor আর তাঁর অতিথিরা</td>
+<td>শেষ সপ্তাহ</td>
+<td>মিটিং</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="16-sign-off">16. Sign off<a class="anchor" href="#16-sign-off" title="Permanent link">#</a></h2>
+<p>সই করার মানে, ওপরের baseline, সাফল্যের মাপ আর সিদ্ধান্তের নিয়মে আপনি সম্মতি দিচ্ছেন।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>নাম</th>
+<th>সই / ইমেইলে অনুমোদন</th>
+<th>তারিখ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sponsor</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Champion</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Technical owner</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FDE</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
       <nav class="prev-next"><a class="pn prev" href="../../bn/templates/index.html"><small>আগের</small><span>টেমপ্লেট</span></a><span></span></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/bn/templates/pilot-plan.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
@@ -268,17 +564,22 @@
     <div class="toc-title">এই পেজে</div>
     <div class="toc">
 <ul>
-<li><a href="#1-সমসয">1. সমস্যা</a></li>
-<li><a href="#2-লকষয">2. লক্ষ্য</a></li>
-<li><a href="#3-slice-one-য-আমর-সবর-আগ-ship-করব">3. Slice one (যা আমরা সবার আগে ship করব)</a></li>
+<li><a href="#1-problem">1. সমস্যা</a></li>
+<li><a href="#2-goal">2. লক্ষ্য</a></li>
+<li><a href="#3-scope">3. Scope</a></li>
 <li><a href="#4-baseline">4. Baseline</a></li>
-<li><a href="#5-success-measure-build-শরর-আগই-সমমত">5. Success measure (build শুরুর আগেই সম্মত)</a></li>
+<li><a href="#5-success-measures-agreed-before-building">5. সাফল্যের মাপ (বানানোর আগেই ঠিক করা)</a></li>
 <li><a href="#6-solution">6. Solution</a></li>
-<li><a href="#7-first-wave-এর-user">7. First wave এর user</a></li>
-<li><a href="#8-timeline">8. Timeline</a></li>
-<li><a href="#9-roles">9. Roles</a></li>
-<li><a href="#10-risks">10. Risks</a></li>
-<li><a href="#11-sign-off">11. Sign off</a></li>
+<li><a href="#7-first-wave-users">7. প্রথম দলের ইউজার</a></li>
+<li><a href="#8-timeline">8. সময়সূচি</a></li>
+<li><a href="#9-roles-and-time-commitment">9. Role আর সময় দেওয়ার কথা</a></li>
+<li><a href="#10-assumptions">10. যা ধরে নেওয়া হয়েছে</a></li>
+<li><a href="#11-dependencies">11. Dependency</a></li>
+<li><a href="#12-commercial-terms">12. ব্যবসায়িক শর্ত</a></li>
+<li><a href="#13-change-control">13. Change control</a></li>
+<li><a href="#14-risks">14. রিস্ক</a></li>
+<li><a href="#15-communication">15. যোগাযোগ</a></li>
+<li><a href="#16-sign-off">16. Sign off</a></li>
 </ul>
 </div>
 

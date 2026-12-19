@@ -18,7 +18,7 @@ SHARED = {
     "check yourself": "\u09a8\u09bf\u099c\u09c7\u0995\u09c7 \u09af\u09be\u099a\u09be\u0987 \u0995\u09b0\u09cb",
     "you're done": "\u0995\u0996\u09a8 \u09ac\u09c1\u099d\u09ac\u09c7 \u09b6\u09c7\u09b7",
 }
-DEVANAGARI = re.compile(r"[\u0900-\u0963\u0966-\u097F]")  # Hindi letters that slip into Bangla text (the danda । is fine)
+DEVANAGARI = re.compile(r"[\u0900-\u0963\u0966-\u097F\u0A00-\u0DFF]")  # Hindi letters that slip into Bangla text (the danda । is fine)
 
 
 def headings(text: str) -> list[tuple[int, str]]:
@@ -46,11 +46,12 @@ def main(fix: bool) -> int:
             problems += 1
         for n, line in enumerate(bn_text.splitlines(), 1):
             if DEVANAGARI.search(line):
-                print(f"{rel}:{n}: Devanagari letters: {line.strip()[:70]}")
+                print(f"{rel}:{n}: letters from another Indic script: {line.strip()[:70]}")
                 problems += 1
         formal = len(re.findall("\u0995\u09b0\u09c1\u09a8|\u0986\u09aa\u09a8\u09bf |\u0986\u09aa\u09a8\u09be\u09b0 ", bn_text))
         casual = len(re.findall("\u09a4\u09c1\u09ae\u09bf|\u09a4\u09cb\u09ae\u09be\u09b0|\u09a4\u09cb\u09ae\u09be\u0995\u09c7", bn_text))
-        if formal > casual and formal > 5:
+        customer_facing = "templates" in rel.parts or rel.name == "documents.md"
+        if formal > casual and formal > 5 and not customer_facing:
             print(f"{rel}: reads formal ({formal} formal forms vs {casual} casual)")
             problems += 1
         if bn_file.name == "README.md" and bn_file.parent == BN:
@@ -68,7 +69,8 @@ def main(fix: bool) -> int:
                 print(f"{rel}: heading level differs: {bl}")
                 problems += 1
             for key, bangla in SHARED.items():
-                if en_title.lower().startswith(key) and len(hashes) == 2:
+                t = en_title.lower().strip()
+                if (t == key or (key == "you're done" and t.startswith(key))) and len(hashes) == 2:
                     want = f"{hashes} {bangla}"
                     if lines[bi] != want:
                         if fix:
@@ -80,7 +82,7 @@ def main(fix: bool) -> int:
         if changed:
             bn_file.write_text("\n".join(lines) + "\n")
     missing = [p.relative_to(ROOT) for p in ROOT.rglob("*.md")
-               if not any(part in p.parts for part in ("bn", "docs", "site", ".venv", "node_modules"))
+               if not any(part in p.parts for part in ("bn", "docs", "site", ".venv", "node_modules", ".pytest_cache", "data"))
                and not (BN / p.relative_to(ROOT)).exists()]
     for m in missing:
         print(f"no Bangla version: {m}")

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kickoff · FDE ফিল্ড গাইড</title>
+<meta name="description" content="তিনটা অংশ: যে ইমেইল দিয়ে মিটিংটা সেট করো, যে pre read সবাই দুই দিন আগে পায়, আর সময় ধরে সাজানো agenda। এক ঘণ্টাই যথেষ্ট। এখানে আসল কাজ প্রেজেন্ট করা না।…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE ফিল্ড গাইড">
+<meta property="og:title" content="Kickoff">
+<meta property="og:description" content="তিনটা অংশ: যে ইমেইল দিয়ে মিটিংটা সেট করো, যে pre read সবাই দুই দিন আগে পায়, আর সময় ধরে সাজানো agenda। এক ঘণ্টাই যথেষ্ট। এখানে আসল কাজ প্রেজেন্ট করা না।…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/templates/kickoff.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/bn/templates/kickoff.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/templates/kickoff.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/templates/kickoff.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/templates/kickoff.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../../templates/kickoff.html" lang="en" hreflang="en">English</a>
+    <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
+<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
+<a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
+</div>
+<div class="nav-section"><div class="nav-title">রোল</div>
+<a class="nav-link" href="../../bn/guide/00-what-is-an-fde.html">00 · FDE কী</a>
+<a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
+<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
+<a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
+</div>
+<div class="nav-section"><div class="nav-title">বিল্ড</div>
+<a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
+<a class="nav-link" href="../../bn/guide/03-ai-capabilities-and-limits.html">03 · AI কী পারে, কী পারে না</a>
+<a class="nav-link" href="../../bn/guide/04-building-with-llm-apis.html">04 · LLM API দিয়ে বিল্ড</a>
+<a class="nav-link" href="../../bn/guide/05-platform-decisions.html">05 · প্ল্যাটফর্ম সিদ্ধান্ত</a>
+<a class="nav-link" href="../../bn/guide/06-coding-agents-in-customer-repos.html">06 · Coding agent</a>
+<a class="nav-link" href="../../bn/guide/07-connecting-customer-systems.html">07 · কাস্টমারের সিস্টেম</a>
+<a class="nav-link" href="../../bn/guide/08-packaging-reuse.html">08 · প্যাকেজিং</a>
+<a class="nav-link" href="../../bn/guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
+<a class="nav-link" href="../../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
+<a class="nav-link" href="../../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">ডেলিভারি</div>
+<a class="nav-link" href="../../bn/guide/10-delivery-methodology.html">10 · ডেলিভারি পদ্ধতি</a>
+<a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
+<a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
+<a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
+</div>
+<div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
+<a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../../bn/guide/25-remote-and-freelance-routes.html">25 · রিমোট আর ফ্রিল্যান্স পথ</a>
+<a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
+</div>
+<div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
+<a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
+<a class="nav-link" href="../../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/case-study/documents.html">কেস স্টাডির সব ডকুমেন্ট</a>
+<a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
+<a class="nav-link" href="../../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
+</div>
+<div class="nav-section"><div class="nav-title">রেফারেন্স</div>
+<a class="nav-link active" aria-current="page" href="../../bn/templates/index.html">টেমপ্লেট</a>
+<a class="nav-link" href="../../bn/resources.html">রিসোর্স</a>
+<a class="nav-link" href="../../bn/glossary.html">শব্দকোষ</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article" tabindex="-1">
+      <div class="eyebrow">রেফারেন্স</div>
+      <h1 id="kickoff">Kickoff<a class="anchor" href="#kickoff" title="Permanent link">#</a></h1>
+<p>তিনটা অংশ: যে ইমেইল দিয়ে মিটিংটা সেট করো, যে pre read সবাই দুই দিন আগে পায়, আর সময় ধরে সাজানো agenda। এক ঘণ্টাই যথেষ্ট। এখানে আসল কাজ প্রেজেন্ট করা না। আসল কাজ হলো এমন নাম, তারিখ আর অ্যাক্সেস রিকোয়েস্ট নিয়ে বের হওয়া, যেগুলোতে সবাই মুখে "হ্যাঁ" বলেছে। পূরণ করা উদাহরণ: <a href="../../bn/case-study/documents.html#2-kickoff-agenda">case study এর ডকুমেন্ট</a>।</p>
+<p><strong>কাস্টমার:</strong>  <strong>তারিখ ও সময়:</strong>  <strong>কতক্ষণ:</strong> 60 মিনিট  <strong>কোথায় / লিংক:</strong>  <strong>পরিচালনায়:</strong>  <strong>নোট নেবেন:</strong></p>
+<h2 id="1-who-must-be-there">1. কাদের থাকতেই হবে<a class="anchor" href="#1-who-must-be-there" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ব্যক্তি</th>
+<th>ভূমিকা</th>
+<th>কেন দরকার</th>
+<th>নিশ্চিত?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>Exec sponsor</td>
+<td>লক্ষ্যটা বলবেন, অন্তত প্রথম 15 মিনিট</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>Champion</td>
+<td>ইউজারদের আর সাপ্তাহিক রুটিনের দায়িত্বে</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>Technical owner</td>
+<td>অ্যাক্সেস, environment, পরে উনিই বুঝে নেবেন</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>সিকিউরিটি / IT</td>
+<td>data flow টা শুরুতেই শুনে রাখবেন</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>Account lead (আমাদের দিকের)</td>
+<td>ব্যবসায়িক প্রশ্ন</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>FDE</td>
+<td>মিটিং চালাবেন</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Sponsor আসতে না পারলে মিটিং সরিয়ে দাও। ওনাকে ছাড়া kickoff কোরো না।</p>
+<h2 id="2-kickoff-email">2. Kickoff ইমেইল<a class="anchor" href="#2-kickoff-email" title="Permanent link">#</a></h2>
+<p>এক সপ্তাহ আগে পাঠাও। ব্র্যাকেটের ভেতরের অংশগুলো বদলে নাও।</p>
+<blockquote>
+<p><strong>Subject:</strong> [কাস্টমার] × [আমাদের কোম্পানি]: [use case] এর kickoff, [তারিখ]</p>
+<p>হ্যালো সবাই,</p>
+<p>আমি [নাম], আগামী [N] সপ্তাহ [use case] নিয়ে আপনাদের সাথে যে ইঞ্জিনিয়ার কাজ করবে, সে আমি। [Sponsor] আমাদের বলেছেন [এক লাইনে লক্ষ্য, ওনার নিজের কথায়]।</p>
+<p>Kickoff এর জন্য আমি [তারিখ, সময়] এ এক ঘণ্টা বুক করেছি। মিটিং শেষে আমি চাই আমরা এই কয়টা বিষয়ে একমত হয়ে উঠি:</p>
+<ol>
+<li>কোন একটা workflow দিয়ে আমরা শুরু করব</li>
+<li>এটা কীভাবে মাপব, আর কোনটাকে সফল বলব</li>
+<li>কে কী করবেন, আর আপনাদের প্রত্যেকের কতটা সময় লাগবে</li>
+<li>অ্যাক্সেস আর সিকিউরিটির ধাপগুলো, প্রতিটার পাশে একটা নাম আর তারিখ</li>
+</ol>
+<p>দুই পাতার একটা pre read সাথে দিলাম। পড়তে দশ মিনিটের মতো লাগবে। এতে কিছু ভুল থাকলে মিটিং এর আগেই আমাকে জানাবেন। আপনাদের দিক থেকে সবচেয়ে কাজের সাহায্য এটাই।</p>
+<p>মিটিং এর আগে আমার দুইটা জিনিস দরকার:</p>
+<ul>
+<li>[Technical owner]: [সিস্টেমগুলো] র অ্যাক্সেস রিকোয়েস্টটা কি শুরু করে দিতে পারবেন? বিস্তারিত 2 নম্বর পাতায় আছে</li>
+<li>[সিকিউরিটি কন্টাক্ট]: data flow এর এক পাতার একটা সারাংশ সাথে দিয়েছি। এটা কে রিভিউ করবেন?</li>
+</ul>
+<p>ধন্যবাদ,
+[নাম]</p>
+</blockquote>
+<h2 id="3-pre-read-send-2-working-days-before">3. Pre read (2 কর্মদিবস আগে পাঠাও)<a class="anchor" href="#3-pre-read-send-2-working-days-before" title="Permanent link">#</a></h2>
+<p>দুই পাতা, এর বেশি না।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>অংশ</th>
+<th>কী থাকবে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>আমরা কেন এখানে</td>
+<td>যা চাওয়া হয়েছে, sponsor এর নিজের কথায়। এর পেছনের ব্যবসার সংখ্যাটা</td>
+</tr>
+<tr>
+<td>এ পর্যন্ত যা শুনেছি</td>
+<td>discovery থেকে তিন থেকে পাঁচ লাইন, অথবা "discovery এই সপ্তাহে শুরু হচ্ছে"</td>
+</tr>
+<tr>
+<td>প্রস্তাবিত প্রথম workflow</td>
+<td>এক প্যারাগ্রাফ। কী আছে, কী নেই</td>
+</tr>
+<tr>
+<td>কাজ হয়েছে কি না কীভাবে বুঝব</td>
+<td>খসড়া মাপকাঠি: একটা primary, দুইটা guardrail, একটা adoption</td>
+</tr>
+<tr>
+<td>আমরা কীভাবে কাজ করব</td>
+<td>সাপ্তাহিক রুটিন, শুক্রবারের আপডেট, প্রশ্ন কোথায় যাবে</td>
+</tr>
+<tr>
+<td>আপনাদের কাছ থেকে যা দরকার</td>
+<td>অ্যাক্সেসের লিস্ট, ইউজারদের সময়, একজন domain expert, একজন সিকিউরিটি রিভিউয়ার। প্রতিটার জন্য নাম আর তারিখ</td>
+</tr>
+<tr>
+<td>Timeline</td>
+<td>সপ্তাহ ধরে ধরে, প্রতিটায় এক লাইন</td>
+</tr>
+<tr>
+<td>খোলা প্রশ্ন</td>
+<td>যে তিনটার উত্তর মিটিং এ সবচেয়ে বেশি দরকার</td>
+</tr>
+</tbody>
+</table></div>
+<p>সাথে দাও: খসড়া <a href="../../bn/templates/pilot-plan.html">pilot plan</a> (যদি থাকে), আর <a href="../../bn/templates/security-one-pager.html">security one pager</a>।</p>
+<h2 id="4-timed-agenda-60-minutes">4. সময় ধরে agenda (60 মিনিট)<a class="anchor" href="#4-timed-agenda-60-minutes" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>সময়</th>
+<th>মিনিট</th>
+<th>বিষয়</th>
+<th>কে চালাবেন</th>
+<th>ফলাফল</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00</td>
+<td>5</td>
+<td>পরিচয়: নাম, ভূমিকা, এখান থেকে আপনি একটা কী চান</td>
+<td>FDE</td>
+<td>সবাই একবার কথা বলেছেন</td>
+</tr>
+<tr>
+<td>0:05</td>
+<td>10</td>
+<td>এখনই কেন, আর এক বছর পর ভালো ফল দেখতে কেমন</td>
+<td>Sponsor</td>
+<td>লক্ষ্যটা, sponsor এর নিজের কথায়</td>
+</tr>
+<tr>
+<td>0:15</td>
+<td>10</td>
+<td>প্রথম workflow: কী আছে, কী নেই</td>
+<td>FDE, champion</td>
+<td>Scope ঠিক হলো, অথবা একটা খোলা পয়েন্ট নাম ধরে লেখা হলো</td>
+</tr>
+<tr>
+<td>0:25</td>
+<td>10</td>
+<td>কীভাবে মাপব: baseline, target, guardrail</td>
+<td>FDE</td>
+<td>খসড়া মাপকাঠি, আর কে সই করবেন</td>
+</tr>
+<tr>
+<td>0:35</td>
+<td>10</td>
+<td>অ্যাক্সেস, ডেটা আর সিকিউরিটি: কী, কে, কবের মধ্যে</td>
+<td>Technical owner, সিকিউরিটি</td>
+<td>প্রতিটা আইটেমে একটা নাম আর একটা তারিখ</td>
+</tr>
+<tr>
+<td>0:45</td>
+<td>5</td>
+<td>আমরা কীভাবে কাজ করব: সাপ্তাহিক রুটিন, আপডেট, channel, প্রথম wave এ কারা</td>
+<td>Champion</td>
+<td>দিন আর সময় বুক করা হলো</td>
+</tr>
+<tr>
+<td>0:50</td>
+<td>5</td>
+<td>রিস্ক আর দুশ্চিন্তা: প্রত্যেকে একটা করে, টেবিল ঘুরে</td>
+<td>সবাই</td>
+<td>সেরা তিনটা <a href="../../bn/templates/risk-register.html">risk register</a> এ</td>
+</tr>
+<tr>
+<td>0:55</td>
+<td>5</td>
+<td>action গুলো পড়ে শোনানো, পরের মিটিং</td>
+<td>FDE</td>
+<td>action লিস্ট, যেটা সবাই শুনেছেন</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-what-to-say-at-the-start">5. শুরুতে কী বলবে<a class="anchor" href="#5-what-to-say-at-the-start" title="Permanent link">#</a></h2>
+<blockquote>
+<p>"সময় দেওয়ার জন্য ধন্যবাদ। আগামী [N] সপ্তাহে আমার কাজ হলো এখানকার আসল ইউজারদের জন্য একটা workflow সত্যি সত্যি চালু করা, সেটা আসলেই উপকার করছে কি না মেপে দেখা, আর এমন অবস্থায় রেখে যাওয়া যেন আমাকে ছাড়াই আপনারা এটা চালাতে পারেন। দশটা জিনিস ডেমো করার চেয়ে একটা জিনিস ঠিকঠাক প্রমাণ করাই আমার পছন্দ। আজ আমি চাই scope, মাপকাঠি আর অ্যাক্সেসের ধাপগুলো ঠিক করে উঠতে। এক ঘণ্টার মধ্যে নোট আর action গুলো আপনাদের পাঠিয়ে দেব।"</p>
+</blockquote>
+<h2 id="6-decisions-and-actions">6. সিদ্ধান্ত আর action<a class="anchor" href="#6-decisions-and-actions" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>যে সিদ্ধান্ত হলো</th>
+<th>কে নিলেন</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Action</th>
+<th>Owner</th>
+<th>কবের মধ্যে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-within-an-hour-of-the-meeting">7. মিটিং এর এক ঘণ্টার মধ্যে<a class="anchor" href="#7-within-an-hour-of-the-meeting" title="Permanent link">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/kickoff.html#d9efc9bd" ><span>নোট আর action সবাইকে পাঠানো হয়েছে (<a href="../../bn/templates/meeting-notes.html">meeting notes</a> ব্যবহার করো)</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/kickoff.html#c96fe12e" ><span>সিদ্ধান্তগুলো <a href="../../bn/templates/decision-log.html">decision log</a> এ তোলা হয়েছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/kickoff.html#b91373d8" ><span>অ্যাক্সেস রিকোয়েস্ট তোলা হয়েছে, টিকেট নম্বর টুকে রাখা হয়েছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/kickoff.html#33250832" ><span>সাপ্তাহিক working session আর readout এর তারিখ ক্যালেন্ডারে বসানো হয়েছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/kickoff.html#bc9b09c8" ><span><a href="../../bn/templates/stakeholder-map.html">Stakeholder map</a> আপডেট করা হয়েছে</li>
+</ul>
+      <nav class="prev-next"><a class="pn prev" href="../../bn/templates/index.html"><small>আগের</small><span>টেমপ্লেট</span></a><span></span></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/templates/kickoff.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
+        <span>MIT · FDE ফিল্ড গাইড</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc" aria-label="এই পেজে">
+    <div class="toc-title">এই পেজে</div>
+    <div class="toc">
+<ul>
+<li><a href="#1-who-must-be-there">1. কাদের থাকতেই হবে</a></li>
+<li><a href="#2-kickoff-email">2. Kickoff ইমেইল</a></li>
+<li><a href="#3-pre-read-send-2-working-days-before">3. Pre read (2 কর্মদিবস আগে পাঠাও)</a></li>
+<li><a href="#4-timed-agenda-60-minutes">4. সময় ধরে agenda (60 মিনিট)</a></li>
+<li><a href="#5-what-to-say-at-the-start">5. শুরুতে কী বলবে</a></li>
+<li><a href="#6-decisions-and-actions">6. সিদ্ধান্ত আর action</a></li>
+<li><a href="#7-within-an-hour-of-the-meeting">7. মিটিং এর এক ঘণ্টার মধ্যে</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

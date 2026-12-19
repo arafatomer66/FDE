@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Glossary · FDE ফিল্ড গাইড</title>
-<meta name="description" content="Forward Deployed Engineer হওয়ার পুরো গাইড, হাতে কলমে, বাংলায়।">
+<title>শব্দকোষ · FDE ফিল্ড গাইড</title>
+<meta name="description" content="পুরো গাইডে যে term গুলো আসে, তাদের সোজা ভাষার সংজ্ঞা। কোনো term এর নিজের মডিউল থাকলে সেটা ব্র্যাকেটে দেওয়া আছে।">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
-<meta property="og:title" content="Glossary">
-<meta property="og:description" content="Forward Deployed Engineer হওয়ার পুরো গাইড, হাতে কলমে, বাংলায়।">
+<meta property="og:title" content="শব্দকোষ">
+<meta property="og:description" content="পুরো গাইডে যে term গুলো আসে, তাদের সোজা ভাষার সংজ্ঞা। কোনো term এর নিজের মডিউল থাকলে সেটা ব্র্যাকেটে দেওয়া আছে।">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/glossary.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -54,6 +54,7 @@
 <a class="nav-link" href="../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+<a class="nav-link" href="../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -73,16 +74,20 @@
 <a class="nav-link" href="../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
 <a class="nav-link" href="../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
+<a class="nav-link" href="../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
 <a class="nav-link" href="../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../bn/guide/25-remote-and-freelance-routes.html">25 · রিমোট আর ফ্রিল্যান্স পথ</a>
 <a class="nav-link" href="../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../bn/interview.html">ইন্টারভিউ কিট</a>
 </div>
 <div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
 <a class="nav-link" href="../bn/labs/index.html">ল্যাব</a>
 <a class="nav-link" href="../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
+<a class="nav-link" href="../bn/case-study/documents.html">কেস স্টাডির সব ডকুমেন্ট</a>
 <a class="nav-link" href="../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
 <a class="nav-link" href="../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
 </div>
@@ -95,33 +100,80 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রেফারেন্স</div>
-      <h1 id="glossary">Glossary<a class="anchor" href="#glossary" title="Permanent link">#</a></h1>
+      <h1 id="glossary">শব্দকোষ<a class="anchor" href="#glossary" title="Permanent link">#</a></h1>
+<p>পুরো গাইডে যে term গুলো আসে, তাদের সোজা ভাষার সংজ্ঞা। কোনো term এর নিজের মডিউল থাকলে সেটা ব্র্যাকেটে দেওয়া আছে।</p>
+<h2 id="ai-and-api-terms">AI আর API এর term<a class="anchor" href="#ai-and-api-terms" title="Permanent link">#</a></h2>
 <ul>
-<li><strong>Agent:</strong> একটা model যা loop এ চলে, আর কাজ শেষ না হওয়া পর্যন্ত tool call করতে থাকে</li>
-<li><strong>Baseline:</strong> কাজটা এখন কেমন চলছে তার মাপ, যা pilot শুরুর আগে নেওয়া হয়</li>
-<li><strong>Champion:</strong> customer এর দিকের সেই মানুষ, যিনি প্রতিদিন pilot টা এগিয়ে নেন</li>
-<li><strong>Context window:</strong> model একবারে কতটুকু text বিবেচনায় নিতে পারে</li>
-<li><strong>Eval / eval set:</strong> প্রত্যাশিত ফলাফল সহ আসল example এর একটা set, যা দিয়ে quality মাপা হয়</li>
-<li><strong>Extended thinking:</strong> উত্তর দেওয়ার আগে model কে ভেবে নিতে দেওয়া</li>
+<li><strong>Adaptive thinking:</strong> এখনকার Claude model গুলো উত্তর দেওয়ার আগে যেভাবে ভাবে। কখন আর কতটা ভাববে সেটা model নিজেই ঠিক করে। গভীরতা তুমি effort দিয়ে ঠিক করো, on/off সুইচ দিয়ে না (04)</li>
+<li><strong>Agent:</strong> একটা model যা loop এ চলে আর কাজ শেষ না হওয়া পর্যন্ত tool call করতে থাকে (04)</li>
+<li><strong>Batch API:</strong> অনেকগুলো request একসাথে পাঠানো, যেগুলো কম দামে asynchronously process হয় আর ফলাফল তোমার নিজের ID দিয়ে মিলিয়ে নেওয়া যায়। যে কাজের জন্য কেউ বসে অপেক্ষা করছে না, তার জন্য (04)</li>
+<li><strong>Compaction:</strong> লম্বা কথোপকথনের পুরোনো অংশটা সরিয়ে একটা সারাংশ বসানো, যাতে সেটা context window তে আঁটে। এতে কিছু তথ্য হারায়, তাই জরুরি state model এর বাইরেও রাখা উচিত (04)</li>
+<li><strong>Computer use:</strong> model স্ক্রিনশট দেখে mouse আর keyboard দিয়ে একটা স্ক্রিন চালায়। যে সিস্টেমের কোনো API নেই তার জন্য (04)</li>
+<li><strong>Context engineering:</strong> প্রতিটা ধাপে model এর context এ কী যাবে, কোন ক্রমে যাবে আর কী বাইরে থাকবে, সেটা ঠিক করা (04)</li>
+<li><strong>Context window:</strong> model একবারে কতটুকু লেখা মাথায় রাখতে পারে</li>
+<li><strong>Effort:</strong> যে setting ঠিক করে একটা request এ model কতটা ভাববে আর কত token খরচ করবে (Claude এ <code>low</code> থেকে <code>max</code>)। বেশি মানে আরও খুঁটিয়ে, আরও ধীরে আর আরও দামি। Model ভেদে default আলাদা, তাই নিজেই স্পষ্ট করে বসিয়ে দাও (04, 05)</li>
+<li><strong>Extended thinking:</strong> উত্তর দেওয়ার আগে model কে ভাবতে দেওয়ার পুরোনো নাম, যেখানে নির্দিষ্ট একটা token budget তুমি চালু বা বন্ধ করতে। এখনকার Claude model এ এর জায়গায় এসেছে adaptive thinking আর effort। Claude Opus 5.5 এ thinking বন্ধ করা যায় না, আর নির্দিষ্ট budget দিলে সেটা reject হয়</li>
+<li><strong>Grounding:</strong> model যেন দেওয়া উৎস থেকেই উত্তর দেয়, সেই ব্যবস্থা</li>
+<li><strong>Hallucination:</strong> খুব আত্মবিশ্বাস নিয়ে দেওয়া output, যা সত্যি না বা যার কোনো ভিত্তি নেই</li>
+<li><strong>Hook:</strong> একটা script যা agent এর tool call এর আগে বা পরে চলে, সেটা যাচাই করতে বা আটকাতে (06)</li>
+<li><strong>Hybrid search:</strong> keyword search আর embedding (vector) search একসাথে চালিয়ে ফলাফল মিলিয়ে নেওয়া। সাধারণত যেকোনো একটার চেয়ে ভালো (04)</li>
+<li><strong>Managed agent / hosted agent:</strong> এমন agent যার loop আর sandbox চালায় provider, তোমার কোড না (04)</li>
+<li><strong>MCP:</strong> Model Context Protocol, model কে tool আর ডেটার সাথে জোড়ার একটা open standard (07)</li>
+<li><strong>Memory (agent):</strong> agent যে নোটগুলো context window এর বাইরের storage এ লিখে রাখে আর পরে আবার পড়ে, যাতে তথ্য session আর সারাংশ পেরিয়েও টিকে থাকে (04)</li>
+<li><strong>Permission mode:</strong> coding agent এর একটা setting: জিজ্ঞেস না করে ও কী কী করতে পারবে (06)</li>
+<li><strong>pgvector:</strong> Postgres এর একটা extension যা embedding রাখে আর vector search করে, ফলে আলাদা vector database ছাড়াই retrieval যোগ করা যায়</li>
+<li><strong>Prompt caching:</strong> process হয়ে যাওয়া prompt এর শুরুর অংশ (prefix) আবার ব্যবহার করা, খরচ আর latency বাঁচাতে। Prefix টা byte ধরে ধরে হুবহু এক থাকলেই শুধু কাজ করে (04)</li>
+<li><strong>Prompt injection:</strong> ডেটার ভেতরে লুকানো নির্দেশ, যা model কে অন্য দিকে চালাতে চায়। এটা ঠেকাতে হয় architecture দিয়ে (সীমিত tool, ডেটা বাইরে পাঠানোর রাস্তা বন্ধ), শুধু prompt এর শব্দ দিয়ে না (12)</li>
+<li><strong>RAG:</strong> retrieval augmented generation, মানে দরকারি docs খুঁজে এনে context এ বসানো (04)</li>
+<li><strong>Skill:</strong> নির্দেশ, script আর resource এর একটা গোছানো ফোল্ডার, যা model দরকার পড়লে load করে (08)</li>
+<li><strong>Streaming:</strong> model এর output তৈরি হতে হতেই টুকরো টুকরো করে পাওয়া, পুরো response এর জন্য অপেক্ষা না করে (04)</li>
+<li><strong>Structured output:</strong> নির্দিষ্ট schema তে (সাধারণত JSON) model এর output</li>
+<li><strong>Subagent:</strong> নিজের context window সহ আলাদা একটা model run, যাকে lead agent একটা কাজ দেয় আর যার কাছ থেকে ছোট একটা ফলাফল ফেরত পায় (04)</li>
+<li><strong>Tool use:</strong> model তোমার কোডকে বলে নির্দিষ্ট একটা function চালাতে</li>
+</ul>
+<h2 id="evaluation-terms">Evaluation এর term<a class="anchor" href="#evaluation-terms" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Cohen's kappa:</strong> দুইজন grader (যেমন একটা model judge আর একজন মানুষ) কতটা একমত তার মাপ, যেখানে কপালজোরে যতটুকু মিল এমনিতেই হতো সেটা বাদ দেওয়া হয়। 0 মানে কপালের সমান, 1 মানে পুরোপুরি মিল (09)</li>
+<li><strong>Confidence interval:</strong> sample এর আকার অনুযায়ী মাপা score টা আসলে যে সীমার মধ্যে থাকতে পারে। 20 টায় 18 টা ঠিক মানে "মোটামুটি 70% থেকে 97% এর মধ্যে কোথাও" (09)</li>
+<li><strong>Confusion matrix:</strong> grader বা classifier কী বলল আর আসলে কী সত্যি ছিল, তার একটা টেবিল। এতে দেখা যায় ও কোন ধরনের ভুল করে (09)</li>
+<li><strong>Eval / eval set:</strong> প্রত্যাশিত ফলাফল সহ আসল উদাহরণের একটা set, যা দিয়ে quality মাপা হয় (09)</li>
+<li><strong>Held out set:</strong> যে eval কেসগুলোর ওপর তুমি কখনো tune করো না, উন্নতিটা সত্যি কি না দেখার জন্য আলাদা করে রাখা (09)</li>
+<li><strong>Model as judge:</strong> একটা model দিয়ে আরেকটা model এর output grade করানো। ভরসা করার আগে মানুষের label এর সাথে মিলিয়ে calibrate করতে হয় (09)</li>
+<li><strong>MRR (mean reciprocal rank):</strong> retrieval এর একটা metric। প্রতিটা প্রশ্নে প্রথম সঠিক ফলাফলের অবস্থান দিয়ে 1 কে ভাগ করো, তারপর গড় নাও। সঠিক ফলাফলটা কত ওপরে আসে সেটা দেখায় (09)</li>
+<li><strong>Recall@k:</strong> retrieval এর একটা metric। যে ফলাফলগুলো পাওয়ার কথা ছিল, তার কত ভাগ প্রথম k টার মধ্যে এসেছে (09)</li>
+<li><strong>Release gate:</strong> eval এর ওপর আগে থেকে ঠিক করা সীমা, যা পার না করলে কোনো বদল ship হয় না (09)</li>
+</ul>
+<h2 id="production-and-security-terms">Production আর security এর term<a class="anchor" href="#production-and-security-terms" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Egress control:</strong> একটা সিস্টেম কোথায় কোথায় ডেটা পাঠাতে পারবে (কোন host, কোন channel) তা সীমিত করা, network এ বা কোডে জোর করে বসানো (12)</li>
+<li><strong>Feature flag:</strong> চলন্ত অবস্থার একটা সুইচ, যা ঠিক করে কোন ইউজার কোন version পাবে (একটা prompt, একটা model)। এতে ধীরে ধীরে roll out করা যায় আর deploy ছাড়াই roll back করা যায় (12)</li>
+<li><strong>Guardrail:</strong> model এর চারপাশের একটা যাচাই (input এ, tool এ, output এ বা একজন মানুষের হাতে), যা আচরণ নিরাপদ আর পলিসির মধ্যে রাখে (12)</li>
+<li><strong>Idempotency:</strong> একই operation দুইবার চালালেও একবার চালানোর মতোই ফল হয়, এই গুণ। যা কিছু retry হতে পারে তার সবকিছুতে এটা লাগে (02, 12)</li>
+<li><strong>OpenTelemetry:</strong> trace, metric আর log এর একটা open standard। Trace হলো একটা কাজের পুরো যাত্রা, span হলো তার একটা ধাপ, যেমন একটা model call বা একটা tool call (12)</li>
+<li><strong>OWASP Top 10 for LLM Applications:</strong> LLM সিস্টেমের প্রধান security রিস্কগুলোর একটা প্রকাশিত তালিকা। Security টিমের সাথে মিলে ব্যবহার করার মতো checklist হিসেবে কাজে লাগে (12)</li>
+<li><strong>Rate limit:</strong> একটা নির্দিষ্ট সময়ে একটা API কতটা call করা যাবে তার সীমা, সাধারণত প্রতি মিনিটে request আর input ও output token দিয়ে গোনা হয় (12)</li>
+<li><strong>Rollback:</strong> একটা prompt, model বা release এর আগের জানা ভালো version এ ফিরে যাওয়া (12)</li>
+<li><strong>ZDR (zero data retention):</strong> model provider এর সাথে এমন একটা বন্দোবস্ত, যেখানে response ফেরত দেওয়ার পর prompt আর response জমা রাখা হয় না, আইন আর অপব্যবহার সংক্রান্ত সীমিত কিছু ব্যতিক্রম ছাড়া। এটা প্রতিটা organisation এর সাথে আলাদা করে ঠিক হয় আর শুধু যোগ্য ফিচারগুলোতেই খাটে (12)</li>
+</ul>
+<h2 id="delivery-and-customer-terms">Delivery আর কাস্টমারের term<a class="anchor" href="#delivery-and-customer-terms" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>ADKAR:</strong> change management এর একটা model: Awareness, Desire, Knowledge, Ability, Reinforcement। কোনো কিছু adopt করার আগে ইউজারদের প্রতিটা দলের এখনো কী দরকার, সেটা মিলিয়ে দেখার একটা উপায়</li>
+<li><strong>Baseline:</strong> কাজটা আজ কেমন চলছে, pilot এর আগে মাপা</li>
+<li><strong>Champion:</strong> কাস্টমারের দিকের সেই মানুষ যিনি রোজকার কাজে pilot টা এগিয়ে নেন</li>
+<li><strong>Change request:</strong> প্ল্যানে সই হওয়ার পর প্রজেক্টের scope, সময়সূচি বা খরচে লিখিত আর সবার মেনে নেওয়া একটা বদল</li>
+<li><strong>DPA (data processing agreement):</strong> যে চুক্তিতে লেখা থাকে vendor কাস্টমারের personal data কীভাবে নাড়াচাড়া করতে পারবে</li>
 <li><strong>FDE:</strong> Forward Deployed Engineer</li>
-<li><strong>First wave:</strong> একটা pilot এ আসল user দের প্রথম দল</li>
-<li><strong>Grounding:</strong> model কে দিয়ে দেওয়া source থেকেই উত্তর করানো</li>
-<li><strong>Guardrail metric:</strong> এমন একটা সংখ্যা, যা primary metric ভালো করতে গিয়ে খারাপ হওয়া চলবে না</li>
-<li><strong>Hallucination:</strong> আত্মবিশ্বাসের সাথে দেওয়া এমন output, যা সত্য নয় বা যার কোনো ভিত্তি নেই</li>
-<li><strong>Hook:</strong> একটা script যা agent এর tool call এর আগে বা পরে চলে, সেটা যাচাই করতে বা আটকাতে</li>
-<li><strong>Human in the loop:</strong> নির্দিষ্ট একটা ধাপে একজন মানুষ AI এর output review বা approve করেন</li>
-<li><strong>MCP:</strong> Model Context Protocol, model কে tool আর data র সাথে যুক্ত করার একটা open standard</li>
-<li><strong>Model as judge:</strong> একটা model দিয়ে আরেকটা model এর output grade করা</li>
-<li><strong>Permission mode:</strong> coding agent এর একটা setting, যা ঠিক করে সে না জিজ্ঞেস করে কী কী করতে পারবে</li>
-<li><strong>Pilot:</strong> আসল user নিয়ে একটা use case এর নির্দিষ্ট সময়ের, মাপা trial</li>
-<li><strong>Prompt caching:</strong> খরচ আর latency কমাতে process করা prompt prefix আবার ব্যবহার করা</li>
-<li><strong>Prompt injection:</strong> data র ভেতরে লুকানো instruction, যা model কে অন্য দিকে চালাতে চেষ্টা করে</li>
-<li><strong>RAG:</strong> retrieval augmented generation, প্রাসঙ্গিক doc খুঁজে এনে context এ বসিয়ে দেওয়া</li>
-<li><strong>Skill:</strong> instruction, script আর resource এর একটা package করা folder, যা দরকার হলে model load করে</li>
-<li><strong>Slice one:</strong> একটা use case এর সবচেয়ে ছোট অংশ, যা value প্রমাণ করতে সবার আগে ship করা হয়</li>
-<li><strong>Sponsor:</strong> সেই exec, business goal টা যাঁর</li>
-<li><strong>Structured output:</strong> নির্দিষ্ট schema তে model এর output (সাধারণত JSON)</li>
-<li><strong>Tool use:</strong> model অনুরোধ করে যেন আপনার code একটা নির্ধারিত function চালায়</li>
+<li><strong>First wave:</strong> pilot এ আসল ইউজারদের প্রথম দল</li>
+<li><strong>Guardrail metric:</strong> এমন একটা সংখ্যা যা primary metric ভালো করতে গিয়ে খারাপ হতে দেওয়া যাবে না</li>
+<li><strong>Human in the loop:</strong> নির্দিষ্ট একটা ধাপে একজন মানুষ AI এর output রিভিউ করেন বা অনুমোদন দেন</li>
+<li><strong>Hypercare:</strong> go live এর ঠিক পরের ছোট সময়টা, যখন delivery টিম স্বাভাবিক operations এর হাতে তুলে দেওয়ার আগে বাড়তি নিবিড় সাপোর্ট দেয়</li>
+<li><strong>Pilot:</strong> আসল ইউজারদের নিয়ে একটা use case এর নির্দিষ্ট সময়ের, মাপা একটা পরীক্ষা</li>
+<li><strong>Readout:</strong> সেই মিটিং (আর ডকুমেন্ট) যেখানে তুমি sponsor এর সামনে ফলাফল তুলে ধরো আর একটা সিদ্ধান্ত চাও</li>
+<li><strong>Slice one:</strong> একটা use case এর সবচেয়ে ছোট অংশ, যা value প্রমাণ করতে সবার আগে ship হয়</li>
+<li><strong>SOW (statement of work):</strong> যে চুক্তির ডকুমেন্টে লেখা থাকে কী দেওয়া হবে, কবের মধ্যে আর কত টাকায়</li>
+<li><strong>Sponsor:</strong> যে exec ব্যবসার লক্ষ্যটার মালিক</li>
+<li><strong>Stakeholder map:</strong> প্রজেক্টে যাঁরা সাহায্য করতে পারেন বা আটকে দিতে পারেন তাঁদের সবার তালিকা, সাথে কে কী নিয়ে ভাবেন আর কার প্রভাব কতটা</li>
+<li><strong>WISMO:</strong> "where is my order", retail আর logistics সাপোর্টে সবচেয়ে বেশি আসা টিকেটের ধরন, আর এই গাইডের Harbor Freight উদাহরণের প্রধান টিকেটের ধরন</li>
 </ul>
       <nav class="prev-next"><a class="pn prev" href="../bn/resources.html"><small>আগের</small><span>রিসোর্স</span></a></nav>
       <footer class="doc-foot">
@@ -132,7 +184,15 @@
   </main>
   <aside class="toc" id="toc" aria-label="এই পেজে">
     <div class="toc-title">এই পেজে</div>
-    
+    <div class="toc">
+<ul>
+<li><a href="#ai-and-api-terms">AI আর API এর term</a></li>
+<li><a href="#evaluation-terms">Evaluation এর term</a></li>
+<li><a href="#production-and-security-terms">Production আর security এর term</a></li>
+<li><a href="#delivery-and-customer-terms">Delivery আর কাস্টমারের term</a></li>
+</ul>
+</div>
+
   </aside>
 </div>
 

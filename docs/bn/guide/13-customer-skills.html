@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>13. Customer skills · FDE ফিল্ড গাইড</title>
-<meta name="description" content="Soft skill গুলোই আসলে কঠিন অংশ। FDE দের জন্য সবচেয়ে বেশি কাজে লাগে এগুলো।">
+<title>13. কাস্টমার সামলানোর দক্ষতা · FDE ফিল্ড গাইড</title>
+<meta name="description" content="Soft skill গুলোই আসলে কঠিন অংশ। FDE দের জন্য যেগুলো সবচেয়ে বেশি কাজে লাগে সেগুলো এখানে আছে, সাথে কাঠামো আর ঠিক কোন কথাগুলো বলবে সেটাও।">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
-<meta property="og:title" content="13. Customer skills">
-<meta property="og:description" content="Soft skill গুলোই আসলে কঠিন অংশ। FDE দের জন্য সবচেয়ে বেশি কাজে লাগে এগুলো।">
+<meta property="og:title" content="13. কাস্টমার সামলানোর দক্ষতা">
+<meta property="og:description" content="Soft skill গুলোই আসলে কঠিন অংশ। FDE দের জন্য যেগুলো সবচেয়ে বেশি কাজে লাগে সেগুলো এখানে আছে, সাথে কাঠামো আর ঠিক কোন কথাগুলো বলবে সেটাও।">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/guide/13-customer-skills.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -54,6 +54,7 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link active" aria-current="page" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -73,16 +74,20 @@
 <a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
+<a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
 <a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../../bn/guide/25-remote-and-freelance-routes.html">25 · রিমোট আর ফ্রিল্যান্স পথ</a>
 <a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
 </div>
 <div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
 <a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
 <a class="nav-link" href="../../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/case-study/documents.html">কেস স্টাডির সব ডকুমেন্ট</a>
 <a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
 <a class="nav-link" href="../../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
 </div>
@@ -95,72 +100,350 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রোল</div>
-      <h1 id="13-customer-skills">13. Customer skills<a class="anchor" href="#13-customer-skills" title="Permanent link">#</a></h1>
-<p>Soft skill গুলোই আসলে কঠিন অংশ। FDE দের জন্য সবচেয়ে বেশি কাজে লাগে এগুলো।</p>
+      <h1 id="13-customer-skills">13. কাস্টমার সামলানোর দক্ষতা<a class="anchor" href="#13-customer-skills" title="Permanent link">#</a></h1>
+<blockquote>
+<p><strong>সময়:</strong> প্রায় 3 ঘণ্টা · <strong>আগে পড়ো:</strong> মডিউল 00, 01 · <strong>শেষে পারবে:</strong> একটা discovery ইন্টারভিউ চালাতে, এখনকার process টা ম্যাপ করতে, সেদিনই সেটা লিখে পাঠাতে, মনে দাগ কাটে এমন ডেমো দিতে, আর এমন নোট রাখতে যার ওপর মানুষ ভরসা করতে পারে</p>
+</blockquote>
+<p>Soft skill গুলোই আসলে কঠিন অংশ। FDE দের জন্য যেগুলো সবচেয়ে বেশি কাজে লাগে সেগুলো এখানে আছে, সাথে কাঠামো আর ঠিক কোন কথাগুলো বলবে সেটাও।</p>
 <h2 id="discovery">Discovery<a class="anchor" href="#discovery" title="Permanent link">#</a></h2>
-<p>প্রথম কয়েকটা meeting ই পুরো engagement এর ভাগ্য ঠিক করে দেয়। লক্ষ্য:</p>
+<p>তোমার প্রথম কয়েকটা মিটিংই পুরো engagement এর ভাগ্য ঠিক করে দেয়। লক্ষ্য:</p>
 <ul>
-<li>যা চাওয়া হয়েছে তার পেছনের business goal টা বোঝা</li>
-<li>Task টা খুঁজে বের করা, কারা সেটা করে, আর আজ কীভাবে করা হয়</li>
-<li>যে সংখ্যাটা আসলে গুরুত্বপূর্ণ, সেটা খুঁজে বের করা</li>
-<li>Constraint গুলো খুঁজে বের করা (data, security, ভেতরের রাজনীতি, timeline)</li>
+<li>চাওয়াটার পেছনের ব্যবসার লক্ষ্যটা বোঝা</li>
+<li>কাজটা কী, কারা করে, আর এখন কীভাবে হয় সেটা খুঁজে বের করা</li>
+<li>যে সংখ্যাটা আসলে গুরুত্বপূর্ণ সেটা খুঁজে বের করা</li>
+<li>বাধাগুলো খুঁজে বের করা (ডেটা, security, রাজনীতি, timeline)</li>
 </ul>
 <p>কিছু টিপস:</p>
 <ul>
-<li>খোলা প্রশ্ন করুন, তারপর চুপ করে শুনুন</li>
-<li>বলুন "একটু দেখাবেন?" কাউকে কাজটা করতে দেখা যেকোনো বর্ণনার চেয়ে ভালো</li>
-<li>জিজ্ঞেস করুন "এরপর কী হয়?" এভাবে workflow টা শুরু থেকে শেষ পর্যন্ত ধরে ফেলুন</li>
-<li>"কেন?" জিজ্ঞেস করতে থাকুন, যতক্ষণ না একটা business outcome এ পৌঁছান</li>
-<li>যা শুনলেন, নিজের ভাষায় আবার বলে মিলিয়ে নিন</li>
-<li>সেদিনই একটা লিখিত summary পাঠান</li>
+<li>খোলা প্রশ্ন করো, তারপর চুপ করে শোনো</li>
+<li>জিজ্ঞেস করো "একটু দেখাতে পারবেন?" কাউকে কাজটা করতে দেখা যেকোনো বর্ণনার চেয়ে ভালো</li>
+<li>জিজ্ঞেস করো "তারপর কী হয়?", যাতে workflow টা শুরু থেকে শেষ পর্যন্ত ধরতে পারো</li>
+<li>"কেন?" জিজ্ঞেস করতে থাকো, যতক্ষণ না একটা ব্যবসার ফলাফলে পৌঁছাও</li>
+<li>যা শুনলে সেটা নিজের ভাষায় ওদের আবার বলো</li>
+<li>সেদিনই একটা লিখিত summary পাঠাও</li>
 </ul>
-<p>পুরো question bank আছে <a href="../../bn/templates/discovery-questions.html">templates/discovery-questions.md</a> এ।</p>
-<h2 id="লখ">লেখা<a class="anchor" href="#লখ" title="Permanent link">#</a></h2>
-<p>FDE দের কাজ চলে লেখার ওপর: pilot plan, weekly update, security doc, handoff, product feedback।</p>
-<ul>
-<li>মূল কথা আগে। প্রথম লাইনেই বলুন আপনার কী দরকার বা কী ঘটেছে</li>
-<li>ছোট paragraph, সহজ শব্দ</li>
-<li>বিশেষণ নয়, সংখ্যা ("handle time 11 মিনিট থেকে 7 মিনিটে নেমেছে", "বিশাল উন্নতি" নয়)</li>
-<li>তালিকার সবচেয়ে ব্যস্ত পাঠকের কথা ভেবে লিখুন</li>
-<li>প্রতিটা update শেষ হবে আপনার কী কী চাওয়া আছে আর পরের ধাপ কী, সেটা দিয়ে</li>
-</ul>
-<h2 id="stakeholder-সমলন">Stakeholder সামলানো<a class="anchor" href="#stakeholder-সমলন" title="Permanent link">#</a></h2>
-<ul>
-<li>কে কী নিয়ে ভাবেন জেনে নিন। VP চান সংখ্যাটা, engineer চান পরিষ্কার design, user চান ঝামেলার কাজ কমুক, security চায় কোনো চমক যেন না থাকে</li>
-<li>কখনোই কোনো চমক নয়। খারাপ খবর আগেভাগে দিন, সাথে একটা plan</li>
-<li>প্রতি সপ্তাহে ছোট একটা note দিয়ে sponsor এর সাথে যোগাযোগটা সচল রাখুন</li>
-<li>মতের অমিল হলে সেটা সবার সামনে আনুন, আর সিদ্ধান্ত কে নেবেন তার নাম ঠিক করিয়ে নিন</li>
-</ul>
-<h2 id="ন-বল-আর-এখনই-ন-বল">না বলা (আর "এখনই না" বলা)<a class="anchor" href="#ন-বল-আর-এখনই-ন-বল" title="Permanent link">#</a></h2>
-<p>আপনার কাছে এমন জিনিস চাওয়া হবে যা pilot এর ক্ষতি করবে। তখন বলুন:</p>
+<p>পুরো প্রশ্নের ভাণ্ডার আছে <a href="../../bn/templates/discovery-questions.html">templates/discovery-questions.md</a> এ।</p>
+<h3 id="the-structure-of-a-discovery-interview">একটা discovery ইন্টারভিউ এর কাঠামো<a class="anchor" href="#the-structure-of-a-discovery-interview" title="Permanent link">#</a></h3>
+<p>45 মিনিটের একটা ইন্টারভিউ এ পাঁচটা অংশ থাকে। ক্রমটা ঠিক রাখো। সময়গুলো একটা আন্দাজ মাত্র।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>অংশ</th>
+<th>মিনিট</th>
+<th>তুমি কী করছ</th>
+<th>কী বলবে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. শুরু</strong></td>
+<td>5</td>
+<td>বলো কেন এসেছ, উত্তরগুলো দিয়ে কী করবে, আর নোট নেওয়ার অনুমতি চাও</td>
+<td>"কেউ কিছু বানানোর আগে আমি বুঝতে এসেছি এই কাজটা এখন কীভাবে হয়। এখানে ভুল উত্তর বলে কিছু নেই। পরে আমার নোটগুলো আপনাকে পাঠিয়ে দেব, ভুল থাকলে আপনি ঠিক করে দিতে পারবেন।"</td>
+</tr>
+<tr>
+<td><strong>2. এখনকার অবস্থা ধরে ধরে দেখা</strong></td>
+<td>15</td>
+<td>একটা আসল কেস শুরু থেকে শেষ পর্যন্ত অনুসরণ করো</td>
+<td>"শেষ যেটা আপনি সামলেছেন সেটা নিয়ে একদম যা যা করেছিলেন দেখাতে পারবেন? তারপর কী? এই তথ্যটা কোথা থেকে আসে?"</td>
+</tr>
+<tr>
+<td><strong>3. কষ্ট আর তার প্রভাব</strong></td>
+<td>10</td>
+<td>কোথায় লাগে সেটা খুঁজে বের করো আর তার ওপর একটা সংখ্যা বসাও</td>
+<td>"কোন ধাপটা আসলে আপনার ভয় লাগে? এটা কত ঘন ঘন হয়? ভুল হলে কী খরচ হয়? কে টের পায়?"</td>
+</tr>
+<tr>
+<td><strong>4. বাধা</strong></td>
+<td>10</td>
+<td>কী বদলানো যাবে না সেটা খুঁজে বের করো</td>
+<td>"এটা কোন কোন সিস্টেম আর ডেটা ছোঁয়? Access কে approve করবেন? আগে কী কী চেষ্টা হয়েছে? কোন জিনিসটা হলে এটা একদমই চলবে না?"</td>
+</tr>
+<tr>
+<td><strong>5. শেষ</strong></td>
+<td>5</td>
+<td>আবার বলো, মিলিয়ে নাও, পরের ধাপ ঠিক করো</td>
+<td>"আমি যা বুঝলাম: [তিনটা পয়েন্ট]। কী বাদ পড়ল? আর কার সাথে আমার কথা বলা উচিত? আমার summary আজকেই পেয়ে যাবেন।"</td>
+</tr>
+</tbody>
+</table></div>
+<p>কার সাথে বসছ সেটা বুঝে একটু বদলে নাও। Sponsor এর সাথে বেশিরভাগ সময় দাও অংশ 3 আর 4 এ: লক্ষ্য, সংখ্যা, ডেডলাইন, কে সিদ্ধান্ত নেয়। ইউজারদের সাথে সময়টা দাও অংশ 2 এ, ওদের পাশে বসে।</p>
+<p>তিনটা ভুল এড়িয়ে চলো: ইন্টারভিউ এর মধ্যে product এর pitch দেওয়া, "X করে এমন একটা AI থাকলে ব্যবহার করতেন?" জিজ্ঞেস করা (মানুষ ভদ্রতা করে হ্যাঁ বলে দেয়), আর নিজের চোখে না দেখে "এই মিনিট দশেক লাগে" মেনে নেওয়া।</p>
+<h3 id="map-the-current-process-step-by-step">এখনকার process টা ধাপে ধাপে ম্যাপ করো<a class="anchor" href="#map-the-current-process-step-by-step" title="Permanent link">#</a></h3>
+<p>Walk through চলার সময় প্রতিটা ধাপ লিখে ফেলো: কে করে, কোন tool এ, কতক্ষণ লাগে, আর কী গোলমাল হয়। <a href="../../bn/templates/process-map.html">templates/process-map.md</a> ব্যবহার করো। Use case টা এখান থেকেই বের হয়।</p>
+<p>উদাহরণ ধরে দেখি: Harbor Freight Co. এ একটা damaged item টিকেট (কাল্পনিক, সময়গুলো বানানো, Team B এর agent দের পাশে বসে নেওয়া ধরে):</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>ধাপ</th>
+<th>কে</th>
+<th>Tool</th>
+<th>মিনিট</th>
+<th>কী গোলমাল হয়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>টিকেট পড়া, order নম্বর খোঁজা</td>
+<td>Agent</td>
+<td>Zendesk</td>
+<td>1.0</td>
+<td>প্রায় 5 টা টিকেটের 1 টায় order নম্বর থাকে না, agent কে জিজ্ঞেস করতে হয়</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Order টা খুঁজে বের করা</td>
+<td>Agent</td>
+<td>Orders admin screen</td>
+<td>1.5</td>
+<td>আলাদা login, search ধীর</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Delivery status আর তারিখ দেখা</td>
+<td>Agent</td>
+<td>Carrier এর tracking সাইট</td>
+<td>1.5</td>
+<td>Tracking নম্বর copy paste করতে হয়</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Damage policy খুঁজে বের করা</td>
+<td>Agent</td>
+<td>Confluence</td>
+<td>2.5</td>
+<td>Policy র দুইটা ভার্সন, কোনটা এখনকার agent রা নিশ্চিত না</td>
+</tr>
+<tr>
+<td>5</td>
+<td>সিদ্ধান্ত: replace, refund নাকি ছবি চাওয়া</td>
+<td>Agent</td>
+<td>নিজের মাথায়</td>
+<td>1.0</td>
+<td>নতুন agent রা সিনিয়র কাউকে জিজ্ঞেস করে</td>
+</tr>
+<tr>
+<td>6</td>
+<td>উত্তর লেখা</td>
+<td>Agent</td>
+<td>Zendesk</td>
+<td>3.0</td>
+<td>Policy র লেখা হাতে আবার টাইপ করতে হয়, tone একেকজনের একেক রকম</td>
+</tr>
+<tr>
+<td>7</td>
+<td>পাঠানো আর টিকেটে tag দেওয়া</td>
+<td>Agent</td>
+<td>Zendesk</td>
+<td>0.9</td>
+<td>Tag প্রায়ই বাদ পড়ে</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>মোট</strong></td>
+<td></td>
+<td></td>
+<td><strong>11.4</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>এবার এটা একজন ইঞ্জিনিয়ারের চোখে পড়ো। ধাপ 2, 3, 4 আর 6 হলো খোঁজাখুঁজি আর draft লেখা: 11.4 মিনিটের মধ্যে 8.5। ধাপ 5 একটা বিচার বিবেচনার ব্যাপার, ওটা মানুষের হাতেই থাকা উচিত। ধাপ 4 এক লাইন কোড লেখার আগেই একটা রিস্ক ধরিয়ে দিচ্ছে (policy র দুইটা ভার্সন)। মানে একটা টেবিল থেকেই পেয়ে গেলে একটা use case, একটা scope, একটা human in the loop সিদ্ধান্ত আর একটা রিস্ক।</p>
+<p>যেখানে পারো, তোমার ম্যাপটা সিস্টেমের ডেটার সাথে মিলিয়ে নাও। Zendesk যদি বলে গড় 11.4 মিনিট, আর তোমার দেখা ধাপগুলো যোগ করে হয় 6, তাহলে তোমার চোখ এড়িয়ে কিছু একটা গেছে।</p>
+<h3 id="the-discovery-summary">Discovery summary<a class="anchor" href="#the-discovery-summary" title="Permanent link">#</a></h3>
+<p>সেদিনই পাঠাও, এক পাতায় (<a href="../../bn/templates/discovery-summary.html">templates/discovery-summary.md</a>)। লিখিত summary তে মানুষ ভুল ধরিয়ে দেয়। তুমি কী বুঝেছ বলে ওরা মনে মনে ধরে নিয়েছে, সেটার ভুল কেউ ধরায় না।</p>
+<p>উদাহরণ (কাল্পনিক):</p>
 <blockquote>
-<p>"দারুণ idea। এটা slice one এ রাখছি না, কারণ রাখলে তারিখ পিছিয়ে যাবে আর আমরা পরিষ্কার measurement টা হারাব। আমি এটা phase 2 এর list এ তুলে রেখেছি, [date] তারিখে result review করার সময় আমরা এটা দেখব।"</p>
+<p><strong>Subject: Harbor Freight support discovery, আমরা যা শুনলাম</strong></p>
+<p><strong>লক্ষ্য।</strong> 20 জন temporary agent না নিয়েই peak season পার করা (নভেম্বর আর ডিসেম্বর, প্রায় 60% বেশি টিকেট)।</p>
+<p><strong>আমরা যা দেখলাম।</strong> 60 জন agent, মাসে প্রায় 40,000 টিকেট। 38% হলো "আমার order কোথায়", 14% damaged বা ভুল item। এগুলোতে agent দের বেশিরভাগ সময় যায় তিনটা সিস্টেমে তথ্য খুঁজতে আর policy র লেখা আবার টাইপ করতে। নতুন agent দের পুরো গতিতে আসতে প্রায় 6 সপ্তাহ লাগে।</p>
+<p><strong>সংখ্যাটা।</strong> এই দুই ধরনের টিকেটে গড় handle time। মান আগে থেকেই মাপা হয়: QA টিম 5% টিকেট 100 পয়েন্টের rubric এ স্কোর করে।</p>
+<p><strong>বাধা।</strong> কাস্টমারের ডেটা approve করা সিস্টেমের বাইরে যেতে পারবে না। Orders database এ read access এর জন্য IT security র approval লাগবে। কোনো agent না পড়ে কিছুই কাস্টমারের কাছে পাঠানো যাবে না। সিদ্ধান্ত দরকার নভেম্বরের আগে।</p>
+<p><strong>যে রিস্কগুলো আমাদের চোখে পড়েছে।</strong> Confluence এ damage policy র দুইটা ভার্সন। প্রায় 5 টা টিকেটের 1 টায় order নম্বর নেই।</p>
+<p><strong>আমরা যেটা দেখার প্রস্তাব দিচ্ছি।</strong> Zendesk এর ভেতরেই ওই দুই ধরনের টিকেটের উত্তর draft করা, agent review করে পাঠাবেন। আমরা এটাকে আরও তিনটা candidate এর সাথে স্কোর করে বৃহস্পতিবার একটা recommendation নিয়ে ফিরব।</p>
+<p><strong>আপনাদের কাছ থেকে যা দরকার।</strong> Team B এর দুই সপ্তাহের টিকেটের একটা read only export (Marcus, support lead, বুধবারের মধ্যে)। Security review মিটিং এর একটা তারিখ (Tom, IT security lead, এই সপ্তাহে)।</p>
+<p><strong>আমরা কি কিছু ভুল বুঝেছি?</strong> এই ইমেইলের উত্তরে জানান, আমি ঠিক করে দেব।</p>
 </blockquote>
-<p>তারপর সত্যিই list এ তুলে রাখুন।</p>
-<h2 id="demo">Demo<a class="anchor" href="#demo" title="Permanent link">#</a></h2>
+<h2 id="writing">লেখালেখি<a class="anchor" href="#writing" title="Permanent link">#</a></h2>
+<p>FDE রা লেখার ওপরেই বেঁচে থাকে: pilot প্ল্যান, সাপ্তাহিক আপডেট, security ডকুমেন্ট, handoff, product feedback।</p>
 <ul>
-<li>তাদের data আর তাদের task ব্যবহার করুন, generic demo নয়</li>
-<li>Failure case টা দেখান, আর সেটা কীভাবে সামলানো হয় তাও। এতে বিশ্বাসযোগ্যতা বাড়ে</li>
-<li>ছোট রাখুন। তারা যখন উৎসাহী হয়ে উঠেছে তখনই থামুন, আর জিজ্ঞেস করুন তারা এটা কী কাজে লাগাতে চান</li>
+<li>আসল কথাটা আগে বলো। প্রথম লাইনেই থাকবে তোমার কী দরকার বা কী ঘটেছে</li>
+<li>ছোট প্যারাগ্রাফ, সোজা শব্দ</li>
+<li>বিশেষণের বদলে সংখ্যা ("handle time 11 থেকে 7 মিনিটে নামিয়েছি", "বিশাল উন্নতি" না)</li>
+<li>লিস্টের সবচেয়ে ব্যস্ত মানুষটার কথা ভেবে লেখো</li>
+<li>প্রতিটা আপডেটের শেষে থাকবে তোমার চাওয়া আর পরের ধাপ</li>
 </ul>
-<h2 id="কঠন-মহরত-সমলন">কঠিন মুহূর্ত সামলানো<a class="anchor" href="#কঠন-মহরত-সমলন" title="Permanent link">#</a></h2>
+<p>চেনা মুহূর্তগুলোর জন্য তৈরি ইমেইল (kickoff, access চাওয়া, খারাপ খবর, scope নিয়ে আপত্তি, readout এর দাওয়াত) আছে <a href="../../bn/templates/email-pack.html">templates/email-pack.md</a> এ।</p>
+<h2 id="meeting-notes-and-the-decision-log">মিটিং নোট আর decision log<a class="anchor" href="#meeting-notes-and-the-decision-log" title="Permanent link">#</a></h2>
+<p>দুইটা অভ্যাস, যা engagement বাঁচিয়ে দেয়।</p>
+<p><strong>মিটিং নোট।</strong> প্রতিটা মিটিং এ নোট নাও আর কয়েক ঘণ্টার মধ্যে পাঠিয়ে দাও (<a href="../../bn/templates/meeting-notes.html">templates/meeting-notes.md</a>)। পুরো transcript লাগবে না। শুধু তিনটা জিনিস লেখো:</p>
 <ul>
-<li><strong>"AI তো ভুল করেছে!"</strong> ধন্যবাদ দিন, উদাহরণটা নিন, eval set এ যোগ করুন, পরের সপ্তাহে fix টা দেখান</li>
-<li><strong>"এত সময় লাগছে কেন?"</strong> দেখান কোথায় আটকে আছে, আপনি কী করছেন, আর তাদের কাছ থেকে আপনার কী দরকার</li>
-<li><strong>"এটা কি সবকিছুই করে দিতে পারে না?"</strong> আবার সেই ছোট slice আর মাপা result এর কথায় ফিরে যান</li>
+<li><strong>Decisions:</strong> কী সিদ্ধান্ত হলো আর কে নিল</li>
+<li><strong>Actions:</strong> কে কী করবে, কবের মধ্যে। প্রতি action এ একটাই নাম, কখনও "টিম" না</li>
+<li><strong>Open questions:</strong> কী এখনও ঝুলে আছে আর সেটা বের করার দায়িত্ব কার</li>
 </ul>
-<h2 id="অনশলন">অনুশীলন<a class="anchor" href="#অনশলন" title="Permanent link">#</a></h2>
+<p>ইমেইলটা শেষ করো এভাবে: "আমি কিছু ভুল লিখে থাকলে কালকের মধ্যে জানাবেন, নইলে এটাকেই সবার সম্মতি বলে ধরে নেব।" তখন চুপ থাকাটাই সম্মতি হিসেবে গণ্য হয়।</p>
+<p><strong>Decision log।</strong> পুরো engagement এর জন্য একটাই চলমান টেবিল (<a href="../../bn/templates/decision-log.html">templates/decision-log.md</a>)। Scope, মাপকাঠি, ডেটা, design বা তারিখে প্রভাব ফেলে এমন প্রতিটা সিদ্ধান্তের জন্য একটা সারি:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>তারিখ</th>
+<th>সিদ্ধান্ত</th>
+<th>কেন</th>
+<th>কে নিল</th>
+<th>যে বিকল্পগুলো বাদ গেল</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>সপ্তাহ 0</td>
+<td>Slice one হলো WISMO আর damaged item টিকেটের উত্তর draft করা</td>
+<td>সবচেয়ে বেশি স্কোর (90 এ 83), volume এর 52%</td>
+<td>Dana Whitfield (COO)</td>
+<td>Auto send, routing</td>
+</tr>
+<tr>
+<td>2</td>
+<td>সপ্তাহ 0</td>
+<td>Agent রা প্রতিটা draft review করে, কিছুই নিজে থেকে পাঠানো হয় না</td>
+<td>ভুল policy র লেখা কাস্টমারের কাছে পৌঁছে যাওয়াই সবচেয়ে বড় রিস্ক</td>
+<td>Dana Whitfield (COO), IT security lead এর অনুরোধে</td>
+<td>একটা confidence level এর ওপরে হলে auto send</td>
+</tr>
+<tr>
+<td>3</td>
+<td>সপ্তাহ 4</td>
+<td>Retrieval শুধু "current" policy space এ সীমিত</td>
+<td>একটা draft 48 ঘণ্টার বদলে পুরনো 24 ঘণ্টার damage window লিখে দিয়েছিল। Confluence এ policy র দুইটা ভার্সন</td>
+<td>Alex Rivera (FDE), Marcus Oyelaran (support lead) এর সাথে একমত হয়ে। Dana কে সেদিনই জানানো হয়</td>
+<td>পুরনো পেজ মুছে ফেলা (মোছার অধিকার আমাদের না)</td>
+</tr>
+</tbody>
+</table></div>
+<p>যেদিন ঘটে সেদিনই লগ করো। সাপ্তাহিক আপডেট থেকে এটার লিংক দাও। সপ্তাহ 5 এ কেউ যখন জিজ্ঞেস করবে "এটা নিজে থেকে পাঠায় না কেন?", তুমি সারি 2 টা paste করে দেবে, আর মিটিং এক মিনিটেই শেষ।</p>
+<h2 id="managing-stakeholders">Stakeholder সামলানো<a class="anchor" href="#managing-stakeholders" title="Permanent link">#</a></h2>
+<ul>
+<li>কে কী নিয়ে ভাবে সেটা জেনে রাখো। VP চায় সংখ্যাটা, ইঞ্জিনিয়ার চায় পরিষ্কার design, ইউজার চায় বাড়তি খাটুনি কমুক, security চায় কোনো চমক না থাকুক</li>
+<li>চমক কখনোই না। খারাপ খবর আগেভাগে দাও, সাথে একটা প্ল্যান</li>
+<li>প্রতি সপ্তাহে ছোট একটা নোট দিয়ে sponsor কে কাছে রাখো</li>
+<li>মানুষের মধ্যে মতের অমিল হলে সেটা সবার সামনে আনো, আর সিদ্ধান্তটা কে নেবে তার নাম ঠিক করিয়ে নাও</li>
+</ul>
+<p>কে কোন ভূমিকায় সেটা ম্যাপ করার পদ্ধতি আছে <a href="../../bn/guide/11-adoption-and-scale.html">মডিউল 11</a> এ।</p>
+<h2 id="saying-no-and-not-yet">না বলা (আর "এখনই না" বলা)<a class="anchor" href="#saying-no-and-not-yet" title="Permanent link">#</a></h2>
+<p>তোমার কাছে এমন সব জিনিস চাওয়া হবে যেগুলো pilot এর ক্ষতি করবে। বলো:</p>
+<blockquote>
+<p>"দারুণ আইডিয়া। এটা slice one এ নেই, কারণ এতে তারিখ পিছিয়ে যাবে আর আমরা পরিষ্কার মাপটা হারাব। আমি এটা phase 2 লিস্টে তুলে রেখেছি, [তারিখ] এ ফলাফল review করার সময় আমরা এটা দেখব।"</p>
+</blockquote>
+<p>তারপর সত্যিই লিস্টে তুলে রাখো। "এখনই না" যখন মেনে নেওয়া হয় না, তখন সেটা একটা change request হয়ে যায়: দেখো <a href="../../bn/guide/22-when-it-goes-wrong.html">মডিউল 22</a>।</p>
+<h2 id="demos">ডেমো<a class="anchor" href="#demos" title="Permanent link">#</a></h2>
+<ul>
+<li>ওদের ডেটা আর ওদের কাজ দিয়ে দেখাও, generic ডেমো না</li>
+<li>ব্যর্থ হওয়ার কেসটা দেখাও, আর সেটা কীভাবে সামলানো হয় সেটাও। এতে বিশ্বাসযোগ্যতা বাড়ে</li>
+<li>ছোট রাখো। ওরা যখন উৎসাহে ফুটছে তখন থামো, আর জিজ্ঞেস করো এটা ওরা কিসে ব্যবহার করত</li>
+</ul>
+<h3 id="a-demo-script-structure">ডেমো script এর একটা কাঠামো<a class="anchor" href="#a-demo-script-structure" title="Permanent link">#</a></h3>
+<p>ল্যাপটপ খোলার আগেই script টা লিখে ফেলো (<a href="../../bn/templates/demo-script.html">templates/demo-script.md</a>)। দশ মিনিট, ছয়টা অংশ:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>অংশ</th>
+<th>মিনিট</th>
+<th>কী হয়</th>
+<th>উদাহরণ লাইন</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. ওদের সমস্যা, ওদের ভাষায়</td>
+<td>1</td>
+<td>কষ্টটা আর সংখ্যাটা ওদেরই শুনিয়ে দাও</td>
+<td>"এখন একটা damaged item টিকেটে প্রায় 11 মিনিট লাগে, যার বেশিরভাগটা যায় তথ্য খুঁজতে।"</td>
+</tr>
+<tr>
+<td>2. আগের অবস্থা</td>
+<td>1</td>
+<td>এখনকার পদ্ধতিটা দেখাও, অল্প কথায়</td>
+<td>তিনটা tab খোলা: Zendesk, orders, Confluence</td>
+</tr>
+<tr>
+<td>3. পরের অবস্থা</td>
+<td>3</td>
+<td>একটা আসল কেস, শুরু থেকে শেষ, এদিক ওদিক না গিয়ে</td>
+<td>একটা আসল টিকেটে "Draft reply" তে ক্লিক। Order, tracking status আর cite করা policy সহ draft চলে আসে</td>
+</tr>
+<tr>
+<td>4. একটা ব্যর্থতা, ইচ্ছা করেই</td>
+<td>2</td>
+<td>নিশ্চিত না হলে বা ভুল হলে কী হয় দেখাও</td>
+<td>Order নম্বর ছাড়া একটা টিকেট: এটা বলে order টা খুঁজে পাচ্ছে না আর agent কে জিজ্ঞেস করে, আন্দাজে কিছু বলে না</td>
+</tr>
+<tr>
+<td>5. এটা কী করে না</td>
+<td>1</td>
+<td>সীমাগুলো, সোজাসুজি বলা</td>
+<td>"এটা কখনও কিছু পাঠায় না। Refund এটা সামলায় না। প্রতিটা draft একজন agent পড়েন।"</td>
+</tr>
+<tr>
+<td>6. চাওয়া</td>
+<td>2</td>
+<td>এরপর তোমার কী দরকার, তারপর একটা প্রশ্ন</td>
+<td>"আমরা ছয় সপ্তাহের জন্য 15 জন agent চাই। সংখ্যায় কী দেখলে আপনারা এটাকে সফল বলবেন?"</td>
+</tr>
+</tbody>
+</table></div>
+<p>ডেমোর আগে: ঠিক ওই কেসগুলো দিয়েই দুইবার চালিয়ে দেখো, নেটওয়ার্ক বসে গেলে কাজে লাগানোর জন্য একটা recording তৈরি রাখো, স্ক্রিনে বাকি সব বন্ধ করো, আর যে কেস সেদিন সকালে টেস্ট করোনি সেটা কখনও ডেমো করো না। Slice এ নেই এমন ফিচার দেখিও না। তুমি যা দেখাবে, ওরা সেটাই আশা করবে।</p>
+<h2 id="handling-tough-moments">কঠিন মুহূর্ত সামলানো<a class="anchor" href="#handling-tough-moments" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>"AI তো ভুল করল!"</strong> ধন্যবাদ দাও, উদাহরণটা নাও, eval set এ যোগ করো, পরের সপ্তাহে fix টা দেখাও</li>
+<li><strong>"এত সময় লাগছে কেন?"</strong> দেখাও কী আটকে রেখেছে, তুমি কী করছ, আর ওদের কাছ থেকে তোমার কী দরকার</li>
+<li><strong>"এটা কি সব কিছুই করে দিতে পারে না?"</strong> ফিরে যাও সেই সরু slice আর মাপা ফলাফলে</li>
+<li><strong>Summary ইমেইলের পরে নীরবতা।</strong> গুরুত্বপূর্ণ কোনো কিছুতে ধরে নিও না যে সবাই রাজি। পরের কলে sponsor কে সরাসরি জিজ্ঞেস করো আর উত্তরটা লগ করে রাখো</li>
+</ul>
+<h2 id="practice">হাতে কলমে<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
 <ol>
-<li>সত্যিকারের চাকরি করে এমন কোনো বন্ধুর সাথে একটা mock discovery call করুন। এক ঘণ্টার মধ্যে summary লিখে ফেলুন</li>
-<li>আপনার শেষ লম্বা status message টা পাঁচ লাইনে নতুন করে লিখুন</li>
-<li>আপনার কোনো একটা project এর 3 মিনিটের demo record করুন, একজন non technical manager কে মাথায় রেখে</li>
+<li>সত্যিকারের চাকরি করে এমন একজন বন্ধুর সাথে পাঁচ অংশের কাঠামো ধরে একটা mock discovery ইন্টারভিউ চালাও। এক ঘণ্টার মধ্যে summary লিখে তাকে পাঠাও। গুনে দেখো সে কয়টা জিনিস শুধরে দেয়।</li>
+<li>ওই বন্ধুকেই বলো, প্রতি সপ্তাহে করে এমন একটা কাজের একটা আসল কেস তোমাকে ধরে ধরে দেখাতে। Process map টা বানাও: ধাপ, কে, tool, মিনিট, কী গোলমাল হয়। চিহ্ন দাও কোন ধাপগুলো খোঁজাখুঁজি বা draft লেখা, আর কোনগুলো বিচার বিবেচনা।</li>
+<li>তোমার শেষ লম্বা status মেসেজটা পাঁচ লাইনে আবার লেখো।</li>
+<li>তোমার কোনো একটা প্রজেক্টের জন্য ছয় অংশের ডেমো script লেখো, ইচ্ছা করে যে ব্যর্থতাটা দেখাবে সেটাসহ। তারপর একজন non technical ম্যানেজারের জন্য 10 মিনিটের কম সময়ে ডেমোটা record করো।</li>
+<li>তোমার পরের আসল মিটিং এ তিন অংশের ফরম্যাটে নোট নাও আর দুই ঘণ্টার মধ্যে পাঠাও। ওই মিটিং এর প্রতিটা সিদ্ধান্ত দিয়ে একটা decision log শুরু করো।</li>
 </ol>
-<h2 id="কখন-বঝবন-শষ-হযছ">কখন বুঝবেন শেষ হয়েছে<a class="anchor" href="#কখন-বঝবন-শষ-হযছ" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<ol>
+<li>Discovery তে একজন team lead বলল "উত্তর দিতে মিনিট পাঁচেক লাগে।" পরে Zendesk এর ডেটায় দেখা গেল 11.4। কী হয়েছিল, আর পরেরবার তুমি আলাদা কী করবে?</li>
+<li>ইন্টারভিউ এ একজন ইউজার তোমাকে বলল, "হ্যাঁ, এই কাজে একটা AI assistant পেলে আমি অবশ্যই ব্যবহার করব।" এই কথাটাকে তুমি কতটা গুরুত্ব দেবে?</li>
+<li>Sponsor চায় ডেমোতে automatic sending দেখানো হোক, কারণ "এটা দেখতে বেশি জমকালো", যদিও ওটা scope এর বাইরে। তুমি কী করবে?</li>
+<li>একটা মিটিং এর দুই সপ্তাহ পরে champion বলল "refund বাদ দেওয়ার কথা তো আমরা কখনও মানিনি।" তোমার কাছে কোনো নোট নেই। এর দাম তোমাকে কীভাবে দিতে হবে, আর কোন অভ্যাস থাকলে এটা হতো না?</li>
+<li>তোমার process map বলছে সবচেয়ে লম্বা ধাপটা একজন সিনিয়র agent এর বিচার বিবেচনা। সবার আগে কি এই ধাপটাই automate করা উচিত?</li>
+</ol>
+<details>
+<summary>উত্তর দেখো</summary>
+<ol>
+<li>মানুষ যে অংশটা মনে থাকে (উত্তর টাইপ করা) সেটার আন্দাজ দেয়, আর খোঁজাখুঁজির কথা ভুলে যায়। পরেরবার জিজ্ঞেস করো "শেষ যেটা করেছেন সেটা একটু দেখাতে পারবেন?" আর ঘড়ি ধরে সময় মাপো। তারপর কোনোটাকেই বিশ্বাস করার আগে তোমার দেখা মোট সময়টা সিস্টেমের ডেটার সাথে মিলিয়ে নাও।</li>
+<li>খুব কম। "যদি এমন হতো" ধরনের প্রশ্নে মানুষ ভদ্রতা করে হ্যাঁ বলে দেয়। আসল হলো ওরা এখন কী করে: কাজটা কত ঘন ঘন আসে, তাড়াতাড়ি করার জন্য ওরা আগে কী কী চেষ্টা করেছে, আর একটা prototype চেখে দেখার জন্য তোমাকে এক ঘণ্টা সময় দেবে কি না।</li>
+<li>দেখিও না। তুমি যা ডেমো করো সেটাই প্রত্যাশা হয়ে দাঁড়ায়, আর তুমি সেই সবচেয়ে ঝুঁকির আচরণটাই দেখাতে যাচ্ছ যেটা বাদ দিতে তোমরা রাজি হয়েছিলে। এমন কিছু দেখানোর প্রস্তাব দাও যা সৎভাবেই মুগ্ধ করে: একটা আসল টিকেট, policy cite করে draft করা, আর ব্যর্থ হওয়ার কেসটা সামলানো।</li>
+<li>তর্কটা তুমি হারবে, আর সম্ভবত scope ও, কারণ এখন তোমার স্মৃতি বনাম ওদের স্মৃতি। সেদিনই পাঠানো নোট (decisions, actions আর open questions সহ), আর সাথে কে সিদ্ধান্ত নিল আর কেন লেখা একটা decision log থাকলে এটা এক মিনিটে খুঁজে দেখার ব্যাপার হয়ে যায়।</li>
+<li>সাধারণত না। বিচার বিবেচনার লম্বা ধাপগুলোতেই ভুলের দাম বেশি, আর ওখানে দায়িত্বটা একজন মানুষের হাতেই থাকা উচিত। ওটার আশেপাশের খোঁজাখুঁজি আর draft লেখার ধাপগুলো দিয়ে শুরু করো। সিদ্ধান্তটা কেড়ে না নিয়েও বিচার বিবেচনার ধাপে সাহায্য করা যায় (policy টা দেখিয়ে দাও, history টা দেখিয়ে দাও)।</li>
+</ol>
+</details>
+<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/13-customer-skills.html#759c6c1d" ><span>আপনি একটা discovery call করেছেন আর সেখান থেকে একটা scoped use case বের করেছেন</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/13-customer-skills.html#a8ae5e1c" ><span>Non technical কেউ আপনার demo দেখে নিজের মুখে বলতে পেরেছেন এটা কী করে আর এর সীমা কোথায়</li>
+<li>বেশিরভাগ AI pilot ফেল করে workflow বাছাই আর integrate করতে গিয়ে, model এর কারণে না। Workflow টা তুমি বাছো discovery আর process map এ। দেখো <a href="../../bn/real-world.html#2-most-ai-pilots-go-nowhere">সত্যি ঘটনা #2</a></li>
+<li>Air Canada র chatbot একজন কাস্টমারকে এমন কিছু বলেছিল যা আসল policy তে ছিল না, আর এয়ারলাইনকে টাকা গুনতে হয়েছিল। Discovery তে "আসল policy টা কোথায় থাকে, আর এর কি একাধিক ভার্সন আছে?" জিজ্ঞেস করলেই এটা আগেভাগে ধরা পড়ে। দেখো <a href="../../bn/real-world.html#6-air-canada-pays-for-its-chatbot">#6</a></li>
+<li>যে ডেমো bot যেকোনো কিছুতে "রাজি" হয়ে যায়, সেটা সবার সামনে মুখ থুবড়ে পড়ার অপেক্ষায় আছে। ইচ্ছা করে একটা ব্যর্থ কেস দেখানো, আর সেটা কীভাবে সামলানো হয় দেখানো, এটাই সৎ পথ। দেখো <a href="../../bn/real-world.html#8-a-1-chevy-tahoe">#8</a></li>
 </ul>
-      <nav class="prev-next"><a class="pn prev" href="../../bn/guide/17-completing-a-project.html"><small>আগের</small><span>17 · প্রজেক্ট শেষ করা</span></a><a class="pn next" href="../../bn/guide/02-engineering-foundations.html"><small>পরের</small><span>02 · ইঞ্জিনিয়ারিং ভিত্তি</span></a></nav>
+<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/13-customer-skills.html#f2464035" ><span>তুমি পাঁচ অংশের কাঠামো ধরে একটা discovery ইন্টারভিউ চালিয়েছ আর সেখান থেকে scope ঠিক করা একটা use case বের করেছ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/13-customer-skills.html#e5b056a5" ><span>তুমি একটা আসল কাজের ধাপে ধাপে process map বানিয়েছ, সময়সহ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/13-customer-skills.html#af875b88" ><span>তুমি সেদিনই এক পাতার discovery summary পাঠিয়েছ, আর ওরা সেটা শুধরে দিয়েছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/13-customer-skills.html#89e64b2d" ><span>Non technical একজন তোমার ডেমো দেখে নিজের মুখে বলতে পেরেছে এটা কী করে আর এর সীমা কোথায়</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/13-customer-skills.html#3b561623" ><span>একটা আসল প্রজেক্টে তুমি মিটিং নোট আর একটা decision log রাখছ</li>
+</ul>
+      <nav class="prev-next"><a class="pn prev" href="../../bn/guide/17-completing-a-project.html"><small>আগের</small><span>17 · প্রজেক্ট শেষ করা</span></a><a class="pn next" href="../../bn/guide/24-inside-your-own-company.html"><small>পরের</small><span>24 · নিজের কোম্পানির ভেতরে</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/bn/guide/13-customer-skills.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
         <span>MIT · FDE ফিল্ড গাইড</span>
@@ -171,14 +454,25 @@
     <div class="toc-title">এই পেজে</div>
     <div class="toc">
 <ul>
-<li><a href="#discovery">Discovery</a></li>
-<li><a href="#লখ">লেখা</a></li>
-<li><a href="#stakeholder-সমলন">Stakeholder সামলানো</a></li>
-<li><a href="#ন-বল-আর-এখনই-ন-বল">না বলা (আর "এখনই না" বলা)</a></li>
-<li><a href="#demo">Demo</a></li>
-<li><a href="#কঠন-মহরত-সমলন">কঠিন মুহূর্ত সামলানো</a></li>
-<li><a href="#অনশলন">অনুশীলন</a></li>
-<li><a href="#কখন-বঝবন-শষ-হযছ">কখন বুঝবেন শেষ হয়েছে</a></li>
+<li><a href="#discovery">Discovery</a><ul>
+<li><a href="#the-structure-of-a-discovery-interview">একটা discovery ইন্টারভিউ এর কাঠামো</a></li>
+<li><a href="#map-the-current-process-step-by-step">এখনকার process টা ধাপে ধাপে ম্যাপ করো</a></li>
+<li><a href="#the-discovery-summary">Discovery summary</a></li>
+</ul>
+</li>
+<li><a href="#writing">লেখালেখি</a></li>
+<li><a href="#meeting-notes-and-the-decision-log">মিটিং নোট আর decision log</a></li>
+<li><a href="#managing-stakeholders">Stakeholder সামলানো</a></li>
+<li><a href="#saying-no-and-not-yet">না বলা (আর "এখনই না" বলা)</a></li>
+<li><a href="#demos">ডেমো</a><ul>
+<li><a href="#a-demo-script-structure">ডেমো script এর একটা কাঠামো</a></li>
+</ul>
+</li>
+<li><a href="#handling-tough-moments">কঠিন মুহূর্ত সামলানো</a></li>
+<li><a href="#practice">হাতে কলমে</a></li>
+<li><a href="#check-yourself">নিজেকে যাচাই করো</a></li>
+<li><a href="#real-world">সত্যি ঘটনা থেকে</a></li>
+<li><a href="#youre-done-when">কখন বুঝবে শেষ</a></li>
 </ul>
 </div>
 

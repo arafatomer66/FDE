@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>17. FDE হিসেবে একটা project শেষ করা: role আর তার দায়িত্ব · FDE ফিল্ড গাইড</title>
-<meta name="description" content="এক পাতায় পুরো চাকরিটা। প্রথম engagement এর আগে যদি মাত্র একটা module পড়েন, এটাই পড়ুন।">
+<title>17. FDE হিসেবে একটা প্রজেক্ট শেষ করা: কাজটা কী, দায়িত্ব কী কী · FDE ফিল্ড গাইড</title>
+<meta name="description" content="এক পাতায় পুরো চাকরিটা এখানে, আর এই গাইডের মূল lifecycle ও এটাই: ছয়টা phase। অন্য মডিউলগুলো এর একেকটা অংশে গভীরে যায় (মডিউল 10 এ phase 1 থেকে 5 এর পেছনের…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
-<meta property="og:title" content="17. FDE হিসেবে একটা project শেষ করা: role আর তার দায়িত্ব">
-<meta property="og:description" content="এক পাতায় পুরো চাকরিটা। প্রথম engagement এর আগে যদি মাত্র একটা module পড়েন, এটাই পড়ুন।">
+<meta property="og:title" content="17. FDE হিসেবে একটা প্রজেক্ট শেষ করা: কাজটা কী, দায়িত্ব কী কী">
+<meta property="og:description" content="এক পাতায় পুরো চাকরিটা এখানে, আর এই গাইডের মূল lifecycle ও এটাই: ছয়টা phase। অন্য মডিউলগুলো এর একেকটা অংশে গভীরে যায় (মডিউল 10 এ phase 1 থেকে 5 এর পেছনের…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/guide/17-completing-a-project.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -54,6 +54,7 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link active" aria-current="page" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -73,16 +74,20 @@
 <a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
+<a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
 <a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../../bn/guide/25-remote-and-freelance-routes.html">25 · রিমোট আর ফ্রিল্যান্স পথ</a>
 <a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
 </div>
 <div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
 <a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
 <a class="nav-link" href="../../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/case-study/documents.html">কেস স্টাডির সব ডকুমেন্ট</a>
 <a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
 <a class="nav-link" href="../../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
 </div>
@@ -95,149 +100,245 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রোল</div>
-      <h1 id="17-fde-হসব-একট-project-শষ-কর-role-আর-তর-দযতব">17. FDE হিসেবে একটা project শেষ করা: role আর তার দায়িত্ব<a class="anchor" href="#17-fde-হসব-একট-project-শষ-কর-role-আর-তর-দযতব" title="Permanent link">#</a></h1>
-<p>এক পাতায় পুরো চাকরিটা। প্রথম engagement এর আগে যদি মাত্র একটা module পড়েন, এটাই পড়ুন।</p>
-<h2 id="আপনর-দযতব-ক">আপনার দায়িত্ব কী<a class="anchor" href="#আপনর-দযতব-ক" title="Permanent link">#</a></h2>
-<p>একজন FDE একটা জিনিসের জন্যই জবাবদিহি করেন: <strong>customer যেন product থেকে একটা মাপা result পায়, আর আপনাকে ছাড়াই সেটা চালিয়ে যেতে পারে।</strong> নিচের সবকিছু এই এক লক্ষ্যের জন্য।</p>
-<p>আপনার দায়িত্ব ছয়টা ভাগে পড়ে:</p>
+      <h1 id="17-completing-a-project-as-an-fde-the-role-and-its-responsibilities">17. FDE হিসেবে একটা প্রজেক্ট শেষ করা: কাজটা কী, দায়িত্ব কী কী<a class="anchor" href="#17-completing-a-project-as-an-fde-the-role-and-its-responsibilities" title="Permanent link">#</a></h1>
+<blockquote>
+<p><strong>সময়:</strong> প্রায় 2 ঘণ্টা · <strong>আগে পড়ো:</strong> মডিউল 00, 01, 10 · <strong>শেষে পারবে:</strong> একটা engagement কে ছয়টা phase এর ভেতর দিয়ে চালিয়ে নিতে, কে কোনটার জন্য accountable সেটা জানতে, আর কখন কাজটা সত্যিই শেষ সেটা বুঝতে</p>
+</blockquote>
+<p>এক পাতায় পুরো চাকরিটা এখানে, আর এই গাইডের মূল lifecycle ও এটাই: ছয়টা phase। অন্য মডিউলগুলো এর একেকটা অংশে গভীরে যায় (মডিউল 10 এ phase 1 থেকে 5 এর পেছনের পদ্ধতিটা পাঁচটা stage হিসেবে আছে)। প্রথম engagement এর আগে যদি মাত্র একটা মডিউল পড়ার সময় থাকে, এটাই পড়ো।</p>
+<h2 id="what-youre-responsible-for">তোমার দায়িত্ব কী কী<a class="anchor" href="#what-youre-responsible-for" title="Permanent link">#</a></h2>
+<p>একজন FDE একটা জিনিসের জন্যই accountable: <strong>কাস্টমার যেন product থেকে একটা মাপা ফল পায়, আর তোমাকে ছাড়াই সেটা চালিয়ে যেতে পারে।</strong> নিচের সবকিছু এই একটা কাজের জন্যই।</p>
+<p>তোমার দায়িত্ব ছয়টা জায়গায় ভাগ হয়:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>ক্ষেত্র</th>
-<th>আপনার নিজের</th>
-<th>আপনার নয় (তবে প্রভাব রাখতেই হবে)</th>
+<th>জায়গা</th>
+<th>তোমার দায়িত্ব</th>
+<th>তোমার না (কিন্তু প্রভাব খাটাতেই হবে)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Problem</strong></td>
-<td>যা চাওয়া হয়েছে তাকে একটা scoped, মাপা যায় এমন use case এ রূপ দেওয়া</td>
-<td>Customer এর business strategy</td>
+<td><strong>সমস্যা</strong></td>
+<td>কাস্টমার এর চাওয়াটাকে একটা scope করা, মাপা যায় এমন use case বানানো</td>
+<td>কাস্টমার এর ব্যবসার strategy</td>
 </tr>
 <tr>
-<td><strong>Plan</strong></td>
-<td>Pilot plan, baseline এর পদ্ধতি, success measure, timeline</td>
-<td>Contract আর pricing (account team)</td>
+<td><strong>প্ল্যান</strong></td>
+<td>pilot প্ল্যান, baseline এর পদ্ধতি, সাফল্যের মাপকাঠি, টাইমলাইন</td>
+<td>contract আর দাম (account টিম)</td>
 </tr>
 <tr>
 <td><strong>Build</strong></td>
-<td>তাদের environment এ চালু software: integration, prompt, tool, eval</td>
-<td>তাদের infrastructure আর security policy</td>
+<td>ওদের environment এ চালু সফটওয়্যার: integration, prompt, tool, eval</td>
+<td>ওদের infrastructure আর security policy</td>
 </tr>
 <tr>
 <td><strong>Adoption</strong></td>
-<td>First wave কে সত্যিই ব্যবহার করানো, তাদের সবচেয়ে বড় কষ্টটা দূর করা</td>
-<td>তাদের manager রা লোকজনকে সময় দিচ্ছেন কি না</td>
+<td>প্রথম wave কে সত্যি সত্যি ব্যবহার করানো, ওদের সবচেয়ে বড় কষ্টটা ঠিক করা</td>
+<td>ওদের ম্যানেজাররা লোকজনকে সময় দিচ্ছে কি না</td>
 </tr>
 <tr>
-<td><strong>Truth</strong></td>
+<td><strong>সত্যি কথা</strong></td>
 <td>সৎ সংখ্যা, খারাপ খবর আগেভাগে, পরিষ্কার সীমা</td>
-<td>সংখ্যাগুলো তাদের পছন্দ হলো কি না</td>
+<td>সংখ্যাগুলো ওদের পছন্দ হলো কি না</td>
 </tr>
 <tr>
 <td><strong>Handover</strong></td>
-<td>Docs, runbook, একজন trained owner, পরিচ্ছন্ন exit</td>
-<td>Owner হিসেবে তারা কাকে দেবে (তবে একজন থাকতেই হবে, এটা জোর দিয়ে বলুন)</td>
+<td>ডকুমেন্ট, runbook, ট্রেনিং পাওয়া একজন owner, পরিষ্কার বিদায়</td>
+<td>ওরা কাকে owner বানাবে (তবে একজন যেন থাকে, সেটায় জোর দাও)</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="project-ট-phase-ধর-ধর">Project টা, phase ধরে ধরে<a class="anchor" href="#project-ট-phase-ধর-ধর" title="Permanent link">#</a></h2>
-<h3 id="phase-1-discover-week-0-থক-1">Phase 1. Discover (week 0 থেকে 1)<a class="anchor" href="#phase-1-discover-week-0-থক-1" title="Permanent link">#</a></h3>
-<p><strong>লক্ষ্য:</strong> আসল সমস্যাটা বোঝা আর ঠিক slice টা বেছে নেওয়া।</p>
-<p>আপনার দায়িত্ব:</p>
+<h2 id="the-project-phase-by-phase">প্রজেক্টটা, phase ধরে ধরে<a class="anchor" href="#the-project-phase-by-phase" title="Permanent link">#</a></h2>
+<p>নিচের সপ্তাহের নম্বরগুলো একটা সাধারণ ছয় সপ্তাহের pilot ধরে বসানো। টেনে লম্বা করো বা ছোট করো, কিন্তু ক্রমটা আর "শেষ কখন" এর গেটগুলো ঠিক রাখো।</p>
+<h3 id="phase-1-discover-week-0-to-1">Phase 1. Discover (সপ্তাহ 0 থেকে 1)<a class="anchor" href="#phase-1-discover-week-0-to-1" title="Permanent link">#</a></h3>
+<p><strong>লক্ষ্য:</strong> আসল সমস্যাটা বোঝা আর ঠিক টুকরোটা বেছে নেওয়া।</p>
+<p>তোমার দায়িত্ব:</p>
 <ul>
-<li>Sales কী প্রতিশ্রুতি দিয়েছে পড়ুন। ফাঁক দেখলে সেদিনই জানান</li>
-<li>Sponsor, champion আর সত্যিকারের user দের সাথে discovery করুন (<a href="../../bn/templates/discovery-questions.html">question bank</a>)</li>
-<li>মানুষকে কাজটা করতে দেখুন আর সময় মাপুন</li>
-<li>সম্ভাব্য use case গুলো score করুন (<a href="../../bn/templates/use-case-scorecard.html">scorecard</a>)</li>
-<li>Access, data আর security review এখনই চেয়ে রাখুন</li>
+<li>sales কী কথা দিয়েছে পড়ে দেখো। ফাঁক পেলে সেদিনই জানাও</li>
+<li>kickoff চালাও (<a href="../../bn/templates/kickoff.html">agenda</a>, মডিউল 15) আর stakeholder দের ম্যাপ করো (<a href="../../bn/templates/stakeholder-map.html">টেমপ্লেট</a>, মডিউল 11)</li>
+<li>sponsor, champion আর আসল ইউজারদের সাথে discovery চালাও (<a href="../../bn/templates/discovery-questions.html">প্রশ্নের ভাণ্ডার</a>, <a href="../../bn/templates/discovery-summary.html">সারাংশ</a>)</li>
+<li>মানুষ কাজটা কীভাবে করে পাশে বসে দেখো, আর সময় মাপো। এখনকার process টা ধাপে ধাপে ম্যাপ করো (<a href="../../bn/templates/process-map.html">টেমপ্লেট</a>, মডিউল 13)</li>
+<li>সম্ভাব্য use case গুলোকে score দাও (<a href="../../bn/templates/use-case-scorecard.html">scorecard</a>)</li>
+<li>access আর ডেটা চেয়ে রাখো, আর security, legal আর procurement এর কাজ এখনই শুরু করে দাও (<a href="../../bn/guide/23-security-procurement-legal.html">মডিউল 23</a>)</li>
+<li>baseline এর পদ্ধতিতে একমত হও আর সপ্তাহ 0 তেই baseline নেওয়া শুরু করো</li>
 </ul>
-<p><strong>শেষ হয়েছে যখন:</strong> একটা use case বাছা হয়েছে, sponsor রাজি, access চাওয়া হয়েছে, security review শুরু হয়েছে।</p>
-<h3 id="phase-2-plan-week-1">Phase 2. Plan (week 1)<a class="anchor" href="#phase-2-plan-week-1" title="Permanent link">#</a></h3>
-<p><strong>লক্ষ্য:</strong> কেউ কিছু বানানোর আগেই ঠিক করে নেওয়া, success বলতে কী বোঝাবে।</p>
-<p>আপনার দায়িত্ব:</p>
+<p><strong>শেষ কখন:</strong> একটা use case বাছা হয়েছে, sponsor রাজি, access চাওয়া হয়েছে, security review শুরু হয়েছে, baseline নেওয়া চলছে।</p>
+<h3 id="phase-2-plan-week-1">Phase 2. Plan (সপ্তাহ 1)<a class="anchor" href="#phase-2-plan-week-1" title="Permanent link">#</a></h3>
+<p><strong>লক্ষ্য:</strong> কেউ কিছু বানানোর আগেই ঠিক করে নেওয়া সাফল্য মানে কী।</p>
+<p>তোমার দায়িত্ব:</p>
 <ul>
-<li>Baseline ধরে রাখুন (<a href="../../bn/templates/baseline-capture.html">template</a>)</li>
-<li>Pilot plan লিখুন: slice one, out of scope, target আর minimum সহ success measure, decision rule, first wave এর user রা (<a href="../../bn/templates/pilot-plan.html">template</a>)</li>
-<li>চারটা platform decision নিন আর কেন নিলেন লিখে রাখুন (module 05)</li>
-<li>Risk register খুলুন (<a href="../../bn/templates/risk-register.html">template</a>)</li>
+<li>baseline বন্ধ করে সাইন করিয়ে নাও (<a href="../../bn/templates/baseline-capture.html">টেমপ্লেট</a>)। নিচে "Baseline এর সময়" দেখো</li>
+<li>pilot প্ল্যান লেখো: slice one, scope এর বাইরে কী, target আর minimum সহ সাফল্যের মাপকাঠি, decision rule, প্রথম wave এর ইউজার (<a href="../../bn/templates/pilot-plan.html">টেমপ্লেট</a>)</li>
+<li>চারটা platform সিদ্ধান্ত নাও আর কেন নিলে লিখে রাখো (মডিউল 05)</li>
+<li>risk register খোলো (<a href="../../bn/templates/risk-register.html">টেমপ্লেট</a>)</li>
 </ul>
-<p><strong>শেষ হয়েছে যখন:</strong> sponsor pilot plan এ <strong>sign</strong> করেছেন, baseline এর পদ্ধতিতেও সবাই একমত।</p>
-<h3 id="phase-3-build-week-1-থক-3">Phase 3. Build (week 1 থেকে 3)<a class="anchor" href="#phase-3-build-week-1-থক-3" title="Permanent link">#</a></h3>
-<p><strong>লক্ষ্য:</strong> তাদের environment এ, তাদের data র ওপর একটা চালু slice।</p>
-<p>আপনার দায়িত্ব:</p>
+<p><strong>শেষ কখন:</strong> pilot প্ল্যানে sponsor <strong>সাইন করেছে</strong>, আর baseline এর পদ্ধতিতে সবাই একমত।</p>
+<h4 id="baseline-timing">Baseline এর সময়<a class="anchor" href="#baseline-timing" title="Permanent link">#</a></h4>
+<p>baseline নেওয়া সবসময় সপ্তাহ 0 তে শুরু হয়। কখন শেষ হবে, সেটা নির্ভর করে সংখ্যাটা কোথায় থাকে তার ওপর:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>পরিস্থিতি</th>
+<th>তুমি কী করবে</th>
+<th>baseline কখন তৈরি</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>সিস্টেম আগে থেকেই metric টা রেকর্ড করে (টিকেটের timestamp, QA score, volume)</td>
+<td>গত কয়েক সপ্তাহের history টেনে আনো। সময়টা স্বাভাবিক ছিল কি না দেখে নাও</td>
+<td>কয়েক দিনের মধ্যেই, তাই সপ্তাহ 1 এর শেষে সাইন হওয়া প্ল্যানেই এটা থাকতে পারে</td>
+</tr>
+<tr>
+<td>কেউ রেকর্ড করে না (হাতের কাজ, rework, ইউজারের খাটুনি)</td>
+<td>সপ্তাহ 0 থেকে শুরু করে দুই সপ্তাহ ধরে time study, self logging বা survey দিয়ে জোগাড় করো</td>
+<td>সপ্তাহ 2 এর শেষে। sponsor সপ্তাহ 1 এ প্ল্যানের সাথে <strong>পদ্ধতিটা</strong> সাইন করে, আর জোগাড় শেষ হলে <strong>সংখ্যাগুলো</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>একটা নিয়মেই দুটো পরিস্থিতি চলে: প্রথম wave এর হাতে tool যাওয়ার আগে baseline বন্ধ আর সাইন করা থাকবে। জোগাড়ের কাজ build এর পাশাপাশি চলে, তাই ক্যালেন্ডারে বাড়তি সময় লাগে না। Harbor Freight ছিল প্রথম পরিস্থিতি: Zendesk এর timestamp আর QA score থেকে Team B এর দুই সপ্তাহের history।</p>
+<h3 id="phase-3-build-weeks-1-to-3">Phase 3. Build (সপ্তাহ 1 থেকে 3)<a class="anchor" href="#phase-3-build-weeks-1-to-3" title="Permanent link">#</a></h3>
+<p><strong>লক্ষ্য:</strong> ওদের environment এ, ওদের ডেটার ওপর একটা চালু slice।</p>
+<p>তোমার দায়িত্ব:</p>
 <ul>
-<li>আগে end to end বানান (কাঁচা হলেও চলবে), তারপর ভালো করুন</li>
-<li>একজন domain expert কে সাথে নিয়ে আসল case থেকে eval set বানান (module 09)</li>
-<li>তাদের code review, তাদের CI, তাদের convention মেনে কাজ করুন</li>
-<li>তাদের engineer দের সাথে pair করুন, যাতে কাজ করতে করতেই knowledge transfer হয়ে যায়</li>
-<li>যেখানে ভুলের দাম টাকা, নিরাপত্তা বা সুনাম, সেখানে মানুষকে loop এ রাখুন</li>
+<li>আগে end to end বানাও (দেখতে বাজে হলেও চলবে), তারপর ভালো করো</li>
+<li>একজন domain expert কে সাথে নিয়ে আসল কেস থেকে eval set বানাও (মডিউল 09)</li>
+<li>ওদের code review, ওদের CI, ওদের নিয়মকানুন মেনে কাজ করো</li>
+<li>ওদের ইঞ্জিনিয়ারদের সাথে pair করো, যাতে কাজ করতে করতেই জ্ঞানটা ওদের কাছে চলে যায়</li>
+<li>যেখানে ভুলের দাম টাকা, নিরাপত্তা বা সুনাম, সেখানে মানুষকে loop এ রাখো</li>
 </ul>
-<p><strong>শেষ হয়েছে যখন:</strong> slice one তাদের environment এ চলছে, eval score নির্ধারিত মান ছুঁয়েছে, security pilot এর জন্য sign off দিয়েছে।</p>
-<h3 id="phase-4-pilot-চলন-week-2-থক-6">Phase 4. Pilot চালানো (week 2 থেকে 6)<a class="anchor" href="#phase-4-pilot-চলন-week-2-থক-6" title="Permanent link">#</a></h3>
-<p><strong>লক্ষ্য:</strong> সত্যিকারের user, সত্যিকারের কাজ, সত্যিকারের সংখ্যা।</p>
-<p>আপনার দায়িত্ব:</p>
+<p><strong>শেষ কখন:</strong> slice one ওদের environment এ চলছে, eval score মান ছুঁয়েছে, আর কাস্টমার এর security lead pilot এর জন্য সাইন অফ দিয়েছে।</p>
+<h3 id="phase-4-run-the-pilot-weeks-2-to-6">Phase 4. Run the pilot (সপ্তাহ 2 থেকে 6)<a class="anchor" href="#phase-4-run-the-pilot-weeks-2-to-6" title="Permanent link">#</a></h3>
+<p><strong>লক্ষ্য:</strong> আসল ইউজার, আসল কাজ, আসল সংখ্যা।</p>
+<p>তোমার দায়িত্ব:</p>
 <ul>
-<li>First wave কে নিজে হাতে ধরে onboard করুন (module 11)</li>
-<li>সাপ্তাহিক ছন্দটা চালান: মাপুন, user দের দেখুন, সবচেয়ে বড় সমস্যাটা ঠিক করুন, eval update করুন</li>
-<li>প্রতি শুক্রবার weekly update পাঠান (<a href="../../bn/templates/weekly-status.html">template</a>)</li>
-<li>Phase 2 list দিয়ে scope রক্ষা করুন</li>
-<li>খারাপ খবর sponsor কে সেদিনই জানান, সাথে একটা plan</li>
+<li>প্রথম wave কে হাতে ধরে onboard করো (মডিউল 11)</li>
+<li>সাপ্তাহিক ছন্দটা চালাও: মাপো, ইউজারদের দেখো, সবচেয়ে বড় সমস্যাটা ঠিক করো, eval আপডেট করো</li>
+<li>প্রতি শুক্রবার সাপ্তাহিক আপডেট পাঠাও (<a href="../../bn/templates/weekly-status.html">টেমপ্লেট</a>)</li>
+<li>phase 2 list দিয়ে scope আগলে রাখো</li>
+<li>খারাপ খবর sponsor কে সেদিনই জানাও, সাথে একটা প্ল্যান। কোনো মাপ minimum এর নিচে নামলে বা কোনো guardrail ভাঙলে <a href="../../bn/guide/22-when-it-goes-wrong.html">মডিউল 22</a> এর triage ব্যবহার করো</li>
 </ul>
-<p><strong>শেষ হয়েছে যখন:</strong> pilot এর মেয়াদ শেষ, আর ঠিক করা প্রতিটা measure এর পরিষ্কার data হাতে আছে।</p>
-<h3 id="phase-5-পরমণ-আর-সদধনত-শষ-সপতহ">Phase 5. প্রমাণ আর সিদ্ধান্ত (শেষ সপ্তাহ)<a class="anchor" href="#phase-5-পরমণ-আর-সদধনত-শষ-সপতহ" title="Permanent link">#</a></h3>
-<p><strong>লক্ষ্য:</strong> একটা পরিষ্কার সিদ্ধান্ত, শুরুতেই ঠিক করা measure গুলোর ভিত্তিতে।</p>
-<p>আপনার দায়িত্ব:</p>
+<p><strong>শেষ কখন:</strong> pilot এর সময় শেষ, আর ঠিক করা প্রতিটা মাপের পরিষ্কার ডেটা হাতে আছে।</p>
+<h3 id="phase-5-prove-and-decide-final-week">Phase 5. Prove and decide (শেষ সপ্তাহ)<a class="anchor" href="#phase-5-prove-and-decide-final-week" title="Permanent link">#</a></h3>
+<p><strong>লক্ষ্য:</strong> একটা পরিষ্কার সিদ্ধান্ত, আগে থেকে ঠিক করা মাপগুলোর ভিত্তিতে।</p>
+<p>তোমার দায়িত্ব:</p>
 <ul>
-<li>Baseline, target আর guardrail এর বিপরীতে result, কোনো রং চড়ানো ছাড়া</li>
-<li>User দের গল্প আর তাদের কথা (quote)</li>
-<li>Sensitivity সহ ROI (module 15)</li>
-<li>Recommendation: scale, adjust, নাকি stop</li>
-<li>পরের দুইটা workload, score সহ</li>
+<li>baseline, target আর guardrail এর বিপরীতে ফলাফল, কোনো রং চড়ানো ছাড়া</li>
+<li>ইউজারদের গল্প আর উক্তি</li>
+<li>sensitivity সহ ROI (মডিউল 15)</li>
+<li>সুপারিশ: scale, adjust, নাকি stop</li>
+<li>পরের দুটো workload, score সহ</li>
 </ul>
-<p><strong>শেষ হয়েছে যখন:</strong> sponsor সিদ্ধান্ত নিয়েছেন, লিখিতভাবে।</p>
-<h3 id="phase-6-handover-আর-exit">Phase 6. Handover আর exit<a class="anchor" href="#phase-6-handover-আর-exit" title="Permanent link">#</a></h3>
-<p><strong>লক্ষ্য:</strong> তারা আপনাকে ছাড়াই এটা চালায়।</p>
-<p>আপনার দায়িত্ব:</p>
+<p><strong>Exec readout।</strong> তিরিশ মিনিট, ঘরে থাকবে sponsor আর বাজেট যার হাতে সে, আর pre read যাবে দুই দিন আগে (<a href="../../bn/templates/exec-readout.html">টেমপ্লেট</a>)। উত্তরটা দিয়েই শুরু করো:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>অংশ</th>
+<th>মিনিট</th>
+<th>এতে কী থাকবে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>সুপারিশ</td>
+<td>2</td>
+<td>এক বাক্য: scale, adjust নাকি stop, আর এর পেছনের একটা সংখ্যা</td>
+</tr>
+<tr>
+<td>2</td>
+<td>আমরা কী মাপব বলে ঠিক করেছিলাম</td>
+<td>3</td>
+<td>সাইন করা মাপগুলো আর decision rule, যেভাবে সাইন হয়েছিল হুবহু সেভাবে</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ফলাফল</td>
+<td>5</td>
+<td>একটা টেবিল: প্রতিটা মাপের baseline, target, minimum, result। guardrail সহ</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ইউজাররা কী বলেছে</td>
+<td>3</td>
+<td>দুটো ছোট গল্প বা উক্তি, একটা ভালো আর একটা সমালোচনার</td>
+</tr>
+<tr>
+<td>5</td>
+<td>কী ভুল হয়েছিল আর আমরা কী শিখলাম</td>
+<td>3</td>
+<td>incident গুলো সোজাসুজি বলা, সাথে কী ঠিক করা হলো</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Business case</td>
+<td>4</td>
+<td>Value, খরচ, payback, আর সবচেয়ে খারাপ হিসাবটা (<a href="../../bn/guide/15-engagement-playbook.html">মডিউল 15</a>)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>scale করতে কী লাগবে</td>
+<td>5</td>
+<td>কে, কখন, খরচ, support model, রিস্ক, ওদের কাছ থেকে তোমার কী দরকার</td>
+</tr>
+<tr>
+<td>8</td>
+<td>সিদ্ধান্ত</td>
+<td>5</td>
+<td>সিদ্ধান্তটা চেয়ে নাও। উত্তরটা আর কে দিল, লিখে রাখো</td>
+</tr>
+</tbody>
+</table></div>
+<p>decision rule যেভাবে লেখা আছে সেভাবেই খাটাও। মিস হওয়া মাপকে কখনো নরম করে বোলো না, আর একটা ভালো headline এর আড়ালে ভাঙা guardrail লুকাতে দিও না। লিখিত সিদ্ধান্তটা সেদিনই সবাইকে পাঠিয়ে দাও।</p>
+<p><strong>শেষ কখন:</strong> sponsor সিদ্ধান্ত দিয়েছে, লিখিতভাবে।</p>
+<h3 id="phase-6-hand-over-and-exit">Phase 6. Hand over and exit<a class="anchor" href="#phase-6-hand-over-and-exit" title="Permanent link">#</a></h3>
+<p><strong>লক্ষ্য:</strong> ওরা তোমাকে ছাড়াই চালাবে।</p>
+<p>তোমার দায়িত্ব:</p>
 <ul>
-<li>নাম ঠিক করা owner এর সাথে বসে handoff doc ধাপে ধাপে দেখানো (<a href="../../bn/templates/handoff.html">template</a>)</li>
-<li>Owner একা একটা পরিবর্তন করবেন, আপনি শুধু দেখবেন</li>
-<li>বড় incident গুলোর জন্য runbook, eval চালানোর command লিখে রাখা</li>
-<li>Access কমানো বা সরিয়ে ফেলা</li>
-<li>নিজের কোম্পানির জন্য product feedback লিখে দেওয়া: কী ভেঙেছে, কী ছিল না, তাতে customer এর কী ক্ষতি হয়েছে</li>
-<li>ছোট একটা internal case study, যাতে পরের FDE আরও দ্রুত শুরু করতে পারেন</li>
+<li>নাম ধরে ঠিক করা owner এর সাথে বসে handoff ডকুমেন্টটা পুরোটা দেখানো (<a href="../../bn/templates/handoff.html">টেমপ্লেট</a>)</li>
+<li>owner একা একটা বদল করবে, তুমি শুধু দেখবে</li>
+<li>সবচেয়ে বেশি হওয়া incident গুলোর runbook, আর eval চালানোর command লিখে রাখা</li>
+<li>তুমি চলে যাওয়ার পরের support model ঠিক করা: কে কোনটার উত্তর দেবে, কত তাড়াতাড়ি (<a href="../../bn/templates/support-model.html">টেমপ্লেট</a>, মডিউল 11)</li>
+<li>access কমানো বা সরিয়ে ফেলা</li>
+<li>নিজের কোম্পানির জন্য product feedback লেখা: কী ভেঙেছিল, কী ছিল না, তাতে কাস্টমার এর কী খরচ হলো (<a href="../../bn/templates/product-feedback.html">টেমপ্লেট</a>)</li>
+<li>একটা ছোট internal কেস স্টাডি, যাতে পরের FDE আরো তাড়াতাড়ি শুরু করতে পারে (<a href="../../bn/templates/internal-case-study.html">টেমপ্লেট</a>, <a href="../../bn/guide/24-inside-your-own-company.html">মডিউল 24</a>)</li>
 </ul>
-<p><strong>শেষ হয়েছে যখন:</strong> owner handoff checklist এ sign করেছেন আর আপনার access বন্ধ হয়েছে।</p>
-<h2 id="raci-ক-ক-কর">RACI: কে কী করে<a class="anchor" href="#raci-ক-ক-কর" title="Permanent link">#</a></h2>
-<p>R = কাজটা করেন · A = জবাবদিহি করেন · C = পরামর্শ নেওয়া হয় · I = জানানো হয়</p>
+<p><strong>শেষ কখন:</strong> owner handoff checklist এ সাইন করেছে আর তোমার access বন্ধ।</p>
+<h2 id="raci-who-does-what">RACI: কে কী করে<a class="anchor" href="#raci-who-does-what" title="Permanent link">#</a></h2>
+<p>R = কাজটা করে · A = accountable (প্রতি সারিতে একজন) · C = যার মত নেওয়া হয় · I = যাকে জানানো হয়</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>কাজ</th>
 <th>FDE</th>
-<th>Customer sponsor</th>
-<th>Customer champion</th>
-<th>Customer tech owner</th>
-<th>Account team</th>
-<th>আপনার product team</th>
+<th>কাস্টমার sponsor</th>
+<th>কাস্টমার champion</th>
+<th>কাস্টমার tech owner</th>
+<th>কাস্টমার security, legal আর procurement</th>
+<th>Account টিম</th>
+<th>তোমার product টিম</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Use case বাছাই</td>
+<td>use case বাছা</td>
 <td>R</td>
 <td>A</td>
 <td>C</td>
 <td>C</td>
+<td>I</td>
 <td>C</td>
 <td>I</td>
 </tr>
 <tr>
-<td>Success measure</td>
+<td>সাফল্যের মাপকাঠি</td>
 <td>R</td>
 <td>A</td>
 <td>C</td>
 <td>C</td>
+<td>I</td>
 <td>I</td>
 <td>I</td>
 </tr>
@@ -249,37 +350,62 @@
 <td>C</td>
 <td>I</td>
 <td>I</td>
+<td>I</td>
 </tr>
 <tr>
 <td>Security review</td>
 <td>R</td>
 <td>I</td>
 <td>I</td>
-<td>A</td>
+<td>C</td>
+<td>A (security lead)</td>
 <td>C</td>
 <td>C</td>
 </tr>
 <tr>
-<td>Slice বানানো</td>
+<td>ডেটা access এর অনুমোদন</td>
+<td>R</td>
+<td>I</td>
+<td>C</td>
+<td>R</td>
+<td>A (security lead)</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Contract ডকুমেন্ট (NDA, MSA, SOW, DPA)</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+<td>R (legal আর procurement)</td>
+<td>A/R</td>
+<td>I</td>
+</tr>
+<tr>
+<td>slice বানানো</td>
 <td>A/R</td>
 <td>I</td>
 <td>C</td>
 <td>R</td>
 <td>I</td>
+<td>I</td>
 <td>C</td>
 </tr>
 <tr>
-<td>First wave onboarding</td>
+<td>প্রথম wave এর onboarding</td>
 <td>R</td>
 <td>I</td>
 <td>A</td>
 <td>I</td>
 <td>I</td>
 <td>I</td>
+<td>I</td>
 </tr>
 <tr>
-<td>Weekly update</td>
+<td>সাপ্তাহিক আপডেট</td>
 <td>A/R</td>
+<td>I</td>
 <td>I</td>
 <td>I</td>
 <td>I</td>
@@ -293,6 +419,7 @@
 <td>C</td>
 <td>C</td>
 <td>C</td>
+<td>C</td>
 <td>I</td>
 </tr>
 <tr>
@@ -303,6 +430,7 @@
 <td>A</td>
 <td>I</td>
 <td>I</td>
+<td>I</td>
 </tr>
 <tr>
 <td>Product feedback</td>
@@ -311,50 +439,80 @@
 <td>I</td>
 <td>I</td>
 <td>I</td>
+<td>I</td>
 <td>C</td>
 </tr>
 <tr>
-<td>Contract scope পরিবর্তন</td>
+<td>Contract এর scope বদল</td>
 <td>C</td>
 <td>C</td>
 <td>I</td>
 <td>I</td>
+<td>C</td>
 <td>A/R</td>
 <td>I</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="পর-project-এর-definition-of-done">পুরো project এর definition of done<a class="anchor" href="#পর-project-এর-definition-of-done" title="Permanent link">#</a></h2>
-<p>নিচের সবগুলো সত্যি হলে তবেই আপনি project টা শেষ করেছেন:</p>
-<ul>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#b65440e9" ><span>Build এর <strong>আগে</strong> ঠিক করা measure গুলোর বিপরীতে result report করা হয়েছে</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#610f503f" ><span>Sponsor লিখিতভাবে scale / adjust / stop সিদ্ধান্ত দিয়েছেন</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#46bb82b7" ><span>User রা সত্যিকারের কাজে এটা ব্যবহার করছে (অথবা পরিষ্কারভাবে stop এর সিদ্ধান্ত হয়েছে)</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#345eee8a" ><span>Customer এর একজন নাম ঠিক করা owner আপনাকে ছাড়াই এটা চালিয়েছেন আর বদলেছেন</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#a8500757" ><span>Code, prompt, eval আর runbook তাদের system এ আছে</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#692f8ee8" ><span>Phase 2 list আর পরের workload গুলো sponsor ও account team এর হাতে দেওয়া হয়েছে</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#aaa93c23" ><span>Product feedback আপনার কোম্পানিতে জমা দেওয়া হয়েছে</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#aa9fd1e9" ><span>আপনার access বন্ধ হয়েছে</li>
-</ul>
-<p>যে project "কাজ করে" কিন্তু কোনো মাপা result নেই, owner নেই বা সিদ্ধান্ত নেই, সেটা শেষ <strong>হয়নি</strong>।</p>
-<h2 id="য-fde-র-project-শষ-করন-তদর-10ট-অভযস">যে FDE রা project শেষ করেন, তাদের 10টা অভ্যাস<a class="anchor" href="#য-fde-র-project-শষ-করন-তদর-10ট-অভযস" title="Permanent link">#</a></h2>
+<p>তিনটা জিনিস খেয়াল করো। Security review এর জন্য accountable কাস্টমার এর security lead, তুমি না: উত্তর দেওয়ার খাটুনিটা তোমার, কিন্তু হ্যাঁ বা না ওদের। contract এর ডকুমেন্ট তুমি কখনো সাইন করো না, দরকষাকষিও করো না: ওটা account টিমের কাজ, কাস্টমার এর legal আর procurement এর লোকদের সাথে (<a href="../../bn/guide/23-security-procurement-legal.html">মডিউল 23</a>)। আর সিদ্ধান্তের জন্য accountable sponsor, তুমি না। তোমার কাজ হলো সিদ্ধান্তটা সহজ করে দেওয়া।</p>
+<h2 id="the-10-habits-of-fdes-who-finish-projects">যে FDE রা প্রজেক্ট শেষ করে, তাদের 10 টা অভ্যাস<a class="anchor" href="#the-10-habits-of-fdes-who-finish-projects" title="Permanent link">#</a></h2>
 <ol>
-<li>Build এর আগে success measure গুলো লিখে ফেলুন আর sign করিয়ে নিন</li>
-<li>প্রথম সপ্তাহেই চালু কিছু একটা দেখান</li>
-<li>প্রতি সপ্তাহে user দের পাশে বসুন</li>
-<li>সবচেয়ে বড় অভিযোগটা সেই সপ্তাহেই ঠিক করুন</li>
-<li>প্রতি শুক্রবার পাঁচ লাইনের একটা update পাঠান, কিছু না বদলালেও</li>
-<li>খারাপ খবর সেদিনই, সাথে একটা plan</li>
-<li>"slice one এ নেই" কথাটা ভদ্রভাবে আর বারবার বলুন</li>
-<li>দ্বিতীয়বার prompt বদলানোর আগেই eval বসিয়ে ফেলুন</li>
-<li>প্রথম দিন থেকেই তাদের engineer দের সাথে pair করুন</li>
-<li>প্রথম সপ্তাহ থেকেই নিজের exit এর plan করুন</li>
+<li>বানানোর আগে সাফল্যের মাপকাঠি লিখে ফেলো আর সাইন করিয়ে নাও</li>
+<li>প্রথম সপ্তাহেই চালু কিছু একটা দেখাও</li>
+<li>প্রতি সপ্তাহে ইউজারদের পাশে বসো</li>
+<li>সবচেয়ে বড় অভিযোগটা সেই সপ্তাহেই ঠিক করো</li>
+<li>প্রতি শুক্রবার পাঁচ লাইনের আপডেট পাঠাও, কিছু না বদলালেও</li>
+<li>খারাপ খবর সেদিনই, সাথে একটা প্ল্যান</li>
+<li>"slice one এ না" কথাটা নরম করে, আর বারবার বলো</li>
+<li>prompt দ্বিতীয়বার বদলানোর আগেই eval বসিয়ে ফেলো</li>
+<li>প্রথম দিন থেকেই ওদের ইঞ্জিনিয়ারদের সাথে pair করো</li>
+<li>প্রথম সপ্তাহ থেকেই নিজের বিদায়ের প্ল্যান করো</li>
 </ol>
-<h2 id="বসতব-দনয-থক">বাস্তব দুনিয়া থেকে<a class="anchor" href="#বসতব-দনয-থক" title="Permanent link">#</a></h2>
+<h2 id="practice">হাতে কলমে<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<ol>
+<li>Harbor Freight এর <a href="../../bn/case-study/index.html">কেস স্টাডি</a> নাও, আর ছয়টা phase এর প্রতিটা কোথায় শুরু আর কোথায় শেষ, দাগ দাও। প্রতিটা phase এর জন্য লেখো "শেষ কখন" এর কোন প্রমাণটা তুমি দেখতে চাইতে।</li>
+<li>তোমার চেনা একটা প্রজেক্টের RACI ভরো, আসল নাম বা role দিয়ে। যে সারিতে কেউ accountable না, বা যেখানে এমন কিছুর জন্য নিজেকে accountable বসিয়েছ যেটার সিদ্ধান্ত শুধু কাস্টমারই নিতে পারে, সেগুলোতে গোল দাগ দাও।</li>
+<li>ওপরের আট অংশের কাঠামো আর কেস স্টাডির ফলাফলের টেবিল ধরে Harbor Freight এর জন্য এক পাতার exec readout লেখো। সুপারিশটা এক বাক্যে রাখো।</li>
+<li>তুমি যে কাজের pilot করছ, কাস্টমার এর কাছে তার কোনো সিস্টেম ডেটা নেই। সপ্তাহ 0 থেকে সপ্তাহ 2 এর টাইমলাইন আঁকো, যেখানে baseline জোগাড়, security review, access আর build পাশাপাশি চলছে।</li>
+</ol>
+<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<ol>
+<li>pilot এর সংখ্যা দারুণ, কিন্তু কাস্টমার কোনো technical owner ঠিক করেনি। sponsor বলছে "আপাতত তুমিই আমাদের হয়ে চালিয়ে যাও।" প্রজেক্ট কি শেষ? তুমি কী করবে?</li>
+<li>Security review দুই সপ্তাহ ধরে আটকে আছে। তোমার sponsor বলল "যেভাবে হোক অনুমোদনটা করিয়ে আনো।" accountable কে, আর তুমি আসলে কী করতে পারো?</li>
+<li>মূল metric টা এমন একটা হাতের কাজের ওপর নির্ভর করে যেটা কেউ রেকর্ড করে না। প্ল্যান দিতে হবে সপ্তাহ 1 এর শেষে। তখন কী সাইন হবে, আর পরে কী?</li>
+<li>readout এ sponsor সপ্তাহ 4 এর ভুল policy ড্রাফটের slide টা বাদ দিতে চায়। তুমি কী বলবে?</li>
+<li>champion এমন একটা নতুন ফিচার চাইল যেটা SOW তে নেই, আর আইডিয়াটা ভালো। সিদ্ধান্ত কে নেবে?</li>
+</ol>
+<details>
+<summary>উত্তর দেখো</summary>
+<ol>
+<li>না। owner নেই মানে handover নেই, আর "চালিয়ে যাও" মানে তুমি স্থায়ী একটা dependency হয়ে গেলে। কী লাগবে বলো (নাম ধরে একজন ইঞ্জিনিয়ার, কয়েক ঘণ্টার pairing), একটা তারিখ বসাও, আর এটাকে scale সিদ্ধান্তের একটা রিস্ক হিসেবে তোলো। তোমার কোম্পানি যদি managed service বিক্রি করে, সেটা account টিমের একটা ব্যবসায়িক আলাপ, কোনো উপকার করে দেওয়া না।</li>
+<li>accountable কাস্টমার এর security lead। তোমার দায়িত্ব কাজটা ওদের জন্য সহজ করা: questionnaire এর উত্তর তাড়াতাড়ি দাও, data flow আর one pager পাঠাও, একটা কলের প্রস্তাব দাও, আর জিজ্ঞেস করো ঠিক কোন জিনিসটা আটকে রেখেছে। sponsor কে বলো security lead এর সাথে priority টা ঠিক করে দিতে। security কে পাশ কাটিয়ে তুমি কখনো যাবে না।</li>
+<li>সপ্তাহ 1 এর শেষে sponsor প্ল্যানটা সাইন করে, সাথে baseline এর <strong>পদ্ধতি</strong> আর মাপগুলো। baseline এর <strong>সংখ্যাগুলো</strong> সাইন হয় দুই সপ্তাহের জোগাড় শেষ হলে, প্রথম wave এর হাতে tool যাওয়ার আগে।</li>
+<li>রেখে দাও। ঘটনাটা sponsor কে সেদিনই জানানো হয়েছিল, রিভিউতে একজন agent ধরে ফেলেছিল, আর এর ঠিক করাটা eval set এ ঢুকে গেছে। যে readout এ কোনো ব্যর্থতা নেই সেটা কম বিশ্বাসযোগ্য লাগে, আর যারা scale এর সিদ্ধান্ত নিচ্ছে তাদের জানা দরকার guardrail গুলো কী কী ধরেছে।</li>
+<li>তুমি না, আর champion একাও না। এটা phase 2 list এ যাবে। ওরা এখনই চাইলে সেটা একটা change request: তারিখ আর মাপগুলোর ওপর কী প্রভাব পড়বে তুমি হিসাব করে দেবে, priority ঠিক করবে sponsor, আর contract এ কোনো বদল লাগলে সেটা account টিমের কাজ (<a href="../../bn/guide/22-when-it-goes-wrong.html">মডিউল 22</a>)।</li>
+</ol>
+</details>
+<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
 <ul>
-<li>FDE role টা Palantir এ ঠিক এই ভাগাভাগি ঘিরেই তৈরি হয়েছিল: engineer রা একজন customer এর জন্য বানান, আর তাদের জুটি হন এমন মানুষ যারা adoption এর দায়িত্ব নেন। দেখুন <a href="../../bn/real-world.html#1-palantir-invents-the-role">Real world lessons #1</a></li>
-<li>Document আর সংখ্যাসহ এই lifecycle এর একটা পুরো উদাহরণ: <a href="../../bn/case-study/index.html">worked case study</a></li>
+<li>FDE role টা Palantir এ ঠিক এই ভাগাভাগি ঘিরেই তৈরি হয়েছিল: একদল ইঞ্জিনিয়ার যারা একটা কাস্টমার এর জন্য বানায়, আর তাদের জোড়ায় এমন লোক যাদের দায়িত্ব adoption। দেখো <a href="../../bn/real-world.html#1-palantir-invents-the-role">Real world lessons #1</a></li>
+<li>MIT NANDA এর 2025 সালের গবেষণায় বেশিরভাগ integrated AI pilot এ ব্যবসায় মাপার মতো কোনো প্রভাব দেখা যায়নি, আর লেখকরা দোষ দিয়েছেন integration আর workflow কে, model এর মানকে না। এই lifecycle এর গেটগুলো (আগে ঠিক করা মাপ, আসল ইউজার, নাম ধরে একজন owner) ঠিক সেই জায়গাতেই তাক করা। দেখো <a href="../../bn/real-world.html#2-most-ai-pilots-go-nowhere">#2</a></li>
+<li>McDonald's আসল রেস্টুরেন্টে চালিয়ে দেখার পর, ঘোষণা করা একটা তারিখে IBM এর সাথে তাদের AI drive thru টেস্ট শেষ করে দিয়েছে। Phase 5 শেষ হয় একটা লিখিত সিদ্ধান্তে, আর "stop" ও একটা ঠিকঠাক সিদ্ধান্ত। দেখো <a href="../../bn/real-world.html#10-mcdonalds-ends-its-ai-drive-thru-test">#10</a></li>
+<li>ডকুমেন্ট আর সংখ্যা সহ এই lifecycle এর একটা পুরো চক্কর: <a href="../../bn/case-study/index.html">হাতে করা কেস স্টাডি</a>, আর প্রতিটা ডকুমেন্ট ভরা অবস্থায় আছে <a href="../../bn/case-study/documents.html">কেস স্টাডির ডকুমেন্ট</a> এ</li>
 </ul>
+<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<p>পুরো প্রজেক্টের definition of done এটাই। নিচের সবগুলো সত্যি হলে তবেই তুমি কাজ শেষ করেছ:</p>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#2e1096a7" ><span>build এর <strong>আগে</strong> ঠিক করা মাপগুলোর বিপরীতে ফলাফল রিপোর্ট করা হয়েছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#b7f791fa" ><span>sponsor লিখিতভাবে scale / adjust / stop সিদ্ধান্ত দিয়েছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#20edd8cb" ><span>ইউজাররা আসল কাজে এটা ব্যবহার করছে (অথবা পরিষ্কারভাবে stop এর সিদ্ধান্ত হয়েছে)</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#8a938076" ><span>কাস্টমার এর নাম ধরে ঠিক করা একজন owner তোমাকে ছাড়াই এটা চালিয়েছে আর বদলেছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#6389d8fb" ><span>কোড, prompt, eval আর runbook ওদের সিস্টেমে আছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#d5864c7c" ><span>phase 2 list আর পরের workload গুলো sponsor আর account টিমকে বুঝিয়ে দেওয়া হয়েছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#cf0424f2" ><span>product feedback নিজের কোম্পানিতে জমা দেওয়া হয়েছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#6be530d2" ><span>তোমার access বন্ধ</li>
+</ul>
+<p>যে প্রজেক্ট "চলে" কিন্তু যার মাপা ফল নেই, owner নেই, বা সিদ্ধান্ত নেই, সেটা শেষ <strong>হয়নি</strong>।</p>
       <nav class="prev-next"><a class="pn prev" href="../../bn/guide/01-mindset.html"><small>আগের</small><span>01 · মাইন্ডসেট</span></a><a class="pn next" href="../../bn/guide/13-customer-skills.html"><small>পরের</small><span>13 · কাস্টমার স্কিল</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/bn/guide/17-completing-a-project.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
@@ -366,20 +524,22 @@
     <div class="toc-title">এই পেজে</div>
     <div class="toc">
 <ul>
-<li><a href="#আপনর-দযতব-ক">আপনার দায়িত্ব কী</a></li>
-<li><a href="#project-ট-phase-ধর-ধর">Project টা, phase ধরে ধরে</a><ul>
-<li><a href="#phase-1-discover-week-0-থক-1">Phase 1. Discover (week 0 থেকে 1)</a></li>
-<li><a href="#phase-2-plan-week-1">Phase 2. Plan (week 1)</a></li>
-<li><a href="#phase-3-build-week-1-থক-3">Phase 3. Build (week 1 থেকে 3)</a></li>
-<li><a href="#phase-4-pilot-চলন-week-2-থক-6">Phase 4. Pilot চালানো (week 2 থেকে 6)</a></li>
-<li><a href="#phase-5-পরমণ-আর-সদধনত-শষ-সপতহ">Phase 5. প্রমাণ আর সিদ্ধান্ত (শেষ সপ্তাহ)</a></li>
-<li><a href="#phase-6-handover-আর-exit">Phase 6. Handover আর exit</a></li>
+<li><a href="#what-youre-responsible-for">তোমার দায়িত্ব কী কী</a></li>
+<li><a href="#the-project-phase-by-phase">প্রজেক্টটা, phase ধরে ধরে</a><ul>
+<li><a href="#phase-1-discover-week-0-to-1">Phase 1. Discover (সপ্তাহ 0 থেকে 1)</a></li>
+<li><a href="#phase-2-plan-week-1">Phase 2. Plan (সপ্তাহ 1)</a></li>
+<li><a href="#phase-3-build-weeks-1-to-3">Phase 3. Build (সপ্তাহ 1 থেকে 3)</a></li>
+<li><a href="#phase-4-run-the-pilot-weeks-2-to-6">Phase 4. Run the pilot (সপ্তাহ 2 থেকে 6)</a></li>
+<li><a href="#phase-5-prove-and-decide-final-week">Phase 5. Prove and decide (শেষ সপ্তাহ)</a></li>
+<li><a href="#phase-6-hand-over-and-exit">Phase 6. Hand over and exit</a></li>
 </ul>
 </li>
-<li><a href="#raci-ক-ক-কর">RACI: কে কী করে</a></li>
-<li><a href="#পর-project-এর-definition-of-done">পুরো project এর definition of done</a></li>
-<li><a href="#য-fde-র-project-শষ-করন-তদর-10ট-অভযস">যে FDE রা project শেষ করেন, তাদের 10টা অভ্যাস</a></li>
-<li><a href="#বসতব-দনয-থক">বাস্তব দুনিয়া থেকে</a></li>
+<li><a href="#raci-who-does-what">RACI: কে কী করে</a></li>
+<li><a href="#the-10-habits-of-fdes-who-finish-projects">যে FDE রা প্রজেক্ট শেষ করে, তাদের 10 টা অভ্যাস</a></li>
+<li><a href="#practice">হাতে কলমে</a></li>
+<li><a href="#check-yourself">নিজেকে যাচাই করো</a></li>
+<li><a href="#real-world">সত্যি ঘটনা থেকে</a></li>
+<li><a href="#youre-done-when">কখন বুঝবে শেষ</a></li>
 </ul>
 </div>
 

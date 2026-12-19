@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22. যখন সব উল্টাপাল্টা হয়ে যায় · FDE ফিল্ড গাইড</title>
+<meta name="description" content="বাকি সব মডিউলে এমন pilot এর কথা আছে যেটা মোটামুটি ঠিকঠাক চলে। এই মডিউলটা সেই সপ্তাহের জন্য, যেদিন চলে না। প্রায় সব engagement এ এমন একটা সপ্তাহ আসে। আর পরে…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE ফিল্ড গাইড">
+<meta property="og:title" content="22. যখন সব উল্টাপাল্টা হয়ে যায়">
+<meta property="og:description" content="বাকি সব মডিউলে এমন pilot এর কথা আছে যেটা মোটামুটি ঠিকঠাক চলে। এই মডিউলটা সেই সপ্তাহের জন্য, যেদিন চলে না। প্রায় সব engagement এ এমন একটা সপ্তাহ আসে। আর পরে…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/guide/22-when-it-goes-wrong.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/bn/guide/22-when-it-goes-wrong.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/guide/22-when-it-goes-wrong.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/guide/22-when-it-goes-wrong.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/guide/22-when-it-goes-wrong.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../../guide/22-when-it-goes-wrong.html" lang="en" hreflang="en">English</a>
+    <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
+<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
+<a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
+</div>
+<div class="nav-section"><div class="nav-title">রোল</div>
+<a class="nav-link" href="../../bn/guide/00-what-is-an-fde.html">00 · FDE কী</a>
+<a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
+<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
+<a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
+</div>
+<div class="nav-section"><div class="nav-title">বিল্ড</div>
+<a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
+<a class="nav-link" href="../../bn/guide/03-ai-capabilities-and-limits.html">03 · AI কী পারে, কী পারে না</a>
+<a class="nav-link" href="../../bn/guide/04-building-with-llm-apis.html">04 · LLM API দিয়ে বিল্ড</a>
+<a class="nav-link" href="../../bn/guide/05-platform-decisions.html">05 · প্ল্যাটফর্ম সিদ্ধান্ত</a>
+<a class="nav-link" href="../../bn/guide/06-coding-agents-in-customer-repos.html">06 · Coding agent</a>
+<a class="nav-link" href="../../bn/guide/07-connecting-customer-systems.html">07 · কাস্টমারের সিস্টেম</a>
+<a class="nav-link" href="../../bn/guide/08-packaging-reuse.html">08 · প্যাকেজিং</a>
+<a class="nav-link" href="../../bn/guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
+<a class="nav-link" href="../../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
+<a class="nav-link" href="../../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">ডেলিভারি</div>
+<a class="nav-link" href="../../bn/guide/10-delivery-methodology.html">10 · ডেলিভারি পদ্ধতি</a>
+<a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
+<a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link active" aria-current="page" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
+<a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
+</div>
+<div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
+<a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../../bn/guide/25-remote-and-freelance-routes.html">25 · রিমোট আর ফ্রিল্যান্স পথ</a>
+<a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
+</div>
+<div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
+<a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
+<a class="nav-link" href="../../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/case-study/documents.html">কেস স্টাডির সব ডকুমেন্ট</a>
+<a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
+<a class="nav-link" href="../../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
+</div>
+<div class="nav-section"><div class="nav-title">রেফারেন্স</div>
+<a class="nav-link" href="../../bn/templates/index.html">টেমপ্লেট</a>
+<a class="nav-link" href="../../bn/resources.html">রিসোর্স</a>
+<a class="nav-link" href="../../bn/glossary.html">শব্দকোষ</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article" tabindex="-1">
+      <div class="eyebrow">ডেলিভারি</div>
+      <h1 id="22-when-it-goes-wrong">22. যখন সব উল্টাপাল্টা হয়ে যায়<a class="anchor" href="#22-when-it-goes-wrong" title="Permanent link">#</a></h1>
+<blockquote>
+<p><strong>সময়:</strong> প্রায় 3 ঘণ্টা · <strong>আগে পড়ো:</strong> মডিউল 10, 13, 17 · <strong>শেষে পারবে:</strong> ঝামেলায় পড়া pilot কে triage করতে, ঠিকভাবে escalate করতে, খারাপ খবর দিতে, change request সামলাতে, statement of work পড়তে, আর দরকার হলে "এটা বন্ধ করা উচিত" বলতে</p>
+</blockquote>
+<p>বাকি সব মডিউলে এমন pilot এর কথা আছে যেটা মোটামুটি ঠিকঠাক চলে। এই মডিউলটা সেই সপ্তাহের জন্য, যেদিন চলে না। প্রায় সব engagement এ এমন একটা সপ্তাহ আসে। আর পরে মানুষ মনে রাখে, তুমি সেটা কীভাবে সামলেছিলে।</p>
+<h2 id="what-red-looks-like">"লাল" দেখতে কেমন<a class="anchor" href="#what-red-looks-like" title="Permanent link">#</a></h2>
+<p>Pilot লাল মানে হলো, কিছু একটা না বদলালে ঠিক করা ফলাফলটা আর পাওয়া যাবে না। সাধারণত পাঁচ রকম চেহারায় আসে।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>লাল সংকেত</th>
+<th>কীভাবে টের পাবে</th>
+<th>আসল কারণ সাধারণত যা হয়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Primary metric minimum এর নিচে</strong></td>
+<td>সাপ্তাহিক নম্বর, পরপর দুই সপ্তাহ</td>
+<td>Slice বেশি বড়, যথেষ্ট কাজে tool টা ব্যবহারই হচ্ছে না, যা সময় বাঁচছে তা review তে চলে যাচ্ছে, baseline টা তুলনা করার মতো ছিল না</td>
+</tr>
+<tr>
+<td><strong>একটা guardrail ভেঙেছে</strong></td>
+<td>QA স্কোর, ভুলের রিপোর্ট, কোনো incident</td>
+<td>পুরনো বা পরস্পরবিরোধী সোর্স ডেটা, eval এ কেস বাদ পড়েছে, ইউজাররা draft না পড়েই ভরসা করছে</td>
+</tr>
+<tr>
+<td><strong>ইউজাররা নিচ্ছে না</strong></td>
+<td>ব্যবহারের ডেটা, ফাঁকা feedback চ্যানেল, মানুষ "ভুলে যাচ্ছে"</td>
+<td>Output এডিট করার মতো ভালো না, বাড়তি ক্লিক, ম্যানেজাররা সময় দেয়নি, চাকরি নিয়ে ভয়</td>
+</tr>
+<tr>
+<td><strong>Sponsor সরে গেছে</strong></td>
+<td>কল মিস, উত্তর নেই, হঠাৎ একজন প্রতিনিধি হাজির</td>
+<td>অগ্রাধিকার বদলেছে, reorg হয়েছে, অন্যের মুখে খারাপ কিছু শুনেছে, তোমার আপডেটগুলো আর কাজে লাগছিল না</td>
+</tr>
+<tr>
+<td><strong>ডেটা access আটকে আছে</strong></td>
+<td>একটা তারিখ দুইবার পিছিয়েছে</td>
+<td>ওদের দিকে কোনো owner নেই, security এর প্রশ্নের উত্তর দেওয়া হয়নি, অনুরোধটাই অস্পষ্ট ছিল</td>
+</tr>
+</tbody>
+</table></div>
+<p>এক সপ্তাহ খারাপ গেলে হলুদ। একই মাপে পরপর দুই সপ্তাহ, অথবা যেকোনো guardrail ভাঙলে, লাল। রংটা মুখে বলো। সবচেয়ে খারাপ pilot সেগুলোই, যেগুলো readout এর আগ পর্যন্ত প্রতিটা আপডেটে "মোটামুটি ঠিক পথেই আছে" ছিল।</p>
+<h2 id="triage-in-one-sitting">এক বসায় triage<a class="anchor" href="#triage-in-one-sitting" title="Permanent link">#</a></h2>
+<p>কিছু লাল হলে এই পাঁচটা ধাপ সেদিনই করো, কিছু ঠিক করতে বসার আগেই।</p>
+<ol>
+<li><strong>আটকাও।</strong> Guardrail ভাঙলে আগে ক্ষতি থামাও। যে কেসে সমস্যা সেখানে ফিচারটা বন্ধ করো, শেষ পরিবর্তনটা roll back করো, অথবা একটা review ধাপ বসাও। কম করলে সমস্যা নেই। ক্ষতি করলে আছে</li>
+<li><strong>তথ্য জোগাড় করো।</strong> ঠিক কী হয়েছে, কবে থেকে, কয়টা কেস, কোন ইউজার। উদাহরণগুলো বের করো। যা জানো আর যা আন্দাজ করছ, আলাদা রাখো</li>
+<li><strong>ক্যাটাগরি খুঁজে বের করো।</strong> চারটার একটা হবে: <strong>product</strong> (model বা tool এটা পারে না), <strong>ডেটা</strong> (ভুল, পুরনো, নেই, access নেই), <strong>মানুষ</strong> (ব্যবহার করছে না, সময় নেই, sponsor নেই), অথবা <strong>প্ল্যান</strong> (ভুল slice, ভুল মাপ, ভুল baseline)। সমাধান পুরোপুরি নির্ভর করে কোনটা তার ওপর</li>
+<li><strong>অপশন ঠিক করো।</strong> সবসময় তিনটা: ঠিক করে চালিয়ে যাওয়া, slice ছোট করা, অথবা বন্ধ করা। প্রতিটার খরচ আর তারিখ লেখো</li>
+<li><strong>মানুষকে জানাও।</strong> Sponsor আর তোমার নিজের lead কে, সেদিনই, তথ্য আর অপশনসহ। তারপর risk register আর decision log এ তুলে রাখো</li>
+</ol>
+<h3 id="triage-by-signal">সংকেত ধরে triage<a class="anchor" href="#triage-by-signal" title="Permanent link">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>সংকেত</th>
+<th>প্রথম প্রশ্ন</th>
+<th>সাধারণ সমাধান</th>
+<th>কখন আর ঠিক করা যায় না</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Metric minimum এর নিচে</td>
+<td>যেসব কাজে tool লাগানো হয়েছে সেখানেই কম, নাকি ব্যবহারই কম?</td>
+<td>ব্যবহার কম: adoption এর সমস্যা ধরে এগোও। সাশ্রয় কম: যে ধরনের কাজে এটা চলে শুধু সেগুলোতে নামিয়ে আনো</td>
+<td>তুমি যে কারণ ধরে নিয়েছিলে, কাজটা সে কারণে কখনোই ধীর ছিল না</td>
+</tr>
+<tr>
+<td>Guardrail ভেঙেছে</td>
+<td>কারণ একটাই, নাকি এটা একটা প্যাটার্ন?</td>
+<td>আটকাও, কারণটা ঠিক করো, eval এ কেস যোগ করো, review কড়া করো</td>
+<td>ভুল ঘন ঘন হয়, আর মানুষ সময়মতো ধরতে পারে না</td>
+</tr>
+<tr>
+<td>ইউজাররা নিচ্ছে না</td>
+<td>যারা ব্যবহার করে না, পাশে বসলে তারা কী বলে?</td>
+<td>সবচেয়ে বড় অভিযোগটা ঠিক করো, ক্লিক কমাও, ম্যানেজারদের দিয়ে সময় বের করাও (<a href="../../bn/guide/11-adoption-and-scale.html">মডিউল 11</a> এ ADKAR দেখো)</td>
+<td>তুমি যে সমস্যার সমাধান করছ, ইউজারদের সেই সমস্যাই নেই</td>
+</tr>
+<tr>
+<td>Sponsor সরে গেছে</td>
+<td>ওর দিকে কী বদলেছে?</td>
+<td>আগে champion কে জিজ্ঞেস করো, তারপর sponsor এর কাছে 15 মিনিট চাও, একটা সিদ্ধান্ত হাতে নিয়ে</td>
+<td>লক্ষ্যটা ব্যবসার কাছে আর অগ্রাধিকার না</td>
+</tr>
+<tr>
+<td>ডেটা access আটকে আছে</td>
+<td>কোন একজন মানুষ এটা অনুমোদন দিতে পারে, আর তার কী লাগবে?</td>
+<td>একদম নির্দিষ্ট অনুরোধ, নাম ধরে একজন owner, একটা তারিখ, sample বা synthetic fallback (<a href="../../bn/guide/23-security-procurement-legal.html">মডিউল 23</a>)</td>
+<td>আইনগত বা বাস্তব কারণে ডেটা শেয়ার করাই সম্ভব না</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="worked-example-harbor-freight-co-a-red-week">হাতে ধরে উদাহরণ: Harbor Freight Co., একটা লাল সপ্তাহ<a class="anchor" href="#worked-example-harbor-freight-co-a-red-week" title="Permanent link">#</a></h3>
+<p>এটা একটা "যদি এমন হতো", <a href="../../bn/case-study/index.html">case study</a> এর ওপর বানানো কাল্পনিক রূপ, নম্বরগুলোও বানানো। আসল case study তে সপ্তাহ 4 এ একটা draft পুরনো 24 ঘণ্টার damage window উল্লেখ করেছিল, agent সেটা review তে ধরে ফেলে, কোনো ভুল কিছু কাস্টমারের কাছে যায়নি, আর কোনো guardrail ভাঙেনি (QA শেষ হয়েছিল 88 এ)। এখন ধরো সপ্তাহ 4 আরও খারাপ গেছে:</p>
+<ul>
+<li>Draft করা উত্তরের QA স্কোর নেমে 83। ঠিক করা minimum হলো 84। মানে একটা guardrail ভেঙেছে</li>
+<li>পুরনো 24 ঘণ্টার damage window লেখা তিনটা draft কাস্টমারের কাছে চলে গেছে, কারণ agent রা না পড়েই পাঠিয়ে দিয়েছে</li>
+</ul>
+<p>Triage:</p>
+<ol>
+<li><strong>আটকাও।</strong> সেদিন বিকেলেই damaged item টিকেটের drafting বন্ধ করো। WISMO draft চালু থাকবে, ওগুলোতে কিছু হয়নি</li>
+<li><strong>তথ্য।</strong> ওই সপ্তাহে 212 টা damaged item টিকেটের মধ্যে 3 টা নিশ্চিত ভুল উত্তর। তিনটাই একটা পুরনো policy পেজ থেকে নেওয়া। তিনটাই 20 সেকেন্ডের কম সময়ে পাঠানো, মানে কেউ পড়েনি</li>
+<li><strong>ক্যাটাগরি।</strong> ডেটা (Confluence এ policy এর দুইটা ভার্সন) আর মানুষ (review বাদ দেওয়া হচ্ছে)</li>
+<li><strong>অপশন।</strong> (a) Retrieval শুধু বর্তমান policy space এ সীমিত করো, কেসগুলো eval এ যোগ করো, agent দের আবার ব্রিফ করো, সোমবার আবার চালু করো। (b) Slice থেকে damaged item টিকেট বাদ দাও, শুধু WISMO নিয়ে pilot শেষ করো। (c) বন্ধ করো</li>
+<li><strong>জানাও।</strong> দিন শেষ হওয়ার আগে Dana Whitfield (COO, তোমার sponsor) আর Marcus Oyelaran (support lead, তোমার champion) কে ফোন করো, তারপর নিচের ইমেইলটা পাঠাও</li>
+</ol>
+<h2 id="the-escalation-ladder">Escalation এর সিঁড়ি<a class="anchor" href="#the-escalation-ladder" title="Permanent link">#</a></h2>
+<p>Escalate করা মানে কারও নামে নালিশ করা না। মানে হলো, যে সিদ্ধান্ত দিতে পারে তার কাছে সিদ্ধান্তটা পৌঁছে দেওয়া। সিঁড়িটা kickoff এই ঠিক করে নাও, যাতে পরে ব্যবহার করলে কেউ চমকে না যায়।</p>
+<p><strong>কাস্টমারের ভেতরে:</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ধাপ</th>
+<th>কে</th>
+<th>কখন ব্যবহার করবে</th>
+<th>পরের ধাপে যাওয়ার আগে কতদিন অপেক্ষা</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>কাজটা যার (engineer, admin, analyst)</td>
+<td>সবসময় প্রথমে</td>
+<td>এক দুই দিন, পরিষ্কার চাওয়া আর তারিখ দিয়ে</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Champion</td>
+<td>Owner পারছে না বা নড়ছে না</td>
+<td>কয়েক দিন</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Technical owner বা security lead</td>
+<td>Technical বা security এর সিদ্ধান্ত লাগলে</td>
+<td>ওরা যে তারিখ বলেছে ততদিন</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sponsor</td>
+<td>তারিখ, scope বা কোনো মাপ ঝুঁকিতে পড়লে</td>
+<td>Guardrail ভাঙলে অপেক্ষা না: সেদিনই</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Steering group বা sponsor এর বস</td>
+<td>শুধু sponsor কে সাথে নিয়ে, কখনো ওকে ডিঙিয়ে না</td>
+<td>কদাচিৎ</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>তোমার নিজের কোম্পানির ভেতরে:</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ধাপ</th>
+<th>কে</th>
+<th>কখন ব্যবহার করবে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>তোমার delivery lead বা ম্যানেজার</td>
+<td>যেকোনো লাল, সেদিনই। ওরা যেন কখনো কাস্টমারের মুখে আগে না শোনে</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Account টিম</td>
+<td>Scope, contract, renewal বা সম্পর্ক ছোঁয় এমন যেকোনো কিছু</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Product বা engineering</td>
+<td>কারণ যদি product এর কোনো ত্রুটি বা সীমা হয়। সাথে একটা reproducible কেস নিয়ে যাও</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ওই account এর জন্য তোমাদের exec sponsor</td>
+<td>কাস্টমারের exec রা জড়িয়ে গেছে, অথবা engagement টা বন্ধ হয়ে যেতে পারে</td>
+</tr>
+</tbody>
+</table></div>
+<p>নিয়ম: যার ওপরে যাচ্ছ তাকে আগে জানাও ("তারিখটা যাতে হাতছাড়া না হয়, সেজন্য বৃহস্পতিবারের মধ্যে আমাকে এটা COO এর কাছে তুলতে হবে। তার আগে আমার কিছু জানা দরকার আছে কি?")। অভিযোগ না, নির্দিষ্ট একটা চাওয়া নিয়ে যাও। গোপনে কখনো কোনো ধাপ ডিঙিয়ো না।</p>
+<h2 id="delivering-bad-news">খারাপ খবর দেওয়া<a class="anchor" href="#delivering-bad-news" title="Permanent link">#</a></h2>
+<p>সেদিনই, আগে মুখে, তারপর লিখে। কাঠামোটা কখনো বদলায় না: কী হয়েছে, এর মানে কী, তুমি এরই মধ্যে কী করেছ, অপশনগুলো, তোমার সুপারিশ, ওদের কাছ থেকে কী লাগবে।</p>
+<h3 id="the-script">স্ক্রিপ্ট<a class="anchor" href="#the-script" title="Permanent link">#</a></h3>
+<blockquote>
+<p>"Pilot নিয়ে একটা খারাপ খবর আছে, আর আমি চাই আপনি আজই সেটা আমার মুখ থেকে শোনেন।</p>
+<p>এই সপ্তাহে তিনটা উত্তর পুরনো damage policy উল্লেখ করে কাস্টমারের কাছে গেছে, আর draft করা উত্তরের QA স্কোর নেমে 83 হয়েছে, যেটা আমাদের ঠিক করা minimum 84 এর নিচে।</p>
+<p>আমি এরই মধ্যে damaged item টিকেটের drafting বন্ধ করে দিয়েছি, তাই ঠিক করার সময়টায় এটা আর ঘটতে পারবে না। WISMO draft এ কোনো সমস্যা হয়নি, ওগুলো চলছে।</p>
+<p>কারণ হলো Confluence এ policy এর দুইটা ভার্সন, সাথে তিনটা উত্তর যেগুলো না পড়েই পাঠানো হয়েছে।</p>
+<p>আমি তিনটা অপশন দেখছি: ঠিক করে সোমবার damaged item draft আবার চালু করা, শুধু WISMO নিয়ে pilot শেষ করা, অথবা বন্ধ করা। আমার সুপারিশ প্রথমটা, আর কেন সেটা আমি দেখাতে পারি।</p>
+<p>আপনার কাছ থেকে আমার যা লাগবে: শুক্রবারের মধ্যে একটা সিদ্ধান্ত, আর প্রতিটা draft review করা নিয়ে support lead এর পক্ষ থেকে Team B এর সাথে দশ মিনিট।"</p>
+</blockquote>
+<p>তারপর চুপ করো, ওদের প্রতিক্রিয়া জানাতে দাও। নীরবতাটা অজুহাত দিয়ে ভরাট কোরো না।</p>
+<p>যা করবে না: সাপ্তাহিক আপডেটের চার নম্বর প্যারায় লুকিয়ে রাখা, ভালো নম্বর দিয়ে শুরু করা, ওদের ডেটা বা ওদের মানুষকে দোষ দেওয়া, ভাঙা guardrail কে "ছোটখাটো ব্যাপার" বলা, অথবা কোনো অপশন ছাড়া হাজির হওয়া।</p>
+<h3 id="the-email">ইমেইল<a class="anchor" href="#the-email" title="Permanent link">#</a></h3>
+<p>এক ঘণ্টার মধ্যে পাঠাও, যাতে মুখে যা বলেছ তার সাথে মেলে এমন একটা লিখিত রেকর্ড থাকে।</p>
+<blockquote>
+<p><strong>Subject: Support drafts pilot: damaged item টিকেটে guardrail ভেঙেছে, ব্যবস্থা নেওয়া হয়েছে, শুক্রবারের মধ্যে সিদ্ধান্ত দরকার</strong></p>
+<p><strong>কী হয়েছে।</strong> এই সপ্তাহে 212 টা damaged item উত্তরের মধ্যে 3 টাতে পুরনো 24 ঘণ্টার damage window লেখা ছিল। Draft করা উত্তরের QA স্কোর ছিল 83, যেখানে ঠিক করা minimum 84।</p>
+<p><strong>এর মানে কী।</strong> আমাদের decision rule অনুযায়ী guardrail ভাঙলে থেমে review করতে হয়। Damaged item টিকেটের জন্য আমরা সেটাই করছি।</p>
+<p><strong>এরই মধ্যে যা করা হয়েছে।</strong> আজ বিকেল 3টা থেকে damaged item টিকেটের drafting বন্ধ। WISMO draft এ কোনো প্রভাব পড়েনি। Support lead ওই তিনজন কাস্টমারের সাথে যোগাযোগ করছেন।</p>
+<p><strong>কারণ।</strong> Confluence এ damage policy এর দুইটা ভার্সন। তিনটা উত্তরই 20 সেকেন্ডের কম সময়ে পাঠানো, মানে draft গুলো review হয়নি।</p>
+<p><strong>অপশন।</strong>
+1. ঠিক করে সোমবার আবার চালু: retrieval শুধু বর্তমান policy space এ সীমিত, এই কেসগুলো eval এ যোগ, agent দের আবার ব্রিফ। Pilot শেষের তারিখ ঠিক থাকছে।
+2. শুধু WISMO নিয়ে pilot শেষ করা। রিস্ক কম, ফলাফলও ছোট।
+3. Pilot বন্ধ করা।</p>
+<p><strong>সুপারিশ।</strong> অপশন 1, সাথে বুধবার একটা চেক: eval এ বা লাইভ ব্যবহারে একটাও ভুল policy draft দেখা গেলে আমরা অপশন 2 এ চলে যাব।</p>
+<p><strong>আপনার কাছ থেকে যা দরকার।</strong> শুক্রবারের মধ্যে সিদ্ধান্ত। সোমবারের টিম মিটিং এ দশ মিনিট, যাতে support lead Team B কে আবার ব্রিফ করতে পারেন।</p>
+</blockquote>
+<p>আরও রেডিমেড ইমেইল আছে <a href="../../bn/templates/email-pack.html">templates/email-pack.md</a> এ।</p>
+<h2 id="change-requests-and-scope-pushback">Change request আর scope নিয়ে ঠেলাঠেলি<a class="anchor" href="#change-requests-and-scope-pushback" title="Permanent link">#</a></h2>
+<p>Scope বদলানো শত্রু না। শত্রু হলো যে scope বদল কোথাও লেখা থাকে না। কেউ slice এর বাইরের কিছু চাইলে সৎ উত্তর তিনটা:</p>
+<ol>
+<li><strong>Phase 2 লিস্ট।</strong> Readout পর্যন্ত অপেক্ষা করবে। এটাই default</li>
+<li><strong>অদলবদল।</strong> এটা ঢুকবে, সমান মাপের কিছু একটা বের হবে, তারিখ ঠিক থাকবে</li>
+<li><strong>Change request।</strong> এটা বাড়তি হিসেবে ঢুকবে। তারিখ, খরচ বা মাপ বদলাবে, আর ওগুলো যাদের, তারা লিখিতভাবে রাজি হবে</li>
+</ol>
+<p>Change request (<a href="../../bn/templates/change-request.html">templates/change-request.md</a>) এক পাতার জিনিস: কী চাওয়া হচ্ছে, কেন, timeline এ, খরচে, success এর মাপে আর রিস্কে কী প্রভাব, অপশনগুলো, কে সিদ্ধান্ত নেবে, সিদ্ধান্ত আর তারিখ। প্রভাবটা তুমি লেখো। অগ্রাধিকার ঠিক করে sponsor। Contract বদলায় এমন যেকোনো কিছু account টিমের। ফলাফলটা <a href="../../bn/templates/decision-log.html">decision log</a> এ তুলে রাখো।</p>
+<h3 id="the-pushback-script">ঠেলা সামলানোর স্ক্রিপ্ট<a class="anchor" href="#the-pushback-script" title="Permanent link">#</a></h3>
+<p>মিটিং এ সিনিয়র কেউ যখন আরও কিছু চায়:</p>
+<blockquote>
+<p>"Billing টিকেট কেন ঢোকাতে চাইছেন সেটা আমি বুঝতে পারছি। প্ল্যানে এর কী প্রভাব পড়বে সেটা বলি। এখন এটা যোগ করলে আরও প্রায় দুই সপ্তাহ আর নতুন একটা baseline লাগবে, কারণ তখন আমরা অন্য রকম টিকেটের মিশ্রণ মাপব, আর যে দুই ধরনে আমরা একমত হয়েছিলাম সেগুলোর পরিষ্কার ফলাফলটা হারাব।</p>
+<p>এটা করার তিনটা উপায় আছে। আমরা এটা phase 2 লিস্টে রাখি আর readout এর ঠিক পরেই শুরু করি। অথবা এটা ঢুকিয়ে damaged item টিকেট বের করে দিই। অথবা বাড়তি হিসেবে যোগ করি, readout দুই সপ্তাহ পেছাই, আর আমি আপনার আর account টিমের কাছে একটা change request তুলি, যাতে scope বদলটা লেখা থাকে।</p>
+<p>আপনার কাছে কোনটা বেশি জরুরি: আগের তারিখে ফলাফল, নাকি বড় scope?"</p>
+</blockquote>
+<p>তুমি না বলছ না। তুমি দেনাপাওনাটা চোখের সামনে আনছ, আর বাছাইটা তার হাতে দিচ্ছ যার সেটা করার কথা। বেশিরভাগ সময় ওরা phase 2 লিস্টটাই বেছে নেয়।</p>
+<p>"উপকার করছি" ভেবে কখনো চুপচাপ কোনো বদল গিলে ফেলো না। এতে কারও সম্মতি ছাড়াই তারিখ সরে যায়, মাপজোখ ঘোলা হয়ে যায়, আর সবাই শিখে যায় যে scope ফ্রি।</p>
+<h2 id="the-anatomy-of-a-statement-of-work">একটা statement of work এর ভেতরটা<a class="anchor" href="#the-anatomy-of-a-statement-of-work" title="Permanent link">#</a></h2>
+<p>Statement of work (SOW) হলো সেই ডকুমেন্ট যেখানে লেখা থাকে তোমার কোম্পানি এই কাস্টমারের জন্য এই প্রজেক্টে কী করবে। এটা তুমি লেখো না, দরকষাকষিও করো না। সেটা করে account টিম আর legal। কিন্তু deliver করতে হয় তোমাকেই, তাই সপ্তাহ 0 এর আগে পড়ে ফেলো, আর পারলে সই হওয়ার আগেই review করতে চাও।</p>
+<p>সাধারণত এতে কী থাকে, আর কী মিলিয়ে দেখবে:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>অংশ</th>
+<th>কী বলা থাকে</th>
+<th>তুমি কী দেখবে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scope আর উদ্দেশ্য</strong></td>
+<td>কাজটা কীসের জন্য</td>
+<td>একটা use case এর কথা বলছে, নাকি "সাপোর্ট জুড়ে AI"? অস্পষ্ট scope শেষে তোমার ঘাড়েই পড়ে</td>
+</tr>
+<tr>
+<td><strong>Deliverables</strong></td>
+<td>যা যা তুমি হাতে তুলে দেবে</td>
+<td>প্রতিটা কি নির্দিষ্ট আর যাচাই করার মতো? কোনো প্রতিশ্রুত ফলাফল ("30% reduction") কি target না হয়ে commitment হিসেবে লেখা?</td>
+</tr>
+<tr>
+<td><strong>Scope এর বাইরে</strong></td>
+<td>কী বাদ</td>
+<td>এই অংশটা আছে তো? না থাকলে চেয়ে নাও</td>
+</tr>
+<tr>
+<td><strong>Acceptance criteria</strong></td>
+<td>একটা deliverable শেষ হয়েছে কি না কীভাবে বিচার হবে</td>
+<td>কে accept করবে, কীসের ভিত্তিতে, কত দিনের মধ্যে? চুপ থাকাটা কি acceptance ধরা হবে?</td>
+</tr>
+<tr>
+<td><strong>Assumption আর dependency</strong></td>
+<td>প্ল্যান টিকতে হলে কী কী সত্যি হতে হবে</td>
+<td>এই অংশটাই তোমাকে বাঁচায়। একটা তারিখের মধ্যে ডেটা access, নাম ধরে sponsor আর technical owner, ইউজারদের সময়, security review শুরু হয়েছে</td>
+</tr>
+<tr>
+<td><strong>কাস্টমারের দায়িত্ব</strong></td>
+<td>ওদের কী দিতে হবে</td>
+<td>মানুষ, access, environment, নির্দিষ্ট সময়ের মধ্যে সিদ্ধান্ত</td>
+</tr>
+<tr>
+<td><strong>Timeline আর milestone</strong></td>
+<td>তারিখ</td>
+<td>তারিখগুলো কি এমন কিছুর ওপর দাঁড়িয়ে যা এখনো ঘটেনি (access, security অনুমোদন)? এগুলো কি কোনো শুরুর শর্ত থেকে গোনা?</td>
+</tr>
+<tr>
+<td><strong>টিম আর effort</strong></td>
+<td>কে, আর কতটা</td>
+<td>তোমার দিন, on site নাকি remote, আর কার নাম আছে</td>
+</tr>
+<tr>
+<td><strong>ফি আর payment</strong></td>
+<td>Fixed price নাকি time and materials, payment milestone</td>
+<td>এটা তুমি দরকষাকষি করো না, তবে জেনে রাখো payment তোমার হাতের কোনো milestone এর ওপর ঝুলছে কি না</td>
+</tr>
+<tr>
+<td><strong>Change control</strong></td>
+<td>Scope বদল কীভাবে ঠিক হয়</td>
+<td>কোনো process আছে? তোমার change request এখানেই এসে বসে</td>
+</tr>
+<tr>
+<td><strong>Governance</strong></td>
+<td>মিটিং, রিপোর্টিং, escalation</td>
+<td>তুমি যে ছন্দে চালাতে চাও তার সাথে মেলে?</td>
+</tr>
+</tbody>
+</table></div>
+<p>কিছু জিনিস প্রায়ই master agreement এ থাকে, আর সেগুলো legal এর দেখার বিষয়: যা বানানো হলো তার মালিক কে, confidentiality, data protection, liability, termination। কোথায় আছে জেনে রাখো। কাস্টমারকে এগুলোর ব্যাখ্যা দিতে যেও না। কোন ডকুমেন্ট কোনটা, সেটা আছে <a href="../../bn/guide/23-security-procurement-legal.html">মডিউল 23</a> এ।</p>
+<p>Kickoff এর আগে তোমার account টিমকে তিনটা প্রশ্ন করো:</p>
+<ol>
+<li>"আমরা এমন কী কথা দিয়েছি যা লেখা নেই?"</li>
+<li>"SOW এর কোন assumption গুলো এরই মধ্যে ভুল প্রমাণ হয়েছে?"</li>
+<li>"ডেটা access দেরি হলে তারিখগুলোর কী হবে, SOW তে কী লেখা?"</li>
+</ol>
+<p>সপ্তাহ 2 এ কাস্টমার যা চাইছে তা যদি SOW এর সাথে না মেলে, সেদিনই account টিমকে জানাও। ওই আলাপটা ওদের করার কথা, তোমার estimate হাতে নিয়ে।</p>
+<h2 id="when-and-how-to-recommend-stopping">কখন আর কীভাবে বন্ধ করার সুপারিশ করবে<a class="anchor" href="#when-and-how-to-recommend-stopping" title="Permanent link">#</a></h2>
+<p>বন্ধ করার সুপারিশ করাও এই কাজের অংশ। পরিষ্কারভাবে থামলে কাস্টমারের টাকা বাঁচে, আর পরের use case এর জন্য তোমার বিশ্বাসযোগ্যতাও বাঁচে। ভেবে দেখো যখন:</p>
+<ul>
+<li>Decision rule তাই বলছে: primary minimum এর নিচে, অথবা একটা guardrail ভাঙা, আর সমাধানটা পরিষ্কার না</li>
+<li>গোড়ার একটা assumption ভুল বের হয়েছে: ডেটাটাই নেই, কাজটা আসলে bottleneck না, ইউজারদের ওই সমস্যা নেই</li>
+<li>Sponsor নেই, owner নেই, আর চেয়েও কাউকে পাওয়া যায়নি</li>
+<li>ক্ষতি হওয়ার আগে মানুষ ভুলগুলো ধরতে পারছে না</li>
+<li>ওদের volume এ cost per task কিছুতেই মেলে না</li>
+</ul>
+<p>বলার আগে: তথ্য দুইবার মিলিয়ে নাও, আগে নিজের lead আর account টিমের সাথে কথা বলো (কাস্টমারের সামনে ওরা যেন চমকে না যায়), আর কী কী বাঁচানো যায় সেটা তৈরি রাখো।</p>
+<p>Sponsor কে যেভাবে বলবে:</p>
+<blockquote>
+<p>"আমার সুপারিশ হলো আমরা এই pilot টা বন্ধ করি। আমরা যে মাপে একমত হয়েছিলাম, তাতে আমরা আছি −8% এ, যেখানে minimum −15%, আর দুই দফা ঠিক করার পরও এটা নড়েনি।</p>
+<p>আমরা যা শিখলাম: এই টিকেটগুলোর handle time এর পেছনে আসল কারণ carrier এর জন্য অপেক্ষা, উত্তর লেখা না। তাই তাড়াতাড়ি draft করে খুব একটা লাভ হচ্ছে না।</p>
+<p>যা রেখে দেওয়ার মতো: eval set, orders database এর সাথে integration, আর process map। আর phase 2 লিস্ট থেকে এই দুইটা use case, স্কোরসহ, যেখানে একই পরিশ্রমের ফল পাওয়া যাবে।</p>
+<p>তিন সপ্তাহ পরে বলার চেয়ে আমি এটা আপনাকে এখনই বলতে চাই।"</p>
+</blockquote>
+<p>তারপর এক পাতায় লিখে ফেলো: মাপগুলো, ফলাফল, কারণ, কী আবার ব্যবহার করা যাবে, এরপর কী করা যায় তার অপশন। Access গুটিয়ে ফেলো আর যা বানানো হয়েছে তা বুঝিয়ে দাও, ঠিক যেভাবে সফল প্রজেক্ট শেষে করতে। শিক্ষাসহ থামা মানে একটা শেষ হওয়া প্রজেক্ট। যে pilot কারও সিদ্ধান্ত ছাড়া গড়িয়ে চলতে থাকে, সেটা তা না।</p>
+<h2 id="a-short-post-mortem">ছোট্ট একটা post mortem<a class="anchor" href="#a-short-post-mortem" title="Permanent link">#</a></h2>
+<p>যেকোনো গুরুতর incident বা বন্ধ হওয়া pilot এর পর এক সপ্তাহের মধ্যে এক পাতা লেখো। কাউকে দোষ না, ভুলের পাশে কারও নাম না: প্রশ্ন হলো সিস্টেমের কোন জিনিসটা এটা ঘটতে দিল।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>অংশ</th>
+<th>কী থাকবে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>সারাংশ</strong></td>
+<td>দুই বাক্য: কী হয়েছে আর তার প্রভাব</td>
+</tr>
+<tr>
+<td><strong>Timeline</strong></td>
+<td>তারিখসহ তথ্য: কবে শুরু, কবে চোখে পড়ল, কবে আটকানো হলো, কবে ঠিক হলো</td>
+</tr>
+<tr>
+<td><strong>প্রভাব</strong></td>
+<td>কে আর কী ক্ষতিগ্রস্ত হয়েছে, নম্বরে</td>
+</tr>
+<tr>
+<td><strong>কারণ</strong></td>
+<td>সরাসরি কারণ, আর যে পরিস্থিতি এটা হতে দিয়েছে। "কেন" জিজ্ঞেস করতে থাকো, যতক্ষণ না এমন কিছুতে পৌঁছাও যা তুমি বদলাতে পারো</td>
+</tr>
+<tr>
+<td><strong>কী ভালো হয়েছে</strong></td>
+<td>কী এটাকে ধরেছে বা সীমিত রেখেছে</td>
+</tr>
+<tr>
+<td><strong>আমরা কী বদলাচ্ছি</strong></td>
+<td>Action, প্রতিটার একজন owner আর একটা তারিখ</td>
+</tr>
+<tr>
+<td><strong>পরের টিমকে কী বলতাম</strong></td>
+<td>তোমার internal case study এর জন্য এক দুই লাইন</td>
+</tr>
+</tbody>
+</table></div>
+<p>উদাহরণ, ওপরের কাল্পনিক "যদি এমন হতো" লাল সপ্তাহটার জন্য (case study এর আসল সপ্তাহ 4 না):</p>
+<ul>
+<li><strong>সারাংশ।</strong> তিনজন কাস্টমার পুরনো damage policy লেখা উত্তর পেয়েছেন। ওই ধরনের টিকেটের drafting দুই কর্মদিবস বন্ধ ছিল</li>
+<li><strong>কারণ।</strong> সরাসরি: retrieval একটা পুরনো policy পেজ ফেরত দিয়েছে। পরিস্থিতি: একই Confluence space এ policy এর দুইটা ভার্সন, policy ভার্সনের জন্য কোনো eval কেস নেই, সময়ের চাপে review বাদ</li>
+<li><strong>কী ভালো হয়েছে।</strong> QA sample সপ্তাহের মধ্যেই এটা ধরেছে। আটকাতে লেগেছে এক বিকেল</li>
+<li><strong>বদল।</strong> Retrieval শুধু বর্তমান policy space এ সীমিত (FDE, হয়ে গেছে)। Eval এ পাঁচটা policy ভার্সন কেস যোগ (FDE আর Elena Ruiz, QA টিম lead, এই সপ্তাহে)। পুরনো policy পেজ archive (support lead, মাস শেষের মধ্যে)। সোমবারের টিম মিটিং এ review এর কথা মনে করিয়ে দেওয়া (support lead)</li>
+</ul>
+<p>Sponsor আর নিজের কোম্পানি, দুই জায়গাতেই শেয়ার করো। তারপর product এর অংশটা তোমার product টিমকে পাঠাও (<a href="../../bn/guide/24-inside-your-own-company.html">মডিউল 24</a>)।</p>
+<h2 id="practice">হাতে কলমে<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<ol>
+<li>ওপরের কাল্পনিক লাল সপ্তাহটা নাও। অন্য একটা ব্যর্থতার জন্য নিজের মতো triage লেখো: সপ্তাহ 3 এ Harbor Freight এ ব্যবহার 22%, আর support lead সোমবারের কলে আসা বন্ধ করে দিয়েছে। ক্যাটাগরি, তারিখসহ তিনটা অপশন, আর কাকে জানাবে।</li>
+<li>ওই কেসের জন্য খারাপ খবরের স্ক্রিপ্ট আর ইমেইল লেখো। স্ক্রিপ্টটা জোরে পড়ো আর সময় মাপো। 90 সেকেন্ডের কম হওয়া উচিত।</li>
+<li>"সপ্তাহ 3 এ billing টিকেট যোগ করো" এর জন্য এক পাতার change request লেখো, তারিখ, মাপ আর রিস্কে প্রভাব আর তিনটা অপশনসহ।</li>
+<li>একটা সত্যিকারের SOW বা তার কোনো পাবলিক নমুনা খুঁজে বের করো। ওপরের টেবিল ধরে ধরে প্রতিটা অংশে দাগ দাও: আছে, নেই, নাকি অস্পষ্ট। Account টিমকে যে তিনটা প্রশ্ন করতে সেগুলো লেখো।</li>
+<li>নিজের কাজের একটা সত্যিকারের incident নিয়ে এক পাতার post mortem লেখো, কাউকে দোষ না দিয়ে, প্রতিটা action এ একজন করে owner রেখে।</li>
+</ol>
+<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<ol>
+<li>Primary metric baseline এর চেয়ে 40% ভালো, target এর অনেক ওপরে। একই সপ্তাহে "একটাও ভুল তথ্য পাঠানো হবে না" guardrail টা একবার ভেঙেছে। Sponsor বলছে "একটা ভুল কিছুই না, চলো scale করি।" তুমি কী বলবে?</li>
+<li>ডেটা access দুইবার পিছিয়েছে। যে engineer এর দায়িত্ব সে মানুষ ভালো, কিন্তু খালি বলে "আগামী সপ্তাহে"। তোমার পরের চাল কী?</li>
+<li>Champion তোমাকে চুপিচুপি বলল, কাউকে না জানিয়ে ছোট একটা ফিচার যোগ করে দিতে, কারণ "change request এ এত কাগজপত্র"। তুমি কী করবে?</li>
+<li>তোমার মনে হচ্ছে pilot টা বন্ধ হওয়া উচিত। তোমার account manager বলছে কালকের sponsor কলে "পজিটিভ রাখতে", কারণ সামনে renewal। তুমি কী করবে?</li>
+<li>SOW তে লেখা তোমার কোম্পানি "handle time 30% কমাবে"। এটা কেন সমস্যা, আর কাকে জানাবে?</li>
+</ol>
+<details>
+<summary>উত্তর দেখো</summary>
+<ol>
+<li>Decision rule বলছে guardrail ভাঙলে থেমে review, আর rule টায় সই হয়েছিল কেউ ফলাফল দেখার আগেই। তাই: আটকাও, কারণ বের করো, সমাধান আর নতুন eval কেসগুলো দেখাও, তারপর scale এর সিদ্ধান্ত। হয়তো scale মাত্র এক সপ্তাহ পেছাবে। Sponsor বলেছে বলে, কোনো review ছাড়া, ভাঙা guardrail ডিঙিয়ে scale করা, ঠিক এই জিনিসটা ঠেকাতেই guardrail টা লেখা হয়েছিল।</li>
+<li>এক ধাপ ওপরে যাও, খোলাখুলি। Engineer কে বলো তারিখ বাঁচাতে তোমাকে এটা champion বা technical owner এর কাছে তুলতে হবে, আর জিজ্ঞেস করো আসলে কোথায় আটকে আছে। অনুরোধটা একদম নির্দিষ্ট করো (কোন টেবিল, read only, কীসের জন্য), sample বা synthetic fallback এর প্রস্তাব দাও, আর একটা নাম আর একটা তারিখ আদায় করো। সাপ্তাহিক আপডেটে এটাকে লাল দেখাও।</li>
+<li>গোপনীয়তাটা না করো, আইডিয়াটা না। সত্যিই ছোট হলে অদলবদলের প্রস্তাব দাও বা phase 2 লিস্টে তোলো। এখনই চাইলে change request টা নিজেই লিখে ফেলো: এক পাতা, দশ মিনিট। চুপচাপ যোগ করলে তারিখ সরে, মাপজোখ ঘোলা হয়, আর readout পেছালে দোষটা তোমার ঘাড়ে পড়ে।</li>
+<li>Account manager আর নিজের lead কে আজই জানাও নম্বর ঠিক কী বলছে আর তুমি কী সুপারিশ করবে, যাতে কেউ চমকে না যায়। তুমি গঠনমূলক হতে পারো (কী রেখে দেওয়ার মতো, পরের দুইটা use case), কিন্তু ফলাফল ভুলভাবে বলতে পারো না। একসাথে প্রেজেন্ট করার প্রস্তাব দাও। কাস্টমার পরে যদি জানে তুমি আগেই জানতে, সেই renewal এমনিতেই গেছে।</li>
+<li>এটা একটা target কে contract এর commitment বানিয়ে ফেলে, এমন একটা ফলাফলের জন্য যা নির্ভর করে ওদের ডেটা, ওদের ইউজার আর ওদের adoption এর ওপর, যার কোনোটাই তোমার হাতে না। Kickoff এর আগেই account টিমকে জানাও, আর বলো এটাকে assumption সহ target হিসেবে নতুন করে লিখতে, অথবা assumption অংশ দিয়ে ঢেকে দিতে। ডকুমেন্টটা ঠিক করা ওদের কাজ, legal কে নিয়ে।</li>
+</ol>
+</details>
+<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<ul>
+<li>Klarna এর CEO প্রকাশ্যে বলেছেন যে খরচের ব্যাপারটা বেশি প্রাধান্য পেয়ে গিয়েছিল আর quality মার খেয়েছে, আর কোম্পানি মানুষ agent ফিরিয়ে এনেছে। এটা হলো দেরিতে আর সবার সামনে করা একটা guardrail review। দেখো <a href="../../bn/real-world.html#5-klarna-big-numbers-then-a-rethink">Real world #5</a></li>
+<li>McDonald's 2024 সালে তাদের AI drive thru অর্ডারের টেস্ট বন্ধ করেছে। একটা টেস্ট শেষ করে দেওয়া একটা বৈধ ফলাফল, লজ্জার কিছু না। দেখো <a href="../../bn/real-world.html#10-mcdonalds-ends-its-ai-drive-thru-test">#10</a></li>
+<li>একটা coding agent যখন freeze এর মধ্যে production database মুছে ফেলল, তখন যে containment কাজে লেগেছিল সেটা ছিল control, নির্দেশনা না। আগে আটকাও, তারপর ব্যাখ্যা দাও। দেখো <a href="../../bn/real-world.html#9-a-coding-agent-deletes-production">#9</a></li>
+<li>Air Canada যুক্তি দেখানোর চেষ্টা করেছিল যে তাদের chatbot নিজের কথার জন্য নিজেই দায়ী, আর হেরেছে। তোমার সিস্টেম ভুল করলে দায়টা কাস্টমারের ঘাড়ে পড়ে, তাই ওদের তাড়াতাড়ি জানাও। দেখো <a href="../../bn/real-world.html#6-air-canada-pays-for-its-chatbot">#6</a></li>
+</ul>
+<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/22-when-it-goes-wrong.html#7fcd264f" ><span>একটা লাল pilot কে তুমি product, ডেটা, মানুষ বা প্ল্যানে ভাগ করে triage করতে পারো আর তিনটা অপশন বলতে পারো</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/22-when-it-goes-wrong.html#97f59748" ><span>একটা বাস্তবসম্মত কেসের জন্য খারাপ খবরের স্ক্রিপ্ট আর ইমেইল লিখেছ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/22-when-it-goes-wrong.html#7802abc9" ><span>একটা change request লিখেছ আর scope এর ঠেলা সামলানোর স্ক্রিপ্টটা জোরে বলে অনুশীলন করেছ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/22-when-it-goes-wrong.html#0398f3b5" ><span>একটা SOW ধরে ধরে পড়ে বলতে পারো কী নেই বা কী অস্পষ্ট</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/22-when-it-goes-wrong.html#7f26b083" ><span>এক পাতার, কাউকে দোষ না দেওয়া একটা post mortem লিখেছ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/22-when-it-goes-wrong.html#ab25bdc2" ><span>বলতে পারো কখন বন্ধ করার সুপারিশ করতে আর কীভাবে বলতে</li>
+</ul>
+      <nav class="prev-next"><a class="pn prev" href="../../bn/guide/12-production-readiness.html"><small>আগের</small><span>12 · Production প্রস্তুতি</span></a><a class="pn next" href="../../bn/guide/23-security-procurement-legal.html"><small>পরের</small><span>23 · Security, procurement, legal</span></a></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/guide/22-when-it-goes-wrong.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
+        <span>MIT · FDE ফিল্ড গাইড</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc" aria-label="এই পেজে">
+    <div class="toc-title">এই পেজে</div>
+    <div class="toc">
+<ul>
+<li><a href="#what-red-looks-like">"লাল" দেখতে কেমন</a></li>
+<li><a href="#triage-in-one-sitting">এক বসায় triage</a><ul>
+<li><a href="#triage-by-signal">সংকেত ধরে triage</a></li>
+<li><a href="#worked-example-harbor-freight-co-a-red-week">হাতে ধরে উদাহরণ: Harbor Freight Co., একটা লাল সপ্তাহ</a></li>
+</ul>
+</li>
+<li><a href="#the-escalation-ladder">Escalation এর সিঁড়ি</a></li>
+<li><a href="#delivering-bad-news">খারাপ খবর দেওয়া</a><ul>
+<li><a href="#the-script">স্ক্রিপ্ট</a></li>
+<li><a href="#the-email">ইমেইল</a></li>
+</ul>
+</li>
+<li><a href="#change-requests-and-scope-pushback">Change request আর scope নিয়ে ঠেলাঠেলি</a><ul>
+<li><a href="#the-pushback-script">ঠেলা সামলানোর স্ক্রিপ্ট</a></li>
+</ul>
+</li>
+<li><a href="#the-anatomy-of-a-statement-of-work">একটা statement of work এর ভেতরটা</a></li>
+<li><a href="#when-and-how-to-recommend-stopping">কখন আর কীভাবে বন্ধ করার সুপারিশ করবে</a></li>
+<li><a href="#a-short-post-mortem">ছোট্ট একটা post mortem</a></li>
+<li><a href="#practice">হাতে কলমে</a></li>
+<li><a href="#check-yourself">নিজেকে যাচাই করো</a></li>
+<li><a href="#real-world">সত্যি ঘটনা থেকে</a></li>
+<li><a href="#youre-done-when">কখন বুঝবে শেষ</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

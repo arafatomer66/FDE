@@ -1,21 +1,23 @@
 # 18. Requirements, spec আর solution architecture
 
-Discovery থেকে আপনি সমস্যাটা জানতে পারেন। এই module শেখায় সেই সমস্যাকে কীভাবে বানানোর মতো জিনিসে রূপ দেবেন: requirements, লিখিত spec, architecture আর scope করা estimate। Coding agent কে কাজে লাগানোর উপায়ও এটাই। কারণ ভালো spec পেলে agent ঠিক জিনিসটাই বানায়, আর ঝাপসা prompt পেলে বানায় আত্মবিশ্বাসী একটা আন্দাজ।
+> **সময়:** প্রায় 6 ঘণ্টা · **আগে পড়ো:** মডিউল 05, 10 · **শেষে পারবে:** একটা discovery কে review করা spec, একটা architecture আর range সহ একটা estimate এ দাঁড় করাতে, যেটা ধরে একটা টিম (আর একটা coding agent) বানাতে পারে
 
-## Requirements engineering, FDE এর মতো করে
+discovery তোমাকে সমস্যাটা বলে দেয়। এই মডিউলে শিখবে সেটাকে কীভাবে বানানোর মতো কিছুতে বদলাতে হয়: requirements, একটা লেখা spec, একটা architecture, আর scope বাঁধা একটা estimate। coding agent কে কাজের জিনিস বানানোর উপায়ও এটাই। কারণ ভালো spec হাতে পেলে agent ঠিক জিনিসটা বানায়, আর ঝাপসা prompt পেলে বানায় আত্মবিশ্বাসে ভরা একটা আন্দাজ।
 
-আপনি 60 পাতার document লিখতে বসেননি। আপনি ততটুকুই লিখবেন, যতটুকু থাকলে customer, তাদের engineer আর আপনি "done" বলতে একই জিনিস বোঝেন।
+## Requirements engineering, FDE এর ধাঁচে
 
-চার ধরনের requirement লিখে রাখুন:
+তুমি 60 পাতার ডকুমেন্ট লিখছ না। তুমি ততটুকুই লিখছ, যতটুকু হলে কাস্টমার, তাদের ইঞ্জিনিয়াররা আর তুমি একমত হও যে "done" মানে কী।
+
+চার রকমের requirement ধরে রাখো:
 
 | ধরন | প্রশ্ন | উদাহরণ |
 |------|----------|---------|
-| **Functional** | এটাকে কী করতে হবে? | "Order আর tracking data ব্যবহার করে WISMO ticket এর reply draft করবে" |
-| **Non functional** | কতটা ভালোভাবে? | "95% ticket এ draft আসবে 5 সেকেন্ডের মধ্যে" |
-| **Constraints** | কী বদলানো যাবে না? | "তাদের AWS account এর ভেতরেই চলতে হবে, data থাকবে eu-west-1 এ" |
-| **Acceptance criteria** | আমরা কীভাবে যাচাই করব? | "150 case এর eval এ ≥ 90% draft এ কোনো তথ্যগত সংশোধন লাগবে না" |
+| **Functional** | এটাকে কী করতেই হবে? | "Draft a reply for WISMO tickets using order + tracking data" |
+| **Non functional** | কতটা ভালোভাবে? | "Draft appears in under 5 seconds for 95% of tickets" |
+| **Constraints** | কী বদলানো যাবে না? | "Must run inside their AWS account, data stays in eu-west-1" |
+| **Acceptance criteria** | আমরা যাচাই করব কীভাবে? | "On the 150 case eval, ≥ 88% of drafts pass, and none has a wrong policy or a wrong order fact" |
 
-User কয়েক ধরনের হলে user story লিখুন:
+ইউজার কয়েক রকমের হলে user story লেখো:
 
 ```
 As a support agent, I want a draft reply with the policy cited,
@@ -28,39 +30,111 @@ Acceptance:
 - And nothing is sent until I press Send
 ```
 
-### যে প্রশ্নগুলো বাদ পড়া requirement ধরিয়ে দেয়
+### যে প্রশ্নগুলো বাদ পড়া requirement ধরে ফেলে
 
-- Data না থাকলে বা ভুল থাকলে কী হবে?
+- ডেটা না থাকলে বা ভুল থাকলে কী হবে?
 - এটা কে দেখতে পারবে? কে পারবে না?
 - AI নিজে নিশ্চিত না হলে কী হবে?
-- Peak সময়ে কতজন user, কতগুলো request?
-- কী কী log করতে হবে, আর কতদিন রাখতে হবে?
+- কতজন ইউজার, কতগুলো request, সবচেয়ে ব্যস্ত সময়ে?
+- কী কী log করতেই হবে, আর কত দিনের জন্য?
 - "যথেষ্ট দ্রুত" মানে কত সেকেন্ড?
 - উল্টাপাল্টা আচরণ করলে rollback কী?
 
 ## Spec driven development
 
-Spec driven development মানে আগে spec লিখবেন, মানুষকে দিয়ে review করাবেন, তারপর সেটা ধরে build করবেন (অনেক সময় coding agent দিয়ে), শেষে build টা spec এর সাথে মিলিয়ে দেখবেন।
+spec driven development মানে তুমি আগে spec লেখো, মানুষদের সাথে বসে সেটা review করো, তারপর সেটা ধরে বানাও (প্রায়ই coding agent দিয়ে), আর শেষে যা বানালে সেটা spec এর সাথে মিলিয়ে দেখো।
 
 ```
 Spec  →  review with customer + their engineers  →  build (agent + you)  →  verify against acceptance criteria
 ```
 
 এখন এটা আগের চেয়ে বেশি জরুরি কেন:
-- Coding agent দ্রুত কাজ করে, আর যা বলা হয় হুবহু তাই করে। পরিষ্কার একটা spec ই আপনার লেখা সেরা prompt
-- পরে মতের অমিল হলে spec ই সবার জন্য একমাত্র সত্য
-- Acceptance criteria থেকে সরাসরি test আর eval case বানানো যায়
+- coding agent দ্রুত, আর যা বলা হয় অক্ষরে অক্ষরে তাই করে। পরিষ্কার একটা spec হলো তোমার জীবনে লেখা সেরা prompt
+- পরে মানুষের মধ্যে মতের অমিল হলে spec টাই হয়ে দাঁড়ায় সবার মানা সত্যি
+- acceptance criteria সরাসরি টেস্ট আর eval case হয়ে যায়
 
-ভালো spec ছোট হয়। [templates/solution-spec.md](../templates/solution-spec.md) ব্যবহার করুন। বাস্তবে যা করবেন:
+ভালো spec ছোট হয়। [templates/solution-spec.md](../templates/solution-spec.md) ব্যবহার করো। বাস্তবে যা করবে:
 
-1. Spec লিখুন repo তে (`docs/spec.md`), slide এ না
-2. Code লেখার আগে coding agent কে বলুন spec পড়ে একটা plan দিতে
-3. সিদ্ধান্ত বদলালে spec ও update করুন। পুরোনো হয়ে যাওয়া spec, spec না থাকার চেয়েও খারাপ
-4. প্রতিটা acceptance criterion এর জন্য একটা test বা eval case থাকবে
+1. spec লেখো repo তে (`docs/spec.md`), স্লাইডে না
+2. coding agent কে বলো কোড লেখার আগে এটা পড়ে একটা plan প্রস্তাব করতে
+3. সিদ্ধান্ত বদলালে spec ও আপডেট রাখো। পুরনো হয়ে যাওয়া spec, spec না থাকার চেয়েও খারাপ
+4. প্রতিটা acceptance criterion এর বিপরীতে একটা টেস্ট বা একটা eval case থাকবে
+5. পরে কেউ প্রশ্ন তুলতে পারে এমন প্রতিটা সিদ্ধান্ত যাবে [decision log](../templates/decision-log.md) এ, যে option গুলো বাদ দিয়েছ সেগুলো সহ
+
+### পূরণ করা spec এর একটা অংশ
+
+Harbor Freight Co. (আমাদের কাল্পনিক কাস্টমার) এর spec এর একটা অংশ এটা, slice one এর জন্য। এটা [টেমপ্লেট](../templates/solution-spec.md) মেনে লেখা। সব নাম আর সংখ্যা উদাহরণ।
+
+```markdown
+# Solution spec: reply drafting for WISMO and damaged item tickets
+
+Version: 0.3   Author: Alex Rivera (FDE)   Reviewed by (customer): Marcus Oyelaran (support lead)   Reviewed by (their engineers): Priya Nair (platform engineer)
+
+## 1. Problem and goal
+Team B (15 agents) spends most of each WISMO and damaged item ticket looking up the
+order, the tracking events and the policy. Goal: a draft reply in the Zendesk sidebar
+that the agent checks and sends. Pilot plan: docs/pilot-plan.md.
+
+Out of scope for slice one: sending without review, refunds, any ticket type other
+than these two, languages other than English.
+
+## 3. Requirements
+Functional
+- F1 Draft a reply for a WISMO ticket from order status and tracking events
+- F2 Draft a reply for a damaged item ticket that cites the current damage policy section
+- F3 If the ticket has no order number, the draft asks for it
+- F4 The agent can edit, discard or send. Nothing is sent automatically
+- F5 Thumbs up or down on every draft, stored with the draft
+
+Non functional
+- N1 Draft appears in under 5 seconds for 95% of tickets
+- N2 Handles Team B's peak hour without queueing more than 10 seconds
+- N3 If the model or a tool is down, the sidebar says so and the agent works as before
+
+Constraints
+- C1 Runs in Harbor Freight's own AWS account. The model is called through Amazon Bedrock in the same account
+- C2 Orders DB access is read only, through two views, no payment columns
+- C3 Only pages in the "current policies" Confluence space are used
+
+## 4. Acceptance criteria
+| # | Given | When | Then | Test / eval |
+|---|-------|------|------|-------------|
+| A1 | A WISMO ticket with a valid order number | Agent clicks Draft | Draft states the latest tracking event correctly | Eval set "wismo", 105 cases, at least 88% pass, 0 with a wrong order fact |
+| A2 | A damaged item ticket inside the claim window | Agent clicks Draft | Draft cites the right policy section and promises nothing beyond it | Eval set "damaged", 45 cases, at least 88% pass, 0 citing the wrong policy or promising a refund |
+| A3 | A ticket with no order number | Agent clicks Draft | Draft asks for the order number, no order data invented | Unit test + 10 eval cases, 100% |
+| A4 | Model API times out | Agent clicks Draft | Sidebar shows "Drafting unavailable", ticket unaffected | Integration test |
+| A5 | Any ticket | Draft is produced | A log row exists with ticket ID, prompt version, model, latency | Integration test |
+
+## 8. Failure modes
+| Failure | Detection | Behaviour the user sees |
+|---------|-----------|-------------------------|
+| Model unavailable or slow | Timeout at 8 seconds, error rate alert | "Drafting unavailable right now" |
+| Orders DB down | Tool error | Draft is not produced. Message names the cause |
+| No policy section found | Retrieval returns nothing above threshold | Draft with "AGENT NOTE: no policy found, check manually" |
+```
+
+যেগুলো খেয়াল করার মতো:
+
+- **scope এর বাইরে কী, সেটা লেখা আছে।** তিন নম্বর সপ্তাহে কেউ Spanish চাইলে তুমি এই লাইনটা দেখাবে আর একটা change request খুলবে
+- **প্রতিটা non functional requirement এ একটা সংখ্যা আছে।** "দ্রুত" টেস্ট করা যায় না। "95% এর বেলায় 5 সেকেন্ডের কম" করা যায়
+- **A2 তে একটা zero tolerance লাইন আছে।** কিছু failure গড় দিয়ে মাপা যায় না। refund এর একটা প্রতিশ্রুতিও অনেক বেশি, তাই এর জন্য আলাদা নিয়ম
+- **acceptance criteria নিজের টেস্টের নাম বলে দেয়।** A1 আর A2 হয়ে যায় eval set (মডিউল 09)। A3 থেকে A5 হয় সাধারণ টেস্ট
+- **কাস্টমারের দিকে দুজন reviewer.** support lead দেখে এটা ঠিক সমস্যাটার সমাধান করছে কি না। তাদের ইঞ্জিনিয়ার দেখে এটা তাদের stack এ টিকে থাকতে পারবে কি না
+
+### spec review মিটিং
+
+তিরিশ মিনিট, support lead আর তাদের একজন ইঞ্জিনিয়ার। আমি আসলে যা বলি:
+
+- "আগে আমি scope এর বাইরের লিস্টটা পড়ছি। এর কোনোটা শুনে অবাক লাগলে আমাকে থামাবেন।"
+- "প্রতিটা acceptance criterion ধরে বলুন: এটা পাস করলে আপনি কি মানবেন যে জিনিসটা কাজ করছে? কী বাদ পড়ছে?"
+- "এখন order নম্বর ভুল হলে কী হয়? আমি চাই tool টাও ঠিক তাই করুক।"
+- "এই সংখ্যাগুলোর কোনটা আপনারা বদলাতে চাইবেন?"
+
+তারপর সেই দিনই spec আপডেট করো, version বাড়াও, আর কী বদলাল সেটা decision log এ লিখে রাখো।
 
 ## Solution architecture
 
-আপনার architecture doc এই প্রশ্নগুলোর উত্তর দেয়: অংশগুলো কী কী, data কোন পথে যায়, কোথায় চলে, কিছু fail করলে কী হয়।
+তোমার architecture ডকুমেন্ট এই প্রশ্নগুলোর উত্তর দেয়: অংশগুলো কী কী, ডেটা কীভাবে চলাচল করে, এটা কোথায় চলে, আর কিছু fail করলে কী হয়।
 
 ### সাধারণ একটা LLM solution এর অংশগুলো
 
@@ -80,37 +154,37 @@ Spec  →  review with customer + their engineers  →  build (agent + you)  →
           Logging, evals, metrics, audit trail
 ```
 
-### যে সিদ্ধান্তগুলো লিখে রাখবেন (কারণসহ)
+### যে সিদ্ধান্তগুলো লিখে রাখবে (কারণ সহ)
 
-- **কোথায় চলবে:** তাদের cloud এ না আপনাদের, কোন region এ
-- **Model পর্যন্ত কীভাবে পৌঁছাবে:** direct API, তাদের cloud এর model service, নাকি gateway
-- **Rule কোথায় থাকবে:** business rule (দাম, refund, eligibility) থাকবে code এ, শুধু prompt এ কখনোই না
-- **State:** কী store হচ্ছে, কোথায়, কতদিনের জন্য
-- **Identity:** user আর service কীভাবে authenticate করে, permission কীভাবে tool পর্যন্ত যায়
-- **Failure mode:** model down, tool down, খারাপ data, কম confidence। প্রতিটা ক্ষেত্রে কী হবে
-- **Human in the loop:** ঠিক কোন জায়গায় একজন মানুষ approve করবে
+- **কোথায় চলবে:** তাদের cloud এ নাকি তোমাদের, কোন region এ
+- **model এ পৌঁছাবে কীভাবে:** সরাসরি API, তাদের cloud এর model সার্ভিস, নাকি একটা gateway
+- **নিয়ম কোথায় থাকবে:** business rule (দাম, refund, eligibility) থাকবে কোডে, কখনোই শুধু prompt এ না
+- **State:** কী জমা থাকে, কোথায়, কত দিন
+- **Identity:** ইউজার আর সার্ভিস কীভাবে authenticate করে, permission কীভাবে tool পর্যন্ত গড়ায়
+- **Failure modes:** model বন্ধ, tool বন্ধ, খারাপ ডেটা, confidence কম। প্রতিটায় কী হয়
+- **Human in the loop:** ঠিক কোন জায়গায় একজন মানুষ অনুমোদন দেয়
 
-একটা diagram আঁকুন আর একটা data flow table বানান (কোন data, কোথা থেকে, কোথায় যাচ্ছে, store হচ্ছে কি না)। এই দুটো জিনিস থাকলে প্রতিটা security review দ্রুত এগোয়।
+একটা ডায়াগ্রাম আঁকো আর একটা data flow টেবিল বানাও (কোন ডেটা, কোথা থেকে, কোথায়, জমা থাকে কি না)। এই দুটো জিনিস প্রতিটা security review এর গতি বাড়িয়ে দেয়।
 
-### Build, buy নাকি configure
+### Build নাকি buy নাকি configure
 
-কিছু বানানোর আগে এই ক্রমে দেখুন:
-1. Vendor এর product কি configuration দিয়েই এটা করতে পারে (একটা connector, একটা skill, একটা setting)?
-2. ওই system এর জন্য কি আগে থেকেই কোনো tool বা MCP server আছে?
-3. কোনো workflow tool দিয়ে কি হয়ে যায় (module 20)?
-4. এরপরেই কেবল: custom code
+বানাতে বসার আগে এই ক্রমে দেখে নাও:
+1. vendor এর product কি configuration দিয়েই এটা করতে পারে (একটা connector, একটা skill, একটা setting)?
+2. সিস্টেমটার জন্য আগে থেকে কোনো tool বা MCP server আছে?
+3. কোনো workflow tool দিয়ে কি হয়ে যায় (মডিউল 20)?
+4. তারপরেই কেবল: custom কোড
 
-MIT NANDA report এ দেখা গেছে, নিজেরা ভেতরে বানানোর চেয়ে partnership আর কেনা tool অনেক বেশি সফল হয়েছে। আপনি যা কিছু রেখে আসতে পারেন, তার মধ্যে custom code ই সবচেয়ে খরুচে।
+MIT NANDA রিপোর্ট দেখেছে, তাদের sample এ বাইরের partner নিয়ে করা কাজ deployment পর্যন্ত পৌঁছেছে ভেতরে নিজেরা বানানো কাজের প্রায় দ্বিগুণ হারে (সংখ্যাগুলো নিজেদের জানানো, দেখো [Real world #2](../REAL-WORLD.md#2-most-ai-pilots-go-nowhere))। তুমি পেছনে যা যা রেখে যেতে পারো, তার মধ্যে সবচেয়ে খরচের জিনিস হলো custom কোড।
 
 ## Technical scoping আর estimate
 
-Customer বা আপনার account team যখন জিজ্ঞেস করে "কতদিন লাগবে?":
+কাস্টমার বা তোমার account টিম যখন জিজ্ঞেস করে "কত দিন লাগবে?":
 
-1. কাজটাকে এমন টুকরোয় ভাঙুন, যার প্রতিটা আপনি দিনের হিসাবে estimate করতে পারেন
-2. প্রতিটার estimate দিন range হিসেবে (best / likely / worst)
-3. Assumption গুলো লিখুন ("সোমবারের মধ্যে orders DB তে read access")
-4. যে risk গুলো estimate উড়িয়ে দিতে পারে, সেগুলো লিখুন
-5. মানুষ যেগুলো ভুলে যায় তার জন্য সময় রাখুন: security review, access, eval, user training, handover
+1. কাজটাকে এমন টুকরোয় ভাগ করো, যার প্রতিটা তুমি দিনে estimate করতে পারো
+2. প্রতিটার estimate দাও range হিসেবে (best / likely / worst)
+3. assumption গুলোর লিস্ট করো ("সোমবারের মধ্যে orders DB তে read access")
+4. যে রিস্কগুলো estimate উড়িয়ে দিতে পারে সেগুলোর লিস্ট করো
+5. মানুষ যেগুলো ভুলে যায় সেগুলোর জন্য সময় যোগ করো: security review, access, eval, ইউজার training, handover
 
 ```
 | Piece                        | Best | Likely | Worst | Assumes                  |
@@ -118,20 +192,60 @@ Customer বা আপনার account team যখন জিজ্ঞেস ক
 | Zendesk sidebar app          | 2d   | 3d     | 5d    | Admin access to sandbox  |
 | Orders + tracking tools      | 2d   | 4d     | 8d    | Read replica available   |
 | Policy retrieval + citations | 2d   | 3d     | 5d    | One "current" space      |
-| Eval set (150 cases)         | 2d   | 3d     | 4d    | QA lead 4 hours/week     |
+| Eval set (150 cases)         | 2d   | 3d     | 4d    | QA team lead 4 hrs/week  |
 | Security review support      | 1d   | 2d     | 10d   | Review starts week 0     |
 | Onboarding + handover        | 2d   | 3d     | 4d    |                          |
 ```
 
-Likely এর মোট হিসাবটা range সহ বলুন, আর যে একটা assumption সবচেয়ে বেশি গুরুত্বপূর্ণ সেটার নাম বলে দিন।
+likely মোট সংখ্যাটা বলো range সহ, আর যে একটা assumption সবচেয়ে বেশি জরুরি সেটার নাম বলো। উপরের টেবিলে সেটা দাঁড়ায় likely 18 দিন, best 11, worst 36, আর মুখে আমি যা বলতাম:
 
-## বাস্তব দুনিয়া থেকে
+> "বানাতে সাড়ে তিন সপ্তাহের মতো লাগবে, এটাই সবচেয়ে সম্ভাব্য। প্রথম দিনেই access পেয়ে গেলে দুই সপ্তাহেও হতে পারে। বড় রিস্ক হলো security review: ওটা দেরিতে শুরু হলে শুধু ওটাই আরও দুই সপ্তাহ যোগ করতে পারে। আমরা কি এই সপ্তাহেই ওটা শুরু করতে পারি?"
 
-- $1 এর Tahoe কাণ্ডটা ঘটেছিল, কারণ একটা business rule code এ না থেকে prompt এ ছিল। এটা একটা architecture এর সিদ্ধান্ত। দেখুন [Real world #8](../REAL-WORLD.md#8-a-1-chevy-tahoe)
-- Replit এ database মুছে যাওয়াটা ছিল architecture এর ফাঁক: development আর production আলাদা করা ছিল না। দেখুন [#9](../REAL-WORLD.md#9-a-coding-agent-deletes-production)
+কখনো একটা মাত্র সংখ্যা দিও না। একটা সংখ্যা মানেই একটা প্রতিশ্রুতি হয়ে যায়, আর সৎ উত্তর হলো range টা।
 
-## কখন বুঝবেন শেষ হয়েছে
+### Decision টেবিল: এটার জন্য কতটুকু spec লাগবে?
 
-- [ ] সত্যিকারের একটা feature এর জন্য acceptance criteria সহ এক পাতার spec লিখেছেন, তারপর সেই spec ধরে coding agent দিয়ে সেটা বানিয়েছেন
-- [ ] নিজের কোনো একটা project এর architecture diagram আর data flow table বানিয়েছেন
-- [ ] Assumption সহ range ধরে estimate দিয়েছেন, আর বাস্তবে যা হয়েছে তার সাথে মিলিয়ে দেখেছেন
+| পরিস্থিতি | কী লিখবে |
+|-----------|---------------|
+| কিছু একটা আদৌ সম্ভব কি না দেখার জন্য এক দিনের spike | টিকেটে পাঁচ লাইন: লক্ষ্য, "কাজ করছে" মানে কী, কী ফেলে দেবে |
+| একটা pilot slice (FDE এর বেশিরভাগ কাজ) | spec টেমপ্লেট, দুই থেকে চার পাতা, champion আর একজন ইঞ্জিনিয়ারের review করা |
+| টাকা, ব্যক্তিগত ডেটা বা regulated কোনো process ছোঁয় এমন যেকোনো কিছু | পুরো spec, সাথে security one pager আর প্রতিটা বড় সিদ্ধান্তের জন্য একটা decision log entry (মডিউল 16) |
+| pilot চলার মাঝখানে একটা পরিবর্তন | spec এর section টা আপডেট করো, version বাড়াও, decision log এ একটা row যোগ করো। এক দিনের কাজের চেয়ে বড় হলে: একটা [change request](../templates/change-request.md) |
+
+## হাতে কলমে
+
+1. সম্প্রতি বানিয়েছ এমন একটা ফিচার নাও। তার জন্য চার রকমের requirement লেখো, প্রতিটার তিনটা করে। **জমা দেবে:** এক পাতা। যে requirement এ কোনো সংখ্যা নেই বা কোনো টেস্ট নেই, প্রতিটায় দাগ দাও
+2. উপরের অংশে Harbor Freight এর spec এর যে section গুলো বাদ গেছে (2 ইউজার আর story, 6 data flow, 7 interface) সেগুলো [টেমপ্লেট](../templates/solution-spec.md) ধরে লেখো। **জমা দেবে:** সম্পূর্ণ spec
+3. তোমার spec টা plan mode এ একটা coding agent কে দাও আর শুধু একটা plan চাও। **জমা দেবে:** ওর plan এ যত প্রশ্ন বা ভুল assumption আছে তার লিস্ট। প্রতিটাই তোমার spec এর একটা ফাঁক। spec ঠিক করো আর আবার করো, যতক্ষণ না plan টা একঘেয়ে লাগে
+4. ওই একই ফিচারের architecture ডায়াগ্রাম আর data flow টেবিল আঁকো। **জমা দেবে:** একটা ডায়াগ্রাম, একটা টেবিল, আর "যে সিদ্ধান্তগুলো লিখে রাখবে" থেকে সাতটা সিদ্ধান্ত, প্রতিটার এক লাইনের কারণ সহ, [decision log](../templates/decision-log.md) এ তোলা
+5. বানানোর কাজটা estimate করো assumption সহ একটা range টেবিলে। তারপর বানাও (বা দেখো আসলে কত সময় লেগেছিল) আর মিলিয়ে দেখো। **জমা দেবে:** টেবিলটা, একটা "actual" column সহ, আর সবচেয়ে বড় ভুলটা নিয়ে এক বাক্য
+
+## নিজেকে যাচাই করো
+
+1. sponsor বলছে "এটা accurate হতে হবে"। এটাকে requirement এ বদলাবে কীভাবে?
+2. বানানোর মাঝপথে support lead চাইল tool টা return ও সামলাক। তুমি কী করবে?
+3. তোমার coding agent হুবহু spec এ যা লেখা তাই বানিয়েছে, আর ফলাফলটা ভুল। bug টা কার?
+4. মিটিং এ জিজ্ঞেস করা হলো "কত দিন লাগবে?", আর তুমি এখনো কাজটা ভেঙে দেখোনি। কী বলবে?
+5. একটা requirement বলছে "সীমার উপরের refund এ ম্যানেজারের অনুমোদন লাগবে"। তোমার architecture এ এই নিয়মটা কোথায় থাকে?
+
+<details markdown="1">
+<summary>উত্তর দেখো</summary>
+
+1. জিজ্ঞেস করো একটা ভুল উত্তরের দাম কত আর সেটা কে ধরে, তারপর নাম ধরে ঠিক করা একটা eval set এর উপর মাপা যায় এমন একটা criterion লেখো: "150 case এর set এ অন্তত 88% খসড়া পাস করবে, আর একটাও ভুল policy cite করবে না বা refund এর প্রতিশ্রুতি দেবে না"। কে grade করবে সেটাও ঠিক করে নাও। সংখ্যা ছাড়া "accurate" কখনো পূরণও হয় না, মিসও হয় না।
+2. শুধু হ্যাঁ বা না বলে দিও না। সই করা spec এ এটা scope এর বাইরে, তাই একটা [change request](../templates/change-request.md) লেখো: এতে কী যোগ হচ্ছে, কত দিন খরচ হচ্ছে, কী পিছিয়ে যাচ্ছে। বাছাইটা sponsor কে করতে দাও। অনেক সময় ঠিক উত্তরটা হয় "phase two, লিস্টের একদম উপরে"।
+3. spec এর, মানে তোমার। agent অক্ষরে অক্ষরে কাজ করে। আগে spec ঠিক করো, তারপর কোড, যাতে দুটো তাল মিলিয়ে চলে আর পরের জন একই ভুল না করে।
+4. "কালকের মধ্যে আমি assumption সহ একটা range জানিয়ে দেব।" চাপ দিলে চওড়া একটা range দাও আর সবচেয়ে বড় অজানাটার নাম বলো। এমন একটা মাত্র সংখ্যা কখনো না, যেটায় পরে তোমাকে ধরা হবে।
+5. কোডে, যে tool বা সার্ভিস refund request তৈরি করত তার ভেতরে, একটা টেস্ট সহ। শুধু prompt এ না। খসড়াটা যাতে ঠিকঠাক পড়ায় সেজন্য prompt এ কথাটা থাকতে পারে, কিন্তু prompt control না। Tahoe র শিক্ষা এটাই।
+
+</details>
+
+## সত্যি ঘটনা থেকে
+
+- $1 এর Tahoe ঘটেছিল কারণ একটা business rule কোডে না থেকে ছিল prompt এ। ওটা একটা architecture এর সিদ্ধান্ত। দেখো [Real world #8](../REAL-WORLD.md#8-a-1-chevy-tahoe)
+- Replit এর database মুছে যাওয়াটা ছিল architecture এর একটা ফাঁক: development আর production এর মধ্যে কোনো আলাদা ভাগ ছিল না। দেখো [#9](../REAL-WORLD.md#9-a-coding-agent-deletes-production)
+
+## কখন বুঝবে শেষ
+
+- [ ] একটা আসল ফিচারের জন্য acceptance criteria সহ এক পাতার spec লিখেছ, তারপর সেই spec ধরে coding agent দিয়ে বানিয়েছ
+- [ ] তোমার একটা প্রজেক্টের architecture ডায়াগ্রাম আর data flow টেবিল এঁকেছ
+- [ ] assumption সহ range দিয়ে একটা estimate দিয়েছ আর আসলে যা হয়েছে তার সাথে মিলিয়ে দেখেছ

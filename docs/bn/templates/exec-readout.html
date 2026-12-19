@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilot এর ফলাফলের readout: [Use case] · FDE ফিল্ড গাইড</title>
+<meta name="description" content="এই মিটিং এই sponsor সিদ্ধান্ত নেন। তিরিশ মিনিট, আটটা slide বা চার পাতার একটা ডকুমেন্ট। উত্তরটা সবার আগে দাও। আগের দিন পাঠিয়ে দাও, আর তার আগে sponsor কে…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE ফিল্ড গাইড">
+<meta property="og:title" content="Pilot এর ফলাফলের readout: [Use case]">
+<meta property="og:description" content="এই মিটিং এই sponsor সিদ্ধান্ত নেন। তিরিশ মিনিট, আটটা slide বা চার পাতার একটা ডকুমেন্ট। উত্তরটা সবার আগে দাও। আগের দিন পাঠিয়ে দাও, আর তার আগে sponsor কে…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/templates/exec-readout.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/bn/templates/exec-readout.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/templates/exec-readout.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/templates/exec-readout.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/templates/exec-readout.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../../templates/exec-readout.html" lang="en" hreflang="en">English</a>
+    <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
+<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
+<a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
+</div>
+<div class="nav-section"><div class="nav-title">রোল</div>
+<a class="nav-link" href="../../bn/guide/00-what-is-an-fde.html">00 · FDE কী</a>
+<a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
+<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
+<a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
+</div>
+<div class="nav-section"><div class="nav-title">বিল্ড</div>
+<a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
+<a class="nav-link" href="../../bn/guide/03-ai-capabilities-and-limits.html">03 · AI কী পারে, কী পারে না</a>
+<a class="nav-link" href="../../bn/guide/04-building-with-llm-apis.html">04 · LLM API দিয়ে বিল্ড</a>
+<a class="nav-link" href="../../bn/guide/05-platform-decisions.html">05 · প্ল্যাটফর্ম সিদ্ধান্ত</a>
+<a class="nav-link" href="../../bn/guide/06-coding-agents-in-customer-repos.html">06 · Coding agent</a>
+<a class="nav-link" href="../../bn/guide/07-connecting-customer-systems.html">07 · কাস্টমারের সিস্টেম</a>
+<a class="nav-link" href="../../bn/guide/08-packaging-reuse.html">08 · প্যাকেজিং</a>
+<a class="nav-link" href="../../bn/guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
+<a class="nav-link" href="../../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
+<a class="nav-link" href="../../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">ডেলিভারি</div>
+<a class="nav-link" href="../../bn/guide/10-delivery-methodology.html">10 · ডেলিভারি পদ্ধতি</a>
+<a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
+<a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
+<a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
+</div>
+<div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
+<a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../../bn/guide/25-remote-and-freelance-routes.html">25 · রিমোট আর ফ্রিল্যান্স পথ</a>
+<a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
+</div>
+<div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
+<a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
+<a class="nav-link" href="../../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/case-study/documents.html">কেস স্টাডির সব ডকুমেন্ট</a>
+<a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
+<a class="nav-link" href="../../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
+</div>
+<div class="nav-section"><div class="nav-title">রেফারেন্স</div>
+<a class="nav-link active" aria-current="page" href="../../bn/templates/index.html">টেমপ্লেট</a>
+<a class="nav-link" href="../../bn/resources.html">রিসোর্স</a>
+<a class="nav-link" href="../../bn/glossary.html">শব্দকোষ</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article" tabindex="-1">
+      <div class="eyebrow">রেফারেন্স</div>
+      <h1 id="pilot-results-readout-use-case">Pilot এর ফলাফলের readout: [Use case]<a class="anchor" href="#pilot-results-readout-use-case" title="Permanent link">#</a></h1>
+<p>এই মিটিং এই sponsor সিদ্ধান্ত নেন। তিরিশ মিনিট, আটটা slide বা চার পাতার একটা ডকুমেন্ট। উত্তরটা সবার আগে দাও। আগের দিন পাঠিয়ে দাও, আর তার আগে sponsor কে আলাদা করে পুরোটা বুঝিয়ে দাও, যেন রুমে কোনো কিছুই চমক না হয়। পূরণ করা উদাহরণ: <a href="../../bn/case-study/documents.html#16-exec-readout">case study এর ডকুমেন্ট</a>।</p>
+<p><strong>কাস্টমার:</strong>  <strong>তারিখ:</strong>  <strong>উপস্থাপক:</strong>  <strong>সিদ্ধান্ত নেবেন:</strong>  <strong>Pre read পাঠানো হয়েছে:</strong></p>
+<h2 id="1-the-answer-one-slide">1. উত্তর (এক slide)<a class="anchor" href="#1-the-answer-one-slide" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>আমরা যা করতে নেমেছিলাম</strong></td>
+<td>(pilot plan এর লক্ষ্যের বাক্যটা)</td>
+</tr>
+<tr>
+<td><strong>ফলাফল</strong></td>
+<td>(এক লাইন, মূল সংখ্যাটাসহ)</td>
+</tr>
+<tr>
+<td><strong>সুপারিশ</strong></td>
+<td>Scale / Adjust করে extend / Stop</td>
+</tr>
+<tr>
+<td><strong>আজ আপনার কাছ থেকে যা দরকার</strong></td>
+<td>(সিদ্ধান্ত, বাজেট, নামগুলো)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-what-we-agreed-to-measure">2. আমরা কী মাপব বলে ঠিক করেছিলাম<a class="anchor" href="#2-what-we-agreed-to-measure" title="Permanent link">#</a></h2>
+<p>সই করা <a href="../../bn/templates/pilot-plan.html">pilot plan</a> থেকে success measure আর decision rule হুবহু তুলে দাও, কিছু না বদলে। কবে আর কে সই করেছিলেন, বলে দাও।</p>
+<h2 id="3-results">3. ফলাফল<a class="anchor" href="#3-results" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ধরন</th>
+<th>Metric</th>
+<th>Baseline</th>
+<th>Target</th>
+<th>ন্যূনতম</th>
+<th>ফলাফল</th>
+<th>পূরণ হয়েছে?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Guardrail</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Guardrail</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Adoption</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>কীভাবে মাপা হয়েছে:</strong> baseline এর মতো একই উৎস আর একই সংজ্ঞা? কোন কোন সপ্তাহ? কয়টা task?</li>
+<li><strong>Decision rule যা বলছে:</strong> scale / adjust করে extend / stop করে review</li>
+</ul>
+<h2 id="4-what-didnt-go-well">4. যা ভালো যায়নি<a class="anchor" href="#4-what-didnt-go-well" title="Permanent link">#</a></h2>
+<p>প্রতিটা pilot এই এই slide টা থাকে। বাদ দিলে রুমের আস্থাটাই হারাবে।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>কী হয়েছিল</th>
+<th>প্রভাব</th>
+<th>আমরা কী করেছি</th>
+<th>এখনো খোলা?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-what-users-said">5. ইউজাররা কী বলেছেন<a class="anchor" href="#5-what-users-said" title="Permanent link">#</a></h2>
+<p>দুই বা তিনটা আসল উক্তি, অন্তত একটা সমালোচনার। কে সবচেয়ে বেশি ব্যবহার করেছেন, কে করেননি আর কেন।</p>
+<blockquote>
+<p>""</p>
+</blockquote>
+<h2 id="6-the-money">6. টাকার হিসাব<a class="anchor" href="#6-the-money" title="Permanent link">#</a></h2>
+<p><a href="../../bn/templates/business-case.html">Business case</a> থেকে, মাপা সংখ্যা দিয়ে নতুন করে বানানো।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>মাসে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>বাঁচানো ঘণ্টা</td>
+<td></td>
+</tr>
+<tr>
+<td>Full time equivalent</td>
+<td></td>
+</tr>
+<tr>
+<td>ওই ঘণ্টাগুলোর মূল্য (capacity)</td>
+<td></td>
+</tr>
+<tr>
+<td>Cash সাশ্রয়, আর সেটার জন্য কী ঘটতে হবে</td>
+<td></td>
+</tr>
+<tr>
+<td>চালানোর খরচ</td>
+<td></td>
+</tr>
+<tr>
+<td>Rollout এর এককালীন খরচ</td>
+<td></td>
+</tr>
+<tr>
+<td>Payback</td>
+<td></td>
+</tr>
+<tr>
+<td>সাশ্রয় বা adoption অর্ধেক হলে</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-recommendation-and-plan">7. সুপারিশ আর প্ল্যান<a class="anchor" href="#7-recommendation-and-plan" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ধাপ</th>
+<th>কে</th>
+<th>কবে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Rollout:</strong> wave, তারিখ, ট্রেনিং (<a href="../../bn/templates/training-plan.html">training plan</a>)</li>
+<li><strong>মালিকানা:</strong> নাম ধরে owner, <a href="../../bn/templates/support-model.html">support model</a>, handover এর তারিখ</li>
+<li><strong>বড় পরিসরে রিস্ক:</strong> সেরা তিনটা, আর প্রতিটার mitigation</li>
+</ul>
+<h2 id="8-whats-next">8. এরপর কী<a class="anchor" href="#8-whats-next" title="Permanent link">#</a></h2>
+<p>পরের দুইটা workload, <a href="../../bn/templates/use-case-scorecard.html">scorecard</a> দিয়ে স্কোর করা। ইউজাররা যা চেয়েছিলেন আর যা phase 2 list এ গেছে।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>পরের workload</th>
+<th>স্কোর /90</th>
+<th>এখনই কেন</th>
+<th>মোটামুটি সাইজ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-the-decision">9. সিদ্ধান্ত<a class="anchor" href="#9-the-decision" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>সিদ্ধান্ত</th>
+<th>কে নিলেন</th>
+<th>তারিখ</th>
+<th>শর্ত</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>লিখিত নিয়ে রাখো। তোমার follow up ইমেইলের একটা reply হলেই চলবে। <a href="../../bn/templates/decision-log.html">Decision log</a> এ তুলে রাখো।</p>
+<h2 id="appendix-have-ready-dont-present">Appendix (হাতের কাছে রাখো, প্রেজেন্ট কোরো না)<a class="anchor" href="#appendix-have-ready-dont-present" title="Permanent link">#</a></h2>
+<ul>
+<li>পদ্ধতি: baseline আর শেষের মাপ, সংজ্ঞা, sample size</li>
+<li>Eval এর ফল, আর eval set টা কীভাবে বানানো</li>
+<li>সিকিউরিটি রিভিউয়ের ফলাফল</li>
+<li>খরচের বিস্তারিত আর sensitivity</li>
+<li>সপ্তাহ ধরে সব সমস্যা আর fix এর পুরো লিস্ট</li>
+</ul>
+<h2 id="before-the-meeting">মিটিং এর আগে<a class="anchor" href="#before-the-meeting" title="Permanent link">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/exec-readout.html#9e70da83" ><span>Sponsor সংখ্যাগুলো আলাদা করে দেখেছেন</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/exec-readout.html#5955c652" ><span>Champion প্রতিটা সংখ্যার সাথে একমত</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/exec-readout.html#dcd0bfbb" ><span>Finance rate গুলো মিলিয়ে দেখেছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/exec-readout.html#b63b9cab" ><span>একজন ইউজার দুই মিনিট কথা বলতে রাজি</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/exec-readout.html#a7ab7771" ><span>খারাপ খবরটা deck এর ভেতরেই আছে, প্রশ্নোত্তরের জন্য তুলে রাখা নেই</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/exec-readout.html#9e076188" ><span>যা চাইছ সেটা নির্দিষ্ট: একটা সিদ্ধান্ত, একটা অঙ্ক, একটা তারিখ</li>
+</ul>
+      <nav class="prev-next"><a class="pn prev" href="../../bn/templates/index.html"><small>আগের</small><span>টেমপ্লেট</span></a><span></span></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/templates/exec-readout.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
+        <span>MIT · FDE ফিল্ড গাইড</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc" aria-label="এই পেজে">
+    <div class="toc-title">এই পেজে</div>
+    <div class="toc">
+<ul>
+<li><a href="#1-the-answer-one-slide">1. উত্তর (এক slide)</a></li>
+<li><a href="#2-what-we-agreed-to-measure">2. আমরা কী মাপব বলে ঠিক করেছিলাম</a></li>
+<li><a href="#3-results">3. ফলাফল</a></li>
+<li><a href="#4-what-didnt-go-well">4. যা ভালো যায়নি</a></li>
+<li><a href="#5-what-users-said">5. ইউজাররা কী বলেছেন</a></li>
+<li><a href="#6-the-money">6. টাকার হিসাব</a></li>
+<li><a href="#7-recommendation-and-plan">7. সুপারিশ আর প্ল্যান</a></li>
+<li><a href="#8-whats-next">8. এরপর কী</a></li>
+<li><a href="#9-the-decision">9. সিদ্ধান্ত</a></li>
+<li><a href="#appendix-have-ready-dont-present">Appendix (হাতের কাছে রাখো, প্রেজেন্ট কোরো না)</a></li>
+<li><a href="#before-the-meeting">মিটিং এর আগে</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

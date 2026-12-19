@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://arafatomer66.github.io/FDE/</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/case-study/documents.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/case-study/index.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/glossary.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/guide/00-what-is-an-fde.html</loc></url>
@@ -26,6 +27,10 @@
   <url><loc>https://arafatomer66.github.io/FDE/bn/guide/19-full-stack-delivery.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/guide/20-workflow-automation.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/guide/21-gtm-engineering.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/guide/22-when-it-goes-wrong.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/guide/23-security-procurement-legal.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/guide/24-inside-your-own-company.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/guide/25-remote-and-freelance-routes.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/interview.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/labs/index.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/prerequisites.html</loc></url>
@@ -35,12 +40,28 @@
   <url><loc>https://arafatomer66.github.io/FDE/bn/roadmap.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/skills-matrix.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/baseline-capture.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/templates/business-case.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/templates/change-request.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/templates/decision-log.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/templates/demo-script.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/discovery-questions.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/templates/discovery-summary.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/templates/email-pack.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/templates/exec-readout.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/handoff.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/index.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/templates/internal-case-study.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/templates/kickoff.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/templates/meeting-notes.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/pilot-plan.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/templates/process-map.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/templates/product-feedback.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/risk-register.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/templates/security-one-pager.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/solution-spec.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/templates/stakeholder-map.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/templates/support-model.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/templates/training-plan.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/use-case-scorecard.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/weekly-status.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/case-study/documents.html</loc></url>

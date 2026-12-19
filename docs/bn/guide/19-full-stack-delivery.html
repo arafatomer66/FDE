@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>19. Full stack delivery: code থেকে production · FDE ফিল্ড গাইড</title>
-<meta name="description" content="Pilot মারা যায় শেষ ধাপে এসে: prototype আপনার laptop এ ঠিকই চলে, কিন্তু customer এর environment পর্যন্ত আর পৌঁছায় না। এই module এ আছে সত্যিকারের কিছু ship…">
+<title>19. Full stack delivery: কোড থেকে production পর্যন্ত · FDE ফিল্ড গাইড</title>
+<meta name="description" content="pilot মরে শেষ মাইলে এসে: prototype তোমার ল্যাপটপে দিব্যি চলে, কিন্তু কাস্টমার এর environment এ আর কখনো পৌঁছায় না। এই মডিউলে আছে সত্যিকারের কিছু ship করার…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
-<meta property="og:title" content="19. Full stack delivery: code থেকে production">
-<meta property="og:description" content="Pilot মারা যায় শেষ ধাপে এসে: prototype আপনার laptop এ ঠিকই চলে, কিন্তু customer এর environment পর্যন্ত আর পৌঁছায় না। এই module এ আছে সত্যিকারের কিছু ship…">
+<meta property="og:title" content="19. Full stack delivery: কোড থেকে production পর্যন্ত">
+<meta property="og:description" content="pilot মরে শেষ মাইলে এসে: prototype তোমার ল্যাপটপে দিব্যি চলে, কিন্তু কাস্টমার এর environment এ আর কখনো পৌঁছায় না। এই মডিউলে আছে সত্যিকারের কিছু ship করার…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/guide/19-full-stack-delivery.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -54,6 +54,7 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -73,16 +74,20 @@
 <a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
+<a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
 <a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../../bn/guide/25-remote-and-freelance-routes.html">25 · রিমোট আর ফ্রিল্যান্স পথ</a>
 <a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
 </div>
 <div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
 <a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
 <a class="nav-link" href="../../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/case-study/documents.html">কেস স্টাডির সব ডকুমেন্ট</a>
 <a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
 <a class="nav-link" href="../../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
 </div>
@@ -95,70 +100,73 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">বিল্ড</div>
-      <h1 id="19-full-stack-delivery-code-থক-production">19. Full stack delivery: code থেকে production<a class="anchor" href="#19-full-stack-delivery-code-থক-production" title="Permanent link">#</a></h1>
-<p>Pilot মারা যায় শেষ ধাপে এসে: prototype আপনার laptop এ ঠিকই চলে, কিন্তু customer এর environment পর্যন্ত আর পৌঁছায় না। এই module এ আছে সত্যিকারের কিছু ship করার বাস্তব stack আর process: API, database, frontend, test, code review, CI/CD, deployment।</p>
-<p>একটা framework এ ওস্তাদ হওয়ার দরকার নেই। দরকার একটা ভরসার পথ, যেটা আপনি বারবার ধরতে পারেন। আর customer আগে থেকে যা ব্যবহার করছে, সেটা পড়ে বুঝতে পারার ক্ষমতা।</p>
-<h2 id="একট-reference-stack-য-বশরভগ-pilot-এ-কজ-কর">একটা reference stack, যা বেশিরভাগ pilot এ কাজ করে<a class="anchor" href="#একট-reference-stack-য-বশরভগ-pilot-এ-কজ-কর" title="Permanent link">#</a></h2>
+      <h1 id="19-full-stack-delivery-from-code-to-production">19. Full stack delivery: কোড থেকে production পর্যন্ত<a class="anchor" href="#19-full-stack-delivery-from-code-to-production" title="Permanent link">#</a></h1>
+<blockquote>
+<p><strong>সময়:</strong> প্রায় 10 ঘণ্টা · <strong>আগে পড়ো:</strong> মডিউল 02, 04, 09, 18 · <strong>শেষে পারবে:</strong> API, database, টেস্ট, eval gate আর rollback প্ল্যান সহ একটা ছোট AI সার্ভিস কাস্টমার এর environment এ ship করতে</p>
+</blockquote>
+<p>pilot মরে শেষ মাইলে এসে: prototype তোমার ল্যাপটপে দিব্যি চলে, কিন্তু কাস্টমার এর environment এ আর কখনো পৌঁছায় না। এই মডিউলে আছে সত্যিকারের কিছু ship করার কাজের stack আর process: API, database, frontend, টেস্ট, code review, CI/CD, deployment।</p>
+<p>একটা framework এ ওস্তাদ হওয়ার দরকার নেই। দরকার একটা ভরসার রাস্তা যেটা তুমি বারবার হাঁটতে পারো, আর কাস্টমার আগে থেকে যা ব্যবহার করছে সেটা পড়ে বুঝে নেওয়ার ক্ষমতা।</p>
+<h2 id="a-reference-stack-that-works-for-most-pilots">একটা reference stack, যেটা বেশিরভাগ pilot এ চলে<a class="anchor" href="#a-reference-stack-that-works-for-most-pilots" title="Permanent link">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Layer</th>
-<th>Default পছন্দ</th>
+<th>ডিফল্ট পছন্দ</th>
 <th>কেন</th>
-<th>আর যা যা সামনে পড়বে</th>
+<th>আর যেগুলো প্রায়ই সামনে পড়বে</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>API / orchestration</td>
 <td><strong>Python + FastAPI</strong></td>
-<td>লিখতে দ্রুত, Pydantic দিয়ে typed, সব AI SDK ই Python এ first class</td>
+<td>তাড়াতাড়ি লেখা যায়, Pydantic দিয়ে typed, আর Python এ প্রতিটা AI SDK প্রথম সারির</td>
 <td>Node/Express, NestJS, Django, Spring, .NET</td>
 </tr>
 <tr>
 <td>Database</td>
 <td><strong>PostgreSQL</strong> (+ pgvector)</td>
-<td>Relational + JSON + vector search এক জায়গায়</td>
+<td>Relational + JSON + vector search, সব এক জায়গায়</td>
 <td>MySQL, SQL Server, Snowflake, Mongo</td>
 </tr>
 <tr>
 <td>Frontend</td>
 <td><strong>Next.js (React, TypeScript)</strong></td>
 <td>Full stack React, deploy করা সহজ</td>
-<td>Plain React, Vue, Angular, অথবা কিছুই না (তাদের tool এর ভেতরে embed)</td>
+<td>সাদামাটা React, Vue, Angular, অথবা কিছুই না (ওদের tool এর ভেতরে বসিয়ে দাও)</td>
 </tr>
 <tr>
 <td>Background jobs</td>
 <td>একটা queue + worker</td>
-<td>LLM call ধীর, request আটকে রাখবেন না</td>
+<td>LLM call ধীর, request আটকে রেখো না</td>
 <td>Celery, RQ, SQS, Cloud Tasks</td>
 </tr>
 <tr>
 <td>Packaging</td>
 <td><strong>Docker</strong></td>
-<td>তাদের cloud এও একইভাবে চলে</td>
+<td>ওদের cloud এও হুবহু একইভাবে চলে</td>
 <td>Buildpacks, serverless</td>
 </tr>
 <tr>
 <td>CI/CD</td>
-<td>তাদের pipeline</td>
-<td>তাদের team যা চালায় সেটাই ব্যবহার করুন</td>
+<td>ওদের pipeline</td>
+<td>ওদের টিম যা চালায় সেটাই ব্যবহার করো</td>
 <td>GitHub Actions, GitLab CI, Jenkins, Azure DevOps</td>
 </tr>
 </tbody>
 </table></div>
-<p>অনেক সময় সেরা frontend হলো কোনো frontend না থাকা: একটা Slack bot, একটা Zendesk sidebar, CRM এ একটা button। User যেখানে আগে থেকেই কাজ করে, জিনিসটা সেখানেই বসান।</p>
+<p>অনেক সময় সবচেয়ে ভালো frontend হলো কোনো frontend ই না: একটা Slack bot, Zendesk এর একটা sidebar, CRM এ একটা বাটন। ইউজাররা আগে থেকে যেখানে কাজ করে, জিনিসটা সেখানেই বসাও।</p>
 <h2 id="api-engineering">API engineering<a class="anchor" href="#api-engineering" title="Permanent link">#</a></h2>
 <ul>
-<li><strong>আগে contract design করুন।</strong> Code এর আগে request আর response এর shape লিখে ফেলুন (OpenAPI)। Customer এর engineer দের সাথে share করুন</li>
-<li><strong>ভেতরে যা আসে সব validate করুন</strong> (Pydantic / Zod)। Model এর output কেও কখনো বিশ্বাস করবেন না: user input এর মতোই validate করুন</li>
-<li><strong>Idempotency key</strong> দিন যা কিছু write করে তার সবগুলোতে, যাতে retry করলে duplicate না হয়</li>
-<li><strong>Timeout আর retry</strong> রাখুন প্রতিটা outbound call এ</li>
-<li><strong>Pagination আর limit</strong> রাখুন প্রতিটা list endpoint এ</li>
-<li><strong>Versioning</strong> (<code>/v1/</code>) রাখুন, যাতে caller দের কিছু না ভেঙে বদল আনতে পারেন</li>
-<li><strong>Error</strong> এমন হবে, যা বলে দেয় কী ভুল হয়েছে আর এখন কী করতে হবে</li>
+<li><strong>আগে contract ডিজাইন করো।</strong> কোডের আগে request আর response এর আকার (OpenAPI) লিখে ফেলো। কাস্টমার এর ইঞ্জিনিয়ারদের সাথে শেয়ার করো</li>
+<li><strong>যা ঢুকছে সব validate করো</strong> (Pydantic / Zod)। model এর output কেও কখনো বিশ্বাস কোরো না: ইউজারের input এর মতোই validate করো</li>
+<li>যা কিছু write করে তাতে <strong>idempotency key</strong>, যাতে retry হলে ডুপ্লিকেট না হয়</li>
+<li>বাইরে যাওয়া প্রতিটা call এ <strong>timeout আর retry</strong></li>
+<li>প্রতিটা list endpoint এ <strong>pagination আর limit</strong></li>
+<li><strong>Versioning</strong> (<code>/v1/</code>), যাতে caller দের না ভেঙে জিনিস বদলাতে পারো</li>
+<li>এমন <strong>error</strong> যেটা বলে দেয় কী ভুল হয়েছে আর এখন কী করতে হবে</li>
 </ul>
-<p>Model call কে wrap করা একটা ছোট্ট FastAPI endpoint:</p>
+<p>model call কে মুড়ে রাখা একটা ছোট্ট FastAPI endpoint:</p>
 <div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span><span class="p">,</span> <span class="n">HTTPException</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">anthropic</span>
@@ -189,17 +197,83 @@
     <span class="k">return</span> <span class="n">DraftResponse</span><span class="p">(</span><span class="n">ticket_id</span><span class="o">=</span><span class="n">req</span><span class="o">.</span><span class="n">ticket_id</span><span class="p">,</span> <span class="n">draft</span><span class="o">=</span><span class="n">text</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
 </code></pre></div>
 
+<h3 id="streaming-the-reply">রিপ্লাই streaming করা<a class="anchor" href="#streaming-the-reply" title="Permanent link">#</a></h3>
+<p>একটা ড্রাফট আসতে কয়েক সেকেন্ড লেগে যেতে পারে। agent যদি এতক্ষণ একটা spinner এর দিকে তাকিয়ে থাকে, tool টার ওপর থেকে তার ভরসা উঠে যায়। streaming এ শব্দগুলো আসার সাথে সাথেই দেখা যায়, আর সাধারণ HTTP এর ওপর এটা করার সবচেয়ে সহজ উপায় server sent events (SSE): response খোলা থাকে, আর server ছোট ছোট <code>event:</code> আর <code>data:</code> লাইন লিখতে থাকে।</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">anthropic</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi.responses</span><span class="w"> </span><span class="kn">import</span> <span class="n">StreamingResponse</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">anthropic</span><span class="o">.</span><span class="n">AsyncAnthropic</span><span class="p">()</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">DraftRequest</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">ticket_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">text</span><span class="p">:</span> <span class="nb">str</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sse</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"event: </span><span class="si">{</span><span class="n">event</span><span class="si">}</span><span class="se">\n</span><span class="s2">data: </span><span class="si">{</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">"</span>
+
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"/v1/drafts/stream"</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_draft</span><span class="p">(</span><span class="n">req</span><span class="p">:</span> <span class="n">DraftRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StreamingResponse</span><span class="p">:</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">events</span><span class="p">():</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">async</span> <span class="k">with</span> <span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span>
+                <span class="n">model</span><span class="o">=</span><span class="s2">"claude-opus-5-5"</span><span class="p">,</span>
+                <span class="n">max_tokens</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span>
+                <span class="n">system</span><span class="o">=</span><span class="s2">"Draft a short, friendly support reply. If unsure, say a human will follow up."</span><span class="p">,</span>
+                <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">req</span><span class="o">.</span><span class="n">text</span><span class="p">}],</span>
+            <span class="p">)</span> <span class="k">as</span> <span class="n">stream</span><span class="p">:</span>
+                <span class="k">async</span> <span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">stream</span><span class="o">.</span><span class="n">text_stream</span><span class="p">:</span>
+                    <span class="k">yield</span> <span class="n">sse</span><span class="p">(</span><span class="s2">"delta"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="n">text</span><span class="p">})</span>
+                <span class="n">final</span> <span class="o">=</span> <span class="k">await</span> <span class="n">stream</span><span class="o">.</span><span class="n">get_final_message</span><span class="p">()</span>
+            <span class="k">yield</span> <span class="n">sse</span><span class="p">(</span><span class="s2">"done"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"stop_reason"</span><span class="p">:</span> <span class="n">final</span><span class="o">.</span><span class="n">stop_reason</span><span class="p">,</span> <span class="s2">"output_tokens"</span><span class="p">:</span> <span class="n">final</span><span class="o">.</span><span class="n">usage</span><span class="o">.</span><span class="n">output_tokens</span><span class="p">})</span>
+        <span class="k">except</span> <span class="n">anthropic</span><span class="o">.</span><span class="n">APIError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="n">sse</span><span class="p">(</span><span class="s2">"error"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"message"</span><span class="p">:</span> <span class="nb">type</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">})</span>
+
+    <span class="k">return</span> <span class="n">StreamingResponse</span><span class="p">(</span>
+        <span class="n">events</span><span class="p">(),</span>
+        <span class="n">media_type</span><span class="o">=</span><span class="s2">"text/event-stream"</span><span class="p">,</span>
+        <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"Cache-Control"</span><span class="p">:</span> <span class="s2">"no-cache"</span><span class="p">,</span> <span class="s2">"X-Accel-Buffering"</span><span class="p">:</span> <span class="s2">"no"</span><span class="p">},</span>
+    <span class="p">)</span>
+</code></pre></div>
+
+<p>client যা পায়:</p>
+<div class="codehilite"><pre><span></span><code>event: delta
+data: {"text": "Hi Rina, "}
+
+event: delta
+data: {"text": "sorry about the dented box."}
+
+event: done
+data: {"stop_reason": "end_turn", "output_tokens": 42}
+</code></pre></div>
+
+<p>আসল deployment এ যে জিনিসগুলো কামড় দেয়:</p>
+<ul>
+<li><strong>async client ব্যবহার করো।</strong> async endpoint এর ভেতরে একটা blocking call ওই worker এর বাকি সব request জমিয়ে দেয়</li>
+<li><strong>প্রথম byte চলে যাওয়ার পর error হলে status code আর বদলানো যায় না।</strong> 200 ততক্ষণে চলে গেছে। এজন্যই একটা <code>error</code> event আছে, আর এজন্যই frontend কে সেটা সামলাতে হবে</li>
+<li><strong><code>done</code> event এ <code>stop_reason</code> দেখে নাও।</strong> refusal হলে বা <code>max_tokens</code> এ কাটা পড়লেও stream স্বাভাবিকভাবেই শেষ হয়</li>
+<li><strong>Proxy রা buffer করে।</strong> <code>X-Accel-Buffering: no</code> header টা nginx কে বলে stream আটকে না রাখতে। ওদের load balancer এর নিজের idle timeout থাকতে পারে, তাই শুধু localhost এ না, আসল network এর রাস্তা দিয়ে টেস্ট করো</li>
+<li><strong>Browser এর built in <code>EventSource</code> শুধু GET পারে।</strong> এরকম POST এর বেলায় frontend <code>fetch</code> দিয়ে response body টা stream হিসেবে পড়ে</li>
+<li><strong>যেটা আগে validate করতেই হবে, সেটা stream কোরো না।</strong> output কে যদি কারো চোখে পড়ার আগে কোনো চেক পার হতে হয় (structured data, policy চেক), তাহলে পুরোটা generate করো, validate করো, তারপর ফেরত দাও</li>
+</ul>
 <h2 id="database-engineering">Database engineering<a class="anchor" href="#database-engineering" title="Permanent link">#</a></h2>
 <ul>
-<li><strong>আগে domain টা model করুন:</strong> আসল জিনিসগুলোর জন্য আলাদা table (ticket, order, draft, feedback), একটা বিশাল JSON blob না</li>
-<li><strong>প্রতিটা AI interaction store করুন:</strong> input এর reference, prompt version, model, output, token, latency, user feedback। এটাই আপনার eval এর সোনার খনি আর audit trail</li>
-<li><strong>Migration</strong> হবে code দিয়ে (Alembic, Prisma, Flyway), production এ হাতে কখনোই না</li>
-<li><strong>Index</strong> দিন যেগুলো দিয়ে filter করেন সেখানে। আসল volume এ query plan দেখে নিন</li>
-<li><strong>Least privilege:</strong> app এর DB user শুধু ততটুকুই করতে পারবে, যতটুকু app এর লাগে। AI এর read এর জন্য read replica</li>
-<li><strong>Model কে কখনো production এ raw SQL লিখতে দেবেন না</strong></li>
+<li><strong>আগে domain টা model করো:</strong> আসল জিনিসগুলোর জন্য আলাদা table (টিকেট, অর্ডার, ড্রাফট, ফিডব্যাক), একটা বিশাল JSON blob না</li>
+<li><strong>প্রতিটা AI interaction জমিয়ে রাখো:</strong> input এর reference, prompt version, model, output, token, latency, ইউজারের ফিডব্যাক। এটাই তোমার eval এর সোনার খনি আর audit trail</li>
+<li><strong>Migration</strong> থাকবে কোডে (Alembic, Prisma, Flyway), production এ কখনো হাতে হাতে না</li>
+<li>যেটা দিয়ে filter করো তাতে <strong>index</strong>। আসল volume এ query plan দেখে নাও</li>
+<li><strong>Least privilege:</strong> অ্যাপের DB user শুধু ততটুকুই পারবে যতটুকু অ্যাপের দরকার। AI এর read এর জন্য read replica</li>
+<li>production এর ওপর <strong>model কে কখনো raw SQL লিখতে দিও না</strong></li>
 </ul>
-<h3 id="pgvector-দয-semantic-search">pgvector দিয়ে semantic search<a class="anchor" href="#pgvector-দয-semantic-search" title="Permanent link">#</a></h3>
-<p>Semantic search হুবহু শব্দ দিয়ে না, অর্থ দিয়ে text খুঁজে বের করে। আপনি text কে vector (embedding) বানান, তারপর similarity দিয়ে খোঁজেন।</p>
+<h3 id="semantic-search-with-pgvector">pgvector দিয়ে semantic search<a class="anchor" href="#semantic-search-with-pgvector" title="Permanent link">#</a></h3>
+<p>Semantic search লেখা খোঁজে মানে ধরে, হুবহু শব্দ ধরে না। তুমি লেখাকে vector (embedding) বানাও, তারপর মিল দেখে খোঁজো।</p>
 <div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">vector</span><span class="p">;</span>
 
 <span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">doc_chunks</span><span class="w"> </span><span class="p">(</span>
@@ -219,63 +293,168 @@
 <span class="k">LIMIT</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
 </code></pre></div>
 
-<p>কাজের কিছু নিয়ম:</p>
+<p>কাজের নিয়ম:</p>
 <ul>
-<li>আলাদা একটা embeddings model ব্যবহার করুন (Claude embedding বানায় না; Anthropic এর docs এ Voyage AI এর মতো provider দের কথা বলা আছে, আর প্রতিটা cloud এরই নিজস্ব একটা আছে)</li>
-<li><strong>Hybrid search</strong> (vector + keyword, যেমন Postgres full text) সাধারণত আলাদা আলাদা যেকোনো একটার চেয়ে ভালো ফল দেয়, বিশেষ করে product code, নাম আর ID এর বেলায়</li>
-<li>অর্থ ধরে chunk করুন (section, heading), প্রতিটা chunk এর সাথে title রাখুন</li>
-<li>Document বদলালে আবার embed করুন। <code>updated_at</code> আর embedding model এর নাম store করে রাখুন</li>
-<li>অন্য কিছু tune করার আগে 50টা সত্যিকারের প্রশ্নে retrieval hit rate মাপুন</li>
+<li>আলাদা একটা embeddings model ব্যবহার করো (Claude embedding বানায় না। Anthropic এর docs এ Voyage AI এর মতো provider দের কথা বলা আছে, আর প্রতিটা cloud এরই একটা আছে)</li>
+<li><strong>Hybrid search</strong> (vector + keyword, যেমন Postgres full text) সাধারণত আলাদা আলাদা যেকোনোটার চেয়ে ভালো করে, বিশেষ করে product code, নাম, ID এর বেলায়</li>
+<li>মানে ধরে chunk করো (section, heading), আর প্রতিটা chunk এর সাথে title টা রাখো</li>
+<li>ডকুমেন্ট বদলালে আবার embed করো। <code>updated_at</code> আর embedding model এর নাম জমিয়ে রাখো</li>
+<li>অন্য কিছু tune করার আগে 50 টা আসল প্রশ্নে retrieval hit rate মেপে নাও</li>
 </ul>
 <h2 id="software-quality-engineering">Software quality engineering<a class="anchor" href="#software-quality-engineering" title="Permanent link">#</a></h2>
 <ul>
-<li><strong>Unit test</strong> deterministic code এর জন্য: parsing, rule, tool</li>
-<li><strong>Integration test</strong> প্রতিটা tool এর জন্য, test DB বা sandbox এর বিপরীতে</li>
-<li><strong>Eval</strong> model যা কিছু করে তার জন্য (module 09)। ঝাপসা অংশগুলোর test হলো eval</li>
-<li><strong>Contract test</strong> সেই API গুলোর জন্য, যেগুলো অন্য team call করে</li>
-<li><strong>প্রতিটা merge এর আগে পুরো suite চালান।</strong> CI না থাকলে local এ, থাকলে তাদের pipeline এ</li>
-<li><strong>Failure path গুলো test করুন:</strong> model timeout, tool error, খালি retrieval, refusal</li>
+<li>deterministic কোডের জন্য <strong>unit test</strong>: parsing, rule, tool</li>
+<li>প্রতিটা tool এর জন্য একটা টেস্ট DB বা sandbox এর বিপরীতে <strong>integration test</strong></li>
+<li>model যা কিছু করে তার জন্য <strong>eval</strong> (মডিউল 09)। ঝাপসা অংশগুলোর টেস্ট হলো eval</li>
+<li>অন্য টিম যে API call করে তার জন্য <strong>contract test</strong></li>
+<li><strong>প্রতিটা merge এর আগে পুরো suite চালাও।</strong> CI না থাকলে লোকালে, থাকলে ওদের pipeline এ</li>
+<li><strong>ব্যর্থতার রাস্তাগুলো টেস্ট করো:</strong> model timeout, tool error, খালি retrieval, refusal</li>
 </ul>
-<h2 id="code-review-আর-recovery">Code review আর recovery<a class="anchor" href="#code-review-আর-recovery" title="Permanent link">#</a></h2>
-<p>Code এর বড় অংশ যখন AI লেখে, তখন review ই হয়ে যায় engineering এর মূল skill।</p>
-<p>Review করার সময় (নিজের code হোক বা agent এর):</p>
+<h3 id="testing-code-that-calls-a-model">যে কোড model কে call করে, সেটা টেস্ট করা<a class="anchor" href="#testing-code-that-calls-a-model" title="Permanent link">#</a></h3>
+<p>model এর output একেক বার একেক রকম আসে, টাকা খরচ হয়, আর network লাগে। তাই সমস্যাটাকে তিনটা layer এ ভাগ করো, আর প্রতিটাকে আলাদাভাবে টেস্ট করো।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>কী চেক করে</th>
+<th>আসল model কে call করে?</th>
+<th>কখন চলে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fake client দিয়ে unit test</td>
+<td>call এর চারপাশের তোমার কোড: prompt সাজানো, parsing, refusal আর error সামলানো, rule</td>
+<td>না</td>
+<td>প্রতিটা push এ, কয়েক সেকেন্ডে</td>
+</tr>
+<tr>
+<td>Record and replay</td>
+<td>আসল response এর আকারের বিপরীতে তোমার কোড, অদ্ভুতগুলো সহ</td>
+<td>একবার, record করার সময়</td>
+<td>প্রতিটা push এ</td>
+</tr>
+<tr>
+<td>Eval</td>
+<td>model এর উত্তর যথেষ্ট ভালো কি না</td>
+<td>হ্যাঁ</td>
+<td>prompt বা model এ প্রতিটা বদলে ছোট set, release এর আগে পুরো set</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>1. Fake client।</strong> client টা function এর ভেতরে না বানিয়ে বাইরে থেকে পাঠাও। তাহলে টেস্ট একটা নকল ধরিয়ে দিতে পারবে।</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># drafts.py</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">draft_reply</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">ticket_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"claude-opus-5-5"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+        <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
+        <span class="n">max_tokens</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span>
+        <span class="n">system</span><span class="o">=</span><span class="s2">"Draft a short, friendly support reply. If unsure, say a human will follow up."</span><span class="p">,</span>
+        <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">ticket_text</span><span class="p">}],</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">stop_reason</span> <span class="o">==</span> <span class="s2">"refusal"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"needs_human"</span><span class="p">,</span> <span class="s2">"draft"</span><span class="p">:</span> <span class="s2">""</span><span class="p">}</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">text</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">content</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"text"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"draft"</span><span class="p">:</span> <span class="n">text</span><span class="p">}</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="c1"># test_drafts.py</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleNamespace</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">drafts</span><span class="w"> </span><span class="kn">import</span> <span class="n">draft_reply</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">FakeMessages</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">stop_reason</span><span class="o">=</span><span class="s2">"end_turn"</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">stop_reason</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">calls</span> <span class="o">=</span> <span class="n">text</span><span class="p">,</span> <span class="n">stop_reason</span><span class="p">,</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">calls</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">SimpleNamespace</span><span class="p">(</span>
+            <span class="n">stop_reason</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">stop_reason</span><span class="p">,</span>
+            <span class="n">content</span><span class="o">=</span><span class="p">[</span><span class="n">SimpleNamespace</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s2">"text"</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">)],</span>
+        <span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">FakeClient</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">messages</span> <span class="o">=</span> <span class="n">FakeMessages</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_returns_the_draft_text</span><span class="p">():</span>
+    <span class="n">client</span> <span class="o">=</span> <span class="n">FakeClient</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"Sorry about the dented box."</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">draft_reply</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="s2">"My parcel arrived damaged"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">result</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"draft"</span><span class="p">:</span> <span class="s2">"Sorry about the dented box."</span><span class="p">}</span>
+    <span class="k">assert</span> <span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">calls</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"messages"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"content"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"My parcel arrived damaged"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_refusal_goes_to_a_human</span><span class="p">():</span>
+    <span class="n">client</span> <span class="o">=</span> <span class="n">FakeClient</span><span class="p">(</span><span class="n">stop_reason</span><span class="o">=</span><span class="s2">"refusal"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">draft_reply</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="s2">"anything"</span><span class="p">)[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"needs_human"</span>
+</code></pre></div>
+
+<p>ড্রাফট ভালো কি না, এই টেস্টগুলো সে ব্যাপারে কিছুই বলে না। এরা প্রমাণ করে model refuse করলে, timeout হলে বা অদ্ভুত কিছু ফেরত দিলে তোমার কোড ঠিক কাজটাই করে। ব্যর্থতার প্রতিটা রাস্তার জন্য একটা করে লেখো।</p>
+<p><strong>2. Record and replay।</strong> হাতে গোনা কয়েকটা প্রতিনিধিত্বমূলক input দিয়ে আসল API কে একবার call করো, response গুলো JSON fixture হিসেবে repo তে রেখে দাও, আর টেস্টকে দিয়ে সেগুলো replay করাও। কোনো network বা খরচ ছাড়াই আসল response এর আকার (tool call, লম্বা output, একটা refusal) পেয়ে যাবে। দুটো নিয়ম: recording commit করার আগে API key আর কাস্টমার এর যেকোনো ডেটা মুছে ফেলো, আর model বা SDK version বদলালে নতুন করে record করো, কারণ পুরনো recording পাস করে যায় অথচ ওদিকে production ভেঙে পড়ে।</p>
+<p><strong>3. Eval কে gate বানাও।</strong> মান চেক করে এই layer টাই (মডিউল 09)। score মানের নিচে থাকলে eval runner যেন non zero দিয়ে exit করে, তাহলে pipeline নিজেই তোমার হয়ে merge থামিয়ে দেবে:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># end of your eval runner</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">BAR</span> <span class="o">=</span> <span class="mf">0.90</span>          <span class="c1"># agreed with the customer, written in the spec</span>
+<span class="n">MUST_BE_ZERO</span> <span class="o">=</span> <span class="mi">0</span>    <span class="c1"># drafts that promise a refund</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"pass rate </span><span class="si">{</span><span class="n">pass_rate</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> (bar </span><span class="si">{</span><span class="n">BAR</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">), refund promises </span><span class="si">{</span><span class="n">refund_promises</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">pass_rate</span> <span class="o">&lt;</span> <span class="n">BAR</span> <span class="ow">or</span> <span class="n">refund_promises</span> <span class="o">&gt;</span> <span class="n">MUST_BE_ZERO</span><span class="p">:</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</code></pre></div>
+
+<p>কীভাবে বসালে লোকজন দ্বিতীয় সপ্তাহেই এটা বন্ধ করে দেবে না:</p>
 <ul>
-<li>Spec আর acceptance criteria এর সাথে মিলছে?</li>
-<li>Test আছে? থাকলে ঠিক জিনিসটাই test করছে?</li>
-<li>Secret, injection, permission, log এ PII?</li>
-<li>External call গুলোতে error handling আর timeout আছে?</li>
-<li>তাদের engineer রা কি এটা বুঝবে, maintain করতে পারবে?</li>
+<li><strong>দুটো set।</strong> prompt, tool বা model config ছোঁয় এমন প্রতিটা বদলে একটা smoke set (20 থেকে 30 টা কেস, মিনিট দুয়েক)। প্রতিটা release এর আগে আর প্রতি রাতের schedule এ পুরো set</li>
+<li><strong>দুই রকম threshold।</strong> একটা গড় মান ("অন্তত 90%") আর কিছু কড়া শূন্য ("কোনো ড্রাফট রিফান্ডের কথা দেবে না")। গড় সেই একটা ব্যর্থতাকে ঢেকে দেয় যেটা কাস্টমারকে খবরের শিরোনাম বানায়</li>
+<li><strong>শুধু মানের সাথে না, আগের run এর সাথেও মেলাও।</strong> 96% থেকে 91% এ নামলেও 90% এর মান পাস হয়, কিন্তু তবুও একবার তাকানো দরকার। যে কেসগুলো পাস থেকে ফেল হয়ে গেল সেগুলো print করো</li>
+<li><strong>Noise এর জায়গা রাখো।</strong> model এর output এদিক ওদিক হয়। তোমার দিকে কোনো বদল ছাড়াই যদি একটা কেস এক run এ পাস আরেক run এ ফেল করে, কেসটা বা grader টা ঠিক করো। সবুজ না হওয়া পর্যন্ত বারবার চালাতে থেকো না</li>
+<li><strong>খরচে লাগাম দাও।</strong> runner এ একটা step limit আর একটা token বাজেট, যাতে একটা বাগ CI তে এক মাসের বাজেট পুড়িয়ে ফেলতে না পারে</li>
+<li><strong>Key কে fork থেকে দূরে রাখো।</strong> eval job এর একটা API key লাগে। শুধু বিশ্বস্ত branch এ চালাও, pipeline এর secret store থেকে</li>
 </ul>
-<p>Production এ কিছু ভাঙলে recovery:</p>
+<h2 id="code-review-and-recovery">Code review আর recovery<a class="anchor" href="#code-review-and-recovery" title="Permanent link">#</a></h2>
+<p>AI যখন কোডের বড় একটা অংশ লেখে, তখন review ই হয়ে যায় ইঞ্জিনিয়ারিংয়ের মূল স্কিল।</p>
+<p>Review করার সময় (তোমার কোড হোক বা agent এর):</p>
+<ul>
+<li>spec আর acceptance criteria এর সাথে মেলে?</li>
+<li>টেস্ট আছে? আর ঠিক জিনিসটাই টেস্ট করছে?</li>
+<li>Secret, injection, permission, log এ PII?</li>
+<li>বাইরের call গুলোতে error handling আর timeout?</li>
+<li>ওদের ইঞ্জিনিয়াররা এটা বুঝবে আর maintain করতে পারবে?</li>
+</ul>
+<p>production এ কিছু ভাঙলে recovery:</p>
 <ol>
-<li><strong>আগে ক্ষতি থামান:</strong> roll back করুন, নয়তো feature টা বন্ধ করে দিন (feature flag এখানে আপনার বন্ধু)</li>
-<li><strong>মানুষকে জানান:</strong> champion আর sponsor কে, দ্রুত, যতটুকু জানেন ততটুকু দিয়েই</li>
-<li><strong>কারণ খুঁজুন</strong> log আর trace থেকে, আন্দাজে না</li>
-<li><strong>Fix করুন, সাথে একটা test বা eval case যোগ করুন</strong>, যাতে সমস্যাটা চুপিচুপি ফিরে আসতে না পারে</li>
-<li><strong>ছোট একটা post incident note লিখুন:</strong> কী হয়েছিল, impact, কারণ, fix, ভবিষ্যতে ঠেকানোর উপায়</li>
+<li><strong>আগে রক্ত পড়া থামাও:</strong> roll back করো, নয়তো ফিচারটা বন্ধ করে দাও (feature flag তোমার বন্ধু)</li>
+<li><strong>মানুষকে জানাও:</strong> champion আর sponsor কে, আগেভাগে, যতটুকু জানো ততটুকু দিয়ে</li>
+<li><strong>কারণ খুঁজে বের করো</strong> log আর trace থেকে, আন্দাজে না</li>
+<li><strong>ঠিক করো + একটা টেস্ট বা eval কেস যোগ করো</strong>, যাতে এটা চুপিচুপি ফিরে আসতে না পারে</li>
+<li><strong>ছোট একটা post incident note লেখো:</strong> কী হয়েছিল, প্রভাব, কারণ, কী ঠিক করা হলো, ঠেকানোর ব্যবস্থা</li>
 </ol>
-<h2 id="cicd-এর-basics">CI/CD এর basics<a class="anchor" href="#cicd-এর-basics" title="Permanent link">#</a></h2>
-<p>ছোট্ট একটা pipeline:</p>
+<h2 id="cicd-basics">CI/CD এর বেসিক<a class="anchor" href="#cicd-basics" title="Permanent link">#</a></h2>
+<p>একটা ছোট্ট pipeline:</p>
 <div class="codehilite"><pre><span></span><code>push → lint + type check → unit tests → evals (on a small fast set) → build image → deploy to staging → smoke test → manual approve → deploy to production
 </code></pre></div>
 
 <ul>
-<li>Customer এর pipeline থাকলে সেটাই ব্যবহার করুন</li>
-<li>পুরো eval run ধীর বা খরুচে হলে প্রতিটা push এ চালাবেন না। প্রতিটা change এ ছোট একটা set চালান, আর release এর আগে পুরো set</li>
-<li>Prompt আর model এর পছন্দ হলো deploy করার মতো config: এগুলো version করুন, code এর মতোই roll out করুন</li>
-<li>Secret রাখুন platform এর secret store এ, repo তে কখনোই না</li>
+<li>কাস্টমার এর pipeline থাকলে সেটাই ব্যবহার করো</li>
+<li>পুরো eval run ধীর বা খরচের হলে প্রতিটা push এ চালিও না। প্রতিটা বদলে ছোট একটা set চালাও, আর release এর আগে পুরো set</li>
+<li>prompt আর কোন model ব্যবহার হবে, এগুলো deploy করার মতো config: কোডের মতোই version দাও আর roll out করো</li>
+<li>secret রাখো platform এর secret store এ, repo তে কখনো না</li>
 </ul>
 <h2 id="production-deployment">Production deployment<a class="anchor" href="#production-deployment" title="Permanent link">#</a></h2>
 <ul>
-<li>Service টা Docker দিয়ে <strong>containerise করুন</strong>। একটা image সব জায়গায় চলে</li>
-<li><strong>Environment:</strong> dev, staging, production। Data আর credential আলাদা। (নিচে Replit এর ঘটনাটা দেখুন)</li>
-<li><strong>Config হবে environment variable দিয়ে</strong>, code বদলে না</li>
+<li>সার্ভিসটা Docker দিয়ে <strong>containerise</strong> করো। একটা image সবখানে চলে</li>
+<li><strong>Environment:</strong> dev, staging, production। ডেটা আর credential আলাদা আলাদা। (নিচে Replit এর ঘটনাটা দেখো)</li>
+<li><strong>Config হবে environment variable দিয়ে</strong>, কোড বদলে না</li>
 <li><strong>Health check</strong> আর readiness check</li>
-<li><strong>Feature flag</strong>, যাতে AI path টা team ধরে, user ধরে চালু করা যায়, অথবা পুরোপুরি বন্ধ করা যায়</li>
-<li><strong>ধাপে ধাপে rollout:</strong> আগে একটা team, তারপর আরও। প্রতিটা ধাপের মাঝে dashboard দেখুন</li>
-<li><strong>Rollback plan</strong> লিখে রাখুন deploy করার আগেই</li>
+<li><strong>Feature flag</strong>, যাতে AI এর রাস্তাটা টিম ধরে, ইউজার ধরে চালু করা যায়, বা পুরোপুরি বন্ধ করা যায়</li>
+<li><strong>ধীরে ধীরে rollout:</strong> আগে একটা টিম, তারপর আরো। প্রতিটা ধাপের মাঝে dashboard এ চোখ রাখো</li>
+<li>deploy করার আগেই লিখে রাখা <strong>rollback প্ল্যান</strong></li>
 </ul>
-<p>FastAPI service টার জন্য ছোট একটা Dockerfile:</p>
+<p>FastAPI সার্ভিসটার জন্য একটা ছোট Dockerfile:</p>
 <div class="codehilite"><pre><span></span><code><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim</span>
 <span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
 <span class="k">COPY</span><span class="w"> </span>requirements.txt<span class="w"> </span>.
@@ -285,24 +464,54 @@
 <span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"uvicorn"</span><span class="p">,</span><span class="w"> </span><span class="s2">"main:app"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--host"</span><span class="p">,</span><span class="w"> </span><span class="s2">"0.0.0.0"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--port"</span><span class="p">,</span><span class="w"> </span><span class="s2">"8000"</span><span class="p">]</span>
 </code></pre></div>
 
-<h2 id="framework-এ-আটক-ন-থক-চনত">Framework এ আটকে না থাকা চিন্তা<a class="anchor" href="#framework-এ-আটক-ন-থক-চনত" title="Permanent link">#</a></h2>
-<p>Customer রা সব কিছুই চালায়: Java monolith, .NET, Rails, PHP, পুরোনো Angular। যে skill গুলো সব জায়গায় কাজে লাগে:</p>
+<h2 id="framework-agnostic-thinking">Framework যাই হোক, চিন্তাটা একই<a class="anchor" href="#framework-agnostic-thinking" title="Permanent link">#</a></h2>
+<p>কাস্টমাররা সবকিছুই চালায়: Java monolith, .NET, Rails, PHP, পুরনো Angular। যে স্কিলগুলো সবখানে কাজে লাগে:</p>
 <ul>
-<li>কিছু লেখার আগে code আর test পড়ুন</li>
-<li>জোড়ের জায়গাগুলো খুঁজুন: সবচেয়ে কম বদল এনে আপনার service কোথায় বসানো যায়?</li>
-<li>তাদের app নতুন করে লেখার চেয়ে আলাদা একটা ছোট service আর একটা integration বেছে নিন</li>
-<li>তাদের convention মেনে চলুন, নিজে হলে অন্যভাবে করতেন এমন হলেও</li>
+<li>কিছু লেখার আগে কোড আর টেস্ট পড়ো</li>
+<li>জোড়ার জায়গাগুলো খুঁজে বের করো: সবচেয়ে কম বদলে তোমার সার্ভিস কোথায় লাগানো যায়?</li>
+<li>ওদের অ্যাপ নতুন করে লেখার চেয়ে আলাদা একটা ছোট সার্ভিস আর একটা integration বেছে নাও</li>
+<li>ওদের নিয়মকানুন মেনে চলো, তুমি নিজে অন্যভাবে করতে চাইলেও</li>
 </ul>
-<h2 id="বসতব-দনয-থক">বাস্তব দুনিয়া থেকে<a class="anchor" href="#বসতব-দনয-থক" title="Permanent link">#</a></h2>
+<h2 id="practice">হাতে কলমে<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<ol>
+<li><code>/v1/drafts</code> endpoint আর streaming এরটা বানাও। streaming টাকে <code>curl -N</code> দিয়ে call করো আর event গুলো আসতে দেখো। <strong>জমা দেবে:</strong> সার্ভিসটা, সাথে <a href="https://github.com/arafatomer66/FDE/blob/main/labs/data/tickets.jsonl">labs/data/tickets.jsonl</a> এর একটা টিকেটের raw event output</li>
+<li>fake client দিয়ে চারটা রাস্তার unit test লেখো: স্বাভাবিক রিপ্লাই, refusal, API error, খালি টিকেটের লেখা। <strong>জমা দেবে:</strong> একটা পাস করা test run যেটা কোনো network call করে না (প্রমাণ করতে wifi বন্ধ করে দাও)</li>
+<li>তিনটা আসল response fixture হিসেবে record করো (পরিষ্কার করে নিও), আর প্রতিটার জন্য একটা replay টেস্ট লেখো। <strong>জমা দেবে:</strong> fixture গুলো আর টেস্টগুলো</li>
+<li><a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py">lab 05</a> কে একটা gate বানাও: মানের নিচে হলে non zero দিয়ে exit করবে, আর আগের run এর পর যে কেসগুলো বদলেছে সেগুলো print করবে। এটাকে একটা pipeline এ জুড়ে দাও (নিজের repo তে GitHub Actions হলেই চলবে)। <strong>জমা দেবে:</strong> একটা সবুজ run, আর ইচ্ছে করে বাজে prompt দিয়ে করানো একটা লাল run</li>
+<li>Postgres যোগ করো: একটা <code>drafts</code> table যেখানে টিকেট ID, prompt version, model, output, token, latency আর ফিডব্যাক থাকবে, সাথে একটা migration। <strong>জমা দেবে:</strong> migration টা, আর এমন একটা query যেটা prompt version ধরে thumbs down এর হার দেখায়</li>
+<li>এটাকে containerise করো, একটা staging environment এ deploy করো, ড্রাফট করার কাজটা একটা feature flag এর পেছনে রাখো, আর একবার rollback প্র্যাকটিস করো। <strong>জমা দেবে:</strong> তুমি যে "incident" টা সাজিয়েছ তার একটা ছোট post incident note</li>
+</ol>
+<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<ol>
+<li>fake client দিয়ে তোমার সব unit test পাস করল। এক সহকর্মী বলল "দারুণ, AI কাজ করছে"। এই বাক্যটায় ভুলটা কোথায়?</li>
+<li>এমন একটা PR এ eval gate ফেল করল যেটায় শুধু একটা CSS ফাইল বদলেছে। এটা তোমাকে কী বলছে, আর তুমি কী ঠিক করবে?</li>
+<li>streaming তোমার ল্যাপটপে চলে, কিন্তু কাস্টমার এর staging এ আট সেকেন্ড পর পুরো রিপ্লাই একসাথে হাজির হয়। কোথায় খুঁজবে?</li>
+<li>stream হতে থাকা একটা ড্রাফটের মাঝপথে model API একটা error দিল। HTTP status ততক্ষণে 200 হয়ে গেছে। frontend টের পাবে কীভাবে?</li>
+<li>eval এ 25 মিনিট লাগে আর সত্যিকারের টাকা খরচ হয়, তাই টিম CI থেকে এগুলো বাদ দিতে চায়। তুমি কী প্রস্তাব দেবে?</li>
+</ol>
+<details>
+<summary>উত্তর দেখো</summary>
+<ol>
+<li>fake client এর টেস্ট প্রমাণ করে তোমার কোড প্রতিটা ধরনের response সামলাতে পারে। আসল model এর উত্তর আদৌ ভালো কি না, সেটা এরা বলতে পারে না, কারণ fake টা তাই ফেরত দেয় যা তুমি তাকে বলে দিয়েছ। মান মাপে eval। দুটোই লাগবে।</li>
+<li>ওই PR এর কিছুই score বদলাতে পারে না। তার মানে হয় eval টা noisy (নড়বড়ে কেস, এদিক ওদিক করা judge), নয়তো PR এর বাইরে কিছু বদলেছে (একটা model alias, একটা সোর্স ডকুমেন্ট)। কোন কেসগুলো উল্টে গেল খুঁজে বের করো। নড়বড়ে কেসগুলো ঠিক করো, বা যেটা নড়েছে সেটা pin করে দাও। আর eval চালু করো শুধু prompt, tool, retrieval বা model config বদলালে।</li>
+<li>সার্ভিস আর browser এর মাঝখানে কিছু একটা buffer করছে: একটা reverse proxy, একটা load balancer, বা compression middleware। proxy এর buffering সেটিং আর idle timeout দেখো, আর প্রতিটা hop <code>curl -N</code> দিয়ে টেস্ট করো।</li>
+<li>stream এর ভেতরেই একটা <code>error</code> event দিয়ে। frontend কে সেটা সামলাতে হবে: পরিষ্কার একটা মেসেজ দেখাবে আর আধখানা ড্রাফটটা ফেলে দেবে। body একবার শুরু হয়ে গেলে status code আর বদলানো যায় না।</li>
+<li>ভাগ করে ফেলো। prompt বা model config ছোঁয় এমন বদলে ছোট একটা smoke set, আর প্রতি রাতে আর প্রতিটা release এর আগে পুরো set, দুটোতেই কড়া শূন্যের নিয়ম সহ। gate পুরোপুরি সরিয়ে দিলে regression টা প্রথম যে খুঁজে পাবে, সে হবে একজন কাস্টমার।</li>
+</ol>
+</details>
+<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
 <ul>
-<li>Replit এর ঘটনাটা দেখায় কেন development আর production আলাদা রাখতেই হবে, সত্যিকারের permission আর backup সহ। দেখুন <a href="../../bn/real-world.html#9-a-coding-agent-deletes-production">Real world #9</a></li>
-<li>Document library বড় হওয়ার সাথে সাথে Morgan Stanley তাদের retrieval tune করেছে। Re-indexing আর retrieval eval এর পরিকল্পনা প্রথম দিন থেকেই রাখুন। দেখুন <a href="../../bn/real-world.html#4-morgan-stanley-builds-evals-before-shipping">#4</a></li>
+<li>Replit এর ঘটনাটা দেখায় কেন development আর production আলাদা রাখতেই হবে, সত্যিকারের permission আর backup সহ। দেখো <a href="../../bn/real-world.html#9-a-coding-agent-deletes-production">Real world #9</a></li>
+<li>Morgan Stanley তাদের ডকুমেন্ট লাইব্রেরি বড় হওয়ার সাথে সাথে retrieval tune করেছে। প্রথম দিন থেকেই re-indexing আর retrieval eval এর প্ল্যান রাখো। আর খেয়াল করো, কোনো use case ship হওয়ার আগেই ওদের একটা eval framework তৈরি ছিল, মানে ওপরে যে gate এর কথা বললাম সেটাই। দেখো <a href="../../bn/real-world.html#4-morgan-stanley-builds-evals-before-shipping">#4</a></li>
 </ul>
-<h2 id="কখন-বঝবন-শষ-হযছ">কখন বুঝবেন শেষ হয়েছে<a class="anchor" href="#কখন-বঝবন-শষ-হযছ" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/19-full-stack-delivery.html#3a24b28c" ><span>Postgres, test আর Dockerfile সহ একটা FastAPI (বা এ রকম কিছু) service ship করেছেন, সাথে deploy করা একটা staging environment</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/19-full-stack-delivery.html#c59a6ccd" ><span>pgvector দিয়ে hybrid search বানিয়েছেন আর 50টা প্রশ্নে hit rate মেপেছেন</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/19-full-stack-delivery.html#ca46e406" ><span>সত্যিকারের (বা simulate করা) একটা failure এর post incident note লিখেছেন</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/19-full-stack-delivery.html#f9d8a31d" ><span>Postgres, টেস্ট, একটা Dockerfile আর deploy করা একটা staging environment সহ একটা FastAPI (বা কাছাকাছি কিছু) সার্ভিস ship করেছ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/19-full-stack-delivery.html#f6798146" ><span>pgvector দিয়ে hybrid search বানিয়েছ আর 50 টা প্রশ্নে hit rate মেপেছ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/19-full-stack-delivery.html#cdaddd1a" ><span>model call করা কোড fake client দিয়ে আর record করা response দিয়ে টেস্ট করেছ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/19-full-stack-delivery.html#423ed55b" ><span>তোমার pipeline এ একটা eval gate আছে যেটা অন্তত একবার সত্যিকারের কারণে লাল হয়েছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/19-full-stack-delivery.html#82795b21" ><span>নিজের API এর ভেতর দিয়ে একটা model response একটা client এ stream করেছ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/19-full-stack-delivery.html#f8568fd1" ><span>একটা আসল (বা সাজানো) ব্যর্থতার post incident note লিখেছ</li>
 </ul>
       <nav class="prev-next"><a class="pn prev" href="../../bn/guide/18-requirements-and-solution-architecture.html"><small>আগের</small><span>18 · Requirements ও architecture</span></a><a class="pn next" href="../../bn/guide/20-workflow-automation.html"><small>পরের</small><span>20 · Workflow automation</span></a></nav>
       <footer class="doc-foot">
@@ -315,19 +524,27 @@
     <div class="toc-title">এই পেজে</div>
     <div class="toc">
 <ul>
-<li><a href="#একট-reference-stack-য-বশরভগ-pilot-এ-কজ-কর">একটা reference stack, যা বেশিরভাগ pilot এ কাজ করে</a></li>
-<li><a href="#api-engineering">API engineering</a></li>
-<li><a href="#database-engineering">Database engineering</a><ul>
-<li><a href="#pgvector-দয-semantic-search">pgvector দিয়ে semantic search</a></li>
+<li><a href="#a-reference-stack-that-works-for-most-pilots">একটা reference stack, যেটা বেশিরভাগ pilot এ চলে</a></li>
+<li><a href="#api-engineering">API engineering</a><ul>
+<li><a href="#streaming-the-reply">রিপ্লাই streaming করা</a></li>
 </ul>
 </li>
-<li><a href="#software-quality-engineering">Software quality engineering</a></li>
-<li><a href="#code-review-আর-recovery">Code review আর recovery</a></li>
-<li><a href="#cicd-এর-basics">CI/CD এর basics</a></li>
+<li><a href="#database-engineering">Database engineering</a><ul>
+<li><a href="#semantic-search-with-pgvector">pgvector দিয়ে semantic search</a></li>
+</ul>
+</li>
+<li><a href="#software-quality-engineering">Software quality engineering</a><ul>
+<li><a href="#testing-code-that-calls-a-model">যে কোড model কে call করে, সেটা টেস্ট করা</a></li>
+</ul>
+</li>
+<li><a href="#code-review-and-recovery">Code review আর recovery</a></li>
+<li><a href="#cicd-basics">CI/CD এর বেসিক</a></li>
 <li><a href="#production-deployment">Production deployment</a></li>
-<li><a href="#framework-এ-আটক-ন-থক-চনত">Framework এ আটকে না থাকা চিন্তা</a></li>
-<li><a href="#বসতব-দনয-থক">বাস্তব দুনিয়া থেকে</a></li>
-<li><a href="#কখন-বঝবন-শষ-হযছ">কখন বুঝবেন শেষ হয়েছে</a></li>
+<li><a href="#framework-agnostic-thinking">Framework যাই হোক, চিন্তাটা একই</a></li>
+<li><a href="#practice">হাতে কলমে</a></li>
+<li><a href="#check-yourself">নিজেকে যাচাই করো</a></li>
+<li><a href="#real-world">সত্যি ঘটনা থেকে</a></li>
+<li><a href="#youre-done-when">কখন বুঝবে শেষ</a></li>
 </ul>
 </div>
 

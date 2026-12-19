@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Risk register · FDE ফিল্ড গাইড</title>
-<meta name="description" content="Forward Deployed Engineer হওয়ার পুরো গাইড, হাতে কলমে, বাংলায়।">
+<title>রিস্ক রেজিস্টার · FDE ফিল্ড গাইড</title>
+<meta name="description" content="প্রথম সপ্তাহেই এটা খোলো। প্রতি সপ্তাহে champion এর সাথে বসে, মুখে বলে বলে রিভিউ করো। রিস্ক মানে যা ঘটতে পারে। একবার ঘটে গেলে সেটা issue: issue এর টেবিলে…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
-<meta property="og:title" content="Risk register">
-<meta property="og:description" content="Forward Deployed Engineer হওয়ার পুরো গাইড, হাতে কলমে, বাংলায়।">
+<meta property="og:title" content="রিস্ক রেজিস্টার">
+<meta property="og:description" content="প্রথম সপ্তাহেই এটা খোলো। প্রতি সপ্তাহে champion এর সাথে বসে, মুখে বলে বলে রিভিউ করো। রিস্ক মানে যা ঘটতে পারে। একবার ঘটে গেলে সেটা issue: issue এর টেবিলে…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/templates/risk-register.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -54,6 +54,7 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -73,16 +74,20 @@
 <a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
+<a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
 <a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../../bn/guide/25-remote-and-freelance-routes.html">25 · রিমোট আর ফ্রিল্যান্স পথ</a>
 <a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
 </div>
 <div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
 <a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
 <a class="nav-link" href="../../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/case-study/documents.html">কেস স্টাডির সব ডকুমেন্ট</a>
 <a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
 <a class="nav-link" href="../../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
 </div>
@@ -95,104 +100,203 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রেফারেন্স</div>
-      <h1 id="risk-register">Risk register<a class="anchor" href="#risk-register" title="Permanent link">#</a></h1>
-<p>Likelihood আর Impact: L / M / H। প্রতি সপ্তাহে review করুন।</p>
+      <h1 id="risk-register">রিস্ক রেজিস্টার<a class="anchor" href="#risk-register" title="Permanent link">#</a></h1>
+<p>প্রথম সপ্তাহেই এটা খোলো। প্রতি সপ্তাহে champion এর সাথে বসে, মুখে বলে বলে রিভিউ করো। রিস্ক মানে যা ঘটতে পারে। একবার ঘটে গেলে সেটা issue: issue এর টেবিলে সরিয়ে নাও আর কাজে নামো। পূরণ করা উদাহরণ: <a href="../../bn/case-study/documents.html#11-risk-register">কেস স্টাডি ডকুমেন্ট</a>।</p>
+<p><strong>প্রজেক্ট:</strong>  <strong>Owner (FDE):</strong>  <strong>শেষ পুরো রিভিউ:</strong></p>
+<p>Likelihood আর Impact: L / M / H। Status: Open / Watching / Mitigated / Happened / Closed।</p>
+<h2 id="risks">রিস্ক<a class="anchor" href="#risks" title="Permanent link">#</a></h2>
+<p>প্রথম নয়টা সারি আমি প্রায় প্রতিটা AI pilot এ দেখি। যেগুলো খাটে রেখে দাও, সামলানোর উপায়গুলো নিজের মতো বদলে নাও, নিজেরগুলো যোগ করো।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>#</th>
-<th>Risk</th>
+<th>রিস্ক</th>
+<th>তোলার তারিখ</th>
 <th>Likelihood</th>
 <th>Impact</th>
-<th>Mitigation</th>
+<th>Trigger (ঘটছে যে, বুঝব কীভাবে)</th>
+<th>সামলানোর উপায়</th>
 <th>Owner</th>
 <th>Status</th>
+<th>শেষ রিভিউ</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>Data access পেতে দেরি</td>
+<td>ডেটা access পেতে দেরি</td>
+<td></td>
 <td>M</td>
 <td>H</td>
-<td>Week 0 তেই request করুন, বিকল্প হিসেবে sample data</td>
+<td>চাওয়ার 3 কর্মদিবস পরেও credential নেই</td>
+<td>সপ্তাহ 0 তেই চাওয়া, বিকল্প হিসেবে নমুনা ডেটা</td>
 <td></td>
 <td>Open</td>
+<td></td>
 </tr>
 <tr>
 <td>2</td>
-<td>Security review তে pilot এর চেয়েও বেশি সময় লাগছে</td>
+<td>সিকিউরিটি রিভিউ pilot এর চেয়েও লম্বা হয়ে যায়</td>
+<td></td>
 <td>M</td>
 <td>H</td>
-<td>পাশাপাশি শুরু করুন, one pager + data flow সাথে আনুন</td>
+<td>সপ্তাহ 1 এর শেষেও কোনো reviewer এর নাম নেই</td>
+<td>পাশাপাশি শুরু করা, one pager আর data flow সাথে নিয়ে যাওয়া</td>
 <td></td>
 <td>Open</td>
+<td></td>
 </tr>
 <tr>
 <td>3</td>
-<td>User adoption কম</td>
+<td>ইউজাররা কম ব্যবহার করছেন</td>
+<td></td>
 <td>M</td>
 <td>H</td>
-<td>আগ্রহী user, তাদের tool এর ভেতরেই বসানো, সবচেয়ে বড় অভিযোগ দ্রুত fix করা</td>
+<td>সপ্তাহ 2 এ প্রথম দলের অর্ধেকেরও কম সক্রিয়</td>
+<td>আগ্রহী ইউজার, ওঁদের tool এর ভেতরেই বসানো, সবচেয়ে বড় অভিযোগটা তাড়াতাড়ি ঠিক করা</td>
 <td></td>
 <td>Open</td>
+<td></td>
 </tr>
 <tr>
 <td>4</td>
 <td>Accuracy target এর নিচে</td>
+<td></td>
 <td>M</td>
 <td>M</td>
-<td>Week 1 থেকেই eval, সরু slice, human review</td>
+<td>Eval স্কোর release bar এর নিচে</td>
+<td>সপ্তাহ 1 থেকেই eval, ছোট slice, মানুষের রিভিউ</td>
 <td></td>
 <td>Open</td>
+<td></td>
 </tr>
 <tr>
 <td>5</td>
 <td>Scope creep</td>
+<td></td>
 <td>H</td>
 <td>M</td>
-<td>Scope এর বাইরের জিনিস লিখিত, phase 2 list</td>
+<td>এক সপ্তাহে দ্বিতীয়বার "এটাও কি পারবে"</td>
+<td>লিখিত scope এর বাইরে তালিকা, phase 2 তালিকা, change request</td>
 <td></td>
 <td>Open</td>
+<td></td>
 </tr>
 <tr>
 <td>6</td>
-<td>Champion চলে গেলেন</td>
+<td>Champion চলে যান বা অন্য কাজে টেনে নেওয়া হয়</td>
+<td></td>
 <td>L</td>
 <td>H</td>
-<td>দুইজন champion, sponsor কে প্রতি সপ্তাহে note</td>
+<td>পরপর দুইটা কাজের সেশন বাদ</td>
+<td>দুইজন champion, sponsor কে সাপ্তাহিক নোট</td>
 <td></td>
 <td>Open</td>
+<td></td>
 </tr>
 <tr>
 <td>7</td>
 <td>Readout এ baseline নিয়ে আপত্তি</td>
+<td></td>
 <td>L</td>
 <td>H</td>
-<td>Pilot এর আগেই method এ sign off</td>
+<td>Pilot এর মাঝপথে কেউ পদ্ধতি নিয়ে প্রশ্ন তোলেন</td>
+<td>Pilot এর আগেই পদ্ধতিতে sign off</td>
 <td></td>
 <td>Open</td>
+<td></td>
 </tr>
 <tr>
 <td>8</td>
-<td>Document এর ভেতর দিয়ে prompt injection</td>
+<td>ডকুমেন্ট বা টিকেট দিয়ে prompt injection</td>
+<td></td>
 <td>L</td>
 <td>H</td>
-<td>Content কে data হিসেবে দেখুন, read only tool, approval gate</td>
+<td>Red team case পার হয়ে যায়, log এ অদ্ভুত tool call</td>
+<td>Content কে ডেটা হিসেবে ধরা, read only tool, approval gate</td>
 <td></td>
 <td>Open</td>
+<td></td>
 </tr>
 <tr>
 <td>9</td>
 <td>খরচ forecast এর চেয়ে বেশি</td>
+<td></td>
 <td>L</td>
 <td>M</td>
-<td>প্রতি সপ্তাহে প্রতি task এর খরচ track করুন, cache, মানানসই মাপের model</td>
+<td>টানা দুই সপ্তাহ প্রতি কাজে খরচ forecast এর ওপরে</td>
+<td>প্রতি সপ্তাহে প্রতি কাজের খরচ দেখা, cache, মাপমতো model বাছা</td>
 <td></td>
 <td>Open</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
+<h2 id="issues-risks-that-happened">Issue (যে রিস্কগুলো ঘটে গেছে)<a class="anchor" href="#issues-risks-that-happened" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Issue</th>
+<th>তারিখ</th>
+<th>এ পর্যন্ত প্রভাব</th>
+<th>যা করা হচ্ছে</th>
+<th>Owner</th>
+<th>Sponsor কে জানানো হয়েছে (তারিখ)</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-to-score">স্কোর দেবে কীভাবে<a class="anchor" href="#how-to-score" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Low</th>
+<th>Medium</th>
+<th>High</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Likelihood</strong></td>
+<td>হলে আমি অবাক হব</td>
+<td>দুই দিকেই যেতে পারে</td>
+<td>আমি ধরেই নিচ্ছি হবে</td>
+</tr>
+<tr>
+<td><strong>Impact</strong></td>
+<td>এক দুই দিন নষ্ট</td>
+<td>এক সপ্তাহ নষ্ট অথবা একটা মাপ ঝুঁকিতে</td>
+<td>Pilot ব্যর্থ, অথবা কোনো কাস্টমার বা ডেটার ক্ষতি</td>
+</tr>
+</tbody>
+</table></div>
+<p>High / High যা-ই হোক, সেটা সেই সপ্তাহেই সাপ্তাহিক আপডেট এ যাবে আর sponsor এর সামনে তোলা হবে।</p>
       <nav class="prev-next"><a class="pn prev" href="../../bn/templates/index.html"><small>আগের</small><span>টেমপ্লেট</span></a><span></span></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/bn/templates/risk-register.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
@@ -202,7 +306,14 @@
   </main>
   <aside class="toc" id="toc" aria-label="এই পেজে">
     <div class="toc-title">এই পেজে</div>
-    
+    <div class="toc">
+<ul>
+<li><a href="#risks">রিস্ক</a></li>
+<li><a href="#issues-risks-that-happened">Issue (যে রিস্কগুলো ঘটে গেছে)</a></li>
+<li><a href="#how-to-score">স্কোর দেবে কীভাবে</a></li>
+</ul>
+</div>
+
   </aside>
 </div>
 

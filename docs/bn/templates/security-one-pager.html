@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security one pager: [Use case] · FDE ফিল্ড গাইড</title>
+<meta name="description" content="সপ্তাহ 0 তেই এটা কাস্টমারের সিকিউরিটি টিমের হাতে দাও, ওরা চাওয়ার আগেই। প্রত্যেক রিভিউয়ার যে প্রশ্নগুলো দিয়ে শুরু করেন, এটা সেগুলোর উত্তর দিয়ে রাখে, তাই…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE ফিল্ড গাইড">
+<meta property="og:title" content="Security one pager: [Use case]">
+<meta property="og:description" content="সপ্তাহ 0 তেই এটা কাস্টমারের সিকিউরিটি টিমের হাতে দাও, ওরা চাওয়ার আগেই। প্রত্যেক রিভিউয়ার যে প্রশ্নগুলো দিয়ে শুরু করেন, এটা সেগুলোর উত্তর দিয়ে রাখে, তাই…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/templates/security-one-pager.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/bn/templates/security-one-pager.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/templates/security-one-pager.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/templates/security-one-pager.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/templates/security-one-pager.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../../templates/security-one-pager.html" lang="en" hreflang="en">English</a>
+    <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
+<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
+<a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
+</div>
+<div class="nav-section"><div class="nav-title">রোল</div>
+<a class="nav-link" href="../../bn/guide/00-what-is-an-fde.html">00 · FDE কী</a>
+<a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
+<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
+<a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
+</div>
+<div class="nav-section"><div class="nav-title">বিল্ড</div>
+<a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
+<a class="nav-link" href="../../bn/guide/03-ai-capabilities-and-limits.html">03 · AI কী পারে, কী পারে না</a>
+<a class="nav-link" href="../../bn/guide/04-building-with-llm-apis.html">04 · LLM API দিয়ে বিল্ড</a>
+<a class="nav-link" href="../../bn/guide/05-platform-decisions.html">05 · প্ল্যাটফর্ম সিদ্ধান্ত</a>
+<a class="nav-link" href="../../bn/guide/06-coding-agents-in-customer-repos.html">06 · Coding agent</a>
+<a class="nav-link" href="../../bn/guide/07-connecting-customer-systems.html">07 · কাস্টমারের সিস্টেম</a>
+<a class="nav-link" href="../../bn/guide/08-packaging-reuse.html">08 · প্যাকেজিং</a>
+<a class="nav-link" href="../../bn/guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
+<a class="nav-link" href="../../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
+<a class="nav-link" href="../../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">ডেলিভারি</div>
+<a class="nav-link" href="../../bn/guide/10-delivery-methodology.html">10 · ডেলিভারি পদ্ধতি</a>
+<a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
+<a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
+<a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
+</div>
+<div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
+<a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../../bn/guide/25-remote-and-freelance-routes.html">25 · রিমোট আর ফ্রিল্যান্স পথ</a>
+<a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
+</div>
+<div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
+<a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
+<a class="nav-link" href="../../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/case-study/documents.html">কেস স্টাডির সব ডকুমেন্ট</a>
+<a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
+<a class="nav-link" href="../../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
+</div>
+<div class="nav-section"><div class="nav-title">রেফারেন্স</div>
+<a class="nav-link active" aria-current="page" href="../../bn/templates/index.html">টেমপ্লেট</a>
+<a class="nav-link" href="../../bn/resources.html">রিসোর্স</a>
+<a class="nav-link" href="../../bn/glossary.html">শব্দকোষ</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article" tabindex="-1">
+      <div class="eyebrow">রেফারেন্স</div>
+      <h1 id="security-one-pager-use-case">Security one pager: [Use case]<a class="anchor" href="#security-one-pager-use-case" title="Permanent link">#</a></h1>
+<p>সপ্তাহ 0 তেই এটা কাস্টমারের সিকিউরিটি টিমের হাতে দাও, ওরা চাওয়ার আগেই। প্রত্যেক রিভিউয়ার যে প্রশ্নগুলো দিয়ে শুরু করেন, এটা সেগুলোর উত্তর দিয়ে রাখে, তাই রিভিউ সোজা কঠিন জায়গা থেকে শুরু হয়। এক পাতা আর সাথে data flow এর টেবিল, এর মধ্যেই রাখো। প্রতিটা কথা সত্যি আর যাচাই করার মতো হতে হবে: provider এর শর্তগুলো contract আর provider এর প্রকাশিত documentation থেকে নাও, কখনোই স্মৃতি থেকে না। আন্দাজে না লিখে লেখো "নিশ্চিত করা হবে"। পূরণ করা উদাহরণ: <a href="../../bn/case-study/documents.html#10-security-one-pager">case study এর ডকুমেন্ট</a>।</p>
+<p><strong>কাস্টমার:</strong>  <strong>ভার্সন:</strong>  <strong>তারিখ:</strong>  <strong>লেখক (FDE):</strong>  <strong>কাস্টমারের সিকিউরিটি রিভিউয়ার:</strong>  <strong>রিভিউয়ের অবস্থা:</strong> শুরু হয়নি / রিভিউ চলছে / pilot এর জন্য অনুমোদিত / production এর জন্য অনুমোদিত</p>
+<h2 id="1-what-it-does">1. এটা কী করে<a class="anchor" href="#1-what-it-does" title="Permanent link">#</a></h2>
+<p>সহজ ভাষায় দুই বা তিন লাইন। কারা ব্যবহার করেন, এটা কী পড়ে, কী তৈরি করে, আর কিছু ঘটার আগে কোনো মানুষ output টা রিভিউ করেন কি না।</p>
+<h2 id="2-architecture-summary">2. Architecture এর সারাংশ<a class="anchor" href="#2-architecture-summary" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>কোথায় চলে:</strong> (কাস্টমারের cloud account / আমাদের hosted service / on premises), region</li>
+<li><strong>Component:</strong></li>
+<li><strong>ইউজারদের entry point:</strong> আর তারা কীভাবে sign in করেন</li>
+<li><strong>Network path:</strong> কে কাকে call করে, কিসের ওপর দিয়ে (যেমন HTTPS / TLS), কাস্টমারের network থেকে কোনো traffic বাইরে যায় কি না</li>
+<li><strong>Diagram:</strong> লিংক</li>
+</ul>
+<h2 id="3-data-flow">3. Data flow<a class="anchor" href="#3-data-flow" title="Permanent link">#</a></h2>
+<p>প্রতি ধরনের ডেটার জন্য একটা row। কোনো field দরকার না হলে সেটা পাঠিও না।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ডেটা</th>
+<th>শ্রেণি (public / internal / confidential / personal)</th>
+<th>কোথা থেকে</th>
+<th>কোথায়</th>
+<th>Model এ পাঠানো হয়?</th>
+<th>কোথায় জমা থাকে</th>
+<th>Retention</th>
+<th>Encrypted in transit / at rest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>যে ডেটা কখনোই পাঠানো হয় না:</strong> (যেমন payment card নম্বর, password, স্বাস্থ্য সংক্রান্ত ডেটা)</p>
+<p><strong>Data minimisation:</strong> model দেখার আগে কী mask করা হয় বা বাদ দেওয়া হয়।</p>
+<h2 id="4-retention-and-deletion">4. Retention আর deletion<a class="anchor" href="#4-retention-and-deletion" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Store</th>
+<th>কী রাখা হয়</th>
+<th>কত দিন</th>
+<th>কে মুছতে পারেন</th>
+<th>মোছার অনুরোধ কীভাবে করা হয়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application log</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Prompt আর response এর log</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Eval set (আসল case)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Model provider</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Backup</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pilot শেষে:</strong> কী মোছা হবে, কী বুঝিয়ে দেওয়া হবে, কবের মধ্যে।</p>
+<h2 id="5-access">5. অ্যাক্সেস<a class="anchor" href="#5-access" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>কে / কী</th>
+<th>কিসে অ্যাক্সেস আছে</th>
+<th>লেভেল (read / write)</th>
+<th>কীভাবে দেওয়া হয়</th>
+<th>কীভাবে রিভিউ হয় আর সরানো হয়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>End user</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Application (service account)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FDE</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>কাস্টমারের admin</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Vendor সাপোর্ট</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Authentication:</strong> (SSO, MFA)</li>
+<li><strong>Secret:</strong> ___ এ রাখা, প্রতি ___ এ rotate করা হয়</li>
+<li><strong>Least privilege:</strong> service account শুধু ___ পড়তে পারে, আর ___ করতে পারে না</li>
+<li><strong>Audit log:</strong> কী রেকর্ড হয়, কোথায়, কত দিন</li>
+</ul>
+<h2 id="6-model-and-provider">6. Model আর provider<a class="anchor" href="#6-model-and-provider" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>বিষয়</th>
+<th>উত্তর</th>
+<th>উৎস (contract এর ধারা বা provider এর ডকুমেন্ট)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider আর model</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>কীভাবে পৌঁছানো হয় (সরাসরি API / কাস্টমারের cloud provider হয়ে)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Processing region</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>কাস্টমারের ডেটা কি model train করতে ব্যবহার হয়?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Input আর output কত দিন provider রাখে</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Sub processor</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Provider এর certification আর audit রিপোর্ট</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Data processing agreement করা আছে?</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-what-the-model-can-and-cannot-do">7. Model কী পারে আর কী পারে না<a class="anchor" href="#7-what-the-model-can-and-cannot-do" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ক্ষমতা</th>
+<th>অনুমতি আছে?</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>সিস্টেম থেকে পড়া</td>
+<td></td>
+<td>Read only tool, সীমিত account</td>
+</tr>
+<tr>
+<td>সিস্টেমে লেখা</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>কাস্টমার বা তৃতীয় কোনো পক্ষকে কিছু পাঠানো</td>
+<td></td>
+<td>আগে মানুষ অনুমোদন করেন</td>
+</tr>
+<tr>
+<td>মানুষ ছাড়াই কাজ করা</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>ইন্টারনেটে যাওয়া</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-prompt-injection-and-misuse-defences">8. Prompt injection আর অপব্যবহার ঠেকানোর ব্যবস্থা<a class="anchor" href="#8-prompt-injection-and-misuse-defences" title="Permanent link">#</a></h2>
+<p>Model যে লেখা পড়ে (টিকেট, ডকুমেন্ট, ওয়েব পেজ), তার ভেতরে কোনো attacker এর লেখা নির্দেশ থাকতে পারে। ধরে নাও থাকবেই।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>প্রতিরক্ষা</th>
+<th>চালু আছে?</th>
+<th>বিস্তারিত</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>অবিশ্বস্ত কনটেন্ট ডেটা হিসেবে যায়, নির্দেশ থেকে পরিষ্কার আলাদা করে</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Tool গুলো read only, অথবা লিখতে গেলে মানুষের অনুমোদন লাগে</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Tool এর input কোডে যাচাই হয় (type, অনুমোদিত মান, row এর সীমা)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Model এর হাতে কোনো secret নেই</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>ব্যবহারের আগে output চেক হয় (schema, অনুমোদিত লিংক, লুকানো কনটেন্ট নেই)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>কোম্পানির বাইরে কিছু যাওয়ার আগে একজন মানুষ রিভিউ করেন</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Red team case গুলো eval set এ আছে, আর প্রতিটা পরিবর্তনে চলে</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>ধাপ, খরচ আর rate এর ওপর সীমা</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Log দেখে বোঝা যায় model কী দেখেছিল আর কী করেছিল</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>জানা residual risk:</strong> এখনো কী ভুল হতে পারে, আর এই pilot এর জন্য সেটা কেন মেনে নেওয়া যায়।</p>
+<h2 id="9-incidents">9. Incident<a class="anchor" href="#9-incidents" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>বিষয়</th>
+<th>উত্তর</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>এখানে কোনটাকে incident ধরা হয়</td>
+<td>ভুল output কাস্টমারের কাছে পৌঁছানো, ডেটা ভুল জায়গায় চলে যাওয়া, অপ্রত্যাশিত tool action, injection এর সন্দেহ</td>
+</tr>
+<tr>
+<td>ফিচারটা কীভাবে বন্ধ করা যায়</td>
+<td></td>
+</tr>
+<tr>
+<td>Incident কন্টাক্ট, কাস্টমারের দিকে (নাম, ফোন, ইমেইল)</td>
+<td></td>
+</tr>
+<tr>
+<td>Incident কন্টাক্ট, আমাদের দিকে (নাম, ফোন, ইমেইল)</td>
+<td></td>
+</tr>
+<tr>
+<td>কাকে জানানো হয়, আর কত দ্রুত</td>
+<td></td>
+</tr>
+<tr>
+<td>Vendor এর সিকিউরিটি কন্টাক্ট</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-open-items">10. খোলা আইটেম<a class="anchor" href="#10-open-items" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>সিকিউরিটির প্রশ্ন</th>
+<th>Owner</th>
+<th>কবের মধ্যে</th>
+<th>উত্তর</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="11-approval">11. অনুমোদন<a class="anchor" href="#11-approval" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>যে scope অনুমোদিত</th>
+<th>শর্ত</th>
+<th>অনুমোদন করেছেন</th>
+<th>তারিখ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pilot (N জন ইউজার, এই ধরনের ডেটা)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Production</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+      <nav class="prev-next"><a class="pn prev" href="../../bn/templates/index.html"><small>আগের</small><span>টেমপ্লেট</span></a><span></span></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/templates/security-one-pager.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
+        <span>MIT · FDE ফিল্ড গাইড</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc" aria-label="এই পেজে">
+    <div class="toc-title">এই পেজে</div>
+    <div class="toc">
+<ul>
+<li><a href="#1-what-it-does">1. এটা কী করে</a></li>
+<li><a href="#2-architecture-summary">2. Architecture এর সারাংশ</a></li>
+<li><a href="#3-data-flow">3. Data flow</a></li>
+<li><a href="#4-retention-and-deletion">4. Retention আর deletion</a></li>
+<li><a href="#5-access">5. অ্যাক্সেস</a></li>
+<li><a href="#6-model-and-provider">6. Model আর provider</a></li>
+<li><a href="#7-what-the-model-can-and-cannot-do">7. Model কী পারে আর কী পারে না</a></li>
+<li><a href="#8-prompt-injection-and-misuse-defences">8. Prompt injection আর অপব্যবহার ঠেকানোর ব্যবস্থা</a></li>
+<li><a href="#9-incidents">9. Incident</a></li>
+<li><a href="#10-open-items">10. খোলা আইটেম</a></li>
+<li><a href="#11-approval">11. অনুমোদন</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,37 +1,118 @@
-# Prerequisites: যদি একদম শূন্য থেকে শুরু করেন
+# আগে যা জানা লাগবে: একদম শূন্য থেকে শুরু করলে
 
-এই guide ধরে নেয় আপনি আগে থেকেই software বানাতে পারেন। আপনি যদি career বদলাচ্ছেন, বা এখনো coding শিখছেন, তাহলে আগে এটা করুন। এটা free, আর প্রতিটা FDE এই ভিতের ওপরেই দাঁড়িয়ে থাকে।
+মূল গাইড ধরে নেয় তুমি আগে থেকেই software বানাতে পারো। তুমি যদি ক্যারিয়ার বদলাচ্ছ বা এখনো কোড শিখছ, তাহলে আগে এটা করো। এখানে যা যা লিংক করা আছে সব ফ্রিতে পড়া যায় (কিছু সাইট বাড়তি সার্টিফিকেট বিক্রি করে, ওটা তোমার লাগবে না)।
 
-## Step 1. Software fundamentals (6 থেকে 10 সপ্তাহ)
+সপ্তাহে 10 থেকে 12 ঘণ্টা দিলে মোটামুটি 16 সপ্তাহ লাগে। জীবনে প্রথমবার প্রোগ্রামিং করলে আরও বেশি লাগবে, আর সেটাই স্বাভাবিক। তাড়াহুড়ো কোরো না। গাইডের পরের সব FDE skill এর ওপরেই দাঁড়িয়ে আছে।
 
-- Computer, internet আর web কীভাবে কাজ করে: HTTP, DNS, client আর server
-- Command line আর Git
-- একটা language ভালোভাবে: **Python** (AI এর কাজের জন্য সেরা) অথবা **JavaScript/TypeScript** (web এর জন্য সেরা)
-- Free course: [Harvard CS50](https://cs50.harvard.edu/x/), [The Odin Project](https://www.theodinproject.com/), [freeCodeCamp](https://www.freecodecamp.org/)
+## আমি কি এই পেজটা বাদ দিতে পারি?
 
-## Step 2. Logic আর problem solving (চলতেই থাকবে)
+আজই যদি নিচের সবগুলোতে টিক দিতে পারো, সোজা [roadmap](ROADMAP.md) এ চলে যাও:
 
-- Variable, condition, loop, function, data structure (list, dictionary, set)
-- Code লেখার আগে সমস্যাটাকে ধাপে ধাপে ভেঙে নিন
-- যেকোনো problem site এ এক মাস প্রতিদিন ছোট ছোট problem practise করুন, তারপর কিছু বানানোর দিকে যান। FDE interview এ puzzle এর চেয়ে হাতে কলমে বানানোর ক্ষমতাই বেশি দেখা হয়
-
-## Step 3. Interactive software বানান (6 থেকে 8 সপ্তাহ)
-
-- HTML, CSS, একটা frontend framework (React)
-- Database সহ একটা backend (FastAPI অথবা Express + PostgreSQL)
-- তিনটা ছোট app শুরু থেকে শেষ পর্যন্ত বানান আর online এ তুলে দিন
-
-## Step 4. AI native engineering (2 থেকে 4 সপ্তাহ)
-
-- প্রতিদিন একটা coding agent ব্যবহার করুন (module 06), তবে সে যা লেখে তার প্রতিটা লাইন পড়ুন আর বুঝুন
-- নিজের app থেকে একটা LLM API call করুন (lab 01 আর 02)
-- নিয়ম: যে code আপনি ব্যাখ্যা করতে পারেন না, সেটা ship করবেন না
-
-এরপর [12 সপ্তাহের roadmap](ROADMAP.md) শুরু করুন week 1 থেকে।
-
-## মূল guide শুরু করার জন্য আমি কি তৈরি?
-
-- [ ] আমি database সহ একটা ছোট web app বানাতে আর deploy করতে পারি
+- [ ] আমি database সহ ছোট একটা web app বানিয়ে অনলাইনে তুলতে পারি
 - [ ] Git আর command line এ আমি স্বচ্ছন্দ
-- [ ] যে language এ আমি নিজে লিখিনি, সেই language এর code আমি পড়তে পারি
-- [ ] নিজের code থেকে অন্তত একটা external API call করেছি
+- [ ] অন্যের লেখা কোড পড়ে বুঝিয়ে বলতে পারি সেটা কী করে
+- [ ] নিজের কোড থেকে বাইরের একটা API call করেছি আর error সামলেছি
+- [ ] join আর group by দিয়ে একটা SQL query লিখতে পারি
+
+## নিয়মগুলো
+
+1. **দেখো না, বানাও।** এক ঘণ্টা ভিডিও দেখলে দুই ঘণ্টা কোড টাইপ করো
+2. **আগে একটাই language।** Python। এই গাইডের ল্যাবগুলো এতেই লেখা, আর AI এর কাজে এটাই সবচেয়ে বেশি চলে
+3. **সপ্তাহ 1 থেকেই সব GitHub এ তোলো।** তোমার commit history ই তোমার প্রথম পোর্টফোলিও
+4. **AI assistant কে টিউটর বানাও, ghostwriter না।** ওকে বলো বুঝিয়ে দিতে, তোমার কোড রিভিউ করতে, hint দিতে। যে লাইন তুমি বোঝাতে পারো না, সেটা রাখবে না
+5. **ছোট জিনিস শেষ করো।** একটা আধখেঁচড়া বড় প্রজেক্টের চেয়ে ছয়টা শেষ করা ছোট প্রজেক্ট ঢের ভালো
+
+## সপ্তাহ ধরে ধরে
+
+### সপ্তাহ 1 থেকে 4: Python, command line আর Git
+
+| সপ্তাহ | কী শিখবে | কোথা থেকে | কী বানাবে |
+|------|-------|------|-------|
+| 1 | Variable, condition, loop, function। Terminal থেকে script চালানো | [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/), প্রথম দিকের লেকচার। Reference হিসেবে অফিশিয়াল [Python tutorial](https://docs.python.org/3/tutorial/) | একটা tip calculator, তারপর সংখ্যা আন্দাজ করার একটা গেম |
+| 2 | List, dictionary, ফাইল, error আর exception | CS50 Python, পরের লেকচারগুলো। অনুশীলনের জন্য [Exercism's Python track](https://exercism.org/tracks/python) | এমন একটা script যা খরচের CSV পড়ে category ধরে মোট হিসাব দেখায় |
+| 3 | Shell: এদিক ওদিক যাওয়া, pipe, খোঁজা। Git: commit, branch, merge, push | [The Missing Semester](https://missing.csail.mit.edu/) (shell আর Git এর লেকচার), [Learn Git Branching](https://learngitbranching.js.org/), GitHub এর [Hello World](https://docs.github.com/en/get-started/start-your-journey/hello-world) | সপ্তাহ 1 আর 2 এর script গুলো README সহ একটা GitHub repo তে তোলো |
+| 4 | Library, virtual environment, প্রথম টেস্ট | CS50 Python (libraries, unit tests), [pytest getting started](https://docs.pytest.org/en/stable/getting-started.html) | **প্রজেক্ট 1: command line এর একটা to do list** যা ফাইলে সেভ করে, সাথে পাঁচটা টেস্ট |
+
+Computer science এর বড় ছবিটা (memory, algorithm, web কীভাবে চলে) দেখতে চাইলে [Harvard CS50x](https://cs50.harvard.edu/x/) দারুণ। ওটা লম্বা, তাই এই প্ল্যানের পাশাপাশি বা পরে করো, বানানো বাদ দিয়ে না।
+
+### সপ্তাহ 5 থেকে 6: web কীভাবে চলে, আর অন্যদের API
+
+| সপ্তাহ | কী শিখবে | কোথা থেকে | কী বানাবে |
+|------|-------|------|-------|
+| 5 | HTTP, URL, status code, JSON, client আর server | [MDN: Learn web development](https://developer.mozilla.org/en-US/docs/Learn_web_development) | Python থেকে একটা ফ্রি public API call করো আর JSON থেকে কাজের কিছু একটা print করো |
+| 6 | API key, environment variable, timeout, retry, API docs পড়া | যে API বেছে নেবে তার docs | **প্রজেক্ট 2: আসল একটা API এর ওপর command line tool** (আবহাওয়া, exchange rate, GitHub)। ভুল input আর fail করা request এ crash করা চলবে না |
+
+### সপ্তাহ 7 থেকে 8: ডেটা আর SQL
+
+| সপ্তাহ | কী শিখবে | কোথা থেকে | কী বানাবে |
+|------|-------|------|-------|
+| 7 | SELECT, WHERE, JOIN, GROUP BY | [SQLBolt](https://sqlbolt.com/) (সব lesson)। আরও গভীরে যেতে: [CS50's Introduction to Databases with SQL](https://cs50.harvard.edu/sql/) | তোমার খরচের CSV টা SQLite এ ঢোকাও আর query দিয়ে পাঁচটা প্রশ্নের উত্তর বের করো |
+| 8 | এলোমেলো ডেটা: duplicate, ফাঁকা ঘর, ভুল তারিখ। Python থেকে database ব্যবহার | Python এর built in `sqlite3` মডিউলের docs | **প্রজেক্ট 3: ডেটা পরিষ্কার করার একটা script।** এলোমেলো একটা public CSV নাও, পরিষ্কার করো, load করো, আর এক পাতার একটা রিপোর্ট লেখো: কী পেলে আর কী কী ঠিক করতে হলো |
+
+FDE দের অনেকটা সময় কাটে অন্যদের এলোমেলো ডেটার ভেতরে। প্রজেক্ট 3 দেখতে যা মনে হয়, আসল কাজের সাথে তার চেয়ে অনেক বেশি মেলে।
+
+### সপ্তাহ 9 থেকে 11: নিজের একটা backend
+
+| সপ্তাহ | কী শিখবে | কোথা থেকে | কী বানাবে |
+|------|-------|------|-------|
+| 9 | Route, request আর response model, validation | [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/) | দুইটা endpoint এর একটা API যা JSON ফেরত দেয় |
+| 10 | API এর পেছনে ডেটা রাখা। Create, read, update, delete | FastAPI tutorial (SQL databases অংশ) | ওটাতে একটা database জোড়ো |
+| 11 | API এর টেস্ট। সাধারণ login। অন্যের কোড পড়া | pytest docs। তুমি ব্যবহার করো এমন ছোট একটা open source প্রজেক্টের source পড়ো | **প্রজেক্ট 4: notes বা খরচের একটা API**, সাথে database, টেস্ট আর এমন একটা README যা দেখায় কীভাবে চালাতে হয় |
+
+### সপ্তাহ 12 থেকে 13: ডেমো দেখানোর মতো frontend
+
+তোমাকে frontend এর ওস্তাদ হতে হবে না। কাস্টমারের সামনে ব্যবহার করার মতো একটা স্ক্রিন রাখতে পারলেই চলবে।
+
+| সপ্তাহ | কী শিখবে | কোথা থেকে | কী বানাবে |
+|------|-------|------|-------|
+| 12 | HTML, CSS, JavaScript এর basics, fetch | MDN Learn web development, [javascript.info](https://javascript.info/) | একটাই পেজ, যা তোমার প্রজেক্ট 4 এর API থেকে item গুলোর তালিকা দেখায় |
+| 13 | Component আর state | [React: Learn](https://react.dev/learn) (tutorial আর "Thinking in React") | **প্রজেক্ট 5: প্রজেক্ট 4 এর জন্য ছোট একটা web front end**: তালিকা, যোগ করা, মুছে ফেলা |
+
+এর বদলে পুরো গোছানো একটা web curriculum চাও? [The Odin Project](https://www.theodinproject.com/), [freeCodeCamp](https://www.freecodecamp.org/) আর [Full Stack Open](https://fullstackopen.com/en/) তিনটাই ফ্রি আর ভালো। একটা বেছে নাও আর ওটাতেই লেগে থাকো। এক কোর্স থেকে আরেক কোর্সে লাফালাফি করতে গিয়েই সবচেয়ে বেশি মানুষ আটকে যায়।
+
+### সপ্তাহ 14: অনলাইনে তোলো
+
+| কী শিখবে | কোথা থেকে | কী বানাবে |
+|-------|------|-------|
+| Container, environment config, deploy করা, log পড়া | [Docker's get started guide](https://docs.docker.com/get-started/) আর free tier আছে এমন যেকোনো host এর docs | প্রজেক্ট 4 আর 5 একটা public URL এ চলছে। ইচ্ছা করে ভেঙে দাও আর log থেকে error টা খুঁজে বের করো |
+
+### সপ্তাহ 15 থেকে 16: AI native engineering
+
+| সপ্তাহ | কী শিখবে | কোথা থেকে | কী বানাবে |
+|------|-------|------|-------|
+| 15 | LLM API call করা, token আর খরচ পড়া, structured output | এই repo এর [ল্যাব 01](../labs/01_first_call.py) আর [ল্যাব 02](../labs/02_structured_output.py), [মডিউল 03](guide/03-ai-capabilities-and-limits.md) | দুইটা ল্যাবই চালাও। ল্যাব 02 বদলে নিজের কিছু একটা classify করাও |
+| 16 | Coding agent এর সাথে কাজ: প্ল্যান চাওয়া, ওর বদলগুলো রিভিউ করা, না বলা | [মডিউল 06](guide/06-coding-agents-in-customer-repos.md) | **প্রজেক্ট 6: প্রজেক্ট 4 এ একটা AI ফিচার যোগ করো** (যেমন, note নিজে থেকে category তে ফেলা)। দশটা টেস্ট উদাহরণ, আর কয়টা ঠিক হলো তার গোনা |
+
+এই দুই সপ্তাহ আর এরপর সারা জীবনের নিয়ম: যে কোড বোঝাতে পারো না, সেটা ship করবে না।
+
+## ছয়টা প্রজেক্ট, এক তালিকায়
+
+1. টেস্ট সহ command line এর to do list
+2. Error handling সহ আসল একটা API এর ওপর command line tool
+3. লেখা রিপোর্ট সহ ডেটা পরিষ্কার করার script
+4. Database আর টেস্ট সহ একটা API
+5. ওটার জন্য web front end
+6. দশটা টেস্ট উদাহরণ আর score সহ একটা AI ফিচার
+
+ছয়টাই GitHub এ, প্রতিটার সাথে একটা README যেখানে লেখা এটা কী করে, কীভাবে চালাতে হয় আর তুমি কী আরও ভালো করতে।
+
+## তৈরি তো? চেকলিস্ট
+
+নিচের সবগুলো সত্যি হলে [12 সপ্তাহের roadmap](ROADMAP.md) এর সপ্তাহ 1 শুরু করো:
+
+- [ ] ছয়টা প্রজেক্টই শেষ আর GitHub এ আছে
+- [ ] প্রজেক্ট 4 আর 5 একটা public URL এ অনলাইনে আছে
+- [ ] ওগুলোর প্রতিটা লাইন আমি বোঝাতে পারি
+- [ ] অচেনা ছোট একটা repo clone করে, চালিয়ে, এক ঘণ্টার মধ্যে একটা বদল করতে পারি
+- [ ] কিছু না দেখেই join আর group by দিয়ে একটা SQL query লিখতে পারি
+- [ ] log বা stack trace পড়ে একটা bug খুঁজে ঠিক করেছি
+- [ ] ল্যাব 01 আর 02 চালিয়েছি আর একটা বদলেছি
+- [ ] বন্ধুকে বোঝাতে পারি API, database আর token কী জিনিস
+
+একটা দুইটা বাকি? আগে ওগুলো ঠিক করো। পরের প্রতিটা মডিউলে এগুলো ফিরে আসবে।
+
+## আটকে গেলে
+
+- 30 মিনিটের বেশি আটকে আছ: লিখে ফেলো কী আশা করেছিলে, কী হলো আর কী কী চেষ্টা করেছ। অর্ধেক সময় লিখতে গিয়েই সমাধান হয়ে যায়। তারপর ওই নোট নিয়ে কাউকে জিজ্ঞেস করো, বা কোনো AI assistant কে
+- বোর লাগছে: খুব সম্ভব তুমি বানানোর বদলে শুধু দেখছ। লাফ দিয়ে ওই সপ্তাহের প্রজেক্টে চলে যাও, দেয়ালে ঠেকলে lesson এ ফিরে এসো
+- মাথায় চাপ বেশি লাগছে: দিনে এক ঘণ্টায় নেমে এসো, কিন্তু ধারাটা ভেঙো না। দুই সপ্তাহ বন্ধ রাখার খেসারত ধীরে চলার চেয়ে বেশি

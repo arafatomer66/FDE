@@ -1,15 +1,39 @@
-# Risk register
+# রিস্ক রেজিস্টার
 
-Likelihood আর Impact: L / M / H। প্রতি সপ্তাহে review করুন।
+প্রথম সপ্তাহেই এটা খোলো। প্রতি সপ্তাহে champion এর সাথে বসে, মুখে বলে বলে রিভিউ করো। রিস্ক মানে যা ঘটতে পারে। একবার ঘটে গেলে সেটা issue: issue এর টেবিলে সরিয়ে নাও আর কাজে নামো। পূরণ করা উদাহরণ: [কেস স্টাডি ডকুমেন্ট](../case-study/documents.md#11-risk-register)।
 
-| # | Risk | Likelihood | Impact | Mitigation | Owner | Status |
-|---|------|------------|--------|------------|-------|--------|
-| 1 | Data access পেতে দেরি | M | H | Week 0 তেই request করুন, বিকল্প হিসেবে sample data | | Open |
-| 2 | Security review তে pilot এর চেয়েও বেশি সময় লাগছে | M | H | পাশাপাশি শুরু করুন, one pager + data flow সাথে আনুন | | Open |
-| 3 | User adoption কম | M | H | আগ্রহী user, তাদের tool এর ভেতরেই বসানো, সবচেয়ে বড় অভিযোগ দ্রুত fix করা | | Open |
-| 4 | Accuracy target এর নিচে | M | M | Week 1 থেকেই eval, সরু slice, human review | | Open |
-| 5 | Scope creep | H | M | Scope এর বাইরের জিনিস লিখিত, phase 2 list | | Open |
-| 6 | Champion চলে গেলেন | L | H | দুইজন champion, sponsor কে প্রতি সপ্তাহে note | | Open |
-| 7 | Readout এ baseline নিয়ে আপত্তি | L | H | Pilot এর আগেই method এ sign off | | Open |
-| 8 | Document এর ভেতর দিয়ে prompt injection | L | H | Content কে data হিসেবে দেখুন, read only tool, approval gate | | Open |
-| 9 | খরচ forecast এর চেয়ে বেশি | L | M | প্রতি সপ্তাহে প্রতি task এর খরচ track করুন, cache, মানানসই মাপের model | | Open |
+**প্রজেক্ট:**  **Owner (FDE):**  **শেষ পুরো রিভিউ:**
+
+Likelihood আর Impact: L / M / H। Status: Open / Watching / Mitigated / Happened / Closed।
+
+## রিস্ক
+
+প্রথম নয়টা সারি আমি প্রায় প্রতিটা AI pilot এ দেখি। যেগুলো খাটে রেখে দাও, সামলানোর উপায়গুলো নিজের মতো বদলে নাও, নিজেরগুলো যোগ করো।
+
+| # | রিস্ক | তোলার তারিখ | Likelihood | Impact | Trigger (ঘটছে যে, বুঝব কীভাবে) | সামলানোর উপায় | Owner | Status | শেষ রিভিউ |
+|---|------|-------------|------------|--------|----------------------------------------|------------|-------|--------|---------------|
+| 1 | ডেটা access পেতে দেরি | | M | H | চাওয়ার 3 কর্মদিবস পরেও credential নেই | সপ্তাহ 0 তেই চাওয়া, বিকল্প হিসেবে নমুনা ডেটা | | Open | |
+| 2 | সিকিউরিটি রিভিউ pilot এর চেয়েও লম্বা হয়ে যায় | | M | H | সপ্তাহ 1 এর শেষেও কোনো reviewer এর নাম নেই | পাশাপাশি শুরু করা, one pager আর data flow সাথে নিয়ে যাওয়া | | Open | |
+| 3 | ইউজাররা কম ব্যবহার করছেন | | M | H | সপ্তাহ 2 এ প্রথম দলের অর্ধেকেরও কম সক্রিয় | আগ্রহী ইউজার, ওঁদের tool এর ভেতরেই বসানো, সবচেয়ে বড় অভিযোগটা তাড়াতাড়ি ঠিক করা | | Open | |
+| 4 | Accuracy target এর নিচে | | M | M | Eval স্কোর release bar এর নিচে | সপ্তাহ 1 থেকেই eval, ছোট slice, মানুষের রিভিউ | | Open | |
+| 5 | Scope creep | | H | M | এক সপ্তাহে দ্বিতীয়বার "এটাও কি পারবে" | লিখিত scope এর বাইরে তালিকা, phase 2 তালিকা, change request | | Open | |
+| 6 | Champion চলে যান বা অন্য কাজে টেনে নেওয়া হয় | | L | H | পরপর দুইটা কাজের সেশন বাদ | দুইজন champion, sponsor কে সাপ্তাহিক নোট | | Open | |
+| 7 | Readout এ baseline নিয়ে আপত্তি | | L | H | Pilot এর মাঝপথে কেউ পদ্ধতি নিয়ে প্রশ্ন তোলেন | Pilot এর আগেই পদ্ধতিতে sign off | | Open | |
+| 8 | ডকুমেন্ট বা টিকেট দিয়ে prompt injection | | L | H | Red team case পার হয়ে যায়, log এ অদ্ভুত tool call | Content কে ডেটা হিসেবে ধরা, read only tool, approval gate | | Open | |
+| 9 | খরচ forecast এর চেয়ে বেশি | | L | M | টানা দুই সপ্তাহ প্রতি কাজে খরচ forecast এর ওপরে | প্রতি সপ্তাহে প্রতি কাজের খরচ দেখা, cache, মাপমতো model বাছা | | Open | |
+| 10 | | | | | | | | | |
+
+## Issue (যে রিস্কগুলো ঘটে গেছে)
+
+| # | Issue | তারিখ | এ পর্যন্ত প্রভাব | যা করা হচ্ছে | Owner | Sponsor কে জানানো হয়েছে (তারিখ) | Status |
+|---|-------|------|---------------|--------|-------|---------------------|--------|
+| | | | | | | | |
+
+## স্কোর দেবে কীভাবে
+
+| | Low | Medium | High |
+|---|-----|--------|------|
+| **Likelihood** | হলে আমি অবাক হব | দুই দিকেই যেতে পারে | আমি ধরেই নিচ্ছি হবে |
+| **Impact** | এক দুই দিন নষ্ট | এক সপ্তাহ নষ্ট অথবা একটা মাপ ঝুঁকিতে | Pilot ব্যর্থ, অথবা কোনো কাস্টমার বা ডেটার ক্ষতি |
+
+High / High যা-ই হোক, সেটা সেই সপ্তাহেই সাপ্তাহিক আপডেট এ যাবে আর sponsor এর সামনে তোলা হবে।

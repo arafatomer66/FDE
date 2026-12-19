@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>07. Customer-এর system-এর সাথে সংযোগ · FDE ফিল্ড গাইড</title>
-<meta name="description" content="আসল value প্রায় সবসময় থাকে customer-এর data আর system-এ: ওদের CRM, ticket, doc, warehouse, internal API। এই module-এর বিষয় হলো model-কে নিরাপদে এগুলোর…">
+<title>07. কাস্টমারের সিস্টেমের সাথে জোড়া লাগানো · FDE ফিল্ড গাইড</title>
+<meta name="description" content="আসল দামি জিনিসটা প্রায় সবসময় থাকে কাস্টমারের ডেটা আর সিস্টেমে: তাদের CRM, টিকেট, docs, warehouse, ভেতরের API। এই মডিউলটা model কে নিরাপদে সেখানে জোড়া…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
-<meta property="og:title" content="07. Customer-এর system-এর সাথে সংযোগ">
-<meta property="og:description" content="আসল value প্রায় সবসময় থাকে customer-এর data আর system-এ: ওদের CRM, ticket, doc, warehouse, internal API। এই module-এর বিষয় হলো model-কে নিরাপদে এগুলোর…">
+<meta property="og:title" content="07. কাস্টমারের সিস্টেমের সাথে জোড়া লাগানো">
+<meta property="og:description" content="আসল দামি জিনিসটা প্রায় সবসময় থাকে কাস্টমারের ডেটা আর সিস্টেমে: তাদের CRM, টিকেট, docs, warehouse, ভেতরের API। এই মডিউলটা model কে নিরাপদে সেখানে জোড়া…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/guide/07-connecting-customer-systems.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -54,6 +54,7 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -73,16 +74,20 @@
 <a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
+<a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
 <a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../../bn/guide/25-remote-and-freelance-routes.html">25 · রিমোট আর ফ্রিল্যান্স পথ</a>
 <a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
 </div>
 <div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
 <a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
 <a class="nav-link" href="../../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/case-study/documents.html">কেস স্টাডির সব ডকুমেন্ট</a>
 <a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
 <a class="nav-link" href="../../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
 </div>
@@ -95,42 +100,265 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">বিল্ড</div>
-      <h1 id="07-customer-এর-system-এর-সথ-সযগ">07. Customer-এর system-এর সাথে সংযোগ<a class="anchor" href="#07-customer-এর-system-এর-সথ-সযগ" title="Permanent link">#</a></h1>
-<p>আসল value প্রায় সবসময় থাকে customer-এর data আর system-এ: ওদের CRM, ticket, doc, warehouse, internal API। এই module-এর বিষয় হলো model-কে নিরাপদে এগুলোর সাথে যুক্ত করা।</p>
+      <h1 id="07-connecting-to-customer-systems">07. কাস্টমারের সিস্টেমের সাথে জোড়া লাগানো<a class="anchor" href="#07-connecting-to-customer-systems" title="Permanent link">#</a></h1>
+<blockquote>
+<p><strong>সময়:</strong> প্রায় 7 ঘণ্টা · <strong>আগে পড়ো:</strong> মডিউল 04, 06 · <strong>শেষে পারবে:</strong> ছোট ছোট নির্দিষ্ট tool আর আসল auth দিয়ে একটা model কে কাস্টমারের সিস্টেমের সাথে জুড়তে, আর সেটা security review পার করাতে</p>
+</blockquote>
+<p>আসল দামি জিনিসটা প্রায় সবসময় থাকে কাস্টমারের ডেটা আর সিস্টেমে: তাদের CRM, টিকেট, docs, warehouse, ভেতরের API। এই মডিউলটা model কে নিরাপদে সেখানে জোড়া লাগানো নিয়ে, আর সেই security review নিয়ে, যেটা পার না করলে কেউ তোমাকে ঢুকতেই দেবে না।</p>
 <h2 id="mcp-model-context-protocol">MCP (Model Context Protocol)<a class="anchor" href="#mcp-model-context-protocol" title="Permanent link">#</a></h2>
-<p>MCP একটা open protocol। Model কীভাবে tool আর data-র সাথে যুক্ত হবে, সেটাকে এটা একটা standard-এ নিয়ে আসে। কোনো system-এর জন্য আপনি একবার একটা MCP server বানাবেন, তারপর MCP compatible যেকোনো client (chat app, coding agent, আপনার নিজের agent) সেটা ব্যবহার করতে পারবে।</p>
-<p>একটা MCP server যা যা দেয়:</p>
+<p>MCP একটা open protocol। model কীভাবে tool আর ডেটার সাথে যুক্ত হবে, সেটার একটা মানদণ্ড ঠিক করে দেয়। একটা সিস্টেমের জন্য একবার MCP server বানালে, MCP বোঝে এমন যেকোনো client (chat app, coding agent, তোমার নিজের agent) সেটা ব্যবহার করতে পারে।</p>
+<p>একটা MCP server যা সামনে আনে:</p>
 <ul>
-<li><strong>Tools:</strong> model যে কাজগুলো করতে পারে (ticket খোঁজা, issue তৈরি করা, query চালানো)</li>
-<li><strong>Resources:</strong> model যে data পড়তে পারে (file, record)</li>
-<li><strong>Prompts:</strong> বারবার ব্যবহার করা যায় এমন template</li>
+<li><strong>Tools:</strong> model যে কাজগুলো করতে পারে (টিকেট খোঁজা, issue তৈরি, query চালানো)</li>
+<li><strong>Resources:</strong> model যে ডেটা পড়তে পারে (ফাইল, record)</li>
+<li><strong>Prompts:</strong> বারবার ব্যবহার করার মতো টেমপ্লেট</li>
 </ul>
-<p>Transport: user-এর নিজের machine-এ চলা জিনিসের জন্য local (stdio), আর shared server-এর জন্য remote (HTTP)। Remote server-এ ঠিকঠাক auth লাগে, সাধারণত OAuth।</p>
-<p>বানানোর আগে দেখে নিন আগে থেকেই একটা আছে কি না। অনেক SaaS tool এখন নিজেরাই official MCP server দেয়।</p>
-<h2 id="ভল-integration-এর-design">ভালো integration-এর design<a class="anchor" href="#ভল-integration-এর-design" title="Permanent link">#</a></h2>
+<p>দুটো standard transport আছে:</p>
 <ul>
-<li><strong>শুরু করুন read only দিয়ে।</strong> Write action আসবে আস্থা আর eval-এর পরে</li>
-<li><strong>User-এর permission মেনে চলুন।</strong> যে মানুষটা প্রশ্ন করছে, সে যা দেখতে পারে, model-ও শুধু ততটুকুই দেখবে। যেখানে সম্ভব ওই user-এর identity ব্যবহার করুন (user-এর পক্ষ থেকে OAuth), god mode service account না</li>
-<li><strong>Tool ছোট আর নির্দিষ্ট রাখুন।</strong> <code>run_sql(query)</code>-এর চেয়ে <code>search_open_tickets(query, team)</code> অনেক ভালো</li>
-<li><strong>ভালো error।</strong> কী ভুল হয়েছে সেটা model-কে জানান, যাতে ও নিজের call ঠিক করে নিতে পারে</li>
-<li><strong>Pagination আর limit।</strong> Context-এ 10,000 row ঢেলে দেবেন না</li>
-<li><strong>Audit log।</strong> প্রতিটা tool call-এর জন্য: কে, কী, কখন, ফলাফল কী</li>
+<li><strong>stdio:</strong> client নিজেই server টাকে একটা local process হিসেবে চালু করে। একজনের মেশিনের জিনিসপত্রের জন্য ভালো। credentials আসে environment থেকে</li>
+<li><strong>Streamable HTTP:</strong> server চলে সবার জন্য খোলা কোনো জায়গায়, আর client রা HTTP দিয়ে সেখানে পৌঁছায়। টিমের deployment এ এটাই লাগে, আর এখানে আসল auth দরকার</li>
 </ul>
-<h2 id="security-review-এর-ভতর-দয-আপনক-যতই-হব">Security review (এর ভেতর দিয়ে আপনাকে যেতেই হবে)<a class="anchor" href="#security-review-এর-ভতর-দয-আপনক-যতই-হব" title="Permanent link">#</a></h2>
-<p>এই প্রশ্নগুলোর উত্তর তৈরি রাখুন:</p>
+<p>বানাতে বসার আগে দেখে নাও আগে থেকেই একটা আছে কি না। অনেক SaaS tool এখন নিজেরাই official MCP server দেয়।</p>
+<p><a href="https://github.com/arafatomer66/FDE/blob/main/labs/06_mcp_server.py">Lab 06</a> হলো একটা orders টেবিলের উপর ছোট একটা read only server। Claude Code এর সাথে এটা জুড়তে একটা কমান্ডই লাগে:</p>
+<div class="codehilite"><pre><span></span><code>claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>orders<span class="w"> </span>--<span class="w"> </span>python<span class="w"> </span>/full/path/to/06_mcp_server.py
+</code></pre></div>
+
+<p>remote server যোগ হয় <code>claude mcp add --transport http &lt;name&gt; &lt;url&gt;</code> দিয়ে, আর সেশনের ভেতরে <code>/mcp</code> দিয়ে সেখানে sign in করতে হয়।</p>
+<h2 id="auth-for-remote-servers">Remote server এর auth<a class="anchor" href="#auth-for-remote-servers" title="Permanent link">#</a></h2>
+<p>security টিম সবচেয়ে বেশি মাথা ঘামায় এই অংশটা নিয়ে, তাই মডেলটা মাথায় একদম পরিষ্কার করে নাও। <a href="https://modelcontextprotocol.io/specification/latest/basic/authorization">MCP authorization spec</a> দাঁড়িয়ে আছে OAuth 2.1 এর উপর। এখানে পক্ষ তিনটা:</p>
+<div class="codehilite"><pre><span></span><code> MCP client                    Authorization server              MCP server
+ (chat app, agent)             (the customer's identity          (your code, in front of
+                                provider, e.g. their SSO)         the orders DB)
+      │  1. call with no token                                        │
+      ├──────────────────────────────────────────────────────────────►│
+      │  2. 401 + "here is where to get a token for me"               │
+      │◄──────────────────────────────────────────────────────────────┤
+      │  3. user signs in, client gets a token                        │
+      │     that names THIS server as its audience                    │
+      ├────────────────────────────►│                                 │
+      │  4. call again with the token                                 │
+      ├──────────────────────────────────────────────────────────────►│
+      │                              5. server checks: valid? not expired?
+      │                                 issued for me? right scopes?  │
+</code></pre></div>
+
+<p>সোজা কথায় যেগুলো আসল:</p>
 <ul>
-<li>কোন data ওদের environment থেকে বাইরে যায়, আর কোথায় যায়?</li>
-<li>Data কি training-এ ব্যবহার হয়? (আপনার vendor-এর terms দেখে নিন, doc-টা হাতের কাছে রাখুন)</li>
-<li>Retention: prompt আর output কতদিন জমা থাকে?</li>
-<li>Data residency: কোন region?</li>
-<li>Auth model: user আর service কীভাবে authenticate করে?</li>
-<li>Access control: least privilege কীভাবে নিশ্চিত করা হয়?</li>
-<li>Prompt injection: একটা ক্ষতিকর document যাতে কোনো খারাপ action ঘটাতে না পারে, সেটা কী দিয়ে আটকানো হচ্ছে?</li>
-<li>Logging আর audit: কী কী record হয় আর কে দেখতে পারে?</li>
-<li>Incident response: কিছু গড়বড় হলে কী হবে?</li>
+<li><strong>তোমার MCP server একটা resource server।</strong> সে password নাড়াচাড়া করে না। কাস্টমারের identity provider যে token দিয়েছে সেটা যাচাই করে, আর metadata প্রকাশ করে client দের জানায় ওই provider টা কোথায়</li>
+<li><strong>token টা তোমার server এর জন্যই হতে হবে।</strong> client বলে দেয় সে কোন server এর জন্য token চায়, আর অন্য কিছুর জন্য দেওয়া token এলে তোমার server কে সেটা ফিরিয়ে দিতেই হবে। না হলে এক সার্ভিস থেকে চুরি হওয়া token তোমার এখানেও চলবে</li>
+<li><strong>ইউজারের token কখনো সামনে পাঠিয়ে দিও না।</strong> তোমার server এর যদি Zendesk বা orders API ডাকতে হয়, নিজের পাওয়া token টা সে forward করতে পারবে না। spec এ এটা নিষেধ ("token passthrough")। downstream সিস্টেমের জন্য তোমার server নিজের credential ব্যবহার করবে, অথবা ঠিকঠাক token exchange করবে, আর ইউজারের পরিচয়টা লাগাবে একটা filter হিসেবে</li>
+<li><strong>Scope হলো তোমার মোটা দাগের permission।</strong> <code>orders:read</code> থাকলে read tool গুলো পাওয়া যায়। write tool এর জন্য লাগে আলাদা একটা scope, যেটা বেশিরভাগ ইউজারের নেই</li>
+<li><strong>ইউজারের পরিচয় হলো তোমার সূক্ষ্ম permission।</strong> কে জিজ্ঞেস করছে সেটা token ই বলে দেয়। এটা কাজে লাগাও, যাতে Team B এর agent শুধু Team B এর queue টাই দেখে</li>
+<li><strong>protocol এ auth ঐচ্ছিক, চালু করার দায়িত্ব তোমার।</strong> auth ছাড়া remote server মানে, সে যেটাকে ঘিরে আছে সেটার দরজা হাট করে খোলা</li>
 </ul>
-<p>ছোট একটা architecture diagram আর data flow doc বানিয়ে রাখুন। প্রতিটা security review এতে দ্রুত হয়।</p>
-<h2 id="practice-করর-মত-পরচত-customer-system">Practice করার মতো পরিচিত customer system<a class="anchor" href="#practice-করর-মত-পরচত-customer-system" title="Permanent link">#</a></h2>
+<p>local stdio server এ এসবের কিছুই খাটে না। ওটা চলে ইউজার হিসেবেই, তার environment এ যে credentials আছে তাই নিয়ে। তাই ওই credentials read only আর সীমিত রেখো।</p>
+<p><a href="https://github.com/arafatomer66/FDE/blob/main/labs/10_remote_mcp_auth.py">Lab 10</a> এ এটাই বানানো হয়: একটা remote server, যে নিজের জন্য দেওয়া valid token ছাড়া call নেয় না। Python SDK তে এর অংশ দুটো: একটা token verifier, যেটা তুমি লেখো, আর একটা auth settings object, যেখানে issuer, তোমার নিজের server এর URL আর দরকারি scope গুলো বসাও।</p>
+<h2 id="designing-a-good-integration">ভালো integration কীভাবে ডিজাইন করবে<a class="anchor" href="#designing-a-good-integration" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>read only দিয়ে শুরু করো।</strong> write action আসবে ভরসা আর eval এর পরে</li>
+<li><strong>ইউজারের permission মেনে চলো।</strong> যে জিজ্ঞেস করছে সে নিজে যতটুকু দেখতে পারত, model ও ততটুকুই দেখবে। যেখানে সম্ভব তার পরিচয় ব্যবহার করো, সবকিছু পারে এমন god mode service account না</li>
+<li><strong>ছোট, নির্দিষ্ট tool।</strong> ইউজারের সত্যিকারের একটা কাজের জন্য একটা tool</li>
+<li><strong>কাজের error।</strong> কী গোলমাল হলো সেটা model কে বলো, যাতে সে নিজের call টা ঠিক করে নিতে পারে</li>
+<li><strong>Pagination আর সীমা।</strong> 10,000 row context এ ঢেলে দিও না</li>
+<li><strong>Audit log.</strong> প্রতিটা tool call: কে, কী, কখন, ফলাফল</li>
+<li><strong>নিয়ম থাকবে কোডে।</strong> refund এর সীমা আর eligibility চেক চলে tool এর ভেতরে, যেখানে চালাক কোনো prompt সেটা বদলাতে পারে না</li>
+</ul>
+<h3 id="tool-design-good-and-bad">Tool ডিজাইন: ভালো আর খারাপ<a class="anchor" href="#tool-design-good-and-bad" title="Permanent link">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>খারাপ</th>
+<th>কেন ভোগায়</th>
+<th>এর চেয়ে ভালো</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_sql(query)</code></td>
+<td>model সব টেবিল পড়তে পারে, আর prompt injection ও পারে</td>
+<td><code>get_order(order_id)</code>, <code>search_orders(status, min_charges)</code></td>
+</tr>
+<tr>
+<td><code>update_ticket(id, fields)</code></td>
+<td>যেকোনো field, যেকোনো value। যা খুশি বন্ধ বা reassign করে দিতে পারে</td>
+<td><code>add_internal_note(ticket_id, note)</code></td>
+</tr>
+<tr>
+<td><code>issue_refund(order_id, amount)</code></td>
+<td>model এর এক কথায় টাকা সরে যায়</td>
+<td><code>request_refund_review(order_id, reason)</code>, যেটা একজন মানুষের জন্য একটা task তৈরি করে</td>
+</tr>
+<tr>
+<td><code>search(q)</code>, description এ একটা মাত্র শব্দ</td>
+<td>কখন এটা ব্যবহার করবে আর <code>q</code> মানে কী, model আন্দাজ করে</td>
+<td>"Find orders by status and/or minimum number of charges. Returns at most 20 rows."</td>
+</tr>
+<tr>
+<td>database এর পুরো row ফেরত দেয়</td>
+<td>এমন column ফাঁস হয় যা কারো লাগে না (কার্ডের তথ্য, বাসার ঠিকানা)</td>
+<td>reply তে যে field গুলো লাগে শুধু সেগুলোই ফেরত দেয়</td>
+</tr>
+<tr>
+<td>Error: <code>500</code></td>
+<td>model একই call অনন্তকাল retry করতে থাকে</td>
+<td>"No order 0088213. Order numbers are 7 digits, keep leading zeros."</td>
+</tr>
+</tbody>
+</table></div>
+<p>model এর জন্য tool এর description লেখো ঠিক যেভাবে নতুন একজন কলিগকে বুঝিয়ে দিতে: এটা কী করে, কখন ব্যবহার করতে হয়, কী ফেরত আসে, সীমাগুলো কী।</p>
+<h3 id="tool-annotations">Tool annotations<a class="anchor" href="#tool-annotations" title="Permanent link">#</a></h3>
+<p>MCP তে একটা server তার প্রতিটা tool এ কিছু hint এর লেবেল লাগাতে পারে, যেমন <code>readOnlyHint</code>, <code>destructiveHint</code>, <code>idempotentHint</code> আর <code>openWorldHint</code>। client রা এগুলো কাজে লাগাতে পারে, যেমন destructive tool চালানোর আগে confirmation চাইতে। Python SDK তে:</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">mcp.server.mcpserver</span><span class="w"> </span><span class="kn">import</span> <span class="n">MCPServer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mcp.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToolAnnotations</span>
+
+<span class="n">mcp</span> <span class="o">=</span> <span class="n">MCPServer</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">)</span>
+
+
+<span class="nd">@mcp</span><span class="o">.</span><span class="n">tool</span><span class="p">(</span><span class="n">annotations</span><span class="o">=</span><span class="n">ToolAnnotations</span><span class="p">(</span><span class="n">read_only_hint</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">open_world_hint</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_order</span><span class="p">(</span><span class="n">order_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Get one order by its number: customer, amount, times charged, status."""</span>
+    <span class="o">...</span>
+</code></pre></div>
+
+<p>দুটো কথা মনে রেখো। এগুলো শুধুই hint, আর spec client দের বলে দেয়, যে server কে ভরসা করো না তার hint কেও ভরসা করো না। আর hint লাগালেই একটা tool read only হয়ে যায় না। সেটা হয় read only database connection দিয়ে (এই কারণেই lab 06 এ SQLite খোলা হয় read only mode এ)।</p>
+<h2 id="mcp-servers-are-a-supply-chain">MCP server মানে একটা supply chain<a class="anchor" href="#mcp-servers-are-a-supply-chain" title="Permanent link">#</a></h2>
+<p>local MCP server হলো একটা প্রোগ্রাম, যেটা ইউজারের মেশিনে ইউজারের access নিয়েই চলে। remote server দেখে তুমি তাকে যা পাঠাও সবটাই। আর প্রতিটা tool description হলো টেক্সট, যেটা সরাসরি model এর context এ ঢোকে। তাই third party server কে আর দশটা dependency র মতোই দেখো, শুধু সন্দেহটা একটু বেশি রেখো:</p>
+<ul>
+<li>শুধু ভরসার উৎস থেকে server install করো। কাছাকাছি নামের যে সে package এর চেয়ে vendor এর official টা নাও</li>
+<li>version pin করো। কাস্টমারের মেশিনে "latest" চালিও না। upgrade এর আগে কী বদলেছে review করো, কারণ এক version থেকে আরেক version এ server এর tool আর description বদলে যেতে পারে</li>
+<li>সে কী কী চাইছে পড়ে দেখো: কোন credentials, কোন scope, কোন network access। যতটুকু না দিলেই না, ততটুকু দাও</li>
+<li>কাস্টমারের টিমের জন্য একটা অনুমোদিত লিস্ট রাখো (managed settings দিয়ে এটা বাধ্যতামূলক করা যায়, মডিউল 06 দেখো)</li>
+<li>ধরে নাও, tool যা ফেরত দেয় তার যেকোনোটার ভেতরে অন্য কারো গুঁজে দেওয়া নির্দেশ থাকতে পারে (টিকেটের body, ওয়েব পেজ, ডকুমেন্ট)। model ওই টেক্সট পড়ছে আর হাতে একটা write tool আছে, prompt injection এভাবেই একটা action হয়ে দাঁড়ায়</li>
+</ul>
+<p>spec এর <a href="https://modelcontextprotocol.io/specification/latest/basic/security_best_practices">security best practices পেজে</a> জানা attack গুলোর লিস্ট আছে (confused deputy, token passthrough, local server compromise, আরও কিছু)। প্রথম review এর আগে একবার পড়ে নিও।</p>
+<h2 id="security-review-you-will-go-through-one">Security review (এটা তোমাকে পার হতেই হবে)<a class="anchor" href="#security-review-you-will-go-through-one" title="Permanent link">#</a></h2>
+<p>শুরু করো সপ্তাহ শূন্যতেই। সাথে নাও দুটো জিনিস: পূরণ করা একটা <a href="../../bn/templates/security-one-pager.html">security one pager</a> আর একটা data flow টেবিল। Harbor Freight এর জন্য এগুলো দেখতে কেমন, নিচে আছে। নিচের সবকিছুই একটা কাল্পনিক কাস্টমারের উদাহরণ। আসল engagement এ প্রতিটা লাইন আসতে হবে আসল contract, vendor এর প্রকাশিত terms আর আসল ডিজাইন থেকে।</p>
+<h3 id="example-one-pager-harbor-freight-reply-drafting-pilot">উদাহরণ one pager: Harbor Freight এর reply drafting pilot<a class="anchor" href="#example-one-pager-harbor-freight-reply-drafting-pilot" title="Permanent link">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>প্রশ্ন</th>
+<th>উত্তর (উদাহরণ)</th>
+<th>ভালো উত্তর দেওয়ার উপায়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>এটা কী করে?</td>
+<td>Team B এর 15 জন agent এর জন্য WISMO আর damaged item টিকেটের reply এর খসড়া লেখে। প্রতিটা reply একজন agent দেখে তারপর পাঠায়</td>
+<td>এক বাক্যে বলো, আর এটা কী পারে না সেটাও বলো</td>
+</tr>
+<tr>
+<td>কোন ডেটা আমাদের environment এর বাইরে যায়, আর কোথায় যায়?</td>
+<td>টিকেটের টেক্সট, order এর status আর tracking event, আর মিলে যাওয়া policy র প্যারাগ্রাফগুলো Amazon Bedrock হয়ে Claude এর কাছে যায়, Harbor Freight এর নিজের AWS account এর ভেতরেই। vendor চালায় এমন কোনো সিস্টেমে কিছু যায় না। payment এর তথ্য আর পুরো ঠিকানা কখনো পাঠানো হয় না</td>
+<td>field গুলোর নাম বলো। "Customer data" কোনো উত্তর না। পাঠানোর আগে কী কী ছেঁটে ফেলো সেটা বলো</td>
+</tr>
+<tr>
+<td>আমাদের ডেটা কি training এ ব্যবহার হয়?</td>
+<td>Harbor Freight এর AWS agreement আর Bedrock এর data handling ডকুমেন্টেশন অনুযায়ী, clause গুলো সংযুক্ত</td>
+<td>মুখস্থ থেকে নিজের ভাষায় বলো না। আসলে যে route ব্যবহার করছ তার এখনকার terms জুড়ে দাও আর clause টা দেখিয়ে দাও</td>
+</tr>
+<tr>
+<td>Retention</td>
+<td>model এর দিকে: সংযুক্ত AWS terms অনুযায়ী। আমাদের দিকে: খসড়া আর tool call এর log Harbor Freight এর নিজের Postgres এ 90 দিন থাকে, তারপর মুছে ফেলা হয়</td>
+<td>সবসময় দুটো উত্তর: model provider এর retention আর তোমারটা</td>
+</tr>
+<tr>
+<td>Data residency</td>
+<td>সার্ভিস চলে Harbor Freight এর নিজের AWS account এ। model এ পৌঁছানো হয় ওই একই account এর Amazon Bedrock দিয়ে, platform decision এ যে region লেখা আছে সেখানে (<a href="../../bn/guide/05-platform-decisions.html">মডিউল 05</a>)</td>
+<td>region এর নাম বলো। এখনো না জানলে কবে জানবে সেটা বলো</td>
+</tr>
+<tr>
+<td>Auth model</td>
+<td>agent রা কোম্পানির SSO দিয়ে sign in করে। MCP server শুধু তার নিজের জন্য দেওয়া token নেয়। সার্ভিস থেকে database এ যায় read only role দিয়ে</td>
+<td>উপরের ডায়াগ্রামের তিন পক্ষকে এঁকে দেখাও</td>
+</tr>
+<tr>
+<td>Access control</td>
+<td>tool গুলো read only। query filter হয় agent এর টিম ধরে। database role দুটো view পড়তে পারে, আর কিছু না</td>
+<td>role এর grant গুলো দেখাও। least privilege এমন জিনিস যা হাতেনাতে দেখানো যায়</td>
+</tr>
+<tr>
+<td>Prompt injection</td>
+<td>টিকেটের টেক্সটকে untrusted ধরা হয়। কোনো tool কিছু পাঠাতে, refund দিতে বা order বদলাতে পারে না। refund eligibility হিসাব হয় কোডে। প্রতিটা reply পাঠায় একজন মানুষ</td>
+<td>সমাধান হয়ে গেছে বলে দাবি করো না। সবচেয়ে খারাপ কী হতে পারে আর সেটা কেন ছোট, সেটা বলো</td>
+</tr>
+<tr>
+<td>Logging আর audit</td>
+<td>প্রতিটা tool call log হয় ইউজার, tool, argument, row সংখ্যা আর সময় সহ। support lead আর security এই log পড়তে পারে</td>
+<td>একটা আসল log লাইন দেখাও</td>
+</tr>
+<tr>
+<td>Incident response</td>
+<td>feature flag দিয়ে এক মিনিটের কম সময়ে সবার জন্য drafting বন্ধ করা যায়। দুই পক্ষেই নাম ধরে ঠিক করা একজন contact। দুই কর্মদিবসের মধ্যে post incident নোট</td>
+<td>বন্ধ করার switch টার নাম বলো, আর কে সেটা চাপতে পারে</td>
+</tr>
+<tr>
+<td>Third party component</td>
+<td>আমাদের লেখা একটা MCP server (তাদের repo তে), version pin করা, কোনো community server নেই</td>
+<td>ডেটা ছোঁয় এমন প্রতিটা dependency র লিস্ট দাও</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="example-data-flow-table">উদাহরণ data flow টেবিল<a class="anchor" href="#example-data-flow-table" title="Permanent link">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ডেটা</th>
+<th>কোথা থেকে</th>
+<th>কোথায়</th>
+<th>জমা থাকে?</th>
+<th>ব্যক্তিগত ডেটা আছে?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>টিকেটের subject আর body</td>
+<td>Zendesk</td>
+<td>Drafting সার্ভিস, তারপর Amazon Bedrock এর Claude (একই AWS account)</td>
+<td>সার্ভিস: 90 দিন। Bedrock: AWS terms অনুযায়ী</td>
+<td>হ্যাঁ (নাম, কখনো কখনো free text এ ঠিকানা)</td>
+</tr>
+<tr>
+<td>Order status, tracking event</td>
+<td>Orders DB (read only view)</td>
+<td>Drafting সার্ভিস, তারপর Amazon Bedrock এর Claude</td>
+<td>সার্ভিস: 90 দিন</td>
+<td>শুধু order নম্বর</td>
+</tr>
+<tr>
+<td>Policy র প্যারাগ্রাফ</td>
+<td>Confluence (current policies space)</td>
+<td>Retrieval index, তারপর Amazon Bedrock এর Claude</td>
+<td>Index: পেজ না বদলানো পর্যন্ত</td>
+<td>না</td>
+</tr>
+<tr>
+<td>Reply এর খসড়া</td>
+<td>Amazon Bedrock এর Claude</td>
+<td>Zendesk sidebar</td>
+<td>সার্ভিস: 90 দিন</td>
+<td>হ্যাঁ</td>
+</tr>
+<tr>
+<td>Tool call এর audit log</td>
+<td>MCP server</td>
+<td>Harbor Freight Postgres</td>
+<td>1 বছর</td>
+<td>User ID, order নম্বর</td>
+</tr>
+<tr>
+<td>Payment এর তথ্য</td>
+<td>Orders DB</td>
+<td>কোথাও না। view তে নেই</td>
+<td>প্রযোজ্য না</td>
+<td>পাঠানো হয় না</td>
+</tr>
+</tbody>
+</table></div>
+<p>শেষ row টা কিন্তু জরুরি। তুমি ইচ্ছা করে কী বাদ রেখেছ সেটা দেখালে reviewer রা হাঁফ ছেড়ে বাঁচে।</p>
+<p>review এ কোনো উত্তর জানা না থাকলে বলো "এটা আমার জানা নেই, বৃহস্পতিবারের মধ্যে নিশ্চিত করে জানাব", আর লিখে রাখো। আন্দাজে দেওয়া উত্তর পরে ভুল বেরোলে পুরো review টাই হাতছাড়া হয়।</p>
+<h2 id="common-customer-systems-to-practise-on">প্র্যাকটিসের জন্য কাস্টমারদের চেনা সিস্টেমগুলো<a class="anchor" href="#common-customer-systems-to-practise-on" title="Permanent link">#</a></h2>
 <ul>
 <li>Ticketing: Jira, ServiceNow, Zendesk</li>
 <li>Docs: Confluence, SharePoint, Google Drive, Notion</li>
@@ -139,20 +367,44 @@
 <li>Data: Snowflake, BigQuery, Postgres</li>
 <li>Code: GitHub, GitLab</li>
 </ul>
-<h2 id="অনশলন">অনুশীলন<a class="anchor" href="#অনশলন" title="Permanent link">#</a></h2>
+<h2 id="practice">হাতে কলমে<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
 <ol>
-<li>একটা Postgres DB-র জন্য MCP server বানান, যাতে দুটো নির্দিষ্ট tool আর একটা resource থাকবে। সেটাকে একটা chat client আর একটা coding agent-এর সাথে যুক্ত করুন</li>
-<li>ওতে OAuth যোগ করুন, যাতে প্রত্যেক user শুধু নিজের row গুলোই দেখে</li>
-<li>উপরের প্রশ্নগুলো ধরে ওটার জন্য security one pager লিখুন</li>
+<li><a href="https://github.com/arafatomer66/FDE/blob/main/labs/06_mcp_server.py">lab 06</a> চালাও, একটা coding agent এর সাথে জোড়ো, একটা প্রশ্ন করো আর audit log টা পড়ো। <strong>জমা দেবে:</strong> তোমার সেশনের audit log এর লাইনগুলো</li>
+<li>এতে দুটো জিনিস যোগ করো: প্রতিটা tool এ একটা <code>ToolAnnotations</code> read only hint, আর একটা <code>request_refund_review</code> tool, যেটা শুধু একটা review টেবিলে একটা row লেখে। <strong>জমা দেবে:</strong> diff টা, আর এক প্যারাগ্রাফে নতুন tool টার সবচেয়ে খারাপ অপব্যবহার কী হতে পারে</li>
+<li>উপরের টেবিলের তিনটা খারাপ tool তোমার চেনা কোনো সিস্টেমের জন্য নতুন করে লেখো (নিজের ticket tracker হলেও চলবে)। <strong>জমা দেবে:</strong> প্রতিটার নাম, description, parameter আর একটা উদাহরণ error</li>
+<li><a href="https://github.com/arafatomer66/FDE/blob/main/labs/10_remote_mcp_auth.py">lab 10</a> পুরোটা করো: একটা remote server, যে token ছাড়া call ফিরিয়ে দেয়, অন্য audience এর token দেওয়া call ফিরিয়ে দেয়, আর ঠিক token এলে নেয়। <strong>জমা দেবে:</strong> তিনটা response</li>
+<li>নিজের প্রজেক্টের জন্য <a href="../../bn/templates/security-one-pager.html">security one pager</a> আর একটা data flow টেবিল পূরণ করো। একজন কলিগকে দাও 20 মিনিট ধরে এটার ফাঁক খুঁজতে। <strong>জমা দেবে:</strong> one pager টা, সাথে যে প্রশ্নগুলোর উত্তর দিতে পারোনি</li>
 </ol>
-<h2 id="বসতব-দনয-থক">বাস্তব দুনিয়া থেকে<a class="anchor" href="#বসতব-দনয-থক" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<ol>
+<li>তোমার MCP server কাস্টমারের identity provider থেকে একটা valid, মেয়াদ থাকা token পেল, কিন্তু সেটা দেওয়া হয়েছিল তাদের HR সিস্টেমের জন্য। নেবে?</li>
+<li>তোমার server কে ইউজারের হয়ে Zendesk API ডাকতে হবে। টিমের একজন বলল, ইউজারের কাছ থেকে আসা token টাই Zendesk এ forward করে দাও। এতে সমস্যা কোথায়?</li>
+<li>তুমি একটা tool এ <code>readOnlyHint: true</code> লাগালে। এখন কি review ছাড়াই tool টা ডাকা নিরাপদ?</li>
+<li>support lead একটা <code>run_sql</code> tool চাইছে, "যাতে AI যেকোনো প্রশ্নের উত্তর দিতে পারে"। বদলে তুমি কী দেবে, আর বোঝাবে কীভাবে?</li>
+<li>একজন security reviewer জানতে চাইল, তোমার ডিজাইনে prompt injection এর সমাধান হয়ে গেছে কি না। কী বলবে?</li>
+</ol>
+<details>
+<summary>উত্তর দেখো</summary>
+<ol>
+<li>না। token তোমার server এর জন্যই দেওয়া হতে হবে। অন্য সার্ভিসের token নিতে শুরু করলে, ভেতরের যেকোনো সিস্টেমের token যার হাতে আছে সে তোমারটাও ব্যবহার করতে পারবে।</li>
+<li>এটা token passthrough, spec এ যা নিষেধ। token টা Zendesk এর জন্য দেওয়া হয়নি, downstream সিস্টেম বুঝতে পারে না আসলে কে ডাকছে, আর তোমার server হয়ে দাঁড়ায় দুই দিকের control পাশ কাটানোর একটা রাস্তা। Zendesk এর জন্য server এর নিজের credential ব্যবহার করো, আর ইউজারের পরিচয় দিয়ে filter করো।</li>
+<li>না। এটা একটা hint, client চাইলে দেখাতে বা ব্যবহার করতে পারে। নিরাপত্তা আসে tool টা আসলে কী করতে পারে সেখান থেকে: read only database role, ছোট নির্দিষ্ট query, সীমা বাঁধা ফলাফল।</li>
+<li>জিজ্ঞেস করো agent দের আসলে কোন পাঁচটা প্রশ্নের উত্তর লাগে, আর প্রতিটার জন্য একটা করে ছোট নির্দিষ্ট tool বানাও। বোঝাও এমন একটা রিস্ক দিয়ে যেটা lead আগে থেকেই বোঝেন: "<code>run_sql</code> থাকলে একটা উল্টাপাল্টা টিকেটই ওকে দিয়ে সব কাস্টমারের তথ্য পড়িয়ে নিতে পারে। আর ছোট নির্দিষ্ট tool থাকলে সবচেয়ে খারাপ যা হবে, ও ভুল একটা order খুঁজে আনবে।"</li>
+<li>না, আর সৎ কেউই হ্যাঁ বলে না। ক্ষতিটা কীসে সীমিত থাকে সেটা বলো: untrusted টেক্সট কখনোই কোনো write ঘটাতে পারে না, business rule গুলো কোডে, প্রতিটা reply পাঠায় একজন মানুষ, আর সবকিছু log হয়। তারপর বাস্তবে সবচেয়ে খারাপ কী হতে পারে সেটার নাম বলো।</li>
+</ol>
+</details>
+<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
 <ul>
-<li>$1-এর Tahoe: business rule গুলো ছিল prompt-এর ভেতরে, তাই একজন user সেগুলো নিজের মতো করে লিখে নিয়েছিল। দাম, discount আর commitment রাখুন code-এ, নির্দিষ্ট tool-এর পেছনে। দেখুন <a href="../../bn/real-world.html#8-a-1-chevy-tahoe">Real world #8</a></li>
+<li>$1 এর Tahoe: business rule গুলো ছিল prompt এর ভেতরে, তাই একজন ইউজার সেগুলো নতুন করে লিখে দিয়েছিল। দাম, ছাড় আর প্রতিশ্রুতি রাখো কোডে, ছোট নির্দিষ্ট tool এর পেছনে। দেখো <a href="../../bn/real-world.html#8-a-1-chevy-tahoe">Real world #8</a></li>
+<li>Air Canada র chatbot একজন কাস্টমারকে যা বলেছিল, Air Canada কে সেটাই মানতে হয়েছিল। তোমার integration model কে যা বলতে বা করতে দেয়, তার ফলাফলের দায় কাস্টমারের। এই কারণেই write action শুরু হয় "একজন মানুষের জন্য একটা task তৈরি করো" দিয়ে। দেখো <a href="../../bn/real-world.html#6-air-canada-pays-for-its-chatbot">Real world #6</a></li>
+<li>production credentials হাতে থাকা একটা agent একটা database মুছে ফেলেছিল। tool এর বেলায়ও একই নিয়ম: read only role, আর কারণ আর review না থাকা পর্যন্ত কোনো destructive tool না। দেখো <a href="../../bn/real-world.html#9-a-coding-agent-deletes-production">Real world #9</a></li>
 </ul>
-<h2 id="কখন-বঝবন-শষ-হযছ">কখন বুঝবেন শেষ হয়েছে<a class="anchor" href="#কখন-বঝবন-শষ-হযছ" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/07-connecting-customer-systems.html#4515bb8c" ><span>আপনি আসল auth সহ একটা MCP server বানিয়েছেন এবং ব্যবহার করেছেন</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/07-connecting-customer-systems.html#34f93f42" ><span>নিজের project-এর জন্য security review-এর প্রশ্নগুলোর উত্তর আপনি কিছু না ঘেঁটেই দিতে পারেন</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/07-connecting-customer-systems.html#e210338f" ><span>ছোট নির্দিষ্ট tool, সীমা বাঁধা ফলাফল আর audit log সহ একটা MCP server বানিয়েছ আর ব্যবহার করেছ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/07-connecting-customer-systems.html#441d6a76" ><span>এমন একটা remote server চালিয়েছ, যে অন্য audience এর জন্য দেওয়া token ফিরিয়ে দেয়</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/07-connecting-customer-systems.html#45a099be" ><span>নোট না দেখেই বুঝিয়ে বলতে পারো, কেন একটা server ইউজারের token অন্য সার্ভিসে পাঠিয়ে দিতে পারে না</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/07-connecting-customer-systems.html#259bac1d" ><span>নিজের প্রজেক্টের জন্য একটা security one pager আর data flow টেবিল পূরণ করেছ, আর একজন কলিগের প্রশ্নের মুখে টিকে গেছ</li>
 </ul>
       <nav class="prev-next"><a class="pn prev" href="../../bn/guide/06-coding-agents-in-customer-repos.html"><small>আগের</small><span>06 · Coding agent</span></a><a class="pn next" href="../../bn/guide/08-packaging-reuse.html"><small>পরের</small><span>08 · প্যাকেজিং</span></a></nav>
       <footer class="doc-foot">
@@ -166,12 +418,23 @@
     <div class="toc">
 <ul>
 <li><a href="#mcp-model-context-protocol">MCP (Model Context Protocol)</a></li>
-<li><a href="#ভল-integration-এর-design">ভালো integration-এর design</a></li>
-<li><a href="#security-review-এর-ভতর-দয-আপনক-যতই-হব">Security review (এর ভেতর দিয়ে আপনাকে যেতেই হবে)</a></li>
-<li><a href="#practice-করর-মত-পরচত-customer-system">Practice করার মতো পরিচিত customer system</a></li>
-<li><a href="#অনশলন">অনুশীলন</a></li>
-<li><a href="#বসতব-দনয-থক">বাস্তব দুনিয়া থেকে</a></li>
-<li><a href="#কখন-বঝবন-শষ-হযছ">কখন বুঝবেন শেষ হয়েছে</a></li>
+<li><a href="#auth-for-remote-servers">Remote server এর auth</a></li>
+<li><a href="#designing-a-good-integration">ভালো integration কীভাবে ডিজাইন করবে</a><ul>
+<li><a href="#tool-design-good-and-bad">Tool ডিজাইন: ভালো আর খারাপ</a></li>
+<li><a href="#tool-annotations">Tool annotations</a></li>
+</ul>
+</li>
+<li><a href="#mcp-servers-are-a-supply-chain">MCP server মানে একটা supply chain</a></li>
+<li><a href="#security-review-you-will-go-through-one">Security review (এটা তোমাকে পার হতেই হবে)</a><ul>
+<li><a href="#example-one-pager-harbor-freight-reply-drafting-pilot">উদাহরণ one pager: Harbor Freight এর reply drafting pilot</a></li>
+<li><a href="#example-data-flow-table">উদাহরণ data flow টেবিল</a></li>
+</ul>
+</li>
+<li><a href="#common-customer-systems-to-practise-on">প্র্যাকটিসের জন্য কাস্টমারদের চেনা সিস্টেমগুলো</a></li>
+<li><a href="#practice">হাতে কলমে</a></li>
+<li><a href="#check-yourself">নিজেকে যাচাই করো</a></li>
+<li><a href="#real-world">সত্যি ঘটনা থেকে</a></li>
+<li><a href="#youre-done-when">কখন বুঝবে শেষ</a></li>
 </ul>
 </div>
 

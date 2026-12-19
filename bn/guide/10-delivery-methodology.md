@@ -1,103 +1,178 @@
-# 10. Delivery methodology
+# 10. Delivery এর পদ্ধতি
 
-এই module-টাই আপনাকে FDE বানায়, নইলে আপনি শুধু customer-এর অফিসে বসা একজন engineer। "আমরা AI চাই" থেকে শুরু করে ফলাফল সহ একটা pilot পর্যন্ত পুরো পথটা এখানে আছে।
+> **সময়:** প্রায় 3 ঘণ্টা · **আগে পড়ো:** মডিউল 00, 01, 09 · **শেষে পারবে:** একটা use case qualify করতে, আগে থেকে ঠিক করা সাফল্যের মাপকাঠি সহ pilot plan লিখতে, আর সেটাকে একটা পরিষ্কার সিদ্ধান্ত পর্যন্ত চালিয়ে নিতে
 
-## পাঁচটা ধাপ
+এই মডিউলটাই তোমাকে FDE বানায়, শুধু on site এ বসে থাকা একজন engineer না। "আমরা AI চাই" থেকে ফলাফল সহ একটা pilot পর্যন্ত পুরো পথটা এখানে।
+
+## পাঁচটা stage
 
 ```
-Qualify  →  Design the pilot  →  Capture baseline  →  Build and run  →  Decide (scale / change / stop)
+Qualify  →  Design the pilot  →  Capture baseline  →  Build and run  →  Decide (scale / adjust / stop)
 ```
 
-## 1. Use case বাছাই করা
+এই পাঁচটা stage হলো পদ্ধতি। [মডিউল 17](17-completing-a-project.md) হলো calendar, ছয়টা phase নিয়ে। একই প্রজেক্ট, দুই দিক থেকে দেখা:
 
-সব use case pilot পাওয়ার যোগ্য না। প্রতিটা candidate-কে score দিন (দেখুন [templates/use-case-scorecard.md](../templates/use-case-scorecard.md)):
+| এখানকার stage | মডিউল 17 এর phase |
+|------------|--------------------|
+| 1. Qualify | Phase 1, Discover |
+| 2. Design the pilot | Phase 2, Plan |
+| 3. Capture baseline | শুরু হয় phase 1 এ (সপ্তাহ 0), সই হয় phase 2 এ |
+| 4. Build and run | Phase 3, Build আর phase 4, Run the pilot |
+| 5. Decide | Phase 5, Prove and decide |
+| (এখানে নেই) | Phase 6, Hand over and exit: মডিউল 08 আর 17 দেখো |
 
-- **Value:** কতটা সময়, টাকা বা ঝুঁকি জড়িত? কতজন মানুষ এই কাজটা করে?
-- **Fit:** এটা কি এমন কাজ যেটাতে model ভালো (পড়া, draft করা, তথ্য বের করা, classify করা, doc ঘেঁটে যুক্তি দিয়ে সিদ্ধান্তে আসা)?
-- **Data access:** pilot-এর সময়ের মধ্যে আমরা কি সত্যিই data হাতে পাব?
-- **Measurability:** এমন কোনো সংখ্যা আছে কি, যেটার baseline নিয়ে আমরা সেটা নাড়াতে পারি?
-- **Risk:** ভুল হলে কী হয়? একজন মানুষ কি সেটা ধরতে পারবে?
-- **Sponsor:** এমন কোনো exec আছেন কি যাঁর এটা নিয়ে মাথাব্যথা আছে, আর এমন champion আছে কি যে কাজটা করবে?
-- **Users:** চেষ্টা করে দেখতে রাজি এমন আসল user আছে কি?
+Stage গুলো সময়ের হিসাবে একটার উপর আরেকটা চড়ে থাকে। Baseline ধরা শুরু হয় সপ্তাহ 0 তে, আর তুমি design আর build করার সময়ও চলতে থাকে।
 
-ভালো প্রথম pilot: কাজের পরিমাণ বেশি, text-নির্ভর, output আগে থেকেই একজন মানুষ review করে, metric পরিষ্কার, team আগ্রহী।
+## 1. Use case টা qualify করো
 
-খারাপ প্রথম pilot: বড় ঝুঁকির সিদ্ধান্ত পুরোপুরি autonomous, data access নেই, "পুরো company বদলে দাও", user-দের নাম ঠিক নেই।
+সব use case pilot পাওয়ার যোগ্য না। প্রতিটা candidate কে নম্বর দাও ([templates/use-case-scorecard.md](../templates/use-case-scorecard.md) দেখো):
 
-## 2. Pilot design করা
+Scorecard এ নয়টা criterion আছে। প্রতিটায় 1 থেকে 5 নম্বর দাও আর তার weight দিয়ে গুণ করো:
 
-Pilot plan লিখুন ([templates/pilot-plan.md](../templates/pilot-plan.md))। এতে এই প্রশ্নগুলোর উত্তর থাকে:
+| Criterion | Weight | প্রশ্নটা |
+|-----------|--------|--------------|
+| **Value** | 3 | কতটা সময়, টাকা বা রিস্ক জড়িত? কতজন মানুষ এই কাজটা করে? |
+| **Model fit** | 3 | এটা কি সেই ধরনের কাজ যাতে model ভালো (পড়া, ড্রাফট করা, তথ্য বের করা, ভাগ করা, লেখা বা কোডের উপর যুক্তি খাটানো)? |
+| **Data access** | 2 | Pilot এর সময়ের মধ্যে ডেটা সত্যিই হাতে পাব? |
+| **Measurability** | 2 | এমন কোনো সংখ্যা আছে যার baseline নিয়ে সেটাকে নড়ানো যায়? |
+| **Risk of errors** | 2 | ভুল হলে কী হয়? একজন মানুষ কি সেটা ধরতে পারে? (5 = কম রিস্ক) |
+| **Sponsor** | 2 | এমন একজন exec আছেন যার এটা নিয়ে মাথাব্যথা আছে, আর এমন একজন champion যে খাটবে? |
+| **Users** | 2 | চেষ্টা করে দেখতে রাজি এমন আসল ইউজার আছে? |
+| **Time to value** | 1 | Slice one কি মোটামুটি দুই সপ্তাহে ship করা যাবে? |
+| **Expansion** | 1 | সফল হলে কি পরের workload গুলোর দরজা খোলে? |
 
-- **Problem:** কোন কাজ, কার জন্য, এখন কীভাবে করা হয়
-- **Slice one-এর scope:** use case-এর সবচেয়ে ছোট সেই অংশ, যেটা value প্রমাণ করে। এখানে কোনো ছাড় দেবেন না
-- **Out of scope:** লিখে রাখা, যাতে পরে চুপচাপ ঢুকে পড়তে না পারে
-- **Success measure:** build শুরুর **আগে** সবার সম্মতি আর sign off নেওয়া। Primary metric, guardrail metric, target আর threshold
-- **Users:** প্রথম wave-এ কারা, কতজন, কীভাবে বাছাই করা হলো
+সর্বোচ্চ 90। Data access, Sponsor বা Risk of errors এ 1 পেলে মোট নম্বর যা ই হোক, সেটা red flag। Harbor Freight এ "সব টিকেটে পুরো automatic reply" পেয়েছিল 59, রিস্কে 1 নিয়ে। তাই ওটা হেরে গেছে 83 পাওয়া "reply ড্রাফট করো, agent দেখে পাঠাবে" এর কাছে।
+
+ভালো প্রথম pilot: volume বেশি, লেখায় ভরা, output আগে থেকেই একজন মানুষ review করে, metric পরিষ্কার, টিম রাজি।
+
+খারাপ প্রথম pilot: বড় ঝুঁকির সিদ্ধান্ত পুরো নিজে নিজে নেওয়া, ডেটায় access নেই, "পুরো কোম্পানি বদলে দাও", নাম ধরে কোনো ইউজার নেই।
+
+## 2. Pilot টা design করো
+
+Pilot plan লেখো ([templates/pilot-plan.md](../templates/pilot-plan.md))। এটা যে প্রশ্নগুলোর উত্তর দেয়:
+
+- **সমস্যা:** কোন কাজ, কার জন্য, আজ সেটা কীভাবে হয়
+- **Slice one এর scope:** use case এর সবচেয়ে ছোট সেই অংশ যা value প্রমাণ করে। নির্দয়ভাবে কাটো
+- **Scope এর বাইরে:** লিখে রাখা, যাতে চুপিচুপি ঢুকে পড়তে না পারে
+- **সাফল্যের মাপকাঠি:** বানানোর **আগে** ঠিক করা আর সই করা। Primary metric, guardrail metric, target আর threshold
+- **ইউজার:** প্রথম wave এ কারা, কতজন, কীভাবে বাছা হলো
 - **Timeline:** সাধারণত 4 থেকে 8 সপ্তাহ
-- **Decision:** কোন ফলাফল মানে "scale", কোনটা "adjust", কোনটা "stop"
-- **Risk আর mitigation**
-- **Roles:** sponsor, champion, user, ওদের engineer, আপনি
+- **Decision rule:** কোন ফল মানে "scale", "adjust", "stop", কেউ কোনো ফল দেখার আগেই লেখা
+- **রিস্ক আর তার সমাধান**
+- **Role:** sponsor, champion, ইউজার, ওদের engineer রা, তুমি
 
-### ভালো success measure
+### ভালো সাফল্যের মাপকাঠি
 
-- Business-এর সাথে বাঁধা, model-এর সাথে না ("average handle time", "BLEU score" না)
-- Baseline আছে
-- একটা target আছে, আর ন্যূনতম কতটুকু হলে চলবে সেটাও আছে
-- Guardrail আছে ("quality score কমবে না", "PII leak শূন্য")
-- Adoption আছে ("week 4-এর মধ্যে pilot user-দের 70% প্রতি সপ্তাহে এটা ব্যবহার করে")
+- ব্যবসার সাথে বাঁধা, model এর সাথে না ("average handle time", "BLEU score" না)
+- একটা baseline আছে
+- একটা target আর একটা ন্যূনতম গ্রহণযোগ্য মান আছে
+- Guardrail আছে ("quality score কমবে না", "একটাও PII leak না")
+- Adoption আছে ("সপ্তাহ 4 এর মধ্যে pilot এর 70% ইউজার প্রতি সপ্তাহে ব্যবহার করে")
 
-## 3. Baseline নেওয়া
+### Decision rule
 
-নতুন tool-এ কেউ হাত দেওয়ার আগে মেপে নিন এখন কাজটা কীভাবে হচ্ছে। দেখুন [templates/baseline-capture.md](../templates/baseline-capture.md)।
+Plan এ এটা ঠিক এই ভাষায় লেখো, যাতে readout এ শুধু টেবিল মিলিয়ে দেখতে হয়, তর্ক করতে না হয়:
 
-- প্রতি task-এ সময় (time study, system-এর timestamp, বা user-এর নিজের লেখা log)
-- জনপ্রতি দৈনিক কাজের পরিমাণ
-- Quality / error rate (expert-কে দিয়ে sample review)
-- প্রতি task-এ খরচ
-- User-দের মনোভাব (ছোট একটা survey)
+| ফলাফল | সিদ্ধান্ত |
+|--------|----------|
+| Primary metric target এ বা তার উপরে **এবং** সব guardrail ঠিক আছে | Scale |
+| Primary metric ন্যূনতম আর target এর মাঝে, guardrail ঠিক আছে | Adjust and extend |
+| Primary metric ন্যূনতমের নিচে **অথবা** কোনো একটা guardrail ভেঙেছে | Stop and review |
 
-সম্ভব হলে অন্তত দুই সপ্তাহের data নিন। Baseline যে ন্যায্য, সে ব্যাপারে sponsor-এর সম্মতি নিয়ে নিন।
+"Stop and review" মানে সবসময় সব শেষ, তা না। এর মানে হলো তুমি আর sponsor মিলে কারণটা না দেখা পর্যন্ত pilot যেভাবে design করা হয়েছিল সেভাবে চলা বন্ধ। Primary metric যত চমৎকারই দেখাক, একটা guardrail ভাঙলেই pilot থামে। Guardrail রাখার পুরো মানেটাই এটা।
 
-## 4. Build করা আর চালানো
+## 3. Baseline ধরো
 
-- Slice one দ্রুত প্রথম wave-এর হাতে দিন, একটু কাঁচা থাকলেও
-- সাপ্তাহিক ছন্দ: মাপুন, user-দের কাজ করতে দেখুন, সবচেয়ে বড় সমস্যাগুলো ঠিক করুন, eval update করুন, update পাঠান ([templates/weekly-status.md](../templates/weekly-status.md))
-- একটা risk register রাখুন ([templates/risk-register.md](../templates/risk-register.md))
-- শুধু সংখ্যা না, গল্প আর quote-ও জমান। Exec-রা গল্প মনে রাখেন
-- Scope রক্ষা করুন। নতুন idea যাবে "phase 2" list-এ
+নতুন tool টা কেউ ছোঁয়ার আগে মাপো এখন কাজটা কীভাবে হয়। দেখো [templates/baseline-capture.md](../templates/baseline-capture.md)। Baseline ধরা শুরু হয় সপ্তাহ 0 তে, যে সপ্তাহে তুমি access চাও সেই সপ্তাহেই।
 
-## 5. সিদ্ধান্ত নেওয়া
+- প্রতি কাজে সময় (time study, সিস্টেমের timestamp, বা নিজে লিখে রাখা log)
+- প্রতিদিন জনপ্রতি volume
+- মান / ভুলের হার (একজন expert এর sample review)
+- প্রতি কাজে খরচ
+- ইউজারের মনোভাব (ছোট একটা survey)
 
-শেষে, যে measure গুলোতে সবাই একমত হয়েছিল সেগুলোর বিপরীতে ফলাফল তুলে ধরুন:
+কত সময় লাগবে তা নির্ভর করে সংখ্যাটা কোথায় থাকে তার উপর:
 
-- আমরা কি target ছুঁতে পেরেছি? Guardrail ঠিক ছিল?
-- আমরা কী শিখলাম?
-- Recommendation: scale (কাদের কাছে, কখন, কী কী লাগবে), adjust করে আবার চালানো, অথবা stop
-- পরের workload-এর candidate
+- **সিস্টেম আগে থেকেই রেকর্ড করে** (টিকেটের timestamp, QA score, volume)। গত কয়েক সপ্তাহের history টেনে আনো। কয়েক দিনেই baseline পেয়ে যাবে। দেখে নাও সময়টা স্বাভাবিক ছিল কিনা: peak season না, outage না, staffing এ কোনো বদল না
+- **কেউ রেকর্ড করে না** (হাতের কোনো ধাপে সময়, rework, ইউজারের খাটুনি)। Time study, নিজে log রাখা বা survey দিয়ে তোমাকেই জোগাড় করতে হবে। দুই সপ্তাহের collection ধরে রাখো, শুরু সপ্তাহ 0 তে, design আর build এর পাশাপাশি চলবে
 
-শিক্ষা সহ একটা পরিষ্কার "stop"-ও সফল pilot। "মনে হয় ভালোই গেছে" ধরনের ঝাপসা উত্তর তা না।
+যেভাবেই হোক, প্রথম wave tool পাওয়ার আগেই baseline বন্ধ হয়, আর sponsor সই করেন যে এটা ন্যায্য। Harbor Freight নিয়েছিল Team B এর দুই সপ্তাহের Zendesk timestamp আর QA score, সাথে খাটুনি নিয়ে ছোট একটা survey।
 
-## Risk সামলানো
+## 4. বানাও আর চালাও
 
-Pilot-এর চেনা risk গুলো আর সেগুলোতে কী করবেন:
+- Slice one প্রথম wave এর কাছে তাড়াতাড়ি ship করো, কাঁচা হলেও
+- সাপ্তাহিক ছন্দ: মাপো, ইউজারদের দেখো, সবচেয়ে বড় সমস্যাগুলো ঠিক করো, eval আপডেট করো, আপডেট পাঠাও ([templates/weekly-status.md](../templates/weekly-status.md))
+- একটা risk register রাখো ([templates/risk-register.md](../templates/risk-register.md))
+- শুধু সংখ্যা না, গল্প আর quote ও জমাও। Exec রা গল্প মনে রাখেন
+- Scope আগলে রাখো। নতুন আইডিয়া যাবে "phase 2" তালিকায়
 
-| Risk | Mitigation |
+## 5. সিদ্ধান্ত নাও
+
+শেষে, আগে ঠিক করা মাপকাঠির পাশে রেখে ফলাফল দেখাও:
+
+- Target ছুঁয়েছি? Guardrail ঠিক ছিল?
+- কী শিখলাম?
+- Stage 2 তে যে decision rule লিখেছিলে সেটাই খাটাও। সংখ্যা দেখে ফেলার পর এখন সেটার নতুন ব্যাখ্যা দিও না
+- সুপারিশ: scale (কাদের কাছে, কবে, কী লাগবে), adjust and extend, নাকি stop and review
+- পরের workload এর candidate গুলো
+
+Readout টার নিজের কাঠামো আছে [মডিউল 17, phase 5](17-completing-a-project.md) এ আর [templates/exec-readout.md](../templates/exec-readout.md) এ।
+
+শিক্ষা সহ একটা পরিষ্কার "stop" ও সফল pilot। "মনে তো হয় ভালোই গেছে" জাতীয় ঝাপসা কথা সফল pilot না।
+
+## রিস্ক সামলানো
+
+Pilot এর চেনা রিস্কগুলো আর কী করতে হবে:
+
+| রিস্ক | সমাধান |
 |------|------------|
-| Data access পেতে দেরি | Week 0-তেই access চান, synthetic / sample data-র একটা fallback রাখুন |
-| Security review-তে আটকে যাওয়া | Design-এর সাথে parallel-এ এটা শুরু করুন, one pager সাথে নিয়ে যান |
-| Champion চলে যায় বা আগ্রহ হারায় | দুজন champion রাখুন, sponsor-কে প্রতি সপ্তাহে update দিন |
-| User-রা adopt করে না | আগ্রহী user বাছুন, ওদের চেনা tool-এর ভেতরেই বসিয়ে দিন, ওদের সবচেয়ে বড় অভিযোগটা দ্রুত ঠিক করুন |
-| Scope creep | লিখিত out of scope list, phase 2 parking lot |
-| Accuracy target-এর নিচে | শুরুতেই eval, slice আরও ছোট করুন, human review যোগ করুন |
-| Baseline নিয়ে আপত্তি | Pilot শুরুর আগেই পদ্ধতিতে একমত হোন আর sign off নিন |
+| ডেটার access পেতে দেরি | সপ্তাহ 0 তেই access চাও, হাতে একটা synthetic / sample বিকল্প রাখো |
+| Security review আটকে দেয় | Design এর পাশাপাশিই এটা শুরু করো, one pager টা সাথে নিয়ে যাও |
+| Champion চলে যায় বা আগ্রহ হারায় | দুইজন champion রাখো, sponsor কে প্রতি সপ্তাহে আপডেট দাও |
+| ইউজাররা ব্যবহার করে না | রাজি ইউজার বাছো, ওদের চেনা tool এর ভেতরেই বসাও, ওদের সবচেয়ে বড় অভিযোগটা দ্রুত ঠিক করো |
+| Scope creep | Scope এর বাইরের লিখিত তালিকা, phase 2 এর parking lot |
+| Accuracy target এর নিচে | শুরুতেই eval, slice আরও সরু করো, human review যোগ করো |
+| Baseline নিয়ে আপত্তি | Pilot শুরুর আগেই পদ্ধতিতে রাজি হও আর সই করিয়ে নাও |
 
-## বাস্তব দুনিয়া থেকে
+এর কোনোটা সত্যি সত্যি ঘটে গেলে চলে যাও [মডিউল 22](22-when-it-goes-wrong.md) এ।
 
-- প্রায় 5,000 support agent-এর ওপর একটা study-তে আগে ও পরে প্রতি ঘণ্টায় কতগুলো সমস্যার সমাধান হলো সেটা মাপা হয়েছিল, অভিজ্ঞতা অনুযায়ী ভাগ করে: গড়ে +14%, নতুন agent-দের ক্ষেত্রে +34%। Baseline এভাবেই নেওয়া উচিত। দেখুন [Real world #3](../REAL-WORLD.md#3-a-real-baseline-5000-support-agents)
-- Klarna-র শিরোনামের সংখ্যাগুলো দারুণ দেখাচ্ছিল, তারপর CEO নিজেই বললেন খরচ কমানোর দিকে ঝোঁক quality-র ক্ষতি করেছে। Primary metric-এর সাথে সবসময় guardrail রাখুন। দেখুন [#5](../REAL-WORLD.md#5-klarna-big-numbers-then-a-rethink)
-- প্রতিটা document পূরণ করা একটা পূর্ণাঙ্গ pilot-এর উদাহরণ: [case study](../case-study/README.md)
+## হাতে কলমে
 
-## কখন বুঝবেন শেষ হয়েছে
+1. তোমার চেনা একটা কোম্পানি থেকে (তোমার অফিস, পুরনো কোনো client, বা Harbor Freight এর phase 2 তালিকা) তিনটা candidate use case বাছো। [Scorecard](../templates/use-case-scorecard.md) দিয়ে তিনটাকেই নয় criterion এ নম্বর দাও। প্রতিটা red flag নিয়ে এক লাইন লেখো।
+2. যেটা জিতল তার জন্য [pilot plan](../templates/pilot-plan.md) পূরণ করো: slice one, scope এর বাইরে, একটা primary metric, দুইটা guardrail, একটা adoption এর মাপ, প্রতিটার সাথে একটা target আর একটা ন্যূনতম।
+3. ওই plan এর decision rule উপরের তিন লাইনের ধাঁচে লেখো। তারপর টেস্ট করো: তিন সেট ফলাফল বানাও (প্রতি লাইনের জন্য একটা) আর দেখো rule টা কোনো তর্ক ছাড়াই উত্তর দেয় কিনা।
+4. Baseline এর পদ্ধতি লেখো: কোন metric গুলো আসবে সিস্টেমের history থেকে, কোনগুলোর জন্য দুই সপ্তাহ collection লাগবে, আর কে সই করবে।
 
-- [ ] আপনি একটা আসল বা বাস্তবসম্মত use case-এর জন্য পুরো pilot plan লিখেছেন, baseline নেওয়ার পদ্ধতি আর সম্মত success measure সহ
-- [ ] Success measure কেন build-এর আগেই ঠিক করা হয়, আপনি সেটা বুঝিয়ে বলতে পারেন
+## নিজেকে যাচাই করো
+
+1. একটা use case 90 এর মধ্যে 78 পেয়েছে, কিন্তু Data access এ 1। ওটা দিয়েই কি প্রথম pilot করবে?
+2. Readout এ দেখা গেল 30% target এর জায়গায় handle time কমেছে 35%, কিন্তু QA score 86 থেকে নেমে 82, যেখানে ন্যূনতম 84। Sponsor খুব খুশি। তোমার সুপারিশ কী?
+3. Sponsor বললেন "চলুন শুরু করে দিই, এটা কী পারে দেখার পর target ঠিক করে নেব।" এতে সমস্যা কোথায়, আর তুমি কী বলবে?
+4. কাজটার কোনো সিস্টেম ডেটা কাস্টমারের কাছে নেই। Champion বললেন দুই সপ্তাহ বাঁচাতে baseline বাদ দিতে। তুমি কী প্রস্তাব দেবে?
+5. Primary metric এসে দাঁড়াল −20% এ, target ছিল −30% আর ন্যূনতম −15%। Guardrail ঠিক আছে। এরপর কী?
+
+<details markdown="1">
+<summary>উত্তর দেখো</summary>
+
+1. না। Data access এ 1 মানে red flag, মোট নম্বর যা ই হোক। Pilot এর সময়ের মধ্যে ডেটা না পেলে দাঁড়ানোর মতো কিছুই নেই। হয় আগে access ঠিক করো (নাম ধরে একজন owner আর একটা তারিখ), নয়তো পরের candidate ধরো।
+2. Stop and review। একটা guardrail ভেঙেছে, তাই rule বলছে থামো, primary target এর উপরে থাকলেও। সোজাসুজি বলো, QA এর উদাহরণগুলো দেখাও, আর আবার চালানোর আগে কী বদলাতে চাও তার প্রস্তাব দাও। যে tool মান কমায় সেটাকে scale করলেই Klarna এর গল্পটা তৈরি হয়।
+3. ফল দেখার পরে ঠিক করা target সবসময়ই হয় "যা পেয়েছি তা ই", আর ঘরের বাইরের কেউ সেটা বিশ্বাস করবে না। বলো: "Target টা এখনই ঠিক করে নিলে, ভালো ফল এলে সেটা নিয়ে কেউ তর্ক করতে পারবে না। একটা মিটিংই লাগবে।" একটা target আর একটা ন্যূনতম সহ ড্রাফট এগিয়ে দাও, যাতে ওরা তার উপর মত দিতে পারে।
+4. বাদ দিও না। সপ্তাহ 0 তেই দুই সপ্তাহের collection শুরু করো (একটা sample এর উপর time study, বা নিজে log রাখা) আর access ও build এর পাশাপাশি চালাও, তাহলে calendar এ বাড়তি কোনো সময় যায় না। Baseline বন্ধ আর সই না হওয়া পর্যন্ত প্রথম wave tool পাবে না।
+5. Adjust and extend। তুমি ন্যূনতম আর target এর মাঝখানে, guardrail অক্ষত। নির্দিষ্ট কিছু fix আর একই মাপকাঠি নিয়ে ছোট একটা extension এ রাজি হও, তারপর আবার সিদ্ধান্ত নাও।
+
+</details>
+
+## সত্যি ঘটনা থেকে
+
+- প্রায় 5,000 সাপোর্ট agent এর উপর একটা study আগে আর পরে প্রতি ঘণ্টায় resolution মেপেছিল, অভিজ্ঞতা ধরে ভাগ করে: গড়ে +14%, নতুন agent দের বেলায় +34%। Baseline এরকমই হওয়া উচিত। দেখো [সত্যি ঘটনা #3](../REAL-WORLD.md#3-a-real-baseline-5000-support-agents)
+- MIT NANDA এর 2025 এর study তে বেশিরভাগ integrated AI pilot এ মাপার মতো কোনো business impact দেখা যায়নি, আর লেখকরা আঙুল তুলেছেন workflow আর integration এর দিকে, model এর দিকে না। Use case qualify করাই এর বিরুদ্ধে ঢাল। দেখো [#2](../REAL-WORLD.md#2-most-ai-pilots-go-nowhere)
+- Klarna এর বড় বড় সংখ্যা দারুণ দেখাচ্ছিল, তারপর CEO বললেন খরচের দিকে ঝোঁক মানের ক্ষতি করেছে। Primary metric এর সাথে সবসময় guardrail জুড়ে দাও। দেখো [#5](../REAL-WORLD.md#5-klarna-big-numbers-then-a-rethink)
+- McDonald's তাদের AI drive thru টেস্ট চালিয়েছিল আসল restaurant এ, তারপর একটা নির্দিষ্ট তারিখে শেষ করে আর পথ খোলা রাখে। Decision rule এর "stop and review" একটা বৈধ ফলাফল, আর এটা কাজ করে শুধু তখনই যখন rule টা pilot শুরুর আগে লেখা থাকে। দেখো [#10](../REAL-WORLD.md#10-mcdonalds-ends-its-ai-drive-thru-test)
+- প্রতিটা ডকুমেন্ট পূরণ করা পুরো একটা pilot এর উদাহরণ: [case study](../case-study/README.md)
+
+## কখন বুঝবে শেষ
+
+- [ ] একটা আসল বা বাস্তবের মতো use case এর জন্য পুরো pilot plan লিখেছ, baseline এর পদ্ধতি আর আগে ঠিক করা সাফল্যের মাপকাঠি সহ
+- [ ] সাফল্যের মাপকাঠি কেন বানানোর আগেই ঠিক করা হয়, বোঝাতে পারো
+- [ ] তোমার plan এ তিন লাইনের একটা decision rule আছে, যা যেকোনো ফলাফলের জন্য একটা উত্তর দেবে
+- [ ] এখানকার পাঁচটা stage মডিউল 17 এর ছয়টা phase এর সাথে কীভাবে মেলে, বলতে পারো

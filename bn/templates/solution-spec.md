@@ -1,74 +1,115 @@
-# Solution spec: [Feature / slice]
+# Solution spec: [ফিচার / slice]
 
-**Version:**  **লেখক:**  **Review করেছেন (customer):**  **Review করেছেন (তাদের engineer রা):**
+প্রতিটা slice এর জন্য একটা করে লেখো, বানানোর আগে। দুই থেকে চার পাতা। ওদের engineer রা এটা রিভিউ করে, আবার coding agent কে যে brief দাও সেটার কাজও এটা দিয়েই চলে। Acceptance criteria পূরণ করতে না পারলে বুঝবে slice টা তুমি এখনো বোঝোনি। পূরণ করা উদাহরণ: [কেস স্টাডি ডকুমেন্ট](../case-study/documents.md#9-solution-spec)।
+
+**ভার্সন:**  **লেখক:**  **তারিখ:**  **রিভিউ করেছেন (কাস্টমার এর business owner):**  **রিভিউ করেছেন (ওঁদের engineer রা):**  **রিভিউ করেছেন (সিকিউরিটি):**
 
 ## 1. সমস্যা আর লক্ষ্য
 
-এক paragraph। Pilot plan এর link দিন।
+এক প্যারাগ্রাফ। [pilot প্ল্যান](pilot-plan.md) আর [প্রসেস ম্যাপ](process-map.md) এর লিংক দাও।
 
-## 2. User আর story
+## 2. ইউজার আর story
 
-- একজন [user] হিসেবে আমি [capability] চাই, যাতে [outcome] হয়
+- একজন [ইউজার] হিসেবে আমি [capability] চাই, যাতে [outcome] হয়
 
 ## 3. Requirements
 
 **Functional**
--
 
-**Non functional** (speed, volume, availability)
--
+| # | Requirement | Priority (must / should / could) |
+|---|-------------|----------------------------------|
+| F1 | | |
 
-**Constraints** (কোথায় চলবে, data residency, অনুমোদিত service)
+**Non functional**
+
+| ক্ষেত্র | Requirement | কীভাবে যাচাই করব |
+|------|-------------|-----------------|
+| গতি (ইউজার যতটা response time মেনে নেবেন) | | |
+| পরিমাণ (দিনে কত request, মিনিটে সর্বোচ্চ কত) | | |
+| Availability (বন্ধ থাকলে কী হয়) | | |
+| খরচ (প্রতি কাজে বা প্রতি মাসে বাজেট) | | |
+| মান (release করতে যে eval pass rate লাগবে) | | |
+
+**সীমাবদ্ধতা** (কোথায় চলবে, data residency, অনুমোদিত service, ওঁদের coding standard)
+
 -
 
 ## 4. Acceptance criteria
 
-প্রতিটাই একটা test বা একটা eval case হয়ে যায়।
+প্রতিটা থেকে একটা টেস্ট বা একটা eval case হয়।
 
-| # | Given | When | Then | Test / eval |
+| # | Given | When | Then | টেস্ট / eval |
 |---|-------|------|------|-------------|
 | 1 | | | | |
 
 ## 5. Architecture
 
-- Diagram এর link
+- Diagram এর লিংক
 - Component গুলো আর কোনটা কোথায় চলে
-- Business rule কোথায় থাকে (code এ, prompt এ নয়)
+- Business rule কোথায় থাকে (কোডে, prompt এ না)
 - Human in the loop: কোথায় আর কীভাবে
+- Platform এর চার সিদ্ধান্ত (entry point, model, ফিচার, context) আর কেন
+
+| Component | কোথায় চলে | Owner | নতুন নাকি আগের |
+|-----------|------------|-------|-----------------|
+| | | | |
 
 ## 6. Data flow
 
-| Data | কোথা থেকে | কোথায় | Store হয়? | Retention | PII আছে? |
-|------|------|----|---------|-----------|---------------|
+| ডেটা | কোথা থেকে | কোথায় | জমা থাকে? | কতদিন রাখা হয় | ব্যক্তিগত ডেটা আছে? |
+|------|------|----|---------|-----------|-------------------------|
 | | | | | | |
 
-## 7. Interfaces
+এই টেবিলের কাস্টমার কে দেখানোর ভার্সনটা যায় [সিকিউরিটি one pager](security-one-pager.md) এ।
 
-API contract, tool definition, event। OpenAPI বা schema file এর link দিন।
+## 7. Interface
 
-## 8. Failure modes
+API contract, tool definition, event। OpenAPI বা schema ফাইলের লিংক দাও।
 
-| Failure | কীভাবে ধরা পড়বে | তখন কী হবে |
-|---------|-----------|-----------|
-| Model পাওয়া যাচ্ছে না | | |
-| Tool / system down | | |
+| Tool / endpoint | Input | Output | Read নাকি write | Auth |
+|-----------------|-------|--------|---------------|------|
+| | | | | |
+
+## 8. Failure mode
+
+| Failure | কীভাবে ধরা পড়ে | ইউজার যা দেখেন |
+|---------|-----------|-------------------------|
+| Model পাওয়া যাচ্ছে না বা ধীর | | |
+| Tool / সিস্টেম বন্ধ | | |
 | Confidence কম / কোনো source নেই | | |
-| Input data খারাপ বা নেই | | |
+| Input ডেটা খারাপ বা নেই | | |
+| Rate limit বা বাজেট শেষ | | |
 
-## 9. Security আর access
+## 9. সিকিউরিটি আর access
 
-Auth, permission, secret, logging, prompt injection এর প্রতিরোধ।
+Auth, permission, secret, logging, prompt injection ঠেকানোর ব্যবস্থা। [সিকিউরিটি one pager](security-one-pager.md) এর লিংক দাও।
 
-## 10. Estimate
+## 10. Evaluation
 
-| অংশ | Best | Likely | Worst | যা ধরে নেওয়া হয়েছে |
+- Eval set: কত বড়, case গুলো কোথা থেকে এল, reference গুলো কে grade করেছেন
+- Release bar: ship হওয়ার আগে একটা change কে যে স্কোরে পৌঁছাতে হবে
+- কীভাবে চালাবে: `command here`
+
+## 11. Observability
+
+কী কী log হয়, কোন dashboard, কোন alert কার কাছে যায়।
+
+## 12. Rollout আর rollback
+
+কে আগে পাবেন, feature flag, কীভাবে বন্ধ করা যায়।
+
+## 13. Estimate
+
+| অংশ | সবচেয়ে ভালো | সম্ভাব্য | সবচেয়ে খারাপ | কী ধরে নিয়ে |
 |-------|------|--------|-------|---------|
 | | | | | |
 
-## 11. Scope এর বাইরে
+## 14. Scope এর বাইরে
 
 -
 
-## 12. খোলা প্রশ্ন
+## 15. খোলা প্রশ্ন
 
--
+| # | প্রশ্ন | কে উত্তর দিতে পারবেন | কবের মধ্যে লাগবে |
+|---|----------|----------------|-----------|
+| 1 | | | |

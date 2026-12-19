@@ -1,24 +1,74 @@
 # 12 সপ্তাহের roadmap
 
-Full time চাকরির পাশাপাশি সপ্তাহে মোটামুটি 10 থেকে 15 ঘণ্টা। প্রতিটা সপ্তাহ শেষ হয় এমন কিছু দিয়ে, যা আপনি দেখাতে পারবেন। Coding এ নতুন? আগে [prerequisites](PREREQUISITES.md) শেষ করুন। GTM role এ আগ্রহ আছে? 12 নম্বর সপ্তাহে [module 21](guide/21-gtm-engineering.md) যোগ করে নিন।
+ফুল টাইম চাকরির পাশাপাশি সপ্তাহে মোটামুটি 10 থেকে 15 ঘণ্টা। প্রতি সপ্তাহের শেষে হাতে এমন কিছু থাকবে যেটা কাউকে দেখানো যায়।
 
-| সপ্তাহ | Focus | Module | Output |
-|------|-------|---------|--------|
-| 1 | Role, দায়িত্ব, mindset, AI এর সীমাবদ্ধতা | 00, 01, 17, 03 | একটা বানানো use case এর জন্য এক পাতার "AI কী পারে আর কী পারে না"; skills matrix এর baseline |
-| 2 | প্রথম API call, prompting, structured output | 04 (1 থেকে 3) | Lab 01 আর 02: JSON output সহ ticket classifier |
-| 3 | Tool আর agent loop | 04 (4 থেকে 6) | Lab 03: tool, guardrail আর approval gate সহ agent |
-| 4 | Context, RAG, caching | 04 (7 থেকে 10), 05 | Project 1 v1: citation সহ doc Q&A |
-| 5 | Evaluation | 09 | Lab 05 + project 1 এর জন্য eval set, model tier এর তুলনা |
-| 6 | Spec, architecture, coding agent | 18, 06 | Acceptance criteria সহ একটা spec, যেটা ধরে coding agent দিয়ে build করা; অচেনা একটা repo তে merge হওয়া PR |
-| 7 | MCP আর integration | 07 | Lab 06, তারপর project 3: OAuth সহ MCP server + security one pager |
-| 8 | Full stack delivery, automation, packaging | 19, 20, 08 | Docker, test আর pgvector সহ project 1 staging এ deploy করা; একটা n8n workflow; handoff doc |
-| 9 | Delivery methodology আর engagement playbook | 10, 15 | একটা আসল প্রতিষ্ঠানের সাথে discovery, scorecard, pilot plan, ROI model |
-| 10 | Slice one build করা | 10, 11 | Project 5 এর slice one আসল user নিয়ে live, baseline নেওয়া শেষ |
-| 11 | Production, adoption, compliance | 11, 12, 16 | Dashboard, alert, eval gate, model card; weekly update পাঠানো হয়েছে |
-| 12 | Result আর চাকরির প্রস্তুতি | 13, 14 | Results readout, case study লেখা, CV নতুন করে লেখা, INTERVIEW.md থেকে mock interview |
+## তোমার রাস্তা বেছে নাও
 
-## 12 সপ্তাহের পরে
+| তুমি কে | কী করবে |
+|---------|---------|
+| কোডিং এ নতুন, বা এখনো ছোট একটা ওয়েব অ্যাপ বানিয়ে deploy করতে পারো না | আগে [prerequisites](PREREQUISITES.md) শেষ করো (প্রায় 16 সপ্তাহ), তারপর সপ্তাহ 1 এ ফিরে এসো |
+| কাজ করা software engineer, কিন্তু AI আর কাস্টমারের সাথে কাজে নতুন | নিচের 12 সপ্তাহের প্ল্যান |
+| অভিজ্ঞ engineer, আগে থেকেই LLM ফিচার ship করো | [fast track](#fast-track-for-experienced-engineers-about-2-weeks), তারপর যেখানে ঘাটতি সেটা ভরতে মূল প্ল্যান থেকে সপ্তাহ বেছে নাও |
 
-- User রা value পেতে থাকলে project 5 চালিয়ে যান। লম্বা সময় ধরে চলা আসল ব্যবহার সোনার মতো দামি
-- আপনার লক্ষ্যের employer দের কাছে কাজে লাগলে একটা developer certification করে ফেলুন
-- Apply করুন। প্রতিটা application এর শুরুতেই case study টা রাখুন
+যে রাস্তাই নাও, শুরুতে একবার [skills matrix](SKILLS-MATRIX.md) এ নিজেকে রেট করো, শেষে আরেকবার।
+
+## অভিজ্ঞ engineer দের জন্য fast track (প্রায় 2 সপ্তাহ)
+
+বানাতে তুমি পারো। তোমার যেটা নেই সেটা হলো delivery র পদ্ধতি, তাই ওখান থেকেই শুরু। দিনে প্রায় 2 ঘণ্টা।
+
+| দিন | কী করবে | হাতে কী আসবে |
+|-----|-----|--------|
+| 1 | [17 প্রজেক্ট শেষ করা](guide/17-completing-a-project.md) | ছয়টা phase আর "done" মানে কী, সেটা বুঝিয়ে বলতে পারবে |
+| 2 থেকে 3 | [10 Delivery methodology](guide/10-delivery-methodology.md) | তোমার চেনা একটা use case এর scorecard আর pilot প্ল্যানের খসড়া |
+| 4 | [15 Engagement playbook](guide/15-engagement-playbook.md) | এক পাতার business case, সাথে sensitivity টেবিল |
+| 5 | [09 Evaluation](guide/09-evaluation.md) | ওই use case এর eval প্ল্যান: case, grader, আর bar |
+| 6 | [worked case study](case-study/README.md), শুরু থেকে শেষ | তুমি হলে কোথায় অন্যভাবে করতে, তার নোট |
+| 7 | [22 যখন গড়বড় হয়](guide/22-when-it-goes-wrong.md) | target মিস করছে এমন একটা pilot এর জন্য লেখা একটা খারাপ খবরের মেসেজ |
+| 8 থেকে 14 | [ল্যাব](labs/README.md) গুলো, 01 থেকে 10 পরপর। যেগুলো তুমি নিজেই লিখতে পারতে সেগুলোতে চোখ বুলিয়ে যাও, যেগুলো পারতে না সেগুলো করো | দশটাই চলছে। ল্যাব 05, 08 আর 09 ঠিকঠাক করা, তোমার নিজের নম্বর দিয়ে |
+
+তারপর একটা আসল প্রতিষ্ঠানের সাথে [পোর্টফোলিও প্রজেক্ট 5](projects/README.md) করো। নিচের capstone কলামের সপ্তাহ 3 থেকে 12 এটাই, আর যত engineering অভিজ্ঞতাই থাকুক, এই অংশের বদলি কিছু নেই। matrix এ যা ফাঁক থাকে সেটা আলাদা আলাদা মডিউল দিয়ে ভরো: বেশিরভাগ engineer এর লাগে 13, 11 আর 23।
+
+## 12 সপ্তাহের প্ল্যান
+
+দুটো জিনিস পাশাপাশি চলে। **build track** মানে মডিউল, ল্যাব আর পোর্টফোলিও প্রজেক্ট 1 থেকে 4। **capstone** হলো পোর্টফোলিও প্রজেক্ট 5: একটা আসল প্রতিষ্ঠানের সাথে একটা আসল engagement। এটা সপ্তাহ 3 এ শুরু করতে হয়, যাতে দুই সপ্তাহের baseline আর চার সপ্তাহের pilot ক্যালেন্ডারের ভেতরে এঁটে যায়।
+
+প্রতিষ্ঠানটা আগেভাগে খুঁজে রাখো। বন্ধুর ব্যবসা, কোনো nonprofit, বা নিজের অফিসের একটা টিম, সবই চলবে। লোকাল কোনো ব্যবসার কাছে কীভাবে যাবে, তার ধাপে ধাপে গাইড আছে [মডিউল 25](guide/25-remote-and-freelance-routes.md) এ।
+
+| সপ্তাহ | ফোকাস | মডিউল | Build track: ল্যাব আর প্রজেক্ট | Capstone (প্রজেক্ট 5) | সপ্তাহ শেষে কী দেখাবে |
+|------|-------|---------|-------------------------------|----------------------|-----------------------------|
+| 1 | role টা কী, আর AI কী পারে কী পারে না | 00, 01, 17, 03 | ল্যাব 01 | কাজ করা যায় এমন পাঁচটা প্রতিষ্ঠানের লিস্ট করো | Skills matrix এর baseline। চেনা একটা use case নিয়ে এক পাতার "AI কী পারে আর কী পারে না" |
+| 2 | Engineering এর ভিত আর প্রথম building block গুলো | 02, 04 (সেকশন 1 থেকে 6) | ল্যাব 02, 03 | পাঁচটার মধ্যে দুটোকে সপ্তাহ 4 এ কথা বলার জন্য বলো | validated output সহ একটা টিকেট classifier, আর limit ও approval gate সহ একটা agent loop |
+| 3 | কাস্টমার স্কিল আর delivery র পদ্ধতি | 13, 10 | ল্যাব 04 | বন্ধুর সাথে একটা mock discovery call রেকর্ড করো। আসলটার সময় ঠিক করে ফেলো | রেকর্ডিং, সেটার লিখিত সারাংশ, আর একটা প্র্যাকটিস scorecard |
+| 4 | Context, খরচ, platform বাছাই, playbook | 04 (সেকশন 7 থেকে 15), 05, 15 | ল্যাব 07। প্রজেক্ট 1 v1 (citation সহ ডকুমেন্ট Q&A) | আসল discovery চালাও। তিনটা use case স্কোর করো। এক দিনের মধ্যে discovery summary পাঠাও | প্রজেক্ট 1 citation সহ উত্তর দিচ্ছে। Discovery summary আর scorecard |
+| 5 | Evaluation আর spec | 09, 18 | ল্যাব 05, 08। প্রজেক্ট 1 এর eval | Baseline সপ্তাহ 1। pilot প্ল্যান আর solution spec এর খসড়া করো | দুটো model tier এ প্রজেক্ট 1 এর eval নম্বর। pilot প্ল্যানের খসড়া |
+| 6 | Integration আর security পার হওয়া | 07, 23 | ল্যাব 06, 10। প্রজেক্ট 3 (auth সহ MCP server) | Baseline সপ্তাহ 2। pilot প্ল্যান সাইন হলো। Security one pager পাঠানো হলো | Security one pager সহ প্রজেক্ট 3। দুই পক্ষের মানা baseline সহ সাইন করা প্ল্যান |
+| 7 | সত্যিকারের বানানো: coding agent, full stack, automation | 06, 19, 20 | প্রজেক্ট 2 (সাপোর্ট টিকেট copilot), টেস্ট সহ staging এ deploy করা | ওদের ডেটার উপর slice one বানাও, সাথে ওদের আসল উদাহরণ থেকে বানানো একটা eval set | প্রজেক্ট 2 staging এ। Capstone এর slice one তার eval bar পার করছে |
+| 8 | Adoption আর production readiness | 11, 12 | ল্যাব 09। প্রজেক্ট 2 তে logging, একটা dashboard আর একটা eval gate যোগ করো | প্রথম wave কে onboard করো। Pilot সপ্তাহ 1। প্রথম শুক্রবারের আপডেট | Red team এর রেজাল্ট। প্রথম সাপ্তাহিক আপডেট পাঠানো |
+| 9 | Regulated কাস্টমার, আর ঝামেলায় পড়া pilot | 16, 22 | প্রজেক্ট 4 (multi step কাজের agent), প্রথম ভার্সন | Pilot সপ্তাহ 2। সবচেয়ে বড় অভিযোগটা ঠিক করো। risk register আপডেট করো | প্রজেক্ট 4 step limit আর log সহ চলছে। দ্বিতীয় আপডেট |
+| 10 | Reuse, তোমার নিজের কোম্পানি, GTM এর চোখে দেখা | 08, 24, 21 | run dashboard সহ প্রজেক্ট 4 শেষ করো। দুইবার বানিয়েছ এমন একটা জিনিস reusable asset হিসেবে প্যাকেজ করো | Pilot সপ্তাহ 3। handoff doc শুরু করো | নম্বর সহ প্রজেক্ট 4 এর README। handoff এর খসড়া |
+| 11 | চাকরি পাওয়া | 14, 25 | প্রজেক্ট 1 থেকে 4 এর README, মডিউল 14 এর ছাঁচে | Pilot সপ্তাহ 4। ফাইনাল নম্বর জোগাড় করো। মাপা ভ্যালু দিয়ে business case আপডেট করো | CV আর LinkedIn নতুন করে লেখা। baseline এর পাশে রেজাল্ট টেবিল |
+| 12 | সিদ্ধান্ত, বুঝিয়ে দেওয়া, ইন্টারভিউ | নতুন কিছু না। 17 আবার পড়ো | [INTERVIEW.md](INTERVIEW.md) থেকে mock ইন্টারভিউ, sample take home সহ | Exec readout আর লিখিত সিদ্ধান্ত: scale, adjust নাকি stop। Handover। Case study লিখে ফেলা | Case study টা। Skills matrix আবার করা। দুটো mock ইন্টারভিউ শেষ |
+
+### কোনটা কোথায় যায়, চেকলিস্ট আকারে
+
+- **মডিউল:** 00, 01, 03, 17 (সপ্তাহ 1) · 02, 04 (সপ্তাহ 2 আর 4) · 10, 13 (সপ্তাহ 3) · 05, 15 (সপ্তাহ 4) · 09, 18 (সপ্তাহ 5) · 07, 23 (সপ্তাহ 6) · 06, 19, 20 (সপ্তাহ 7) · 11, 12 (সপ্তাহ 8) · 16, 22 (সপ্তাহ 9) · 08, 21, 24 (সপ্তাহ 10) · 14, 25 (সপ্তাহ 11)
+- **ল্যাব:** [01](../labs/01_first_call.py) (সপ্তাহ 1) · [02](../labs/02_structured_output.py), [03](../labs/03_agent_loop.py) (সপ্তাহ 2) · [04](../labs/04_rag_citations.py) (সপ্তাহ 3) · [07](../labs/07_caching_batch_streaming.py) (সপ্তাহ 4) · [05](../labs/05_eval_harness.py), [08](../labs/08_retrieval_eval_and_judge.py) (সপ্তাহ 5) · [06](../labs/06_mcp_server.py), [10](../labs/10_remote_mcp_auth.py) (সপ্তাহ 6) · [09](../labs/09_red_team.py) (সপ্তাহ 8)
+- **প্রজেক্ট:** 1 (সপ্তাহ 4 থেকে 5) · 3 (সপ্তাহ 6) · 2 (সপ্তাহ 7 থেকে 8) · 4 (সপ্তাহ 9 থেকে 10) · 5 (সপ্তাহ 3 থেকে 12)
+
+### এই সিরিয়ালে কেন
+
+- মডিউল 13 আসল discovery র আগে, যাতে কাস্টমারের সাথে তোমার প্রথম কথাটাই জীবনের প্রথম চেষ্টা না হয়
+- Discovery সপ্তাহ 4 এ, আর baseline চলে সপ্তাহ 5 আর 6 এ, যখন তুমি এখনো eval আর integration শিখছ। baseline এর দরকার ক্যালেন্ডারের সময়, তোমার নিজের সময় খুব একটা লাগে না
+- pilot প্ল্যান সাইন হয় সপ্তাহ 6 এ, সপ্তাহ 7 এ slice one বানানোর আগে
+- pilot চলে চার সপ্তাহ (8 থেকে 11), তাই সপ্তাহ 12 এর readout এ আসল নম্বর থাকে
+- তোমার capstone এর use case যদি সাপোর্ট copilot বা multi step agent হয়, তাহলে slice one কেই প্রজেক্ট 2 বা 4 হিসেবে চালিয়ে দাও। একই জিনিস দুইবার বানিও না
+
+### পিছিয়ে পড়লে
+
+build track এর scope কাটো, capstone না। প্রজেক্ট 4 সপ্তাহ 12 এর পরেও করা যাবে। কিন্তু baseline, সাইন করা প্ল্যান, সাপ্তাহিক আপডেট আর সিদ্ধান্ত, এগুলো পরে আর পুষিয়ে নেওয়া যায় না।
+
+## সপ্তাহ 12 এর পরে
+
+- ইউজাররা কাজে লাগালে প্রজেক্ট 5 চালু রাখো। লম্বা সময় ধরে চলা আসল ব্যবহার সোনার মতো দামি
+- যেসব কোম্পানিতে চাকরি চাও তাদের কাছে কাজে লাগলে একটা developer certification করে ফেলো
+- Apply করো। প্রতিটা আবেদনের একদম শুরুতে case study টা রাখো
