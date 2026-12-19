@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baseline capture · FDE Field Guide</title>
-<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<meta name="description" content="Measure how the work is done today, before anyone touches the new tool. Start in week 0. If you can pull history from their systems you can have a baseline…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="Baseline capture">
+<meta property="og:description" content="Measure how the work is done today, before anyone touches the new tool. Start in week 0. If you can pull history from their systems you can have a baseline…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/templates/baseline-capture.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/templates/baseline-capture.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/templates/baseline-capture.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/templates/baseline-capture.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/templates/baseline-capture.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,24 +26,25 @@
 <script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
-    <a class="lang-btn" href="../bn/templates/baseline-capture.html">বাংলা</a>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../bn/templates/baseline-capture.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </div>
 </header>
+<div class="backdrop" id="backdrop"></div>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <nav><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../guide/17-completing-a-project.html">Completing a project</a>
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
 <a class="nav-link" href="../roadmap.html">12 week roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
@@ -40,6 +52,9 @@
 <div class="nav-section"><div class="nav-title">Role</div>
 <a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -56,63 +71,101 @@
 </div>
 <div class="nav-section"><div class="nav-title">Deliver</div>
 <a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
-<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
-<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
-<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
 <a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
 <a class="nav-link" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../interview.html">Interview kit</a>
 </div>
 <div class="nav-section"><div class="nav-title">Practice</div>
 <a class="nav-link" href="../labs/index.html">Labs</a>
 <a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../case-study/documents.html">Case study documents</a>
 <a class="nav-link" href="../projects/index.html">Portfolio projects</a>
 <a class="nav-link" href="../real-world.html">Real world lessons</a>
 </div>
-<div class="nav-section"><div class="nav-title">Templates</div>
-<a class="nav-link" href="../templates/index.html">All templates</a>
-<a class="nav-link" href="../templates/pilot-plan.html">Pilot plan</a>
-<a class="nav-link" href="../templates/discovery-questions.html">Discovery questions</a>
-<a class="nav-link" href="../templates/use-case-scorecard.html">Use case scorecard</a>
-<a class="nav-link active" href="../templates/baseline-capture.html">Baseline capture</a>
-<a class="nav-link" href="../templates/risk-register.html">Risk register</a>
-<a class="nav-link" href="../templates/weekly-status.html">Weekly update</a>
-<a class="nav-link" href="../templates/solution-spec.html">Solution spec</a>
-<a class="nav-link" href="../templates/handoff.html">Handoff</a>
-</div>
 <div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link active" aria-current="page" href="../templates/index.html">Templates</a>
 <a class="nav-link" href="../resources.html">Resources</a>
 <a class="nav-link" href="../glossary.html">Glossary</a>
 </div></nav>
   </aside>
   <main class="main">
-    <article class="prose" id="article">
-      <div class="eyebrow">Templates</div>
+    <article class="prose" id="article" tabindex="-1">
+      <div class="eyebrow">Reference</div>
       <h1 id="baseline-capture">Baseline capture<a class="anchor" href="#baseline-capture" title="Permanent link">#</a></h1>
-<p><strong>Use case:</strong>  <strong>Period:</strong> (aim for 2 weeks)  <strong>Method agreed by:</strong></p>
-<h2 id="method">Method<a class="anchor" href="#method" title="Permanent link">#</a></h2>
+<p>Measure how the work is done today, before anyone touches the new tool. Start in week 0. If you can pull history from their systems you can have a baseline in days. If you have to observe or log, allow two weeks. Get the method agreed in writing, because a disputed baseline kills a good result. Filled in example: <a href="../case-study/documents.html#6-baseline-capture">case study documents</a>.</p>
+<p><strong>Use case:</strong>  <strong>Group measured:</strong>  <strong>Period:</strong> from ___ to ___ (aim for 2 weeks)  <strong>Captured by:</strong>  <strong>Method agreed by:</strong></p>
+<h2 id="1-method">1. Method<a class="anchor" href="#1-method" title="Permanent link">#</a></h2>
 <p>Pick what fits. More than one is better.</p>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="templates/baseline-capture.html#1" ><span>System data (timestamps, volumes from their tools)</li>
-<li class="task"><label><input type="checkbox" data-key="templates/baseline-capture.html#2" ><span>Time study (observe N tasks per person)</li>
-<li class="task"><label><input type="checkbox" data-key="templates/baseline-capture.html#3" ><span>Self logging (users log start / end for a sample)</li>
-<li class="task"><label><input type="checkbox" data-key="templates/baseline-capture.html#4" ><span>Quality sample (expert reviews N outputs against a rubric)</li>
-<li class="task"><label><input type="checkbox" data-key="templates/baseline-capture.html#5" ><span>Survey (effort, frustration, 1 to 5)</li>
+<li class="task"><label><input type="checkbox" data-key="templates/baseline-capture.html#0880f222" ><span>System data (timestamps, volumes from their tools). Historical data counts and is the fastest</li>
+<li class="task"><label><input type="checkbox" data-key="templates/baseline-capture.html#b3b1eb03" ><span>Time study (observe N tasks per person)</li>
+<li class="task"><label><input type="checkbox" data-key="templates/baseline-capture.html#2548db79" ><span>Self logging (users log start and end for a sample)</li>
+<li class="task"><label><input type="checkbox" data-key="templates/baseline-capture.html#6771efd5" ><span>Quality sample (an expert reviews N outputs against a rubric)</li>
+<li class="task"><label><input type="checkbox" data-key="templates/baseline-capture.html#9424862e" ><span>Survey (effort, frustration, 1 to 5)</li>
 </ul>
-<h2 id="metrics">Metrics<a class="anchor" href="#metrics" title="Permanent link">#</a></h2>
-<div class="table-wrap"><table>
+<p><strong>Why this method:</strong></p>
+<p><strong>Who pulled the data, with what query or report:</strong> (keep it, you'll run the same one at the end)</p>
+<h2 id="2-definitions">2. Definitions<a class="anchor" href="#2-definitions" title="Permanent link">#</a></h2>
+<p>Agree these before you measure. Most baseline arguments are really definition arguments.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Exact definition</th>
+<th>Starts when</th>
+<th>Ends when</th>
+<th>Excludes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Task" / "ticket in scope"</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>"Handle time" / "time per task"</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>"Error" / "rework"</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>"Quality score"</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-metrics">3. Metrics<a class="anchor" href="#3-metrics" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Metric</th>
-<th>Definition</th>
 <th>Source</th>
 <th>Sample size</th>
 <th>Value</th>
+<th>Spread (range or median)</th>
 <th>Notes</th>
 </tr>
 </thead>
@@ -127,6 +180,14 @@
 </tr>
 <tr>
 <td>Tasks per person per day</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Volume per month</td>
 <td></td>
 <td></td>
 <td></td>
@@ -167,39 +228,114 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="caveats">Caveats<a class="anchor" href="#caveats" title="Permanent link">#</a></h2>
-<p>What might make this baseline unfair (seasonality, staffing changes, tool changes)?</p>
-<h2 id="sign-off">Sign off<a class="anchor" href="#sign-off" title="Permanent link">#</a></h2>
-<p>Sponsor agrees this is a fair baseline:   Name / Date</p>
-      
+<h2 id="4-comparison-plan">4. Comparison plan<a class="anchor" href="#4-comparison-plan" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Same people before and after, or a comparison group?</strong></li>
+<li><strong>Measurement window at the end of the pilot:</strong> which weeks</li>
+<li><strong>Same query, same definitions:</strong> yes / no (if no, why)</li>
+</ul>
+<h2 id="5-caveats">5. Caveats<a class="anchor" href="#5-caveats" title="Permanent link">#</a></h2>
+<p>What might make this baseline unfair?</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Possible distortion</th>
+<th>Applies?</th>
+<th>What we'll do about it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seasonality (peak or quiet period)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Staffing changes, new joiners</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Other tool or process changes in the same weeks</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>People working differently because they know they're measured</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Small sample</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Pilot users are not typical (keener, more senior)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-sign-off">6. Sign off<a class="anchor" href="#6-sign-off" title="Permanent link">#</a></h2>
+<p>"We agree this is a fair baseline and the method above will be used for the final results."</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sponsor</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Champion / team lead</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FDE</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+      <nav class="prev-next"><a class="pn prev" href="../templates/index.html"><small>Previous</small><span>Templates</span></a><span></span></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/templates/baseline-capture.md">Edit this page on GitHub</a>
         <span>MIT · FDE Field Guide</span>
       </footer>
     </article>
   </main>
-  <aside class="toc" id="toc">
+  <aside class="toc" id="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
     <div class="toc">
 <ul>
-<li><a href="#method">Method</a></li>
-<li><a href="#metrics">Metrics</a></li>
-<li><a href="#caveats">Caveats</a></li>
-<li><a href="#sign-off">Sign off</a></li>
+<li><a href="#1-method">1. Method</a></li>
+<li><a href="#2-definitions">2. Definitions</a></li>
+<li><a href="#3-metrics">3. Metrics</a></li>
+<li><a href="#4-comparison-plan">4. Comparison plan</a></li>
+<li><a href="#5-caveats">5. Caveats</a></li>
+<li><a href="#6-sign-off">6. Sign off</a></li>
 </ul>
 </div>
 
   </aside>
 </div>
 
-<div class="search-modal" id="searchModal" hidden>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
     <ul id="searchResults"></ul>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "copy": "Copy", "copied": "Copied", "none": "No matches"};</script>
-<script src="../assets/app.js"></script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="../assets/app.js" defer></script>
 </body>
 </html>

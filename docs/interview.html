@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interview question bank · FDE Field Guide</title>
-<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<title>Interview kit · FDE Field Guide</title>
+<meta name="description" content="Real style questions for FDE loops, with full model answers you can say out loud. Practise with a timer and record yourself. The answers are written the way…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="Interview kit">
+<meta property="og:description" content="Real style questions for FDE loops, with full model answers you can say out loud. Practise with a timer and record yourself. The answers are written the way…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/interview.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/interview.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/interview.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/interview.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/interview.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,24 +26,25 @@
 <script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
-    <a class="lang-btn" href="bn/interview.html">বাংলা</a>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="bn/interview.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </div>
 </header>
+<div class="backdrop" id="backdrop"></div>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <nav><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="guide/17-completing-a-project.html">Completing a project</a>
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
 <a class="nav-link" href="roadmap.html">12 week roadmap</a>
 <a class="nav-link" href="skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="prerequisites.html">Starting from zero</a>
@@ -40,6 +52,9 @@
 <div class="nav-section"><div class="nav-title">Role</div>
 <a class="nav-link" href="guide/00-what-is-an-fde.html">00 · What an FDE is</a>
 <a class="nav-link" href="guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -56,108 +71,273 @@
 </div>
 <div class="nav-section"><div class="nav-title">Deliver</div>
 <a class="nav-link" href="guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
 <a class="nav-link" href="guide/12-production-readiness.html">12 · Production readiness</a>
-<a class="nav-link" href="guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="guide/16-regulated-industries.html">16 · Regulated industries</a>
-<a class="nav-link" href="guide/17-completing-a-project.html">17 · Completing a project</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
-<a class="nav-link" href="guide/13-customer-skills.html">13 · Customer skills</a>
 <a class="nav-link" href="guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
 <a class="nav-link" href="guide/21-gtm-engineering.html">21 · GTM engineering</a>
-<a class="nav-link active" href="interview.html">Interview kit</a>
+<a class="nav-link active" aria-current="page" href="interview.html">Interview kit</a>
 </div>
 <div class="nav-section"><div class="nav-title">Practice</div>
 <a class="nav-link" href="labs/index.html">Labs</a>
 <a class="nav-link" href="case-study/index.html">Worked case study</a>
+<a class="nav-link" href="case-study/documents.html">Case study documents</a>
 <a class="nav-link" href="projects/index.html">Portfolio projects</a>
 <a class="nav-link" href="real-world.html">Real world lessons</a>
 </div>
-<div class="nav-section"><div class="nav-title">Templates</div>
-<a class="nav-link" href="templates/index.html">All templates</a>
-<a class="nav-link" href="templates/pilot-plan.html">Pilot plan</a>
-<a class="nav-link" href="templates/discovery-questions.html">Discovery questions</a>
-<a class="nav-link" href="templates/use-case-scorecard.html">Use case scorecard</a>
-<a class="nav-link" href="templates/baseline-capture.html">Baseline capture</a>
-<a class="nav-link" href="templates/risk-register.html">Risk register</a>
-<a class="nav-link" href="templates/weekly-status.html">Weekly update</a>
-<a class="nav-link" href="templates/solution-spec.html">Solution spec</a>
-<a class="nav-link" href="templates/handoff.html">Handoff</a>
-</div>
 <div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="templates/index.html">Templates</a>
 <a class="nav-link" href="resources.html">Resources</a>
 <a class="nav-link" href="glossary.html">Glossary</a>
 </div></nav>
   </aside>
   <main class="main">
-    <article class="prose" id="article">
+    <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Career</div>
-      <h1 id="interview-question-bank">Interview question bank<a class="anchor" href="#interview-question-bank" title="Permanent link">#</a></h1>
-<p>Real style questions for FDE loops, with what a strong answer covers. Practise them out loud, with a timer.</p>
+      <h1 id="interview-kit">Interview kit<a class="anchor" href="#interview-kit" title="Permanent link">#</a></h1>
+<p>Real style questions for FDE loops, with full model answers you can say out loud. Practise with a timer and record yourself. The answers are written the way I'd speak them, so they're a bit longer than notes. Don't memorise them. Learn the order of moves.</p>
+<p>All people, companies and numbers in the model answers are made up for the example.</p>
+<p><strong>What's here:</strong></p>
+<ul>
+<li><a href="#llm-system-design">LLM system design</a>: 3 questions with spoken answers</li>
+<li><a href="#customer-role-plays">Customer role plays</a>: 3 scenarios with what to say</li>
+<li><a href="#behavioural">Behavioural</a>: 3 full answers and how to build your own</li>
+<li><a href="#practical-coding-round">Practical coding round</a>: 4 exercises and what interviewers look for</li>
+<li><a href="#sample-take-home">Sample take home</a>: brief, model solution outline, scoring rubric</li>
+<li><a href="#questions-to-ask-the-interviewer">Questions to ask the interviewer</a></li>
+<li><a href="#common-reasons-candidates-fail">Common reasons candidates fail</a></li>
+</ul>
 <h2 id="llm-system-design">LLM system design<a class="anchor" href="#llm-system-design" title="Permanent link">#</a></h2>
+<p>The order that works for every design question:</p>
+<ol>
+<li>Clarify (2 to 3 minutes): users, volume, what happens today, the one metric</li>
+<li>Narrow to slice one and say what's out</li>
+<li>Draw the flow: input, retrieval or tools, model, checks, human, output</li>
+<li>Evals and how you'd know it works</li>
+<li>Risks: security, wrong answers, cost, latency</li>
+<li>Rollout and measurement</li>
+</ol>
+<p>Say the order out loud at the start. Interviewers relax when they can see where you're going.</p>
 <h3 id="1-design-an-assistant-that-answers-employee-hr-questions-for-a-20000-person-company">1. "Design an assistant that answers employee HR questions for a 20,000 person company."<a class="anchor" href="#1-design-an-assistant-that-answers-employee-hr-questions-for-a-20000-person-company" title="Permanent link">#</a></h3>
-<p>A strong answer covers:</p>
-<ul>
-<li>Clarify first: which questions, which countries, what volume, what happens today, what's the one metric (tickets deflected? time to answer?)</li>
-<li>Retrieval over HR policies with per country / per role filtering, hybrid search, citations</li>
-<li>Identity: answers respect the employee's country and role (SSO, permissions)</li>
-<li>Out of scope routing: anything personal (my salary, my case) goes to a human or a tool with proper auth</li>
-<li>Evals: 200 real questions graded by HR, groundedness, refusal correctness</li>
-<li>Risks: stale policies (versioning), sensitive topics (harassment, medical) always route to a human</li>
-<li>Rollout: one country first, HR team as first wave, measure deflection and satisfaction</li>
-</ul>
+<p><strong>Model answer (about 6 minutes spoken):</strong></p>
+<p>"Before I design anything, a few questions. Which questions are we talking about: policy questions like leave and expenses, or personal ones like 'what's my balance'? How many countries? What happens today, is there an HR ticket queue, and roughly what volume? And what's the one number the HR lead wants to move?</p>
+<p>Let me assume: 12 countries, about 6,000 HR tickets a month, most are policy questions, and the goal is to cut tickets that reach a human without wrong answers going out.</p>
+<p>I'd narrow hard for slice one. One country, policy questions only, read only. No personal data, no actions. 'What's my leave balance' and anything about a specific case goes to a human with a clear handoff. I'd say that out loud to the sponsor as the phase two list.</p>
+<p>The flow. The employee asks in the chat tool they already use. We know who they are from SSO, so we know country, employment type and grade. Retrieval runs over the HR policy documents, filtered by those attributes, so a UK employee never sees the German parental leave policy. I'd use hybrid search, keywords plus embeddings, because policy names and form numbers are exact strings. The model answers only from the retrieved passages, with citations to the policy section, and says 'I can't find that, here's how to reach HR' when the passages don't support an answer.</p>
+<p>Two things sit in code, not in the prompt. First, permissions: the filter is applied before retrieval, the model never sees documents the user can't. Second, routing: a classifier flags sensitive topics, like harassment, medical issues, grievances, termination. Those never get an AI answer. They get a human contact and a private channel.</p>
+<p>Evals. I'd ask HR for 200 real past questions for the pilot country, with the right answer and the policy section. Three scores: did retrieval find the right section, is the answer supported by the passage, and did it correctly refuse the ones it should refuse. HR business partners grade a sample by hand first, then I'd calibrate a model grader against their grades. The bar is agreed with the HR lead before launch.</p>
+<p>Risks. Stale policy is the big one, so documents carry an owner and a version date, and the answer shows 'policy last updated on'. Wrong answers on money or legal rights: citations plus a feedback button that goes to HR. Prompt injection is low risk here because the content is internal policy, but I'd still treat documents as data. Cost: policy text is stable, so the system prompt and common context can be cached.</p>
+<p>Rollout. HR team uses it first for two weeks, internally, answering real tickets with it. Then one country. I'd measure tickets reaching a human against a baseline month, plus two guardrails: answer accuracy on a weekly graded sample, and employee satisfaction. If deflection goes up and accuracy drops, we stop and fix."</p>
+<p><strong>What the interviewer hears:</strong> clarified first, narrowed, permissions in code, refusal designed in, evals with a domain expert, guardrail metrics, staged rollout.</p>
 <h3 id="2-design-an-agent-that-reconciles-invoices-against-purchase-orders">2. "Design an agent that reconciles invoices against purchase orders."<a class="anchor" href="#2-design-an-agent-that-reconciles-invoices-against-purchase-orders" title="Permanent link">#</a></h3>
-<ul>
-<li>Structured extraction from PDFs (vision + structured output), validated with schemas</li>
-<li>Deterministic matching in code, the model handles messy cases and explains mismatches</li>
-<li>Tools: ERP read, a "flag for review" write. No payments without a human</li>
-<li>Evals on a labelled set, measure precision on "auto approve" separately from recall</li>
-<li>Cost per invoice, batch API for overnight runs</li>
-<li>Audit log for finance</li>
-</ul>
+<p><strong>Model answer:</strong></p>
+<p>"Questions first. How many invoices a month, in what formats, PDFs, scans, emails? Which ERP holds the purchase orders? What does the finance team do today, and where does the time go: reading the invoice, finding the PO, or chasing mismatches? And who's allowed to approve a payment?</p>
+<p>Assume 8,000 invoices a month, mostly PDF, some scanned, and three clerks who spend most of their time on the 20% that don't match cleanly.</p>
+<p>The main design choice: this is mostly a workflow, not an open ended agent. The steps are known. So I'd use the model only where the input is messy.</p>
+<p>Step one, extraction. The model reads the invoice and returns structured output: supplier, invoice number, PO number, line items, quantities, unit prices, tax, total. I validate that with a schema and with arithmetic in code: do the lines add up to the total? If not, flag it, don't guess.</p>
+<p>Step two, matching, in plain code. Look up the PO in the ERP through a read only tool. Compare supplier, quantities and prices with tolerances that finance sets, for example a rounding tolerance on totals. Deterministic rules, because finance has to be able to explain every decision to an auditor.</p>
+<p>Step three, exceptions. This is where the model earns its place. For a mismatch, it gets the invoice, the PO and the delivery record, and writes a short explanation: 'invoice bills 120 units, PO says 100, goods receipt says 120, likely a PO amendment missing'. It proposes a next action from a fixed list.</p>
+<p>Step four, the human. The system has exactly one write action: put the invoice in 'ready for approval' or 'needs review' with the explanation attached. It never pays, and it never edits a PO. A clerk approves. For the pilot, clerks also approve the clean matches, so we can measure how often 'auto match' is right before anyone trusts it.</p>
+<p>Evals. A labelled set of a few hundred past invoices with the known outcome. I'd report extraction accuracy per field, and for matching I'd separate two numbers: precision on 'clean match', which has to be extremely high because a false match pays a wrong invoice, and recall, which only costs clerk time. I'd tell finance plainly that we tune for precision.</p>
+<p>Risks and controls. Duplicate invoices: check invoice number plus supplier in code. Fraud, like changed bank details: out of scope for the model, flagged by a rule, always to a human. Every decision is logged with inputs, model version and who approved, for audit. Cost: this isn't urgent work, so it can run overnight through a batch interface, which is cheaper. I'd report cost per invoice next to clerk minutes saved.</p>
+<p>Rollout. One supplier group first, in shadow mode for two weeks: the system makes its call, clerks work as normal, we compare. Then turn on the review queue."</p>
 <h3 id="3-the-model-is-slow-and-expensive-in-production-what-do-you-do">3. "The model is slow and expensive in production. What do you do?"<a class="anchor" href="#3-the-model-is-slow-and-expensive-in-production-what-do-you-do" title="Permanent link">#</a></h3>
-<ul>
-<li>Measure first: where is the time and cost (input size, output size, number of turns, retries)?</li>
-<li>Prompt caching on stable prefixes, trim retrieved context, cap output length</li>
-<li>Right size the model per route, evaluate cheaper tiers against the eval set</li>
-<li>Batch the non urgent work, stream the user facing parts</li>
-<li>Lower reasoning effort where quality holds</li>
-<li>Report cost per completed task, not per call</li>
-</ul>
-<h2 id="customer-case-role-play">Customer case / role play<a class="anchor" href="#customer-case-role-play" title="Permanent link">#</a></h2>
+<p><strong>Model answer:</strong></p>
+<p>"I'd measure before touching anything, because the fix depends on where the time and money go. I'd pull a week of logs and break each request into input tokens, output tokens, number of model calls per task, retries, and time to first token versus total time. Then I'd sort tasks by total cost. Usually a small share of routes cause most of the bill.</p>
+<p>Then I work down a list, cheapest fixes first, and I re run the eval set after each one so I know quality held.</p>
+<p>One, input size. Are we sending 30 retrieved chunks when 5 would do? Is the whole chat history going in every turn? Trim it and check the evals.</p>
+<p>Two, caching. If there's a long stable prefix, system prompt, tool definitions, policy text, I'd set up prompt caching so repeated calls reuse it. That only works if the stable part comes first and doesn't change between calls, so I'd check for things like a timestamp at the top of the prompt breaking it.</p>
+<p>Three, output size. Cap the length, ask for structured output instead of prose where a program reads the answer.</p>
+<p>Four, the number of calls. An agent taking 12 steps for a 3 step job is a tool design problem. Better tool descriptions or one combined tool often halves the steps.</p>
+<p>Five, model choice per route. Classification and extraction usually pass on a smaller model. I'd run each tier against the eval set and pick the cheapest that clears the bar, route by route.</p>
+<p>Six, timing. Anything not user facing goes to batch, overnight. Anything user facing gets streaming, which doesn't cut total time but changes how slow it feels.</p>
+<p>Seven, reasoning settings. If extended thinking is on everywhere, turn it down where evals say it isn't needed.</p>
+<p>Then I'd report it the way the customer thinks about it: cost per completed ticket and time per completed ticket, before and after, not cost per API call. And I'd add a cost alert so it doesn't creep back."</p>
+<p><strong>Follow up to expect:</strong> "How do you know quality didn't drop?" Answer: the eval set runs after every change, and I'd show the table.</p>
+<h2 id="customer-role-plays">Customer role plays<a class="anchor" href="#customer-role-plays" title="Permanent link">#</a></h2>
+<p>The interviewer plays the customer. They're testing whether you stay calm, ask before you answer, and leave with a next step. Pattern for all three: acknowledge, ask, show evidence, agree the next step, write it down.</p>
 <h3 id="4-our-vp-says-the-ai-is-useless-because-it-got-one-answer-wrong-in-a-demo">4. "Our VP says the AI is useless because it got one answer wrong in a demo."<a class="anchor" href="#4-our-vp-says-the-ai-is-useless-because-it-got-one-answer-wrong-in-a-demo" title="Permanent link">#</a></h3>
-<ul>
-<li>Don't argue. Ask for the example, reproduce it, find the cause (retrieval? missing data? prompt?)</li>
-<li>Show the eval numbers: how often it's right on real cases, and where the known weak spots are</li>
-<li>Show the guardrail (human review, citations) that stops a wrong answer from reaching a customer</li>
-<li>Add the case to the eval set and show the fix next week</li>
-</ul>
+<p><strong>How it can go:</strong></p>
+<blockquote>
+<p><strong>Customer:</strong> Our VP saw it give the wrong refund window in yesterday's demo. She's told the COO the thing is useless.</p>
+<p><strong>You:</strong> I'm glad you told me straight away. A wrong refund window in front of a VP is a real problem and I'm not going to defend it. Can you send me the exact question she asked, or show me?</p>
+<p><strong>Customer:</strong> She asked about returns for damaged items bought on sale.</p>
+<p><strong>You:</strong> Thanks. Two things I'd like to do today. First, reproduce it and find out why: whether it pulled the wrong policy section, whether the policy page is out of date, or whether the model misread it. I'll tell you which by end of day. Second, can I show you where we are overall? On the 120 real tickets your support lead graded, it's right on 109. The known weak spot is sale items, which matches what Dana hit.</p>
+<p><strong>Customer:</strong> She won't care about a percentage.</p>
+<p><strong>You:</strong> Fair. What she needs to know is that a wrong answer can't reach a customer. Today every draft is approved by an agent before it's sent, and the draft shows the policy section it used, so the agent can check in seconds. Would it help if I showed Dana that in ten minutes, with her question fixed and added to the test set, so it can't come back?</p>
+<p><strong>Customer:</strong> Thursday could work.</p>
+<p><strong>You:</strong> I'll send you a note now with what I found, the fix, and the Thursday slot. And I'll tell the COO myself in Friday's update, so she hears it from us with the plan.</p>
+</blockquote>
+<p><strong>Why it works:</strong> no arguing, a root cause promised with a time, numbers from their own expert, the guardrail shown, the failed case added to the eval set, bad news reported upward by you.</p>
 <h3 id="5-halfway-through-the-sponsor-asks-to-add-three-new-use-cases">5. "Halfway through, the sponsor asks to add three new use cases."<a class="anchor" href="#5-halfway-through-the-sponsor-asks-to-add-three-new-use-cases" title="Permanent link">#</a></h3>
-<ul>
-<li>Thank them, it's a sign of interest</li>
-<li>Explain the trade: adding now delays results and muddies the measurement</li>
-<li>Put them on the phase 2 list, score them, bring them to the readout</li>
-<li>If one is clearly more valuable than the current slice, escalate as a scope decision with the account team, in writing</li>
-</ul>
+<blockquote>
+<p><strong>Sponsor:</strong> This is going well. I want it doing damaged item claims, invoice questions and driver complaints too. Can you add those this month?</p>
+<p><strong>You:</strong> I'm glad it's landing well enough that you want more. Can I ask what's driving the timing? Is there a date or a meeting behind this?</p>
+<p><strong>Sponsor:</strong> Board meeting in five weeks. I want to show more than one thing.</p>
+<p><strong>You:</strong> That helps. Here's the trade. We agreed to prove one number: draft time on delivery tickets, measured over four weeks. We're two weeks in. If I split the next two weeks across four use cases, we'll reach the board with four half built things and no clean result on any. If we hold, you'll have one measured result and a decision.</p>
+<p><strong>Sponsor:</strong> One result looks thin.</p>
+<p><strong>You:</strong> What I can do without risking it: score all three this week with your support lead, using the same scorecard, and bring you a one page roadmap with expected value and effort for each. At the board you show a proven result plus a ranked plan for the next three. That's stronger than four demos. If the scoring shows one of them is clearly worth more than what we're doing now, I'll bring that to you and the account team as a scope decision, in writing.</p>
+<p><strong>Sponsor:</strong> Fine. Roadmap by next Friday.</p>
+<p><strong>You:</strong> Done. I'll confirm in an email today: slice one unchanged, three use cases scored by Friday, roadmap for the board.</p>
+</blockquote>
 <h3 id="6-security-says-no-data-can-leave-our-network">6. "Security says no data can leave our network."<a class="anchor" href="#6-security-says-no-data-can-leave-our-network" title="Permanent link">#</a></h3>
-<ul>
-<li>Ask what exactly is allowed: their cloud's model service in region? A private endpoint? Specific data classes?</li>
-<li>Offer options: their cloud's managed model offering, a gateway, redaction before sending, a smaller pilot on non sensitive data</li>
-<li>Bring the data flow doc, retention and training terms, SOC 2 report</li>
-<li>Never work around security. Get the answer in writing</li>
-</ul>
+<blockquote>
+<p><strong>Security lead:</strong> Our policy is simple. Customer data doesn't leave our network. So this project is a no.</p>
+<p><strong>You:</strong> Understood, and I'm not going to try to talk you out of your policy. I'd like to understand it properly so I only propose things that fit. When you say the network, does that include your cloud account? You already run workloads there.</p>
+<p><strong>Security lead:</strong> Our cloud tenancy counts as inside, in our region.</p>
+<p><strong>You:</strong> That's useful. And is the concern all data, or specific classes: personal data, payment data?</p>
+<p><strong>Security lead:</strong> Personal data mainly. And we don't want anything used to train someone's model.</p>
+<p><strong>You:</strong> Then here are the options I see, and you tell me which are worth looking at. One: use the model through your own cloud provider's managed service, in your region, under your existing agreement with them. Two: redact personal fields before anything is sent, so the model sees an order status but no name or address. Three: start the pilot on non personal data only, the policy documents, while the review runs. For any of them I'll bring a data flow diagram, the retention and training terms in writing, and the vendor's security reports for you to check.</p>
+<p><strong>Security lead:</strong> Option one with redaction might pass. I need the data flow first.</p>
+<p><strong>You:</strong> You'll have it tomorrow. Can we book 30 minutes on Thursday to go through it? And whatever you decide, can I have it in writing so the team builds to exactly that?</p>
+</blockquote>
+<p><strong>Never</strong> say you'll "find a way around it". The interviewer is listening for that.</p>
 <h2 id="behavioural">Behavioural<a class="anchor" href="#behavioural" title="Permanent link">#</a></h2>
+<p>Use STAR: situation, task, action, result. Spend most of the time on action, say "I" not "we", and end with a number and what you learned. Two minutes each.</p>
+<p>Three full examples from a made up candidate. Build your own in the same shape.</p>
+<h3 id="7-tell-me-about-a-time-you-turned-a-vague-request-into-something-shippable">7. "Tell me about a time you turned a vague request into something shippable."<a class="anchor" href="#7-tell-me-about-a-time-you-turned-a-vague-request-into-something-shippable" title="Permanent link">#</a></h3>
+<p>"<strong>Situation.</strong> At my last company the head of operations asked my team to 'use AI to make dispatch smarter'. No more detail than that.</p>
+<p><strong>Task.</strong> I was the engineer assigned, and I needed to turn that into something we could build and measure in a quarter.</p>
+<p><strong>Action.</strong> I asked for two days sitting with the dispatchers before writing any code. I watched six of them and timed their tasks. The biggest block of time wasn't routing at all. It was answering drivers who called to ask for delivery notes, about 90 calls a day, three minutes each. I wrote a one page proposal with three options scored on value, effort and risk, and recommended the boring one: send drivers the delivery notes automatically with a short summary. I agreed one measure with the head of operations, driver calls per day, and wrote down what was out of scope. I built it in three weeks with two dispatchers testing it daily.</p>
+<p><strong>Result.</strong> Calls went from about 90 a day to about 35 over the next month, which gave the team back close to three hours a day. What I learned: the ask and the problem are rarely the same thing, and two days of watching saved me from building a routing model nobody needed."</p>
+<h3 id="8-tell-me-about-a-project-that-failed">8. "Tell me about a project that failed."<a class="anchor" href="#8-tell-me-about-a-project-that-failed" title="Permanent link">#</a></h3>
+<p>"<strong>Situation.</strong> I built a chatbot for our customer help page that answered product questions from our docs.</p>
+<p><strong>Task.</strong> I owned it end to end. The goal was to cut support tickets.</p>
+<p><strong>Action.</strong> Honestly, I did the build well and the rest badly. I had no baseline for ticket volume by topic, and I tested with questions I wrote myself. When it launched, tickets didn't drop. I went back and read 200 real tickets, which I should have done first. Most were about account problems that needed someone to look at the customer's account. The docs couldn't answer them at all. I took that to my manager with the data and recommended we stop the bot rather than keep tuning it. Then I proposed a smaller tool for agents that pulled account status into the ticket.</p>
+<p><strong>Result.</strong> We shut the chatbot down after six weeks. The agent tool cut handling time on account tickets by about a fifth. What I changed for good: I read real examples and capture a baseline before I build, and I agree the stop rule upfront. Stopping after six weeks was the right call, and I'd rather have made it in week two."</p>
+<h3 id="9-tell-me-about-a-time-you-pushed-back-on-a-stakeholder">9. "Tell me about a time you pushed back on a stakeholder."<a class="anchor" href="#9-tell-me-about-a-time-you-pushed-back-on-a-stakeholder" title="Permanent link">#</a></h3>
+<p>"<strong>Situation.</strong> A sales director wanted our new summarisation feature switched on for a large customer before their renewal call, a week away.</p>
+<p><strong>Task.</strong> I was responsible for the feature's quality, and our eval showed it got about one in ten summaries materially wrong on that customer's document type.</p>
+<p><strong>Action.</strong> I didn't just say no. I asked what he needed from the renewal call, and it was to show progress. I showed him five of the wrong summaries next to the source documents, so the risk was concrete. Then I offered two things I could do in a week: a live demo on a set of their documents where it passed, with a clear label that it was a preview, and a date for general release tied to hitting the eval bar. I put that in an email to him and his manager, so the decision was visible.</p>
+<p><strong>Result.</strong> He took the demo option. The customer renewed. We released three weeks later at 97% on the eval set. He told me afterwards the side by side examples changed his mind, not my opinion. I now always bring examples to a disagreement."</p>
+<h3 id="more-to-prepare">More to prepare<a class="anchor" href="#more-to-prepare" title="Permanent link">#</a></h3>
 <ul>
-<li>Tell me about a time you turned a vague request into something shippable</li>
-<li>Tell me about a project that failed. What did you learn?</li>
-<li>Tell me about a time you pushed back on a stakeholder</li>
-<li>Tell me about learning a new codebase or domain fast</li>
-<li>Tell me about getting people to adopt something they didn't ask for</li>
+<li>Learning a new codebase or domain fast</li>
+<li>Getting people to adopt something they didn't ask for</li>
+<li>Delivering under a hard deadline and what you cut</li>
+<li>A disagreement with another engineer about design</li>
 </ul>
-<p>Use STAR (situation, task, action, result) and always end with a number.</p>
+<h2 id="practical-coding-round">Practical coding round<a class="anchor" href="#practical-coding-round" title="Permanent link">#</a></h2>
+<p>FDE coding rounds are usually practical: messy data, an unfamiliar API, a bug in code you didn't write. You can often use docs and sometimes an AI assistant. Ask what's allowed. If you use an assistant, read and explain every line.</p>
+<p><strong>What interviewers look for in all four:</strong></p>
+<ul>
+<li>You ask one or two clarifying questions, then start</li>
+<li>You get something running early and improve it</li>
+<li>You look at the data before trusting it</li>
+<li>You handle bad input on purpose, not by accident</li>
+<li>You talk while you work and say what you'd do with more time</li>
+<li>You test, even with three quick asserts</li>
+</ul>
+<h3 id="exercise-1-clean-and-join-messy-data-45-minutes">Exercise 1. Clean and join messy data (45 minutes)<a class="anchor" href="#exercise-1-clean-and-join-messy-data-45-minutes" title="Permanent link">#</a></h3>
+<p><strong>Brief.</strong> You get <code>orders.csv</code> (order_id, customer_email, status, created_at) and <code>tickets.jsonl</code> (id, text). Ticket text sometimes contains an order number in different forms: "Order 88213", "#88213", "order no. 88213". Produce a report: for each ticket, the matched order and its status, plus counts of tickets with no order number and with an order number that doesn't exist.</p>
+<p><strong>They look for:</strong> a regex you tested on the odd cases, handling duplicates and blank rows, dates parsed properly, not crashing on a bad line, and a summary that states the unmatched count instead of hiding it.</p>
+<h3 id="exercise-2-wrap-a-flaky-api-45-minutes">Exercise 2. Wrap a flaky API (45 minutes)<a class="anchor" href="#exercise-2-wrap-a-flaky-api-45-minutes" title="Permanent link">#</a></h3>
+<p><strong>Brief.</strong> Here's an HTTP endpoint that returns order status. It's rate limited, sometimes returns a 500, and sometimes takes ten seconds. Write a client function your teammates can call safely, and a small script that looks up 200 orders.</p>
+<p><strong>They look for:</strong> timeouts, retries with backoff only on errors worth retrying, respecting the rate limit, bounded concurrency, clear errors for the caller, no secrets in code, and logging that would help at 2am. Bonus: a simple cache.</p>
+<h3 id="exercise-3-fix-a-broken-agent-loop-60-minutes">Exercise 3. Fix a broken agent loop (60 minutes)<a class="anchor" href="#exercise-3-fix-a-broken-agent-loop-60-minutes" title="Permanent link">#</a></h3>
+<p><strong>Brief.</strong> Here's a 120 line agent that should answer ticket questions using two tools. It sometimes loops forever, sometimes invents an order status, and costs too much. Find the problems and fix them.</p>
+<p><strong>They look for:</strong> reading before editing, reproducing each bug, then fixes like a step limit, feeding tool results back correctly, returning tool errors to the model as errors rather than empty strings, a system prompt that says to answer only from tool output, and a cost or token budget. Compare with <a href="https://github.com/arafatomer66/FDE/blob/main/labs/03_agent_loop.py">lab 03</a>, which has these guardrails.</p>
+<h3 id="exercise-4-structured-extraction-with-checks-60-minutes">Exercise 4. Structured extraction with checks (60 minutes)<a class="anchor" href="#exercise-4-structured-extraction-with-checks-60-minutes" title="Permanent link">#</a></h3>
+<p><strong>Brief.</strong> Turn 30 free text support tickets into JSON: category, urgency, order_id if present, one sentence summary. Tell us how accurate it is.</p>
+<p><strong>They look for:</strong> a schema with validation (<a href="https://github.com/arafatomer66/FDE/blob/main/labs/02_structured_output.py">lab 02</a>), a fixed category list, <code>null</code> for a missing order ID instead of a guess, a small labelled set and an accuracy number (<a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py">lab 05</a>), a look at the failures, and cost per ticket. People who report "it works" with no number don't pass.</p>
+<h2 id="sample-take-home">Sample take home<a class="anchor" href="#sample-take-home" title="Permanent link">#</a></h2>
+<p>A complete one you can do this weekend. It uses the data in this repo.</p>
+<h3 id="the-brief">The brief<a class="anchor" href="#the-brief" title="Permanent link">#</a></h3>
+<blockquote>
+<p><strong>Harbor Freight Co. support triage (fictional customer).</strong> Harbor Freight's support team handles about 40,000 tickets a month. The support lead wants every new ticket labelled with a category and, where our policy documents cover it, a suggested reply with the source. An agent will always approve before sending.</p>
+<p>Build a small prototype and tell us whether it's good enough to pilot.</p>
+<p><strong>Timebox:</strong> 4 hours. Please stop at 4 hours and tell us what you'd do next. We're not grading polish.</p>
+</blockquote>
+<h3 id="the-data">The data<a class="anchor" href="#the-data" title="Permanent link">#</a></h3>
+<ul>
+<li><code>labs/data/tickets.jsonl</code>: labelled support tickets, one JSON object per line. Each has <code>id</code>, <code>text</code>, <code>category</code> (one of <code>billing</code>, <code>account</code>, <code>delivery</code>, <code>how_to</code>, <code>bug</code>), <code>urgency</code> (<code>low</code>, <code>medium</code>, <code>high</code>), <code>needs_human</code> (true or false) and <code>hard</code> (true for the tricky ones, which also carry a <code>note</code> explaining the trap). There are 66 tickets at the time of writing, and about half are marked hard</li>
+<li><code>labs/data/docs/</code>: short policy documents in Markdown, covering refunds, delivery, account security, invoices and payment, plans and users, and escalation rules</li>
+</ul>
+<p>A few dozen tickets is a small set. Part of the test is whether you say so.</p>
+<h3 id="what-to-submit">What to submit<a class="anchor" href="#what-to-submit" title="Permanent link">#</a></h3>
+<ol>
+<li>Code that runs with one command, and a README</li>
+<li>For each ticket: predicted category, urgency and whether it needs a human, plus a suggested reply with the policy file it's based on, or an explicit "no policy covers this, route to a human"</li>
+<li>An eval: accuracy against the labels for each field, and your own check of the replies</li>
+<li>Cost and latency per ticket</li>
+<li>A half page recommendation: pilot or not, risks, and the first three things you'd do next</li>
+</ol>
+<h3 id="model-solution-outline">Model solution outline<a class="anchor" href="#model-solution-outline" title="Permanent link">#</a></h3>
+<ol>
+<li><strong>First 20 minutes: read the data.</strong> Read every ticket and every document. Notice three things: the policies don't cover everything (most <code>bug</code> tickets have no policy to answer from), the escalation rules say some tickets must go to a team lead whatever the model thinks, and the <code>hard</code> tickets have notes that show where categories blur. Write down two assumptions you'd normally ask about (for example: is "route to a human" an acceptable output?)</li>
+<li><strong>Classifier.</strong> Structured output with category and urgency as fixed enums and <code>needs_human</code> as a boolean. Start from <a href="https://github.com/arafatomer66/FDE/blob/main/labs/02_structured_output.py">lab 02</a>. Put the hard escalation rules (refund above the limit, legal threats, suspected account takeover) in code as well, so a missed classification can't skip a human</li>
+<li><strong>Retrieval.</strong> The documents are short, so retrieve whole documents. Simple keyword scoring with a minimum score is enough at this size, as in <a href="https://github.com/arafatomer66/FDE/blob/main/labs/04_rag_citations.py">lab 04</a>. Keep retrieval as its own function so it can be measured alone (<a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py">lab 08</a> shows how)</li>
+<li><strong>Reply drafting.</strong> The model gets the ticket and the top passages, and must answer only from them with a citation, or return "no policy covers this". Rules such as "never promise a refund amount" go in code or in the approval step, not only in the prompt</li>
+<li><strong>Eval.</strong> Run every ticket and print a table: id, expected and predicted values, cited file. Report accuracy as a count ("60 of 66"), not just a percentage, split easy from hard tickets, and show the misses. Be strictest about <code>needs_human</code>: a ticket that should have gone to a person and didn't is the expensive mistake. For replies, grade them yourself against the documents with three checks: cited the right file, said nothing the file doesn't support, refused when it should. Start from <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py">lab 05</a></li>
+<li><strong>Model comparison.</strong> Run the same eval on a smaller model. If it passes, recommend it and show the cost difference</li>
+<li><strong>README and recommendation.</strong> Lead with the numbers. Say clearly: a set this small gives a wide margin of error, so a pilot needs a few hundred real tickets graded by the support lead; these tickets are tidy and real ones are messier; list the risks (a wrong policy answer about money, prompt injection in ticket text, personal data in tickets) and the control for each; propose slice one (for example delivery tickets only, since "where is my order" is the highest volume)</li>
+</ol>
+<h3 id="scoring-rubric">Scoring rubric<a class="anchor" href="#scoring-rubric" title="Permanent link">#</a></h3>
+<p>Score each row 0 to 4. This is how I'd grade it.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>0 to 1</th>
+<th>2</th>
+<th>3 to 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs</td>
+<td>Doesn't run, or needs fixing</td>
+<td>Runs with some effort</td>
+<td>One command, clear README, sample output included</td>
+</tr>
+<tr>
+<td>Problem understanding</td>
+<td>Built something else</td>
+<td>Did the brief literally</td>
+<td>Stated assumptions, noticed the policies don't cover everything, used the escalation rules, designed the "route to a human" path</td>
+</tr>
+<tr>
+<td>Engineering</td>
+<td>One long script, no error handling</td>
+<td>Reasonable structure</td>
+<td>Schema validation, retrieval separated, errors handled, no secrets in code</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>"It works"</td>
+<td>One accuracy number</td>
+<td>Every field graded, easy and hard split, misses examined, replies checked for support and correct refusals, honest about the small sample</td>
+</tr>
+<tr>
+<td>Cost and latency</td>
+<td>Not mentioned</td>
+<td>Mentioned</td>
+<td>Measured per ticket, cheaper model compared</td>
+</tr>
+<tr>
+<td>Safety and judgment</td>
+<td>Nothing</td>
+<td>Mentions human approval</td>
+<td>Rules in code, injection and personal data considered, clear limits stated</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>No write up</td>
+<td>Describes the code</td>
+<td>Recommendation first, numbers, risks, concrete next three steps</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reading the total (out of 28):</strong> 22 or more is a strong pass. 16 to 21 is a pass with questions for the follow up call. Below 16 usually means the eval or the write up was missing.</p>
+<p>In the follow up call, expect: "walk me through a ticket it got wrong", "what would you change for 40,000 tickets a month", and "how would you explain this result to the support lead".</p>
 <h2 id="live-build-2-to-4-hours">Live build (2 to 4 hours)<a class="anchor" href="#live-build-2-to-4-hours" title="Permanent link">#</a></h2>
-<p>Common prompts:</p>
+<p>Same skills as the take home, with someone watching. Common prompts:</p>
 <ul>
 <li>"Build a tool that answers questions about this folder of documents"</li>
 <li>"Build an agent that uses these two APIs to do X"</li>
@@ -172,14 +352,56 @@
 <li>A short README: what it does, how to run, the number, what you'd do next</li>
 </ol>
 <p>The <a href="labs/index.html">labs</a> in this repo are a good warm up.</p>
-      
+<h2 id="questions-to-ask-the-interviewer">Questions to ask the interviewer<a class="anchor" href="#questions-to-ask-the-interviewer" title="Permanent link">#</a></h2>
+<p>Pick four or five. The answers tell you what the job really is.</p>
+<p><strong>About the work</strong></p>
+<ul>
+<li>What did the last engagement that went really well look like? And one that went badly?</li>
+<li>How much of an FDE's week here is writing code?</li>
+<li>How many customers does one FDE carry at a time?</li>
+<li>Who else is on an engagement, and who owns the customer relationship?</li>
+</ul>
+<p><strong>About success</strong></p>
+<ul>
+<li>How do you decide a deployment worked? Who measures it?</li>
+<li>What happens when a pilot should be stopped? Has that happened?</li>
+<li>How is an FDE's performance judged: customer results, revenue, something else?</li>
+</ul>
+<p><strong>About the product loop</strong></p>
+<ul>
+<li>Can you give me an example of field feedback that changed the product?</li>
+<li>What do FDEs build that gets reused across customers?</li>
+</ul>
+<p><strong>About the practical side</strong></p>
+<ul>
+<li>How much travel is it really, and how is it decided?</li>
+<li>What does the first 90 days look like for someone joining?</li>
+<li>What's the thing new FDEs here struggle with most?</li>
+</ul>
+<p>Don't ask what the company does, or anything answered on the careers page.</p>
+<h2 id="common-reasons-candidates-fail">Common reasons candidates fail<a class="anchor" href="#common-reasons-candidates-fail" title="Permanent link">#</a></h2>
+<ol>
+<li><strong>Jumping to a solution.</strong> Designing a RAG system before asking who the users are or what the metric is</li>
+<li><strong>No evals.</strong> A design or take home with no way to know if it works. This is the most common single reason</li>
+<li><strong>No numbers.</strong> Stories that end with "it went well". Answers with no volume, cost or accuracy</li>
+<li><strong>Demo thinking.</strong> A happy path that works once. No error handling, no bad input, no limits</li>
+<li><strong>Arguing with the customer in the role play.</strong> Being right matters less than being trusted</li>
+<li><strong>Promising to get around security.</strong> Instant fail in most loops</li>
+<li><strong>"We" in every behavioural answer.</strong> The interviewer can't tell what you did</li>
+<li><strong>Overbuilding.</strong> A multi agent design for a job a single prompt and a rule would do. Saying "this should be a workflow, not an agent" is a strong signal</li>
+<li><strong>Ignoring cost and latency.</strong> Especially at the volumes in the question</li>
+<li><strong>Hiding weaknesses.</strong> Not mentioning the small sample, the failing cases or what you didn't finish. Honest limits build trust</li>
+<li><strong>Not asking anything at the end.</strong> It reads as low interest in the customer's world, which is the whole job</li>
+<li><strong>Can't explain your own code.</strong> Especially code an assistant wrote for you</li>
+</ol>
+      <nav class="prev-next"><a class="pn prev" href="guide/21-gtm-engineering.html"><small>Previous</small><span>21 · GTM engineering</span></a><a class="pn next" href="labs/index.html"><small>Next</small><span>Labs</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/INTERVIEW.md">Edit this page on GitHub</a>
         <span>MIT · FDE Field Guide</span>
       </footer>
     </article>
   </main>
-  <aside class="toc" id="toc">
+  <aside class="toc" id="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
     <div class="toc">
 <ul>
@@ -189,28 +411,51 @@
 <li><a href="#3-the-model-is-slow-and-expensive-in-production-what-do-you-do">3. "The model is slow and expensive in production. What do you do?"</a></li>
 </ul>
 </li>
-<li><a href="#customer-case-role-play">Customer case / role play</a><ul>
+<li><a href="#customer-role-plays">Customer role plays</a><ul>
 <li><a href="#4-our-vp-says-the-ai-is-useless-because-it-got-one-answer-wrong-in-a-demo">4. "Our VP says the AI is useless because it got one answer wrong in a demo."</a></li>
 <li><a href="#5-halfway-through-the-sponsor-asks-to-add-three-new-use-cases">5. "Halfway through, the sponsor asks to add three new use cases."</a></li>
 <li><a href="#6-security-says-no-data-can-leave-our-network">6. "Security says no data can leave our network."</a></li>
 </ul>
 </li>
-<li><a href="#behavioural">Behavioural</a></li>
+<li><a href="#behavioural">Behavioural</a><ul>
+<li><a href="#7-tell-me-about-a-time-you-turned-a-vague-request-into-something-shippable">7. "Tell me about a time you turned a vague request into something shippable."</a></li>
+<li><a href="#8-tell-me-about-a-project-that-failed">8. "Tell me about a project that failed."</a></li>
+<li><a href="#9-tell-me-about-a-time-you-pushed-back-on-a-stakeholder">9. "Tell me about a time you pushed back on a stakeholder."</a></li>
+<li><a href="#more-to-prepare">More to prepare</a></li>
+</ul>
+</li>
+<li><a href="#practical-coding-round">Practical coding round</a><ul>
+<li><a href="#exercise-1-clean-and-join-messy-data-45-minutes">Exercise 1. Clean and join messy data (45 minutes)</a></li>
+<li><a href="#exercise-2-wrap-a-flaky-api-45-minutes">Exercise 2. Wrap a flaky API (45 minutes)</a></li>
+<li><a href="#exercise-3-fix-a-broken-agent-loop-60-minutes">Exercise 3. Fix a broken agent loop (60 minutes)</a></li>
+<li><a href="#exercise-4-structured-extraction-with-checks-60-minutes">Exercise 4. Structured extraction with checks (60 minutes)</a></li>
+</ul>
+</li>
+<li><a href="#sample-take-home">Sample take home</a><ul>
+<li><a href="#the-brief">The brief</a></li>
+<li><a href="#the-data">The data</a></li>
+<li><a href="#what-to-submit">What to submit</a></li>
+<li><a href="#model-solution-outline">Model solution outline</a></li>
+<li><a href="#scoring-rubric">Scoring rubric</a></li>
+</ul>
+</li>
 <li><a href="#live-build-2-to-4-hours">Live build (2 to 4 hours)</a></li>
+<li><a href="#questions-to-ask-the-interviewer">Questions to ask the interviewer</a></li>
+<li><a href="#common-reasons-candidates-fail">Common reasons candidates fail</a></li>
 </ul>
 </div>
 
   </aside>
 </div>
 
-<div class="search-modal" id="searchModal" hidden>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
     <ul id="searchResults"></ul>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "copy": "Copy", "copied": "Copied", "none": "No matches"};</script>
-<script src="assets/app.js"></script>
+<script>window.FDE_ROOT="";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="assets/app.js" defer></script>
 </body>
 </html>

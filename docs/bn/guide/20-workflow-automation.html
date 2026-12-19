@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>20. Workflow automation · FDE Field Guide</title>
-<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<title>20. Workflow automation · FDE ফিল্ড গাইড</title>
+<meta name="description" content="Customer এর অনেক value র জন্য custom app লাগে না। লাগে এটুকু: &quot;X ঘটলে Y করো, আর Z নিয়ে একজন মানুষকে জিজ্ঞেস করো&quot;। Workflow automation tool আর সহজ agent…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE ফিল্ড গাইড">
+<meta property="og:title" content="20. Workflow automation">
+<meta property="og:description" content="Customer এর অনেক value র জন্য custom app লাগে না। লাগে এটুকু: &quot;X ঘটলে Y করো, আর Z নিয়ে একজন মানুষকে জিজ্ঞেস করো&quot;। Workflow automation tool আর সহজ agent…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/guide/20-workflow-automation.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/bn/guide/20-workflow-automation.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/guide/20-workflow-automation.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/guide/20-workflow-automation.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/guide/20-workflow-automation.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,31 +26,34 @@
 <script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
+<a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn"><span>গাইডে খুঁজুন</span><kbd>⌘K</kbd></button>
-    <a class="lang-btn" href="../../guide/20-workflow-automation.html">English</a>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../../guide/20-workflow-automation.html" lang="en" hreflang="en">English</a>
+    <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </div>
 </header>
+<div class="backdrop" id="backdrop"></div>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <nav><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">একটা প্রজেক্ট শেষ করা</a>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের রোডম্যাপ</a>
+    <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
+<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
 <div class="nav-section"><div class="nav-title">রোল</div>
 <a class="nav-link" href="../../bn/guide/00-what-is-an-fde.html">00 · FDE কী</a>
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
+<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
+<a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -52,51 +66,39 @@
 <a class="nav-link" href="../../bn/guide/09-evaluation.html">09 · Evaluation</a>
 <a class="nav-link" href="../../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
 <a class="nav-link" href="../../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
-<a class="nav-link active" href="../../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
+<a class="nav-link active" aria-current="page" href="../../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
 </div>
 <div class="nav-section"><div class="nav-title">ডেলিভারি</div>
 <a class="nav-link" href="../../bn/guide/10-delivery-methodology.html">10 · ডেলিভারি পদ্ধতি</a>
+<a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
-<a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
-<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
-<a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
 <a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
 <a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
 </div>
 <div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
 <a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
-<a class="nav-link" href="../../bn/case-study/index.html">পুরো একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
 <a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
-<a class="nav-link" href="../../bn/real-world.html">বাস্তব দুনিয়ার শিক্ষা</a>
-</div>
-<div class="nav-section"><div class="nav-title">টেমপ্লেট</div>
-<a class="nav-link" href="../../bn/templates/index.html">সব টেমপ্লেট</a>
-<a class="nav-link" href="../../bn/templates/pilot-plan.html">Pilot plan</a>
-<a class="nav-link" href="../../bn/templates/discovery-questions.html">Discovery প্রশ্ন</a>
-<a class="nav-link" href="../../bn/templates/use-case-scorecard.html">Use case scorecard</a>
-<a class="nav-link" href="../../bn/templates/baseline-capture.html">Baseline capture</a>
-<a class="nav-link" href="../../bn/templates/risk-register.html">Risk register</a>
-<a class="nav-link" href="../../bn/templates/weekly-status.html">সাপ্তাহিক আপডেট</a>
-<a class="nav-link" href="../../bn/templates/solution-spec.html">Solution spec</a>
-<a class="nav-link" href="../../bn/templates/handoff.html">Handoff</a>
+<a class="nav-link" href="../../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
 </div>
 <div class="nav-section"><div class="nav-title">রেফারেন্স</div>
+<a class="nav-link" href="../../bn/templates/index.html">টেমপ্লেট</a>
 <a class="nav-link" href="../../bn/resources.html">রিসোর্স</a>
 <a class="nav-link" href="../../bn/glossary.html">শব্দকোষ</a>
 </div></nav>
   </aside>
   <main class="main">
-    <article class="prose" id="article">
+    <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">বিল্ড</div>
       <h1 id="20-workflow-automation">20. Workflow automation<a class="anchor" href="#20-workflow-automation" title="Permanent link">#</a></h1>
 <p>Customer এর অনেক value র জন্য custom app লাগে না। লাগে এটুকু: "X ঘটলে Y করো, আর Z নিয়ে একজন মানুষকে জিজ্ঞেস করো"। Workflow automation tool আর সহজ agent pipeline দিয়ে এটা দ্রুত দেওয়া যায়, আর অনেক সময় customer এর ops team engineer ছাড়াই এগুলো maintain করতে পারে।</p>
-<h2 id="workflows-vs-agents">Workflow বনাম agent<a class="anchor" href="#workflows-vs-agents" title="Permanent link">#</a></h2>
-<div class="table-wrap"><table>
+<h2 id="workflow-বনম-agent">Workflow বনাম agent<a class="anchor" href="#workflow-বনম-agent" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th></th>
@@ -133,7 +135,7 @@
 </tbody>
 </table></div>
 <p>Anthropic এর guide <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a> ও একই কথা বলে: যে সবচেয়ে সহজ pattern এ কাজ হয়, সেটা দিয়েই শুরু করুন।</p>
-<h3 id="workflow-patterns-with-an-llm-inside">ভেতরে LLM আছে এমন workflow pattern<a class="anchor" href="#workflow-patterns-with-an-llm-inside" title="Permanent link">#</a></h3>
+<h3 id="ভতর-llm-আছ-এমন-workflow-pattern">ভেতরে LLM আছে এমন workflow pattern<a class="anchor" href="#ভতর-llm-আছ-এমন-workflow-pattern" title="Permanent link">#</a></h3>
 <ul>
 <li><strong>Prompt chaining:</strong> step 1 extract করে, step 2 check করে, step 3 draft করে</li>
 <li><strong>Routing:</strong> input কে classify করুন, তারপর ঠিক পথে পাঠান (lab 02 একটা router)</li>
@@ -141,8 +143,8 @@
 <li><strong>Orchestrator আর worker:</strong> একটা call plan করে, বাকিরা টুকরো কাজগুলো করে</li>
 <li><strong>Evaluator আর optimiser:</strong> একটা call draft করে, আরেকটা grade করে, pass না করা পর্যন্ত loop চলে</li>
 </ul>
-<h2 id="tools-youll-meet">যে tool গুলো সামনে পড়বে<a class="anchor" href="#tools-youll-meet" title="Permanent link">#</a></h2>
-<div class="table-wrap"><table>
+<h2 id="য-tool-গল-সমন-পডব">যে tool গুলো সামনে পড়বে<a class="anchor" href="#য-tool-গল-সমন-পডব" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Tool</th>
@@ -179,7 +181,7 @@
 </tbody>
 </table></div>
 <p>বড় সব automation tool এ এখন LLM step আছে, আর অনেকগুলো MCP server বা HTTP API call করতে পারে। তাই model টা flow এর ভেতরেই বসতে পারে।</p>
-<h2 id="how-to-build-one-properly">ঠিকভাবে একটা বানাবেন কীভাবে<a class="anchor" href="#how-to-build-one-properly" title="Permanent link">#</a></h2>
+<h2 id="ঠকভব-একট-বনবন-কভব">ঠিকভাবে একটা বানাবেন কীভাবে<a class="anchor" href="#ঠকভব-একট-বনবন-কভব" title="Permanent link">#</a></h2>
 <ol>
 <li><strong>এখনকার process টা map করুন</strong>, যারা কাজটা করে তাদের সাথে বসে। প্রতিটা step, প্রতিটা system, প্রতিটা সিদ্ধান্ত</li>
 <li><strong>প্রতিটা step চিহ্নিত করুন:</strong> manual থাকবে / rule দিয়ে automate / LLM দিয়ে automate / মানুষের approval লাগবে</li>
@@ -190,7 +192,7 @@
 <li>চালু করার আগে <strong>আগের সত্যিকারের case দিয়ে test করুন</strong></li>
 <li><strong>একজন owner এর হাতে তুলে দিন</strong>, যে flow টা খুলে বদলাতে পারে</li>
 </ol>
-<h2 id="example-inbound-lead-triage">উদাহরণ: inbound lead triage<a class="anchor" href="#example-inbound-lead-triage" title="Permanent link">#</a></h2>
+<h2 id="উদহরণ-inbound-lead-triage">উদাহরণ: inbound lead triage<a class="anchor" href="#উদহরণ-inbound-lead-triage" title="Permanent link">#</a></h2>
 <div class="codehilite"><pre><span></span><code>New form submission
    → enrich company data (API)
    → LLM: classify fit (ICP / not), extract need, draft first reply   [structured output]
@@ -200,58 +202,58 @@
 </code></pre></div>
 
 <p>একই pattern কাজ করে support intake, invoice processing, HR request আর vendor onboarding এও।</p>
-<h2 id="when-to-move-from-a-workflow-tool-to-code">কখন workflow tool ছেড়ে code এ যাবেন<a class="anchor" href="#when-to-move-from-a-workflow-tool-to-code" title="Permanent link">#</a></h2>
+<h2 id="কখন-workflow-tool-ছড-code-এ-যবন">কখন workflow tool ছেড়ে code এ যাবেন<a class="anchor" href="#কখন-workflow-tool-ছড-code-এ-যবন" title="Permanent link">#</a></h2>
 <ul>
 <li>Flow তে ~20টার বেশি step, অথবা প্রচুর branching</li>
 <li>ঠিকঠাক test, code review আর versioning দরকার</li>
 <li>Volume বা latency tool এর সাধ্যের বাইরে চলে গেছে</li>
 <li>Security বা audit এর জন্য এমন কিছু লাগছে, যা tool দিতে পারে না</li>
 </ul>
-<h2 id="real-world">বাস্তব দুনিয়া থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="বসতব-দনয-থক">বাস্তব দুনিয়া থেকে<a class="anchor" href="#বসতব-দনয-থক" title="Permanent link">#</a></h2>
 <ul>
 <li>Klarna র support এর সংখ্যাগুলো দেখায় বড় volume এ automation কী করতে পারে। আর 2025 সালে তাদের নতুন করে ভারসাম্য আনা দেখায়, কেন মানুষের কাছে যাওয়ার একটা পথ খোলা রাখতে হয়। দেখুন <a href="../../bn/real-world.html#5-klarna-big-numbers-then-a-rethink">Real world #5</a></li>
 <li>MIT NANDA দেখেছে সবচেয়ে বড় ROI আসে back office automation থেকে, চোখ ধাঁধানো front office project থেকে না, যদিও বেশিরভাগ budget যায় সেদিকেই। দেখুন <a href="../../bn/real-world.html#2-most-ai-pilots-go-nowhere">#2</a></li>
 </ul>
-<h2 id="youre-done-when">কখন বুঝবেন শেষ হয়েছে<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="কখন-বঝবন-শষ-হযছ">কখন বুঝবেন শেষ হয়েছে<a class="anchor" href="#কখন-বঝবন-শষ-হযছ" title="Permanent link">#</a></h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/20-workflow-automation.html#1" ><span>n8n বা এ রকম কিছুতে একটা workflow বানিয়েছেন, যেখানে একটা LLM step, একটা rule step, একটা মানুষের approval আর একটা error branch আছে</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/20-workflow-automation.html#2" ><span>Customer কে বুঝিয়ে বলতে পারেন কখন workflow, কখন agent আর কখন custom code ব্যবহার করতে হয়</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/20-workflow-automation.html#4eaf6ea7" ><span>n8n বা এ রকম কিছুতে একটা workflow বানিয়েছেন, যেখানে একটা LLM step, একটা rule step, একটা মানুষের approval আর একটা error branch আছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/20-workflow-automation.html#9f0a2e4c" ><span>Customer কে বুঝিয়ে বলতে পারেন কখন workflow, কখন agent আর কখন custom code ব্যবহার করতে হয়</li>
 </ul>
-      <nav class="prev-next"><a class="pn prev" href="../../bn/guide/19-full-stack-delivery.html"><small>আগের</small><span>19 · Full stack ডেলিভারি</span></a><a class="pn next" href="../../bn/guide/08-packaging-reuse.html"><small>পরের</small><span>08 · প্যাকেজিং</span></a></nav>
+      <nav class="prev-next"><a class="pn prev" href="../../bn/guide/19-full-stack-delivery.html"><small>আগের</small><span>19 · Full stack ডেলিভারি</span></a><a class="pn next" href="../../bn/guide/10-delivery-methodology.html"><small>পরের</small><span>10 · ডেলিভারি পদ্ধতি</span></a></nav>
       <footer class="doc-foot">
-        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/guide/20-workflow-automation.md">GitHub এ এই পেজ এডিট করুন</a>
+        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/guide/20-workflow-automation.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
         <span>MIT · FDE ফিল্ড গাইড</span>
       </footer>
     </article>
   </main>
-  <aside class="toc" id="toc">
+  <aside class="toc" id="toc" aria-label="এই পেজে">
     <div class="toc-title">এই পেজে</div>
     <div class="toc">
 <ul>
-<li><a href="#workflows-vs-agents">Workflow বনাম agent</a><ul>
-<li><a href="#workflow-patterns-with-an-llm-inside">ভেতরে LLM আছে এমন workflow pattern</a></li>
+<li><a href="#workflow-বনম-agent">Workflow বনাম agent</a><ul>
+<li><a href="#ভতর-llm-আছ-এমন-workflow-pattern">ভেতরে LLM আছে এমন workflow pattern</a></li>
 </ul>
 </li>
-<li><a href="#tools-youll-meet">যে tool গুলো সামনে পড়বে</a></li>
-<li><a href="#how-to-build-one-properly">ঠিকভাবে একটা বানাবেন কীভাবে</a></li>
-<li><a href="#example-inbound-lead-triage">উদাহরণ: inbound lead triage</a></li>
-<li><a href="#when-to-move-from-a-workflow-tool-to-code">কখন workflow tool ছেড়ে code এ যাবেন</a></li>
-<li><a href="#real-world">বাস্তব দুনিয়া থেকে</a></li>
-<li><a href="#youre-done-when">কখন বুঝবেন শেষ হয়েছে</a></li>
+<li><a href="#য-tool-গল-সমন-পডব">যে tool গুলো সামনে পড়বে</a></li>
+<li><a href="#ঠকভব-একট-বনবন-কভব">ঠিকভাবে একটা বানাবেন কীভাবে</a></li>
+<li><a href="#উদহরণ-inbound-lead-triage">উদাহরণ: inbound lead triage</a></li>
+<li><a href="#কখন-workflow-tool-ছড-code-এ-যবন">কখন workflow tool ছেড়ে code এ যাবেন</a></li>
+<li><a href="#বসতব-দনয-থক">বাস্তব দুনিয়া থেকে</a></li>
+<li><a href="#কখন-বঝবন-শষ-হযছ">কখন বুঝবেন শেষ হয়েছে</a></li>
 </ul>
 </div>
 
   </aside>
 </div>
 
-<div class="search-modal" id="searchModal" hidden>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
     <ul id="searchResults"></ul>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "গাইডে খুঁজুন", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…", "toc": "এই পেজে", "edit": "GitHub এ এই পেজ এডিট করুন", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "বাস্তব ঘটনা", "done": "চেকলিস্ট", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি"};</script>
-<script src="../../assets/app.js"></script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script src="../../assets/app.js" defer></script>
 </body>
 </html>

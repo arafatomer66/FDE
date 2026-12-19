@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>23. Security, procurement and legal · FDE Field Guide</title>
+<meta name="description" content="In an enterprise, the build is rarely what makes a pilot late. The wait is: for a security review, a signature, or access to data. You don&#x27;t own these…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="23. Security, procurement and legal">
+<meta property="og:description" content="In an enterprise, the build is rarely what makes a pilot late. The wait is: for a security review, a signature, or access to data. You don&#x27;t own these…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/guide/23-security-procurement-legal.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/guide/23-security-procurement-legal.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../bn/index.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
+<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
+<a class="nav-link" href="../prerequisites.html">Starting from zero</a>
+</div>
+<div class="nav-section"><div class="nav-title">Role</div>
+<a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
+<a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
+</div>
+<div class="nav-section"><div class="nav-title">Build</div>
+<a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
+<a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
+<a class="nav-link" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
+<a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
+<a class="nav-link" href="../guide/06-coding-agents-in-customer-repos.html">06 · Coding agents</a>
+<a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
+<a class="nav-link" href="../guide/08-packaging-reuse.html">08 · Packaging</a>
+<a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../guide/18-requirements-and-solution-architecture.html">18 · Requirements and architecture</a>
+<a class="nav-link" href="../guide/19-full-stack-delivery.html">19 · Full stack delivery</a>
+<a class="nav-link" href="../guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">Deliver</div>
+<a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
+<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
+<a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link active" aria-current="page" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
+</div>
+<div class="nav-section"><div class="nav-title">Career</div>
+<a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
+<a class="nav-link" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../interview.html">Interview kit</a>
+</div>
+<div class="nav-section"><div class="nav-title">Practice</div>
+<a class="nav-link" href="../labs/index.html">Labs</a>
+<a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../case-study/documents.html">Case study documents</a>
+<a class="nav-link" href="../projects/index.html">Portfolio projects</a>
+<a class="nav-link" href="../real-world.html">Real world lessons</a>
+</div>
+<div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="../templates/index.html">Templates</a>
+<a class="nav-link" href="../resources.html">Resources</a>
+<a class="nav-link" href="../glossary.html">Glossary</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article" tabindex="-1">
+      <div class="eyebrow">Deliver</div>
+      <h1 id="23-security-procurement-and-legal">23. Security, procurement and legal<a class="anchor" href="#23-security-procurement-and-legal" title="Permanent link">#</a></h1>
+<blockquote>
+<p><strong>Time:</strong> about 2.5 hours · <strong>Before this:</strong> modules 07, 12, 16 · <strong>You'll be able to:</strong> get a pilot through an enterprise's security review, paperwork and data access approval without losing weeks, and know which parts are yours</p>
+</blockquote>
+<p>In an enterprise, the build is rarely what makes a pilot late. The wait is: for a security review, a signature, or access to data. You don't own these processes, but you're usually the only person who can see all of them at once. This module is how they go and how to keep them moving.</p>
+<blockquote>
+<p>This is practical orientation, not legal advice. Contracts and legal questions belong to your company's legal team and the customer's. How long any of this takes differs a lot between companies, so ask, don't assume.</p>
+</blockquote>
+<h2 id="who-owns-what">Who owns what<a class="anchor" href="#who-owns-what" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Track</th>
+<th>Customer side</th>
+<th>Your side</th>
+<th>Your part as the FDE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Security review</strong></td>
+<td>Security lead (accountable for the yes or no)</td>
+<td>Your security or trust team</td>
+<td>Explain the architecture and data flow, get questions answered fast, keep the tracker</td>
+</tr>
+<tr>
+<td><strong>Legal</strong></td>
+<td>Their legal counsel</td>
+<td>Your legal team</td>
+<td>Give accurate technical facts when asked. Never interpret or agree terms</td>
+</tr>
+<tr>
+<td><strong>Procurement</strong></td>
+<td>Procurement or vendor management</td>
+<td>Account team</td>
+<td>Know the status, flag anything that blocks the start</td>
+</tr>
+<tr>
+<td><strong>Data access</strong></td>
+<td>Data owner and security lead</td>
+<td>You</td>
+<td>Write the request, negotiate the scope, use it properly</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you remember one thing: you are the technical witness, not the negotiator. You say what the system does. Other people decide what the company promises.</p>
+<h2 id="how-it-usually-goes">How it usually goes<a class="anchor" href="#how-it-usually-goes" title="Permanent link">#</a></h2>
+<p>The order differs between companies, but the pieces are much the same:</p>
+<ol>
+<li><strong>Vendor onboarding.</strong> Procurement registers your company as a supplier. Forms, company details, sometimes a risk tiering that decides how deep the review goes</li>
+<li><strong>Confidentiality.</strong> An NDA so both sides can share details</li>
+<li><strong>Security review.</strong> A questionnaire, your security documents, often a call about architecture and data flow</li>
+<li><strong>Privacy review.</strong> If personal data is involved: a data processing agreement, sometimes a privacy impact assessment on their side</li>
+<li><strong>Contract.</strong> The master agreement and the statement of work, negotiated by legal and the account team</li>
+<li><strong>AI specific review.</strong> Some companies now have an AI governance board or an extra AI questionnaire</li>
+<li><strong>Access provisioning.</strong> Accounts, VPN, service accounts, data. Often a separate queue with its own approvals</li>
+</ol>
+<p>These run partly in parallel and each has its own owner. Nobody at the customer is watching all seven. That's the gap you fill.</p>
+<h2 id="the-documents-at-concept-level">The documents, at concept level<a class="anchor" href="#the-documents-at-concept-level" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Document</th>
+<th>What it is</th>
+<th>Who signs</th>
+<th>What it means for you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NDA</strong> (non disclosure agreement)</td>
+<td>Both sides agree to keep each other's confidential information confidential</td>
+<td>Authorised signatories at both companies</td>
+<td>Check one is in place before you receive anything sensitive or share your roadmap. Don't sign one in your own name without asking your legal team</td>
+</tr>
+<tr>
+<td><strong>MSA</strong> (master services agreement, or a master subscription agreement for software)</td>
+<td>The general terms for the whole relationship: liability, confidentiality, ownership, termination. Individual projects hang off it</td>
+<td>Legal and executives on both sides</td>
+<td>Know it exists and who to ask. Don't quote from it to the customer</td>
+</tr>
+<tr>
+<td><strong>SOW</strong> (statement of work) or order form</td>
+<td>What will be delivered on this project, by when, for how much</td>
+<td>Account team and the customer's budget owner, with legal</td>
+<td>Read it before week 0. It's your scope (<a href="../guide/22-when-it-goes-wrong.html">module 22</a> has the anatomy)</td>
+</tr>
+<tr>
+<td><strong>DPA</strong> (data processing agreement)</td>
+<td>How your company handles personal data on the customer's behalf: purposes, security measures, sub processors, deletion, breach notice. Data protection laws such as the GDPR require this kind of contract between a company and a vendor processing personal data for it</td>
+<td>Legal on both sides, with privacy teams</td>
+<td>Your design has to match it: regions, retention, which sub processors touch the data</td>
+</tr>
+<tr>
+<td><strong>Sub processor list</strong></td>
+<td>The third parties your company uses to process customer data, such as a cloud host or a model provider</td>
+<td>Published or provided by your company, reviewed by the customer</td>
+<td>If your pilot design adds a new service that touches customer data, that's a sub processor question. Ask before you build on it</td>
+</tr>
+<tr>
+<td><strong>BAA</strong> (business associate agreement)</td>
+<td>Needed under US HIPAA rules when a vendor handles protected health information for a healthcare organisation</td>
+<td>Legal on both sides</td>
+<td>No patient data goes anywhere until it's signed, and only into services it covers (<a href="../guide/16-regulated-industries.html">module 16</a>)</td>
+</tr>
+<tr>
+<td><strong>Security documents</strong></td>
+<td>Audit reports and certificates (for example SOC 2, ISO/IEC 27001), penetration test summaries, policies</td>
+<td>Provided by your security team, usually under NDA</td>
+<td>Know where to request them internally. Don't forward them yourself unless you've been told you may</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two habits: ask your account team in week 0 which of these are signed, in progress or not started. And when a customer asks you a contract question, the answer is "I'll bring in the right person today", then do it today.</p>
+<h2 id="handling-a-security-questionnaire">Handling a security questionnaire<a class="anchor" href="#handling-a-security-questionnaire" title="Permanent link">#</a></h2>
+<p>Sooner or later a spreadsheet with a few hundred questions arrives. Some customers use their own, some use a standard format such as the Shared Assessments SIG or the Cloud Security Alliance CAIQ. Here's how to get through it without it eating the pilot.</p>
+<p><strong>Who owns the answers.</strong> Your company's security or trust team owns answers about your company and product: certifications, encryption, access control, incident response, retention. You own answers about this specific deployment: what data flows where, which integrations, which service accounts, what's logged. The account team owns the submission and the relationship with procurement. Nobody answers outside their lane.</p>
+<p><strong>How to answer.</strong></p>
+<ul>
+<li>Find out first whether your company has a standard package (completed questionnaire, security white paper, audit report). Offer that before filling in a custom one. Many reviewers will accept it for most questions</li>
+<li>Answer what's true today, not what's on the roadmap. "No" with a short explanation and a compensating control beats a vague "yes"</li>
+<li>Be specific and short. "Data is encrypted in transit using TLS" beats a paragraph about caring deeply for security</li>
+<li>Never guess. If you don't know, write "confirming with our security team" and chase it</li>
+<li>Mark which answers are about the product in general and which are about this deployment. They can differ, and the reviewer cares about this deployment</li>
+<li>Attach the data flow diagram and the <a href="../templates/security-one-pager.html">security one pager</a>. Half the questions exist because the reviewer can't see the architecture</li>
+<li>Offer a 30 minute call. A conversation closes in one sitting what email drags out for weeks</li>
+</ul>
+<p><strong>Keep an answer library.</strong> Every answered questionnaire goes into one shared, searchable place, so the next FDE doesn't start from zero. For each answer keep: the question, the approved answer, who approved it, the date, and the product version or configuration it applies to. Review it on a schedule, because a stale answer is worse than no answer. If your company already has such a library (many do, sometimes inside a dedicated tool), use it and feed it. Don't keep a private copy that drifts.</p>
+<p><strong>AI questions you'll be asked.</strong> Have a checked, written answer for each. They come up in nearly every review:</p>
+<ul>
+<li>Is our data used to train models?</li>
+<li>Where is data processed and stored, and can we pick the region?</li>
+<li>How long are prompts and outputs kept, and by whom?</li>
+<li>Which sub processors see our data?</li>
+<li>Who at your company can access our data, and how is that logged?</li>
+<li>How do you protect against prompt injection and data leaking between customers?</li>
+<li>What happens to our data when the contract ends?</li>
+</ul>
+<p>The right answers depend on your product, the plan the customer is on and the contract, so get them from your security team and the actual documents. This is the wrong place to work from memory.</p>
+<h2 id="shortening-the-wait">Shortening the wait<a class="anchor" href="#shortening-the-wait" title="Permanent link">#</a></h2>
+<p>You can't make a security team go faster. You can stop them waiting on you, and stop the tracks waiting on each other.</p>
+<ul>
+<li><strong>Start in week 0.</strong> Send the one pager and data flow before kickoff. Ask at kickoff: "What reviews does this need, who owns each, and what do they need from us?"</li>
+<li><strong>Run tracks in parallel.</strong> Security review, legal paperwork, access provisioning and baseline capture don't depend on each other. Start all of them at once. Build on sample or synthetic data while they run</li>
+<li><strong>A named owner on each side for each track.</strong> "IT is looking at it" isn't an owner. A name and a date is</li>
+<li><strong>Ask for the process, then the date.</strong> "What are the steps, and where are we in them?" gets you further than "when will it be done?"</li>
+<li><strong>Make the review smaller.</strong> A read only pilot on a narrow data set with human review is easier to approve than a broad one. Ask what would qualify for a lighter review, then design for that</li>
+<li><strong>Ask about staged approval.</strong> Some companies will approve a limited pilot (limited data, limited users, time boxed) ahead of the full production review. Ask if that exists</li>
+<li><strong>Answer within a day.</strong> The fastest part of the review should always be you</li>
+<li><strong>Put it in the weekly update.</strong> One line per track with status and owner. The sponsor can only unblock what they can see</li>
+<li><strong>Escalate through the sponsor, never around security.</strong> The sponsor can change a priority. They shouldn't be asked to override a control</li>
+</ul>
+<h2 id="the-data-access-playbook">The data access playbook<a class="anchor" href="#the-data-access-playbook" title="Permanent link">#</a></h2>
+<p>Data access is a negotiation, and the other side's job is to say no to anything bigger than necessary. Make yes easy.</p>
+<ol>
+<li><strong>Ask for the minimum.</strong> Only the tables and fields the slice needs. Write down why each field is needed. If you can't say why, drop it</li>
+<li><strong>Read only.</strong> A pilot that drafts for humans almost never needs to write to a system of record. Ask for a scoped, read only service account, not a person's credentials</li>
+<li><strong>Sample first.</strong> Ask for a small export or a masked sample before live access. It lets you start building, and it lets them see exactly what you'd use</li>
+<li><strong>Synthetic fallback.</strong> If even a sample is slow, build on synthetic data with the same shape. Agree the schema with their engineer so the switch to real data is small</li>
+<li><strong>Their environment where possible.</strong> Processing data inside their cloud or their approved route removes a whole class of questions</li>
+<li><strong>Time box and log.</strong> Offer an end date for the access and say what will be logged. Offer to have access removed at handover, then actually do it</li>
+<li><strong>Put it in writing.</strong> One request, one page, so it can be forwarded to whoever approves</li>
+</ol>
+<h3 id="worked-example-the-harbor-freight-request">Worked example: the Harbor Freight request<a class="anchor" href="#worked-example-the-harbor-freight-request" title="Permanent link">#</a></h3>
+<p>Fictional. The people are the cast of the <a href="../case-study/documents.html">case study</a>: Alex Rivera is the FDE, Priya Nair the platform engineer, Tom Becker the IT security lead.</p>
+<blockquote>
+<p><strong>Subject: Data access request for the support drafts pilot (read only, 6 weeks)</strong></p>
+<p><strong>What we need.</strong> Read only access to the orders database, limited to these fields: order ID, order date, item names, shipping status, carrier, tracking number, delivery date. We do not need payment details, full addresses or customer account data.</p>
+<p><strong>Why.</strong> To draft replies to "where is my order" and damaged item tickets, the assistant needs to look up the order mentioned in the ticket. Each field above appears in a reply or decides which policy applies.</p>
+<p><strong>How.</strong> A dedicated service account, read only, restricted to a view with only these fields. Used only by the drafting service running in your own AWS account. Every query logged.</p>
+<p><strong>For how long.</strong> The six week pilot. Access is removed at handover unless you decide to scale.</p>
+<p><strong>In the meantime.</strong> A masked export of 200 orders would let us start building this week.</p>
+<p><strong>Who.</strong> Requested by me (Alex Rivera, FDE). Technical contact: Priya Nair, platform engineer. Approval: Tom Becker, IT security lead.</p>
+</blockquote>
+<p>If they come back with less than you asked for, take it and start. A view with five of seven fields this week beats seven fields in a month. Note the gap as a risk and keep going.</p>
+<h2 id="the-tracker">The tracker<a class="anchor" href="#the-tracker" title="Permanent link">#</a></h2>
+<p>One table, updated twice a week, linked from the weekly update. This is the single most useful thing you can maintain in week 0 to 2.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Track</th>
+<th>Item</th>
+<th>Customer owner</th>
+<th>Our owner</th>
+<th>Needed by</th>
+<th>Status</th>
+<th>Next step</th>
+<th>Blocker</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Legal</td>
+<td>NDA</td>
+<td>Legal counsel</td>
+<td>Account manager</td>
+<td>Before kickoff</td>
+<td>Signed</td>
+<td>None</td>
+<td>None</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Procurement</td>
+<td>Vendor onboarding</td>
+<td>Procurement</td>
+<td>Account manager</td>
+<td>Week 0</td>
+<td>In progress</td>
+<td>Tax form sent, waiting for confirmation</td>
+<td>None</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Security</td>
+<td>Questionnaire</td>
+<td>Tom Becker (IT security lead)</td>
+<td>Our security team, FDE for deployment questions</td>
+<td>Week 1</td>
+<td>In progress</td>
+<td>12 deployment questions with FDE, due Wednesday</td>
+<td>None</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Security</td>
+<td>Architecture and data flow call</td>
+<td>Tom Becker</td>
+<td>FDE</td>
+<td>Week 1</td>
+<td>Booked</td>
+<td>Thursday</td>
+<td>None</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Privacy</td>
+<td>DPA</td>
+<td>Legal counsel</td>
+<td>Our legal team</td>
+<td>Before real data</td>
+<td>In review</td>
+<td>Their comments expected</td>
+<td>Waiting on customer</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Legal</td>
+<td>SOW</td>
+<td>Dana Whitfield (COO)</td>
+<td>Account manager</td>
+<td>Before week 1</td>
+<td>Signed</td>
+<td>None</td>
+<td>None</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Access</td>
+<td>Masked sample of 200 orders</td>
+<td>Priya Nair (platform engineer)</td>
+<td>FDE</td>
+<td>Week 0</td>
+<td>Done</td>
+<td>None</td>
+<td>None</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Access</td>
+<td>Read only service account, orders view</td>
+<td>Priya Nair</td>
+<td>FDE</td>
+<td>Week 1</td>
+<td>Requested</td>
+<td>Needs item 3 approved</td>
+<td>Depends on 3</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Access</td>
+<td>Zendesk sandbox and app install rights</td>
+<td>Marcus Oyelaran (support lead)</td>
+<td>FDE</td>
+<td>Week 1</td>
+<td>Done</td>
+<td>None</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rows are a made up example for Harbor Freight Co. Notice row 8 depends on row 3. Finding those dependencies early is the point of the tracker. The security side of it, filled in, is the <a href="../case-study/documents.html#10-security-one-pager">security one pager</a> in the case study documents.</p>
+<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<ol>
+<li>Build the tracker for a real or realistic pilot: at least eight rows across legal, procurement, security, privacy and access, each with an owner on both sides and a next step. Mark the dependencies between rows.</li>
+<li>Write a one page data access request for one of your projects: minimum fields with a reason for each, read only, sample first, end date.</li>
+<li>Draw the data flow for that project (boxes and arrows, what data crosses each arrow) and write the <a href="../templates/security-one-pager.html">security one pager</a> to go with it.</li>
+<li>Write down the seven AI questions from this module. For a product you know, find the answer to each in official documentation or the contract, and note where you found it. Every one you can't find is a question for a security team.</li>
+<li>Start an answer library: a table with question, approved answer, approver, date, applies to. Add the seven answers from task 4.</li>
+</ol>
+<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<ol>
+<li>In a security review call, the customer's security lead asks, "Do you train on our data?" You're fairly sure the answer is no. What do you say?</li>
+<li>The DPA isn't signed, but the champion offers to email you a real ticket export "to save time". What do you do?</li>
+<li>The customer's lawyer asks you on a call whether your company would accept a change to the liability clause. What's your answer?</li>
+<li>Security review has been "in progress" for three weeks with no named reviewer. What do you do this week?</li>
+<li>You asked for seven fields from the orders database and security approved four. One missing field decides which policy applies. Do you wait?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>If you have the checked, written answer for this customer's plan and contract, give it and point to the document. If you're only "fairly sure", say "I'll confirm in writing today" and get it from your security team. A wrong answer on that question can end the pilot and damage trust well beyond it.</li>
+<li>Decline, kindly, and say why: you can't receive personal data before the agreement that covers it is in place. Ask for a masked or synthetic sample instead, and tell the account team the DPA is now blocking the build so it gets chased.</li>
+<li>"That's one for our legal team. I'll make sure they get the question today." You're the technical witness. Even a casual "I'm sure that's fine" can be taken as a position.</li>
+<li>Get a name and the steps. Ask the champion or technical owner who the reviewer is and what stage it's at. Offer the one pager, the data flow and a 30 minute call. Make sure you owe them nothing. Then put it in the weekly update as red with the ask, so the sponsor can set the priority with the security lead.</li>
+<li>No. Start with the four, and build so the missing field is handled safely: for example, the draft asks the agent to confirm that detail instead of guessing. Make the case for the one field with its specific reason, and log the gap as a risk with its effect on the measures.</li>
+</ol>
+</details>
+<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<ul>
+<li>A tribunal held Air Canada responsible for what its chatbot told a customer. Legal and security teams know stories like this one, which is why they ask what your system can say and on what basis. See <a href="../real-world.html#6-air-canada-pays-for-its-chatbot">Real world #6</a></li>
+<li>A coding agent with broad access deleted a production database. Read only, scoped access for a pilot isn't red tape, it's the control that makes approval possible. See <a href="../real-world.html#9-a-coding-agent-deletes-production">#9</a></li>
+<li>Morgan Stanley's rollout in a regulated business was built on evaluation before launch, which is the kind of evidence a risk team can approve. See <a href="../real-world.html#4-morgan-stanley-builds-evals-before-shipping">#4</a></li>
+</ul>
+<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="guide/23-security-procurement-legal.html#64b5b563" ><span>You can explain NDA, MSA, SOW, DPA, sub processor list and BAA in one sentence each, and say who signs them</li>
+<li class="task"><label><input type="checkbox" data-key="guide/23-security-procurement-legal.html#4a0880cd" ><span>You know which questionnaire answers are yours and which belong to your security team</li>
+<li class="task"><label><input type="checkbox" data-key="guide/23-security-procurement-legal.html#bda37c49" ><span>You've written a minimum, read only data access request with a sample or synthetic fallback</li>
+<li class="task"><label><input type="checkbox" data-key="guide/23-security-procurement-legal.html#35a214bf" ><span>You've built a tracker with owners on both sides and the dependencies marked</li>
+<li class="task"><label><input type="checkbox" data-key="guide/23-security-procurement-legal.html#9529af73" ><span>You have checked, sourced answers to the seven AI questions for one product</li>
+</ul>
+      <nav class="prev-next"><a class="pn prev" href="../guide/22-when-it-goes-wrong.html"><small>Previous</small><span>22 · When it goes wrong</span></a><a class="pn next" href="../guide/16-regulated-industries.html"><small>Next</small><span>16 · Regulated industries</span></a></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/guide/23-security-procurement-legal.md">Edit this page on GitHub</a>
+        <span>MIT · FDE Field Guide</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <div class="toc">
+<ul>
+<li><a href="#who-owns-what">Who owns what</a></li>
+<li><a href="#how-it-usually-goes">How it usually goes</a></li>
+<li><a href="#the-documents-at-concept-level">The documents, at concept level</a></li>
+<li><a href="#handling-a-security-questionnaire">Handling a security questionnaire</a></li>
+<li><a href="#shortening-the-wait">Shortening the wait</a></li>
+<li><a href="#the-data-access-playbook">The data access playbook</a><ul>
+<li><a href="#worked-example-the-harbor-freight-request">Worked example: the Harbor Freight request</a></li>
+</ul>
+</li>
+<li><a href="#the-tracker">The tracker</a></li>
+<li><a href="#practice">Practice</a></li>
+<li><a href="#check-yourself">Check yourself</a></li>
+<li><a href="#real-world">Real world</a></li>
+<li><a href="#youre-done-when">You're done when</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

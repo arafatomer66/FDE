@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio projects · FDE Field Guide</title>
-<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<meta name="description" content="Five projects that together prove you can do the FDE job. The first four prove you can build. The fifth proves you can deliver, and it&#x27;s the one…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="Portfolio projects">
+<meta property="og:description" content="Five projects that together prove you can do the FDE job. The first four prove you can build. The fifth proves you can deliver, and it&#x27;s the one…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/projects/index.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/projects/">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/projects/">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/projects/">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/projects/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,24 +26,25 @@
 <script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
-    <a class="lang-btn" href="../bn/projects/index.html">বাংলা</a>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../bn/projects/index.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </div>
 </header>
+<div class="backdrop" id="backdrop"></div>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <nav><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../guide/17-completing-a-project.html">Completing a project</a>
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
 <a class="nav-link" href="../roadmap.html">12 week roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
@@ -40,6 +52,9 @@
 <div class="nav-section"><div class="nav-title">Role</div>
 <a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -56,117 +71,601 @@
 </div>
 <div class="nav-section"><div class="nav-title">Deliver</div>
 <a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
-<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
-<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
-<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
 <a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
 <a class="nav-link" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../interview.html">Interview kit</a>
 </div>
 <div class="nav-section"><div class="nav-title">Practice</div>
 <a class="nav-link" href="../labs/index.html">Labs</a>
 <a class="nav-link" href="../case-study/index.html">Worked case study</a>
-<a class="nav-link active" href="../projects/index.html">Portfolio projects</a>
+<a class="nav-link" href="../case-study/documents.html">Case study documents</a>
+<a class="nav-link active" aria-current="page" href="../projects/index.html">Portfolio projects</a>
 <a class="nav-link" href="../real-world.html">Real world lessons</a>
 </div>
-<div class="nav-section"><div class="nav-title">Templates</div>
-<a class="nav-link" href="../templates/index.html">All templates</a>
-<a class="nav-link" href="../templates/pilot-plan.html">Pilot plan</a>
-<a class="nav-link" href="../templates/discovery-questions.html">Discovery questions</a>
-<a class="nav-link" href="../templates/use-case-scorecard.html">Use case scorecard</a>
-<a class="nav-link" href="../templates/baseline-capture.html">Baseline capture</a>
-<a class="nav-link" href="../templates/risk-register.html">Risk register</a>
-<a class="nav-link" href="../templates/weekly-status.html">Weekly update</a>
-<a class="nav-link" href="../templates/solution-spec.html">Solution spec</a>
-<a class="nav-link" href="../templates/handoff.html">Handoff</a>
-</div>
 <div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="../templates/index.html">Templates</a>
 <a class="nav-link" href="../resources.html">Resources</a>
 <a class="nav-link" href="../glossary.html">Glossary</a>
 </div></nav>
   </aside>
   <main class="main">
-    <article class="prose" id="article">
+    <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Practice</div>
       <h1 id="portfolio-projects">Portfolio projects<a class="anchor" href="#portfolio-projects" title="Permanent link">#</a></h1>
-<p>Five projects that together prove you can do the FDE job. Each one should have a README with the problem, a demo, architecture, eval numbers, cost per task, and what's next.</p>
+<p>Five projects that together prove you can do the FDE job. The first four prove you can build. The fifth proves you can deliver, and it's the one interviewers ask about most.</p>
 <p>Best case: find a real small business, nonprofit, or team at work and do it for them. Real users and real numbers are worth far more than a polished toy.</p>
+<h2 id="how-to-use-this-page">How to use this page<a class="anchor" href="#how-to-use-this-page" title="Permanent link">#</a></h2>
+<ul>
+<li>Do them in order. Each one reuses what the last one built</li>
+<li>Stick to the timebox. An FDE who ships a narrow thing on time beats one who ships a broad thing late, and the timebox is part of what you're practising</li>
+<li>Grade yourself with the rubric before you show anyone. "Pass" means I'd believe you can do it. "Excellent" means I'd put you in front of a customer</li>
+<li>Every project gets a README. That README is the deliverable an interviewer actually reads</li>
+</ul>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Project</th>
+<th>Proves</th>
+<th>Timebox</th>
+<th>Main modules</th>
+<th>Labs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="#1-document-qa-with-citations">Document Q&amp;A with citations</a></td>
+<td>RAG, evals, honesty about limits</td>
+<td>2 weeks part time</td>
+<td>03, 04, 09</td>
+<td>04, 05, 08</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#2-support-ticket-copilot">Support ticket copilot</a></td>
+<td>Structured output, tools, human in the loop, a business metric</td>
+<td>2 weeks part time</td>
+<td>04, 05, 09, 10</td>
+<td>02, 03, 05, 07</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#3-mcp-server-for-an-internal-system">MCP server for an internal system</a></td>
+<td>Integration, auth, security thinking</td>
+<td>2 weeks part time</td>
+<td>07, 12, 23</td>
+<td>06, 09, 10</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#4-agent-that-does-a-real-multi-step-job">Agent that does a real multi step job</a></td>
+<td>Agent loop, reliability, observability</td>
+<td>2 to 3 weeks part time</td>
+<td>04, 06, 12, 20</td>
+<td>03, 05, 07, 09</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#5-a-full-mock-engagement-capstone">A full mock engagement</a></td>
+<td>Delivery methodology and customer skills</td>
+<td>6 to 8 weeks part time</td>
+<td>10, 11, 13, 15, 17, 18, 22</td>
+<td>all</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Part time" means about 8 to 10 hours a week. The labs are in <a href="../labs/index.html">labs/</a>: 07 is caching, batch and streaming, 08 is retrieval evaluation with a judge, 09 is red teaming, 10 is a remote MCP server with auth.</p>
+<h2 id="what-every-project-readme-must-have">What every project README must have<a class="anchor" href="#what-every-project-readme-must-have" title="Permanent link">#</a></h2>
+<ol>
+<li><strong>The problem</strong>, in two lines, for a named kind of user</li>
+<li><strong>A demo</strong>: a two minute recording or a link someone can click</li>
+<li><strong>Architecture</strong>: one diagram and the four platform decisions (entry point, model, features, context) with the reason for each</li>
+<li><strong>Eval numbers</strong>: the set, the size, the score, and what the failures have in common</li>
+<li><strong>Cost per task</strong>, on at least two model tiers</li>
+<li><strong>Limits</strong>: what it gets wrong and what you'd never let it do</li>
+<li><strong>What's next</strong>: the three things you'd do with another week</li>
+</ol>
+<hr />
 <h2 id="1-document-qa-with-citations">1. Document Q&amp;A with citations<a class="anchor" href="#1-document-qa-with-citations" title="Permanent link">#</a></h2>
-<p><strong>Proves:</strong> RAG, evals, honesty about limits</p>
+<p><strong>Proves:</strong> RAG, evals, honesty about limits.</p>
+<p><strong>Scope.</strong> Question answering over one real document set of 50 to 500 pages (policies, manuals, a company handbook, public regulations). Answers cite the passage they came from. When the documents don't support an answer, it says so. Out of scope: a chat history, a fancy interface, more than one document set.</p>
+<p><strong>Deliverables.</strong></p>
 <ul>
-<li>Ingest a real doc set (policies, manuals, a company handbook)</li>
-<li>Hybrid search, answers with citations, says "I don't know" when unsupported</li>
-<li>Eval: 100 questions, measure retrieval hit rate, groundedness, accuracy</li>
-<li>Stretch: per user permissions on documents</li>
+<li>An ingestion script and a query script (or a small web page)</li>
+<li>Hybrid search (keyword plus vector) with the retrieval step kept separate from the answer step, so you can test each on its own</li>
+<li>An eval set of 100 questions with expected answers and expected source passages. Include at least 15 that the documents cannot answer</li>
+<li>An eval report: retrieval hit rate, groundedness, answer accuracy, "I don't know" accuracy</li>
+<li>The README above</li>
 </ul>
+<p><strong>Timebox.</strong> 2 weeks part time. Week 1: ingestion, retrieval, first 30 eval questions. Week 2: the remaining 70 questions, tuning, write up.</p>
+<p><strong>Draws on.</strong> Modules 03 (capabilities and limits), 04 (building with LLM APIs), 09 (evaluation). Labs 04 (RAG with citations), 05 (eval harness), 08 (retrieval eval and judge).</p>
+<p><strong>Stretch.</strong> Per user permissions on documents, so two users asking the same question get different sources.</p>
+<p><strong>Rubric.</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Pass</th>
+<th>Excellent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retrieval</td>
+<td>Hit rate measured on the 100 questions and reported</td>
+<td>Retrieval and answering scored separately. You can say which one caused each failure</td>
+</tr>
+<tr>
+<td>Citations</td>
+<td>Every answer links to a passage</td>
+<td>Citations are checked by the eval: the cited passage really supports the claim</td>
+</tr>
+<tr>
+<td>Refusals</td>
+<td>It says "I don't know" on most unanswerable questions</td>
+<td>"I don't know" accuracy is reported as its own number, with false refusals counted too</td>
+</tr>
+<tr>
+<td>Evals</td>
+<td>100 questions, one overall score</td>
+<td>Questions written or reviewed by someone who knows the documents. A judge is used for groundedness and you checked the judge against 20 human labels</td>
+</tr>
+<tr>
+<td>Write up</td>
+<td>Numbers and a diagram</td>
+<td>Failure analysis: the three most common failure types and what you'd do about each</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Writing the eval questions yourself from the passages you already know retrieve well</li>
+<li>Reporting one "accuracy" number that hides whether retrieval or generation failed</li>
+<li>No unanswerable questions in the set, so you never find out that it makes things up</li>
+<li>Chunking by a fixed character count and never looking at what the chunks contain</li>
+<li>Trusting an LLM judge you never compared to a human</li>
+</ul>
+<hr />
 <h2 id="2-support-ticket-copilot">2. Support ticket copilot<a class="anchor" href="#2-support-ticket-copilot" title="Permanent link">#</a></h2>
-<p><strong>Proves:</strong> structured output, tools, human in the loop, measuring a business metric</p>
+<p><strong>Proves:</strong> structured output, tools, human in the loop, measuring a business metric.</p>
+<p><strong>Scope.</strong> A copilot for one or two ticket types. It classifies the ticket, pulls order information through a tool, and drafts a reply that a human approves. This is the Harbor Freight pattern from the <a href="../case-study/index.html">case study</a>, built small. Out of scope: sending automatically, more than two ticket types, a real help desk integration (a simple page is fine).</p>
+<p><strong>Deliverables.</strong></p>
 <ul>
-<li>Classify tickets, draft replies, pull order info via a tool</li>
-<li>Human approves before send</li>
-<li>Baseline vs with copilot: time per ticket on a sample set</li>
-<li>Cost per ticket across two model tiers</li>
+<li>Ticket classification into a validated schema</li>
+<li>At least one read only tool (an order lookup against a small database)</li>
+<li>A draft reply with the facts it used shown next to it</li>
+<li>An approve / edit / reject step. Nothing is "sent" without it</li>
+<li>A baseline and a comparison: time per ticket on a sample of 30 tickets, done by hand and with the copilot, by at least two people who aren't you</li>
+<li>Cost per ticket on two model tiers, with and without prompt caching</li>
+<li>An eval set of at least 50 tickets with reference replies</li>
 </ul>
+<p><strong>Timebox.</strong> 2 weeks part time. Week 1: classification, tool, draft, evals. Week 2: the timing study, the cost comparison, write up.</p>
+<p><strong>Draws on.</strong> Modules 04, 05 (platform decisions), 09, 10 (delivery methodology, for the baseline). Labs 02 (structured output), 03 (agent loop and approval gate), 05 (eval harness), 07 (caching, batch and streaming: cache the policy text and the instructions, stream the draft so it feels fast).</p>
+<p><strong>Templates to fill in.</strong> <a href="../templates/baseline-capture.html">Baseline capture</a>, <a href="../templates/process-map.html">process map</a>.</p>
+<p><strong>Rubric.</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Pass</th>
+<th>Excellent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structured output</td>
+<td>Classification validates against a schema</td>
+<td>Invalid output is handled in code. You report how often it happened</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>One working read only tool</td>
+<td>Tool inputs are validated. A missing order gives a sensible draft, not a made up one</td>
+</tr>
+<tr>
+<td>Human in the loop</td>
+<td>An approve step exists</td>
+<td>The reviewer sees the facts and sources next to the draft. Edits are logged and you looked at what people changed</td>
+</tr>
+<tr>
+<td>Business metric</td>
+<td>Time per ticket, before and after</td>
+<td>Measured with other people. Quality is checked too (a rubric score), so speed isn't bought with worse replies</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Cost per ticket on one model</td>
+<td>Two tiers compared on the same eval. You picked the cheapest that clears the bar and showed the caching saving</td>
+</tr>
+<tr>
+<td>Write up</td>
+<td>Demo and numbers</td>
+<td>A one page ROI with the working, and a sensitivity line for half the saving</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Timing yourself. You know the tool, so your numbers mean nothing</li>
+<li>Measuring speed and never quality</li>
+<li>Letting the model state order facts that didn't come from the tool</li>
+<li>Putting business rules (refund limits, eligibility) in the prompt instead of in code</li>
+<li>Comparing model tiers by feel, not on the eval set</li>
+</ul>
+<hr />
 <h2 id="3-mcp-server-for-an-internal-system">3. MCP server for an internal system<a class="anchor" href="#3-mcp-server-for-an-internal-system" title="Permanent link">#</a></h2>
-<p><strong>Proves:</strong> integration, auth, security thinking</p>
+<p><strong>Proves:</strong> integration, auth, security thinking.</p>
+<p><strong>Scope.</strong> An MCP server in front of one system: a database or a SaaS API you have access to. Read only tools first, then exactly one write action behind an approval step. Out of scope: wrapping every endpoint, a custom client.</p>
+<p><strong>Deliverables.</strong></p>
 <ul>
-<li>MCP server over a DB or SaaS API (read only first, then one write action with approval)</li>
-<li>OAuth, per user scoping, audit log</li>
-<li>Security one pager and data flow diagram</li>
-<li>Used from both a chat client and a coding agent</li>
+<li>A server with three to six well described tools</li>
+<li>Authentication, with each user limited to their own data</li>
+<li>An audit log: who called what, with what input, when, and what came back</li>
+<li>One write tool that needs explicit human approval</li>
+<li>A filled in <a href="../templates/security-one-pager.html">security one pager</a> with the data flow table</li>
+<li>A red team report: at least 15 attack attempts (injection through data, over broad queries, another user's records) and what happened</li>
+<li>A recording of it used from two clients: a chat client and a coding agent</li>
 </ul>
+<p><strong>Timebox.</strong> 2 weeks part time. Week 1: read only tools, auth, audit log. Week 2: the write action, the red team, the one pager.</p>
+<p><strong>Draws on.</strong> Modules 07 (connecting customer systems), 12 (production readiness), <a href="../guide/23-security-procurement-legal.html">23</a> (security, procurement and legal). Labs 06 (MCP server), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">09</a> (red team), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/10_remote_mcp_auth.py">10</a> (remote MCP with auth).</p>
+<p><strong>Rubric.</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Pass</th>
+<th>Excellent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tool design</td>
+<td>Tools work and have descriptions</td>
+<td>Few tools, each named for a task. Descriptions say when to use it and when not to. Results are small and bounded</td>
+</tr>
+<tr>
+<td>Auth and scoping</td>
+<td>A user must authenticate</td>
+<td>A user cannot read another user's data, and you show the test that proves it. Scoping is enforced in the server, not in the prompt</td>
+</tr>
+<tr>
+<td>Write safety</td>
+<td>The write action asks for approval</td>
+<td>The approval shows exactly what will change. The write is idempotent or reversible. It's in the audit log</td>
+</tr>
+<tr>
+<td>Audit</td>
+<td>Calls are logged</td>
+<td>You can reconstruct a whole session from the log. Sensitive fields are masked</td>
+</tr>
+<tr>
+<td>Red team</td>
+<td>Some attacks tried</td>
+<td>15 or more attempts written up with outcome and fix. At least one injection arrives through the data the server returns</td>
+</tr>
+<tr>
+<td>Security one pager</td>
+<td>Filled in</td>
+<td>A security reviewer could approve a pilot from it without a meeting</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>One tool per API endpoint, so the model has thirty tools and picks badly</li>
+<li>Tools that return whole tables</li>
+<li>Relying on the prompt to enforce who can see what</li>
+<li>A service account with far more rights than the tools need</li>
+<li>No audit log, or a log that stores secrets</li>
+<li>Testing only with your own account</li>
+</ul>
+<hr />
 <h2 id="4-agent-that-does-a-real-multi-step-job">4. Agent that does a real multi step job<a class="anchor" href="#4-agent-that-does-a-real-multi-step-job" title="Permanent link">#</a></h2>
-<p><strong>Proves:</strong> agent loop, reliability, observability</p>
+<p><strong>Proves:</strong> agent loop, reliability, observability.</p>
+<p><strong>Scope.</strong> One recurring job with five or more steps and a clear finished state. Examples: a weekly competitor report, invoice reconciliation, an onboarding checklist runner. It must run unattended at least ten times. Out of scope: a general purpose assistant, multiple agents talking to each other (unless you can show one agent wasn't enough).</p>
+<p><strong>Deliverables.</strong></p>
 <ul>
-<li>Example: weekly competitor report, invoice reconciliation, onboarding checklist runner</li>
-<li>Step limits, budgets, retries, logs of every step, approval gate on risky actions</li>
-<li>Dashboard: runs, success rate, cost, latency</li>
+<li>The agent, with a step limit, a cost budget, retries with backoff, and an approval gate on any risky action</li>
+<li>A log of every step: tool, input, output, tokens, cost, time</li>
+<li>A dashboard or report over at least 20 runs: success rate, cost per run, latency, the reasons for failure</li>
+<li>An eval: at least 20 tasks with a checkable definition of "done right"</li>
+<li>A short failure analysis: the top three ways it fails and what you changed</li>
 </ul>
-<h2 id="5-a-full-mock-engagement">5. A full mock engagement<a class="anchor" href="#5-a-full-mock-engagement" title="Permanent link">#</a></h2>
-<p><strong>Proves:</strong> delivery methodology and customer skills</p>
+<p><strong>Timebox.</strong> 2 to 3 weeks part time. Week 1: the job end to end, ugly. Week 2: limits, logging, evals. Week 3: run it 20 times, fix the top failures, write up.</p>
+<p><strong>Draws on.</strong> Modules 04, 06 (coding agents in customer repos), 12, 20 (workflow automation). Labs 03 (agent loop), 05 (eval harness), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/07_caching_batch_streaming.py">07</a> (batch for the non urgent steps, caching for the repeated context), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">09</a> (red team the agent's inputs).</p>
+<p><strong>Rubric.</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Pass</th>
+<th>Excellent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does the job</td>
+<td>Finishes the task most of the time</td>
+<td>Success rate over 20 or more runs is reported with a clear definition of success</td>
+</tr>
+<tr>
+<td>Limits</td>
+<td>A step limit exists</td>
+<td>Step limit, cost budget and time limit, each tested by a run that hits it and stops cleanly</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Retries on errors</td>
+<td>A failed run can resume or be safely re run. It never does a risky action twice</td>
+</tr>
+<tr>
+<td>Approval gate</td>
+<td>Risky actions ask first</td>
+<td>You can explain which actions are gated and why, and what the approver sees</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>Steps are logged</td>
+<td>From the log alone you can explain why any given run failed. Cost and latency are tracked per run</td>
+</tr>
+<tr>
+<td>Judgment</td>
+<td>It's an agent</td>
+<td>You can say which steps are plain code and which need the model, and you moved steps out of the model where a rule would do</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Common mistakes.</strong></p>
 <ul>
-<li>Pick a real organisation (or a friend's team). Run discovery</li>
-<li>Score 3 use cases with the scorecard</li>
-<li>Write a full pilot plan with baseline and success measures</li>
-<li>Build slice one, run it with 3+ real users for 2 weeks</li>
-<li>Write the results readout and handoff doc</li>
+<li>Using an agent for a job that a fixed script with one model call would do better</li>
+<li>No budget, and one run that loops and spends a month's allowance</li>
+<li>Counting "it finished" as success without checking the output</li>
+<li>Logging only the final answer</li>
+<li>Running it three times and calling it reliable</li>
 </ul>
-<p>This last one is the one interviewers love most. Write it up as a case study.</p>
-      
+<hr />
+<h2 id="5-a-full-mock-engagement-capstone">5. A full mock engagement (capstone)<a class="anchor" href="#5-a-full-mock-engagement-capstone" title="Permanent link">#</a></h2>
+<p><strong>Proves:</strong> delivery methodology and customer skills. That you can take a vague ask, turn it into a measured result with real users, and hand it over.</p>
+<p>This is the one interviewers love most. Write it up as a case study. The <a href="../case-study/index.html">Harbor Freight case study</a> and its <a href="../case-study/documents.html">20 filled in documents</a> are your model answer. Your version will be smaller, and that's fine.</p>
+<p><strong>Scope.</strong> One real organisation: a small business, a nonprofit, a university department, a team at work, or a friend's team. One use case, three or more real users, at least two weeks of real use. You play the FDE. Someone there plays the sponsor and someone plays the champion (they can be the same person in a very small organisation, but say so). Out of scope: a second use case, building for users you never meet, anything that sends or changes things without a human.</p>
+<p><strong>Get permission first.</strong> Agree in writing what data you can see, what you can publish, and whether you can name them. If you can't name them, anonymise. Never put their confidential or personal data into your public write up.</p>
+<p><strong>Deliverables, by phase.</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Deliverable</th>
+<th>Template</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discover</td>
+<td>Notes from at least three conversations, one of them watching someone do the work</td>
+<td><a href="../templates/discovery-questions.html">Discovery questions</a>, <a href="../templates/meeting-notes.html">meeting notes</a></td>
+</tr>
+<tr>
+<td>Discover</td>
+<td>Stakeholder map</td>
+<td><a href="../templates/stakeholder-map.html">Stakeholder map</a></td>
+</tr>
+<tr>
+<td>Discover</td>
+<td>Current state process map with times</td>
+<td><a href="../templates/process-map.html">Process map</a></td>
+</tr>
+<tr>
+<td>Discover</td>
+<td>Three use cases scored, one chosen</td>
+<td><a href="../templates/use-case-scorecard.html">Use case scorecard</a></td>
+</tr>
+<tr>
+<td>Discover</td>
+<td>Discovery summary sent to them and corrected</td>
+<td><a href="../templates/discovery-summary.html">Discovery summary</a></td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>Baseline, with the method agreed</td>
+<td><a href="../templates/baseline-capture.html">Baseline capture</a></td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>Signed pilot plan with measures and the decision rule</td>
+<td><a href="../templates/pilot-plan.html">Pilot plan</a></td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>Security one pager</td>
+<td><a href="../templates/security-one-pager.html">Security one pager</a></td>
+</tr>
+<tr>
+<td>Build</td>
+<td>Solution spec, then slice one working on their data</td>
+<td><a href="../templates/solution-spec.html">Solution spec</a></td>
+</tr>
+<tr>
+<td>Build</td>
+<td>Eval set of at least 50 real cases, graded by someone who knows the work. Report the pass rate with its interval (<a href="../guide/09-evaluation.html">module 09</a>)</td>
+<td></td>
+</tr>
+<tr>
+<td>Pilot</td>
+<td>Onboarding session and a quick start</td>
+<td><a href="../templates/training-plan.html">Training plan</a></td>
+</tr>
+<tr>
+<td>Pilot</td>
+<td>A weekly update for every week</td>
+<td><a href="../templates/weekly-status.html">Weekly update</a></td>
+</tr>
+<tr>
+<td>Pilot</td>
+<td>Risk register and decision log, kept current</td>
+<td><a href="../templates/risk-register.html">Risk register</a>, <a href="../templates/decision-log.html">decision log</a></td>
+</tr>
+<tr>
+<td>Prove</td>
+<td>Business case with measured numbers and sensitivity</td>
+<td><a href="../templates/business-case.html">Business case</a></td>
+</tr>
+<tr>
+<td>Prove</td>
+<td>Results readout, presented to the sponsor, with their decision</td>
+<td><a href="../templates/exec-readout.html">Exec readout</a></td>
+</tr>
+<tr>
+<td>Hand over</td>
+<td>Handoff doc, and the owner makes one change without you</td>
+<td><a href="../templates/handoff.html">Handoff</a>, <a href="../templates/support-model.html">support model</a></td>
+</tr>
+<tr>
+<td>Hand over</td>
+<td>Your own case study write up</td>
+<td><a href="../templates/internal-case-study.html">Internal case study</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Timebox.</strong> 6 to 8 weeks part time.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Week</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Discovery, process map, scorecard, discovery summary. Baseline capture starts</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Pilot plan signed. Security one pager. Spec. Slice one end to end, ugly</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Eval set. Slice one good enough. Onboard users</td>
+</tr>
+<tr>
+<td>4 to 5</td>
+<td>Real use. Weekly updates. Fix the top complaint each week</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Measure. Business case. Readout and decision</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Handoff. Case study write up</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Slack, because something will slip</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Draws on.</strong> Everything, but mainly modules 10 (delivery methodology), 11 (adoption and scale), 13 (customer skills), 15 (engagement playbook), 17 (completing a project), 18 (requirements and solution architecture) and <a href="../guide/22-when-it-goes-wrong.html">22</a> (when it goes wrong). Use whichever labs fit your build. Run the <a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py">lab 08</a> judge check on your evals and the <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">lab 09</a> red team on anything that reads text your users didn't write.</p>
+<p><strong>Rubric.</strong> Six areas. Score each 0 (missing), 1 (pass) or 2 (excellent). 8 or more out of 12, with no zeros, is a capstone you can show. 11 or 12 is one that gets you hired.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Pass</th>
+<th>Excellent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Discovery and scoping</strong></td>
+<td>You talked to a sponsor and to users. Three use cases scored. One chosen, with a written out of scope list</td>
+<td>You watched the work being done and timed it. The process map marks each step as AI, rule or manual. The scorecard has evidence for each score. Your discovery summary was corrected by the customer, and you show the correction</td>
+</tr>
+<tr>
+<td><strong>2. Plan and measures</strong></td>
+<td>A baseline exists. The plan has a primary measure, a target and a sign off</td>
+<td>Baseline method agreed before the pilot, with definitions and sample sizes. Target and minimum for the primary measure, at least two guardrails, an adoption measure. The decision rule is written exactly: target met and guardrails hold → scale. Between minimum and target → adjust and extend. Below minimum or any guardrail broken → stop and review. Signed before you built</td>
+</tr>
+<tr>
+<td><strong>3. Build and quality</strong></td>
+<td>Slice one works on their real data. A person reviews the output. An eval set exists</td>
+<td>Eval set of 30 or more real cases graded by a domain expert, with a release bar you held yourself to. Model tier chosen on the evals and cost. Failure modes handled. Security one pager a reviewer could approve from. Red team cases included</td>
+</tr>
+<tr>
+<td><strong>4. Adoption</strong></td>
+<td>Three or more real users used it on real work for two weeks</td>
+<td>Usage tracked per user per week. You sat with users, found the top complaint and fixed it within the week, and usage moved. You can say who didn't use it and why</td>
+</tr>
+<tr>
+<td><strong>5. Communication and truth</strong></td>
+<td>A weekly update exists for each week. Results are reported against the plan</td>
+<td>Every update has a decisions needed line and the same numbers table. At least one piece of bad news is reported the day it happened, with what you did. A scope request was handled with a change request, not a quiet yes. Decision log and risk register are current</td>
+</tr>
+<tr>
+<td><strong>6. Results, decision and handover</strong></td>
+<td>Results table against baseline and targets. A recommendation. A handoff doc</td>
+<td>Business case with the working shown, capacity separated from cash, payback and a sensitivity table. A "what didn't go well" section. The sponsor's decision in writing. A named owner made a change without you, and your access is closed</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What "excellent" looks like overall.</strong> A stranger can read your case study in ten minutes and answer: what was the ask, what did you choose and why, what was measured and how, what went wrong, what was decided, and who owns it now. If the result was "stop", and you can show why with numbers, that's still an excellent capstone. A clean stop is a real outcome.</p>
+<p><strong>Common mistakes.</strong></p>
+<ul>
+<li>Building first and looking for a user afterwards</li>
+<li>A "customer" who is really just you. No sponsor, no sign off, no decision</li>
+<li>Success measures written after the results came in</li>
+<li>A baseline that's a guess, or that used a different definition from the final measurement</li>
+<li>Claiming hours saved as money saved</li>
+<li>Assuming every task will use the tool. Apply the use rate you actually saw</li>
+<li>Hiding the week it went wrong. That week is the most convincing part of the story</li>
+<li>No handover. If you're still the only one who can run it, the project isn't done</li>
+<li>Publishing the customer's data or name without asking</li>
+</ul>
+<h2 id="after-the-five">After the five<a class="anchor" href="#after-the-five" title="Permanent link">#</a></h2>
+<p>Put all five in one repository or one page, capstone first. In an interview, lead with the capstone story: the ask, the number, the thing that went wrong, the decision. Then use projects 1 to 4 as proof you can build whatever the next customer needs. Module 14 covers how to present them.</p>
+      <nav class="prev-next"><a class="pn prev" href="../case-study/documents.html"><small>Previous</small><span>Case study documents</span></a><a class="pn next" href="../real-world.html"><small>Next</small><span>Real world lessons</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/projects/README.md">Edit this page on GitHub</a>
         <span>MIT · FDE Field Guide</span>
       </footer>
     </article>
   </main>
-  <aside class="toc" id="toc">
+  <aside class="toc" id="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
     <div class="toc">
 <ul>
+<li><a href="#how-to-use-this-page">How to use this page</a></li>
+<li><a href="#what-every-project-readme-must-have">What every project README must have</a></li>
 <li><a href="#1-document-qa-with-citations">1. Document Q&amp;A with citations</a></li>
 <li><a href="#2-support-ticket-copilot">2. Support ticket copilot</a></li>
 <li><a href="#3-mcp-server-for-an-internal-system">3. MCP server for an internal system</a></li>
 <li><a href="#4-agent-that-does-a-real-multi-step-job">4. Agent that does a real multi step job</a></li>
-<li><a href="#5-a-full-mock-engagement">5. A full mock engagement</a></li>
+<li><a href="#5-a-full-mock-engagement-capstone">5. A full mock engagement (capstone)</a></li>
+<li><a href="#after-the-five">After the five</a></li>
 </ul>
 </div>
 
   </aside>
 </div>
 
-<div class="search-modal" id="searchModal" hidden>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
     <ul id="searchResults"></ul>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "copy": "Copy", "copied": "Copied", "none": "No matches"};</script>
-<script src="../assets/app.js"></script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="../assets/app.js" defer></script>
 </body>
 </html>

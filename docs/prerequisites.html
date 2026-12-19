@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prerequisites: if you&#x27;re starting from zero · FDE Field Guide</title>
-<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<meta name="description" content="The main guide assumes you can already build software. If you&#x27;re switching careers or still learning to code, do this first. Everything linked here is free…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="Prerequisites: if you&#x27;re starting from zero">
+<meta property="og:description" content="The main guide assumes you can already build software. If you&#x27;re switching careers or still learning to code, do this first. Everything linked here is free…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/prerequisites.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/prerequisites.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/prerequisites.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/prerequisites.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/prerequisites.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,31 +26,35 @@
 <script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
-    <a class="lang-btn" href="bn/prerequisites.html">বাংলা</a>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="bn/prerequisites.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </div>
 </header>
+<div class="backdrop" id="backdrop"></div>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <nav><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="guide/17-completing-a-project.html">Completing a project</a>
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
 <a class="nav-link" href="roadmap.html">12 week roadmap</a>
 <a class="nav-link" href="skills-matrix.html">Skills matrix</a>
-<a class="nav-link active" href="prerequisites.html">Starting from zero</a>
+<a class="nav-link active" aria-current="page" href="prerequisites.html">Starting from zero</a>
 </div>
 <div class="nav-section"><div class="nav-title">Role</div>
 <a class="nav-link" href="guide/00-what-is-an-fde.html">00 · What an FDE is</a>
 <a class="nav-link" href="guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -56,108 +71,315 @@
 </div>
 <div class="nav-section"><div class="nav-title">Deliver</div>
 <a class="nav-link" href="guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
 <a class="nav-link" href="guide/12-production-readiness.html">12 · Production readiness</a>
-<a class="nav-link" href="guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="guide/16-regulated-industries.html">16 · Regulated industries</a>
-<a class="nav-link" href="guide/17-completing-a-project.html">17 · Completing a project</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
-<a class="nav-link" href="guide/13-customer-skills.html">13 · Customer skills</a>
 <a class="nav-link" href="guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
 <a class="nav-link" href="guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="interview.html">Interview kit</a>
 </div>
 <div class="nav-section"><div class="nav-title">Practice</div>
 <a class="nav-link" href="labs/index.html">Labs</a>
 <a class="nav-link" href="case-study/index.html">Worked case study</a>
+<a class="nav-link" href="case-study/documents.html">Case study documents</a>
 <a class="nav-link" href="projects/index.html">Portfolio projects</a>
 <a class="nav-link" href="real-world.html">Real world lessons</a>
 </div>
-<div class="nav-section"><div class="nav-title">Templates</div>
-<a class="nav-link" href="templates/index.html">All templates</a>
-<a class="nav-link" href="templates/pilot-plan.html">Pilot plan</a>
-<a class="nav-link" href="templates/discovery-questions.html">Discovery questions</a>
-<a class="nav-link" href="templates/use-case-scorecard.html">Use case scorecard</a>
-<a class="nav-link" href="templates/baseline-capture.html">Baseline capture</a>
-<a class="nav-link" href="templates/risk-register.html">Risk register</a>
-<a class="nav-link" href="templates/weekly-status.html">Weekly update</a>
-<a class="nav-link" href="templates/solution-spec.html">Solution spec</a>
-<a class="nav-link" href="templates/handoff.html">Handoff</a>
-</div>
 <div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="templates/index.html">Templates</a>
 <a class="nav-link" href="resources.html">Resources</a>
 <a class="nav-link" href="glossary.html">Glossary</a>
 </div></nav>
   </aside>
   <main class="main">
-    <article class="prose" id="article">
+    <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Start</div>
       <h1 id="prerequisites-if-youre-starting-from-zero">Prerequisites: if you're starting from zero<a class="anchor" href="#prerequisites-if-youre-starting-from-zero" title="Permanent link">#</a></h1>
-<p>This guide assumes you can already build software. If you're switching careers or still learning to code, do this first. It's free, and it's the foundation every FDE stands on.</p>
-<h2 id="step-1-software-fundamentals-6-to-10-weeks">Step 1. Software fundamentals (6 to 10 weeks)<a class="anchor" href="#step-1-software-fundamentals-6-to-10-weeks" title="Permanent link">#</a></h2>
+<p>The main guide assumes you can already build software. If you're switching careers or still learning to code, do this first. Everything linked here is free to study (some sites sell optional certificates, which you don't need).</p>
+<p>It's about 16 weeks at 10 to 12 hours a week. It will take longer if this is your first time programming, and that's normal. Don't rush it. Every FDE skill later in the guide sits on top of this.</p>
+<h2 id="am-i-ready-to-skip-this-page">Am I ready to skip this page?<a class="anchor" href="#am-i-ready-to-skip-this-page" title="Permanent link">#</a></h2>
+<p>If you can tick all of these today, go straight to the <a href="roadmap.html">roadmap</a>:</p>
 <ul>
-<li>How computers, the internet and the web work: HTTP, DNS, client and server</li>
-<li>Command line and Git</li>
-<li>One language well: <strong>Python</strong> (best for AI work) or <strong>JavaScript/TypeScript</strong> (best for web)</li>
-<li>Free courses: <a href="https://cs50.harvard.edu/x/">Harvard CS50</a>, <a href="https://www.theodinproject.com/">The Odin Project</a>, <a href="https://www.freecodecamp.org/">freeCodeCamp</a></li>
+<li class="task"><label><input type="checkbox" data-key="prerequisites.html#9e9153b1" ><span>I can build a small web app with a database and put it online</li>
+<li class="task"><label><input type="checkbox" data-key="prerequisites.html#e20e3ed0" ><span>I'm comfortable with Git and the command line</li>
+<li class="task"><label><input type="checkbox" data-key="prerequisites.html#6877bd57" ><span>I can read code I didn't write and explain what it does</li>
+<li class="task"><label><input type="checkbox" data-key="prerequisites.html#89d0124b" ><span>I've called an external API from my own code and handled the errors</li>
+<li class="task"><label><input type="checkbox" data-key="prerequisites.html#bb84b7f1" ><span>I can write a SQL query with a join and a group by</li>
 </ul>
-<h2 id="step-2-logic-and-problem-solving-ongoing">Step 2. Logic and problem solving (ongoing)<a class="anchor" href="#step-2-logic-and-problem-solving-ongoing" title="Permanent link">#</a></h2>
+<h2 id="the-rules">The rules<a class="anchor" href="#the-rules" title="Permanent link">#</a></h2>
+<ol>
+<li><strong>Build, don't watch.</strong> For every hour of video, spend two hours typing code</li>
+<li><strong>One language first.</strong> Python. The labs in this guide use it and it's the most common language in AI work</li>
+<li><strong>Put everything on GitHub from week 1.</strong> Your commit history is your first portfolio</li>
+<li><strong>Use an AI assistant as a tutor, not a ghostwriter.</strong> Ask it to explain, to review your code, to give you hints. If you can't explain a line, you don't keep it</li>
+<li><strong>Finish small things.</strong> Six finished small projects beat one unfinished big one</li>
+</ol>
+<h2 id="week-by-week">Week by week<a class="anchor" href="#week-by-week" title="Permanent link">#</a></h2>
+<h3 id="weeks-1-to-4-python-the-command-line-and-git">Weeks 1 to 4: Python, the command line and Git<a class="anchor" href="#weeks-1-to-4-python-the-command-line-and-git" title="Permanent link">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Learn</th>
+<th>From</th>
+<th>Build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Variables, conditions, loops, functions. Running a script from the terminal</td>
+<td><a href="https://cs50.harvard.edu/python/">CS50's Introduction to Programming with Python</a>, first lectures. The official <a href="https://docs.python.org/3/tutorial/">Python tutorial</a> as a reference</td>
+<td>A tip calculator, then a number guessing game</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Lists, dictionaries, files, errors and exceptions</td>
+<td>CS50 Python, next lectures. Practice problems on <a href="https://exercism.org/tracks/python">Exercism's Python track</a></td>
+<td>A script that reads a CSV of expenses and prints totals per category</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The shell: moving around, pipes, searching. Git: commit, branch, merge, push</td>
+<td><a href="https://missing.csail.mit.edu/">The Missing Semester</a> (shell and Git lectures), <a href="https://learngitbranching.js.org/">Learn Git Branching</a>, GitHub's <a href="https://docs.github.com/en/get-started/start-your-journey/hello-world">Hello World</a></td>
+<td>Put your week 1 and 2 scripts in a GitHub repo with a README</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Libraries, virtual environments, a first test</td>
+<td>CS50 Python (libraries, unit tests), <a href="https://docs.pytest.org/en/stable/getting-started.html">pytest getting started</a></td>
+<td><strong>Project 1: a command line to do list</strong> that saves to a file, with five tests</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you want the wider computer science picture (memory, algorithms, how the web works), <a href="https://cs50.harvard.edu/x/">Harvard CS50x</a> is excellent. It's longer, so take it alongside or after this plan, not instead of building.</p>
+<h3 id="weeks-5-to-6-how-the-web-works-and-other-peoples-apis">Weeks 5 to 6: how the web works, and other people's APIs<a class="anchor" href="#weeks-5-to-6-how-the-web-works-and-other-peoples-apis" title="Permanent link">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Learn</th>
+<th>From</th>
+<th>Build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>HTTP, URLs, status codes, JSON, client and server</td>
+<td><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development">MDN: Learn web development</a></td>
+<td>Call a free public API from Python and print something useful from the JSON</td>
+</tr>
+<tr>
+<td>6</td>
+<td>API keys, environment variables, timeouts, retries, reading API docs</td>
+<td>The docs of whichever API you pick</td>
+<td><strong>Project 2: a command line tool on a real API</strong> (weather, exchange rates, GitHub). It must handle a wrong input and a failed request without crashing</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="weeks-7-to-8-data-and-sql">Weeks 7 to 8: data and SQL<a class="anchor" href="#weeks-7-to-8-data-and-sql" title="Permanent link">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Learn</th>
+<th>From</th>
+<th>Build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>SELECT, WHERE, JOIN, GROUP BY</td>
+<td><a href="https://sqlbolt.com/">SQLBolt</a> (all lessons). Going deeper: <a href="https://cs50.harvard.edu/sql/">CS50's Introduction to Databases with SQL</a></td>
+<td>Load your expenses CSV into SQLite and answer five questions with queries</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Messy data: duplicates, blanks, bad dates. Using a database from Python</td>
+<td>Python's built in <code>sqlite3</code> module docs</td>
+<td><strong>Project 3: a data clean up script.</strong> Take a messy public CSV, clean it, load it, and write a one page report of what you found and what you had to fix</td>
+</tr>
+</tbody>
+</table></div>
+<p>FDEs spend a lot of time in other people's messy data. Project 3 is closer to the real job than it looks.</p>
+<h3 id="weeks-9-to-11-a-backend-of-your-own">Weeks 9 to 11: a backend of your own<a class="anchor" href="#weeks-9-to-11-a-backend-of-your-own" title="Permanent link">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Learn</th>
+<th>From</th>
+<th>Build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9</td>
+<td>Routes, request and response models, validation</td>
+<td><a href="https://fastapi.tiangolo.com/tutorial/">FastAPI tutorial</a></td>
+<td>An API with two endpoints that returns JSON</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Storing data behind an API. Create, read, update, delete</td>
+<td>FastAPI tutorial (SQL databases section)</td>
+<td>Add a database to it</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Tests for an API. Basic login. Reading someone else's code</td>
+<td>pytest docs. Read the source of one small open source project you use</td>
+<td><strong>Project 4: a notes or expenses API</strong> with a database, tests and a README that shows how to run it</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="weeks-12-to-13-enough-frontend-to-demo">Weeks 12 to 13: enough frontend to demo<a class="anchor" href="#weeks-12-to-13-enough-frontend-to-demo" title="Permanent link">#</a></h3>
+<p>You don't need to be a frontend expert. You need to put a usable screen in front of a customer.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Learn</th>
+<th>From</th>
+<th>Build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12</td>
+<td>HTML, CSS, JavaScript basics, fetch</td>
+<td>MDN Learn web development, <a href="https://javascript.info/">javascript.info</a></td>
+<td>A single page that lists items from your project 4 API</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Components and state</td>
+<td><a href="https://react.dev/learn">React: Learn</a> (the tutorial and "Thinking in React")</td>
+<td><strong>Project 5: a small web front end</strong> for project 4: list, add, delete</td>
+</tr>
+</tbody>
+</table></div>
+<p>Want a full structured web curriculum instead? <a href="https://www.theodinproject.com/">The Odin Project</a>, <a href="https://www.freecodecamp.org/">freeCodeCamp</a> and <a href="https://fullstackopen.com/en/">Full Stack Open</a> are all free and good. Pick one and stick to it. Hopping between courses is the most common way people stall.</p>
+<h3 id="week-14-put-it-online">Week 14: put it online<a class="anchor" href="#week-14-put-it-online" title="Permanent link">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Learn</th>
+<th>From</th>
+<th>Build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Containers, environment config, deploying, reading logs</td>
+<td><a href="https://docs.docker.com/get-started/">Docker's get started guide</a> and the docs of any host with a free tier</td>
+<td>Projects 4 and 5 running at a public URL. Break it on purpose and find the error in the logs</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="weeks-15-to-16-ai-native-engineering">Weeks 15 to 16: AI native engineering<a class="anchor" href="#weeks-15-to-16-ai-native-engineering" title="Permanent link">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Learn</th>
+<th>From</th>
+<th>Build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15</td>
+<td>Calling an LLM API, reading tokens and cost, structured output</td>
+<td><a href="https://github.com/arafatomer66/FDE/blob/main/labs/01_first_call.py">Lab 01</a> and <a href="https://github.com/arafatomer66/FDE/blob/main/labs/02_structured_output.py">lab 02</a> in this repo, <a href="guide/03-ai-capabilities-and-limits.html">module 03</a></td>
+<td>Run both labs. Change lab 02 to classify something of your own</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Working with a coding agent: asking for a plan, reviewing its changes, saying no</td>
+<td><a href="guide/06-coding-agents-in-customer-repos.html">Module 06</a></td>
+<td><strong>Project 6: add one AI feature to project 4</strong> (for example, auto categorise a note). Ten test examples, and a count of how many it gets right</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rule for these two weeks and forever after: if you can't explain the code, you don't ship it.</p>
+<h2 id="the-six-projects-in-one-list">The six projects, in one list<a class="anchor" href="#the-six-projects-in-one-list" title="Permanent link">#</a></h2>
+<ol>
+<li>Command line to do list with tests</li>
+<li>Command line tool on a real API with error handling</li>
+<li>Data clean up script with a written report</li>
+<li>API with a database and tests</li>
+<li>Web front end for it</li>
+<li>One AI feature with ten test examples and a score</li>
+</ol>
+<p>All six on GitHub, each with a README that says what it does, how to run it and what you'd improve.</p>
+<h2 id="readiness-checklist">Readiness checklist<a class="anchor" href="#readiness-checklist" title="Permanent link">#</a></h2>
+<p>Start the <a href="roadmap.html">12 week roadmap</a> at week 1 when all of these are true:</p>
 <ul>
-<li>Variables, conditions, loops, functions, data structures (lists, dictionaries, sets)</li>
-<li>Break a problem into steps before coding</li>
-<li>Practise small problems daily for a month on any problem site, then move to building things. FDE interviews test practical building more than puzzles</li>
+<li class="task"><label><input type="checkbox" data-key="prerequisites.html#58350c89" ><span>All six projects are finished and on GitHub</li>
+<li class="task"><label><input type="checkbox" data-key="prerequisites.html#f3f064af" ><span>Projects 4 and 5 are online at a public URL</li>
+<li class="task"><label><input type="checkbox" data-key="prerequisites.html#74967708" ><span>I can explain every line in them</li>
+<li class="task"><label><input type="checkbox" data-key="prerequisites.html#0c375534" ><span>I can clone a small unfamiliar repo, run it, and make a change within an hour</li>
+<li class="task"><label><input type="checkbox" data-key="prerequisites.html#43a9977a" ><span>I can write a SQL query with a join and a group by without looking it up</li>
+<li class="task"><label><input type="checkbox" data-key="prerequisites.html#1327c9c9" ><span>I've found and fixed a bug by reading logs or a stack trace</li>
+<li class="task"><label><input type="checkbox" data-key="prerequisites.html#128bcde4" ><span>I've run labs 01 and 02 and changed one of them</li>
+<li class="task"><label><input type="checkbox" data-key="prerequisites.html#5af47dfd" ><span>I can explain to a friend what an API, a database and a token are</li>
 </ul>
-<h2 id="step-3-build-interactive-software-6-to-8-weeks">Step 3. Build interactive software (6 to 8 weeks)<a class="anchor" href="#step-3-build-interactive-software-6-to-8-weeks" title="Permanent link">#</a></h2>
+<p>Missing one or two? Fix those first. They come back in every later module.</p>
+<h2 id="if-you-get-stuck">If you get stuck<a class="anchor" href="#if-you-get-stuck" title="Permanent link">#</a></h2>
 <ul>
-<li>HTML, CSS, a frontend framework (React)</li>
-<li>A backend with a database (FastAPI or Express + PostgreSQL)</li>
-<li>Build three small apps end to end and put them online</li>
+<li>Stuck for more than 30 minutes: write down what you expected, what happened, and what you tried. Half the time writing it fixes it. Then ask someone, or an AI assistant, with that note</li>
+<li>Bored: you're probably watching instead of building. Skip ahead to the week's project and come back to the lessons when you hit a wall</li>
+<li>Overwhelmed: drop to one hour a day and keep the streak. Stopping for two weeks costs more than going slowly</li>
 </ul>
-<h2 id="step-4-ai-native-engineering-2-to-4-weeks">Step 4. AI native engineering (2 to 4 weeks)<a class="anchor" href="#step-4-ai-native-engineering-2-to-4-weeks" title="Permanent link">#</a></h2>
-<ul>
-<li>Use a coding agent daily (module 06) but read and understand every line it writes</li>
-<li>Call an LLM API from your own app (lab 01 and 02)</li>
-<li>Rule: if you can't explain the code, you don't ship it</li>
-</ul>
-<p>Then start the <a href="roadmap.html">12 week roadmap</a> at week 1.</p>
-<h2 id="am-i-ready-to-start-the-main-guide">Am I ready to start the main guide?<a class="anchor" href="#am-i-ready-to-start-the-main-guide" title="Permanent link">#</a></h2>
-<ul>
-<li class="task"><label><input type="checkbox" data-key="prerequisites.html#1" ><span>I can build a small web app with a database and deploy it</li>
-<li class="task"><label><input type="checkbox" data-key="prerequisites.html#2" ><span>I'm comfortable with Git and the command line</li>
-<li class="task"><label><input type="checkbox" data-key="prerequisites.html#3" ><span>I can read code in a language I didn't write</li>
-<li class="task"><label><input type="checkbox" data-key="prerequisites.html#4" ><span>I've called at least one external API from my own code</li>
-</ul>
-      
+      <nav class="prev-next"><a class="pn prev" href="skills-matrix.html"><small>Previous</small><span>Skills matrix</span></a><a class="pn next" href="guide/00-what-is-an-fde.html"><small>Next</small><span>00 · What an FDE is</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/PREREQUISITES.md">Edit this page on GitHub</a>
         <span>MIT · FDE Field Guide</span>
       </footer>
     </article>
   </main>
-  <aside class="toc" id="toc">
+  <aside class="toc" id="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
     <div class="toc">
 <ul>
-<li><a href="#step-1-software-fundamentals-6-to-10-weeks">Step 1. Software fundamentals (6 to 10 weeks)</a></li>
-<li><a href="#step-2-logic-and-problem-solving-ongoing">Step 2. Logic and problem solving (ongoing)</a></li>
-<li><a href="#step-3-build-interactive-software-6-to-8-weeks">Step 3. Build interactive software (6 to 8 weeks)</a></li>
-<li><a href="#step-4-ai-native-engineering-2-to-4-weeks">Step 4. AI native engineering (2 to 4 weeks)</a></li>
-<li><a href="#am-i-ready-to-start-the-main-guide">Am I ready to start the main guide?</a></li>
+<li><a href="#am-i-ready-to-skip-this-page">Am I ready to skip this page?</a></li>
+<li><a href="#the-rules">The rules</a></li>
+<li><a href="#week-by-week">Week by week</a><ul>
+<li><a href="#weeks-1-to-4-python-the-command-line-and-git">Weeks 1 to 4: Python, the command line and Git</a></li>
+<li><a href="#weeks-5-to-6-how-the-web-works-and-other-peoples-apis">Weeks 5 to 6: how the web works, and other people's APIs</a></li>
+<li><a href="#weeks-7-to-8-data-and-sql">Weeks 7 to 8: data and SQL</a></li>
+<li><a href="#weeks-9-to-11-a-backend-of-your-own">Weeks 9 to 11: a backend of your own</a></li>
+<li><a href="#weeks-12-to-13-enough-frontend-to-demo">Weeks 12 to 13: enough frontend to demo</a></li>
+<li><a href="#week-14-put-it-online">Week 14: put it online</a></li>
+<li><a href="#weeks-15-to-16-ai-native-engineering">Weeks 15 to 16: AI native engineering</a></li>
+</ul>
+</li>
+<li><a href="#the-six-projects-in-one-list">The six projects, in one list</a></li>
+<li><a href="#readiness-checklist">Readiness checklist</a></li>
+<li><a href="#if-you-get-stuck">If you get stuck</a></li>
 </ul>
 </div>
 
   </aside>
 </div>
 
-<div class="search-modal" id="searchModal" hidden>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
     <ul id="searchResults"></ul>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "copy": "Copy", "copied": "Copied", "none": "No matches"};</script>
-<script src="assets/app.js"></script>
+<script>window.FDE_ROOT="";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="assets/app.js" defer></script>
 </body>
 </html>

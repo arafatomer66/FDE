@@ -1,6 +1,10 @@
 # 04. Building with LLM APIs
 
+> **Time:** about 20 hours (reading 4, labs and practice 16) · **Before this:** modules 02, 03 · **You'll be able to:** build, cost and debug a tool using LLM feature end to end against a real API
+
 This is the core technical module. Do all the exercises with real code. The examples point at the Claude API since it's the one I use most, but every concept maps directly to other providers.
+
+API details change fast. Everything below was checked against the Claude platform docs in December 2026. When something here disagrees with the docs, the docs win.
 
 > **Hands on:** every section here has a runnable lab in [`labs/`](../labs/). Do them as you read.
 
@@ -26,18 +30,74 @@ Learn the request shape: model, system prompt, messages (user / assistant turns)
 Things to get right early:
 
 - Keep API keys in env vars or a secrets manager, never in code
-- Handle rate limits and overload errors with retries and backoff
+- Always read `stop_reason` before you trust the content. `max_tokens` means the output was cut off. `refusal` means the model declined. `tool_use` means it wants you to run a tool
 - Log token usage per request from day one. You'll need it for cost later
-- Stream responses for anything a user waits on
+- Stream responses for anything a user waits on (section 8)
+
+### Retries and timeouts: don't write your own loop
+
+The official SDKs already retry the errors that are worth retrying (rate limits, overload, connection problems) with backoff. The default is 2 retries and a 10 minute timeout. Your job is to pick the numbers, not to write the loop:
+
+```python
+client = anthropic.Anthropic(max_retries=4, timeout=30.0)  # timeout in seconds in Python
+
+# or for one call only
+client.with_options(timeout=5.0, max_retries=1).messages.create(...)
+```
+
+Two things people miss. A timeout is retried too, so worst case wall clock is roughly `timeout × (max_retries + 1)`. And the TypeScript SDK takes the timeout in milliseconds, so `30` there means 30 ms.
+
+Catch typed errors (`anthropic.RateLimitError`, `anthropic.APIStatusError`, `anthropic.APIConnectionError`), not strings in error messages. What to do when retries run out (queue it, fall back, hand to a human) is module 12.
 
 ## 2. Prompting that holds up
 
 - Put role, task, context, constraints and output format in the prompt, clearly separated
 - Use tags or clear sections to separate instructions from data
 - Give examples (few shot) for anything format sensitive
-- Ask it to think before answering on hard tasks
+- Say why a rule exists. Models follow a rule better when they know its purpose
 - Prefer telling it what to do over what not to do
 - Version prompts like code. Every change gets tested against the eval set (module 09)
+
+### Before and after
+
+Here's a prompt I'd expect from a first draft at Harbor Freight Co. (the example customer used across this course), for drafting replies to "where is my order" tickets.
+
+Before:
+
+```text
+You are a helpful support agent. Answer the customer's question about their order. Be nice and don't make things up.
+```
+
+After:
+
+```text
+You draft replies for Harbor Freight Co. support agents. A human agent reads and
+edits every draft before it is sent, so write for them to approve quickly.
+
+<task>
+Draft a reply to the ticket below. Use only the order record and the policy
+excerpts provided. If they don't contain what you need, don't guess: set
+needs_human to true and say what is missing.
+</task>
+
+<rules>
+- Never promise a delivery date that is not in the order record. A wrong date
+  creates a second ticket and a refund claim.
+- Refunds, credits and reshipments are decided by the agent. You may explain the
+  policy and cite it. You may not say one has been approved.
+- Plain, warm, short. No more than 120 words. No apology unless we were late.
+</rules>
+
+<order_record>{order_json}</order_record>
+<policy_excerpts>{policy_chunks}</policy_excerpts>
+<ticket>{ticket_text}</ticket>
+
+Return: reply_draft, cited_policy_ids, needs_human, reason.
+```
+
+What changed: who reads the output, what sources are allowed, what to do when the sources fall short, the two rules that cost money with the reason for each, a length limit, and a fixed output shape. Ticket text sits inside its own tag so it's treated as data.
+
+Note the order: stable parts first (instructions, policies), per ticket parts last. That's also what makes caching work (section 7).
 
 ## 3. Structured output
 
@@ -56,15 +116,46 @@ result = client.messages.parse(model=MODEL, max_tokens=1024,
 
 Lab: [`02_structured_output.py`](../labs/02_structured_output.py)
 
+A valid schema only tells you the shape is right. `category: "billing"` can still be the wrong label. That's what evals are for.
+
 ## 4. Tool use
 
 Tools are how the model acts: query a DB, call an API, search docs, create a ticket.
 
 - Define each tool with a clear name, description and JSON schema for its inputs
-- Descriptions matter a lot. Write them like docs for a new hire
 - Your code runs the tool, the model only asks for it
-- Return useful errors to the model so it can recover
+- Return useful errors to the model so it can recover ("order not found, IDs are 5 digits")
 - Keep the tool set small and focused. Twenty vague tools is worse than five sharp ones
+- If the model asks for several tools in one turn, run them and send all the results back in one message
+
+### A bad and a good tool description
+
+The description is the only documentation the model gets. Write it like docs for a new hire.
+
+Bad:
+
+```json
+{"name": "get_order", "description": "Gets order", "input_schema": {"type": "object", "properties": {"id": {"type": "string"}}}}
+```
+
+Good:
+
+```json
+{
+  "name": "get_order_status",
+  "description": "Look up one Harbor Freight order by its order number and return status, carrier, tracking number, promised delivery date and the last 5 tracking events. Use this whenever a ticket asks where an order is, or before saying anything about a delivery date. Read only. Returns an error if the order number does not exist; in that case ask the customer to confirm the number, do not guess another one.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "order_number": {"type": "string", "description": "5 digit order number, for example 88213. Not the invoice number."}
+    },
+    "required": ["order_number"],
+    "additionalProperties": false
+  }
+}
+```
+
+The good one says what comes back, when to use it, that it's safe, what the input looks like, and what to do on failure. Most "the agent picked the wrong tool" bugs I've seen were description bugs.
 
 ## 5. The agent loop
 
@@ -81,20 +172,181 @@ loop:
         return response
 ```
 
-Add: a max step limit, a cost budget, logging of every step, and approval gates for risky tools. Lab [`03_agent_loop.py`](../labs/03_agent_loop.py) has all four, including a refund tool that waits for a human yes. Most SDKs now ship a tool runner that handles this loop for you. Build it by hand once so you understand it, then use the runner.
+Add: a max step limit, a cost budget, logging of every step, and approval gates for risky tools. Lab [`03_agent_loop.py`](../labs/03_agent_loop.py) has all four, including a refund tool that waits for a human yes.
 
-## 6. Extended thinking / reasoning
+Build it by hand once so you understand it, then use a runner. In the Python SDK that's the `@beta_tool` decorator plus `client.beta.messages.tool_runner(...)` (still marked beta). Keep the hand written loop when you need approval steps or custom logging in the middle of it.
 
-Many models can spend tokens reasoning before they answer. Turn it on for hard multi step problems (analysis, planning, tricky code). Leave it off for simple classification where latency and cost matter.
+## 6. Thinking and effort
 
-## 7. Context management
+Older guides (and older versions of this one) say "turn extended thinking on for hard tasks and off for easy ones, and set a token budget". On current Claude models that's out of date:
 
-- The context window is your working memory budget. Spend it on what the model needs for this step
-- Summarise or drop old turns in long conversations
-- Use prompt caching for big stable prefixes (system prompt, long docs). It cuts cost and latency a lot
-- For long running agents, keep state outside the model (files, DB) and load what's needed
+- Thinking is **adaptive**. The model decides when and how much to reason
+- On Claude Opus 5.5 you can't switch it off, and a fixed `budget_tokens` is rejected with a 400 error
+- The dial you control is **effort**: `low`, `medium`, `high`, `xhigh` or `max`
+- Defaults differ by model. Opus 5.5 and Haiku 5.5 default to `medium`, Sonnet 5.5 to `high`. Set it explicitly so a model swap doesn't quietly change behaviour
+- How thinking is turned off (where that's allowed at all) also differs by model. Check the docs for the one you use
 
-## 8. Retrieval (RAG)
+```python
+response = client.messages.create(
+    model="claude-opus-5-5",
+    max_tokens=16000,
+    output_config={"effort": "low"},   # low | medium | high | xhigh | max
+    messages=[{"role": "user", "content": ticket}],
+)
+```
+
+How I pick:
+
+| Task | Start at |
+|------|----------|
+| Classification, routing, short extraction, chat | `low` |
+| Drafting replies, summaries, most tool using workflows | `medium` |
+| Multi step analysis, tricky code, long agent runs | `high`, try `xhigh` and keep it only if the eval improves |
+| "Correctness matters more than cost or time" | `max`, rarely |
+
+Effort changes how many tokens the model spends, including reasoning tokens you pay for as output. So it's a cost and latency dial too. Sweep it on your eval set like you'd sweep models (module 05).
+
+One more thing: by default the reasoning text isn't returned, so a streaming UI can look frozen while the model thinks. Ask for `thinking={"type": "adaptive", "display": "summarized"}` if you want to show progress.
+
+## 7. Prompt caching
+
+If every request starts with the same long prefix (instructions, policies, tool definitions), you can cache it. Cached tokens are read back at a small fraction of the normal input price and they're faster.
+
+How it works:
+
+- Caching is a **prefix match**. The request is rendered in the order `tools`, then `system`, then `messages`. Change one byte anywhere and everything after that point is a miss
+- You mark the end of the stable part with `cache_control`. Stable content goes first, anything per request goes after the marker
+- Default lifetime is 5 minutes, refreshed every time it's read. A 1 hour option exists and costs more to write
+- There's a minimum prefix size that depends on the model. Below it nothing is cached and you get no error
+- Writing to the cache costs more than normal input (1.25 times for the 5 minute cache). Reading costs a fraction of it. So caching pays when the same prefix is read at least a couple of times before it expires
+
+```python
+response = client.messages.create(
+    model="claude-opus-5-5",
+    max_tokens=2000,
+    system=[{
+        "type": "text",
+        "text": INSTRUCTIONS_AND_POLICIES,          # big, identical on every request
+        "cache_control": {"type": "ephemeral"},     # cache everything up to here
+    }],
+    messages=[{"role": "user", "content": ticket_text}],  # changes every request
+)
+u = response.usage
+print("written:", u.cache_creation_input_tokens,
+      "read:", u.cache_read_input_tokens,
+      "uncached:", u.input_tokens)
+```
+
+Run it twice. The first call should show tokens written, the second should show tokens read. Total input is the sum of the three numbers, because `input_tokens` only counts the part after the cache marker.
+
+If `cache_read_input_tokens` stays at zero, something in your prefix changes on every request. The usual suspects:
+
+- A timestamp or request ID in the system prompt
+- The user's name or ID interpolated near the top
+- JSON built from an unordered dict or set
+- A tool list that differs per user, or in a different order each time
+- Prefix shorter than the model's minimum
+
+Check the cache numbers after every prompt change. A broken cache doesn't fail, it just bills more.
+
+Lab: [`07_caching_batch_streaming.py`](../labs/07_caching_batch_streaming.py)
+
+## 8. Streaming
+
+Stream anything a person waits on, and anything with a large `max_tokens` (long non streaming requests can hit HTTP timeouts).
+
+```python
+with client.messages.stream(
+    model="claude-opus-5-5",
+    max_tokens=4000,
+    messages=[{"role": "user", "content": ticket_text}],
+) as stream:
+    for text in stream.text_stream:
+        print(text, end="", flush=True)
+    final = stream.get_final_message()   # full message with usage and stop_reason
+
+print(final.stop_reason, final.usage.output_tokens)
+```
+
+If you stream into a UI and then validate the output (schema, policy check), decide what the user sees when validation fails after they've already read half the text. For Harbor Freight drafts I stream into the agent's draft box, never straight to the customer.
+
+## 9. Batch
+
+For work nobody is waiting on (tagging last quarter's tickets, nightly quality scoring, backfills), use the Message Batches API. It runs asynchronously at half the normal token price.
+
+```python
+from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
+from anthropic.types.messages.batch_create_params import Request
+
+batch = client.messages.batches.create(requests=[
+    Request(custom_id=t["id"],     # your own ID, this is how you match results back
+            params=MessageCreateParamsNonStreaming(
+                model="claude-haiku-5-5", max_tokens=300,
+                messages=[{"role": "user", "content": t["text"]}]))
+    for t in tickets
+])
+
+import time
+while client.messages.batches.retrieve(batch.id).processing_status != "ended":
+    time.sleep(60)
+
+for item in client.messages.batches.results(batch.id):
+    if item.result.type == "succeeded":
+        save(item.custom_id, item.result.message)
+    else:                           # errored, canceled or expired
+        requeue(item.custom_id, item.result.type)
+```
+
+Three rules:
+
+- Results come back in **any order**. Always match on `custom_id`, never on position
+- Each request succeeds or fails on its own. Handle `errored`, `canceled` and `expired`
+- Most batches finish within an hour, the limit is 24 hours. Don't put anything on it that a person is waiting for
+
+Batches aren't offered on every platform (not through Microsoft Foundry, for one). Check before you promise the saving (module 05).
+
+## 10. Context engineering
+
+The context window is the model's working memory for this one request. The skill is deciding what goes in it.
+
+- **Put in only what this step needs.** Ten relevant policy paragraphs beat the whole handbook
+- **Order it:** stable instructions and reference first, the specific task and data last
+- **Label it:** wrap each source in a tag with its ID so the model can cite it and you can trace it
+- **Fetch late:** give the agent a tool to look things up instead of preloading everything it might need
+- **Keep tool results small:** return the 5 fields the model needs, not the 200 line API response
+
+A quick test: read the full rendered prompt yourself. If you can't find the answer in it within a minute, the model is working harder than it should.
+
+## 11. Memory and compaction for long running agents
+
+A long conversation or agent run eventually fills the window. Three tools for that, from lightest to heaviest:
+
+| Technique | What it does | Use when |
+|-----------|--------------|----------|
+| **Context editing** | Drops old tool results (and old thinking) from the history | Lots of bulky tool output that's no longer needed |
+| **Compaction** | Replaces earlier turns with a summary | The conversation itself is getting too long |
+| **Memory** | The agent writes notes to storage outside the window and reads them back later | Work spans sessions, or facts must survive a summary |
+
+On the Claude API, compaction and context editing can run server side (both are beta features as I write this, so check the docs and your platform). If you use server side compaction, append the whole `response.content` to your history each turn, not just the text, because the summary block has to be sent back. There's also a memory tool where the model reads and writes a notes directory and you provide the storage.
+
+You can do all three yourself with plain code too. The design rule is the same either way: **state that matters lives outside the model** (ticket status in the DB, a task list in a file, decisions in a notes store). A summary is lossy. Don't let the only copy of "customer already got one refund" be inside a compacted conversation.
+
+## 12. One agent or several
+
+Subagents are separate model runs with their own context windows. A lead agent hands each one a task and gets a short result back.
+
+| | One agent | Lead plus subagents |
+|--|-----------|---------------------|
+| Good for | Tasks where every step depends on the last | Independent, reading heavy pieces (search 6 sources, review 40 files) |
+| Context | One window, can fill up | Each subagent reads a lot, returns a little |
+| Cost | Lower | Higher. Every subagent pays for its own context |
+| Speed | Sequential | Parallel |
+| Debugging | One transcript | Several, plus the handoffs |
+| Main risk | Runs out of room | Subagent only knows what the brief told it, and its mistakes come back sounding confident |
+
+My default is one agent with good tools. I add subagents when I can name the independent pieces and a cheaper model can do them. If you do split, write the brief like you would for a contractor: goal, what's already known, what to return.
+
+## 13. Retrieval (RAG)
 
 When the answer lives in the customer's documents:
 
@@ -104,33 +356,69 @@ When the answer lives in the customer's documents:
 4. Generate: answer with the chunks in context, require citations
 5. Evaluate: did it retrieve the right chunk? Did it answer from it?
 
-Common failure: the retrieval is bad, and people blame the model. Always evaluate retrieval separately. Lab [`04_rag_citations.py`](../labs/04_rag_citations.py) keeps the two steps apart and prints every citation.
+Common failure: the retrieval is bad, and people blame the model. Always evaluate retrieval separately. Lab [`04_rag_citations.py`](../labs/04_rag_citations.py) keeps the two steps apart and prints every citation. Lab [`08_retrieval_eval_and_judge.py`](../labs/08_retrieval_eval_and_judge.py) measures retrieval on its own (module 09 explains the metrics).
 
-## 9. Skills, MCP and managed agents
+And before you build any of it: if the documents fit comfortably in the context window and rarely change, just put them in the prompt with caching. No index to maintain.
 
-- **MCP (Model Context Protocol):** an open standard for connecting models to tools and data. Build one MCP server for a system and any MCP client can use it. Covered in module 07
+## 14. Skills, MCP, managed agents and computer use
+
+- **MCP (Model Context Protocol):** an open standard for connecting models to tools and data. Build one MCP server for a system and any MCP client can use it. Covered in module 07, with labs [`06_mcp_server.py`](../labs/06_mcp_server.py) and [`10_remote_mcp_auth.py`](../labs/10_remote_mcp_auth.py)
 - **Skills:** packaged instructions plus scripts plus resources that a model loads when relevant. Good for packaging repeatable workflows. Covered in module 08
-- **Managed / hosted agents:** the provider runs the agent loop and sandbox for you. Less code to own, less control. Good for pilots where speed matters
+- **Managed / hosted agents:** the provider runs the agent loop and a sandbox for you. With Claude Managed Agents (beta as I write this) you store a versioned agent config, start a session per task, and read a stream of events. Less code to own. In exchange: less control over the loop, the session history is stored by the provider until you delete it (which matters for data retention agreements, see module 12), and it isn't on every cloud. Good for pilots where speed matters and the data rules allow it
+- **Computer use:** the model looks at screenshots and drives a mouse and keyboard. It's the option for systems with no API (an old desktop app, a vendor portal). It's slower, costs more per task and breaks more easily than an API call, so use it last. Run it in a sandbox with a low privilege account, and treat everything on screen as untrusted content
 
-Eval harness: [`05_eval_harness.py`](../labs/05_eval_harness.py). MCP server: [`06_mcp_server.py`](../labs/06_mcp_server.py).
+Eval harness: [`05_eval_harness.py`](../labs/05_eval_harness.py). Red team cases for your tools and prompts: [`09_red_team.py`](../labs/09_red_team.py).
 
-## 10. Cost and latency basics
+## 15. Cost and latency basics
 
-- Pick the smallest model that passes your evals (module 05)
-- Cache aggressively
-- Batch non urgent jobs (batch APIs are usually much cheaper)
+- Pick the smallest model and lowest effort that pass your evals (module 05)
+- Cache the stable prefix, and check it's being read
+- Batch anything nobody is waiting for
 - Cut prompt size: remove what doesn't change outputs
 - Track cost per task, not cost per token. That's the number the customer cares about
 
-## Practice (build all of these)
+Module 12 has a full worked cost model.
 
-1. A CLI that answers questions about a folder of PDFs with citations (RAG)
-2. An agent with three tools (search, read file, write file) that does a small research task end to end
-3. A ticket classifier that returns strict JSON, validated, with 95%+ accuracy on 100 labelled examples
-4. The same classifier with prompt caching and batch processing. Measure the cost difference
+## Practice
+
+Build all of these. Each has a deliverable you can show.
+
+1. A CLI that answers questions about a folder of PDFs with citations. Deliverable: the tool plus 10 questions with the cited passage for each
+2. An agent with three tools (search, read file, write file) that does a small research task end to end. Deliverable: the transcript with step count and total cost printed at the end
+3. A ticket classifier that returns strict JSON, validated, with 95%+ accuracy on 100 labelled examples. Deliverable: the eval output
+4. The same classifier with a cached prefix, then as a batch job. Deliverable: a three row table (plain, cached, batch) of cost per 1,000 tickets from real `usage` numbers
+5. Rewrite one tool description from project 2 the way section 4 shows. Deliverable: before and after, plus whether the agent's tool choice changed on 10 test tasks
+6. Run project 3 at `low`, `medium` and `high` effort. Deliverable: accuracy, p50 latency and cost per ticket for each
+
+## Check yourself
+
+1. Your cached prompt shows `cache_read_input_tokens: 0` on every call, and the bill went up. Name three things you'd check.
+2. A teammate wraps every API call in a `for attempt in range(5)` loop with `time.sleep`. What do you tell them?
+3. Harbor Freight wants to re-tag 400,000 old tickets by category for a report due next week, and also wants live reply drafts for agents. Which API mode for each, and why?
+4. An agent keeps calling `search_orders` when it should call `get_order_status`. Where do you look first?
+5. A sponsor asks "can we turn thinking off to save money?" on Opus 5.5. What's your answer?
+
+<details markdown="1">
+<summary>Answers</summary>
+
+1. Anything that changes the prefix per request: a timestamp or ID in the system prompt, a user specific value near the top, tools in a different order or a different set per user, JSON that isn't serialised the same way each time. Also whether the prefix is under the model's minimum size, and whether requests are more than 5 minutes apart so the entry expires. The bill went up because you're paying the write premium every time and never reading.
+2. The SDK already retries with backoff. Their loop multiplies with it (5 outer × 3 inner attempts) and hammers the API during an outage. Remove the loop, set `max_retries` and `timeout` on the client, and handle the final failure properly (queue or fallback).
+3. Re-tagging: batch. Nobody is waiting, it's half price, and a week is plenty. Match results by `custom_id`. Live drafts: normal requests with streaming and a cached prefix, because a person is waiting.
+4. The two tool descriptions. They probably don't say when to use each one or how they differ. Fix the descriptions (and maybe merge or rename the tools) before touching the system prompt.
+5. You can't turn it off on that model, and you don't need to. Lower the effort setting to `low` for simple work, measure quality on the eval set, and compare cost per task. If that's still too much, test a smaller model.
+
+</details>
+
+## Real world
+
+- Air Canada's bot answered a policy question from nothing and the airline paid. Grounding plus citations (sections 2 and 13) is the fix. See [Real world #6](../REAL-WORLD.md#6-air-canada-pays-for-its-chatbot)
+- A dealership bot agreed to sell a Tahoe for $1 because its rules lived in the prompt. Business rules belong in tool code and output checks (section 4). See [#8](../REAL-WORLD.md#8-a-1-chevy-tahoe)
+- A coding agent deleted a production database during a "freeze" that was only an instruction. Approval gates and limited tools (section 5) are controls, prompt text isn't. See [#9](../REAL-WORLD.md#9-a-coding-agent-deletes-production)
 
 ## You're done when
 
 - [ ] You've written an agent loop by hand and then with an SDK tool runner
 - [ ] You can explain when to use RAG vs tools vs just putting the doc in context
-- [ ] You know your cost per task on project 3
+- [ ] You've seen `cache_read_input_tokens` go above zero on your own code, and broken it on purpose once
+- [ ] You've run a batch job and matched results by `custom_id`
+- [ ] You know your cost per task on project 3 at two effort levels

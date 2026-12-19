@@ -4,22 +4,27 @@
 
 <br>
 
-**The complete, practical guide to becoming a Forward Deployed Engineer.**<br>
+**The complete, practical course for becoming a Forward Deployed Engineer.**<br>
 Pick the right problem. Prove it with numbers. Leave something the customer can run without you.
+
+<br>
+
+[![Read the site](https://img.shields.io/badge/read-the%20site-E07A5F?style=for-the-badge)](https://arafatomer66.github.io/FDE/)
+[![বাংলায় পড়ুন](https://img.shields.io/badge/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE-read%20in%20Bangla-F5B971?style=for-the-badge)](https://arafatomer66.github.io/FDE/bn/)
+[![Run the labs](https://img.shields.io/badge/run-the%20labs-2B3140?style=for-the-badge)](labs/)
+
+![modules](https://img.shields.io/badge/modules-26-1f2430?style=flat-square)
+![labs](https://img.shields.io/badge/runnable%20labs-10-1f2430?style=flat-square)
+![tests](https://img.shields.io/badge/lab%20tests-99%20passing-1f2430?style=flat-square)
+![templates](https://img.shields.io/badge/templates-24-1f2430?style=flat-square)
+![cases](https://img.shields.io/badge/real%20cases-10-1f2430?style=flat-square)
+![license](https://img.shields.io/badge/license-MIT-1f2430?style=flat-square)
 
 **English** · [বাংলা](bn/README.md)
 
 <br>
 
-[![Read the site](https://img.shields.io/badge/read-the%20site-E07A5F?style=for-the-badge)](https://arafatomer66.github.io/FDE/)
-[![Start the roadmap](https://img.shields.io/badge/start-12%20week%20roadmap-F5B971?style=for-the-badge)](ROADMAP.md)
-[![Run the labs](https://img.shields.io/badge/run-the%20labs-2B3140?style=for-the-badge)](labs/)
-
-![modules](https://img.shields.io/badge/modules-22-1f2430?style=flat-square)
-![labs](https://img.shields.io/badge/runnable%20labs-6-1f2430?style=flat-square)
-![templates](https://img.shields.io/badge/templates-8-1f2430?style=flat-square)
-![cases](https://img.shields.io/badge/real%20cases-10-1f2430?style=flat-square)
-![license](https://img.shields.io/badge/license-MIT-1f2430?style=flat-square)
+<a href="https://arafatomer66.github.io/FDE/"><img src="assets/site.png" alt="The FDE Field Guide website" width="92%"></a>
 
 </div>
 
@@ -27,11 +32,23 @@ Pick the right problem. Prove it with numbers. Leave something the customer can 
 
 ## Why this exists
 
-Models are good enough now. Most AI projects still fail, and not because of the model. MIT NANDA's 2025 study found only about **5% of integrated AI pilots** produced real P&L value. The gap is picking the right workflow, measuring it, wiring it into how people actually work, and getting them to use it.
+Models are good enough now. The hard part is everything around them. MIT NANDA's 2025 report found that just 5% of integrated AI pilots were extracting millions in value, while most showed no measurable P&L impact (a small sample study, so read it as a signal). The gap is picking the right workflow, measuring it, wiring it into how people actually work, and getting them to use it.
 
-That gap is the Forward Deployed Engineer's job. This repo is everything I'd want someone to hand me on day one: the skills, the method, the documents, runnable code, and real stories of what went right and wrong.
+Closing that gap is the Forward Deployed Engineer's job. This repo is everything I'd want handed to me on day one: the skills, the method, the documents, runnable code, and real stories of what went right and wrong.
 
-It's vendor neutral where it can be. Code samples use the Claude API because that's what I use most, but every idea carries over.
+It's vendor neutral where it can be. Code samples use the Claude API because that's what I use most, but the ideas carry over.
+
+<br>
+
+## Pick your path
+
+| You are | Path | Time |
+|---------|------|------|
+| **An experienced engineer** | [Fast track](ROADMAP.md): modules 17, 10, 15, 09, the [case study](case-study/), 22, then the labs | About 2 weeks |
+| **A working engineer who wants the whole thing** | [12 week roadmap](ROADMAP.md): every module, every lab, five projects, a real pilot as the capstone | 10 to 15 hours a week |
+| **New to coding** | [Start from zero](PREREQUISITES.md): a free week by week path to your first deployed app, then the roadmap | About 16 weeks first |
+
+Not sure where you stand? Rate yourself with the [skills matrix](SKILLS-MATRIX.md) in ten minutes.
 
 <br>
 
@@ -41,24 +58,24 @@ It's vendor neutral where it can be. Code samples use the Claude API because tha
 <tr>
 <td width="33%" valign="top">
 
-### 📘 22 modules
-From what the role is, through requirements, architecture, LLM APIs, evals, MCP, coding agents and full stack delivery, to adoption, compliance, GTM and getting hired.
+### 📘 26 modules
+Role, building with LLM APIs, evals, MCP, coding agents, full stack delivery, running a pilot, adoption, security and legal, what to do when it goes wrong, and getting hired.
 
-[Browse the guide →](#the-guide)
+[Browse the course →](#the-course)
 
 </td>
 <td width="33%" valign="top">
 
-### 🧪 6 runnable labs
-Python labs on one support team scenario: structured output, an agent loop with guardrails, RAG with citations, an eval harness, an MCP server.
+### 🧪 10 runnable labs
+One support team story from first API call to a red team suite. 99 tests run without an API key, and every lab shows its expected output.
 
 [Open the labs →](labs/)
 
 </td>
 <td width="33%" valign="top">
 
-### 📄 8 templates
-Pilot plan, solution spec, discovery questions, use case scorecard, baseline capture, risk register, weekly update, handoff.
+### 📄 24 templates
+Stakeholder map, kickoff, pilot plan, solution spec, security one pager, exec readout, change request, handoff, an email pack and more.
 
 [Get the templates →](templates/)
 
@@ -67,30 +84,32 @@ Pilot plan, solution spec, discovery questions, use case scorecard, baseline cap
 <tr>
 <td width="33%" valign="top">
 
-### 🌍 10 real cases
-Klarna, Air Canada, Morgan Stanley, a 5,000 agent study, a $1 Tahoe, a deleted production DB. Sourced, with the lesson for FDEs.
-
-[Read the cases →](REAL-WORLD.md)
-
-</td>
-<td width="33%" valign="top">
-
-### 🧭 1 full worked pilot
-A complete engagement from vague ask to scale decision: scorecard, baseline, signed measures, what went wrong, results, ROI.
+### 🧭 A full worked pilot
+One engagement from a vague ask to a signed scale decision, with every template filled in and the ROI worked out with sensitivity.
 
 [Walk the case study →](case-study/)
 
 </td>
 <td width="33%" valign="top">
 
-### 🎯 Interview kit
-System design, customer role plays, behavioural and live build questions with what a strong answer covers. Plus a skills matrix.
+### 🌍 10 real cases
+Klarna, Air Canada, Morgan Stanley, McDonald's, a 5,000 agent study, a $1 Tahoe, a deleted production database. Sourced, with the lesson.
+
+[Read the cases →](REAL-WORLD.md)
+
+</td>
+<td width="33%" valign="top">
+
+### 🎯 Career kit
+Interview questions with full model answers, a take home with a solution outline, five graded portfolio projects, and routes for engineers outside the US.
 
 [Prep for interviews →](INTERVIEW.md)
 
 </td>
 </tr>
 </table>
+
+Every module has a time estimate, practice tasks, a self check with answers, real cases and a "you're done when" checklist.
 
 <br>
 
@@ -106,74 +125,72 @@ flowchart LR
     D -. "top complaint fixed same week" .-> C
 ```
 
-Your responsibilities at every step, a RACI, and the definition of done are in **[17 · Completing a project](guide/17-completing-a-project.md)**. If you read one page before your first engagement, read that.
+Your responsibilities at every step, who does what, and the definition of done are in **[17 · Completing a project](guide/17-completing-a-project.md)**. If you read one page before your first engagement, read that.
 
 <br>
 
-## The guide
+## The course
 
-| | Module | What you'll be able to do |
-|:-:|--------|---------------------------|
+Module numbers are names, not the reading order. Follow the tracks below or the [roadmap](ROADMAP.md).
+
+| | Module | You'll be able to |
+|:-:|--------|-------------------|
 | **Role** | | |
 | 00 | [What an FDE is](guide/00-what-is-an-fde.md) | Explain the role and how it differs from SWE, SE and consulting |
 | 01 | [Mindset](guide/01-mindset.md) | Work outcome first, narrow first, measure first |
-| 17 | [Completing a project ⭐](guide/17-completing-a-project.md) | Own a project end to end: phases, responsibilities, RACI, done |
+| 17 | [Completing a project ⭐](guide/17-completing-a-project.md) | Own a project end to end: six phases, responsibilities, definition of done |
+| 13 | [Customer skills](guide/13-customer-skills.md) | Run discovery, map a process, demo, write for execs |
+| 24 | [Inside your own company](guide/24-inside-your-own-company.md) | Work with account and product teams, write feedback that gets acted on |
 | **Build** | | |
 | 02 | [Engineering foundations](guide/02-engineering-foundations.md) | Be productive in any customer stack within a day |
 | 03 | [AI capabilities and limits](guide/03-ai-capabilities-and-limits.md) | Explain what models do well, where they fail, and what to do about it |
-| 04 | [Building with LLM APIs](guide/04-building-with-llm-apis.md) | Ship structured output, tools, agent loops, RAG, caching |
+| 04 | [Building with LLM APIs](guide/04-building-with-llm-apis.md) | Ship structured output, tools, agents, RAG, caching, batch, streaming |
 | 05 | [Platform decisions](guide/05-platform-decisions.md) | Choose entry point, features, model and context, with reasons |
 | 06 | [Coding agents in customer repos](guide/06-coding-agents-in-customer-repos.md) | Prototype fast and run long agent sessions safely |
 | 07 | [Connecting customer systems](guide/07-connecting-customer-systems.md) | Build MCP integrations and pass a security review |
 | 08 | [Packaging what works](guide/08-packaging-reuse.md) | Hand over skills, prompts and runbooks the customer can own |
-| 09 | [Evaluation](guide/09-evaluation.md) | Prove quality with a number and protect it on every change |
-| 18 | [Requirements and solution architecture](guide/18-requirements-and-solution-architecture.md) | Write requirements and specs, design the architecture, scope with ranges |
-| 19 | [Full stack delivery](guide/19-full-stack-delivery.md) | FastAPI, Postgres + pgvector, Next.js, tests, code review, CI/CD, deployment |
-| 20 | [Workflow automation](guide/20-workflow-automation.md) | Workflows vs agents, n8n and friends, human approval steps |
+| 09 | [Evaluation](guide/09-evaluation.md) | Prove quality with a number, calibrate a judge, gate releases |
+| 18 | [Requirements and solution architecture](guide/18-requirements-and-solution-architecture.md) | Write specs, design the architecture, estimate with ranges |
+| 19 | [Full stack delivery](guide/19-full-stack-delivery.md) | Ship an API, database, tests, CI/CD and a deployment |
+| 20 | [Workflow automation](guide/20-workflow-automation.md) | Choose workflow, agent or code, and build one with approvals |
 | **Deliver** | | |
-| 10 | [Delivery methodology](guide/10-delivery-methodology.md) | Qualify, design the pilot, capture a baseline, decide |
-| 11 | [Adoption and scale](guide/11-adoption-and-scale.md) | Get a first wave using it, then find the next workload |
-| 12 | [Production readiness](guide/12-production-readiness.md) | Reliability, observability, cost, latency, security |
-| 15 | [Engagement playbook](guide/15-engagement-playbook.md) | Run week 0 to handover, scope work, build an ROI model |
-| 16 | [Regulated industries](guide/16-regulated-industries.md) | Work with GDPR, HIPAA, EU AI Act, SOC 2 and model risk teams |
+| 10 | [Delivery methodology](guide/10-delivery-methodology.md) | Qualify a use case, design the pilot, capture a baseline, decide |
+| 15 | [Engagement playbook](guide/15-engagement-playbook.md) | Run week 0 to handover, build a business case and ROI model |
+| 11 | [Adoption and scale](guide/11-adoption-and-scale.md) | Map stakeholders, train a first wave, set up support, expand |
+| 12 | [Production readiness](guide/12-production-readiness.md) | Tracing, cost model, rate limits, guardrails, rollback |
+| 22 | [When it goes wrong](guide/22-when-it-goes-wrong.md) | Handle a failing pilot, deliver bad news, manage scope and escalation |
+| 23 | [Security, procurement and legal](guide/23-security-procurement-legal.md) | Get through questionnaires, contracts and data access |
+| 16 | [Regulated industries](guide/16-regulated-industries.md) | Work with GDPR, HIPAA, the EU AI Act, SOC 2 and model risk teams |
 | **Career** | | |
-| 13 | [Customer skills](guide/13-customer-skills.md) | Run discovery, write for execs, say "not yet" well |
-| 21 | [GTM engineering](guide/21-gtm-engineering.md) | The sister role: market, positioning, lead automation, pricing, launch, growth |
-| 14 | [Getting the job](guide/14-getting-the-job.md) | Build the portfolio and pass the interview loop |
-
-Every module ends with practice tasks, real world examples and a **"you're done when"** checklist.
+| 14 | [Getting the job](guide/14-getting-the-job.md) | Read job specs, fix your CV and portfolio, plan your first 90 days |
+| 25 | [Remote, international and freelance routes](guide/25-remote-and-freelance-routes.md) | Find FDE work from outside the US, starting with a local pilot |
+| 21 | [GTM engineering](guide/21-gtm-engineering.md) | Understand the sister role and build a growth workflow |
 
 <br>
 
-## Start here
-
-0. **New to coding?** Start with [prerequisites](PREREQUISITES.md) (free courses, about 4 months)
-1. **Rate yourself** with the [skills matrix](SKILLS-MATRIX.md) (10 minutes)
-2. **Read** [17 · Completing a project](guide/17-completing-a-project.md) and the [worked case study](case-study/)
-3. **Follow** the [12 week roadmap](ROADMAP.md), about 10 to 15 hours a week
-4. **Build** the [labs](labs/), then the [five portfolio projects](projects/)
-5. **Prep** with the [interview kit](INTERVIEW.md) and apply, leading with your case study
+## Run a lab in two minutes
 
 ```bash
 git clone https://github.com/arafatomer66/FDE.git && cd FDE/labs
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-ant auth login            # or: export ANTHROPIC_API_KEY=...
-python 03_agent_loop.py   # an agent that asks a human before issuing a refund
+python -m pytest -q        # 99 tests, no API key needed
+export ANTHROPIC_API_KEY=...   # or sign in with the ant CLI: ant auth login
+python 03_agent_loop.py    # an agent that asks a human before issuing a refund
 ```
 
 <br>
 
 ## What "ready" looks like
 
-By the end you can hand a customer a **pilot plan** with the baseline you'll measure against, success measures agreed **before** building, the slice you'll ship first, and how you'll bring on the first wave of users. Then you can build it, run it, prove it and hand it over.
+By the end you can hand a customer a **pilot plan** with the baseline you'll measure against, success measures agreed **before** building, the slice you'll ship first, and how you'll bring on the first wave of users. Then you can build it, run it, prove it, and hand it over.
 
-- [ ] Shipped an LLM app with tools, evals and a real user
-- [ ] Explained to a non technical VP why the model will sometimes be wrong, and what we do about it
-- [ ] Written a pilot plan with a baseline and signed success measures
-- [ ] Got productive in an unfamiliar repo in under a day
-- [ ] Connected a model to an internal system with proper auth
-- [ ] Turned a discovery call into a scoped use case
-- [ ] Built a portfolio that shows all of the above
+The full checklist lives in the [skills matrix](SKILLS-MATRIX.md). The short version:
+
+- Shipped an LLM app with tools, evals and a real user
+- Explained to a non technical VP why the model will sometimes be wrong, and what we do about it
+- Wrote a pilot plan with a baseline and signed success measures
+- Ran a pilot with real users and presented the results
+- Handed it over so someone else runs it without you
 
 <br>
 
@@ -181,28 +198,33 @@ By the end you can hand a customer a **pilot plan** with the baseline you'll mea
 
 ```
 FDE/
-├── guide/            22 modules, 00 to 21
-├── labs/             6 runnable Python labs + sample data
-├── templates/        pilot plan, solution spec, discovery, scorecard, baseline, risks, weekly update, handoff
-├── case-study/       one full fictional pilot, every document filled in
-├── projects/         5 portfolio projects
+├── guide/            26 modules, 00 to 25
+├── labs/             10 runnable Python labs, sample data, 99 offline tests
+├── templates/        24 fill in templates for every phase of an engagement
+├── case-study/       one full fictional pilot, with every template filled in
+├── projects/         5 portfolio projects with grading rubrics
 ├── REAL-WORLD.md     10 sourced real cases and their lessons
-├── INTERVIEW.md      question bank with answer outlines
+├── INTERVIEW.md      questions, full model answers, a take home
 ├── SKILLS-MATRIX.md  self assessment
-├── PREREQUISITES.md  for career switchers starting from zero
-├── ROADMAP.md        12 week plan
-├── RESOURCES.md      courses, docs, reading, all links checked
+├── ROADMAP.md        fast track and the 12 week plan
+├── PREREQUISITES.md  a 16 week path for people starting from zero
+├── RESOURCES.md      courses, docs and reading, links checked
 ├── GLOSSARY.md
+├── bn/               the whole course in Bangla
 └── site/             builds the website from these same files
 ```
 
 <br>
 
+## About
+
+Written and maintained by [Omer Arafat](https://github.com/arafatomer66), a software engineer in Dhaka. Real cases link to their sources, and anything fictional (the Harbor Freight Co. case study) is labelled as fictional. If something here is wrong or out of date, open an issue.
+
 ## Contributing
 
-Found a broken link, a better real case, or something that's changed? Open an issue or a PR. Real cases need a public source.
+Found a broken link, a better real case, a translation fix, or something that has changed? See [CONTRIBUTING.md](CONTRIBUTING.md). Real cases need a public source.
 
 <div align="center">
 <br>
-<sub>MIT licensed · built by <a href="https://github.com/arafatomer66">Omer Arafat</a> · read it as a website at <a href="https://arafatomer66.github.io/FDE/">arafatomer66.github.io/FDE</a></sub>
+<sub>MIT licensed · read it as a website at <a href="https://arafatomer66.github.io/FDE/">arafatomer66.github.io/FDE</a> · বাংলায় <a href="https://arafatomer66.github.io/FDE/bn/">arafatomer66.github.io/FDE/bn</a></sub>
 </div>

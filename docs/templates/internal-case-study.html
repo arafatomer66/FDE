@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internal case study: [Customer / use case] · FDE Field Guide</title>
+<meta name="description" content="One or two pages for your own company, written in your last week. The reader is the next FDE who gets a customer like this one. Tell them what you&#x27;d want to…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="Internal case study: [Customer / use case]">
+<meta property="og:description" content="One or two pages for your own company, written in your last week. The reader is the next FDE who gets a customer like this one. Tell them what you&#x27;d want to…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/templates/internal-case-study.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/templates/internal-case-study.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../bn/index.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
+<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
+<a class="nav-link" href="../prerequisites.html">Starting from zero</a>
+</div>
+<div class="nav-section"><div class="nav-title">Role</div>
+<a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
+<a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
+</div>
+<div class="nav-section"><div class="nav-title">Build</div>
+<a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
+<a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
+<a class="nav-link" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
+<a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
+<a class="nav-link" href="../guide/06-coding-agents-in-customer-repos.html">06 · Coding agents</a>
+<a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
+<a class="nav-link" href="../guide/08-packaging-reuse.html">08 · Packaging</a>
+<a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../guide/18-requirements-and-solution-architecture.html">18 · Requirements and architecture</a>
+<a class="nav-link" href="../guide/19-full-stack-delivery.html">19 · Full stack delivery</a>
+<a class="nav-link" href="../guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">Deliver</div>
+<a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
+<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
+<a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
+</div>
+<div class="nav-section"><div class="nav-title">Career</div>
+<a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
+<a class="nav-link" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../interview.html">Interview kit</a>
+</div>
+<div class="nav-section"><div class="nav-title">Practice</div>
+<a class="nav-link" href="../labs/index.html">Labs</a>
+<a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../case-study/documents.html">Case study documents</a>
+<a class="nav-link" href="../projects/index.html">Portfolio projects</a>
+<a class="nav-link" href="../real-world.html">Real world lessons</a>
+</div>
+<div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link active" aria-current="page" href="../templates/index.html">Templates</a>
+<a class="nav-link" href="../resources.html">Resources</a>
+<a class="nav-link" href="../glossary.html">Glossary</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article" tabindex="-1">
+      <div class="eyebrow">Reference</div>
+      <h1 id="internal-case-study-customer-use-case">Internal case study: [Customer / use case]<a class="anchor" href="#internal-case-study-customer-use-case" title="Permanent link">#</a></h1>
+<p>One or two pages for your own company, written in your last week. The reader is the next FDE who gets a customer like this one. Tell them what you'd want to have known on day one. This is not marketing: include what went wrong. If it will ever be shared outside, the customer has to approve it first. Filled in example: <a href="../case-study/documents.html#20-internal-case-study">case study documents</a>.</p>
+<p><strong>Author (FDE):</strong>  <strong>Date:</strong>  <strong>Customer (or anonymised):</strong>  <strong>Shareable outside the company?</strong> no / yes, approved by ___ on ___</p>
+<h2 id="1-in-one-paragraph">1. In one paragraph<a class="anchor" href="#1-in-one-paragraph" title="Permanent link">#</a></h2>
+<p>Who the customer is, what they asked for, what we built, what happened.</p>
+<h2 id="2-facts">2. Facts<a class="anchor" href="#2-facts" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Industry, size</td>
+<td></td>
+</tr>
+<tr>
+<td>Team and users</td>
+<td></td>
+</tr>
+<tr>
+<td>Use case</td>
+<td></td>
+</tr>
+<tr>
+<td>Length</td>
+<td></td>
+</tr>
+<tr>
+<td>Our team</td>
+<td></td>
+</tr>
+<tr>
+<td>Customer team (roles)</td>
+<td></td>
+</tr>
+<tr>
+<td>Products and features used</td>
+<td></td>
+</tr>
+<tr>
+<td>Systems integrated</td>
+<td></td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>Scaled / extended / stopped</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-the-ask-and-what-it-became">3. The ask, and what it became<a class="anchor" href="#3-the-ask-and-what-it-became" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>What they first asked for:</strong></li>
+<li><strong>What we actually did:</strong></li>
+<li><strong>How we got from one to the other:</strong></li>
+</ul>
+<h2 id="4-results">4. Results<a class="anchor" href="#4-results" title="Permanent link">#</a></h2>
+<p>Against the measures agreed before the build. Say how each was measured.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Baseline</th>
+<th>Target</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Business value:</strong> hours, capacity or cash, payback. State which.</p>
+<h2 id="5-what-we-built">5. What we built<a class="anchor" href="#5-what-we-built" title="Permanent link">#</a></h2>
+<p>Five lines and a diagram link. The four platform decisions and why.</p>
+<h2 id="6-timeline">6. Timeline<a class="anchor" href="#6-timeline" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Week</th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-what-worked">7. What worked<a class="anchor" href="#7-what-worked" title="Permanent link">#</a></h2>
+<p>Things I'd do again, with enough detail to copy.</p>
+<p>1.
+2.
+3.</p>
+<h2 id="8-what-went-wrong">8. What went wrong<a class="anchor" href="#8-what-went-wrong" title="Permanent link">#</a></h2>
+<p>What happened, what it cost, how we found out, what we changed.</p>
+<p>1.
+2.</p>
+<h2 id="9-what-id-do-differently">9. What I'd do differently<a class="anchor" href="#9-what-id-do-differently" title="Permanent link">#</a></h2>
+<p>1.
+2.</p>
+<h2 id="10-reusable-bits">10. Reusable bits<a class="anchor" href="#10-reusable-bits" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>What it is</th>
+<th>Where it lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompts</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Eval set structure</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Integration code</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Documents (plan, one pager, training)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Strip anything customer specific or confidential before you share an asset.</p>
+<h2 id="11-if-you-get-a-customer-like-this">11. If you get a customer like this<a class="anchor" href="#11-if-you-get-a-customer-like-this" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Ask this in the first week:</strong></li>
+<li><strong>Watch out for:</strong></li>
+<li><strong>Their security review took:</strong> and what it needed</li>
+<li><strong>The moment adoption turned:</strong></li>
+</ul>
+<h2 id="12-whats-next-for-this-account">12. What's next for this account<a class="anchor" href="#12-whats-next-for-this-account" title="Permanent link">#</a></h2>
+<p>Phase 2 list, expansion, who owns the relationship now.</p>
+<h2 id="13-people-to-talk-to">13. People to talk to<a class="anchor" href="#13-people-to-talk-to" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Role</th>
+<th>Ask them about</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+      <nav class="prev-next"><a class="pn prev" href="../templates/index.html"><small>Previous</small><span>Templates</span></a><span></span></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/templates/internal-case-study.md">Edit this page on GitHub</a>
+        <span>MIT · FDE Field Guide</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <div class="toc">
+<ul>
+<li><a href="#1-in-one-paragraph">1. In one paragraph</a></li>
+<li><a href="#2-facts">2. Facts</a></li>
+<li><a href="#3-the-ask-and-what-it-became">3. The ask, and what it became</a></li>
+<li><a href="#4-results">4. Results</a></li>
+<li><a href="#5-what-we-built">5. What we built</a></li>
+<li><a href="#6-timeline">6. Timeline</a></li>
+<li><a href="#7-what-worked">7. What worked</a></li>
+<li><a href="#8-what-went-wrong">8. What went wrong</a></li>
+<li><a href="#9-what-id-do-differently">9. What I'd do differently</a></li>
+<li><a href="#10-reusable-bits">10. Reusable bits</a></li>
+<li><a href="#11-if-you-get-a-customer-like-this">11. If you get a customer like this</a></li>
+<li><a href="#12-whats-next-for-this-account">12. What's next for this account</a></li>
+<li><a href="#13-people-to-talk-to">13. People to talk to</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

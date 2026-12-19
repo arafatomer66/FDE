@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>04. Building with LLM APIs · FDE Field Guide</title>
-<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<meta name="description" content="This is the core technical module. Do all the exercises with real code. The examples point at the Claude API since it&#x27;s the one I use most, but every…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="04. Building with LLM APIs">
+<meta property="og:description" content="This is the core technical module. Do all the exercises with real code. The examples point at the Claude API since it&#x27;s the one I use most, but every…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/guide/04-building-with-llm-apis.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/guide/04-building-with-llm-apis.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/guide/04-building-with-llm-apis.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/guide/04-building-with-llm-apis.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/guide/04-building-with-llm-apis.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,24 +26,25 @@
 <script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
-    <a class="lang-btn" href="../bn/guide/04-building-with-llm-apis.html">বাংলা</a>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../bn/guide/04-building-with-llm-apis.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </div>
 </header>
+<div class="backdrop" id="backdrop"></div>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <nav><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../guide/17-completing-a-project.html">Completing a project</a>
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
 <a class="nav-link" href="../roadmap.html">12 week roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
@@ -40,11 +52,14 @@
 <div class="nav-section"><div class="nav-title">Role</div>
 <a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
 <a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
-<a class="nav-link active" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
+<a class="nav-link active" aria-current="page" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
 <a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
 <a class="nav-link" href="../guide/06-coding-agents-in-customer-repos.html">06 · Coding agents</a>
 <a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
@@ -56,46 +71,42 @@
 </div>
 <div class="nav-section"><div class="nav-title">Deliver</div>
 <a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
-<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
-<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
-<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
 <a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
 <a class="nav-link" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../interview.html">Interview kit</a>
 </div>
 <div class="nav-section"><div class="nav-title">Practice</div>
 <a class="nav-link" href="../labs/index.html">Labs</a>
 <a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../case-study/documents.html">Case study documents</a>
 <a class="nav-link" href="../projects/index.html">Portfolio projects</a>
 <a class="nav-link" href="../real-world.html">Real world lessons</a>
 </div>
-<div class="nav-section"><div class="nav-title">Templates</div>
-<a class="nav-link" href="../templates/index.html">All templates</a>
-<a class="nav-link" href="../templates/pilot-plan.html">Pilot plan</a>
-<a class="nav-link" href="../templates/discovery-questions.html">Discovery questions</a>
-<a class="nav-link" href="../templates/use-case-scorecard.html">Use case scorecard</a>
-<a class="nav-link" href="../templates/baseline-capture.html">Baseline capture</a>
-<a class="nav-link" href="../templates/risk-register.html">Risk register</a>
-<a class="nav-link" href="../templates/weekly-status.html">Weekly update</a>
-<a class="nav-link" href="../templates/solution-spec.html">Solution spec</a>
-<a class="nav-link" href="../templates/handoff.html">Handoff</a>
-</div>
 <div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="../templates/index.html">Templates</a>
 <a class="nav-link" href="../resources.html">Resources</a>
 <a class="nav-link" href="../glossary.html">Glossary</a>
 </div></nav>
   </aside>
   <main class="main">
-    <article class="prose" id="article">
+    <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Build</div>
       <h1 id="04-building-with-llm-apis">04. Building with LLM APIs<a class="anchor" href="#04-building-with-llm-apis" title="Permanent link">#</a></h1>
+<blockquote>
+<p><strong>Time:</strong> about 20 hours (reading 4, labs and practice 16) · <strong>Before this:</strong> modules 02, 03 · <strong>You'll be able to:</strong> build, cost and debug a tool using LLM feature end to end against a real API</p>
+</blockquote>
 <p>This is the core technical module. Do all the exercises with real code. The examples point at the Claude API since it's the one I use most, but every concept maps directly to other providers.</p>
-<blockquote class="note">
+<p>API details change fast. Everything below was checked against the Claude platform docs in December 2026. When something here disagrees with the docs, the docs win.</p>
+<blockquote>
 <p><strong>Hands on:</strong> every section here has a runnable lab in <a href="../labs/index.html"><code>labs/</code></a>. Do them as you read.</p>
 </blockquote>
 <h2 id="1-the-first-api-call">1. The first API call<a class="anchor" href="#1-the-first-api-call" title="Permanent link">#</a></h2>
@@ -116,19 +127,62 @@
 <p>Things to get right early:</p>
 <ul>
 <li>Keep API keys in env vars or a secrets manager, never in code</li>
-<li>Handle rate limits and overload errors with retries and backoff</li>
+<li>Always read <code>stop_reason</code> before you trust the content. <code>max_tokens</code> means the output was cut off. <code>refusal</code> means the model declined. <code>tool_use</code> means it wants you to run a tool</li>
 <li>Log token usage per request from day one. You'll need it for cost later</li>
-<li>Stream responses for anything a user waits on</li>
+<li>Stream responses for anything a user waits on (section 8)</li>
 </ul>
+<h3 id="retries-and-timeouts-dont-write-your-own-loop">Retries and timeouts: don't write your own loop<a class="anchor" href="#retries-and-timeouts-dont-write-your-own-loop" title="Permanent link">#</a></h3>
+<p>The official SDKs already retry the errors that are worth retrying (rate limits, overload, connection problems) with backoff. The default is 2 retries and a 10 minute timeout. Your job is to pick the numbers, not to write the loop:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">client</span> <span class="o">=</span> <span class="n">anthropic</span><span class="o">.</span><span class="n">Anthropic</span><span class="p">(</span><span class="n">max_retries</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">30.0</span><span class="p">)</span>  <span class="c1"># timeout in seconds in Python</span>
+
+<span class="c1"># or for one call only</span>
+<span class="n">client</span><span class="o">.</span><span class="n">with_options</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">max_retries</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Two things people miss. A timeout is retried too, so worst case wall clock is roughly <code>timeout × (max_retries + 1)</code>. And the TypeScript SDK takes the timeout in milliseconds, so <code>30</code> there means 30 ms.</p>
+<p>Catch typed errors (<code>anthropic.RateLimitError</code>, <code>anthropic.APIStatusError</code>, <code>anthropic.APIConnectionError</code>), not strings in error messages. What to do when retries run out (queue it, fall back, hand to a human) is module 12.</p>
 <h2 id="2-prompting-that-holds-up">2. Prompting that holds up<a class="anchor" href="#2-prompting-that-holds-up" title="Permanent link">#</a></h2>
 <ul>
 <li>Put role, task, context, constraints and output format in the prompt, clearly separated</li>
 <li>Use tags or clear sections to separate instructions from data</li>
 <li>Give examples (few shot) for anything format sensitive</li>
-<li>Ask it to think before answering on hard tasks</li>
+<li>Say why a rule exists. Models follow a rule better when they know its purpose</li>
 <li>Prefer telling it what to do over what not to do</li>
 <li>Version prompts like code. Every change gets tested against the eval set (module 09)</li>
 </ul>
+<h3 id="before-and-after">Before and after<a class="anchor" href="#before-and-after" title="Permanent link">#</a></h3>
+<p>Here's a prompt I'd expect from a first draft at Harbor Freight Co. (the example customer used across this course), for drafting replies to "where is my order" tickets.</p>
+<p>Before:</p>
+<div class="codehilite"><pre><span></span><code>You are a helpful support agent. Answer the customer's question about their order. Be nice and don't make things up.
+</code></pre></div>
+
+<p>After:</p>
+<div class="codehilite"><pre><span></span><code>You draft replies for Harbor Freight Co. support agents. A human agent reads and
+edits every draft before it is sent, so write for them to approve quickly.
+
+&lt;task&gt;
+Draft a reply to the ticket below. Use only the order record and the policy
+excerpts provided. If they don't contain what you need, don't guess: set
+needs_human to true and say what is missing.
+&lt;/task&gt;
+
+&lt;rules&gt;
+- Never promise a delivery date that is not in the order record. A wrong date
+  creates a second ticket and a refund claim.
+- Refunds, credits and reshipments are decided by the agent. You may explain the
+  policy and cite it. You may not say one has been approved.
+- Plain, warm, short. No more than 120 words. No apology unless we were late.
+&lt;/rules&gt;
+
+&lt;order_record&gt;{order_json}&lt;/order_record&gt;
+&lt;policy_excerpts&gt;{policy_chunks}&lt;/policy_excerpts&gt;
+&lt;ticket&gt;{ticket_text}&lt;/ticket&gt;
+
+Return: reply_draft, cited_policy_ids, needs_human, reason.
+</code></pre></div>
+
+<p>What changed: who reads the output, what sources are allowed, what to do when the sources fall short, the two rules that cost money with the reason for each, a length limit, and a fixed output shape. Ticket text sits inside its own tag so it's treated as data.</p>
+<p>Note the order: stable parts first (instructions, policies), per ticket parts last. That's also what makes caching work (section 7).</p>
 <h2 id="3-structured-output">3. Structured output<a class="anchor" href="#3-structured-output" title="Permanent link">#</a></h2>
 <p>Most business workflows need JSON, not prose. Use the provider's structured output or tool schema features so you get valid, typed output, then validate it anyway (Pydantic, Zod).</p>
 <div class="codehilite"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Triage</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
@@ -142,15 +196,38 @@
 </code></pre></div>
 
 <p>Lab: <a href="https://github.com/arafatomer66/FDE/blob/main/labs/02_structured_output.py"><code>02_structured_output.py</code></a></p>
+<p>A valid schema only tells you the shape is right. <code>category: "billing"</code> can still be the wrong label. That's what evals are for.</p>
 <h2 id="4-tool-use">4. Tool use<a class="anchor" href="#4-tool-use" title="Permanent link">#</a></h2>
 <p>Tools are how the model acts: query a DB, call an API, search docs, create a ticket.</p>
 <ul>
 <li>Define each tool with a clear name, description and JSON schema for its inputs</li>
-<li>Descriptions matter a lot. Write them like docs for a new hire</li>
 <li>Your code runs the tool, the model only asks for it</li>
-<li>Return useful errors to the model so it can recover</li>
+<li>Return useful errors to the model so it can recover ("order not found, IDs are 5 digits")</li>
 <li>Keep the tool set small and focused. Twenty vague tools is worse than five sharp ones</li>
+<li>If the model asks for several tools in one turn, run them and send all the results back in one message</li>
 </ul>
+<h3 id="a-bad-and-a-good-tool-description">A bad and a good tool description<a class="anchor" href="#a-bad-and-a-good-tool-description" title="Permanent link">#</a></h3>
+<p>The description is the only documentation the model gets. Write it like docs for a new hire.</p>
+<p>Bad:</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"get_order"</span><span class="p">,</span><span class="w"> </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Gets order"</span><span class="p">,</span><span class="w"> </span><span class="nt">"input_schema"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span><span class="w"> </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">}}}}</span>
+</code></pre></div>
+
+<p>Good:</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"get_order_status"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Look up one Harbor Freight order by its order number and return status, carrier, tracking number, promised delivery date and the last 5 tracking events. Use this whenever a ticket asks where an order is, or before saying anything about a delivery date. Read only. Returns an error if the order number does not exist; in that case ask the customer to confirm the number, do not guess another one."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"input_schema"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"order_number"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w"> </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5 digit order number, for example 88213. Not the invoice number."</span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"required"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"order_number"</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"additionalProperties"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The good one says what comes back, when to use it, that it's safe, what the input looks like, and what to do on failure. Most "the agent picked the wrong tool" bugs I've seen were description bugs.</p>
 <h2 id="5-the-agent-loop">5. The agent loop<a class="anchor" href="#5-the-agent-loop" title="Permanent link">#</a></h2>
 <p>An agent is just: model asks for a tool, you run it, you send the result back, repeat until the model says it's done.</p>
 <div class="codehilite"><pre><span></span><code>messages = [user_task]
@@ -163,17 +240,222 @@ loop:
         return response
 </code></pre></div>
 
-<p>Add: a max step limit, a cost budget, logging of every step, and approval gates for risky tools. Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/03_agent_loop.py"><code>03_agent_loop.py</code></a> has all four, including a refund tool that waits for a human yes. Most SDKs now ship a tool runner that handles this loop for you. Build it by hand once so you understand it, then use the runner.</p>
-<h2 id="6-extended-thinking-reasoning">6. Extended thinking / reasoning<a class="anchor" href="#6-extended-thinking-reasoning" title="Permanent link">#</a></h2>
-<p>Many models can spend tokens reasoning before they answer. Turn it on for hard multi step problems (analysis, planning, tricky code). Leave it off for simple classification where latency and cost matter.</p>
-<h2 id="7-context-management">7. Context management<a class="anchor" href="#7-context-management" title="Permanent link">#</a></h2>
+<p>Add: a max step limit, a cost budget, logging of every step, and approval gates for risky tools. Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/03_agent_loop.py"><code>03_agent_loop.py</code></a> has all four, including a refund tool that waits for a human yes.</p>
+<p>Build it by hand once so you understand it, then use a runner. In the Python SDK that's the <code>@beta_tool</code> decorator plus <code>client.beta.messages.tool_runner(...)</code> (still marked beta). Keep the hand written loop when you need approval steps or custom logging in the middle of it.</p>
+<h2 id="6-thinking-and-effort">6. Thinking and effort<a class="anchor" href="#6-thinking-and-effort" title="Permanent link">#</a></h2>
+<p>Older guides (and older versions of this one) say "turn extended thinking on for hard tasks and off for easy ones, and set a token budget". On current Claude models that's out of date:</p>
 <ul>
-<li>The context window is your working memory budget. Spend it on what the model needs for this step</li>
-<li>Summarise or drop old turns in long conversations</li>
-<li>Use prompt caching for big stable prefixes (system prompt, long docs). It cuts cost and latency a lot</li>
-<li>For long running agents, keep state outside the model (files, DB) and load what's needed</li>
+<li>Thinking is <strong>adaptive</strong>. The model decides when and how much to reason</li>
+<li>On Claude Opus 5.5 you can't switch it off, and a fixed <code>budget_tokens</code> is rejected with a 400 error</li>
+<li>The dial you control is <strong>effort</strong>: <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code> or <code>max</code></li>
+<li>Defaults differ by model. Opus 5.5 and Haiku 5.5 default to <code>medium</code>, Sonnet 5.5 to <code>high</code>. Set it explicitly so a model swap doesn't quietly change behaviour</li>
+<li>How thinking is turned off (where that's allowed at all) also differs by model. Check the docs for the one you use</li>
 </ul>
-<h2 id="8-retrieval-rag">8. Retrieval (RAG)<a class="anchor" href="#8-retrieval-rag" title="Permanent link">#</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"claude-opus-5-5"</span><span class="p">,</span>
+    <span class="n">max_tokens</span><span class="o">=</span><span class="mi">16000</span><span class="p">,</span>
+    <span class="n">output_config</span><span class="o">=</span><span class="p">{</span><span class="s2">"effort"</span><span class="p">:</span> <span class="s2">"low"</span><span class="p">},</span>   <span class="c1"># low | medium | high | xhigh | max</span>
+    <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">ticket</span><span class="p">}],</span>
+<span class="p">)</span>
+</code></pre></div>
+
+<p>How I pick:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Start at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classification, routing, short extraction, chat</td>
+<td><code>low</code></td>
+</tr>
+<tr>
+<td>Drafting replies, summaries, most tool using workflows</td>
+<td><code>medium</code></td>
+</tr>
+<tr>
+<td>Multi step analysis, tricky code, long agent runs</td>
+<td><code>high</code>, try <code>xhigh</code> and keep it only if the eval improves</td>
+</tr>
+<tr>
+<td>"Correctness matters more than cost or time"</td>
+<td><code>max</code>, rarely</td>
+</tr>
+</tbody>
+</table></div>
+<p>Effort changes how many tokens the model spends, including reasoning tokens you pay for as output. So it's a cost and latency dial too. Sweep it on your eval set like you'd sweep models (module 05).</p>
+<p>One more thing: by default the reasoning text isn't returned, so a streaming UI can look frozen while the model thinks. Ask for <code>thinking={"type": "adaptive", "display": "summarized"}</code> if you want to show progress.</p>
+<h2 id="7-prompt-caching">7. Prompt caching<a class="anchor" href="#7-prompt-caching" title="Permanent link">#</a></h2>
+<p>If every request starts with the same long prefix (instructions, policies, tool definitions), you can cache it. Cached tokens are read back at a small fraction of the normal input price and they're faster.</p>
+<p>How it works:</p>
+<ul>
+<li>Caching is a <strong>prefix match</strong>. The request is rendered in the order <code>tools</code>, then <code>system</code>, then <code>messages</code>. Change one byte anywhere and everything after that point is a miss</li>
+<li>You mark the end of the stable part with <code>cache_control</code>. Stable content goes first, anything per request goes after the marker</li>
+<li>Default lifetime is 5 minutes, refreshed every time it's read. A 1 hour option exists and costs more to write</li>
+<li>There's a minimum prefix size that depends on the model. Below it nothing is cached and you get no error</li>
+<li>Writing to the cache costs more than normal input (1.25 times for the 5 minute cache). Reading costs a fraction of it. So caching pays when the same prefix is read at least a couple of times before it expires</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"claude-opus-5-5"</span><span class="p">,</span>
+    <span class="n">max_tokens</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span>
+    <span class="n">system</span><span class="o">=</span><span class="p">[{</span>
+        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"text"</span><span class="p">,</span>
+        <span class="s2">"text"</span><span class="p">:</span> <span class="n">INSTRUCTIONS_AND_POLICIES</span><span class="p">,</span>          <span class="c1"># big, identical on every request</span>
+        <span class="s2">"cache_control"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"ephemeral"</span><span class="p">},</span>     <span class="c1"># cache everything up to here</span>
+    <span class="p">}],</span>
+    <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">ticket_text</span><span class="p">}],</span>  <span class="c1"># changes every request</span>
+<span class="p">)</span>
+<span class="n">u</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">usage</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"written:"</span><span class="p">,</span> <span class="n">u</span><span class="o">.</span><span class="n">cache_creation_input_tokens</span><span class="p">,</span>
+      <span class="s2">"read:"</span><span class="p">,</span> <span class="n">u</span><span class="o">.</span><span class="n">cache_read_input_tokens</span><span class="p">,</span>
+      <span class="s2">"uncached:"</span><span class="p">,</span> <span class="n">u</span><span class="o">.</span><span class="n">input_tokens</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Run it twice. The first call should show tokens written, the second should show tokens read. Total input is the sum of the three numbers, because <code>input_tokens</code> only counts the part after the cache marker.</p>
+<p>If <code>cache_read_input_tokens</code> stays at zero, something in your prefix changes on every request. The usual suspects:</p>
+<ul>
+<li>A timestamp or request ID in the system prompt</li>
+<li>The user's name or ID interpolated near the top</li>
+<li>JSON built from an unordered dict or set</li>
+<li>A tool list that differs per user, or in a different order each time</li>
+<li>Prefix shorter than the model's minimum</li>
+</ul>
+<p>Check the cache numbers after every prompt change. A broken cache doesn't fail, it just bills more.</p>
+<p>Lab: <a href="https://github.com/arafatomer66/FDE/blob/main/labs/07_caching_batch_streaming.py"><code>07_caching_batch_streaming.py</code></a></p>
+<h2 id="8-streaming">8. Streaming<a class="anchor" href="#8-streaming" title="Permanent link">#</a></h2>
+<p>Stream anything a person waits on, and anything with a large <code>max_tokens</code> (long non streaming requests can hit HTTP timeouts).</p>
+<div class="codehilite"><pre><span></span><code><span class="k">with</span> <span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"claude-opus-5-5"</span><span class="p">,</span>
+    <span class="n">max_tokens</span><span class="o">=</span><span class="mi">4000</span><span class="p">,</span>
+    <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">ticket_text</span><span class="p">}],</span>
+<span class="p">)</span> <span class="k">as</span> <span class="n">stream</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">stream</span><span class="o">.</span><span class="n">text_stream</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">final</span> <span class="o">=</span> <span class="n">stream</span><span class="o">.</span><span class="n">get_final_message</span><span class="p">()</span>   <span class="c1"># full message with usage and stop_reason</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">final</span><span class="o">.</span><span class="n">stop_reason</span><span class="p">,</span> <span class="n">final</span><span class="o">.</span><span class="n">usage</span><span class="o">.</span><span class="n">output_tokens</span><span class="p">)</span>
+</code></pre></div>
+
+<p>If you stream into a UI and then validate the output (schema, policy check), decide what the user sees when validation fails after they've already read half the text. For Harbor Freight drafts I stream into the agent's draft box, never straight to the customer.</p>
+<h2 id="9-batch">9. Batch<a class="anchor" href="#9-batch" title="Permanent link">#</a></h2>
+<p>For work nobody is waiting on (tagging last quarter's tickets, nightly quality scoring, backfills), use the Message Batches API. It runs asynchronously at half the normal token price.</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">anthropic.types.message_create_params</span><span class="w"> </span><span class="kn">import</span> <span class="n">MessageCreateParamsNonStreaming</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">anthropic.types.messages.batch_create_params</span><span class="w"> </span><span class="kn">import</span> <span class="n">Request</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">batches</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">requests</span><span class="o">=</span><span class="p">[</span>
+    <span class="n">Request</span><span class="p">(</span><span class="n">custom_id</span><span class="o">=</span><span class="n">t</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span>     <span class="c1"># your own ID, this is how you match results back</span>
+            <span class="n">params</span><span class="o">=</span><span class="n">MessageCreateParamsNonStreaming</span><span class="p">(</span>
+                <span class="n">model</span><span class="o">=</span><span class="s2">"claude-haiku-5-5"</span><span class="p">,</span> <span class="n">max_tokens</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span>
+                <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">t</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]}]))</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tickets</span>
+<span class="p">])</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="k">while</span> <span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">batches</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span><span class="n">batch</span><span class="o">.</span><span class="n">id</span><span class="p">)</span><span class="o">.</span><span class="n">processing_status</span> <span class="o">!=</span> <span class="s2">"ended"</span><span class="p">:</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">batches</span><span class="o">.</span><span class="n">results</span><span class="p">(</span><span class="n">batch</span><span class="o">.</span><span class="n">id</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"succeeded"</span><span class="p">:</span>
+        <span class="n">save</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">custom_id</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>                           <span class="c1"># errored, canceled or expired</span>
+        <span class="n">requeue</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">custom_id</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">type</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Three rules:</p>
+<ul>
+<li>Results come back in <strong>any order</strong>. Always match on <code>custom_id</code>, never on position</li>
+<li>Each request succeeds or fails on its own. Handle <code>errored</code>, <code>canceled</code> and <code>expired</code></li>
+<li>Most batches finish within an hour, the limit is 24 hours. Don't put anything on it that a person is waiting for</li>
+</ul>
+<p>Batches aren't offered on every platform (not through Microsoft Foundry, for one). Check before you promise the saving (module 05).</p>
+<h2 id="10-context-engineering">10. Context engineering<a class="anchor" href="#10-context-engineering" title="Permanent link">#</a></h2>
+<p>The context window is the model's working memory for this one request. The skill is deciding what goes in it.</p>
+<ul>
+<li><strong>Put in only what this step needs.</strong> Ten relevant policy paragraphs beat the whole handbook</li>
+<li><strong>Order it:</strong> stable instructions and reference first, the specific task and data last</li>
+<li><strong>Label it:</strong> wrap each source in a tag with its ID so the model can cite it and you can trace it</li>
+<li><strong>Fetch late:</strong> give the agent a tool to look things up instead of preloading everything it might need</li>
+<li><strong>Keep tool results small:</strong> return the 5 fields the model needs, not the 200 line API response</li>
+</ul>
+<p>A quick test: read the full rendered prompt yourself. If you can't find the answer in it within a minute, the model is working harder than it should.</p>
+<h2 id="11-memory-and-compaction-for-long-running-agents">11. Memory and compaction for long running agents<a class="anchor" href="#11-memory-and-compaction-for-long-running-agents" title="Permanent link">#</a></h2>
+<p>A long conversation or agent run eventually fills the window. Three tools for that, from lightest to heaviest:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>What it does</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context editing</strong></td>
+<td>Drops old tool results (and old thinking) from the history</td>
+<td>Lots of bulky tool output that's no longer needed</td>
+</tr>
+<tr>
+<td><strong>Compaction</strong></td>
+<td>Replaces earlier turns with a summary</td>
+<td>The conversation itself is getting too long</td>
+</tr>
+<tr>
+<td><strong>Memory</strong></td>
+<td>The agent writes notes to storage outside the window and reads them back later</td>
+<td>Work spans sessions, or facts must survive a summary</td>
+</tr>
+</tbody>
+</table></div>
+<p>On the Claude API, compaction and context editing can run server side (both are beta features as I write this, so check the docs and your platform). If you use server side compaction, append the whole <code>response.content</code> to your history each turn, not just the text, because the summary block has to be sent back. There's also a memory tool where the model reads and writes a notes directory and you provide the storage.</p>
+<p>You can do all three yourself with plain code too. The design rule is the same either way: <strong>state that matters lives outside the model</strong> (ticket status in the DB, a task list in a file, decisions in a notes store). A summary is lossy. Don't let the only copy of "customer already got one refund" be inside a compacted conversation.</p>
+<h2 id="12-one-agent-or-several">12. One agent or several<a class="anchor" href="#12-one-agent-or-several" title="Permanent link">#</a></h2>
+<p>Subagents are separate model runs with their own context windows. A lead agent hands each one a task and gets a short result back.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>One agent</th>
+<th>Lead plus subagents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Good for</td>
+<td>Tasks where every step depends on the last</td>
+<td>Independent, reading heavy pieces (search 6 sources, review 40 files)</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>One window, can fill up</td>
+<td>Each subagent reads a lot, returns a little</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Lower</td>
+<td>Higher. Every subagent pays for its own context</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Sequential</td>
+<td>Parallel</td>
+</tr>
+<tr>
+<td>Debugging</td>
+<td>One transcript</td>
+<td>Several, plus the handoffs</td>
+</tr>
+<tr>
+<td>Main risk</td>
+<td>Runs out of room</td>
+<td>Subagent only knows what the brief told it, and its mistakes come back sounding confident</td>
+</tr>
+</tbody>
+</table></div>
+<p>My default is one agent with good tools. I add subagents when I can name the independent pieces and a cheaper model can do them. If you do split, write the brief like you would for a contractor: goal, what's already known, what to return.</p>
+<h2 id="13-retrieval-rag">13. Retrieval (RAG)<a class="anchor" href="#13-retrieval-rag" title="Permanent link">#</a></h2>
 <p>When the answer lives in the customer's documents:</p>
 <ol>
 <li>Ingest: pull docs, clean, chunk (by section, not blindly by characters)</li>
@@ -182,34 +464,66 @@ loop:
 <li>Generate: answer with the chunks in context, require citations</li>
 <li>Evaluate: did it retrieve the right chunk? Did it answer from it?</li>
 </ol>
-<p>Common failure: the retrieval is bad, and people blame the model. Always evaluate retrieval separately. Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/04_rag_citations.py"><code>04_rag_citations.py</code></a> keeps the two steps apart and prints every citation.</p>
-<h2 id="9-skills-mcp-and-managed-agents">9. Skills, MCP and managed agents<a class="anchor" href="#9-skills-mcp-and-managed-agents" title="Permanent link">#</a></h2>
+<p>Common failure: the retrieval is bad, and people blame the model. Always evaluate retrieval separately. Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/04_rag_citations.py"><code>04_rag_citations.py</code></a> keeps the two steps apart and prints every citation. Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py"><code>08_retrieval_eval_and_judge.py</code></a> measures retrieval on its own (module 09 explains the metrics).</p>
+<p>And before you build any of it: if the documents fit comfortably in the context window and rarely change, just put them in the prompt with caching. No index to maintain.</p>
+<h2 id="14-skills-mcp-managed-agents-and-computer-use">14. Skills, MCP, managed agents and computer use<a class="anchor" href="#14-skills-mcp-managed-agents-and-computer-use" title="Permanent link">#</a></h2>
 <ul>
-<li><strong>MCP (Model Context Protocol):</strong> an open standard for connecting models to tools and data. Build one MCP server for a system and any MCP client can use it. Covered in module 07</li>
+<li><strong>MCP (Model Context Protocol):</strong> an open standard for connecting models to tools and data. Build one MCP server for a system and any MCP client can use it. Covered in module 07, with labs <a href="https://github.com/arafatomer66/FDE/blob/main/labs/06_mcp_server.py"><code>06_mcp_server.py</code></a> and <a href="https://github.com/arafatomer66/FDE/blob/main/labs/10_remote_mcp_auth.py"><code>10_remote_mcp_auth.py</code></a></li>
 <li><strong>Skills:</strong> packaged instructions plus scripts plus resources that a model loads when relevant. Good for packaging repeatable workflows. Covered in module 08</li>
-<li><strong>Managed / hosted agents:</strong> the provider runs the agent loop and sandbox for you. Less code to own, less control. Good for pilots where speed matters</li>
+<li><strong>Managed / hosted agents:</strong> the provider runs the agent loop and a sandbox for you. With Claude Managed Agents (beta as I write this) you store a versioned agent config, start a session per task, and read a stream of events. Less code to own. In exchange: less control over the loop, the session history is stored by the provider until you delete it (which matters for data retention agreements, see module 12), and it isn't on every cloud. Good for pilots where speed matters and the data rules allow it</li>
+<li><strong>Computer use:</strong> the model looks at screenshots and drives a mouse and keyboard. It's the option for systems with no API (an old desktop app, a vendor portal). It's slower, costs more per task and breaks more easily than an API call, so use it last. Run it in a sandbox with a low privilege account, and treat everything on screen as untrusted content</li>
 </ul>
-<p>Eval harness: <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py"><code>05_eval_harness.py</code></a>. MCP server: <a href="https://github.com/arafatomer66/FDE/blob/main/labs/06_mcp_server.py"><code>06_mcp_server.py</code></a>.</p>
-<h2 id="10-cost-and-latency-basics">10. Cost and latency basics<a class="anchor" href="#10-cost-and-latency-basics" title="Permanent link">#</a></h2>
+<p>Eval harness: <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py"><code>05_eval_harness.py</code></a>. Red team cases for your tools and prompts: <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py"><code>09_red_team.py</code></a>.</p>
+<h2 id="15-cost-and-latency-basics">15. Cost and latency basics<a class="anchor" href="#15-cost-and-latency-basics" title="Permanent link">#</a></h2>
 <ul>
-<li>Pick the smallest model that passes your evals (module 05)</li>
-<li>Cache aggressively</li>
-<li>Batch non urgent jobs (batch APIs are usually much cheaper)</li>
+<li>Pick the smallest model and lowest effort that pass your evals (module 05)</li>
+<li>Cache the stable prefix, and check it's being read</li>
+<li>Batch anything nobody is waiting for</li>
 <li>Cut prompt size: remove what doesn't change outputs</li>
 <li>Track cost per task, not cost per token. That's the number the customer cares about</li>
 </ul>
-<h2 id="practice-build-all-of-these">Practice (build all of these)<a class="anchor" href="#practice-build-all-of-these" title="Permanent link">#</a></h2>
+<p>Module 12 has a full worked cost model.</p>
+<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<p>Build all of these. Each has a deliverable you can show.</p>
 <ol>
-<li>A CLI that answers questions about a folder of PDFs with citations (RAG)</li>
-<li>An agent with three tools (search, read file, write file) that does a small research task end to end</li>
-<li>A ticket classifier that returns strict JSON, validated, with 95%+ accuracy on 100 labelled examples</li>
-<li>The same classifier with prompt caching and batch processing. Measure the cost difference</li>
+<li>A CLI that answers questions about a folder of PDFs with citations. Deliverable: the tool plus 10 questions with the cited passage for each</li>
+<li>An agent with three tools (search, read file, write file) that does a small research task end to end. Deliverable: the transcript with step count and total cost printed at the end</li>
+<li>A ticket classifier that returns strict JSON, validated, with 95%+ accuracy on 100 labelled examples. Deliverable: the eval output</li>
+<li>The same classifier with a cached prefix, then as a batch job. Deliverable: a three row table (plain, cached, batch) of cost per 1,000 tickets from real <code>usage</code> numbers</li>
+<li>Rewrite one tool description from project 2 the way section 4 shows. Deliverable: before and after, plus whether the agent's tool choice changed on 10 test tasks</li>
+<li>Run project 3 at <code>low</code>, <code>medium</code> and <code>high</code> effort. Deliverable: accuracy, p50 latency and cost per ticket for each</li>
 </ol>
+<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<ol>
+<li>Your cached prompt shows <code>cache_read_input_tokens: 0</code> on every call, and the bill went up. Name three things you'd check.</li>
+<li>A teammate wraps every API call in a <code>for attempt in range(5)</code> loop with <code>time.sleep</code>. What do you tell them?</li>
+<li>Harbor Freight wants to re-tag 400,000 old tickets by category for a report due next week, and also wants live reply drafts for agents. Which API mode for each, and why?</li>
+<li>An agent keeps calling <code>search_orders</code> when it should call <code>get_order_status</code>. Where do you look first?</li>
+<li>A sponsor asks "can we turn thinking off to save money?" on Opus 5.5. What's your answer?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>Anything that changes the prefix per request: a timestamp or ID in the system prompt, a user specific value near the top, tools in a different order or a different set per user, JSON that isn't serialised the same way each time. Also whether the prefix is under the model's minimum size, and whether requests are more than 5 minutes apart so the entry expires. The bill went up because you're paying the write premium every time and never reading.</li>
+<li>The SDK already retries with backoff. Their loop multiplies with it (5 outer × 3 inner attempts) and hammers the API during an outage. Remove the loop, set <code>max_retries</code> and <code>timeout</code> on the client, and handle the final failure properly (queue or fallback).</li>
+<li>Re-tagging: batch. Nobody is waiting, it's half price, and a week is plenty. Match results by <code>custom_id</code>. Live drafts: normal requests with streaming and a cached prefix, because a person is waiting.</li>
+<li>The two tool descriptions. They probably don't say when to use each one or how they differ. Fix the descriptions (and maybe merge or rename the tools) before touching the system prompt.</li>
+<li>You can't turn it off on that model, and you don't need to. Lower the effort setting to <code>low</code> for simple work, measure quality on the eval set, and compare cost per task. If that's still too much, test a smaller model.</li>
+</ol>
+</details>
+<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<ul>
+<li>Air Canada's bot answered a policy question from nothing and the airline paid. Grounding plus citations (sections 2 and 13) is the fix. See <a href="../real-world.html#6-air-canada-pays-for-its-chatbot">Real world #6</a></li>
+<li>A dealership bot agreed to sell a Tahoe for $1 because its rules lived in the prompt. Business rules belong in tool code and output checks (section 4). See <a href="../real-world.html#8-a-1-chevy-tahoe">#8</a></li>
+<li>A coding agent deleted a production database during a "freeze" that was only an instruction. Approval gates and limited tools (section 5) are controls, prompt text isn't. See <a href="../real-world.html#9-a-coding-agent-deletes-production">#9</a></li>
+</ul>
 <h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="guide/04-building-with-llm-apis.html#1" ><span>You've written an agent loop by hand and then with an SDK tool runner</li>
-<li class="task"><label><input type="checkbox" data-key="guide/04-building-with-llm-apis.html#2" ><span>You can explain when to use RAG vs tools vs just putting the doc in context</li>
-<li class="task"><label><input type="checkbox" data-key="guide/04-building-with-llm-apis.html#3" ><span>You know your cost per task on project 3</li>
+<li class="task"><label><input type="checkbox" data-key="guide/04-building-with-llm-apis.html#d53c3e29" ><span>You've written an agent loop by hand and then with an SDK tool runner</li>
+<li class="task"><label><input type="checkbox" data-key="guide/04-building-with-llm-apis.html#66390ddf" ><span>You can explain when to use RAG vs tools vs just putting the doc in context</li>
+<li class="task"><label><input type="checkbox" data-key="guide/04-building-with-llm-apis.html#7d8390d4" ><span>You've seen <code>cache_read_input_tokens</code> go above zero on your own code, and broken it on purpose once</li>
+<li class="task"><label><input type="checkbox" data-key="guide/04-building-with-llm-apis.html#acc8600c" ><span>You've run a batch job and matched results by <code>custom_id</code></li>
+<li class="task"><label><input type="checkbox" data-key="guide/04-building-with-llm-apis.html#461e01b1" ><span>You know your cost per task on project 3 at two effort levels</li>
 </ul>
       <nav class="prev-next"><a class="pn prev" href="../guide/03-ai-capabilities-and-limits.html"><small>Previous</small><span>03 · Capabilities and limits</span></a><a class="pn next" href="../guide/05-platform-decisions.html"><small>Next</small><span>05 · Platform decisions</span></a></nav>
       <footer class="doc-foot">
@@ -218,21 +532,37 @@ loop:
       </footer>
     </article>
   </main>
-  <aside class="toc" id="toc">
+  <aside class="toc" id="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
     <div class="toc">
 <ul>
-<li><a href="#1-the-first-api-call">1. The first API call</a></li>
-<li><a href="#2-prompting-that-holds-up">2. Prompting that holds up</a></li>
+<li><a href="#1-the-first-api-call">1. The first API call</a><ul>
+<li><a href="#retries-and-timeouts-dont-write-your-own-loop">Retries and timeouts: don't write your own loop</a></li>
+</ul>
+</li>
+<li><a href="#2-prompting-that-holds-up">2. Prompting that holds up</a><ul>
+<li><a href="#before-and-after">Before and after</a></li>
+</ul>
+</li>
 <li><a href="#3-structured-output">3. Structured output</a></li>
-<li><a href="#4-tool-use">4. Tool use</a></li>
+<li><a href="#4-tool-use">4. Tool use</a><ul>
+<li><a href="#a-bad-and-a-good-tool-description">A bad and a good tool description</a></li>
+</ul>
+</li>
 <li><a href="#5-the-agent-loop">5. The agent loop</a></li>
-<li><a href="#6-extended-thinking-reasoning">6. Extended thinking / reasoning</a></li>
-<li><a href="#7-context-management">7. Context management</a></li>
-<li><a href="#8-retrieval-rag">8. Retrieval (RAG)</a></li>
-<li><a href="#9-skills-mcp-and-managed-agents">9. Skills, MCP and managed agents</a></li>
-<li><a href="#10-cost-and-latency-basics">10. Cost and latency basics</a></li>
-<li><a href="#practice-build-all-of-these">Practice (build all of these)</a></li>
+<li><a href="#6-thinking-and-effort">6. Thinking and effort</a></li>
+<li><a href="#7-prompt-caching">7. Prompt caching</a></li>
+<li><a href="#8-streaming">8. Streaming</a></li>
+<li><a href="#9-batch">9. Batch</a></li>
+<li><a href="#10-context-engineering">10. Context engineering</a></li>
+<li><a href="#11-memory-and-compaction-for-long-running-agents">11. Memory and compaction for long running agents</a></li>
+<li><a href="#12-one-agent-or-several">12. One agent or several</a></li>
+<li><a href="#13-retrieval-rag">13. Retrieval (RAG)</a></li>
+<li><a href="#14-skills-mcp-managed-agents-and-computer-use">14. Skills, MCP, managed agents and computer use</a></li>
+<li><a href="#15-cost-and-latency-basics">15. Cost and latency basics</a></li>
+<li><a href="#practice">Practice</a></li>
+<li><a href="#check-yourself">Check yourself</a></li>
+<li><a href="#real-world">Real world</a></li>
 <li><a href="#youre-done-when">You're done when</a></li>
 </ul>
 </div>
@@ -240,14 +570,14 @@ loop:
   </aside>
 </div>
 
-<div class="search-modal" id="searchModal" hidden>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
     <ul id="searchResults"></ul>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "copy": "Copy", "copied": "Copied", "none": "No matches"};</script>
-<script src="../assets/app.js"></script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="../assets/app.js" defer></script>
 </body>
 </html>

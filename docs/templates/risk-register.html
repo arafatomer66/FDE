@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Risk register · FDE Field Guide</title>
-<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<meta name="description" content="Open it in week one. Review it every week, out loud, with the champion. A risk is something that might happen. Once it has happened it&#x27;s an issue: move it…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="Risk register">
+<meta property="og:description" content="Open it in week one. Review it every week, out loud, with the champion. A risk is something that might happen. Once it has happened it&#x27;s an issue: move it…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/templates/risk-register.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/templates/risk-register.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/templates/risk-register.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/templates/risk-register.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/templates/risk-register.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,24 +26,25 @@
 <script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
-    <a class="lang-btn" href="../bn/templates/risk-register.html">বাংলা</a>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../bn/templates/risk-register.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </div>
 </header>
+<div class="backdrop" id="backdrop"></div>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <nav><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../guide/17-completing-a-project.html">Completing a project</a>
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
 <a class="nav-link" href="../roadmap.html">12 week roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
@@ -40,6 +52,9 @@
 <div class="nav-section"><div class="nav-title">Role</div>
 <a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -56,162 +71,260 @@
 </div>
 <div class="nav-section"><div class="nav-title">Deliver</div>
 <a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
-<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
-<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
-<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
 <a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
 <a class="nav-link" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../interview.html">Interview kit</a>
 </div>
 <div class="nav-section"><div class="nav-title">Practice</div>
 <a class="nav-link" href="../labs/index.html">Labs</a>
 <a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../case-study/documents.html">Case study documents</a>
 <a class="nav-link" href="../projects/index.html">Portfolio projects</a>
 <a class="nav-link" href="../real-world.html">Real world lessons</a>
 </div>
-<div class="nav-section"><div class="nav-title">Templates</div>
-<a class="nav-link" href="../templates/index.html">All templates</a>
-<a class="nav-link" href="../templates/pilot-plan.html">Pilot plan</a>
-<a class="nav-link" href="../templates/discovery-questions.html">Discovery questions</a>
-<a class="nav-link" href="../templates/use-case-scorecard.html">Use case scorecard</a>
-<a class="nav-link" href="../templates/baseline-capture.html">Baseline capture</a>
-<a class="nav-link active" href="../templates/risk-register.html">Risk register</a>
-<a class="nav-link" href="../templates/weekly-status.html">Weekly update</a>
-<a class="nav-link" href="../templates/solution-spec.html">Solution spec</a>
-<a class="nav-link" href="../templates/handoff.html">Handoff</a>
-</div>
 <div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link active" aria-current="page" href="../templates/index.html">Templates</a>
 <a class="nav-link" href="../resources.html">Resources</a>
 <a class="nav-link" href="../glossary.html">Glossary</a>
 </div></nav>
   </aside>
   <main class="main">
-    <article class="prose" id="article">
-      <div class="eyebrow">Templates</div>
+    <article class="prose" id="article" tabindex="-1">
+      <div class="eyebrow">Reference</div>
       <h1 id="risk-register">Risk register<a class="anchor" href="#risk-register" title="Permanent link">#</a></h1>
-<p>Likelihood and Impact: L / M / H. Review weekly.</p>
-<div class="table-wrap"><table>
+<p>Open it in week one. Review it every week, out loud, with the champion. A risk is something that might happen. Once it has happened it's an issue: move it to the issues table and act. Filled in example: <a href="../case-study/documents.html#11-risk-register">case study documents</a>.</p>
+<p><strong>Project:</strong>  <strong>Owner (FDE):</strong>  <strong>Last full review:</strong></p>
+<p>Likelihood and Impact: L / M / H. Status: Open / Watching / Mitigated / Happened / Closed.</p>
+<h2 id="risks">Risks<a class="anchor" href="#risks" title="Permanent link">#</a></h2>
+<p>The first nine rows are the ones I see on almost every AI pilot. Keep the ones that apply, edit the mitigations, add your own.</p>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>#</th>
 <th>Risk</th>
+<th>Date raised</th>
 <th>Likelihood</th>
 <th>Impact</th>
+<th>Trigger (how we'd know it's happening)</th>
 <th>Mitigation</th>
 <th>Owner</th>
 <th>Status</th>
+<th>Last reviewed</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
 <td>Data access delayed</td>
+<td></td>
 <td>M</td>
 <td>H</td>
+<td>No credentials 3 working days after the request</td>
 <td>Request in week 0, sample data fallback</td>
 <td></td>
 <td>Open</td>
+<td></td>
 </tr>
 <tr>
 <td>2</td>
-<td>Security review takes longer than pilot</td>
+<td>Security review takes longer than the pilot</td>
+<td></td>
 <td>M</td>
 <td>H</td>
-<td>Start in parallel, bring one pager + data flow</td>
+<td>No reviewer named by end of week 1</td>
+<td>Start in parallel, bring the one pager and data flow</td>
 <td></td>
 <td>Open</td>
+<td></td>
 </tr>
 <tr>
 <td>3</td>
 <td>Low user adoption</td>
+<td></td>
 <td>M</td>
 <td>H</td>
-<td>Willing users, embed in their tool, fix top complaint fast</td>
+<td>Under half of first wave active in week 2</td>
+<td>Willing users, embed in their tool, fix the top complaint fast</td>
 <td></td>
 <td>Open</td>
+<td></td>
 </tr>
 <tr>
 <td>4</td>
 <td>Accuracy below target</td>
+<td></td>
 <td>M</td>
 <td>M</td>
+<td>Eval score under the release bar</td>
 <td>Evals from week 1, narrow slice, human review</td>
 <td></td>
 <td>Open</td>
+<td></td>
 </tr>
 <tr>
 <td>5</td>
 <td>Scope creep</td>
+<td></td>
 <td>H</td>
 <td>M</td>
-<td>Written out of scope, phase 2 list</td>
+<td>A second "can it also" in one week</td>
+<td>Written out of scope, phase 2 list, change requests</td>
 <td></td>
 <td>Open</td>
+<td></td>
 </tr>
 <tr>
 <td>6</td>
-<td>Champion leaves</td>
+<td>Champion leaves or is pulled away</td>
+<td></td>
 <td>L</td>
 <td>H</td>
+<td>Two missed working sessions</td>
 <td>Two champions, weekly sponsor note</td>
 <td></td>
 <td>Open</td>
+<td></td>
 </tr>
 <tr>
 <td>7</td>
 <td>Baseline disputed at readout</td>
+<td></td>
 <td>L</td>
 <td>H</td>
-<td>Method signed off before pilot</td>
+<td>Someone questions the method mid pilot</td>
+<td>Method signed off before the pilot</td>
 <td></td>
 <td>Open</td>
+<td></td>
 </tr>
 <tr>
 <td>8</td>
-<td>Prompt injection via documents</td>
+<td>Prompt injection via documents or tickets</td>
+<td></td>
 <td>L</td>
 <td>H</td>
+<td>Red team case passes, odd tool calls in logs</td>
 <td>Treat content as data, read only tools, approval gates</td>
 <td></td>
 <td>Open</td>
+<td></td>
 </tr>
 <tr>
 <td>9</td>
 <td>Cost higher than forecast</td>
+<td></td>
 <td>L</td>
 <td>M</td>
-<td>Track cost per task weekly, cache, right size model</td>
+<td>Cost per task over forecast two weeks running</td>
+<td>Track cost per task weekly, cache, right size the model</td>
 <td></td>
 <td>Open</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-      
+<h2 id="issues-risks-that-happened">Issues (risks that happened)<a class="anchor" href="#issues-risks-that-happened" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Issue</th>
+<th>Date</th>
+<th>Impact so far</th>
+<th>Action</th>
+<th>Owner</th>
+<th>Sponsor told (date)</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-to-score">How to score<a class="anchor" href="#how-to-score" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Low</th>
+<th>Medium</th>
+<th>High</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Likelihood</strong></td>
+<td>Would surprise me</td>
+<td>Could go either way</td>
+<td>I expect it</td>
+</tr>
+<tr>
+<td><strong>Impact</strong></td>
+<td>A day or two lost</td>
+<td>A week lost or a measure at risk</td>
+<td>Pilot fails, or harm to a customer or to data</td>
+</tr>
+</tbody>
+</table></div>
+<p>Anything High / High goes in the weekly update and in front of the sponsor that week.</p>
+      <nav class="prev-next"><a class="pn prev" href="../templates/index.html"><small>Previous</small><span>Templates</span></a><span></span></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/templates/risk-register.md">Edit this page on GitHub</a>
         <span>MIT · FDE Field Guide</span>
       </footer>
     </article>
   </main>
-  <aside class="toc" id="toc">
+  <aside class="toc" id="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
-    
+    <div class="toc">
+<ul>
+<li><a href="#risks">Risks</a></li>
+<li><a href="#issues-risks-that-happened">Issues (risks that happened)</a></li>
+<li><a href="#how-to-score">How to score</a></li>
+</ul>
+</div>
+
   </aside>
 </div>
 
-<div class="search-modal" id="searchModal" hidden>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
     <ul id="searchResults"></ul>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "copy": "Copy", "copied": "Copied", "none": "No matches"};</script>
-<script src="../assets/app.js"></script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="../assets/app.js" defer></script>
 </body>
 </html>

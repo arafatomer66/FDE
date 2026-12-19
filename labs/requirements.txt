@@ -1,3 +1,7 @@
-anthropic>=1.0
-pydantic>=2
-mcp>=2.4
+# Pinned to the versions these labs were written and tested against.
+# Loosen a pin only after rerunning: python -m pytest tests
+anthropic==2.23.*
+mcp==2.4.*
+pydantic>=2.14,<3
+pytest==9.2.*
+# httpx2, uvicorn and starlette (used by lab 10 and the tests) come in with anthropic and mcp.

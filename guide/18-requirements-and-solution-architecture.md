@@ -1,5 +1,7 @@
 # 18. Requirements, specs and solution architecture
 
+> **Time:** about 6 hours · **Before this:** modules 05, 10 · **You'll be able to:** turn a discovery into a reviewed spec, an architecture and a ranged estimate that a team (and a coding agent) can build from
+
 Discovery tells you the problem. This module is how you turn it into something buildable: requirements, a written spec, an architecture, and a scoped estimate. It's also how you make coding agents useful, because an agent with a good spec builds the right thing and an agent with a vague prompt builds a confident guess.
 
 ## Requirements engineering, the FDE version
@@ -13,7 +15,7 @@ Capture four kinds of requirements:
 | **Functional** | What must it do? | "Draft a reply for WISMO tickets using order + tracking data" |
 | **Non functional** | How well? | "Draft appears in under 5 seconds for 95% of tickets" |
 | **Constraints** | What can't change? | "Must run inside their AWS account, data stays in eu-west-1" |
-| **Acceptance criteria** | How do we check it? | "On the 150 case eval, ≥ 90% of drafts need no factual edit" |
+| **Acceptance criteria** | How do we check it? | "On the 150 case eval, ≥ 88% of drafts pass, and none has a wrong policy or a wrong order fact" |
 
 Write user stories when there are several types of user:
 
@@ -57,6 +59,78 @@ A good spec is short. Use [templates/solution-spec.md](../templates/solution-spe
 2. Ask the coding agent to read it and propose a plan before writing code
 3. Keep the spec updated when decisions change. A stale spec is worse than none
 4. Every acceptance criterion maps to a test or an eval case
+5. Every decision someone might question later goes in the [decision log](../templates/decision-log.md) with the options you rejected
+
+### A filled in spec excerpt
+
+Here's part of the spec for Harbor Freight Co. (our fictional customer), slice one. It follows the [template](../templates/solution-spec.md). All names and numbers are examples.
+
+```markdown
+# Solution spec: reply drafting for WISMO and damaged item tickets
+
+Version: 0.3   Author: Alex Rivera (FDE)   Reviewed by (customer): Marcus Oyelaran (support lead)   Reviewed by (their engineers): Priya Nair (platform engineer)
+
+## 1. Problem and goal
+Team B (15 agents) spends most of each WISMO and damaged item ticket looking up the
+order, the tracking events and the policy. Goal: a draft reply in the Zendesk sidebar
+that the agent checks and sends. Pilot plan: docs/pilot-plan.md.
+
+Out of scope for slice one: sending without review, refunds, any ticket type other
+than these two, languages other than English.
+
+## 3. Requirements
+Functional
+- F1 Draft a reply for a WISMO ticket from order status and tracking events
+- F2 Draft a reply for a damaged item ticket that cites the current damage policy section
+- F3 If the ticket has no order number, the draft asks for it
+- F4 The agent can edit, discard or send. Nothing is sent automatically
+- F5 Thumbs up or down on every draft, stored with the draft
+
+Non functional
+- N1 Draft appears in under 5 seconds for 95% of tickets
+- N2 Handles Team B's peak hour without queueing more than 10 seconds
+- N3 If the model or a tool is down, the sidebar says so and the agent works as before
+
+Constraints
+- C1 Runs in Harbor Freight's own AWS account. The model is called through Amazon Bedrock in the same account
+- C2 Orders DB access is read only, through two views, no payment columns
+- C3 Only pages in the "current policies" Confluence space are used
+
+## 4. Acceptance criteria
+| # | Given | When | Then | Test / eval |
+|---|-------|------|------|-------------|
+| A1 | A WISMO ticket with a valid order number | Agent clicks Draft | Draft states the latest tracking event correctly | Eval set "wismo", 105 cases, at least 88% pass, 0 with a wrong order fact |
+| A2 | A damaged item ticket inside the claim window | Agent clicks Draft | Draft cites the right policy section and promises nothing beyond it | Eval set "damaged", 45 cases, at least 88% pass, 0 citing the wrong policy or promising a refund |
+| A3 | A ticket with no order number | Agent clicks Draft | Draft asks for the order number, no order data invented | Unit test + 10 eval cases, 100% |
+| A4 | Model API times out | Agent clicks Draft | Sidebar shows "Drafting unavailable", ticket unaffected | Integration test |
+| A5 | Any ticket | Draft is produced | A log row exists with ticket ID, prompt version, model, latency | Integration test |
+
+## 8. Failure modes
+| Failure | Detection | Behaviour the user sees |
+|---------|-----------|-------------------------|
+| Model unavailable or slow | Timeout at 8 seconds, error rate alert | "Drafting unavailable right now" |
+| Orders DB down | Tool error | Draft is not produced. Message names the cause |
+| No policy section found | Retrieval returns nothing above threshold | Draft with "AGENT NOTE: no policy found, check manually" |
+```
+
+Things to notice:
+
+- **Out of scope is written down.** When someone asks for Spanish in week three, you point at this line and open a change request
+- **Every non functional requirement has a number.** "Fast" can't be tested. "Under 5 seconds for 95%" can
+- **A2 has a zero tolerance line.** Some failures aren't averages. One promised refund is one too many, so it gets its own rule
+- **Acceptance criteria name their test.** A1 and A2 become the eval set (module 09). A3 to A5 become ordinary tests
+- **Two reviewers on the customer side.** The support lead checks it solves the right problem. Their engineer checks it can live in their stack
+
+### The spec review meeting
+
+Thirty minutes, the support lead and one of their engineers. What I actually say:
+
+- "I'm going to read the out of scope list first. Stop me if anything on it surprises you."
+- "For each acceptance criterion: if this passes, would you agree it works? What's missing?"
+- "What happens today when the order number is wrong? I want the tool to do the same thing."
+- "Which of these numbers would you change?"
+
+Then update the spec the same day, bump the version, and log what changed in the decision log.
 
 ## Solution architecture
 
@@ -100,7 +174,7 @@ Before building, check in this order:
 3. Can a workflow tool do it (module 20)?
 4. Only then: custom code
 
-The MIT NANDA report found partnerships and bought tools succeeded far more often than internal builds. Custom code is the most expensive thing you can leave behind.
+The MIT NANDA report found external partnerships reached deployment about twice as often as internal builds in its sample (self reported figures, see [Real world #2](../REAL-WORLD.md#2-most-ai-pilots-go-nowhere)). Custom code is the most expensive thing you can leave behind.
 
 ## Technical scoping and estimates
 
@@ -118,12 +192,52 @@ When the customer or your account team asks "how long?":
 | Zendesk sidebar app          | 2d   | 3d     | 5d    | Admin access to sandbox  |
 | Orders + tracking tools      | 2d   | 4d     | 8d    | Read replica available   |
 | Policy retrieval + citations | 2d   | 3d     | 5d    | One "current" space      |
-| Eval set (150 cases)         | 2d   | 3d     | 4d    | QA lead 4 hours/week     |
+| Eval set (150 cases)         | 2d   | 3d     | 4d    | QA team lead 4 hrs/week  |
 | Security review support      | 1d   | 2d     | 10d   | Review starts week 0     |
 | Onboarding + handover        | 2d   | 3d     | 4d    |                          |
 ```
 
-Quote the likely total with the range, and name the one assumption that matters most.
+Quote the likely total with the range, and name the one assumption that matters most. For the table above that's 18 days likely, 11 best, 36 worst, and what I'd say out loud is:
+
+> "About three and a half weeks of build, likely. It could be two if access lands on day one. The big risk is the security review: if it starts late, it alone can add two weeks. Can we start it this week?"
+
+Never give a single number. A single number becomes a promise, and the range is the honest answer.
+
+### Decision table: how much spec does this need?
+
+| Situation | What to write |
+|-----------|---------------|
+| A one day spike to see if something is possible | Five lines in the ticket: goal, what "works" means, what you'll throw away |
+| A pilot slice (most FDE work) | The spec template, two to four pages, reviewed by the champion and one engineer |
+| Anything touching money, personal data or a regulated process | Full spec plus the security one pager and a decision log entry per major choice (module 16) |
+| A change during the pilot | Update the spec section, bump the version, add a decision log row. Bigger than a day's work: a [change request](../templates/change-request.md) |
+
+## Practice
+
+1. Take a feature you built recently. Write the four kinds of requirements for it, three of each. **Deliverable:** one page. Mark every requirement that has no number or no test
+2. Write the Harbor Freight spec sections that the excerpt above skips (2 users and stories, 6 data flow, 7 interfaces) using the [template](../templates/solution-spec.md). **Deliverable:** the completed spec
+3. Give your spec to a coding agent in plan mode and ask for a plan only. **Deliverable:** a list of every question or wrong assumption in its plan. Each one is a gap in your spec. Fix the spec and repeat until the plan is boring
+4. Draw the architecture diagram and the data flow table for the same feature. **Deliverable:** one diagram, one table, and the seven decisions from "Decisions to write down", each with a one line why, entered in the [decision log](../templates/decision-log.md)
+5. Estimate the build as a ranged table with assumptions. Then build it (or look at how long it really took) and compare. **Deliverable:** the table with an "actual" column and one sentence on the biggest miss
+
+## Check yourself
+
+1. The sponsor says "it should be accurate". How do you turn that into a requirement?
+2. Halfway through the build, the support lead asks for the tool to also handle returns. What do you do?
+3. Your coding agent built exactly what the spec said, and the result is wrong. Whose bug is it?
+4. You're asked "how long will it take?" in a meeting and you haven't broken the work down. What do you say?
+5. A requirement says "refunds above the limit need manager approval". Where does that rule live in your architecture?
+
+<details markdown="1">
+<summary>Answers</summary>
+
+1. Ask what a wrong answer costs and who catches it, then write a measurable criterion on a named eval set: "on the 150 case set, at least 88% of drafts pass, and zero cite the wrong policy or promise a refund". Agree who grades. "Accurate" with no number can never be met or missed.
+2. Don't just say yes or no. It's out of scope in the signed spec, so write a [change request](../templates/change-request.md): what it adds, what it costs in days, what it pushes out. Let the sponsor choose. Often the right answer is "phase two, top of the list".
+3. The spec's, so yours. The agent is literal. Fix the spec first, then the code, so the two stay in step and the next person doesn't repeat it.
+4. "I'll give you a range with assumptions by tomorrow." If pushed, give a wide range and name the biggest unknown. Never a single number you'll be held to.
+5. In code, inside the tool or service that would create the refund request, with a test. Not only in the prompt. The prompt may mention it so the draft reads correctly, but the prompt isn't the control. That's the Tahoe lesson.
+
+</details>
 
 ## Real world
 

@@ -3,19 +3,29 @@
   const T = window.FDE_I18N || {};
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const store = {
+    get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
+  };
 
   // theme
   $("#themeBtn")?.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("fde-theme", next); } catch (e) {}
+    store.set("fde-theme", next);
   });
 
   // mobile nav
-  $("#menuBtn")?.addEventListener("click", () => document.body.classList.toggle("nav-open"));
-  $$(".sidebar a").forEach(a => a.addEventListener("click", () => document.body.classList.remove("nav-open")));
-  { const sb = $("#sidebar"), act = $(".sidebar .active");
-    if (sb && act) sb.scrollTop = act.offsetTop - sb.clientHeight / 2; }
+  const menuBtn = $("#menuBtn"), sidebar = $("#sidebar");
+  const setNav = open => {
+    document.body.classList.toggle("nav-open", open);
+    menuBtn?.setAttribute("aria-expanded", String(open));
+  };
+  menuBtn?.addEventListener("click", () => setNav(!document.body.classList.contains("nav-open")));
+  $("#backdrop")?.addEventListener("click", () => setNav(false));
+  $$(".sidebar a").forEach(a => a.addEventListener("click", () => setNav(false)));
+  { const act = $(".sidebar .active");
+    if (sidebar && act) sidebar.scrollTop = act.offsetTop - sidebar.clientHeight / 2; }
 
   // reading progress
   const bar = $("#progress");
@@ -29,17 +39,20 @@
     onScroll();
   }
 
-  // wrap "Real world" and "You're done" sections into cards
+  // wrap the standard module sections into cards
+  const KINDS = [
+    [id => id === "practice", "practice", T.practice || "Hands on"],
+    [id => id === "check-yourself", "quiz", T.quiz || "Self check"],
+    [id => id === "real-world", "real", T.real || "Real cases"],
+    [id => id.startsWith("youre-done"), "done", T.done || "Checklist"],
+  ];
   const article = $("#article");
   if (article) {
     $$("h2", article).forEach(h2 => {
-      const id = h2.id || "";
-      let kind = null, badge = "";
-      if (id === "real-world") { kind = "real"; badge = T.real || "Real cases"; }
-      else if (id.startsWith("youre-done")) { kind = "done"; badge = T.done || "Checklist"; }
-      if (!kind) return;
+      const hit = KINDS.find(([test]) => test(h2.id || ""));
+      if (!hit) return;
       const box = document.createElement("section");
-      box.className = "card-section " + kind;
+      box.className = "card-section " + hit[1];
       h2.before(box);
       box.append(h2);
       let n = box.nextSibling;
@@ -50,23 +63,34 @@
       }
       const b = document.createElement("span");
       b.className = "badge";
-      b.textContent = badge;
+      b.textContent = hit[2];
       h2.append(b);
     });
   }
 
-  // persistent checkboxes
-  $$('input[type="checkbox"][data-key]').forEach(cb => {
+  // persistent checkboxes, with a count on the checklist card
+  const boxes = $$('input[type="checkbox"][data-key]');
+  const updateCount = () => {
+    $$(".card-section.done").forEach(card => {
+      const all = $$('input[type="checkbox"]', card);
+      if (!all.length) return;
+      const badge = $(".badge", card);
+      if (badge) badge.textContent = `${T.done || "Checklist"} · ${all.filter(c => c.checked).length} ${T.of || "of"} ${all.length}`;
+    });
+  };
+  boxes.forEach(cb => {
     const k = "fde-cb:" + cb.dataset.key;
-    try { if (localStorage.getItem(k) === "1") cb.checked = true; } catch (e) {}
-    cb.addEventListener("change", () => { try { localStorage.setItem(k, cb.checked ? "1" : "0"); } catch (e) {} });
+    if (store.get(k) === "1") cb.checked = true;
+    cb.addEventListener("change", () => { store.set(k, cb.checked ? "1" : "0"); updateCount(); });
   });
+  updateCount();
 
   // copy buttons on code
   $$(".prose pre").forEach(pre => {
     const host = pre.closest(".codehilite") || pre;
     const btn = document.createElement("button");
     btn.className = "copy-btn";
+    btn.type = "button";
     btn.textContent = T.copy || "Copy";
     btn.addEventListener("click", () => {
       navigator.clipboard?.writeText(pre.innerText).then(() => {
@@ -98,47 +122,77 @@
   // reveal on scroll (landing)
   const rv = $$(".reveal");
   if (rv.length) {
-    const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io2.unobserve(e.target); } }), { threshold: .12 });
+    const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io2.unobserve(e.target); } }), { threshold: .08 });
     rv.forEach(el => io2.observe(el));
   }
 
-  // search
+  // search: titles, headings and body text; Bangla pages also match their English title
   const modal = $("#searchModal"), input = $("#searchInput"), list = $("#searchResults");
-  let index = null, sel = 0, results = [];
+  let index = null, sel = 0, lastFocus = null;
+  const norm = s => (s || "").normalize("NFC").toLowerCase();
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const load = async () => {
     if (index) return index;
-    try { index = await (await fetch(root + (window.FDE_SEARCH || "assets/search.en.json"))).json(); } catch (e) { index = []; }
+    try {
+      const raw = await (await fetch(root + (window.FDE_SEARCH || "assets/search.en.json"))).json();
+      index = raw.map(p => ({ ...p, _t: norm(p.t + " " + (p.e || "")), _h: p.h.map(norm), _b: norm(p.b) }));
+    } catch (e) { index = []; }
     return index;
   };
-  const open = async () => { if (!modal) return; modal.hidden = false; input.value = ""; await load(); render(""); input.focus(); };
-  const close = () => { if (modal) modal.hidden = true; };
-  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const snippet = (p, terms) => {
+    const at = Math.min(...terms.map(t => p._b.indexOf(t)).filter(i => i >= 0));
+    if (!isFinite(at)) return "";
+    const start = Math.max(0, at - 40);
+    return (start ? "…" : "") + p.b.slice(start, start + 110).trim() + "…";
+  };
   const render = q => {
-    const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-    results = (index || []).map(p => {
-      const hay = (p.t + " " + p.s + " " + p.h.join(" ")).toLowerCase();
-      let score = terms.every(t => hay.includes(t)) ? 1 : 0;
-      if (score && terms.some(t => p.t.toLowerCase().includes(t))) score += 2;
-      const hit = terms.length ? p.h.find(h => terms.some(t => h.toLowerCase().includes(t))) : "";
-      return { ...p, score: terms.length ? score : 1, hit };
+    const terms = norm(q).split(/\s+/).filter(Boolean);
+    const results = (index || []).map(p => {
+      if (!terms.length) return { p, score: 1, sub: p.s };
+      let score = 0;
+      for (const t of terms) {
+        const inT = p._t.includes(t), inH = p._h.some(h => h.includes(t)), inB = p._b.includes(t);
+        if (!inT && !inH && !inB) return { p, score: 0 };
+        score += inT ? 6 : inH ? 3 : 1;
+      }
+      const hi = p._h.findIndex(h => terms.some(t => h.includes(t)));
+      return { p, score, sub: hi >= 0 ? p.s + " · " + p.h[hi] : snippet(p, terms) || p.s };
     }).filter(r => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 12);
     sel = 0;
     list.innerHTML = results.map((r, i) =>
-      `<li class="${i === 0 ? "sel" : ""}"><a href="${root + r.u}"><strong>${esc(r.t)}</strong><small>${esc(r.s)}${r.hit ? " · " + esc(r.hit) : ""}</small></a></li>`
-    ).join("") || '<li><a><small>' + (T.none || 'No matches') + '</small></a></li>';
+      `<li class="${i === 0 ? "sel" : ""}"><a href="${root + r.p.u}"><strong>${esc(r.p.t)}</strong><small>${esc(r.sub || "")}</small></a></li>`
+    ).join("") || "<li><span><small>" + esc(T.none || "No matches") + "</small></span></li>";
   };
+  const open = async () => {
+    if (!modal) return;
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    input.value = "";
+    await load();
+    render("");
+    input.focus();
+  };
+  const close = () => { if (modal && !modal.hidden) { modal.hidden = true; lastFocus?.focus?.(); } };
   $("#searchBtn")?.addEventListener("click", open);
   input?.addEventListener("input", () => render(input.value));
   modal?.addEventListener("click", e => { if (e.target === modal) close(); });
   document.addEventListener("keydown", e => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); modal?.hidden ? open() : close(); }
-    if (e.key === "/" && modal?.hidden && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); open(); }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); modal?.hidden ? open() : close(); return; }
+    if (e.key === "Escape") { close(); setNav(false); return; }
+    if (e.key === "/" && modal?.hidden && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); open(); return; }
     if (!modal || modal.hidden) return;
     const items = $$("li", list);
-    if (e.key === "Escape") close();
-    if (e.key === "ArrowDown") { sel = Math.min(sel + 1, items.length - 1); }
-    if (e.key === "ArrowUp") { sel = Math.max(sel - 1, 0); }
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); items.forEach((li, i) => li.classList.toggle("sel", i === sel)); items[sel]?.scrollIntoView({ block: "nearest" }); }
-    if (e.key === "Enter") { const a = items[sel]?.querySelector("a[href]"); if (a) location.href = a.href; }
+    if (e.key === "Tab") { e.preventDefault(); input.focus(); }  // keep focus inside the dialog
+    if (e.key === "ArrowDown") sel = Math.min(sel + 1, items.length - 1);
+    if (e.key === "ArrowUp") sel = Math.max(sel - 1, 0);
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      items.forEach((li, i) => li.classList.toggle("sel", i === sel));
+      items[sel]?.scrollIntoView({ block: "nearest" });
+    }
+    if (e.key === "Enter") {
+      const a = items[sel]?.querySelector("a[href]");
+      if (a) { e.preventDefault(); (e.metaKey || e.ctrlKey) ? window.open(a.href, "_blank") : (location.href = a.href); }
+    }
   });
 })();

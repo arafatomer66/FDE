@@ -4,9 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FDE ফিল্ড গাইড · সফটওয়্যার ইঞ্জিনিয়ার থেকে Forward Deployed Engineer</title>
-<meta name="description" content="Forward Deployed Engineer হওয়ার সম্পূর্ণ, হাতে কলমে গাইড: 22 মডিউল, চালানো যায় এমন ল্যাব, টেমপ্লেট, বাস্তব ঘটনা আর পুরো একটা pilot।">
+<meta name="description" content="Forward Deployed Engineer হওয়ার সম্পূর্ণ, হাতে কলমে গাইড: 26 মডিউল, 10 ল্যাব, 24 টেমপ্লেট, 10টা সত্যি ঘটনা আর আগাগোড়া একটা pilot।">
 <meta property="og:title" content="FDE Field Guide">
-<meta property="og:description" content="সঠিক সমস্যা বাছুন। সংখ্যা দিয়ে প্রমাণ করুন। এমন কিছু রেখে আসুন যা কাস্টমার আপনাকে ছাড়াই চালাতে পারে।">
+<meta property="og:description" content="ঠিক সমস্যাটা ধরো। সংখ্যা দিয়ে প্রমাণ করো। এমন কিছু রেখে আসো যেটা কাস্টমার তোমাকে ছাড়াই চালাতে পারে।">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/bn/">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,78 +24,93 @@
 <script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="landing">
+<a class="skip-link" href="#main">সরাসরি লেখায় যাও</a>
 <header class="topbar">
   <a class="brand" href="index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn"><span>গাইডে খুঁজুন</span><kbd>⌘K</kbd></button>
-    <a class="lang-btn" href="../index.html">English</a>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../index.html" lang="en" hreflang="en">English</a>
+    <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
       <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main">
 
   <section class="hero">
-    <span class="pill"><b>ফ্রি</b> ওপেন সোর্স ফিল্ড গাইড · 22 মডিউল · 6 ল্যাব</span>
-    <h1>সেই ইঞ্জিনিয়ার হোন, যার হাতে AI <em>সত্যিই কাজ করে।</em></h1>
-    <p class="lede">একজন Forward Deployed Engineer (FDE) কাস্টমারের ঝাপসা "আমরা AI চাই" কথাটাকে একটা আসল কোম্পানির ভেতরে মাপা যায় এমন ফলাফলে বদলে দেন। এটা সেই কাজের সম্পূর্ণ গাইড: স্কিল, পদ্ধতি, ডকুমেন্ট, চালানো যায় এমন কোড, আর কোথায় কী ঠিক হয়েছে আর কী ভুল হয়েছে তার বাস্তব গল্প।</p>
+    <span class="pill"><b>ফ্রি</b> পুরোটাই ওপেন সোর্স · 26 মডিউল · 10 ল্যাব</span>
+    <h1>ডেমো তো সবাই বানায়। <em>তুমি কাজটা চালু করে দেখাও।</em></h1>
+    <p class="lede">কোম্পানি বলে "আমাদের AI লাগবে", কিন্তু ঠিক কী লাগবে সেটা নিজেরাও জানে না। Forward Deployed Engineer (FDE) হলো সেই মানুষ, যে গিয়ে আসল সমস্যাটা খুঁজে বের করে, জিনিসটা বানিয়ে দেয়, আর সংখ্যা দিয়ে দেখায় যে কাজ হয়েছে। সেটা কীভাবে করতে হয়, পুরোটা এখানে আছে: স্কিল, কাজের ধরন, রেডি ডকুমেন্ট, চালিয়ে দেখার মতো কোড, আর কে কোথায় ধরা খেয়েছে সেই গল্প।</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="guide/17-completing-a-project.html">রোল দিয়ে শুরু করুন →</a>
-      <a class="btn btn-ghost" href="roadmap.html">১২ সপ্তাহের রোডম্যাপ</a>
+      <a class="btn btn-primary" href="guide/17-completing-a-project.html">চলো শুরু করি →</a>
+      <a class="btn btn-ghost" href="roadmap.html">১২ সপ্তাহের প্ল্যান</a>
       <a class="btn btn-ghost" href="https://github.com/arafatomer66/FDE">★ GitHub</a>
     </div>
     <div class="stats reveal">
-      <div class="stat"><b>22</b><span>মডিউল</span></div>
-      <div class="stat"><b>6</b><span>চালানো যায় এমন ল্যাব</span></div>
-      <div class="stat"><b>8</b><span>টেমপ্লেট</span></div>
-      <div class="stat"><b>10</b><span>সোর্সসহ বাস্তব ঘটনা</span></div>
-      <div class="stat"><b>1</b><span>পুরো একটা pilot</span></div>
+      <div class="stat"><b>26</b><span>মডিউল</span></div>
+      <div class="stat"><b>10</b><span>হাতে কলমে ল্যাব</span></div>
+      <div class="stat"><b>24</b><span>টেমপ্লেট</span></div>
+      <div class="stat"><b>10</b><span>সত্যি ঘটনা, সোর্সসহ</span></div>
+      <div class="stat"><b>1</b><span>আগাগোড়া একটা pilot</span></div>
     </div>
   </section>
 
   <section class="section reveal">
     <div class="section-head">
-      <div><div class="kicker">কাজটা কী</div><h2>ছয়টা ধাপ। একটাই লক্ষ্য।</h2></div>
-      <p>সঠিক সমস্যা বাছুন, সংখ্যা দিয়ে প্রমাণ করুন, আর এমন কিছু রেখে আসুন যা কাস্টমার আপনাকে ছাড়াই চালাতে পারে। এই গাইডের সবকিছু ওই ছয়টা ধাপের জন্যই।</p>
+      <div><div class="kicker">কাজটা আসলে কী</div><h2>ছয়টা ধাপ। লক্ষ্য একটাই।</h2></div>
+      <p>ঠিক সমস্যাটা ধরো, সংখ্যা দিয়ে প্রমাণ করো, আর এমন কিছু রেখে আসো যেটা কাস্টমার তোমাকে ছাড়াই চালাতে পারে। এই গাইডের সবকিছু এই ছয় ধাপের জন্যই।</p>
     </div>
     <div class="steps">
-      <div class="step"><h3>Discover</h3><p>চাওয়াটাকে একটা নির্দিষ্ট, মাপা যায় এমন use case বানান। আসল ইউজারদের কাজ করতে দেখুন।</p></div>
-      <div class="step"><h3>Plan</h3><p>Baseline নেওয়া হলো। এক লাইন কোডের আগেই সাফল্যের মাপকাঠিতে সই।</p></div>
-      <div class="step"><h3>Build</h3><p>ওদের environment এ, ওদের ডেটায়, eval সহ একটা কাঁচা কিন্তু শুরু থেকে শেষ পর্যন্ত চলা slice।</p></div>
-      <div class="step"><h3>Pilot</h3><p>প্রথম দফার ইউজার। সাপ্তাহিক ছন্দ। সবচেয়ে বড় অভিযোগ ওই সপ্তাহেই ঠিক।</p></div>
-      <div class="step"><h3>Prove</h3><p>ঠিক করা মাপকাঠির বিপরীতে ফলাফল, ROI, আর লিখিত সিদ্ধান্ত।</p></div>
-      <div class="step"><h3>Hand over</h3><p>নাম ধরে একজন owner, একটা runbook, পরিষ্কার বিদায়। তারপর পরের কাজ।</p></div>
+      <div class="step"><h3>Discover</h3><p>ঝাপসা চাওয়াটাকে একটা ছোট, মাপা যায় এমন use case বানাও। আসল ইউজাররা কীভাবে কাজ করে, বসে দেখো।</p></div>
+      <div class="step"><h3>Plan</h3><p>আগে baseline মেপে নাও। কোড লেখার আগেই ঠিক করে ফেলো, কী হলে বলব কাজ হয়েছে।</p></div>
+      <div class="step"><h3>Build</h3><p>ওদের environment এ, ওদের ডেটায়, eval সহ। দেখতে কাঁচা হোক, কিন্তু শুরু থেকে শেষ পর্যন্ত চলতে হবে।</p></div>
+      <div class="step"><h3>Pilot</h3><p>প্রথমে অল্প কয়েকজন ইউজার। প্রতি সপ্তাহে মাপো। সবচেয়ে বড় অভিযোগটা ওই সপ্তাহেই ঠিক করে দাও।</p></div>
+      <div class="step"><h3>Prove</h3><p>আগে যা ঠিক হয়েছিল তার সাথে মিলিয়ে ফলাফল, ROI, আর লিখিত সিদ্ধান্ত।</p></div>
+      <div class="step"><h3>Hand over</h3><p>একজন owner ঠিক করো, runbook দাও, তারপর সুন্দরভাবে বের হয়ে আসো। এরপর পরের কাজ।</p></div>
     </div>
-    <p class="step-cta">প্রতিটা ধাপে আপনার দায়িত্ব, RACI আর "শেষ" বলতে কী বোঝায় → <a href="guide/17-completing-a-project.html">FDE হিসেবে একটা প্রজেক্ট শেষ করা</a></p>
+    <p class="step-cta">কোন ধাপে তোমার দায়িত্ব কী, কে কী করবে, আর কখন বলা যায় কাজ শেষ → <a href="guide/17-completing-a-project.html">FDE হিসেবে একটা প্রজেক্ট শেষ করা</a></p>
   </section>
 
   <section class="section reveal">
     <div class="section-head">
-      <div><div class="kicker">গাইড</div><h2>সবকিছু, যে ক্রমে আপনার দরকার।</h2></div>
-      <p>প্রতিটা মডিউলের শেষে আছে প্র্যাকটিস, বাস্তব উদাহরণ আর একটা চেকলিস্ট, যা আপনার অগ্রগতি মনে রাখে।</p>
+      <div><div class="kicker">তোমার পথ বেছে নাও</div><h2>ঢোকার তিনটা রাস্তা।</h2></div>
+      <p>জিনিস একই, শুধু শুরুটা আলাদা। প্রতিটা মডিউলে লেখা আছে কত সময় লাগবে আর আগে কোনটা পড়া দরকার।</p>
+    </div>
+    <div class="paths">
+      <div class="path"><span class="who">অভিজ্ঞ ইঞ্জিনিয়ার · প্রায় ২ সপ্তাহ</span><h3>ফাস্ট ট্র্যাক</h3><p>সফটওয়্যার ship করা তোমার রোজকার কাজ। তাহলে শুধু ডেলিভারির ধরন আর AI এর ব্যাপারগুলো শিখে নাও।</p><ol><li><a href="guide/17-completing-a-project.html">17 প্রজেক্ট শেষ করা</a></li><li><a href="guide/10-delivery-methodology.html">10 ডেলিভারি পদ্ধতি</a></li><li><a href="guide/15-engagement-playbook.html">15 Engagement playbook</a></li><li><a href="guide/09-evaluation.html">09 Evaluation</a></li><li><a href="case-study/index.html">আগাগোড়া কেস স্টাডি</a></li><li><a href="guide/22-when-it-goes-wrong.html">22 যখন ঝামেলা বাধে</a></li></ol><a href="roadmap.html">ফাস্ট ট্র্যাক দেখো →</a></div>
+      <div class="path"><span class="who">চাকরির পাশাপাশি · ১২ সপ্তাহ</span><h3>পুরো কোর্স</h3><p>সপ্তাহে ১০ থেকে ১৫ ঘণ্টা। সব মডিউল, সব ল্যাব, পাঁচটা পোর্টফোলিও প্রজেক্ট, আর শেষে একটা আসল pilot।</p><ol><li>সপ্তাহ ১ থেকে ৪: রোল, AI এর সীমা, বিল্ড</li><li>সপ্তাহ ৫ থেকে ৮: eval, agent, integration</li><li>সপ্তাহ ৯ থেকে ১২: pilot চালাও, প্রমাণ করো, apply করো</li></ol><a href="roadmap.html">১২ সপ্তাহের প্ল্যান খোলো →</a></div>
+      <div class="path"><span class="who">কোডিং এ নতুন · আগে প্রায় ১৬ সপ্তাহ</span><h3>একদম শূন্য থেকে</h3><p>কোর্স শুরুর আগে ফ্রি রিসোর্স দিয়ে সপ্তাহ ধরে ধরে Python, SQL, API আর প্রথম deploy করা app।</p><ol><li>ছয়টা ছোট প্রজেক্ট, সব GitHub এ</li><li>শেষে একটা রেডি কি না চেকলিস্ট</li></ol><a href="prerequisites.html">শূন্য থেকে শুরু করো →</a></div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="section-head">
+      <div><div class="kicker">গাইড</div><h2>সব আছে, যেভাবে লাগবে সেই সিরিয়ালে।</h2></div>
+      <p>প্রতিটা মডিউলে আছে কত সময় লাগবে, প্র্যাকটিস, উত্তরসহ নিজেকে যাচাই, সত্যি ঘটনা আর একটা চেকলিস্ট। টিক দিলে সেটা মনে থাকে।</p>
     </div>
     <div class="groups">
       <div class="group">
-        <h3>রোল</h3><p>কাজটা কী, আর একটা প্রজেক্ট শুরু থেকে শেষ পর্যন্ত কীভাবে নিজের করে নিতে হয়।</p>
+        <h3>রোল</h3><p>কাজটা কী, আর একটা প্রজেক্ট শুরু থেকে শেষ পর্যন্ত কীভাবে নিজের ঘাড়ে নিতে হয়।</p>
         <a class="mod" href="guide/00-what-is-an-fde.html"><span class="n">00</span><span class="t">FDE কী<small>রোল, একটা সপ্তাহ, SWE, SE আর consulting এর সাথে পার্থক্য</small></span><span class="arrow">→</span></a>
         <a class="mod" href="guide/01-mindset.html"><span class="n">01</span><span class="t">মাইন্ডসেট<small>আগে ফলাফল, আগে ছোট পরিসর, আগে মাপা</small></span><span class="arrow">→</span></a>
-        <a class="mod" href="guide/17-completing-a-project.html"><span class="n">17</span><span class="t">একটা প্রজেক্ট শেষ করা <span class="star">এখান থেকে শুরু</span><small>ধাপ, দায়িত্ব, RACI, কখন কাজ শেষ</small></span><span class="arrow">→</span></a>
+        <a class="mod" href="guide/17-completing-a-project.html"><span class="n">17</span><span class="t">একটা প্রজেক্ট শেষ করা <span class="star">আগে এটা পড়ো</span><small>ধাপ, দায়িত্ব, RACI, কখন কাজ শেষ</small></span><span class="arrow">→</span></a>
+        <a class="mod" href="guide/13-customer-skills.html"><span class="n">13</span><span class="t">কাস্টমার স্কিল<small>Discovery, লেখা, demo, "এখন না" বলতে পারা</small></span><span class="arrow">→</span></a>
+        <a class="mod" href="guide/24-inside-your-own-company.html"><span class="n">24</span><span class="t">নিজের কোম্পানির ভেতরে<small>Account টিম, product feedback, utilisation</small></span><span class="arrow">→</span></a>
       </div>
       <div class="group">
-        <h3>ক্যারিয়ার</h3><p>চাকরি পাওয়া আর কাস্টমারের সাথে দারুণ কাজ করা।</p>
-        <a class="mod" href="guide/13-customer-skills.html"><span class="n">13</span><span class="t">কাস্টমার স্কিল<small>Discovery, লেখা, "এখন না" বলতে পারা</small></span><span class="arrow">→</span></a>
-        <a class="mod" href="guide/14-getting-the-job.html"><span class="n">14</span><span class="t">চাকরি পাওয়া<small>পোর্টফোলিও, ইন্টারভিউ, সার্টিফিকেশন</small></span><span class="arrow">→</span></a>
+        <h3>ক্যারিয়ার</h3><p>চাকরিটা পাওয়া, আর কাস্টমারের সাথে জমিয়ে কাজ করা।</p>
+        <a class="mod" href="guide/14-getting-the-job.html"><span class="n">14</span><span class="t">চাকরি পাওয়া<small>Job spec, CV, পোর্টফোলিও, প্রথম ৯০ দিন</small></span><span class="arrow">→</span></a>
+        <a class="mod" href="guide/25-remote-and-freelance-routes.html"><span class="n">25</span><span class="t">রিমোট আর ফ্রিল্যান্স পথ<small>বাংলাদেশে বসে FDE এর কাজ পাওয়া</small></span><span class="arrow">→</span></a>
         <a class="mod" href="guide/21-gtm-engineering.html"><span class="n">21</span><span class="t">GTM engineering<small>পাশের রোল: মার্কেট, lead, launch</small></span><span class="arrow">→</span></a>
         <a class="mod" href="interview.html"><span class="n">↳</span><span class="t">ইন্টারভিউ কিট<small>Design, role play, behavioural, live build</small></span><span class="arrow">→</span></a>
-        <a class="mod" href="skills-matrix.html"><span class="n">↳</span><span class="t">স্কিলস ম্যাট্রিক্স<small>নিজেকে মাপুন, ঘাটতি খুঁজুন</small></span><span class="arrow">→</span></a>
-        <a class="mod" href="prerequisites.html"><span class="n">↳</span><span class="t">একদম শূন্য থেকে শুরু<small>ক্যারিয়ার বদলাতে চাইলে ফ্রি পথ</small></span><span class="arrow">→</span></a>
+        <a class="mod" href="skills-matrix.html"><span class="n">↳</span><span class="t">স্কিলস ম্যাট্রিক্স<small>নিজেকে মাপো, কোথায় ঘাটতি দেখো</small></span><span class="arrow">→</span></a>
+        <a class="mod" href="prerequisites.html"><span class="n">↳</span><span class="t">একদম শূন্য থেকে শুরু<small>কোডিং এ নতুন? এখান থেকে ধরো</small></span><span class="arrow">→</span></a>
       </div>
       <div class="group">
         <h3>বিল্ড</h3><p>প্রথম API call থেকে MCP পর্যন্ত পুরো টেকনিক্যাল stack।</p>
-        <a class="mod" href="guide/02-engineering-foundations.html"><span class="n">02</span><span class="t">ইঞ্জিনিয়ারিং ভিত্তি<small>যেকোনো কাস্টমারের stack এ একদিনে কাজে নামা</small></span><span class="arrow">→</span></a>
+        <a class="mod" href="guide/02-engineering-foundations.html"><span class="n">02</span><span class="t">ইঞ্জিনিয়ারিং ভিত্তি<small>যেকোনো কাস্টমারের stack এ একদিনেই কাজে নেমে পড়া</small></span><span class="arrow">→</span></a>
         <a class="mod" href="guide/03-ai-capabilities-and-limits.html"><span class="n">03</span><span class="t">AI কী পারে, কী পারে না<small>Model কোথায় ভালো, কোথায় ভুল করে</small></span><span class="arrow">→</span></a>
         <a class="mod" href="guide/04-building-with-llm-apis.html"><span class="n">04</span><span class="t">LLM API দিয়ে বিল্ড<small>Structured output, tool, agent, RAG, caching</small></span><span class="arrow">→</span></a>
         <a class="mod" href="guide/05-platform-decisions.html"><span class="n">05</span><span class="t">প্ল্যাটফর্ম সিদ্ধান্ত<small>Entry point, feature, model, context</small></span><span class="arrow">→</span></a>
@@ -100,10 +123,12 @@
         <a class="mod" href="guide/20-workflow-automation.html"><span class="n">20</span><span class="t">Workflow automation<small>Workflow না agent, n8n, approval</small></span><span class="arrow">→</span></a>
       </div>
       <div class="group">
-        <h3>ডেলিভারি</h3><p>যে পদ্ধতি একজন FDE কে সাধারণ ইঞ্জিনিয়ার থেকে আলাদা করে।</p>
+        <h3>ডেলিভারি</h3><p>এই জায়গাটাই একজন FDE কে বাকি ইঞ্জিনিয়ারদের থেকে আলাদা করে।</p>
         <a class="mod" href="guide/10-delivery-methodology.html"><span class="n">10</span><span class="t">ডেলিভারি পদ্ধতি<small>বাছাই, ডিজাইন, baseline, সিদ্ধান্ত</small></span><span class="arrow">→</span></a>
         <a class="mod" href="guide/11-adoption-and-scale.html"><span class="n">11</span><span class="t">Adoption ও scale<small>প্রথম দফা, শেখানো, পরের কাজ</small></span><span class="arrow">→</span></a>
-        <a class="mod" href="guide/12-production-readiness.html"><span class="n">12</span><span class="t">Production প্রস্তুতি<small>Reliability, observability, খরচ, security</small></span><span class="arrow">→</span></a>
+        <a class="mod" href="guide/12-production-readiness.html"><span class="n">12</span><span class="t">Production প্রস্তুতি<small>Tracing, খরচের হিসাব, guardrail, security</small></span><span class="arrow">→</span></a>
+        <a class="mod" href="guide/22-when-it-goes-wrong.html"><span class="n">22</span><span class="t">যখন ঝামেলা বাধে<small>Pilot লাল হলে, escalation, খারাপ খবর, change request</small></span><span class="arrow">→</span></a>
+        <a class="mod" href="guide/23-security-procurement-legal.html"><span class="n">23</span><span class="t">Security, procurement, legal<small>Questionnaire, চুক্তি, data access</small></span><span class="arrow">→</span></a>
         <a class="mod" href="guide/15-engagement-playbook.html"><span class="n">15</span><span class="t">Engagement playbook<small>সপ্তাহ 0 থেকে handover, scope, ROI</small></span><span class="arrow">→</span></a>
         <a class="mod" href="guide/16-regulated-industries.html"><span class="n">16</span><span class="t">Regulated ইন্ডাস্ট্রি<small>GDPR, HIPAA, EU AI Act, SOC 2, model risk</small></span><span class="arrow">→</span></a>
       </div>
@@ -112,40 +137,40 @@
 
   <section class="section reveal">
     <div class="section-head">
-      <div><div class="kicker">বাস্তব দুনিয়া</div><h2>যা সত্যিই ঘটেছে, সেখান থেকে শিখুন।</h2></div>
-      <p>সোর্সসহ দশটা ঘটনা। প্রতিটার সাথে আছে সেই মডিউল, যা ভুলটা ঠেকাতে পারত বা যে অভ্যাসে কাজটা সফল হয়েছে।</p>
+      <div><div class="kicker">সত্যি ঘটনা</div><h2>অন্যের ভুল থেকে শেখো, নিজের টাকায় না।</h2></div>
+      <p>দশটা সত্যি ঘটনা, সোর্সসহ। কোন মডিউলটা জানলে ভুলটা হতো না, বা কোন অভ্যাসে কাজটা জমে গেছে, সেটাও সাথে আছে।</p>
     </div>
     <div class="cases">
-      <a class="case" href="real-world.html#3-a-real-baseline-5000-support-agents"><span class="who">5,000 support agents · NBER</span><div class="big">+14%</div><p>AI assistant নিয়ে প্রতি ঘণ্টায় সমাধান হওয়া সমস্যা। নতুন agent দের ক্ষেত্রে +34%।</p><div class="lesson"><b>শিক্ষা:</b> একটা পরিষ্কার metric মাপুন, ইউজার গ্রুপ ধরে ভাগ করুন।</div></a>
-      <a class="case" href="real-world.html#5-klarna-big-numbers-then-a-rethink"><span class="who">Klarna · 2024 → 2025</span><div class="big">2.3M chats</div><p>প্রথম মাসেই। এক বছর পর CEO বললেন, খরচ কমাতে গিয়ে মান কমে গেছে।</p><div class="lesson"><b>শিক্ষা:</b> বড় সংখ্যার পাশে সবসময় guardrail রাখুন।</div></a>
-      <a class="case" href="real-world.html#6-air-canada-pays-for-its-chatbot"><span class="who">Air Canada · 2024</span><div class="big">দায়ী</div><p>Chatbot নিজে থেকে একটা refund নিয়ম বানিয়ে বলেছিল। ট্রাইব্যুনাল বলল, কথার দায় এয়ারলাইনের।</p><div class="lesson"><b>শিক্ষা:</b> উত্তর আসল policy থেকে দিন।</div></a>
-      <a class="case" href="real-world.html#9-a-coding-agent-deletes-production"><span class="who">Replit · 2025</span><div class="big">Prod মুছে গেল</div><p>Code freeze লেখা ছিল শুধু prompt এ। Prompt কোনো নিয়ন্ত্রণ না।</p><div class="lesson"><b>শিক্ষা:</b> permission, environment, hook, backup।</div></a>
+      <a class="case" href="real-world.html#3-a-real-baseline-5000-support-agents"><span class="who">5,000 support agents · NBER</span><div class="big">+14%</div><p>AI assistant নিয়ে প্রতি ঘণ্টায় সমাধান হওয়া সমস্যা। নতুন agent দের ক্ষেত্রে +34%।</p><div class="lesson"><b>শিক্ষা:</b> একটা পরিষ্কার metric মাপো, আর ইউজার গ্রুপ ধরে ভাগ করে দেখো।</div></a>
+      <a class="case" href="real-world.html#5-klarna-big-numbers-then-a-rethink"><span class="who">Klarna · 2024 → 2025</span><div class="big">2.3M chats</div><p>প্রথম মাসেই। এক বছর পর CEO বললেন, খরচ কমাতে গিয়ে মান কমে গেছে।</p><div class="lesson"><b>শিক্ষা:</b> বড় সংখ্যা দেখে খুশি হয়ো না, পাশে guardrail রাখো।</div></a>
+      <a class="case" href="real-world.html#6-air-canada-pays-for-its-chatbot"><span class="who">Air Canada · 2024</span><div class="big">দায়ী</div><p>Chatbot নিজে থেকে একটা refund নিয়ম বানিয়ে বলেছিল। ট্রাইব্যুনাল বলল, কথার দায় এয়ারলাইনের।</p><div class="lesson"><b>শিক্ষা:</b> উত্তর যেন আসল policy থেকে আসে।</div></a>
+      <a class="case" href="real-world.html#9-a-coding-agent-deletes-production"><span class="who">Replit · 2025</span><div class="big">Prod মুছে গেল</div><p>Code freeze লেখা ছিল শুধু prompt এ। Prompt এ লিখলেই কিছু আটকায় না।</p><div class="lesson"><b>শিক্ষা:</b> permission, environment, hook, backup।</div></a>
     </div>
-    <p class="step-cta">আরও আছে: Palantir, MIT এর 5% স্টাডি, Morgan Stanley এর eval, $1 এর Tahoe, বানানো আইনি রেফারেন্স → <a href="real-world.html">দশটা ঘটনাই পড়ুন</a></p>
+    <p class="step-cta">আরও আছে: Palantir, MIT এর 5% স্টাডি, Morgan Stanley এর eval, $1 এর Tahoe, বানানো আইনি রেফারেন্স, McDonald's এর বন্ধ করা drive thru টেস্ট → <a href="real-world.html">দশটাই পড়ে ফেলো</a></p>
   </section>
 
   <section class="section reveal">
     <div class="section-head">
-      <div><div class="kicker">প্র্যাকটিস</div><h2>শুধু পড়বেন না। চালিয়ে দেখুন।</h2></div>
-      <p>একটা support টিমের গল্প ধরে ছয়টা ল্যাব, পুরো একটা pilot, আর কাজে লাগবে এমন সব ডকুমেন্ট।</p>
+      <div><div class="kicker">প্র্যাকটিস</div><h2>শুধু পড়ে লাভ নেই। চালিয়ে দেখো।</h2></div>
+      <p>একটা support টিমের গল্প ধরে দশটা ল্যাব (test আর sample output সহ), সব ডকুমেন্ট পূরণ করা একটা pilot, আর 24টা টেমপ্লেট।</p>
     </div>
     <div class="cards">
-      <a class="card" href="labs/index.html"><div class="ico">🧪</div><h3>চালানো যায় এমন ল্যাব</h3><p>Structured output, মানুষের অনুমতি লাগে এমন agent loop, citation সহ RAG, eval harness, MCP server।</p></a>
-      <a class="card" href="case-study/index.html"><div class="ico">🧭</div><h3>পুরো একটা pilot</h3><p>"Support এ AI চাই" থেকে সই করা scale সিদ্ধান্ত পর্যন্ত। Scorecard, baseline, চতুর্থ সপ্তাহে কী ভাঙল, ফলাফল, ROI।</p></a>
-      <a class="card" href="templates/index.html"><div class="ico">📄</div><h3>টেমপ্লেট</h3><p>Pilot plan, solution spec, discovery প্রশ্ন, scorecard, baseline, risk register, সাপ্তাহিক আপডেট, handoff।</p></a>
-      <a class="card" href="projects/index.html"><div class="ico">🏗️</div><h3>পোর্টফোলিও প্রজেক্ট</h3><p>পাঁচটা প্রজেক্ট, যা প্রমাণ করে আপনি কাজটা পারেন। শেষটা আসল ইউজার নিয়ে পুরো একটা engagement।</p></a>
-      <a class="card" href="roadmap.html"><div class="ico">🗓️</div><h3>১২ সপ্তাহের রোডম্যাপ</h3><p>সপ্তাহে ১০ থেকে ১৫ ঘণ্টা। প্রতি সপ্তাহের শেষে দেখানোর মতো কিছু একটা থাকবে।</p></a>
-      <a class="card" href="resources.html"><div class="ico">📚</div><h3>রিসোর্স</h3><p>কোর্স, ডক আর জরুরি পড়া। প্রতিটা লিংক যাচাই করা।</p></a>
+      <a class="card" href="labs/index.html"><div class="ico">🧪</div><h3>10টা হাতে কলমে ল্যাব</h3><p>Structured output, মানুষের অনুমতি লাগে এমন agent, citation সহ RAG, eval, MCP, caching আর batch, judge calibration, red teaming।</p></a>
+      <a class="card" href="case-study/index.html"><div class="ico">🧭</div><h3>আগাগোড়া একটা pilot</h3><p>"Support এ AI চাই" থেকে সই করা scale সিদ্ধান্ত পর্যন্ত। Scorecard, baseline, চতুর্থ সপ্তাহে কী ভাঙল, ফলাফল, ROI।</p></a>
+      <a class="card" href="templates/index.html"><div class="ico">📄</div><h3>24টা টেমপ্লেট</h3><p>Stakeholder map আর kickoff থেকে pilot plan, security one pager, exec readout, change request, handoff আর রেডি email পর্যন্ত।</p></a>
+      <a class="card" href="projects/index.html"><div class="ico">🏗️</div><h3>পোর্টফোলিও প্রজেক্ট</h3><p>পাঁচটা প্রজেক্ট, সাথে কীভাবে নম্বর দেওয়া হবে তার rubric। শেষটা আসল ইউজার নিয়ে পুরো একটা engagement।</p></a>
+      <a class="card" href="roadmap.html"><div class="ico">🗓️</div><h3>১২ সপ্তাহের প্ল্যান</h3><p>সপ্তাহে ১০ থেকে ১৫ ঘণ্টা দিলেই হবে। প্রতি সপ্তাহের শেষে দেখানোর মতো কিছু একটা হাতে থাকবে।</p></a>
+      <a class="card" href="resources.html"><div class="ico">📚</div><h3>রিসোর্স</h3><p>কোর্স, ডক আর যেগুলো না পড়লেই না। সব লিংক চেক করা।</p></a>
     </div>
 
     <div class="code-card reveal">
       <div class="txt">
         <div class="kicker">ল্যাব 03</div>
-        <h3>এমন agent, যে টাকা নাড়ানোর আগে মানুষকে জিজ্ঞেস করে।</h3>
-        <p>ধাপের সীমা, খরচের বাজেট, প্রতিটা tool call এর log, আর একটা refund tool যা "হ্যাঁ" না পেলে চলে না। কাস্টমারের security টিম যে guardrail গুলো জানতে চাইবে, সব ১২০ লাইনে।</p>
-        <p><a class="btn btn-ghost" href="labs/index.html">ল্যাব খুলুন →</a></p>
+        <h3>এমন agent, যে টাকায় হাত দেওয়ার আগে মানুষকে জিজ্ঞেস করে।</h3>
+        <p>ধাপের সীমা, খরচের বাজেট, প্রতিটা tool call এর log, আর একটা refund tool যা "হ্যাঁ" না পেলে চলে না। কাস্টমারের security টিম যা যা জিজ্ঞেস করবে, সব ১২০ লাইনের মধ্যে।</p>
+        <p><a class="btn btn-ghost" href="labs/index.html">ল্যাবে ঢোকো →</a></p>
       </div>
-<pre><span class="c"># loop: model চায়, আপনার কোড চালায়, আবার</span>
+<pre><span class="c"># loop: model চায়, তোমার কোড চালায়, আবার</span>
 <span class="k">for</span> step <span class="k">in</span> range(1, MAX_STEPS + 1):
     response = client.messages.create(
         model=MODEL, tools=TOOLS, messages=messages)
@@ -163,12 +188,12 @@
   </section>
 
   <section class="final reveal">
-    <div class="kicker">প্রস্তুত?</div>
-    <h2>একটা পেজ দিয়ে শুরু। একটা pilot দিয়ে শেষ।</h2>
-    <p>স্কিলস ম্যাট্রিক্সে নিজেকে মাপুন, একজন FDE কীভাবে প্রজেক্ট শেষ করে পড়ুন, তারপর রোডম্যাপ ধরে এগোন।</p>
+    <div class="kicker">রেডি?</div>
+    <h2>শুরু একটা পেজ দিয়ে। শেষ একটা pilot দিয়ে।</h2>
+    <p>আগে স্কিলস ম্যাট্রিক্সে নিজেকে মেপে নাও, তারপর পড়ো একজন FDE কীভাবে প্রজেক্ট শেষ করে, এরপর প্ল্যান ধরে এগোও।</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="skills-matrix.html">নিজেকে মাপুন →</a>
-      <a class="btn btn-ghost" href="guide/00-what-is-an-fde.html">মডিউল 00 পড়ুন</a>
+      <a class="btn btn-primary" href="skills-matrix.html">নিজেকে মেপে দেখো →</a>
+      <a class="btn btn-ghost" href="guide/00-what-is-an-fde.html">মডিউল 00 পড়ো</a>
     </div>
   </section>
 
@@ -178,14 +203,14 @@
   </footer>
 </main>
 
-<div class="search-modal" id="searchModal" hidden>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…" autocomplete="off">
+    <input id="searchInput" type="search" aria-label="খোঁজো" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" autocomplete="off">
     <ul id="searchResults"></ul>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · <kbd>↵</kbd> খুলতে · <kbd>esc</kbd> বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "গাইডে খুঁজুন", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…", "toc": "এই পেজে", "edit": "GitHub এ এই পেজ এডিট করুন", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "বাস্তব ঘটনা", "done": "চেকলিস্ট", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি"};</script>
-<script src="../assets/app.js"></script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script src="../assets/app.js" defer></script>
 </body>
 </html>

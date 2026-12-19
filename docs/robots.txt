@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arafatomer66.github.io/FDE/sitemap.xml

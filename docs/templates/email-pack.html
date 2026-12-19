@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email pack · FDE Field Guide</title>
+<meta name="description" content="Seven emails you&#x27;ll send on every engagement, ready to edit. Change everything in [brackets]. Keep them short: the ask goes in the first three lines, one…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="Email pack">
+<meta property="og:description" content="Seven emails you&#x27;ll send on every engagement, ready to edit. Change everything in [brackets]. Keep them short: the ask goes in the first three lines, one…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/templates/email-pack.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/templates/email-pack.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../bn/index.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
+<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
+<a class="nav-link" href="../prerequisites.html">Starting from zero</a>
+</div>
+<div class="nav-section"><div class="nav-title">Role</div>
+<a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
+<a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
+</div>
+<div class="nav-section"><div class="nav-title">Build</div>
+<a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
+<a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
+<a class="nav-link" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
+<a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
+<a class="nav-link" href="../guide/06-coding-agents-in-customer-repos.html">06 · Coding agents</a>
+<a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
+<a class="nav-link" href="../guide/08-packaging-reuse.html">08 · Packaging</a>
+<a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../guide/18-requirements-and-solution-architecture.html">18 · Requirements and architecture</a>
+<a class="nav-link" href="../guide/19-full-stack-delivery.html">19 · Full stack delivery</a>
+<a class="nav-link" href="../guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">Deliver</div>
+<a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
+<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
+<a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
+</div>
+<div class="nav-section"><div class="nav-title">Career</div>
+<a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
+<a class="nav-link" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../interview.html">Interview kit</a>
+</div>
+<div class="nav-section"><div class="nav-title">Practice</div>
+<a class="nav-link" href="../labs/index.html">Labs</a>
+<a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../case-study/documents.html">Case study documents</a>
+<a class="nav-link" href="../projects/index.html">Portfolio projects</a>
+<a class="nav-link" href="../real-world.html">Real world lessons</a>
+</div>
+<div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link active" aria-current="page" href="../templates/index.html">Templates</a>
+<a class="nav-link" href="../resources.html">Resources</a>
+<a class="nav-link" href="../glossary.html">Glossary</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article" tabindex="-1">
+      <div class="eyebrow">Reference</div>
+      <h1 id="email-pack">Email pack<a class="anchor" href="#email-pack" title="Permanent link">#</a></h1>
+<p>Seven emails you'll send on every engagement, ready to edit. Change everything in [brackets]. Keep them short: the ask goes in the first three lines, one ask per email, and every ask has a name and a date. Write like a person. Read it out loud once before you send it.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Email</th>
+<th>Send it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="#1-kickoff">Kickoff</a></td>
+<td>A week before the kickoff meeting</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#2-access-chaser">Access chaser</a></td>
+<td>Access is three working days late</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#3-weekly-update-cover">Weekly update cover</a></td>
+<td>Every Friday</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#4-bad-news">Bad news</a></td>
+<td>Same day, after you've phoned</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#5-scope-pushback">Scope pushback</a></td>
+<td>Someone asks for something outside the plan</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="#6-readout-invite">Readout invite</a></td>
+<td>Two weeks before the final week</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="#7-handover">Handover</a></td>
+<td>Your last week</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-kickoff">1. Kickoff<a class="anchor" href="#1-kickoff" title="Permanent link">#</a></h2>
+<blockquote>
+<p><strong>Subject:</strong> [Customer] × [Our company]: kickoff for [use case], [date]</p>
+<p>Hi all,</p>
+<p>I'm [name], the engineer who'll be working with you on [use case] for the next [N] weeks. [Sponsor] asked us to [goal in one line, in their words].</p>
+<p>I've booked one hour on [date, time] to kick off. By the end I'd like us to have agreed:</p>
+<ol>
+<li>The one workflow we start with</li>
+<li>How we'll measure it, and what counts as success</li>
+<li>Who does what, and how much time it needs from each of you</li>
+<li>The access and security steps, with a name and a date on each</li>
+</ol>
+<p>A two page pre read is attached. It takes ten minutes. If something in it is wrong, please tell me before the meeting.</p>
+<p>Two things I need before we meet:</p>
+<ul>
+<li>[Technical owner]: could you start the access request for [systems]? Details are on page 2</li>
+<li>[Security contact]: a one page data flow summary is attached. Who should review it?</li>
+</ul>
+<p>Thanks,
+[Name]</p>
+</blockquote>
+<p>Agenda and pre read: <a href="../templates/kickoff.html">kickoff template</a>.</p>
+<h2 id="2-access-chaser">2. Access chaser<a class="anchor" href="#2-access-chaser" title="Permanent link">#</a></h2>
+<p>Polite, specific, and it makes the cost of waiting visible. Copy the champion, not the sponsor, the first time.</p>
+<blockquote>
+<p><strong>Subject:</strong> Still need: read access to [system] (requested [date], ticket [number])</p>
+<p>Hi [Name],</p>
+<p>Quick nudge on the access request below. I asked for it on [date] and we planned to have it by [date].</p>
+<ul>
+<li><strong>What:</strong> read only access to [system / tables / space] for [account name]</li>
+<li><strong>Why:</strong> it's what the [feature] reads to [do the thing]</li>
+<li><strong>Ticket:</strong> [number]</li>
+</ul>
+<p>I'm building against the sample export in the meantime, so we haven't lost time yet. If it isn't in place by [date], the first user session on [date] moves by the same number of days.</p>
+<p>Is there anything you need from me to get this approved? If a different person owns it, point me at them and I'll chase.</p>
+<p>Thanks,
+[Name]</p>
+</blockquote>
+<p><strong>Second chaser (two working days later), to the champion:</strong></p>
+<blockquote>
+<p>Hi [Champion], the [system] access is now [N] days late and it will start moving our dates from [day]. Could you help me unblock it, or tell me who can? I've put it in Friday's update as a risk so [Sponsor] isn't surprised.</p>
+</blockquote>
+<h2 id="3-weekly-update-cover">3. Weekly update cover<a class="anchor" href="#3-weekly-update-cover" title="Permanent link">#</a></h2>
+<p>The update itself is the <a href="../templates/weekly-status.html">weekly update template</a>. The cover email is three lines so it gets read on a phone.</p>
+<blockquote>
+<p><strong>Subject:</strong> [Use case] week [N]: [🟢 on track / 🟡 at risk / 🔴 blocked], [headline in six words]</p>
+<p>Hi [Sponsor],</p>
+<p><strong>Headline:</strong> [one line].
+<strong>The number:</strong> [primary metric] is [value] against a target of [target] ([last week's value] last week).
+<strong>I need from you:</strong> [decision or "nothing this week"] by [date].</p>
+<p>Full update below / attached.</p>
+<p>[Name]</p>
+</blockquote>
+<h2 id="4-bad-news">4. Bad news<a class="anchor" href="#4-bad-news" title="Permanent link">#</a></h2>
+<p>Phone first. This email is the written record. Facts in this order: what happened, who's affected, what's already done, what's next, what you need. No adjectives, no excuses.</p>
+<blockquote>
+<p><strong>Subject:</strong> [Use case]: issue found today, [contained / being fixed]</p>
+<p>Hi [Sponsor],</p>
+<p>Following up on our call so you have it in writing.</p>
+<p><strong>What happened:</strong> [Plain description. Example: "This morning a draft reply quoted the old 24 hour damage claim window instead of the current 48 hours."]</p>
+<p><strong>Impact:</strong> [Who and what was affected. Example: "One draft. The agent spotted it in review and corrected it before sending. Nothing wrong reached a customer."]</p>
+<p><strong>Cause:</strong> [What you know. If you don't know yet, say so and say when you will.]</p>
+<p><strong>Done so far:</strong> [Actions already taken, with times.]</p>
+<p><strong>Next:</strong> [What happens next, who, by when.]</p>
+<p><strong>What I need from you:</strong> [A decision, or "nothing, this is for your awareness".]</p>
+<p>I'll send an update by [time and day] whether or not there's news.</p>
+<p>[Name]</p>
+</blockquote>
+<h2 id="5-scope-pushback">5. Scope pushback<a class="anchor" href="#5-scope-pushback" title="Permanent link">#</a></h2>
+<p>Say yes to the idea and no to the timing. Then give them a real path, so it doesn't read as a brush off.</p>
+<blockquote>
+<p><strong>Subject:</strong> Re: could it also do [X]?</p>
+<p>Hi [Name],</p>
+<p>Good idea, and I can see why you want it: [their reason, in their words].</p>
+<p>It isn't in the slice we agreed for this pilot, and I don't want to add it now for one reason: [it would move the readout by about N weeks / it would muddy the numbers we promised [Sponsor] / it needs a security review we haven't had].</p>
+<p>Here's what I've done instead:</p>
+<ul>
+<li>Added it to the phase 2 list, with your name on it</li>
+<li>Written up a short change request with the effort and impact (attached), so [Sponsor] can decide properly</li>
+<li>Put it on the agenda for the readout on [date], where we pick what comes next</li>
+</ul>
+<p>If it's more urgent than that, tell me and I'll take it to [Sponsor] this week with the trade off spelled out.</p>
+<p>[Name]</p>
+</blockquote>
+<p>Change request form: <a href="../templates/change-request.html">change request template</a>.</p>
+<h2 id="6-readout-invite">6. Readout invite<a class="anchor" href="#6-readout-invite" title="Permanent link">#</a></h2>
+<blockquote>
+<p><strong>Subject:</strong> [Use case] pilot results and decision, [date, time]</p>
+<p>Hi [Sponsor],</p>
+<p>The pilot ends on [date]. I'd like 30 minutes on [date, time] to show the results against the measures you signed on [date], and to get your decision on what happens next.</p>
+<p><strong>The decision:</strong> scale to [who], adjust and extend, or stop. The rule we agreed is in the pilot plan (attached, section 5).</p>
+<p><strong>Who should be there:</strong> you, [Champion], [Technical owner], [Finance, if budget is needed], and anyone whose sign off you'd want before saying yes.</p>
+<p><strong>Before the meeting:</strong> I'll send the full results on [date, one working day before]. Could I also have 15 minutes with you on [date] to walk you through the numbers first? I'd rather you saw them before the room does.</p>
+<p>[Name]</p>
+</blockquote>
+<p>Readout structure: <a href="../templates/exec-readout.html">exec readout template</a>.</p>
+<h2 id="7-handover">7. Handover<a class="anchor" href="#7-handover" title="Permanent link">#</a></h2>
+<blockquote>
+<p><strong>Subject:</strong> [Use case]: handover complete, what's changing from [date]</p>
+<p>Hi all,</p>
+<p>From [date], [Use case] is owned and run by [Owner name], with [Backup name] as backup. My regular involvement ends on [date].</p>
+<p><strong>What's in place:</strong></p>
+<ul>
+<li>Handoff document: [link]. Code, prompts, evals, dashboards, runbook</li>
+<li>[Owner] has made and shipped a change on their own ([what, when])</li>
+<li>Support model: [link]. Questions go to [tier 1 route] first</li>
+<li>My access to [systems] will be removed on [date]</li>
+</ul>
+<p><strong>What's open:</strong></p>
+<ul>
+<li>[Open item, owner, date]</li>
+<li>Phase 2 list: [link]. The top two are [A] and [B]</li>
+</ul>
+<p><strong>If something goes wrong:</strong> follow the runbook in the handoff doc. For anything [Owner] can't resolve, contact [vendor support route]. Until [hypercare end date] you can also reach me directly at [contact].</p>
+<p>Thank you all, and [Champion] and [Owner] in particular. [One specific, true thing they did that made the difference.]</p>
+<p>[Name]</p>
+</blockquote>
+<p>Checklist behind this email: <a href="../templates/handoff.html">handoff template</a>.</p>
+      <nav class="prev-next"><a class="pn prev" href="../templates/index.html"><small>Previous</small><span>Templates</span></a><span></span></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/templates/email-pack.md">Edit this page on GitHub</a>
+        <span>MIT · FDE Field Guide</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <div class="toc">
+<ul>
+<li><a href="#1-kickoff">1. Kickoff</a></li>
+<li><a href="#2-access-chaser">2. Access chaser</a></li>
+<li><a href="#3-weekly-update-cover">3. Weekly update cover</a></li>
+<li><a href="#4-bad-news">4. Bad news</a></li>
+<li><a href="#5-scope-pushback">5. Scope pushback</a></li>
+<li><a href="#6-readout-invite">6. Readout invite</a></li>
+<li><a href="#7-handover">7. Handover</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

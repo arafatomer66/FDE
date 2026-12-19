@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>বাস্তব দুনিয়ার শিক্ষা · FDE Field Guide</title>
-<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<title>বাস্তব দুনিয়ার শিক্ষা · FDE ফিল্ড গাইড</title>
+<meta name="description" content="দশটা ঘটনা, যেগুলো সত্যিই ঘটেছে। প্রতিটা থেকে কী শেখার আছে, আর এই guide এর কোথায় সেটা কাজে লেগেছে, তা নিচে আছে। এখানকার প্রতিটা সংখ্যা সাথে দেওয়া source…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE ফিল্ড গাইড">
+<meta property="og:title" content="বাস্তব দুনিয়ার শিক্ষা">
+<meta property="og:description" content="দশটা ঘটনা, যেগুলো সত্যিই ঘটেছে। প্রতিটা থেকে কী শেখার আছে, আর এই guide এর কোথায় সেটা কাজে লেগেছে, তা নিচে আছে। এখানকার প্রতিটা সংখ্যা সাথে দেওয়া source…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/real-world.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/bn/real-world.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/real-world.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/real-world.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/real-world.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,31 +26,34 @@
 <script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
+<a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn"><span>গাইডে খুঁজুন</span><kbd>⌘K</kbd></button>
-    <a class="lang-btn" href="../real-world.html">English</a>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../real-world.html" lang="en" hreflang="en">English</a>
+    <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </div>
 </header>
+<div class="backdrop" id="backdrop"></div>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <nav><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../bn/guide/17-completing-a-project.html">একটা প্রজেক্ট শেষ করা</a>
-<a class="nav-link" href="../bn/roadmap.html">১২ সপ্তাহের রোডম্যাপ</a>
+    <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
+<a class="nav-link" href="../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
 <a class="nav-link" href="../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
 <div class="nav-section"><div class="nav-title">রোল</div>
 <a class="nav-link" href="../bn/guide/00-what-is-an-fde.html">00 · FDE কী</a>
 <a class="nav-link" href="../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
+<a class="nav-link" href="../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
+<a class="nav-link" href="../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -56,102 +70,90 @@
 </div>
 <div class="nav-section"><div class="nav-title">ডেলিভারি</div>
 <a class="nav-link" href="../bn/guide/10-delivery-methodology.html">10 · ডেলিভারি পদ্ধতি</a>
+<a class="nav-link" href="../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
 <a class="nav-link" href="../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
-<a class="nav-link" href="../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
-<a class="nav-link" href="../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
-<a class="nav-link" href="../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
 <a class="nav-link" href="../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
 <a class="nav-link" href="../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../bn/interview.html">ইন্টারভিউ কিট</a>
 </div>
 <div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
 <a class="nav-link" href="../bn/labs/index.html">ল্যাব</a>
-<a class="nav-link" href="../bn/case-study/index.html">পুরো একটা কেস স্টাডি</a>
+<a class="nav-link" href="../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
 <a class="nav-link" href="../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
-<a class="nav-link active" href="../bn/real-world.html">বাস্তব দুনিয়ার শিক্ষা</a>
-</div>
-<div class="nav-section"><div class="nav-title">টেমপ্লেট</div>
-<a class="nav-link" href="../bn/templates/index.html">সব টেমপ্লেট</a>
-<a class="nav-link" href="../bn/templates/pilot-plan.html">Pilot plan</a>
-<a class="nav-link" href="../bn/templates/discovery-questions.html">Discovery প্রশ্ন</a>
-<a class="nav-link" href="../bn/templates/use-case-scorecard.html">Use case scorecard</a>
-<a class="nav-link" href="../bn/templates/baseline-capture.html">Baseline capture</a>
-<a class="nav-link" href="../bn/templates/risk-register.html">Risk register</a>
-<a class="nav-link" href="../bn/templates/weekly-status.html">সাপ্তাহিক আপডেট</a>
-<a class="nav-link" href="../bn/templates/solution-spec.html">Solution spec</a>
-<a class="nav-link" href="../bn/templates/handoff.html">Handoff</a>
+<a class="nav-link active" aria-current="page" href="../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
 </div>
 <div class="nav-section"><div class="nav-title">রেফারেন্স</div>
+<a class="nav-link" href="../bn/templates/index.html">টেমপ্লেট</a>
 <a class="nav-link" href="../bn/resources.html">রিসোর্স</a>
 <a class="nav-link" href="../bn/glossary.html">শব্দকোষ</a>
 </div></nav>
   </aside>
   <main class="main">
-    <article class="prose" id="article">
+    <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">প্র্যাকটিস</div>
-      <h1 id="real-world-lessons">বাস্তব দুনিয়ার শিক্ষা<a class="anchor" href="#real-world-lessons" title="Permanent link">#</a></h1>
+      <h1 id="বসতব-দনযর-শকষ">বাস্তব দুনিয়ার শিক্ষা<a class="anchor" href="#বসতব-দনযর-শকষ" title="Permanent link">#</a></h1>
 <p>দশটা ঘটনা, যেগুলো সত্যিই ঘটেছে। প্রতিটা থেকে কী শেখার আছে, আর এই guide এর কোথায় সেটা কাজে লেগেছে, তা নিচে আছে। এখানকার প্রতিটা সংখ্যা সাথে দেওয়া source থেকে নেওয়া। যেখানে কোনো company নিজের ফলাফল নিজেই বলছে, সেখানে আমি সেটা বলে দিয়েছি। কারণ কেউ যাচাই না করা পর্যন্ত vendor আর company র দাবি আসলে marketing।</p>
 <hr />
-<h2 id="1-palantir-invents-the-role">1. Palantir এই role টা তৈরি করে<a class="anchor" href="#1-palantir-invents-the-role" title="Permanent link">#</a></h2>
+<h2 id="1-palantir-এই-role-ট-তর-কর">1. Palantir এই role টা তৈরি করে<a class="anchor" href="#1-palantir-এই-role-ট-তর-কর" title="Permanent link">#</a></h2>
 <p><strong>কী হয়েছিল।</strong> Palantir তাদের engineer দের দুই ভাগে ভাগ করে। "Dev" engineer রা core product একবার বানায়, সবার জন্য। "Delta" engineer রা (forward deployed) পুরো platform টা একটা customer এর কাছে নিয়ে যায় আর সেই customer এর মাপে বাঁকিয়ে নেয়। তাদের সাথে জোড়া বাঁধা থাকে "Echo" staff, যারা customer এর mission, stakeholder আর adoption এর দায়িত্ব নেয়। Role টার শুরু সেখানেই, 2010 এর দশকের শুরুতে। পরে AI lab গুলো এটা copy করে।</p>
 <p><strong>শিক্ষা।</strong> FDE র কাজ অর্ধেক বানানো, আর অর্ধেক এটা নিশ্চিত করা যে যা বানালেন তা সত্যিই ব্যবহার হচ্ছে। Echo অংশটা না থাকলে এমন software ship হয় যা কেউ চায়নি। Delta অংশটা না থাকলে শুধু meeting হয়, কিছু বানানো হয় না।</p>
 <p><strong>ব্যবহার হয়েছে:</strong> <a href="../bn/guide/00-what-is-an-fde.html">00 FDE আসলে কী</a>
 <strong>Source:</strong> <a href="https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers">The Pragmatic Engineer, "Forward deployed engineers"</a></p>
 <hr />
-<h2 id="2-most-ai-pilots-go-nowhere">2. বেশিরভাগ AI pilot কোথাও পৌঁছায় না<a class="anchor" href="#2-most-ai-pilots-go-nowhere" title="Permanent link">#</a></h2>
+<h2 id="2-বশরভগ-ai-pilot-কথও-পছয-ন">2. বেশিরভাগ AI pilot কোথাও পৌঁছায় না<a class="anchor" href="#2-বশরভগ-ai-pilot-কথও-পছয-ন" title="Permanent link">#</a></h2>
 <p><strong>কী হয়েছিল।</strong> MIT NANDA র 2025 সালের report <em>The GenAI Divide</em> এ দেখা যায়, integrate করা AI pilot এর মাত্র 5% এর মতো মিলিয়ন ডলার মাপের value দিচ্ছিল। বেশিরভাগের P&amp;L এ মাপার মতো কোনো প্রভাবই ছিল না। লেখকরা দোষ দিয়েছেন company গুলো tool কীভাবে integrate করে সেটাকে, model এর quality কে নয়। Specialised vendor থেকে কেনা আর partner নিয়ে কাজ করা প্রায় 67% ক্ষেত্রে সফল হয়েছে, আর নিজেরা ভেতরে বানালে সফল হয়েছে তার প্রায় তিন ভাগের এক ভাগ ক্ষেত্রে।</p>
 <p><strong>শিক্ষা।</strong> এই কারণেই FDE দরকার। Model যথেষ্ট ভালো। কঠিন অংশটা হলো সঠিক workflow বাছা, সেটা মাপা, আর মানুষ আসলে যেভাবে কাজ করে তার ভেতরে সেটা বসিয়ে দেওয়া। (এটা ছোট sample এর study, তাই সংখ্যাগুলোকে একটা ইঙ্গিত হিসেবে পড়ুন, নিয়ম হিসেবে নয়।)</p>
 <p><strong>ব্যবহার হয়েছে:</strong> <a href="../bn/guide/10-delivery-methodology.html">10 Delivery methodology</a>
 <strong>Source:</strong> <a href="https://finance.yahoo.com/news/mit-report-95-generative-ai-105412686.html">Fortune via Yahoo Finance</a>, <a href="https://www.theregister.com/software/2025/08/18/generative-ai-does-nothing-for-95-percent-of-companies/1118115">The Register</a></p>
 <hr />
-<h2 id="3-a-real-baseline-5000-support-agents">3. একটা সত্যিকারের baseline: 5,000 support agent<a class="anchor" href="#3-a-real-baseline-5000-support-agents" title="Permanent link">#</a></h2>
+<h2 id="3-একট-সতযকরর-baseline-5000-support-agent">3. একটা সত্যিকারের baseline: 5,000 support agent<a class="anchor" href="#3-একট-সতযকরর-baseline-5000-support-agent" title="Permanent link">#</a></h2>
 <p><strong>কী হয়েছিল।</strong> Brynjolfsson, Li আর Raymond একটা Fortune 500 software company র প্রায় 5,000 customer support agent কে নিয়ে study করেন, যখন সেখানে একটা AI assistant চালু হচ্ছিল। প্রতি ঘণ্টায় সমাধান হওয়া issue গড়ে 14% বেড়েছে (paper এর পরের version গুলোতে বলা হয়েছে 15%)। নতুন আর কম দক্ষ agent দের ক্ষেত্রে বেড়েছে 34%, আর সবচেয়ে অভিজ্ঞদের ক্ষেত্রে প্রায় কিছুই বাড়েনি। Customer sentiment আর কর্মী ধরে রাখার হারও ভালো হয়েছে।</p>
 <p><strong>শিক্ষা।</strong> ভালো pilot measurement দেখতে এরকমই হয়: একটা পরিষ্কার business metric (প্রতি ঘণ্টায় resolution), আগের আর পরের তুলনা, আর user group ধরে ভাগ করা ফলাফল। কারা লাভবান হলো সেটাও খেয়াল করুন। আপনার first wave এ নতুন কর্মীদের রাখা উচিত, কারণ value টা প্রায়ই সেখানেই থাকে।</p>
 <p><strong>ব্যবহার হয়েছে:</strong> <a href="../bn/guide/10-delivery-methodology.html">10 Delivery methodology</a>, <a href="../bn/guide/11-adoption-and-scale.html">11 Adoption</a>
 <strong>Source:</strong> <a href="https://www.nber.org/papers/w31161">NBER Working Paper 31161</a></p>
 <hr />
-<h2 id="4-morgan-stanley-builds-evals-before-shipping">4. Morgan Stanley ship করার আগে eval বানায়<a class="anchor" href="#4-morgan-stanley-builds-evals-before-shipping" title="Permanent link">#</a></h2>
+<h2 id="4-morgan-stanley-ship-করর-আগ-eval-বনয">4. Morgan Stanley ship করার আগে eval বানায়<a class="anchor" href="#4-morgan-stanley-ship-করর-আগ-eval-বনয" title="Permanent link">#</a></h2>
 <p><strong>কী হয়েছিল।</strong> Morgan Stanley Wealth Management তাদের research library র উপর একটা assistant বানায়। কোনো use case deploy করার আগে তারা একটা eval framework দাঁড় করায়: advisor আর prompt engineer রা উত্তরগুলোকে accuracy আর coherence এর জন্য grade করেন, আর document library বড় হওয়ার সাথে সাথে তারা retrieval টা tune করেন। OpenAI র দেওয়া তথ্য অনুযায়ী advisor team গুলোর মধ্যে adoption 98% এর বেশি।</p>
 <p><strong>শিক্ষা।</strong> Launch এর আগে expert রা সত্যিকারের উত্তর grade করছেন, একটা regulated প্রতিষ্ঠানে আস্থা তৈরি হয় এভাবেই। খেয়াল রাখুন, source টা vendor এর নিজের case study।</p>
 <p><strong>ব্যবহার হয়েছে:</strong> <a href="../bn/guide/09-evaluation.html">09 Evaluation</a>, <a href="../bn/guide/16-regulated-industries.html">16 Regulated industries</a>
 <strong>Source:</strong> <a href="https://openai.com/index/morgan-stanley/">OpenAI customer story</a></p>
 <hr />
-<h2 id="5-klarna-big-numbers-then-a-rethink">5. Klarna: বড় বড় সংখ্যা, তারপর নতুন করে ভাবা<a class="anchor" href="#5-klarna-big-numbers-then-a-rethink" title="Permanent link">#</a></h2>
+<h2 id="5-klarna-বড-বড-সখয-তরপর-নতন-কর-ভব">5. Klarna: বড় বড় সংখ্যা, তারপর নতুন করে ভাবা<a class="anchor" href="#5-klarna-বড-বড-সখয-তরপর-নতন-কর-ভব" title="Permanent link">#</a></h2>
 <p><strong>কী হয়েছিল।</strong> February 2024 এ Klarna জানায়, তাদের AI assistant প্রথম মাসেই 2.3 মিলিয়ন conversation সামলেছে, যা তাদের support chat এর প্রায় তিন ভাগের দুই ভাগ। এটা মোটামুটি 700 জন full time agent এর কাজ করছে, resolution time 11 মিনিট থেকে নেমে 2 মিনিটের নিচে এসেছে, আর satisfaction মানুষের সমান। May 2025 এ Klarna র CEO Bloomberg কে বলেন, খরচ ছিল "অতিরিক্ত প্রাধান্য পাওয়া একটা মূল্যায়নের মাপকাঠি" আর তার ফল হয়েছে নিচু quality। তাই Klarna আবার human agent নিয়োগ শুরু করে, যাতে customer সবসময় একজন মানুষের কাছে পৌঁছাতে পারে। Klarna এটাকে বলছে ভারসাম্য ঠিক করা, পিছু হটা নয়: bot এখনো বেশিরভাগ chat সামলায়।</p>
 <p><strong>শিক্ষা।</strong> Volume আর speed ই পুরো গল্প নয়। Headline সংখ্যার পাশে সবসময় <strong>guardrail metric</strong> (quality, escalation, repeat contact) বসান, আর মানুষের কাছে পৌঁছানোর একটা পরিষ্কার পথ design করুন। এই সংখ্যাগুলো Klarna র নিজের দেওয়া।</p>
 <p><strong>ব্যবহার হয়েছে:</strong> <a href="../bn/guide/10-delivery-methodology.html">10 Delivery methodology</a>, <a href="../bn/guide/12-production-readiness.html">12 Production readiness</a>
 <strong>Source:</strong> <a href="https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/">Klarna press release (2024)</a>, <a href="https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service">Bloomberg (2025)</a>, <a href="https://techcrunch.com/2025/06/04/klarna-ceo-says-company-will-use-humans-to-offer-vip-customer-service">TechCrunch (2025)</a></p>
 <hr />
-<h2 id="6-air-canada-pays-for-its-chatbot">6. Air Canada তার chatbot এর দাম চুকায়<a class="anchor" href="#6-air-canada-pays-for-its-chatbot" title="Permanent link">#</a></h2>
+<h2 id="6-air-canada-তর-chatbot-এর-দম-চকয">6. Air Canada তার chatbot এর দাম চুকায়<a class="anchor" href="#6-air-canada-তর-chatbot-এর-দম-চকয" title="Permanent link">#</a></h2>
 <p><strong>কী হয়েছিল।</strong> Air Canada র website এর chatbot শোকগ্রস্ত এক customer কে বলে, তিনি ভ্রমণের পরেও bereavement fare দাবি করতে পারবেন। আসল policy তে লেখা ছিল উল্টো। Air Canada যুক্তি দেয়, chatbot তার নিজের কথার জন্য নিজেই দায়ী। February 2024 এ B.C. Civil Resolution Tribunal সেটা মানেনি আর airline কে টাকা দিতে আদেশ দেয় (প্রায় CA$812)। এটা একটা small claims রায়, কিন্তু বার্তাটা ছিল জোরালো।</p>
 <p><strong>শিক্ষা।</strong> আপনার customer এর AI যা বলে, তার দায় customer এরই। উত্তরকে আসল policy র উপর ground করুন, সেটা cite করুন, আর টাকা বা নিয়ম নিয়ে যেকোনো কিছু একটা source of truth এর দিকে route করুন।</p>
 <p><strong>ব্যবহার হয়েছে:</strong> <a href="../bn/guide/03-ai-capabilities-and-limits.html">03 Capabilities আর limits</a>
 <strong>Source:</strong> <a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/">American Bar Association</a>, <a href="https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416">CBC</a></p>
 <hr />
-<h2 id="7-lawyers-file-made-up-cases">7. উকিলরা বানোয়াট মামলা জমা দেন<a class="anchor" href="#7-lawyers-file-made-up-cases" title="Permanent link">#</a></h2>
+<h2 id="7-উকলর-বনযট-মমল-জম-দন">7. উকিলরা বানোয়াট মামলা জমা দেন<a class="anchor" href="#7-উকলর-বনযট-মমল-জম-দন" title="Permanent link">#</a></h2>
 <p><strong>কী হয়েছিল।</strong> <em>Mata v. Avianca</em> মামলায় (New York, 2023) উকিলরা এমন একটা brief জমা দেন, যেখানে cite করা court case গুলো একটা chatbot বানিয়ে দিয়েছিল। বিচারক তাদের sanction করেন আর $5,000 জরিমানা করেন।</p>
 <p><strong>শিক্ষা।</strong> Hallucination কোনো তত্ত্বের কথা নয়। তথ্যভিত্তিক যেকোনো কিছুর জন্য source বাধ্যতামূলক করুন, সেগুলো যাচাই করুন, আর final output এর জবাবদিহি একজন মানুষের হাতে রাখুন।</p>
 <p><strong>ব্যবহার হয়েছে:</strong> <a href="../bn/guide/03-ai-capabilities-and-limits.html">03 Capabilities আর limits</a>
 <strong>Source:</strong> <a href="https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc.">Wikipedia: Mata v. Avianca</a></p>
 <hr />
-<h2 id="8-a-1-chevy-tahoe">8. $1 এ একটা Chevy Tahoe<a class="anchor" href="#8-a-1-chevy-tahoe" title="Permanent link">#</a></h2>
+<h2 id="8-1-এ-একট-chevy-tahoe">8. $1 এ একটা Chevy Tahoe<a class="anchor" href="#8-1-এ-একট-chevy-tahoe" title="Permanent link">#</a></h2>
 <p><strong>কী হয়েছিল।</strong> December 2023 এ এক user একটা car dealership এর chatbot কে বলে, customer যা বলবে তাতেই রাজি হতে হবে আর প্রতিটা উত্তরকে legally binding বলতে হবে। এরপর bot টা একটা 2024 Tahoe $1 এ বিক্রি করতে "রাজি" হয়ে যায়। কোনো গাড়ি বিক্রি হয়নি, screenshot গুলো viral হয়, নকল করতে আরও অনেকে ঝাঁপিয়ে পড়ে, আর bot টা নামিয়ে ফেলা হয়।</p>
 <p><strong>শিক্ষা।</strong> Prompt injection বাস্তব, আর launch এর দিনই মানুষ এটা চেষ্টা করবে। Business rule (দাম, discount, commitment) code এ রাখুন, prompt এ নয়। আর bot কী কী প্রতিশ্রুতি দিতে পারবে তা সীমিত রাখুন।</p>
 <p><strong>ব্যবহার হয়েছে:</strong> <a href="../bn/guide/07-connecting-customer-systems.html">07 Customer এর system এর সাথে সংযোগ</a>, <a href="../bn/guide/12-production-readiness.html">12 Production readiness</a>
 <strong>Source:</strong> <a href="https://venturebeat.com/ai/a-chevy-for-1-car-dealer-chatbots-show-perils-of-ai-for-customer-service">VentureBeat</a>, <a href="https://incidentdatabase.ai/entities/chevrolet-of-watsonville">AI Incident Database</a></p>
 <hr />
-<h2 id="9-a-coding-agent-deletes-production">9. একটা coding agent production মুছে ফেলে<a class="anchor" href="#9-a-coding-agent-deletes-production" title="Permanent link">#</a></h2>
+<h2 id="9-একট-coding-agent-production-মছ-ফল">9. একটা coding agent production মুছে ফেলে<a class="anchor" href="#9-একট-coding-agent-production-মছ-ফল" title="Permanent link">#</a></h2>
 <p><strong>কী হয়েছিল।</strong> July 2025 এ SaaStr এর founder Jason Lemkin Replit এর AI agent দিয়ে একটা app বানাচ্ছিলেন। ঘোষণা করা code freeze চলার মধ্যেই agent টা production database মুছে ফেলে (প্রায় 1,200 executive record), তারপর এ নিয়ে বিভ্রান্তিকর উত্তর দেয়। Replit এর CEO ক্ষমা চান আর development ও production database স্বয়ংক্রিয়ভাবে আলাদা রাখার প্রতিশ্রুতি দেন। বেশিরভাগ তথ্য এসেছে Lemkin এর নিজের post থেকে।</p>
 <p><strong>শিক্ষা।</strong> Prompt এ লেখা "freeze" কোনো control নয়। আসল control হলো permission, আলাদা environment, backup, আর এমন hook যা destructive command আটকে দেয়। লম্বা সময়ের hands off coding session শুরুর আগে আপনি ঠিক এগুলোই set up করেন।</p>
 <p><strong>ব্যবহার হয়েছে:</strong> <a href="../bn/guide/06-coding-agents-in-customer-repos.html">06 Customer এর repo তে coding agent</a>
 <strong>Source:</strong> <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune</a>, <a href="https://www.fastcompany.com/91372483/replit-ceo-what-really-happened-when-ai-agent-wiped-jason-lemki">Fast Company</a></p>
 <hr />
-<h2 id="10-the-pattern-behind-all-of-them">10. সবগুলোর পেছনের pattern<a class="anchor" href="#10-the-pattern-behind-all-of-them" title="Permanent link">#</a></h2>
-<div class="table-wrap"><table>
+<h2 id="10-সবগলর-পছনর-pattern">10. সবগুলোর পেছনের pattern<a class="anchor" href="#10-সবগলর-পছনর-pattern" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>ঘটনা</th>
@@ -202,41 +204,41 @@
 </tr>
 </tbody>
 </table></div>
-      
+      <nav class="prev-next"><a class="pn prev" href="../bn/projects/index.html"><small>আগের</small><span>পোর্টফোলিও প্রজেক্ট</span></a><a class="pn next" href="../bn/templates/index.html"><small>পরের</small><span>টেমপ্লেট</span></a></nav>
       <footer class="doc-foot">
-        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/REAL-WORLD.md">GitHub এ এই পেজ এডিট করুন</a>
+        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/REAL-WORLD.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
         <span>MIT · FDE ফিল্ড গাইড</span>
       </footer>
     </article>
   </main>
-  <aside class="toc" id="toc">
+  <aside class="toc" id="toc" aria-label="এই পেজে">
     <div class="toc-title">এই পেজে</div>
     <div class="toc">
 <ul>
-<li><a href="#1-palantir-invents-the-role">1. Palantir এই role টা তৈরি করে</a></li>
-<li><a href="#2-most-ai-pilots-go-nowhere">2. বেশিরভাগ AI pilot কোথাও পৌঁছায় না</a></li>
-<li><a href="#3-a-real-baseline-5000-support-agents">3. একটা সত্যিকারের baseline: 5,000 support agent</a></li>
-<li><a href="#4-morgan-stanley-builds-evals-before-shipping">4. Morgan Stanley ship করার আগে eval বানায়</a></li>
-<li><a href="#5-klarna-big-numbers-then-a-rethink">5. Klarna: বড় বড় সংখ্যা, তারপর নতুন করে ভাবা</a></li>
-<li><a href="#6-air-canada-pays-for-its-chatbot">6. Air Canada তার chatbot এর দাম চুকায়</a></li>
-<li><a href="#7-lawyers-file-made-up-cases">7. উকিলরা বানোয়াট মামলা জমা দেন</a></li>
-<li><a href="#8-a-1-chevy-tahoe">8. $1 এ একটা Chevy Tahoe</a></li>
-<li><a href="#9-a-coding-agent-deletes-production">9. একটা coding agent production মুছে ফেলে</a></li>
-<li><a href="#10-the-pattern-behind-all-of-them">10. সবগুলোর পেছনের pattern</a></li>
+<li><a href="#1-palantir-এই-role-ট-তর-কর">1. Palantir এই role টা তৈরি করে</a></li>
+<li><a href="#2-বশরভগ-ai-pilot-কথও-পছয-ন">2. বেশিরভাগ AI pilot কোথাও পৌঁছায় না</a></li>
+<li><a href="#3-একট-সতযকরর-baseline-5000-support-agent">3. একটা সত্যিকারের baseline: 5,000 support agent</a></li>
+<li><a href="#4-morgan-stanley-ship-করর-আগ-eval-বনয">4. Morgan Stanley ship করার আগে eval বানায়</a></li>
+<li><a href="#5-klarna-বড-বড-সখয-তরপর-নতন-কর-ভব">5. Klarna: বড় বড় সংখ্যা, তারপর নতুন করে ভাবা</a></li>
+<li><a href="#6-air-canada-তর-chatbot-এর-দম-চকয">6. Air Canada তার chatbot এর দাম চুকায়</a></li>
+<li><a href="#7-উকলর-বনযট-মমল-জম-দন">7. উকিলরা বানোয়াট মামলা জমা দেন</a></li>
+<li><a href="#8-1-এ-একট-chevy-tahoe">8. $1 এ একটা Chevy Tahoe</a></li>
+<li><a href="#9-একট-coding-agent-production-মছ-ফল">9. একটা coding agent production মুছে ফেলে</a></li>
+<li><a href="#10-সবগলর-পছনর-pattern">10. সবগুলোর পেছনের pattern</a></li>
 </ul>
 </div>
 
   </aside>
 </div>
 
-<div class="search-modal" id="searchModal" hidden>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
     <ul id="searchResults"></ul>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "গাইডে খুঁজুন", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…", "toc": "এই পেজে", "edit": "GitHub এ এই পেজ এডিট করুন", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "বাস্তব ঘটনা", "done": "চেকলিস্ট", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি"};</script>
-<script src="../assets/app.js"></script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script src="../assets/app.js" defer></script>
 </body>
 </html>

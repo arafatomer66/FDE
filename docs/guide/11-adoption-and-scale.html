@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>11. Adoption and scale · FDE Field Guide</title>
-<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<meta name="description" content="A pilot that works but nobody uses is a failed pilot. This module is about people: who they are, what each one needs, and what has to be in place before you…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="11. Adoption and scale">
+<meta property="og:description" content="A pilot that works but nobody uses is a failed pilot. This module is about people: who they are, what each one needs, and what has to be in place before you…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/guide/11-adoption-and-scale.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/guide/11-adoption-and-scale.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/guide/11-adoption-and-scale.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/guide/11-adoption-and-scale.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/guide/11-adoption-and-scale.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,24 +26,25 @@
 <script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
-    <a class="lang-btn" href="../bn/guide/11-adoption-and-scale.html">বাংলা</a>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../bn/guide/11-adoption-and-scale.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </div>
 </header>
+<div class="backdrop" id="backdrop"></div>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <nav><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../guide/17-completing-a-project.html">Completing a project</a>
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
 <a class="nav-link" href="../roadmap.html">12 week roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
@@ -40,6 +52,9 @@
 <div class="nav-section"><div class="nav-title">Role</div>
 <a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -56,45 +71,40 @@
 </div>
 <div class="nav-section"><div class="nav-title">Deliver</div>
 <a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
-<a class="nav-link active" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
-<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link active" aria-current="page" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
+<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
+<a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
-<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
-<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
 <a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
 <a class="nav-link" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../interview.html">Interview kit</a>
 </div>
 <div class="nav-section"><div class="nav-title">Practice</div>
 <a class="nav-link" href="../labs/index.html">Labs</a>
 <a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../case-study/documents.html">Case study documents</a>
 <a class="nav-link" href="../projects/index.html">Portfolio projects</a>
 <a class="nav-link" href="../real-world.html">Real world lessons</a>
 </div>
-<div class="nav-section"><div class="nav-title">Templates</div>
-<a class="nav-link" href="../templates/index.html">All templates</a>
-<a class="nav-link" href="../templates/pilot-plan.html">Pilot plan</a>
-<a class="nav-link" href="../templates/discovery-questions.html">Discovery questions</a>
-<a class="nav-link" href="../templates/use-case-scorecard.html">Use case scorecard</a>
-<a class="nav-link" href="../templates/baseline-capture.html">Baseline capture</a>
-<a class="nav-link" href="../templates/risk-register.html">Risk register</a>
-<a class="nav-link" href="../templates/weekly-status.html">Weekly update</a>
-<a class="nav-link" href="../templates/solution-spec.html">Solution spec</a>
-<a class="nav-link" href="../templates/handoff.html">Handoff</a>
-</div>
 <div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="../templates/index.html">Templates</a>
 <a class="nav-link" href="../resources.html">Resources</a>
 <a class="nav-link" href="../glossary.html">Glossary</a>
 </div></nav>
   </aside>
   <main class="main">
-    <article class="prose" id="article">
+    <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Deliver</div>
       <h1 id="11-adoption-and-scale">11. Adoption and scale<a class="anchor" href="#11-adoption-and-scale" title="Permanent link">#</a></h1>
-<p>A pilot that works but nobody uses is a failed pilot. This module is about people.</p>
+<blockquote>
+<p><strong>Time:</strong> about 3 hours · <strong>Before this:</strong> modules 10, 13 · <strong>You'll be able to:</strong> map the people around a pilot, get a first wave using the tool, and plan training, support and expansion after it works</p>
+</blockquote>
+<p>A pilot that works but nobody uses is a failed pilot. This module is about people: who they are, what each one needs, and what has to be in place before you scale.</p>
 <h2 id="the-adoption-curve-on-an-account">The adoption curve on an account<a class="anchor" href="#the-adoption-curve-on-an-account" title="Permanent link">#</a></h2>
 <div class="codehilite"><pre><span></span><code>Activation  →  First wave  →  Proven value  →  Rollout  →  Next workload  →  Platform
 </code></pre></div>
@@ -107,6 +117,217 @@
 <li><strong>Next workload:</strong> a second use case, often found by users themselves</li>
 <li><strong>Platform:</strong> AI becomes a standard part of how they work, with their own internal owners</li>
 </ul>
+<h2 id="map-the-stakeholders-in-week-one">Map the stakeholders in week one<a class="anchor" href="#map-the-stakeholders-in-week-one" title="Permanent link">#</a></h2>
+<p>Before you build anything, write down who can help the pilot, who can stop it, and who will live with it. Use <a href="../templates/stakeholder-map.html">templates/stakeholder-map.md</a>.</p>
+<h3 id="the-roles-to-find">The roles to find<a class="anchor" href="#the-roles-to-find" title="Permanent link">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Who it is</th>
+<th>What they need from you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sponsor</strong></td>
+<td>The exec who owns the business goal and signs the pilot plan</td>
+<td>The number, no surprises, a short weekly note</td>
+</tr>
+<tr>
+<td><strong>Economic buyer</strong></td>
+<td>Whoever approves the money for scale. Sometimes the sponsor, often not</td>
+<td>A business case they can defend (<a href="../guide/15-engagement-playbook.html">module 15</a>)</td>
+</tr>
+<tr>
+<td><strong>Champion</strong></td>
+<td>Runs it day to day on the customer side and wants it to work</td>
+<td>Fast answers, credit, things they can show their team</td>
+</tr>
+<tr>
+<td><strong>Technical owner</strong></td>
+<td>Their engineer who will own the system after you</td>
+<td>Clean code in their conventions, pairing, a runbook</td>
+</tr>
+<tr>
+<td><strong>Security / IT</strong></td>
+<td>Approves data access and go live</td>
+<td>Early notice, straight answers, a data flow (<a href="../guide/23-security-procurement-legal.html">module 23</a>)</td>
+</tr>
+<tr>
+<td><strong>Blocker</strong></td>
+<td>Anyone with the power and a reason to say no. Often has a fair point</td>
+<td>To be heard early, and a real answer to their concern</td>
+</tr>
+<tr>
+<td><strong>Users</strong></td>
+<td>The people whose work changes</td>
+<td>Less busywork, a voice, their top complaint fixed</td>
+</tr>
+</tbody>
+</table></div>
+<p>One person can hold two roles. A role with no name next to it is a risk: write it in the risk register.</p>
+<h3 id="the-power-interest-grid">The power / interest grid<a class="anchor" href="#the-power-interest-grid" title="Permanent link">#</a></h3>
+<p>Place each person by how much power they have over the pilot and how much they care about it. The quadrant tells you how to work with them:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Low interest</th>
+<th>High interest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>High power</strong></td>
+<td><strong>Keep satisfied.</strong> Short, rare, relevant updates. Don't let them be surprised</td>
+<td><strong>Manage closely.</strong> Weekly contact, involve them in decisions</td>
+</tr>
+<tr>
+<td><strong>Low power</strong></td>
+<td><strong>Monitor.</strong> Light touch, check in now and then</td>
+<td><strong>Keep informed.</strong> Regular updates, ask for their input, they're your allies and your early warning</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="worked-example-harbor-freight-co">Worked example: Harbor Freight Co.<a class="anchor" href="#worked-example-harbor-freight-co" title="Permanent link">#</a></h3>
+<p>This is a made up map for the fictional pilot. The names are the cast of the <a href="../case-study/documents.html#1-stakeholder-map">case study</a>, where the full version is filled in.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Person</th>
+<th>Role</th>
+<th>Power</th>
+<th>Interest</th>
+<th>What they care about</th>
+<th>Stance</th>
+<th>How I'll work with them</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dana Whitfield, COO</td>
+<td>Sponsor</td>
+<td>High</td>
+<td>High</td>
+<td>Getting through peak season without 20 temps</td>
+<td>Supporter</td>
+<td>Manage closely: five line note every Friday, 20 minute call every two weeks</td>
+</tr>
+<tr>
+<td>Li Chen, CFO</td>
+<td>Economic buyer for scale</td>
+<td>High</td>
+<td>Low</td>
+<td>Payback, and whether savings are cash or capacity</td>
+<td>Neutral</td>
+<td>Keep satisfied: check the rates with her in week 1, walk her through the one page business case before the readout</td>
+</tr>
+<tr>
+<td>Marcus Oyelaran, support lead</td>
+<td>Champion</td>
+<td>High</td>
+<td>High</td>
+<td>Agent workload, QA score, not being embarrassed by a wrong reply</td>
+<td>Strong supporter</td>
+<td>Manage closely: daily chat, Monday numbers review together</td>
+</tr>
+<tr>
+<td>Tom Becker, IT security lead</td>
+<td>Security reviewer</td>
+<td>High</td>
+<td>Low</td>
+<td>Customer data leaving the company, audit trail, service account scope</td>
+<td>Sceptic</td>
+<td>Keep satisfied: one pager and data flow in week 0, answers within a day</td>
+</tr>
+<tr>
+<td>Elena Ruiz, QA team lead</td>
+<td>Possible blocker</td>
+<td>Medium</td>
+<td>High</td>
+<td>Drafts lowering reply quality, QA role shrinking</td>
+<td>Sceptic at first</td>
+<td>Manage closely: ask her to grade the eval set and define "good reply"</td>
+</tr>
+<tr>
+<td>Priya Nair, platform engineer</td>
+<td>Technical owner</td>
+<td>High</td>
+<td>High</td>
+<td>Not inheriting something she can't maintain</td>
+<td>Neutral, warming</td>
+<td>Manage closely: pair twice a week, her code review on everything</td>
+</tr>
+<tr>
+<td>Jo Park, Team B lead</td>
+<td>First wave user lead, backup champion</td>
+<td>Medium</td>
+<td>High</td>
+<td>Team B's targets while they learn a new tool</td>
+<td>Supporter</td>
+<td>Keep informed: weekly in person, queue cover agreed before training</td>
+</tr>
+<tr>
+<td>Team B agents (15)</td>
+<td>Users</td>
+<td>Low</td>
+<td>High</td>
+<td>Less copy and paste, not being replaced</td>
+<td>Mixed</td>
+<td>Keep informed: hands on kickoff, office hours, visible fixes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice the move with Elena, the QA team lead. The person most likely to block is the best judge of quality in the building, so the map turns them into the grader. A blocker who helped set the bar rarely blocks the result.</p>
+<p>Review the map every two weeks. People change stance, and new people appear at scale time.</p>
+<h2 id="a-change-model-you-can-actually-use-adkar">A change model you can actually use: ADKAR<a class="anchor" href="#a-change-model-you-can-actually-use-adkar" title="Permanent link">#</a></h2>
+<p>ADKAR is Prosci's model of how one person gets through a change. It names five things a person needs, in order:</p>
+<ol>
+<li><strong>Awareness</strong> of the need for the change</li>
+<li><strong>Desire</strong> to take part in it and support it</li>
+<li><strong>Knowledge</strong> of how to change</li>
+<li><strong>Ability</strong> to put the new skills and behaviours into practice</li>
+<li><strong>Reinforcement</strong> to make the change stick</li>
+</ol>
+<p>The useful part is the order. Find the first step where a person or group is weak. That's the barrier, and work on later steps is wasted until it's fixed. Training (knowledge) does nothing for someone who has no desire.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Sign it's missing</th>
+<th>What you do at Harbor Freight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Awareness</td>
+<td>"Why are we doing this?"</td>
+<td>Dana (the COO), not you, tells Team B why: peak season volume, and nobody loses their job over it</td>
+</tr>
+<tr>
+<td>Desire</td>
+<td>"This is for management, not for me"</td>
+<td>Show what's in it for agents: no more copying tracking info from two systems. Sceptics in the first wave, their complaints fixed first</td>
+</tr>
+<tr>
+<td>Knowledge</td>
+<td>"I don't know when to trust the draft"</td>
+<td>One hour hands on session on real tickets, a one page tips doc with good and bad examples</td>
+</tr>
+<tr>
+<td>Ability</td>
+<td>They know how but are slow or avoid it</td>
+<td>Office hours, sit with them on Thursday, fix the friction (drafts too long, wrong tone)</td>
+</tr>
+<tr>
+<td>Reinforcement</td>
+<td>Use fades after week 3</td>
+<td>Usage by agent on the Monday review, the support lead praises good use, "you said, we fixed" posts, champions get credit</td>
+</tr>
+</tbody>
+</table></div>
+<p>When three agents ignored the tool in week 2 of the pilot, the temptation was more training. The real barrier was desire: the drafts were too formal to be worth editing. Fixing the drafts moved usage. More training wouldn't have.</p>
 <h2 id="bringing-on-the-first-wave">Bringing on the first wave<a class="anchor" href="#bringing-on-the-first-wave" title="Permanent link">#</a></h2>
 <ul>
 <li>Pick 10 to 30 people. Mix of enthusiasts and respected sceptics</li>
@@ -117,6 +338,70 @@
 <li>A feedback channel you actually answer within a day</li>
 <li>Fix their first top complaint visibly and fast. "You said X, we fixed it" builds trust like nothing else</li>
 </ul>
+<h2 id="the-training-plan">The training plan<a class="anchor" href="#the-training-plan" title="Permanent link">#</a></h2>
+<p>Write it down before the first session (<a href="../templates/training-plan.html">templates/training-plan.md</a>). One row per audience, because agents, team leads and the technical owner need different things.</p>
+<p>Example for Harbor Freight (illustrative):</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Audience</th>
+<th>What they need to be able to do</th>
+<th>Format</th>
+<th>Length</th>
+<th>When</th>
+<th>Who runs it</th>
+<th>How we know it worked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Team B agents</td>
+<td>Use the draft button, check the cited policy, edit, report a bad draft</td>
+<td>Hands on session on live tickets</td>
+<td>1 hour</td>
+<td>Start of week 2</td>
+<td>FDE and support lead</td>
+<td>Each agent sends 5 tickets using a draft during the session</td>
+</tr>
+<tr>
+<td>Team leads</td>
+<td>Read the usage dashboard, coach low users, handle "the AI was wrong"</td>
+<td>Walkthrough</td>
+<td>30 minutes</td>
+<td>Week 2</td>
+<td>FDE</td>
+<td>Leads run the Monday usage review alone by week 4</td>
+</tr>
+<tr>
+<td>QA team</td>
+<td>Score drafted replies on the same rubric, flag patterns</td>
+<td>Working session</td>
+<td>45 minutes</td>
+<td>Week 2</td>
+<td>FDE and QA lead</td>
+<td>QA sample includes drafted replies from week 2</td>
+</tr>
+<tr>
+<td>Technical owner</td>
+<td>Change a prompt, run the eval, deploy, roll back</td>
+<td>Pairing</td>
+<td>3 sessions</td>
+<td>Weeks 3 to 6</td>
+<td>FDE</td>
+<td>Makes a change alone while you watch</td>
+</tr>
+<tr>
+<td>New joiners later</td>
+<td>Same as agents</td>
+<td>5 minute recording and tips doc</td>
+<td>Self serve</td>
+<td>Ongoing</td>
+<td>Support lead</td>
+<td>Usage within their first week</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rules that hold everywhere: train on their real work, keep it short, record it, and always teach what the tool gets wrong and what to do about it.</p>
 <h2 id="enablement">Enablement<a class="anchor" href="#enablement" title="Permanent link">#</a></h2>
 <ul>
 <li>Short tips doc with real examples from their work</li>
@@ -124,54 +409,136 @@
 <li>Champions program: power users who help peers, get early access, get credit</li>
 <li>Record a 5 minute demo for people who missed the session</li>
 </ul>
-<h2 id="the-success-team">The success team<a class="anchor" href="#the-success-team" title="Permanent link">#</a></h2>
-<p>On the customer's side you want:</p>
-<ul>
-<li><strong>Exec sponsor:</strong> owns the business goal, unblocks budget and politics</li>
-<li><strong>Champion / program lead:</strong> runs it day to day</li>
-<li><strong>Technical owner:</strong> their engineer who'll own the system</li>
-<li><strong>Security / IT partner:</strong> involved early, not at the end</li>
-<li><strong>Power users:</strong> the voice of the users</li>
-</ul>
-<p>Map these in week one. Gaps here are risks.</p>
 <h2 id="launch">Launch<a class="anchor" href="#launch" title="Permanent link">#</a></h2>
 <p>When going beyond the first wave:</p>
 <ul>
 <li>Announcement from a leader the users respect</li>
 <li>Training at scale (sessions, recordings, docs)</li>
-<li>Support plan (who answers questions, how fast)</li>
+<li>Support model in place before day one (next section)</li>
 <li>Usage dashboard by team</li>
-<li>Stories from the pilot users</li>
+<li>Stories from the pilot users, told by the pilot users</li>
 </ul>
+<h2 id="support-after-go-live">Support after go live<a class="anchor" href="#support-after-go-live" title="Permanent link">#</a></h2>
+<p>During the pilot, support is you. That doesn't scale and it must not survive your exit. Agree a support model before rollout (<a href="../templates/support-model.html">templates/support-model.md</a>).</p>
+<p><strong>Tiers.</strong> Who answers what:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Who</th>
+<th>Handles</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Self serve</td>
+<td>Tips doc, recording, FAQ</td>
+<td>"How do I regenerate a draft?"</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Champions and team leads</td>
+<td>How to questions, "is this draft right?", collecting bad examples</td>
+<td>"The draft cited the wrong policy" gets logged with the ticket number</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Customer's technical owner</td>
+<td>Bugs, prompt changes, access, integrations down</td>
+<td>Draft button errors, tracking API failing</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Your company's support (and you, during hypercare)</td>
+<td>Product defects, platform incidents</td>
+<td>Model API outage, a product bug</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hypercare.</strong> The first weeks after go live, when you deliberately staff support above normal: you're in the channel, office hours continue, issues are reviewed daily, and fixes ship fast. Agree three things up front: how long it lasts, what the response times are, and the exit criteria (for example, no open serious issues, tier 1 and 2 handling questions without you, usage steady). Then hypercare ends on a date, not when people stop asking.</p>
+<p><strong>Who answers what, in writing.</strong> One table in the support model: issue type, first contact, response time, escalation. The response times are the customer's to set. Your job is to make sure every row has a name.</p>
+<h2 id="the-expansion-plan-after-the-pilot">The expansion plan after the pilot<a class="anchor" href="#the-expansion-plan-after-the-pilot" title="Permanent link">#</a></h2>
+<p>A scale decision needs a plan, not just a yes. Bring this to the readout:</p>
+<ol>
+<li><strong>Waves.</strong> Who goes when, and why in that order. Harbor Freight: Team B (done), then two more teams, then the rest, all before peak season. Don't launch the last wave in the busiest week of the year</li>
+<li><strong>Gates between waves.</strong> The same guardrails as the pilot. If QA score drops below the minimum in wave 2, wave 3 waits</li>
+<li><strong>What changes at scale.</strong> Cost per month at full volume, rate limits, monitoring, on call, the support model above</li>
+<li><strong>People.</strong> Training plan per wave, champions in every team, the leader who announces it</li>
+<li><strong>Ownership.</strong> The technical owner and the champion are named for the long run, and your exit date is in the plan</li>
+<li><strong>Next workloads.</strong> The top two from the phase 2 list, scored, with a proposal for which to pilot next</li>
+</ol>
 <h2 id="finding-the-next-workload">Finding the next workload<a class="anchor" href="#finding-the-next-workload" title="Permanent link">#</a></h2>
-<p>The best next use cases come from users. Ask in every check in: "What else do you wish it could do?" Keep a list, score them with the use case scorecard, and bring the top two to the sponsor with the pilot results.</p>
+<p>The best next use cases come from users. Ask in every check in: "What else do you wish it could do?" Keep a list, score them with the <a href="../templates/use-case-scorecard.html">use case scorecard</a>, and bring the top two to the sponsor with the pilot results. At Harbor Freight the support lead asked for routing in week 5. It went on the list, scored 72, and became the phase 2 proposal.</p>
+<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<ol>
+<li>Build a stakeholder map for a real project or for a made up customer in an industry you know: at least seven people, with role, power, interest, stance and how you'll work with each. Mark the likely blocker and write your plan for them.</li>
+<li>Pick one group of reluctant users you've met. Work out which ADKAR step was the barrier and write the one action that would have addressed it.</li>
+<li>Write a training plan for a first wave of 20 users with at least three audiences.</li>
+<li>Write a one page support model with four tiers, a hypercare period and its exit criteria.</li>
+<li>Write a three wave expansion plan with a gate between each wave.</li>
+</ol>
+<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<ol>
+<li>Usage in the first wave is 35% after two weeks. The champion wants to run the training session again. What do you check first?</li>
+<li>The IT security lead has high power and low interest in your pilot. How often do you contact them, and about what?</li>
+<li>Hypercare was "until things settle down". It's week 9 and you're still answering every question. What went wrong and how do you fix it?</li>
+<li>The pilot hit every target with 15 hand picked agents. The sponsor wants all 60 on it next Monday. What do you say?</li>
+<li>The sponsor and the economic buyer are different people. Why does that matter at the readout?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>Which ADKAR step is the barrier. Sit with the low users and ask. If they don't see the point or the output isn't worth using (desire), more training changes nothing. Fix the top complaint first, then see if knowledge is still a gap.</li>
+<li>Rarely, and only with things they care about: the data flow and one pager in week 0, any change to data scope or access, any security incident the same day. Keep them satisfied and never surprised. Don't add them to the weekly chatter.</li>
+<li>There was no end date and no exit criteria, so support never moved to the customer's tiers. Fix it now: agree a date, name tier 1 and tier 2 owners, hand over the channel, and stay as tier 3 only for a fixed period.</li>
+<li>That hand picked users in a pilot don't predict a whole floor, and that scale needs a support model, training and gates. Propose waves with the pilot guardrails as gates, and a date for full rollout that is still before their deadline.</li>
+<li>The sponsor cares about the outcome. The economic buyer has to defend the spend and will ask whether savings are cash or capacity, what it costs to run, and what happens if adoption is lower. If they see the business case for the first time in the readout, the decision slips. Get it to them before.</li>
+</ol>
+</details>
 <h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
 <ul>
 <li>Morgan Stanley reports over 98% adoption among advisor teams after an eval first rollout (vendor reported). See <a href="../real-world.html#4-morgan-stanley-builds-evals-before-shipping">Real world #4</a></li>
 <li>Newer staff gained the most in the support study, so put them in your first wave. See <a href="../real-world.html#3-a-real-baseline-5000-support-agents">#3</a></li>
+<li>Klarna brought human agents back after quality slipped at scale. Keep the pilot guardrails as gates between waves. See <a href="../real-world.html#5-klarna-big-numbers-then-a-rethink">#5</a></li>
 </ul>
 <h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="guide/11-adoption-and-scale.html#1" ><span>You've written an enablement plan for a first wave of 20 users</li>
-<li class="task"><label><input type="checkbox" data-key="guide/11-adoption-and-scale.html#2" ><span>You can name the five roles on the customer's success team and why each matters</li>
+<li class="task"><label><input type="checkbox" data-key="guide/11-adoption-and-scale.html#5caa7b2f" ><span>You've built a stakeholder map with a power / interest position and a plan for each person</li>
+<li class="task"><label><input type="checkbox" data-key="guide/11-adoption-and-scale.html#05e9d985" ><span>You can explain ADKAR in order and find the barrier step for a reluctant group</li>
+<li class="task"><label><input type="checkbox" data-key="guide/11-adoption-and-scale.html#6df61d46" ><span>You've written a training plan and an enablement plan for a first wave of 20 users</li>
+<li class="task"><label><input type="checkbox" data-key="guide/11-adoption-and-scale.html#1631a0f6" ><span>You've written a support model with tiers, a hypercare period and exit criteria</li>
+<li class="task"><label><input type="checkbox" data-key="guide/11-adoption-and-scale.html#23baf4b3" ><span>You've written an expansion plan with waves and gates</li>
 </ul>
-      <nav class="prev-next"><a class="pn prev" href="../guide/10-delivery-methodology.html"><small>Previous</small><span>10 · Delivery methodology</span></a><a class="pn next" href="../guide/12-production-readiness.html"><small>Next</small><span>12 · Production readiness</span></a></nav>
+      <nav class="prev-next"><a class="pn prev" href="../guide/15-engagement-playbook.html"><small>Previous</small><span>15 · Engagement playbook</span></a><a class="pn next" href="../guide/12-production-readiness.html"><small>Next</small><span>12 · Production readiness</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/guide/11-adoption-and-scale.md">Edit this page on GitHub</a>
         <span>MIT · FDE Field Guide</span>
       </footer>
     </article>
   </main>
-  <aside class="toc" id="toc">
+  <aside class="toc" id="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
     <div class="toc">
 <ul>
 <li><a href="#the-adoption-curve-on-an-account">The adoption curve on an account</a></li>
+<li><a href="#map-the-stakeholders-in-week-one">Map the stakeholders in week one</a><ul>
+<li><a href="#the-roles-to-find">The roles to find</a></li>
+<li><a href="#the-power-interest-grid">The power / interest grid</a></li>
+<li><a href="#worked-example-harbor-freight-co">Worked example: Harbor Freight Co.</a></li>
+</ul>
+</li>
+<li><a href="#a-change-model-you-can-actually-use-adkar">A change model you can actually use: ADKAR</a></li>
 <li><a href="#bringing-on-the-first-wave">Bringing on the first wave</a></li>
+<li><a href="#the-training-plan">The training plan</a></li>
 <li><a href="#enablement">Enablement</a></li>
-<li><a href="#the-success-team">The success team</a></li>
 <li><a href="#launch">Launch</a></li>
+<li><a href="#support-after-go-live">Support after go live</a></li>
+<li><a href="#the-expansion-plan-after-the-pilot">The expansion plan after the pilot</a></li>
 <li><a href="#finding-the-next-workload">Finding the next workload</a></li>
+<li><a href="#practice">Practice</a></li>
+<li><a href="#check-yourself">Check yourself</a></li>
 <li><a href="#real-world">Real world</a></li>
 <li><a href="#youre-done-when">You're done when</a></li>
 </ul>
@@ -180,14 +547,14 @@
   </aside>
 </div>
 
-<div class="search-modal" id="searchModal" hidden>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
     <ul id="searchResults"></ul>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "copy": "Copy", "copied": "Copied", "none": "No matches"};</script>
-<script src="../assets/app.js"></script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="../assets/app.js" defer></script>
 </body>
 </html>

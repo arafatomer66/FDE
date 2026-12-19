@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>12 week roadmap · FDE Field Guide</title>
-<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<meta name="description" content="About 10 to 15 hours a week alongside a full time job. Each week ends with something you can show.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="12 week roadmap">
+<meta property="og:description" content="About 10 to 15 hours a week alongside a full time job. Each week ends with something you can show.">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/roadmap.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/roadmap.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/roadmap.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/roadmap.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/roadmap.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,31 +26,35 @@
 <script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
-    <a class="lang-btn" href="bn/roadmap.html">বাংলা</a>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="bn/roadmap.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </div>
 </header>
+<div class="backdrop" id="backdrop"></div>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <nav><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="guide/17-completing-a-project.html">Completing a project</a>
-<a class="nav-link active" href="roadmap.html">12 week roadmap</a>
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
+<a class="nav-link active" aria-current="page" href="roadmap.html">12 week roadmap</a>
 <a class="nav-link" href="skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="prerequisites.html">Starting from zero</a>
 </div>
 <div class="nav-section"><div class="nav-title">Role</div>
 <a class="nav-link" href="guide/00-what-is-an-fde.html">00 · What an FDE is</a>
 <a class="nav-link" href="guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -56,146 +71,264 @@
 </div>
 <div class="nav-section"><div class="nav-title">Deliver</div>
 <a class="nav-link" href="guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
 <a class="nav-link" href="guide/12-production-readiness.html">12 · Production readiness</a>
-<a class="nav-link" href="guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="guide/16-regulated-industries.html">16 · Regulated industries</a>
-<a class="nav-link" href="guide/17-completing-a-project.html">17 · Completing a project</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
-<a class="nav-link" href="guide/13-customer-skills.html">13 · Customer skills</a>
 <a class="nav-link" href="guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
 <a class="nav-link" href="guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="interview.html">Interview kit</a>
 </div>
 <div class="nav-section"><div class="nav-title">Practice</div>
 <a class="nav-link" href="labs/index.html">Labs</a>
 <a class="nav-link" href="case-study/index.html">Worked case study</a>
+<a class="nav-link" href="case-study/documents.html">Case study documents</a>
 <a class="nav-link" href="projects/index.html">Portfolio projects</a>
 <a class="nav-link" href="real-world.html">Real world lessons</a>
 </div>
-<div class="nav-section"><div class="nav-title">Templates</div>
-<a class="nav-link" href="templates/index.html">All templates</a>
-<a class="nav-link" href="templates/pilot-plan.html">Pilot plan</a>
-<a class="nav-link" href="templates/discovery-questions.html">Discovery questions</a>
-<a class="nav-link" href="templates/use-case-scorecard.html">Use case scorecard</a>
-<a class="nav-link" href="templates/baseline-capture.html">Baseline capture</a>
-<a class="nav-link" href="templates/risk-register.html">Risk register</a>
-<a class="nav-link" href="templates/weekly-status.html">Weekly update</a>
-<a class="nav-link" href="templates/solution-spec.html">Solution spec</a>
-<a class="nav-link" href="templates/handoff.html">Handoff</a>
-</div>
 <div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="templates/index.html">Templates</a>
 <a class="nav-link" href="resources.html">Resources</a>
 <a class="nav-link" href="glossary.html">Glossary</a>
 </div></nav>
   </aside>
   <main class="main">
-    <article class="prose" id="article">
+    <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Start</div>
       <h1 id="12-week-roadmap">12 week roadmap<a class="anchor" href="#12-week-roadmap" title="Permanent link">#</a></h1>
-<p>About 10 to 15 hours a week alongside a full time job. Each week ends with something you can show. New to coding? Do the <a href="prerequisites.html">prerequisites</a> first. Interested in GTM roles? Add <a href="guide/21-gtm-engineering.html">module 21</a> in week 12.</p>
-<div class="table-wrap"><table>
+<p>About 10 to 15 hours a week alongside a full time job. Each week ends with something you can show.</p>
+<h2 id="pick-your-path">Pick your path<a class="anchor" href="#pick-your-path" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Week</th>
-<th>Focus</th>
-<th>Modules</th>
+<th>You are</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New to coding, or can't yet build and deploy a small web app</td>
+<td>Do the <a href="prerequisites.html">prerequisites</a> first (about 16 weeks), then come back to week 1</td>
+</tr>
+<tr>
+<td>A working software engineer new to AI and customer work</td>
+<td>The 12 week plan below</td>
+</tr>
+<tr>
+<td>An experienced engineer who already ships LLM features</td>
+<td>The <a href="#fast-track-for-experienced-engineers-about-2-weeks">fast track</a>, then pick weeks from the main plan to fill your gaps</td>
+</tr>
+</tbody>
+</table></div>
+<p>Whichever path you take, rate yourself on the <a href="skills-matrix.html">skills matrix</a> first and again at the end.</p>
+<h2 id="fast-track-for-experienced-engineers-about-2-weeks">Fast track for experienced engineers (about 2 weeks)<a class="anchor" href="#fast-track-for-experienced-engineers-about-2-weeks" title="Permanent link">#</a></h2>
+<p>You can build. What you're missing is the delivery method, so start there. About 2 hours a day.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Do</th>
 <th>Output</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>The role, responsibilities, mindset, AI limits</td>
-<td>00, 01, 17, 03</td>
-<td>One page "what AI can and can't do" for a made up use case; skills matrix baseline</td>
+<td><a href="guide/17-completing-a-project.html">17 Completing a project</a></td>
+<td>You can explain the six phases and what "done" means</td>
 </tr>
 <tr>
-<td>2</td>
-<td>First API calls, prompting, structured output</td>
-<td>04 (1 to 3)</td>
-<td>Labs 01 and 02: ticket classifier with JSON output</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Tools and the agent loop</td>
-<td>04 (4 to 6)</td>
-<td>Lab 03: agent with tools, guardrails, approval gate</td>
+<td>2 to 3</td>
+<td><a href="guide/10-delivery-methodology.html">10 Delivery methodology</a></td>
+<td>A scorecard and a draft pilot plan for a use case you know</td>
 </tr>
 <tr>
 <td>4</td>
-<td>Context, RAG, caching</td>
-<td>04 (7 to 10), 05</td>
-<td>Project 1 v1: doc Q&amp;A with citations</td>
+<td><a href="guide/15-engagement-playbook.html">15 Engagement playbook</a></td>
+<td>A one page business case with a sensitivity table</td>
 </tr>
 <tr>
 <td>5</td>
-<td>Evaluation</td>
-<td>09</td>
-<td>Lab 05 + eval sets for project 1, model tier comparison</td>
+<td><a href="guide/09-evaluation.html">09 Evaluation</a></td>
+<td>An eval plan for that use case: cases, graders, the bar</td>
 </tr>
 <tr>
 <td>6</td>
-<td>Specs, architecture, coding agents</td>
-<td>18, 06</td>
-<td>A spec with acceptance criteria, built from with a coding agent; merged PR in an unfamiliar repo</td>
+<td>The <a href="case-study/index.html">worked case study</a>, start to finish</td>
+<td>Notes on what you'd have done differently</td>
 </tr>
 <tr>
 <td>7</td>
-<td>MCP and integrations</td>
-<td>07</td>
-<td>Lab 06, then project 3: MCP server with OAuth + security one pager</td>
+<td><a href="guide/22-when-it-goes-wrong.html">22 When it goes wrong</a></td>
+<td>A written bad news message for a pilot that's missing its target</td>
 </tr>
 <tr>
-<td>8</td>
-<td>Full stack delivery, automation, packaging</td>
-<td>19, 20, 08</td>
-<td>Project 1 deployed to staging with Docker, tests and pgvector; one n8n workflow; handoff doc</td>
-</tr>
-<tr>
-<td>9</td>
-<td>Delivery methodology and engagement playbook</td>
-<td>10, 15</td>
-<td>Discovery with a real org, scorecard, pilot plan, ROI model</td>
-</tr>
-<tr>
-<td>10</td>
-<td>Build slice one</td>
-<td>10, 11</td>
-<td>Project 5 slice one live with real users, baseline captured</td>
-</tr>
-<tr>
-<td>11</td>
-<td>Production, adoption, compliance</td>
-<td>11, 12, 16</td>
-<td>Dashboards, alerts, eval gate, model card; weekly update sent</td>
-</tr>
-<tr>
-<td>12</td>
-<td>Results and job prep</td>
-<td>13, 14</td>
-<td>Results readout, case study write up, CV rewrite, mock interviews from INTERVIEW.md</td>
+<td>8 to 14</td>
+<td>The <a href="labs/index.html">labs</a>, 01 to 10 in order. Skim the ones you could have written, do the ones you couldn't</td>
+<td>All ten run. Labs 05, 08 and 09 done properly, with your own numbers</td>
 </tr>
 </tbody>
 </table></div>
+<p>Then do <a href="projects/index.html">portfolio project 5</a> with a real organisation. That's weeks 3 to 12 of the capstone column below, and it's the part no amount of engineering experience replaces. Fill gaps from the matrix with single modules: most engineers need 13, 11 and 23.</p>
+<h2 id="the-12-week-plan">The 12 week plan<a class="anchor" href="#the-12-week-plan" title="Permanent link">#</a></h2>
+<p>Two things run side by side. The <strong>build track</strong> is modules, labs and portfolio projects 1 to 4. The <strong>capstone</strong> is portfolio project 5: one real engagement with a real organisation, which you start in week 3 so the two week baseline and the four week pilot fit inside the calendar.</p>
+<p>Find the organisation early. A friend's business, a nonprofit, or a team at your own job all work. <a href="guide/25-remote-and-freelance-routes.html">Module 25</a> has a step by step for approaching a local business.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Focus</th>
+<th>Modules</th>
+<th>Build track: labs and projects</th>
+<th>Capstone (project 5)</th>
+<th>Show at the end of the week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The role and what AI can and can't do</td>
+<td>00, 01, 17, 03</td>
+<td>Lab 01</td>
+<td>List five organisations you could work with</td>
+<td>Skills matrix baseline. One page "what AI can and can't do" for a use case you know</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Engineering foundations and first building blocks</td>
+<td>02, 04 (sections 1 to 6)</td>
+<td>Labs 02, 03</td>
+<td>Ask two of the five for a conversation in week 4</td>
+<td>A ticket classifier with validated output, and an agent loop with limits and an approval gate</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Customer skills and the delivery method</td>
+<td>13, 10</td>
+<td>Lab 04</td>
+<td>Record a mock discovery call with a friend. Book the real one</td>
+<td>The recording, your written summary of it, and a practice scorecard</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Context, cost, platform choices, the playbook</td>
+<td>04 (sections 7 to 15), 05, 15</td>
+<td>Lab 07. Project 1 v1 (document Q&amp;A with citations)</td>
+<td>Run the real discovery. Score three use cases. Send the discovery summary within a day</td>
+<td>Project 1 answering with citations. Discovery summary and scorecard</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Evaluation and specs</td>
+<td>09, 18</td>
+<td>Labs 05, 08. Evals for project 1</td>
+<td>Baseline week 1. Draft the pilot plan and the solution spec</td>
+<td>Project 1 eval numbers on two model tiers. Draft pilot plan</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Integrations and getting through security</td>
+<td>07, 23</td>
+<td>Labs 06, 10. Project 3 (MCP server with auth)</td>
+<td>Baseline week 2. Pilot plan signed. Security one pager sent</td>
+<td>Project 3 with a security one pager. Signed plan with an agreed baseline</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Building for real: coding agents, full stack, automation</td>
+<td>06, 19, 20</td>
+<td>Project 2 (support ticket copilot), deployed to staging with tests</td>
+<td>Build slice one on their data, with an eval set made from their real examples</td>
+<td>Project 2 on staging. Capstone slice one passing its eval bar</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Adoption and production readiness</td>
+<td>11, 12</td>
+<td>Lab 09. Add logging, a dashboard and an eval gate to project 2</td>
+<td>Onboard the first wave. Pilot week 1. First Friday update</td>
+<td>Red team results. First weekly update sent</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Regulated customers, and pilots in trouble</td>
+<td>16, 22</td>
+<td>Project 4 (agent for a multi step job), first version</td>
+<td>Pilot week 2. Fix the top complaint. Update the risk register</td>
+<td>Project 4 running with step limits and logs. Second update</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Reuse, your own company, the GTM view</td>
+<td>08, 24, 21</td>
+<td>Finish project 4 with a run dashboard. Package one thing you built twice as a reusable asset</td>
+<td>Pilot week 3. Start the handoff doc</td>
+<td>Project 4 README with numbers. A draft handoff</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Getting hired</td>
+<td>14, 25</td>
+<td>READMEs for projects 1 to 4 in the module 14 shape</td>
+<td>Pilot week 4. Collect final numbers. Update the business case with measured values</td>
+<td>CV and LinkedIn rewritten. Results table against the baseline</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Decide, hand over, interview</td>
+<td>None new. Reread 17</td>
+<td>Mock interviews from <a href="interview.html">INTERVIEW.md</a>, including the sample take home</td>
+<td>Exec readout and a written scale, adjust or stop decision. Handover. Case study write up</td>
+<td>The case study. Skills matrix redone. Two mock interviews done</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-goes-where-as-a-checklist">What goes where, as a checklist<a class="anchor" href="#what-goes-where-as-a-checklist" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Modules:</strong> 00, 01, 03, 17 (week 1) · 02, 04 (weeks 2 and 4) · 10, 13 (week 3) · 05, 15 (week 4) · 09, 18 (week 5) · 07, 23 (week 6) · 06, 19, 20 (week 7) · 11, 12 (week 8) · 16, 22 (week 9) · 08, 21, 24 (week 10) · 14, 25 (week 11)</li>
+<li><strong>Labs:</strong> <a href="https://github.com/arafatomer66/FDE/blob/main/labs/01_first_call.py">01</a> (week 1) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/02_structured_output.py">02</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/03_agent_loop.py">03</a> (week 2) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/04_rag_citations.py">04</a> (week 3) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/07_caching_batch_streaming.py">07</a> (week 4) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py">05</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py">08</a> (week 5) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/06_mcp_server.py">06</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/10_remote_mcp_auth.py">10</a> (week 6) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">09</a> (week 8)</li>
+<li><strong>Projects:</strong> 1 (weeks 4 to 5) · 3 (week 6) · 2 (weeks 7 to 8) · 4 (weeks 9 to 10) · 5 (weeks 3 to 12)</li>
+</ul>
+<h3 id="why-its-in-this-order">Why it's in this order<a class="anchor" href="#why-its-in-this-order" title="Permanent link">#</a></h3>
+<ul>
+<li>Module 13 comes before the real discovery, so your first customer conversation isn't your first attempt</li>
+<li>Discovery is in week 4 and the baseline runs in weeks 5 and 6, while you're still learning evals and integrations. The baseline needs calendar time, not much of your time</li>
+<li>The pilot plan is signed in week 6, before slice one is built in week 7</li>
+<li>The pilot runs for four weeks (8 to 11), so the readout in week 12 has real numbers</li>
+<li>If your capstone use case is a support copilot or a multi step agent, let slice one double as project 2 or 4. Don't build the same thing twice</li>
+</ul>
+<h3 id="if-you-fall-behind">If you fall behind<a class="anchor" href="#if-you-fall-behind" title="Permanent link">#</a></h3>
+<p>Cut build track scope, not the capstone. Project 4 can wait until after week 12. The baseline, the signed plan, the weekly updates and the decision can't be made up later.</p>
 <h2 id="after-week-12">After week 12<a class="anchor" href="#after-week-12" title="Permanent link">#</a></h2>
 <ul>
 <li>Keep running project 5 if users are getting value. Real long running usage is gold</li>
 <li>Do a developer certification if it helps your target employers</li>
 <li>Apply. Lead every application with the case study</li>
 </ul>
-      
+      <nav class="prev-next"><span></span><a class="pn next" href="skills-matrix.html"><small>Next</small><span>Skills matrix</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/ROADMAP.md">Edit this page on GitHub</a>
         <span>MIT · FDE Field Guide</span>
       </footer>
     </article>
   </main>
-  <aside class="toc" id="toc">
+  <aside class="toc" id="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
     <div class="toc">
 <ul>
+<li><a href="#pick-your-path">Pick your path</a></li>
+<li><a href="#fast-track-for-experienced-engineers-about-2-weeks">Fast track for experienced engineers (about 2 weeks)</a></li>
+<li><a href="#the-12-week-plan">The 12 week plan</a><ul>
+<li><a href="#what-goes-where-as-a-checklist">What goes where, as a checklist</a></li>
+<li><a href="#why-its-in-this-order">Why it's in this order</a></li>
+<li><a href="#if-you-fall-behind">If you fall behind</a></li>
+</ul>
+</li>
 <li><a href="#after-week-12">After week 12</a></li>
 </ul>
 </div>
@@ -203,14 +336,14 @@
   </aside>
 </div>
 
-<div class="search-modal" id="searchModal" hidden>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
     <ul id="searchResults"></ul>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "copy": "Copy", "copied": "Copied", "none": "No matches"};</script>
-<script src="assets/app.js"></script>
+<script>window.FDE_ROOT="";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="assets/app.js" defer></script>
 </body>
 </html>

@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Worked case study: a full pilot, start to finish · FDE Field Guide</title>
-<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<meta name="description" content="Harbor Freight Co. is a mid sized logistics company. 60 support agents handle about 40,000 email and chat tickets a month. The COO tells the account team:…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="Worked case study: a full pilot, start to finish">
+<meta property="og:description" content="Harbor Freight Co. is a mid sized logistics company. 60 support agents handle about 40,000 email and chat tickets a month. The COO tells the account team:…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/case-study/index.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/case-study/">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/case-study/">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/case-study/">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/case-study/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,24 +26,25 @@
 <script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
-    <a class="lang-btn" href="../bn/case-study/index.html">বাংলা</a>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../bn/case-study/index.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </div>
 </header>
+<div class="backdrop" id="backdrop"></div>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <nav><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../guide/17-completing-a-project.html">Completing a project</a>
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
 <a class="nav-link" href="../roadmap.html">12 week roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
@@ -40,6 +52,9 @@
 <div class="nav-section"><div class="nav-title">Role</div>
 <a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -56,52 +71,45 @@
 </div>
 <div class="nav-section"><div class="nav-title">Deliver</div>
 <a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
-<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
-<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
-<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
 <a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
 <a class="nav-link" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../interview.html">Interview kit</a>
 </div>
 <div class="nav-section"><div class="nav-title">Practice</div>
 <a class="nav-link" href="../labs/index.html">Labs</a>
-<a class="nav-link active" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link active" aria-current="page" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../case-study/documents.html">Case study documents</a>
 <a class="nav-link" href="../projects/index.html">Portfolio projects</a>
 <a class="nav-link" href="../real-world.html">Real world lessons</a>
 </div>
-<div class="nav-section"><div class="nav-title">Templates</div>
-<a class="nav-link" href="../templates/index.html">All templates</a>
-<a class="nav-link" href="../templates/pilot-plan.html">Pilot plan</a>
-<a class="nav-link" href="../templates/discovery-questions.html">Discovery questions</a>
-<a class="nav-link" href="../templates/use-case-scorecard.html">Use case scorecard</a>
-<a class="nav-link" href="../templates/baseline-capture.html">Baseline capture</a>
-<a class="nav-link" href="../templates/risk-register.html">Risk register</a>
-<a class="nav-link" href="../templates/weekly-status.html">Weekly update</a>
-<a class="nav-link" href="../templates/solution-spec.html">Solution spec</a>
-<a class="nav-link" href="../templates/handoff.html">Handoff</a>
-</div>
 <div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="../templates/index.html">Templates</a>
 <a class="nav-link" href="../resources.html">Resources</a>
 <a class="nav-link" href="../glossary.html">Glossary</a>
 </div></nav>
   </aside>
   <main class="main">
-    <article class="prose" id="article">
+    <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Practice</div>
       <h1 id="worked-case-study-a-full-pilot-start-to-finish">Worked case study: a full pilot, start to finish<a class="anchor" href="#worked-case-study-a-full-pilot-start-to-finish" title="Permanent link">#</a></h1>
-<blockquote class="note">
+<blockquote>
 <p><strong>Fictional example.</strong> "Harbor Freight Co." and every number below are made up for teaching. The shape (stages, documents, decisions) is what a real engagement looks like. Use it as a model answer next to the blank <a href="../templates/index.html">templates</a>.</p>
+<p>This page is the story. Every document the FDE wrote along the way (20 of them, from the stakeholder map to the handoff) is filled in on the <a href="../case-study/documents.html">documents page</a>.</p>
 </blockquote>
 <h2 id="the-ask">The ask<a class="anchor" href="#the-ask" title="Permanent link">#</a></h2>
 <p>Harbor Freight Co. is a mid sized logistics company. 60 support agents handle about 40,000 email and chat tickets a month. The COO tells the account team: "We want AI in customer support."</p>
 <p>That's not a use case yet. It's a direction.</p>
 <h2 id="week-0-discovery">Week 0: discovery<a class="anchor" href="#week-0-discovery" title="Permanent link">#</a></h2>
-<p>The FDE runs three sessions: one with the COO, one with the support lead, and two hours sitting next to agents.</p>
+<p>The FDE runs three sessions: one with the COO, one with the support lead, and two hours sitting next to agents. (Documents: <a href="../case-study/documents.html#1-stakeholder-map">stakeholder map</a>, <a href="../case-study/documents.html#3-discovery-summary">discovery summary</a>, <a href="../case-study/documents.html#4-process-map">process map</a>.)</p>
 <p>What they learn:</p>
 <ul>
 <li>The COO's real goal: handle peak season (Nov to Dec, +60% volume) without hiring 20 temps</li>
@@ -112,7 +120,8 @@
 <li>Data: tickets in Zendesk, orders in a Postgres DB, carrier tracking via an API, policies in Confluence</li>
 </ul>
 <h2 id="use-case-scoring">Use case scoring<a class="anchor" href="#use-case-scoring" title="Permanent link">#</a></h2>
-<div class="table-wrap"><table>
+<p>Each candidate gets a score from 1 to 5 on nine criteria. Each score is multiplied by the weight in the second row, from the <a href="../templates/use-case-scorecard.html">scorecard template</a>. The maximum is 90.</p>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Candidate</th>
@@ -129,6 +138,19 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><strong>Weight</strong></td>
+<td><strong>×3</strong></td>
+<td><strong>×3</strong></td>
+<td><strong>×2</strong></td>
+<td><strong>×2</strong></td>
+<td><strong>×2</strong></td>
+<td><strong>×2</strong></td>
+<td><strong>×2</strong></td>
+<td><strong>×1</strong></td>
+<td><strong>×1</strong></td>
+<td><strong>max 90</strong></td>
+</tr>
 <tr>
 <td>Draft replies for WISMO + damaged tickets</td>
 <td>5</td>
@@ -183,20 +205,22 @@
 </tr>
 </tbody>
 </table></div>
-<p>Decision: <strong>draft replies for WISMO and damaged item tickets, agent reviews and sends.</strong> Routing goes on the phase 2 list.</p>
+<p>Check the first row yourself: 5×3 + 5×3 + 4×2 + 5×2 + 4×2 + 5×2 + 4×2 + 4×1 + 5×1 = 15 + 15 + 8 + 10 + 8 + 10 + 8 + 4 + 5 = 83.</p>
+<p>Fully automatic replies scored 59, but the 1 on Risk is a red flag whatever the total: a wrong reply would go straight to a customer with nobody to catch it.</p>
+<p>Decision: <strong>draft replies for WISMO and damaged item tickets, agent reviews and sends.</strong> Routing goes on the phase 2 list. (Document: <a href="../case-study/documents.html#5-use-case-scorecard">scorecard with evidence</a>.)</p>
 <h2 id="the-pilot-plan-summary">The pilot plan (summary)<a class="anchor" href="#the-pilot-plan-summary" title="Permanent link">#</a></h2>
 <p><strong>Goal.</strong> Cut average handle time on WISMO and damaged item tickets by at least 30%, with no drop in QA score, for the 15 agents of Team B, in 6 weeks.</p>
 <p><strong>Slice one.</strong> In Zendesk, a "Draft reply" button. It pulls the order and live tracking, reads the relevant policy, and drafts a reply with the policy cited. The agent edits and sends. Nothing is sent automatically.</p>
 <p><strong>Out of scope.</strong> Other ticket types, automatic sending, refunds, phone channel, routing.</p>
 <p><strong>Decisions (module 05).</strong></p>
 <ul>
-<li>Entry point: direct API, embedded in Zendesk as a sidebar app (agents live in Zendesk, so no extra clicks)</li>
+<li>Entry point: Claude through Amazon Bedrock inside Harbor Freight's own AWS account, embedded in Zendesk as a sidebar app (agents live in Zendesk, so no extra clicks, and the data stays inside the cloud account security already approved)</li>
 <li>Features: tool use (orders DB, tracking API), retrieval over policies with citations, structured output for the draft and its confidence</li>
 <li>Model: prototyped on the top tier. On the 150 case eval, the mid tier scored within 1 point and cost about half, so it ships with the mid tier. Revisit at the readout</li>
 <li>Context: policies retrieved per ticket, order data via read only tools using a scoped service account</li>
 </ul>
-<p><strong>Baseline (2 weeks, Team B, from Zendesk timestamps + QA scores).</strong></p>
-<div class="table-wrap"><table>
+<p><strong>Baseline.</strong> Captured in week 0, before anyone saw the tool. It came from 2 weeks of historical Zendesk timestamps and QA scores for Team B, so there was no waiting: the data already existed. That's about 2,400 in scope tickets (about 1,750 WISMO and 650 damaged item) and about 120 QA scored tickets. The effort survey was the only new measurement, filled in by all 15 agents in week 0. (Document: <a href="../case-study/documents.html#6-baseline-capture">baseline capture</a>.)</p>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Metric</th>
@@ -227,7 +251,7 @@
 </tbody>
 </table></div>
 <p><strong>Success measures (signed by COO and support lead before building).</strong></p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Type</th>
@@ -269,7 +293,14 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Decision rule.</strong> Hit primary + all guardrails → scale to all 60 agents before peak. Between minimum and target → extend 3 weeks with fixes. Any guardrail broken → stop and review.</p>
+<p>For a guardrail, the minimum is the limit. Go past it and the guardrail is broken.</p>
+<p><strong>Decision rule.</strong></p>
+<ul>
+<li>Target met and guardrails hold → scale (to all 60 agents before peak)</li>
+<li>Between minimum and target → adjust and extend (3 more weeks with fixes)</li>
+<li>Below minimum OR any guardrail broken → stop and review</li>
+</ul>
+<p>The final numbers come from weeks 5 and 6, from the same Zendesk report and the same QA rubric as the baseline, across every in scope ticket Team B handled, whether the agent used the draft or not. (Document: <a href="../case-study/documents.html#8-pilot-plan">full pilot plan</a>.)</p>
 <h2 id="weeks-1-to-6-what-actually-happened">Weeks 1 to 6: what actually happened<a class="anchor" href="#weeks-1-to-6-what-actually-happened" title="Permanent link">#</a></h2>
 <ul>
 <li><strong>Week 1.</strong> Access to the orders DB took 6 days (expected 2). The FDE built against a sample export meanwhile, so no time was lost. Eval set v1: 150 real tickets with QA graded reference replies</li>
@@ -279,8 +310,9 @@
 <li><strong>Week 5.</strong> Newer agents gained the most, which matches published research on support copilots. The support lead asked for routing, which went on the phase 2 list</li>
 <li><strong>Week 6.</strong> Readout</li>
 </ul>
+<p>(Documents: <a href="../case-study/documents.html#11-risk-register">risk register</a>, <a href="../case-study/documents.html#12-decision-log">decision log</a>, <a href="../case-study/documents.html#13-weekly-update-week-4">week 4 update</a>, <a href="../case-study/documents.html#14-change-request">change request for routing</a>.)</p>
 <h2 id="results">Results<a class="anchor" href="#results" title="Permanent link">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Metric</th>
@@ -333,10 +365,223 @@
 <td>80%</td>
 <td>✅ (87%)</td>
 </tr>
+<tr>
+<td>Draft use, share of eligible tickets</td>
+<td>n/a</td>
+<td>70%</td>
+<td>(no target)</td>
+<td>for the ROI below</td>
+</tr>
+<tr>
+<td>Agent effort survey (5 = painful)</td>
+<td>3.9</td>
+<td>2.6</td>
+<td>(no target)</td>
+<td>better</td>
+</tr>
 </tbody>
 </table></div>
-<p><strong>ROI (from module 15).</strong> About 20,800 in scope tickets a month across all 60 agents (52% of 40,000). Average saving about 3.5 minutes per ticket → roughly 1,200 hours a month. At $28 loaded cost, about $34,000 a month in capacity, against about $400 a month in model cost. Enough capacity to cover most of the peak season temp hiring.</p>
-<p><strong>Recommendation.</strong> Scale to all 60 agents in two waves before November. Phase 2: auto routing (scored 72) and extending drafts to billing tickets.</p>
+<p>"Week 6" means the measurement window, weeks 5 and 6: about 2,400 in scope tickets, the same size as the baseline.</p>
+<p>The percentages: WISMO (7.8 − 4.6) ÷ 7.8 = 41%. Damaged item (11.4 − 7.9) ÷ 11.4 = 31%.</p>
+<p>Target met and guardrails hold, so the decision rule says <strong>scale</strong>.</p>
+<h2 id="roi-with-the-working">ROI, with the working<a class="anchor" href="#roi-with-the-working" title="Permanent link">#</a></h2>
+<p>The method is from module 15. Every rate and cost here is fictional, like the rest of the case. (Document: <a href="../case-study/documents.html#7-business-case">business case</a>.)</p>
+<p><strong>Step 1. Tickets in scope, all 60 agents.</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Share of 40,000</th>
+<th>Tickets a month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WISMO</td>
+<td>38%</td>
+<td>15,200</td>
+</tr>
+<tr>
+<td>Damaged or wrong item</td>
+<td>14%</td>
+<td>5,600</td>
+</tr>
+<tr>
+<td><strong>In scope</strong></td>
+<td><strong>52%</strong></td>
+<td><strong>20,800</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Step 2. Minutes saved.</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Before</th>
+<th>After</th>
+<th>Saved per ticket</th>
+<th>Tickets</th>
+<th>Minutes saved a month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WISMO</td>
+<td>7.8</td>
+<td>4.6</td>
+<td>3.2</td>
+<td>15,200</td>
+<td>48,640</td>
+</tr>
+<tr>
+<td>Damaged item</td>
+<td>11.4</td>
+<td>7.9</td>
+<td>3.5</td>
+<td>5,600</td>
+<td>19,600</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td><strong>3.28 average</strong></td>
+<td><strong>20,800</strong></td>
+<td><strong>68,240</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The volume weighted average is 68,240 ÷ 20,800 = 3.28 minutes, about 3.3. It sits closer to the WISMO figure because there are nearly three times as many WISMO tickets.</p>
+<p><strong>Step 3. Don't assume every ticket uses the draft.</strong> In weeks 5 and 6, agents used the draft on 70% of eligible tickets. The handle times above were measured across all in scope tickets, used or not, so that 70% is already inside the 3.28 minutes. Split it out and you can see it:</p>
+<ul>
+<li>Saving on a ticket where the draft was used: 3.28 ÷ 0.70 = about 4.69 minutes (this assumes tickets without a draft took the baseline time)</li>
+<li>20,800 tickets × 70% draft use × 4.69 minutes = 68,240 minutes (give or take rounding)</li>
+</ul>
+<p>Same number, but now the assumption is visible: <strong>the projection only holds if the other 45 agents use drafts as much as Team B did.</strong> Team B were picked partly because they were willing, so that's the first thing to test in the sensitivity table.</p>
+<p><strong>Step 4. Hours and people.</strong></p>
+<ul>
+<li>68,240 ÷ 60 = about 1,137 hours a month</li>
+<li>At 140 productive hours per agent per month (my assumption: a full time month less breaks, meetings and training), that's 1,137 ÷ 140 = about 8.1 full time equivalents</li>
+<li>At peak, volume is 60% higher: 1,137 × 1.6 = about 1,820 hours, or 13.0 full time equivalents</li>
+</ul>
+<p><strong>Step 5. Value.</strong> At a $28 loaded hourly cost: 1,137 × $28 = about $31,800 a month. This is <strong>capacity</strong>, not cash. Nobody's budget goes down because agents have time back. It turns into cash only if Harbor Freight hires fewer peak season temps.</p>
+<p><strong>Step 6. Costs.</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Cost</th>
+<th>One off</th>
+<th>Per month</th>
+<th>Working</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pilot and rollout services</td>
+<td>$72,000</td>
+<td></td>
+<td>fixed fees: $45,000 pilot, $27,000 rollout</td>
+</tr>
+<tr>
+<td>Harbor Freight engineering and IT time</td>
+<td>$15,480</td>
+<td></td>
+<td>258 hours × $60</td>
+</tr>
+<tr>
+<td>Agent training time</td>
+<td>$2,520</td>
+<td></td>
+<td>60 agents × 1.5 hours × $28</td>
+</tr>
+<tr>
+<td>Model usage</td>
+<td></td>
+<td>$400</td>
+<td>20,800 × 70% = 14,560 drafts × $0.0275</td>
+</tr>
+<tr>
+<td>Hosting and monitoring</td>
+<td></td>
+<td>$300</td>
+<td></td>
+</tr>
+<tr>
+<td>Owner's time to maintain it</td>
+<td></td>
+<td>$1,200</td>
+<td>20 hours × $60</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>$90,000</strong></td>
+<td><strong>$1,900</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Step 7. Payback.</strong></p>
+<ul>
+<li>Net value a month: $31,845 − $1,900 = about $29,900</li>
+<li>Payback: $90,000 ÷ $29,945 = about 3.0 months</li>
+</ul>
+<p><strong>Step 8. Sensitivity.</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Hours a month</th>
+<th>Value a month</th>
+<th>Run cost</th>
+<th>Net a month</th>
+<th>Payback</th>
+<th>People (normal / peak)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As measured (3.28 min, 70% draft use)</td>
+<td>1,137</td>
+<td>$31,845</td>
+<td>$1,900</td>
+<td>$29,945</td>
+<td>3.0 months</td>
+<td>8.1 / 13.0</td>
+</tr>
+<tr>
+<td>Half the saving (1.64 min)</td>
+<td>569</td>
+<td>$15,923</td>
+<td>$1,900</td>
+<td>$14,022</td>
+<td>6.4 months</td>
+<td>4.1 / 6.5</td>
+</tr>
+<tr>
+<td>Half the adoption (35% draft use)</td>
+<td>569</td>
+<td>$15,923</td>
+<td>$1,700</td>
+<td>$14,222</td>
+<td>6.3 months</td>
+<td>4.1 / 6.5</td>
+</tr>
+<tr>
+<td>Both</td>
+<td>284</td>
+<td>$7,961</td>
+<td>$1,700</td>
+<td>$6,261</td>
+<td>14.4 months</td>
+<td>2.0 / 3.2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Half the saving and half the adoption give the same hours, because hours are just tickets × use × minutes. Half the adoption is slightly better on cost because fewer drafts are generated.</p>
+<p><strong>What this means for the COO's goal.</strong> The goal was to get through peak without hiring 20 temps. At peak volume the measured saving is worth about 13 full time people, so it covers about 13 of the 20, roughly two thirds, not all of them. If the saving or the adoption comes in at half, it covers 6 or 7. So the honest advice is: plan to hire about 7 temps instead of 20, and keep an option on more until wave 1 shows the other teams adopt it like Team B did.</p>
+<p><strong>The cash view.</strong> If Harbor Freight really does hire 13 fewer temps for the two peak months, at a fictional $3,500 per temp per month, that's 13 × 2 × $3,500 = $91,000 not spent each year. Year one cost is $90,000 + 12 × $1,900 = $112,800. So in cash it does not pay for itself in year one: it's about $21,800 short. From year two the cost is only the run cost, 12 × $1,900 = $22,800, against $91,000 of temp hiring avoided. The 3.0 month payback is on the capacity view, and the readout says so.</p>
+<p><strong>Recommendation.</strong> Scale to all 60 agents in two waves before November: Teams A and C first (30 agents), then Team D (15). Phase 2: auto routing (scored 72) and extending drafts to billing tickets. (Documents: <a href="../case-study/documents.html#16-exec-readout">exec readout</a>, <a href="../case-study/documents.html#15-training-plan">training plan</a>, <a href="../case-study/documents.html#17-support-model">support model</a>, <a href="../case-study/documents.html#18-handoff">handoff</a>.)</p>
 <h2 id="what-made-it-work">What made it work<a class="anchor" href="#what-made-it-work" title="Permanent link">#</a></h2>
 <ol>
 <li>The vague ask became one narrow, measurable workflow</li>
@@ -347,14 +592,46 @@
 <li>Bad news (the policy error) went to the sponsor the same day</li>
 </ol>
 <p>See the real cases behind these patterns in <a href="../real-world.html">REAL-WORLD.md</a>.</p>
-      
+<h2 id="every-document">Every document<a class="anchor" href="#every-document" title="Permanent link">#</a></h2>
+<p>All 20, filled in, in the order they were written: <a href="../case-study/documents.html">documents.md</a>.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Documents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discover</td>
+<td><a href="../case-study/documents.html#1-stakeholder-map">Stakeholder map</a>, <a href="../case-study/documents.html#2-kickoff-agenda">kickoff agenda</a>, <a href="../case-study/documents.html#3-discovery-summary">discovery summary</a>, <a href="../case-study/documents.html#4-process-map">process map</a>, <a href="../case-study/documents.html#5-use-case-scorecard">use case scorecard</a></td>
+</tr>
+<tr>
+<td>Plan</td>
+<td><a href="../case-study/documents.html#6-baseline-capture">Baseline capture</a>, <a href="../case-study/documents.html#7-business-case">business case</a>, <a href="../case-study/documents.html#8-pilot-plan">pilot plan</a>, <a href="../case-study/documents.html#9-solution-spec">solution spec</a>, <a href="../case-study/documents.html#10-security-one-pager">security one pager</a></td>
+</tr>
+<tr>
+<td>Pilot</td>
+<td><a href="../case-study/documents.html#11-risk-register">Risk register</a>, <a href="../case-study/documents.html#12-decision-log">decision log</a>, <a href="../case-study/documents.html#13-weekly-update-week-4">weekly update, week 4</a>, <a href="../case-study/documents.html#14-change-request">change request</a>, <a href="../case-study/documents.html#15-training-plan">training plan</a></td>
+</tr>
+<tr>
+<td>Prove</td>
+<td><a href="../case-study/documents.html#16-exec-readout">Exec readout</a></td>
+</tr>
+<tr>
+<td>Hand over</td>
+<td><a href="../case-study/documents.html#17-support-model">Support model</a>, <a href="../case-study/documents.html#18-handoff">handoff</a>, <a href="../case-study/documents.html#19-product-feedback">product feedback</a>, <a href="../case-study/documents.html#20-internal-case-study">internal case study</a></td>
+</tr>
+</tbody>
+</table></div>
+      <nav class="prev-next"><a class="pn prev" href="../labs/index.html"><small>Previous</small><span>Labs</span></a><a class="pn next" href="../case-study/documents.html"><small>Next</small><span>Case study documents</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/case-study/README.md">Edit this page on GitHub</a>
         <span>MIT · FDE Field Guide</span>
       </footer>
     </article>
   </main>
-  <aside class="toc" id="toc">
+  <aside class="toc" id="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
     <div class="toc">
 <ul>
@@ -364,21 +641,23 @@
 <li><a href="#the-pilot-plan-summary">The pilot plan (summary)</a></li>
 <li><a href="#weeks-1-to-6-what-actually-happened">Weeks 1 to 6: what actually happened</a></li>
 <li><a href="#results">Results</a></li>
+<li><a href="#roi-with-the-working">ROI, with the working</a></li>
 <li><a href="#what-made-it-work">What made it work</a></li>
+<li><a href="#every-document">Every document</a></li>
 </ul>
 </div>
 
   </aside>
 </div>
 
-<div class="search-modal" id="searchModal" hidden>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
     <ul id="searchResults"></ul>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "copy": "Copy", "copied": "Copied", "none": "No matches"};</script>
-<script src="../assets/app.js"></script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="../assets/app.js" defer></script>
 </body>
 </html>

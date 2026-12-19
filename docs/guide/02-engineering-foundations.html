@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>02. Engineering foundations · FDE Field Guide</title>
-<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<meta name="description" content="You&#x27;ll land in codebases you&#x27;ve never seen, in languages you didn&#x27;t pick. The goal isn&#x27;t to master everything, it&#x27;s to be productive anywhere within a day…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="02. Engineering foundations">
+<meta property="og:description" content="You&#x27;ll land in codebases you&#x27;ve never seen, in languages you didn&#x27;t pick. The goal isn&#x27;t to master everything, it&#x27;s to be productive anywhere within a day…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/guide/02-engineering-foundations.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/guide/02-engineering-foundations.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/guide/02-engineering-foundations.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/guide/02-engineering-foundations.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/guide/02-engineering-foundations.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,24 +26,25 @@
 <script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
-    <a class="lang-btn" href="../bn/guide/02-engineering-foundations.html">বাংলা</a>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../bn/guide/02-engineering-foundations.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </div>
 </header>
+<div class="backdrop" id="backdrop"></div>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <nav><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../guide/17-completing-a-project.html">Completing a project</a>
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
 <a class="nav-link" href="../roadmap.html">12 week roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
@@ -40,9 +52,12 @@
 <div class="nav-section"><div class="nav-title">Role</div>
 <a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
-<a class="nav-link active" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
+<a class="nav-link active" aria-current="page" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
 <a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
 <a class="nav-link" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
 <a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
@@ -56,45 +71,40 @@
 </div>
 <div class="nav-section"><div class="nav-title">Deliver</div>
 <a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
-<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
-<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
-<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
 <a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
 <a class="nav-link" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../interview.html">Interview kit</a>
 </div>
 <div class="nav-section"><div class="nav-title">Practice</div>
 <a class="nav-link" href="../labs/index.html">Labs</a>
 <a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../case-study/documents.html">Case study documents</a>
 <a class="nav-link" href="../projects/index.html">Portfolio projects</a>
 <a class="nav-link" href="../real-world.html">Real world lessons</a>
 </div>
-<div class="nav-section"><div class="nav-title">Templates</div>
-<a class="nav-link" href="../templates/index.html">All templates</a>
-<a class="nav-link" href="../templates/pilot-plan.html">Pilot plan</a>
-<a class="nav-link" href="../templates/discovery-questions.html">Discovery questions</a>
-<a class="nav-link" href="../templates/use-case-scorecard.html">Use case scorecard</a>
-<a class="nav-link" href="../templates/baseline-capture.html">Baseline capture</a>
-<a class="nav-link" href="../templates/risk-register.html">Risk register</a>
-<a class="nav-link" href="../templates/weekly-status.html">Weekly update</a>
-<a class="nav-link" href="../templates/solution-spec.html">Solution spec</a>
-<a class="nav-link" href="../templates/handoff.html">Handoff</a>
-</div>
 <div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="../templates/index.html">Templates</a>
 <a class="nav-link" href="../resources.html">Resources</a>
 <a class="nav-link" href="../glossary.html">Glossary</a>
 </div></nav>
   </aside>
   <main class="main">
-    <article class="prose" id="article">
+    <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Build</div>
       <h1 id="02-engineering-foundations">02. Engineering foundations<a class="anchor" href="#02-engineering-foundations" title="Permanent link">#</a></h1>
-<p>You'll land in codebases you've never seen, in languages you didn't pick. The goal isn't to master everything, it's to be productive anywhere within a day or two.</p>
+<blockquote>
+<p><strong>Time:</strong> about 30 hours if you're filling gaps (reading 2, practice 28) · <strong>Before this:</strong> modules 00, 01 · <strong>You'll be able to:</strong> get productive in a customer's stack, in their repo and their cloud, within a day or two</p>
+</blockquote>
+<p>You'll land in codebases you've never seen, in languages you didn't pick. The goal isn't to master everything, it's to be productive anywhere within a day or two. This module is a checklist of what you need, plus how each item shows up on a real engagement.</p>
 <h2 id="languages">Languages<a class="anchor" href="#languages" title="Permanent link">#</a></h2>
 <ul>
 <li><strong>Python:</strong> most AI tooling, data work, scripts, notebooks. Must have.</li>
@@ -103,28 +113,61 @@
 <li><strong>One of Java, C#, Go:</strong> enterprise backends are full of these. Reading fluency is enough to start.</li>
 <li><strong>Bash:</strong> gluing things together on servers you don't own.</li>
 </ul>
+<p>SQL deserves a second mention. Most baselines (module 10) come out of a query like this one, which I'd run in week one at Harbor Freight Co., the example customer in this course:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">-- How many tickets per category, and how long do they take? (last 90 days)</span>
+<span class="k">select</span>
+<span class="w">  </span><span class="n">category</span><span class="p">,</span>
+<span class="w">  </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w">                                             </span><span class="k">as</span><span class="w"> </span><span class="n">tickets</span><span class="p">,</span>
+<span class="w">  </span><span class="n">round</span><span class="p">(</span><span class="k">avg</span><span class="p">(</span><span class="k">extract</span><span class="p">(</span><span class="n">epoch</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="p">(</span><span class="n">solved_at</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">created_at</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">3600</span><span class="p">)::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">avg_hours_to_solve</span><span class="p">,</span>
+<span class="w">  </span><span class="n">percentile_cont</span><span class="p">(</span><span class="mi">0</span><span class="p">.</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="n">within</span><span class="w"> </span><span class="k">group</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="k">extract</span><span class="p">(</span><span class="n">epoch</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="p">(</span><span class="n">solved_at</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">created_at</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">3600</span>
+<span class="w">  </span><span class="p">)</span><span class="w">                                                    </span><span class="k">as</span><span class="w"> </span><span class="n">median_hours</span>
+<span class="k">from</span><span class="w"> </span><span class="n">tickets</span>
+<span class="k">where</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">now</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">'90 days'</span>
+<span class="w">  </span><span class="k">and</span><span class="w"> </span><span class="n">solved_at</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span>
+<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">category</span>
+<span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">tickets</span><span class="w"> </span><span class="k">desc</span><span class="p">;</span>
+</code></pre></div>
+
+<p>If you can't write that without looking things up, that's the gap to close first.</p>
 <h2 id="backend-and-apis">Backend and APIs<a class="anchor" href="#backend-and-apis" title="Permanent link">#</a></h2>
 <ul>
-<li>REST and JSON, auth headers, pagination, rate limits, retries with backoff</li>
+<li>REST and JSON, auth headers, pagination, rate limits</li>
+<li>Retries with backoff: know how they work, and know when your client library already does them so you don't stack a second loop on top (the Anthropic SDK retries for you, see module 04)</li>
+<li><strong>Idempotency:</strong> making it safe to run the same operation twice. Any job that can be retried must not create two tickets or send two emails. The usual tool is an idempotency key: a unique ID per logical operation that the receiving side uses to ignore repeats</li>
 <li>Webhooks and event driven flows</li>
 <li>Queues (SQS, Pub/Sub, Kafka, RabbitMQ) for long running and async jobs</li>
 <li>Writing a small service fast: FastAPI or Express, with a health check and logs</li>
 </ul>
 <h2 id="data">Data<a class="anchor" href="#data" title="Permanent link">#</a></h2>
 <ul>
-<li>Getting data out of messy places: Postgres, MySQL, Snowflake, BigQuery, S3, SharePoint, Google Drive, PDFs, spreadsheets</li>
+<li>Getting data out of messy places: Postgres, MySQL, Snowflake, BigQuery, S3, SharePoint, Google Drive, Confluence, PDFs, spreadsheets</li>
 <li>Cleaning and chunking documents</li>
 <li>Basic ETL: extract, transform, load, idempotent and rerunnable</li>
+<li>Search basics: keyword search, embeddings, and why combining them (hybrid search) usually works better. If the customer already runs Postgres, the pgvector extension gives you vector search without adding a new database</li>
 <li>Knowing when data quality is the real problem (often)</li>
 </ul>
+<p>A data access request that gets approved fast is specific. What I'd send Harbor Freight's DBA:</p>
+<div class="codehilite"><pre><span></span><code>Request: read only role for the support drafting pilot
+Database: orders (Postgres), replica not primary
+Tables:   orders, shipments, tracking_events. No payment tables.
+Columns:  no card data, no date of birth
+Scope:    select only, statement timeout 5 s, max 5 connections
+From:     the pilot service's IP range only
+Until:    end of pilot (date), then review
+Why:      look up order status for the ticket being answered
+Owner:    (my name), approved by (support lead)
+</code></pre></div>
+
 <h2 id="cloud-and-infra">Cloud and infra<a class="anchor" href="#cloud-and-infra" title="Permanent link">#</a></h2>
 <ul>
 <li>At least one cloud well (AWS, GCP or Azure): IAM, compute, storage, networking basics, secrets manager</li>
 <li>Docker, and reading a Kubernetes manifest</li>
 <li>Terraform or similar, at a reading level</li>
 <li>VPCs, private endpoints, egress rules. Enterprise customers care a lot about where traffic goes</li>
-<li>The managed model offerings on each cloud (Bedrock, Vertex AI, Azure). Lots of enterprises only buy models through their cloud</li>
+<li>The managed model offerings on each cloud. Lots of enterprises only buy models through their cloud</li>
 </ul>
+<p>On that last point, learn the names properly, because customers use them loosely. For Claude as of December 2026: on AWS there's Amazon Bedrock (run by AWS) and Claude Platform on AWS (run by Anthropic, billed through AWS). On Google Cloud there's Vertex AI and an Anthropic managed offering. On Azure it's Microsoft Foundry. They use different client classes and different model ID formats, and features differ between them. Module 05 has a comparison table and the habit that matters: check each feature's availability for your route in the docs before you design around it.</p>
 <h2 id="identity-and-security">Identity and security<a class="anchor" href="#identity-and-security" title="Permanent link">#</a></h2>
 <ul>
 <li>OAuth 2.0 and OIDC flows, service accounts, API keys and how to rotate them</li>
@@ -140,31 +183,69 @@
 <li>Small PRs, clear descriptions, ask for review from their engineers</li>
 <li>Use a coding agent to map the codebase fast (see module 06)</li>
 </ul>
+<p>My first hour in a new repo, in order:</p>
+<ol>
+<li><code>git log --oneline -50</code> and <code>git shortlog -sn | head</code>: what's changing, and who to ask</li>
+<li>Find the entry points: the main service file, the routes, the job definitions</li>
+<li>Read the CI config. It tells you how they really build and test, whatever the README says</li>
+<li>Run the tests. If they don't run, getting them to run is your first PR, and a good one</li>
+<li>Trace one real request end to end and write down the files it touches</li>
+<li>Open a tiny PR (a typo, a doc fix, a flaky test) to learn their review process before the PR that matters</li>
+</ol>
 <h2 id="observability">Observability<a class="anchor" href="#observability" title="Permanent link">#</a></h2>
 <ul>
 <li>Structured logs, metrics, traces</li>
 <li>Being able to answer "what happened to request X?" in under five minutes</li>
 <li>Dashboards the customer can read without you</li>
+<li>OpenTelemetry basics: a trace is one request's journey, a span is one step in it. Most enterprise monitoring tools accept it, and it's how you'll trace agent runs in module 12</li>
 </ul>
 <h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
 <ol>
-<li>Clone three open source projects in languages you don't use daily. For each, get tests running and make one small fix within 4 hours.</li>
-<li>Build a small FastAPI service that pulls from a public API, stores to Postgres, and exposes a search endpoint. Dockerise it, deploy it to a cloud of your choice.</li>
-<li>Set up OAuth login (Google or GitHub) on a toy app from scratch, without a template.</li>
+<li>Clone three open source projects in languages you don't use daily. For each, get tests running and make one small fix within 4 hours. Deliverable: three merged or ready PRs, and your notes on what slowed you down</li>
+<li>Build a small FastAPI service that pulls from a public API, stores to Postgres, and exposes a search endpoint. Dockerise it, deploy it to a cloud of your choice. Deliverable: a URL, a health check, and a README someone else could deploy from</li>
+<li>Set up OAuth login (Google or GitHub) on a toy app from scratch, without a template. Deliverable: a working login and a one page diagram of the flow in your own words</li>
+<li>Make one endpoint of that service idempotent with an idempotency key. Deliverable: a test that calls it twice and proves only one row was written</li>
+<li>Write the baseline SQL above against a sample tickets table you create, then add a breakdown by week. Deliverable: the query and its output</li>
+<li>Write a data access request like the one above for a system you know. Deliverable: the request, short enough to read in one minute</li>
 </ol>
+<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<ol>
+<li>The customer gives you admin access to the production database "to save time". What do you do?</li>
+<li>Your nightly job failed halfway and was rerun. This morning 300 customers have two copies of the same email. What was missing, and where would you add it?</li>
+<li>You join a repo with no README and failing tests. What do you do in the first two hours, and what do you not do?</li>
+<li>A customer says "we use Claude through AWS". What two follow up questions do you ask before you write any code?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>Decline it politely and ask for what the pilot needs: a read only role on a replica, limited to the tables in scope. Say why: "If something goes wrong I don't want to be on the list of people who could have caused it, and your security team will ask." Broad access speeds up day one and slows down every review after it.</li>
+<li>Idempotency. The send step needed a key per logical email (for example customer ID plus campaign ID plus date) recorded before or with the send, so a rerun skips what's already done. Add it at the step with the side effect, not only at the job level.</li>
+<li>Do: read recent commits, find who owns it, read the CI config, get the tests to run and note exactly what fails, trace one request. Don't: refactor, reformat, upgrade dependencies, or open a large PR. Your first PR should be small and make someone's life easier (a working setup doc is perfect).</li>
+<li>Which product exactly (Amazon Bedrock, or Claude Platform on AWS) and which models and region they have enabled. Then: which features does the use case need, so you can check each against that route. The client class, model ID format and feature set all depend on the answer.</li>
+</ol>
+</details>
+<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<ul>
+<li>A coding agent deleted a production database, and the platform's fix afterwards was to separate development and production databases automatically. Least privilege and separate environments are the foundations that stop this. See <a href="../real-world.html#9-a-coding-agent-deletes-production">Real world #9</a></li>
+<li>MIT's study blamed stalled AI pilots on integration, not model quality. Integration is exactly this module: their APIs, their data, their auth, their repo. See <a href="../real-world.html#2-most-ai-pilots-go-nowhere">#2</a></li>
+<li>Palantir's forward deployed engineers take a platform into one customer and bend it to fit. You can only do that if you're quick in someone else's stack. See <a href="../real-world.html#1-palantir-invents-the-role">#1</a></li>
+</ul>
 <h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="guide/02-engineering-foundations.html#1" ><span>You can stand up a service, a DB, and auth on a cloud in an afternoon</li>
-<li class="task"><label><input type="checkbox" data-key="guide/02-engineering-foundations.html#2" ><span>You can get productive in a new repo in under a day</li>
+<li class="task"><label><input type="checkbox" data-key="guide/02-engineering-foundations.html#5bd0f09b" ><span>You can stand up a service, a DB, and auth on a cloud in an afternoon</li>
+<li class="task"><label><input type="checkbox" data-key="guide/02-engineering-foundations.html#66d10811" ><span>You can get productive in a new repo in under a day</li>
+<li class="task"><label><input type="checkbox" data-key="guide/02-engineering-foundations.html#80d7b405" ><span>You can write a baseline query against a tickets table without looking anything up</li>
+<li class="task"><label><input type="checkbox" data-key="guide/02-engineering-foundations.html#c43fcf27" ><span>You can explain idempotency with an example from your own code</li>
+<li class="task"><label><input type="checkbox" data-key="guide/02-engineering-foundations.html#46a7cd82" ><span>You can name the ways to reach your main model provider on each big cloud</li>
 </ul>
-      <nav class="prev-next"><a class="pn prev" href="../guide/17-completing-a-project.html"><small>Previous</small><span>Completing a project</span></a><a class="pn next" href="../guide/03-ai-capabilities-and-limits.html"><small>Next</small><span>03 · Capabilities and limits</span></a></nav>
+      <nav class="prev-next"><a class="pn prev" href="../guide/24-inside-your-own-company.html"><small>Previous</small><span>24 · Inside your own company</span></a><a class="pn next" href="../guide/03-ai-capabilities-and-limits.html"><small>Next</small><span>03 · Capabilities and limits</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/guide/02-engineering-foundations.md">Edit this page on GitHub</a>
         <span>MIT · FDE Field Guide</span>
       </footer>
     </article>
   </main>
-  <aside class="toc" id="toc">
+  <aside class="toc" id="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
     <div class="toc">
 <ul>
@@ -176,6 +257,8 @@
 <li><a href="#working-in-someone-elses-repo">Working in someone else's repo</a></li>
 <li><a href="#observability">Observability</a></li>
 <li><a href="#practice">Practice</a></li>
+<li><a href="#check-yourself">Check yourself</a></li>
+<li><a href="#real-world">Real world</a></li>
 <li><a href="#youre-done-when">You're done when</a></li>
 </ul>
 </div>
@@ -183,14 +266,14 @@
   </aside>
 </div>
 
-<div class="search-modal" id="searchModal" hidden>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
     <ul id="searchResults"></ul>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "copy": "Copy", "copied": "Copied", "none": "No matches"};</script>
-<script src="../assets/app.js"></script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="../assets/app.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# created when lab 06 or lab 10 runs
+data/orders.db
+data/audit.log

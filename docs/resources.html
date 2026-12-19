@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Resources · FDE Field Guide</title>
-<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<meta name="description" content="Hand picked. Every link was opened and checked on 20 December 2026. Links rot, so if one is dead, search for the title.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="Resources">
+<meta property="og:description" content="Hand picked. Every link was opened and checked on 20 December 2026. Links rot, so if one is dead, search for the title.">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/resources.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/resources.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/resources.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/resources.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/resources.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,24 +26,25 @@
 <script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
-    <a class="lang-btn" href="bn/resources.html">বাংলা</a>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="bn/resources.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </div>
 </header>
+<div class="backdrop" id="backdrop"></div>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <nav><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="guide/17-completing-a-project.html">Completing a project</a>
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
 <a class="nav-link" href="roadmap.html">12 week roadmap</a>
 <a class="nav-link" href="skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="prerequisites.html">Starting from zero</a>
@@ -40,6 +52,9 @@
 <div class="nav-section"><div class="nav-title">Role</div>
 <a class="nav-link" href="guide/00-what-is-an-fde.html">00 · What an FDE is</a>
 <a class="nav-link" href="guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -56,47 +71,39 @@
 </div>
 <div class="nav-section"><div class="nav-title">Deliver</div>
 <a class="nav-link" href="guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
 <a class="nav-link" href="guide/12-production-readiness.html">12 · Production readiness</a>
-<a class="nav-link" href="guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="guide/16-regulated-industries.html">16 · Regulated industries</a>
-<a class="nav-link" href="guide/17-completing-a-project.html">17 · Completing a project</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
-<a class="nav-link" href="guide/13-customer-skills.html">13 · Customer skills</a>
 <a class="nav-link" href="guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
 <a class="nav-link" href="guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="interview.html">Interview kit</a>
 </div>
 <div class="nav-section"><div class="nav-title">Practice</div>
 <a class="nav-link" href="labs/index.html">Labs</a>
 <a class="nav-link" href="case-study/index.html">Worked case study</a>
+<a class="nav-link" href="case-study/documents.html">Case study documents</a>
 <a class="nav-link" href="projects/index.html">Portfolio projects</a>
 <a class="nav-link" href="real-world.html">Real world lessons</a>
 </div>
-<div class="nav-section"><div class="nav-title">Templates</div>
-<a class="nav-link" href="templates/index.html">All templates</a>
-<a class="nav-link" href="templates/pilot-plan.html">Pilot plan</a>
-<a class="nav-link" href="templates/discovery-questions.html">Discovery questions</a>
-<a class="nav-link" href="templates/use-case-scorecard.html">Use case scorecard</a>
-<a class="nav-link" href="templates/baseline-capture.html">Baseline capture</a>
-<a class="nav-link" href="templates/risk-register.html">Risk register</a>
-<a class="nav-link" href="templates/weekly-status.html">Weekly update</a>
-<a class="nav-link" href="templates/solution-spec.html">Solution spec</a>
-<a class="nav-link" href="templates/handoff.html">Handoff</a>
-</div>
 <div class="nav-section"><div class="nav-title">Reference</div>
-<a class="nav-link active" href="resources.html">Resources</a>
+<a class="nav-link" href="templates/index.html">Templates</a>
+<a class="nav-link active" aria-current="page" href="resources.html">Resources</a>
 <a class="nav-link" href="glossary.html">Glossary</a>
 </div></nav>
   </aside>
   <main class="main">
-    <article class="prose" id="article">
+    <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Reference</div>
       <h1 id="resources">Resources<a class="anchor" href="#resources" title="Permanent link">#</a></h1>
-<p>Hand picked. Every link was checked when this was written.</p>
+<p>Hand picked. Every link was opened and checked on 20 December 2026. Links rot, so if one is dead, search for the title.</p>
 <h2 id="courses-and-learning-paths">Courses and learning paths<a class="anchor" href="#courses-and-learning-paths" title="Permanent link">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Resource</th>
@@ -105,16 +112,20 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="https://anthropic.skilljar.com">Anthropic Academy</a></td>
-<td>Free courses. The Forward Deployed Engineer path (about 9.5 hours) covers AI capabilities and limits, AI fluency, platform foundations, Claude Platform 101, Claude Code, MCP, agent skills, delivery methodology and enterprise adoption. Also Building with the Claude API, with Bedrock and Vertex AI versions</td>
+<td><a href="https://academy.claude.com/">Anthropic Academy</a></td>
+<td>Free courses from Anthropic, including AI Fluency and AI capabilities and limitations (the topics behind module 03)</td>
 </tr>
 <tr>
-<td><a href="https://www.anthropic.com/learn">Anthropic Learn</a></td>
-<td>Entry point to courses, guides and certifications (Claude Certified Developer, Architect)</td>
-</tr>
-<tr>
-<td><a href="https://www.anthropic.com/ai-fluency">AI Fluency framework</a></td>
+<td><a href="https://academy.claude.com/courses/ai-fluency-framework-foundations">AI Fluency: Framework and foundations</a></td>
 <td>The 4D framework (delegation, description, discernment, diligence) used in module 03</td>
+</tr>
+<tr>
+<td><a href="https://anthropic-partners.skilljar.com/page/learning-paths">Anthropic partner training: learning paths</a></td>
+<td>Role based paths, including one called Claude Forward Deployed Engineer ("take a customer from a first use case to a working pilot, on site"). It's the partner training site, so check what you can access without a partner login</td>
+</tr>
+<tr>
+<td><a href="https://www.claude.com/blog/four-role-based-claude-certifications">Claude certifications</a></td>
+<td>Anthropic's July 2026 announcement of four role based certifications. It says the exams are for members of the Claude Partner Network, so check who can sit them before you plan around one</td>
 </tr>
 <tr>
 <td><a href="https://github.com/anthropics/courses">anthropics/courses</a></td>
@@ -122,8 +133,9 @@
 </tr>
 </tbody>
 </table></div>
+<p>Starting from zero? The free beginner resources (CS50, The Odin Project, FastAPI tutorial, SQLBolt and more) are in <a href="prerequisites.html">PREREQUISITES.md</a>, week by week.</p>
 <h2 id="docs-youll-live-in">Docs you'll live in<a class="anchor" href="#docs-youll-live-in" title="Permanent link">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Resource</th>
@@ -141,7 +153,11 @@
 </tr>
 <tr>
 <td><a href="https://modelcontextprotocol.io">Model Context Protocol</a></td>
-<td>Spec, SDKs, example servers</td>
+<td>Docs, SDKs, example servers (module 07, labs <a href="https://github.com/arafatomer66/FDE/blob/main/labs/06_mcp_server.py">06</a> and <a href="https://github.com/arafatomer66/FDE/blob/main/labs/10_remote_mcp_auth.py">10</a>)</td>
+</tr>
+<tr>
+<td><a href="https://modelcontextprotocol.io/specification/">MCP specification</a></td>
+<td>The spec itself, including authorization. Read it before you put a remote server in front of a customer</td>
 </tr>
 <tr>
 <td><a href="https://github.com/anthropics/skills">anthropics/skills</a></td>
@@ -151,10 +167,41 @@
 <td><a href="https://github.com/anthropics/claude-cookbooks">anthropics/claude-cookbooks</a></td>
 <td>Recipes: RAG, tool use, evals, sub agents</td>
 </tr>
+<tr>
+<td><a href="https://github.com/pgvector/pgvector">pgvector</a></td>
+<td>Vector search inside Postgres (module 19)</td>
+</tr>
+<tr>
+<td><a href="https://docs.n8n.io/">n8n docs</a></td>
+<td>One of the workflow automation tools from module 20</td>
+</tr>
+<tr>
+<td><a href="https://opentelemetry.io/docs/">OpenTelemetry docs</a></td>
+<td>The open standard for traces, metrics and logs (module 12)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="security-risk-and-compliance">Security, risk and compliance<a class="anchor" href="#security-risk-and-compliance" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM Applications</a></td>
+<td>The standard list of LLM application risks: prompt injection, sensitive information disclosure, excessive agency and the rest. Customer security teams often use it as their checklist (modules 12 and <a href="guide/23-security-procurement-legal.html">23</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">lab 09</a>)</td>
+</tr>
+<tr>
+<td><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a></td>
+<td>The US framework many enterprises map their AI governance to (module 16)</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="essential-reading">Essential reading<a class="anchor" href="#essential-reading" title="Permanent link">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Read</th>
@@ -163,23 +210,23 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a></td>
+<td><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a></td>
 <td>When to use workflows vs agents. The best short guide to agent design</td>
 </tr>
 <tr>
-<td><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a></td>
+<td><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a></td>
 <td>Managing what goes in the context window</td>
 </tr>
 <tr>
-<td><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents</a></td>
+<td><a href="https://www.anthropic.com/research/writing-tools-for-agents">Writing effective tools for agents</a></td>
 <td>Tool design, the thing most pilots get wrong</td>
 </tr>
 <tr>
-<td><a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills">Equipping agents with Agent Skills</a></td>
+<td><a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills">Equipping agents with Agent Skills</a></td>
 <td>Packaging work for reuse (module 08)</td>
 </tr>
 <tr>
-<td><a href="https://www.anthropic.com/engineering/claude-code-best-practices">Claude Code best practices</a></td>
+<td><a href="https://code.claude.com/docs/en/best-practices">Claude Code best practices</a></td>
 <td>Running coding agents well in real repos (module 06)</td>
 </tr>
 <tr>
@@ -196,7 +243,26 @@
 </tr>
 <tr>
 <td><a href="https://www.nber.org/papers/w31161">Generative AI at Work (NBER)</a></td>
-<td>The best public example of measuring an AI rollout</td>
+<td>The best public example of measuring an AI rollout (<a href="real-world.html#3-a-real-baseline-5000-support-agents">Real world #3</a>)</td>
+</tr>
+<tr>
+<td><a href="https://www.artificialintelligence-news.com/wp-content/uploads/2025/08/ai_report_2025.pdf">The GenAI Divide (MIT NANDA, PDF copy)</a></td>
+<td>The source of the "5% of pilots" figure. Read the methodology page before you quote it (<a href="real-world.html#2-most-ai-pilots-go-nowhere">Real world #2</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="adoption-and-change">Adoption and change<a class="anchor" href="#adoption-and-change" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.prosci.com/methodology/adkar">Prosci ADKAR model</a></td>
+<td>A simple model for individual change: awareness, desire, knowledge, ability, reinforcement. Useful for planning a first wave (module 11)</td>
 </tr>
 </tbody>
 </table></div>
@@ -206,6 +272,25 @@
 <li><em>Crossing the Chasm</em> by Geoffrey Moore: early adopters vs everyone else (adoption)</li>
 <li><em>The Pyramid Principle</em> by Barbara Minto: lead with the point (writing for execs)</li>
 </ul>
+<h2 id="job-hunting">Job hunting<a class="anchor" href="#job-hunting" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.anthropic.com/careers/jobs">Anthropic careers</a>, <a href="https://openai.com/careers/search/?q=forward+deployed+engineer">OpenAI careers</a>, <a href="https://www.palantir.com/careers/">Palantir careers</a></td>
+<td>Read real FDE postings and map them to your evidence (module 14)</td>
+</tr>
+<tr>
+<td><a href="https://www.levels.fyi/">levels.fyi</a></td>
+<td>Crowd sourced pay data. A rough range, not a promise</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="tools-to-be-fluent-in">Tools to be fluent in<a class="anchor" href="#tools-to-be-fluent-in" title="Permanent link">#</a></h2>
 <ul>
 <li>One LLM SDK in Python and TypeScript</li>
@@ -217,21 +302,24 @@
 </ul>
 <h2 id="real-world-cases">Real world cases<a class="anchor" href="#real-world-cases" title="Permanent link">#</a></h2>
 <p>See <a href="real-world.html">REAL-WORLD.md</a> for ten sourced stories and what each one teaches.</p>
-      
+      <nav class="prev-next"><a class="pn prev" href="templates/index.html"><small>Previous</small><span>Templates</span></a><a class="pn next" href="glossary.html"><small>Next</small><span>Glossary</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/RESOURCES.md">Edit this page on GitHub</a>
         <span>MIT · FDE Field Guide</span>
       </footer>
     </article>
   </main>
-  <aside class="toc" id="toc">
+  <aside class="toc" id="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
     <div class="toc">
 <ul>
 <li><a href="#courses-and-learning-paths">Courses and learning paths</a></li>
 <li><a href="#docs-youll-live-in">Docs you'll live in</a></li>
+<li><a href="#security-risk-and-compliance">Security, risk and compliance</a></li>
 <li><a href="#essential-reading">Essential reading</a></li>
+<li><a href="#adoption-and-change">Adoption and change</a></li>
 <li><a href="#books">Books</a></li>
+<li><a href="#job-hunting">Job hunting</a></li>
 <li><a href="#tools-to-be-fluent-in">Tools to be fluent in</a></li>
 <li><a href="#real-world-cases">Real world cases</a></li>
 </ul>
@@ -240,14 +328,14 @@
   </aside>
 </div>
 
-<div class="search-modal" id="searchModal" hidden>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
     <ul id="searchResults"></ul>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "copy": "Copy", "copied": "Copied", "none": "No matches"};</script>
-<script src="assets/app.js"></script>
+<script>window.FDE_ROOT="";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="assets/app.js" defer></script>
 </body>
 </html>

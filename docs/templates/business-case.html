@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business case: [Use case] · FDE Field Guide</title>
+<meta name="description" content="Draft it before the pilot with estimates, then redo it at the readout with measured numbers. Use the customer&#x27;s own figures and have their finance person…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="Business case: [Use case]">
+<meta property="og:description" content="Draft it before the pilot with estimates, then redo it at the readout with measured numbers. Use the customer&#x27;s own figures and have their finance person…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/templates/business-case.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/templates/business-case.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../bn/index.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
+<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
+<a class="nav-link" href="../prerequisites.html">Starting from zero</a>
+</div>
+<div class="nav-section"><div class="nav-title">Role</div>
+<a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
+<a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
+</div>
+<div class="nav-section"><div class="nav-title">Build</div>
+<a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
+<a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
+<a class="nav-link" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
+<a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
+<a class="nav-link" href="../guide/06-coding-agents-in-customer-repos.html">06 · Coding agents</a>
+<a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
+<a class="nav-link" href="../guide/08-packaging-reuse.html">08 · Packaging</a>
+<a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../guide/18-requirements-and-solution-architecture.html">18 · Requirements and architecture</a>
+<a class="nav-link" href="../guide/19-full-stack-delivery.html">19 · Full stack delivery</a>
+<a class="nav-link" href="../guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">Deliver</div>
+<a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
+<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
+<a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
+</div>
+<div class="nav-section"><div class="nav-title">Career</div>
+<a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
+<a class="nav-link" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../interview.html">Interview kit</a>
+</div>
+<div class="nav-section"><div class="nav-title">Practice</div>
+<a class="nav-link" href="../labs/index.html">Labs</a>
+<a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../case-study/documents.html">Case study documents</a>
+<a class="nav-link" href="../projects/index.html">Portfolio projects</a>
+<a class="nav-link" href="../real-world.html">Real world lessons</a>
+</div>
+<div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link active" aria-current="page" href="../templates/index.html">Templates</a>
+<a class="nav-link" href="../resources.html">Resources</a>
+<a class="nav-link" href="../glossary.html">Glossary</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article" tabindex="-1">
+      <div class="eyebrow">Reference</div>
+      <h1 id="business-case-use-case">Business case: [Use case]<a class="anchor" href="#business-case-use-case" title="Permanent link">#</a></h1>
+<p>Draft it before the pilot with estimates, then redo it at the readout with measured numbers. Use the customer's own figures and have their finance person check the rates. Be strict about one thing: hours saved are capacity, not cash, unless someone changes a budget line. Filled in example: <a href="../case-study/documents.html#7-business-case">case study documents</a>.</p>
+<p><strong>Customer:</strong>  <strong>Version:</strong> estimate / measured  <strong>Date:</strong>  <strong>Author:</strong>  <strong>Rates confirmed by (finance):</strong></p>
+<h2 id="1-the-decision-were-asking-for">1. The decision we're asking for<a class="anchor" href="#1-the-decision-were-asking-for" title="Permanent link">#</a></h2>
+<p>One sentence: what, how much, by when.</p>
+<h2 id="2-options">2. Options<a class="anchor" href="#2-options" title="Permanent link">#</a></h2>
+<p>Always include "do nothing". It's the option you're really competing with.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it is</th>
+<th>One off cost</th>
+<th>Monthly cost</th>
+<th>Monthly benefit</th>
+<th>Main risk</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Do nothing</td>
+<td></td>
+<td>0</td>
+<td></td>
+<td>0</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>B. Recommended</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C. Alternative (hire, outsource, other tool, bigger scope)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-inputs">3. Inputs<a class="anchor" href="#3-inputs" title="Permanent link">#</a></h2>
+<p>Mark each: <strong>M</strong> measured, <strong>T</strong> told by the customer, <strong>E</strong> estimate.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Value</th>
+<th>M / T / E</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tasks in scope per month</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Minutes per task, before</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Minutes per task, after</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Share of tasks where the tool is actually used</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Loaded hourly cost of the people doing the work</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Productive hours per person per month</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>AI cost per task</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-benefit-with-the-working">4. Benefit, with the working<a class="anchor" href="#4-benefit-with-the-working" title="Permanent link">#</a></h2>
+<div class="codehilite"><pre><span></span><code>Minutes saved per task      = before − after
+Minutes saved per month     = minutes saved per task × tasks per month × share where it's used
+Hours saved per month       = minutes saved per month ÷ 60
+Full time equivalents       = hours saved per month ÷ productive hours per person per month
+Value of hours per month    = hours saved per month × loaded hourly cost
+</code></pre></div>
+
+<p>If your "after" time was measured across all tasks, used or not, the use rate is already inside it. Don't apply it twice.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Working</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minutes saved per task</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Minutes saved per month</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hours saved per month</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Full time equivalents</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Value of hours per month</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-capacity-or-cash">5. Capacity or cash?<a class="anchor" href="#5-capacity-or-cash" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Benefit</th>
+<th>Amount per month</th>
+<th>Type</th>
+<th>What has to happen for it to be real</th>
+<th>Who owns making it happen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hours freed</td>
+<td></td>
+<td>Capacity</td>
+<td>The team uses the time for ___</td>
+<td></td>
+</tr>
+<tr>
+<td>Hiring avoided</td>
+<td></td>
+<td>Cash</td>
+<td>Planned hires are actually not made</td>
+<td></td>
+</tr>
+<tr>
+<td>Overtime or outsourcing cut</td>
+<td></td>
+<td>Cash</td>
+<td>The budget line is actually reduced</td>
+<td></td>
+</tr>
+<tr>
+<td>Errors, refunds, penalties avoided</td>
+<td></td>
+<td>Cash</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Faster service, higher quality</td>
+<td></td>
+<td>Not valued in money</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Capacity</strong> means people have time back. It only becomes <strong>cash</strong> when a cost line goes down: fewer hires, less overtime, a smaller outsourcing bill. Say which one you're claiming.</p>
+<h2 id="6-costs">6. Costs<a class="anchor" href="#6-costs" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Cost</th>
+<th>One off</th>
+<th>Per month</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build and rollout (our fees)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Customer's engineering and IT time</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Training time for users</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>AI usage</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hosting and monitoring</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Owner's time to maintain it</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Licences</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-payback">7. Payback<a class="anchor" href="#7-payback" title="Permanent link">#</a></h2>
+<div class="codehilite"><pre><span></span><code>Net benefit per month   = value per month − total cost per month
+Payback in months       = total one off cost ÷ net benefit per month
+</code></pre></div>
+
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Working</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Net benefit per month</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Payback</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Year one net (12 × net benefit − one off cost)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>State whether this is on the capacity view or the cash view. Show both if they differ a lot.</p>
+<h2 id="8-sensitivity">8. Sensitivity<a class="anchor" href="#8-sensitivity" title="Permanent link">#</a></h2>
+<p>Execs trust a range more than one perfect number.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Hours per month</th>
+<th>Value per month</th>
+<th>Net per month</th>
+<th>Payback (months)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As measured / estimated</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Half the time saving</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Half the adoption</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Both</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>AI cost doubles</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The case still holds if:</strong>  <strong>The case breaks if:</strong></p>
+<h2 id="9-risks-to-the-numbers">9. Risks to the numbers<a class="anchor" href="#9-risks-to-the-numbers" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Effect on the case</th>
+<th>What we're doing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pilot users were keener than the rest</td>
+<td>Lower adoption at scale</td>
+<td></td>
+</tr>
+<tr>
+<td>The saving fades when the novelty does</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Volume changes</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Freed time isn't used</td>
+<td>Capacity never becomes value</td>
+<td></td>
+</tr>
+<tr>
+<td>Model pricing or version changes</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-whats-not-in-the-numbers">10. What's not in the numbers<a class="anchor" href="#10-whats-not-in-the-numbers" title="Permanent link">#</a></h2>
+<p>Benefits and costs you chose not to put a value on, so nobody thinks you forgot them.</p>
+<p>-</p>
+<h2 id="11-recommendation">11. Recommendation<a class="anchor" href="#11-recommendation" title="Permanent link">#</a></h2>
+<p><strong>Option:</strong>  <strong>Ask:</strong>  <strong>Decision needed by:</strong>  <strong>From:</strong></p>
+      <nav class="prev-next"><a class="pn prev" href="../templates/index.html"><small>Previous</small><span>Templates</span></a><span></span></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/templates/business-case.md">Edit this page on GitHub</a>
+        <span>MIT · FDE Field Guide</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <div class="toc">
+<ul>
+<li><a href="#1-the-decision-were-asking-for">1. The decision we're asking for</a></li>
+<li><a href="#2-options">2. Options</a></li>
+<li><a href="#3-inputs">3. Inputs</a></li>
+<li><a href="#4-benefit-with-the-working">4. Benefit, with the working</a></li>
+<li><a href="#5-capacity-or-cash">5. Capacity or cash?</a></li>
+<li><a href="#6-costs">6. Costs</a></li>
+<li><a href="#7-payback">7. Payback</a></li>
+<li><a href="#8-sensitivity">8. Sensitivity</a></li>
+<li><a href="#9-risks-to-the-numbers">9. Risks to the numbers</a></li>
+<li><a href="#10-whats-not-in-the-numbers">10. What's not in the numbers</a></li>
+<li><a href="#11-recommendation">11. Recommendation</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

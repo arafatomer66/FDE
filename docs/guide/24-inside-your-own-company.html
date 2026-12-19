@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24. Inside your own company · FDE Field Guide</title>
+<meta name="description" content="Half of an FDE&#x27;s stakeholders are inside their own company. Nobody trains you for this half. If you handle it badly, you become the engineer who &quot;went…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="24. Inside your own company">
+<meta property="og:description" content="Half of an FDE&#x27;s stakeholders are inside their own company. Nobody trains you for this half. If you handle it badly, you become the engineer who &quot;went…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/guide/24-inside-your-own-company.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/guide/24-inside-your-own-company.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../bn/index.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
+<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
+<a class="nav-link" href="../prerequisites.html">Starting from zero</a>
+</div>
+<div class="nav-section"><div class="nav-title">Role</div>
+<a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
+<a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link active" aria-current="page" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
+</div>
+<div class="nav-section"><div class="nav-title">Build</div>
+<a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
+<a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
+<a class="nav-link" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
+<a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
+<a class="nav-link" href="../guide/06-coding-agents-in-customer-repos.html">06 · Coding agents</a>
+<a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
+<a class="nav-link" href="../guide/08-packaging-reuse.html">08 · Packaging</a>
+<a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../guide/18-requirements-and-solution-architecture.html">18 · Requirements and architecture</a>
+<a class="nav-link" href="../guide/19-full-stack-delivery.html">19 · Full stack delivery</a>
+<a class="nav-link" href="../guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">Deliver</div>
+<a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
+<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
+<a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
+</div>
+<div class="nav-section"><div class="nav-title">Career</div>
+<a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
+<a class="nav-link" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../interview.html">Interview kit</a>
+</div>
+<div class="nav-section"><div class="nav-title">Practice</div>
+<a class="nav-link" href="../labs/index.html">Labs</a>
+<a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../case-study/documents.html">Case study documents</a>
+<a class="nav-link" href="../projects/index.html">Portfolio projects</a>
+<a class="nav-link" href="../real-world.html">Real world lessons</a>
+</div>
+<div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="../templates/index.html">Templates</a>
+<a class="nav-link" href="../resources.html">Resources</a>
+<a class="nav-link" href="../glossary.html">Glossary</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article" tabindex="-1">
+      <div class="eyebrow">Role</div>
+      <h1 id="24-inside-your-own-company">24. Inside your own company<a class="anchor" href="#24-inside-your-own-company" title="Permanent link">#</a></h1>
+<blockquote>
+<p><strong>Time:</strong> about 2 hours · <strong>Before this:</strong> modules 00, 15, 17 · <strong>You'll be able to:</strong> work well with your account and product teams, write product feedback that gets acted on, track your time sensibly, behave well on site, stay out of pricing trouble, and leave a case study behind</p>
+</blockquote>
+<p>Half of an FDE's stakeholders are inside their own company. Nobody trains you for this half. If you handle it badly, you become the engineer who "went native" at the customer, or the one whose feedback nobody reads. If you handle it well, the product gets better and your next engagement starts ahead.</p>
+<h2 id="who-owns-what">Who owns what<a class="anchor" href="#who-owns-what" title="Permanent link">#</a></h2>
+<p>Names for these roles differ between companies. The split of ownership is fairly constant.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Owns</th>
+<th>Wants from you</th>
+<th>You want from them</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Account executive</strong></td>
+<td>The commercial relationship, the contract, pricing, renewal and expansion</td>
+<td>No surprises, early warning, proof of value they can use</td>
+<td>What was promised, the SOW, who really decides at the customer</td>
+</tr>
+<tr>
+<td><strong>Solutions engineer</strong> (pre sales)</td>
+<td>The technical win before the deal</td>
+<td>A clean pickup of what they started</td>
+<td>Their notes, demo environment, known objections</td>
+</tr>
+<tr>
+<td><strong>Customer success manager</strong></td>
+<td>Long term adoption and account health after you leave</td>
+<td>A proper handover, usage data, named owners</td>
+<td>Account history, who's who, the long run plan</td>
+</tr>
+<tr>
+<td><strong>Product manager</strong></td>
+<td>What gets built in the product, and in what order</td>
+<td>Specific, evidenced feedback from the field</td>
+<td>Honest answers on roadmap and limits</td>
+</tr>
+<tr>
+<td><strong>Engineering</strong></td>
+<td>The product itself</td>
+<td>Reproducible bug reports</td>
+<td>Fixes, workarounds, a contact for incidents</td>
+</tr>
+<tr>
+<td><strong>Security / trust</strong></td>
+<td>Security answers and documents</td>
+<td>Deployment details, questions passed on quickly</td>
+<td>Approved answers (<a href="../guide/23-security-procurement-legal.html">module 23</a>)</td>
+</tr>
+<tr>
+<td><strong>Legal</strong></td>
+<td>Contracts</td>
+<td>Technical facts when asked</td>
+<td>To be the ones who answer contract questions</td>
+</tr>
+<tr>
+<td><strong>Support</strong></td>
+<td>Tickets after go live</td>
+<td>Runbook, known issues, context</td>
+<td>A route for product incidents</td>
+</tr>
+<tr>
+<td><strong>Your manager / delivery lead</strong></td>
+<td>Staffing, your priorities, escalations</td>
+<td>The truth, early</td>
+<td>Cover, decisions, time</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three lines to remember:</p>
+<ul>
+<li><strong>You own the outcome of the pilot.</strong> Scope within the SOW, the build, the measures, the truth about results</li>
+<li><strong>The account team owns the relationship and the money.</strong> Contract, price, renewal, anything a signature is needed for</li>
+<li><strong>Product owns the roadmap.</strong> You never promise a feature or a date on its behalf</li>
+</ul>
+<p>When you're unsure whose call something is, ask "does this change what was sold, what it costs, or what the product does?" If yes, it's not yours alone.</p>
+<h2 id="the-weekly-internal-sync">The weekly internal sync<a class="anchor" href="#the-weekly-internal-sync" title="Permanent link">#</a></h2>
+<p>Thirty minutes, same time every week, you and the account team, with customer success and a product contact joining when relevant. Send three lines beforehand so the meeting is for decisions.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Minutes</th>
+<th>Item</th>
+<th>What you bring</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 to 5</td>
+<td>Status in one line, and the colour</td>
+<td>Green, yellow or red, with the one number that matters</td>
+</tr>
+<tr>
+<td>5 to 10</td>
+<td>Numbers and adoption</td>
+<td>Primary metric, guardrails, usage this week against last</td>
+</tr>
+<tr>
+<td>10 to 15</td>
+<td>Risks and blockers</td>
+<td>Top three, and for each: who inside the company can help</td>
+</tr>
+<tr>
+<td>15 to 20</td>
+<td>People</td>
+<td>Sponsor engagement, changes in who's who, anything you heard in corridors</td>
+</tr>
+<tr>
+<td>20 to 25</td>
+<td>Commercial signals</td>
+<td>Requests outside scope, expansion ideas from users, anything about budget or competitors. You report, the account team acts</td>
+</tr>
+<tr>
+<td>25 to 30</td>
+<td>Product feedback and asks</td>
+<td>What you filed this week, what you need from product or engineering, by when</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rules for this meeting: the account team hears bad news here before the customer says it to them. You hear what's happening commercially (renewal dates, other deals in the account) so you don't walk into it blind. And anything the customer asks about price or contract goes on this agenda, not into your reply.</p>
+<h2 id="product-feedback-that-gets-acted-on">Product feedback that gets acted on<a class="anchor" href="#product-feedback-that-gets-acted-on" title="Permanent link">#</a></h2>
+<p>You see things nobody at headquarters sees. Most field feedback still gets ignored, because it arrives as "the customer wants X" with no evidence and no sense of how much it matters. Product managers get dozens of those a week.</p>
+<p>What makes feedback actionable:</p>
+<ul>
+<li><strong>One issue per write up.</strong> Not a list of ten</li>
+<li><strong>The problem, not your solution.</strong> Describe what the customer was trying to do. Suggest a fix at the end, separately</li>
+<li><strong>Evidence.</strong> A reproducible case, a log, a screenshot, the exact input</li>
+<li><strong>Impact in numbers.</strong> How many users, how often, what it cost in time, in money or in risk to the deal</li>
+<li><strong>The workaround.</strong> What you did instead and what that cost</li>
+<li><strong>How common you think it is.</strong> One customer's quirk or something every deployment in this industry will hit</li>
+<li><strong>Urgency, honestly.</strong> If everything is urgent, nothing is</li>
+</ul>
+<p>Use <a href="../templates/product-feedback.html">templates/product-feedback.md</a>.</p>
+<h3 id="a-weak-version">A weak version<a class="anchor" href="#a-weak-version" title="Permanent link">#</a></h3>
+<blockquote>
+<p>"Harbor Freight really needs better retrieval. The current one keeps picking up old documents. This is blocking the pilot. Can we prioritise?"</p>
+</blockquote>
+<p>Nobody can act on that. Which retrieval? How often? Blocking how?</p>
+<h3 id="a-strong-version">A strong version<a class="anchor" href="#a-strong-version" title="Permanent link">#</a></h3>
+<p>Fictional example. The product behaviour described is made up for illustration.</p>
+<blockquote>
+<p><strong>Title.</strong> No way to restrict retrieval by document status, so archived policy versions get cited</p>
+<p><strong>Customer and context.</strong> Harbor Freight Co., support drafting pilot, 15 agents, week 4 of 6. Policies live in Confluence, where old versions stay in the same space with "(old)" in the title.</p>
+<p><strong>What they were trying to do.</strong> Draft replies that cite the current damage policy only.</p>
+<p><strong>What happened.</strong> In week 4 a draft cited the superseded 24 hour damage window. The current policy says 48 hours. An agent caught it in review. Reproduction: the attached ticket and the two attached policy pages, with our standard retrieval settings.</p>
+<p><strong>Impact.</strong> A wrong policy sent to a customer is a guardrail in this pilot (target: zero). One near miss so far. The same pattern exists in about 30 of their policy pages. The risk blocks the scale decision to 60 agents.</p>
+<p><strong>Workaround.</strong> We moved current policies into a separate space and pointed retrieval only at that. It took the customer's support lead about half a day and depends on them keeping the two spaces tidy by hand.</p>
+<p><strong>How common.</strong> Likely any customer whose knowledge base keeps old versions next to new ones. I've seen the same thing at one other customer.</p>
+<p><strong>Suggestion.</strong> A filter on document metadata (status, label or last updated date) at retrieval time.</p>
+<p><strong>Urgency.</strong> Not blocking today because of the workaround. Would remove a manual step for every knowledge base deployment.</p>
+</blockquote>
+<p>After you file it: say where it went and what you expect, follow up once, and tell the customer the truth about what happens next. "I've raised it with our product team. I can't promise a date. The workaround holds meanwhile." Never "it's on the roadmap" unless product told you so in writing.</p>
+<h2 id="time-tracking-and-utilisation-in-plain-terms">Time tracking and utilisation, in plain terms<a class="anchor" href="#time-tracking-and-utilisation-in-plain-terms" title="Permanent link">#</a></h2>
+<p>Many FDE and services teams ask you to log your hours against projects. It feels like bureaucracy. It's how the company knows what an engagement really costs, how it bills when the contract is time based, and how it decides who's free for the next one.</p>
+<p>The words you'll hear:</p>
+<ul>
+<li><strong>Billable time.</strong> Hours on work the customer pays for under a contract</li>
+<li><strong>Non billable time.</strong> Everything else: internal meetings, training, writing reusable tooling, pre sales help, travel when the contract doesn't cover it</li>
+<li><strong>Utilisation.</strong> Billable hours divided by available hours, as a percentage. If you had 160 working hours in a month and 120 were billable, your utilisation was 75%. (An example to show the sum, not a target. Every company sets its own, and some FDE teams don't measure it at all)</li>
+<li><strong>Investment or pre sales time.</strong> Unpaid work on a customer the company has chosen to invest in. Usually tracked separately so the cost is visible</li>
+<li><strong>Fixed price against time and materials.</strong> On a fixed price SOW, extra hours are your company's cost. On time and materials, they're the customer's bill. Either way somebody pays for scope creep</li>
+</ul>
+<p>Habits that keep this painless:</p>
+<ul>
+<li>Log daily. It takes two minutes. Reconstructing a week on Friday produces fiction</li>
+<li>Log honestly. Padding hours is dishonest, and hiding overruns makes the next estimate wrong for the next FDE</li>
+<li>Put a short note on each entry ("orders DB integration", "user sessions on site"). It's the raw material for your case study and for future estimates</li>
+<li>If you're burning hours faster than the plan, tell your lead and the account team now, with the reason</li>
+<li>Ask your manager how reusable tooling, product feedback and case studies are counted. If the answer is "they aren't", that's worth a conversation, because those are the things that make the next engagement faster</li>
+</ul>
+<h2 id="on-site-and-travel">On site and travel<a class="anchor" href="#on-site-and-travel" title="Permanent link">#</a></h2>
+<p>You're a guest in someone's workplace and you represent your company the whole time, including at lunch.</p>
+<p><strong>Before you go.</strong> Confirm with the champion: building access, a desk, network access for your laptop, who you're meeting and when. Read the customer's visitor and security rules. Check your own company's travel and expense policy before you book anything, and check the SOW for what the customer has agreed to cover.</p>
+<p><strong>While you're there.</strong></p>
+<ul>
+<li>Follow their rules even when their own staff don't: badges, escorts, clean desk, no photos of screens or whiteboards without asking</li>
+<li>Use only the devices and networks you've been approved for. Never plug in an unknown USB stick, never move customer data to a personal device</li>
+<li>Lock your screen every time you stand up. Use a privacy screen when travelling</li>
+<li>Don't discuss this customer, or any other customer, in lifts, taxis, airports or restaurants. Never name another customer as an example without permission</li>
+<li>Dress one notch above what their team wears until you know the place</li>
+<li>Spend your time with people, not behind your laptop. Sit with users, eat with the team, walk the floor. Do the heads down coding when you're back at your own desk</li>
+<li>Ask before you record a call or a session, every time</li>
+<li>Stay out of their internal politics. Listen, don't join in, and never repeat what one person said about another</li>
+<li>Gifts and hospitality: know your company's policy and theirs before you accept or offer anything. Regulated and public sector customers can be strict</li>
+</ul>
+<p><strong>After.</strong> Send your notes and actions the same day. File expenses promptly and honestly. Thank the person who organised your visit.</p>
+<h2 id="pricing-awareness">Pricing awareness<a class="anchor" href="#pricing-awareness" title="Permanent link">#</a></h2>
+<p>You don't set prices and you don't quote them. But your design decisions drive what the customer ends up paying, so you need to know how pricing works.</p>
+<h3 id="how-ai-products-are-usually-priced">How AI products are usually priced<a class="anchor" href="#how-ai-products-are-usually-priced" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Usage based.</strong> Model APIs are typically billed by the token, with input and output tokens priced separately, and prices differ a lot between model tiers. The more text you send and generate, the more it costs</li>
+<li><strong>Per seat.</strong> Assistant style products for employees are often a subscription per user per month</li>
+<li><strong>Platform or commitment.</strong> An annual platform fee, or a committed spend that usage draws down, often with volume discounts</li>
+<li><strong>Per outcome.</strong> Some products charge per completed task, such as a resolved conversation</li>
+<li><strong>Services.</strong> Your own time may be sold separately (fixed price or time and materials) or bundled into the deal</li>
+</ul>
+<p>Real contracts often mix these. Ask your account team which model this customer is on before you design anything.</p>
+<h3 id="why-cost-per-task-matters">Why cost per task matters<a class="anchor" href="#why-cost-per-task-matters" title="Permanent link">#</a></h3>
+<p>A pilot can hit every target and still fail at scale if each task costs more than it saves. Work out cost per task early and track it weekly:</p>
+<div class="codehilite"><pre><span></span><code>Cost per task = (input tokens × input price + output tokens × output price) × model calls per task
+                + any tool, search or hosting cost per task
+</code></pre></div>
+
+<p>Then compare it with the value per task from your ROI model (<a href="../guide/15-engagement-playbook.html">module 15</a>). In the fictional Harbor Freight example, about $400 a month of model cost across 14,560 drafts is under 3 cents a draft, against several minutes of agent time saved. That's a comfortable margin. A long agent loop that makes forty calls on a top tier model to save two minutes of work is a different story.</p>
+<p>What moves cost per task, and it's all in your hands: which model tier you use, how much context you send on every call, how many calls a task takes, whether you cache repeated context, and whether work that isn't urgent can run in batch. <a href="../guide/05-platform-decisions.html">Module 05</a> covers those decisions. Use current prices from the provider's official pricing page, never from memory, because they change.</p>
+<p>Give the account team your measured cost per task and expected volume. That's what lets them size the deal correctly.</p>
+<h3 id="never-quote-prices-yourself">Never quote prices yourself<a class="anchor" href="#never-quote-prices-yourself" title="Permanent link">#</a></h3>
+<p>Customers will ask you, because you're the person they trust. "Roughly what would this cost for all 60 agents?" It feels helpful to answer. Don't. Discounts, commitments and contract terms you don't know about make your number wrong, and a wrong number from the trusted engineer becomes the anchor for the whole negotiation.</p>
+<p>What to say:</p>
+<blockquote>
+<p>"Pricing is one for [account executive's name], and I don't want to give you a wrong number. What I can give you is the usage we measured in the pilot: about how many tickets, and how much model usage each one takes. I'll send that to [name] today so the quote is based on real data."</p>
+</blockquote>
+<p>Then do exactly that. The same rule covers discounts, contract terms, free extensions and "we'll throw that in". Not yours to give.</p>
+<h2 id="internal-case-studies">Internal case studies<a class="anchor" href="#internal-case-studies" title="Permanent link">#</a></h2>
+<p>When the engagement ends, you know things that would save the next FDE weeks. If you don't write them down within a fortnight, they're gone. One or two pages, for colleagues, honest (<a href="../templates/internal-case-study.html">templates/internal-case-study.md</a>).</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What goes in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The customer and the ask</strong></td>
+<td>Industry, size, what they asked for, what the real goal turned out to be</td>
+</tr>
+<tr>
+<td><strong>The use case and the slice</strong></td>
+<td>What you picked, what you left out, and why</td>
+</tr>
+<tr>
+<td><strong>Architecture</strong></td>
+<td>A diagram and the four or five decisions that mattered</td>
+</tr>
+<tr>
+<td><strong>Results</strong></td>
+<td>The measures against baseline, guardrails included. Real numbers</td>
+</tr>
+<tr>
+<td><strong>What worked</strong></td>
+<td>Things to copy</td>
+</tr>
+<tr>
+<td><strong>What didn't</strong></td>
+<td>Things to avoid, including your own mistakes. This is the most valuable section</td>
+</tr>
+<tr>
+<td><strong>Timeline against plan</strong></td>
+<td>Where the time really went. Access? Review? Build?</td>
+</tr>
+<tr>
+<td><strong>Reusable assets</strong></td>
+<td>Links to code, prompts, eval sets, templates, the answer library entries</td>
+</tr>
+<tr>
+<td><strong>Product gaps</strong></td>
+<td>Links to the feedback you filed</td>
+</tr>
+<tr>
+<td><strong>If I did it again</strong></td>
+<td>Three things you'd do differently</td>
+</tr>
+<tr>
+<td><strong>Who to ask</strong></td>
+<td>You, and the account team</td>
+</tr>
+</tbody>
+</table></div>
+<p>Internal and external are different documents. The internal one is candid and may contain confidential detail, so it stays internal and respects the NDA. A public case study, a logo on a slide or a quote from the customer needs the customer's written approval, and that goes through marketing and the account team, not through you.</p>
+<p>For Harbor Freight, the "what didn't" section would say: orders database access took six days against two planned, so ask in week 0 and have a sample ready. Two policy versions in Confluence caused the only serious incident, so check for duplicate sources in discovery. First drafts were too formal, so collect real "great reply" examples before writing the prompt.</p>
+<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<ol>
+<li>Draw the ownership table for your own company (or one you'd like to join, from its job adverts): who owns the contract, the roadmap, security answers, support. Mark the two relationships you'd need to build first.</li>
+<li>Write the three line pre read and the agenda for a weekly internal sync on a real or realistic engagement, including one commercial signal you'd report.</li>
+<li>Take a product gap you've hit in any tool you use. Write it first as a weak one liner, then as a full write up with the nine parts above. Ask a colleague which one they'd act on and why.</li>
+<li>Track your time for one week in 30 minute blocks with a note on each. Work out what share went on the main project, on internal work and on things you can't explain.</li>
+<li>For one of your LLM projects, measure tokens in and out per task and work out cost per task from the provider's current official pricing page. Then find one change that would halve it.</li>
+<li>Write a two page internal case study for a project you've finished, including an honest "what didn't work" section.</li>
+</ol>
+<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<ol>
+<li>On site, the customer's VP asks you over coffee, "Between us, what would this cost to roll out to everyone?" What do you say?</li>
+<li>A user asks whether a feature they need is coming. You saw it mentioned in an internal planning doc last month. What do you tell them?</li>
+<li>You're 30% over the planned hours at the halfway point of a fixed price engagement, mostly because data access was late. What do you do?</li>
+<li>Your product manager replies to your feedback with "thanks, noted". Nothing happens. The gap is still hurting the pilot. What's your next move?</li>
+<li>Marketing asks you for the customer's results for a public blog post. The customer's champion said informally that they'd be happy to be mentioned. Is that enough?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>That pricing is the account executive's to give and you don't want to hand over a wrong number, then offer what you can: the measured usage from the pilot, sent to the account team today so the quote is grounded. "Between us" doesn't change it. Tell the account team the VP asked, because that's a buying signal.</li>
+<li>Not "it's on the roadmap". An internal planning doc isn't a commitment, and it may be confidential. Say you've raised their need with the product team, you can't promise a date, and here is the workaround. If they need a firm answer, ask product for a statement you're allowed to share.</li>
+<li>Tell your lead and the account team now, with the hours, the cause and the forecast. If the SOW's assumptions said access by a certain date and it was missed, that's the basis for a change conversation, which the account team leads. Don't quietly absorb it and don't quietly cut quality.</li>
+<li>Make it easier to act on, then raise it once properly. Add the impact in numbers (users affected, risk to the scale decision, revenue at stake via the account team), check whether other FDEs have hit it and combine the evidence, and bring it to the weekly internal sync with a clear ask. If the answer is still no, accept it, keep the workaround, and tell the customer straight.</li>
+<li>No. Public use of a customer's name, numbers or quotes needs written approval from someone at the customer authorised to give it, usually through their communications or legal team, arranged by your marketing and account teams. Pass the request to them and tell the champion the formal ask is coming.</li>
+</ol>
+</details>
+<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<ul>
+<li>Palantir's model pairs engineers who build for one customer with a separate group building the core product for everyone. The feedback loop between the two is the point of the role. See <a href="../real-world.html#1-palantir-invents-the-role">Real world #1</a></li>
+<li>Klarna's first public numbers were about volume and cost, and the later correction was about quality. Cost per task matters, and it's one measure among several. See <a href="../real-world.html#5-klarna-big-numbers-then-a-rethink">#5</a></li>
+<li>The Morgan Stanley adoption figure in this guide comes from the vendor's own case study. Remember that when you write yours: label whose numbers they are, and keep the internal version honest. See <a href="../real-world.html#4-morgan-stanley-builds-evals-before-shipping">#4</a></li>
+</ul>
+<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="guide/24-inside-your-own-company.html#b1d79573" ><span>You can say who owns the contract, the price, the roadmap and security answers at your company</li>
+<li class="task"><label><input type="checkbox" data-key="guide/24-inside-your-own-company.html#062896e7" ><span>You've written an agenda for a weekly internal sync</li>
+<li class="task"><label><input type="checkbox" data-key="guide/24-inside-your-own-company.html#5e253f5e" ><span>You've written one piece of product feedback with evidence, impact, workaround and urgency</li>
+<li class="task"><label><input type="checkbox" data-key="guide/24-inside-your-own-company.html#494c9f0d" ><span>You can explain utilisation and billable time in two sentences</li>
+<li class="task"><label><input type="checkbox" data-key="guide/24-inside-your-own-company.html#0a1171f7" ><span>You've worked out cost per task for one project from official prices</li>
+<li class="task"><label><input type="checkbox" data-key="guide/24-inside-your-own-company.html#6457aa4d" ><span>You know what to say when a customer asks you for a price</li>
+<li class="task"><label><input type="checkbox" data-key="guide/24-inside-your-own-company.html#8df127a6" ><span>You've written an internal case study with an honest "what didn't work" section</li>
+</ul>
+      <nav class="prev-next"><a class="pn prev" href="../guide/13-customer-skills.html"><small>Previous</small><span>13 · Customer skills</span></a><a class="pn next" href="../guide/02-engineering-foundations.html"><small>Next</small><span>02 · Engineering foundations</span></a></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/guide/24-inside-your-own-company.md">Edit this page on GitHub</a>
+        <span>MIT · FDE Field Guide</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <div class="toc">
+<ul>
+<li><a href="#who-owns-what">Who owns what</a></li>
+<li><a href="#the-weekly-internal-sync">The weekly internal sync</a></li>
+<li><a href="#product-feedback-that-gets-acted-on">Product feedback that gets acted on</a><ul>
+<li><a href="#a-weak-version">A weak version</a></li>
+<li><a href="#a-strong-version">A strong version</a></li>
+</ul>
+</li>
+<li><a href="#time-tracking-and-utilisation-in-plain-terms">Time tracking and utilisation, in plain terms</a></li>
+<li><a href="#on-site-and-travel">On site and travel</a></li>
+<li><a href="#pricing-awareness">Pricing awareness</a><ul>
+<li><a href="#how-ai-products-are-usually-priced">How AI products are usually priced</a></li>
+<li><a href="#why-cost-per-task-matters">Why cost per task matters</a></li>
+<li><a href="#never-quote-prices-yourself">Never quote prices yourself</a></li>
+</ul>
+</li>
+<li><a href="#internal-case-studies">Internal case studies</a></li>
+<li><a href="#practice">Practice</a></li>
+<li><a href="#check-yourself">Check yourself</a></li>
+<li><a href="#real-world">Real world</a></li>
+<li><a href="#youre-done-when">You're done when</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Resources · FDE Field Guide</title>
-<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<title>Resources · FDE ফিল্ড গাইড</title>
+<meta name="description" content="বেছে বেছে নেওয়া। এটা লেখার সময় প্রতিটা link যাচাই করা হয়েছে।">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE ফিল্ড গাইড">
+<meta property="og:title" content="Resources">
+<meta property="og:description" content="বেছে বেছে নেওয়া। এটা লেখার সময় প্রতিটা link যাচাই করা হয়েছে।">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/resources.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/bn/resources.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/resources.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/resources.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/resources.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,31 +26,34 @@
 <script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
+<a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn"><span>গাইডে খুঁজুন</span><kbd>⌘K</kbd></button>
-    <a class="lang-btn" href="../resources.html">English</a>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../resources.html" lang="en" hreflang="en">English</a>
+    <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </div>
 </header>
+<div class="backdrop" id="backdrop"></div>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <nav><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../bn/guide/17-completing-a-project.html">একটা প্রজেক্ট শেষ করা</a>
-<a class="nav-link" href="../bn/roadmap.html">১২ সপ্তাহের রোডম্যাপ</a>
+    <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
+<a class="nav-link" href="../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
 <a class="nav-link" href="../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
 <div class="nav-section"><div class="nav-title">রোল</div>
 <a class="nav-link" href="../bn/guide/00-what-is-an-fde.html">00 · FDE কী</a>
 <a class="nav-link" href="../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
+<a class="nav-link" href="../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
+<a class="nav-link" href="../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -56,47 +70,35 @@
 </div>
 <div class="nav-section"><div class="nav-title">ডেলিভারি</div>
 <a class="nav-link" href="../bn/guide/10-delivery-methodology.html">10 · ডেলিভারি পদ্ধতি</a>
+<a class="nav-link" href="../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
 <a class="nav-link" href="../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
-<a class="nav-link" href="../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
-<a class="nav-link" href="../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
-<a class="nav-link" href="../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
 <a class="nav-link" href="../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
 <a class="nav-link" href="../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../bn/interview.html">ইন্টারভিউ কিট</a>
 </div>
 <div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
 <a class="nav-link" href="../bn/labs/index.html">ল্যাব</a>
-<a class="nav-link" href="../bn/case-study/index.html">পুরো একটা কেস স্টাডি</a>
+<a class="nav-link" href="../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
 <a class="nav-link" href="../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
-<a class="nav-link" href="../bn/real-world.html">বাস্তব দুনিয়ার শিক্ষা</a>
-</div>
-<div class="nav-section"><div class="nav-title">টেমপ্লেট</div>
-<a class="nav-link" href="../bn/templates/index.html">সব টেমপ্লেট</a>
-<a class="nav-link" href="../bn/templates/pilot-plan.html">Pilot plan</a>
-<a class="nav-link" href="../bn/templates/discovery-questions.html">Discovery প্রশ্ন</a>
-<a class="nav-link" href="../bn/templates/use-case-scorecard.html">Use case scorecard</a>
-<a class="nav-link" href="../bn/templates/baseline-capture.html">Baseline capture</a>
-<a class="nav-link" href="../bn/templates/risk-register.html">Risk register</a>
-<a class="nav-link" href="../bn/templates/weekly-status.html">সাপ্তাহিক আপডেট</a>
-<a class="nav-link" href="../bn/templates/solution-spec.html">Solution spec</a>
-<a class="nav-link" href="../bn/templates/handoff.html">Handoff</a>
+<a class="nav-link" href="../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
 </div>
 <div class="nav-section"><div class="nav-title">রেফারেন্স</div>
-<a class="nav-link active" href="../bn/resources.html">রিসোর্স</a>
+<a class="nav-link" href="../bn/templates/index.html">টেমপ্লেট</a>
+<a class="nav-link active" aria-current="page" href="../bn/resources.html">রিসোর্স</a>
 <a class="nav-link" href="../bn/glossary.html">শব্দকোষ</a>
 </div></nav>
   </aside>
   <main class="main">
-    <article class="prose" id="article">
+    <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রেফারেন্স</div>
       <h1 id="resources">Resources<a class="anchor" href="#resources" title="Permanent link">#</a></h1>
 <p>বেছে বেছে নেওয়া। এটা লেখার সময় প্রতিটা link যাচাই করা হয়েছে।</p>
-<h2 id="courses-and-learning-paths">Course আর learning path<a class="anchor" href="#courses-and-learning-paths" title="Permanent link">#</a></h2>
-<div class="table-wrap"><table>
+<h2 id="course-আর-learning-path">Course আর learning path<a class="anchor" href="#course-আর-learning-path" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Resource</th>
@@ -122,8 +124,8 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="docs-youll-live-in">যে docs এ আপনার দিন কাটবে<a class="anchor" href="#docs-youll-live-in" title="Permanent link">#</a></h2>
-<div class="table-wrap"><table>
+<h2 id="য-docs-এ-আপনর-দন-কটব">যে docs এ আপনার দিন কাটবে<a class="anchor" href="#য-docs-এ-আপনর-দন-কটব" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Resource</th>
@@ -153,8 +155,8 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="essential-reading">অবশ্যই পড়ার মতো<a class="anchor" href="#essential-reading" title="Permanent link">#</a></h2>
-<div class="table-wrap"><table>
+<h2 id="অবশযই-পডর-মত">অবশ্যই পড়ার মতো<a class="anchor" href="#অবশযই-পডর-মত" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>পড়ুন</th>
@@ -200,13 +202,13 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="books">বই<a class="anchor" href="#books" title="Permanent link">#</a></h2>
+<h2 id="বই">বই<a class="anchor" href="#বই" title="Permanent link">#</a></h2>
 <ul>
 <li><a href="https://www.momtestbook.com"><em>The Mom Test</em></a>, লেখক Rob Fitzpatrick: কীভাবে এমন প্রশ্ন করবেন যাতে সৎ উত্তর পাওয়া যায় (discovery)</li>
 <li><em>Crossing the Chasm</em>, লেখক Geoffrey Moore: early adopter বনাম বাকি সবাই (adoption)</li>
 <li><em>The Pyramid Principle</em>, লেখক Barbara Minto: আসল কথাটা আগে বলুন (exec দের জন্য লেখা)</li>
 </ul>
-<h2 id="tools-to-be-fluent-in">যে tool গুলোতে সাবলীল হতে হবে<a class="anchor" href="#tools-to-be-fluent-in" title="Permanent link">#</a></h2>
+<h2 id="য-tool-গলত-সবলল-হত-হব">যে tool গুলোতে সাবলীল হতে হবে<a class="anchor" href="#য-tool-গলত-সবলল-হত-হব" title="Permanent link">#</a></h2>
 <ul>
 <li>Python আর TypeScript এ একটা LLM SDK</li>
 <li>একটা coding agent</li>
@@ -215,39 +217,39 @@
 <li>OpenTelemetry আর সাথে একটা dashboard</li>
 <li>Docker, Terraform, একটা cloud</li>
 </ul>
-<h2 id="real-world-cases">বাস্তব দুনিয়া থেকে<a class="anchor" href="#real-world-cases" title="Permanent link">#</a></h2>
+<h2 id="বসতব-দনয-থক">বাস্তব দুনিয়া থেকে<a class="anchor" href="#বসতব-দনয-থক" title="Permanent link">#</a></h2>
 <p>Source সহ দশটা গল্প আর প্রতিটা থেকে কী শেখার আছে, তা দেখুন <a href="../bn/real-world.html">REAL-WORLD.md</a> এ।</p>
-      
+      <nav class="prev-next"><a class="pn prev" href="../bn/templates/index.html"><small>আগের</small><span>টেমপ্লেট</span></a><a class="pn next" href="../bn/glossary.html"><small>পরের</small><span>শব্দকোষ</span></a></nav>
       <footer class="doc-foot">
-        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/RESOURCES.md">GitHub এ এই পেজ এডিট করুন</a>
+        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/RESOURCES.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
         <span>MIT · FDE ফিল্ড গাইড</span>
       </footer>
     </article>
   </main>
-  <aside class="toc" id="toc">
+  <aside class="toc" id="toc" aria-label="এই পেজে">
     <div class="toc-title">এই পেজে</div>
     <div class="toc">
 <ul>
-<li><a href="#courses-and-learning-paths">Course আর learning path</a></li>
-<li><a href="#docs-youll-live-in">যে docs এ আপনার দিন কাটবে</a></li>
-<li><a href="#essential-reading">অবশ্যই পড়ার মতো</a></li>
-<li><a href="#books">বই</a></li>
-<li><a href="#tools-to-be-fluent-in">যে tool গুলোতে সাবলীল হতে হবে</a></li>
-<li><a href="#real-world-cases">বাস্তব দুনিয়া থেকে</a></li>
+<li><a href="#course-আর-learning-path">Course আর learning path</a></li>
+<li><a href="#য-docs-এ-আপনর-দন-কটব">যে docs এ আপনার দিন কাটবে</a></li>
+<li><a href="#অবশযই-পডর-মত">অবশ্যই পড়ার মতো</a></li>
+<li><a href="#বই">বই</a></li>
+<li><a href="#য-tool-গলত-সবলল-হত-হব">যে tool গুলোতে সাবলীল হতে হবে</a></li>
+<li><a href="#বসতব-দনয-থক">বাস্তব দুনিয়া থেকে</a></li>
 </ul>
 </div>
 
   </aside>
 </div>
 
-<div class="search-modal" id="searchModal" hidden>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
     <ul id="searchResults"></ul>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "গাইডে খুঁজুন", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…", "toc": "এই পেজে", "edit": "GitHub এ এই পেজ এডিট করুন", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "বাস্তব ঘটনা", "done": "চেকলিস্ট", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি"};</script>
-<script src="../assets/app.js"></script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script src="../assets/app.js" defer></script>
 </body>
 </html>

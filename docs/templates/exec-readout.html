@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilot results readout: [Use case] · FDE Field Guide</title>
+<meta name="description" content="The meeting where the sponsor decides. Thirty minutes, eight slides or a four page doc. Lead with the answer. Send it the day before and walk the sponsor…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="Pilot results readout: [Use case]">
+<meta property="og:description" content="The meeting where the sponsor decides. Thirty minutes, eight slides or a four page doc. Lead with the answer. Send it the day before and walk the sponsor…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/templates/exec-readout.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/templates/exec-readout.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../bn/index.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
+<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
+<a class="nav-link" href="../prerequisites.html">Starting from zero</a>
+</div>
+<div class="nav-section"><div class="nav-title">Role</div>
+<a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
+<a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
+</div>
+<div class="nav-section"><div class="nav-title">Build</div>
+<a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
+<a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
+<a class="nav-link" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
+<a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
+<a class="nav-link" href="../guide/06-coding-agents-in-customer-repos.html">06 · Coding agents</a>
+<a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
+<a class="nav-link" href="../guide/08-packaging-reuse.html">08 · Packaging</a>
+<a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../guide/18-requirements-and-solution-architecture.html">18 · Requirements and architecture</a>
+<a class="nav-link" href="../guide/19-full-stack-delivery.html">19 · Full stack delivery</a>
+<a class="nav-link" href="../guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">Deliver</div>
+<a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
+<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
+<a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
+</div>
+<div class="nav-section"><div class="nav-title">Career</div>
+<a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
+<a class="nav-link" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../interview.html">Interview kit</a>
+</div>
+<div class="nav-section"><div class="nav-title">Practice</div>
+<a class="nav-link" href="../labs/index.html">Labs</a>
+<a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../case-study/documents.html">Case study documents</a>
+<a class="nav-link" href="../projects/index.html">Portfolio projects</a>
+<a class="nav-link" href="../real-world.html">Real world lessons</a>
+</div>
+<div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link active" aria-current="page" href="../templates/index.html">Templates</a>
+<a class="nav-link" href="../resources.html">Resources</a>
+<a class="nav-link" href="../glossary.html">Glossary</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article" tabindex="-1">
+      <div class="eyebrow">Reference</div>
+      <h1 id="pilot-results-readout-use-case">Pilot results readout: [Use case]<a class="anchor" href="#pilot-results-readout-use-case" title="Permanent link">#</a></h1>
+<p>The meeting where the sponsor decides. Thirty minutes, eight slides or a four page doc. Lead with the answer. Send it the day before and walk the sponsor through it privately first, so nothing in the room is a surprise. Filled in example: <a href="../case-study/documents.html#16-exec-readout">case study documents</a>.</p>
+<p><strong>Customer:</strong>  <strong>Date:</strong>  <strong>Presenter:</strong>  <strong>Decision maker:</strong>  <strong>Pre read sent:</strong></p>
+<h2 id="1-the-answer-one-slide">1. The answer (one slide)<a class="anchor" href="#1-the-answer-one-slide" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>We set out to</strong></td>
+<td>(the goal sentence from the pilot plan)</td>
+</tr>
+<tr>
+<td><strong>Result</strong></td>
+<td>(one line, with the main number)</td>
+</tr>
+<tr>
+<td><strong>Recommendation</strong></td>
+<td>Scale / Adjust and extend / Stop</td>
+</tr>
+<tr>
+<td><strong>We need from you today</strong></td>
+<td>(the decision, the budget, the names)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-what-we-agreed-to-measure">2. What we agreed to measure<a class="anchor" href="#2-what-we-agreed-to-measure" title="Permanent link">#</a></h2>
+<p>Copy the success measures and the decision rule from the signed <a href="../templates/pilot-plan.html">pilot plan</a>, unchanged. Say when and by whom they were signed.</p>
+<h2 id="3-results">3. Results<a class="anchor" href="#3-results" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Metric</th>
+<th>Baseline</th>
+<th>Target</th>
+<th>Minimum</th>
+<th>Result</th>
+<th>Met?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Guardrail</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Guardrail</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Adoption</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Measured how:</strong> same source and definitions as the baseline? Which weeks? How many tasks?</li>
+<li><strong>Decision rule says:</strong> scale / adjust and extend / stop and review</li>
+</ul>
+<h2 id="4-what-didnt-go-well">4. What didn't go well<a class="anchor" href="#4-what-didnt-go-well" title="Permanent link">#</a></h2>
+<p>Every pilot has this slide. Leaving it out costs you the room.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>What happened</th>
+<th>Impact</th>
+<th>What we did</th>
+<th>Still open?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-what-users-said">5. What users said<a class="anchor" href="#5-what-users-said" title="Permanent link">#</a></h2>
+<p>Two or three real quotes, at least one critical. Who used it most, who didn't and why.</p>
+<blockquote>
+<p>""</p>
+</blockquote>
+<h2 id="6-the-money">6. The money<a class="anchor" href="#6-the-money" title="Permanent link">#</a></h2>
+<p>From the <a href="../templates/business-case.html">business case</a>, redone with measured numbers.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Per month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hours saved</td>
+<td></td>
+</tr>
+<tr>
+<td>Full time equivalents</td>
+<td></td>
+</tr>
+<tr>
+<td>Value of those hours (capacity)</td>
+<td></td>
+</tr>
+<tr>
+<td>Cash saving, and what has to happen for it</td>
+<td></td>
+</tr>
+<tr>
+<td>Run cost</td>
+<td></td>
+</tr>
+<tr>
+<td>One off cost to roll out</td>
+<td></td>
+</tr>
+<tr>
+<td>Payback</td>
+<td></td>
+</tr>
+<tr>
+<td>If the saving or the adoption is half</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-recommendation-and-plan">7. Recommendation and plan<a class="anchor" href="#7-recommendation-and-plan" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Who</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Rollout:</strong> waves, dates, training (<a href="../templates/training-plan.html">training plan</a>)</li>
+<li><strong>Ownership:</strong> named owner, <a href="../templates/support-model.html">support model</a>, handover date</li>
+<li><strong>Risks at scale:</strong> top three and the mitigation for each</li>
+</ul>
+<h2 id="8-whats-next">8. What's next<a class="anchor" href="#8-whats-next" title="Permanent link">#</a></h2>
+<p>The next two workloads, scored with the <a href="../templates/use-case-scorecard.html">scorecard</a>. Things users asked for that went on the phase 2 list.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Next workload</th>
+<th>Score /90</th>
+<th>Why now</th>
+<th>Rough size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-the-decision">9. The decision<a class="anchor" href="#9-the-decision" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Made by</th>
+<th>Date</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Get it in writing. A reply to your follow up email counts. Add it to the <a href="../templates/decision-log.html">decision log</a>.</p>
+<h2 id="appendix-have-ready-dont-present">Appendix (have ready, don't present)<a class="anchor" href="#appendix-have-ready-dont-present" title="Permanent link">#</a></h2>
+<ul>
+<li>Method: baseline and final measurement, definitions, sample sizes</li>
+<li>Eval results and how the eval set was built</li>
+<li>Security review outcome</li>
+<li>Cost detail and sensitivity</li>
+<li>Full list of issues and fixes by week</li>
+</ul>
+<h2 id="before-the-meeting">Before the meeting<a class="anchor" href="#before-the-meeting" title="Permanent link">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="templates/exec-readout.html#f360c49d" ><span>Sponsor has seen the numbers privately</li>
+<li class="task"><label><input type="checkbox" data-key="templates/exec-readout.html#69b3d017" ><span>Champion agrees with every number</li>
+<li class="task"><label><input type="checkbox" data-key="templates/exec-readout.html#02f7f27a" ><span>Finance has checked the rates</li>
+<li class="task"><label><input type="checkbox" data-key="templates/exec-readout.html#79d7df57" ><span>A user is willing to speak for two minutes</li>
+<li class="task"><label><input type="checkbox" data-key="templates/exec-readout.html#60ef3ee7" ><span>The bad news is in the deck, not saved for questions</li>
+<li class="task"><label><input type="checkbox" data-key="templates/exec-readout.html#a127e545" ><span>The ask is specific: a decision, an amount, a date</li>
+</ul>
+      <nav class="prev-next"><a class="pn prev" href="../templates/index.html"><small>Previous</small><span>Templates</span></a><span></span></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/templates/exec-readout.md">Edit this page on GitHub</a>
+        <span>MIT · FDE Field Guide</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <div class="toc">
+<ul>
+<li><a href="#1-the-answer-one-slide">1. The answer (one slide)</a></li>
+<li><a href="#2-what-we-agreed-to-measure">2. What we agreed to measure</a></li>
+<li><a href="#3-results">3. Results</a></li>
+<li><a href="#4-what-didnt-go-well">4. What didn't go well</a></li>
+<li><a href="#5-what-users-said">5. What users said</a></li>
+<li><a href="#6-the-money">6. The money</a></li>
+<li><a href="#7-recommendation-and-plan">7. Recommendation and plan</a></li>
+<li><a href="#8-whats-next">8. What's next</a></li>
+<li><a href="#9-the-decision">9. The decision</a></li>
+<li><a href="#appendix-have-ready-dont-present">Appendix (have ready, don't present)</a></li>
+<li><a href="#before-the-meeting">Before the meeting</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

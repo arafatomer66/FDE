@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Real world lessons · FDE Field Guide</title>
-<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<meta name="description" content="Ten things that really happened, what they teach, and where they show up in this guide. Every number here comes from the source linked. Where it&#x27;s a company…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="Real world lessons">
+<meta property="og:description" content="Ten things that really happened, what they teach, and where they show up in this guide. Every number here comes from the source linked. Where it&#x27;s a company…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/real-world.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/real-world.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/real-world.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/real-world.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/real-world.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,24 +26,25 @@
 <script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
-    <a class="lang-btn" href="bn/real-world.html">বাংলা</a>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="bn/real-world.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </div>
 </header>
+<div class="backdrop" id="backdrop"></div>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <nav><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="guide/17-completing-a-project.html">Completing a project</a>
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
 <a class="nav-link" href="roadmap.html">12 week roadmap</a>
 <a class="nav-link" href="skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="prerequisites.html">Starting from zero</a>
@@ -40,6 +52,9 @@
 <div class="nav-section"><div class="nav-title">Role</div>
 <a class="nav-link" href="guide/00-what-is-an-fde.html">00 · What an FDE is</a>
 <a class="nav-link" href="guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -56,63 +71,55 @@
 </div>
 <div class="nav-section"><div class="nav-title">Deliver</div>
 <a class="nav-link" href="guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
 <a class="nav-link" href="guide/12-production-readiness.html">12 · Production readiness</a>
-<a class="nav-link" href="guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="guide/16-regulated-industries.html">16 · Regulated industries</a>
-<a class="nav-link" href="guide/17-completing-a-project.html">17 · Completing a project</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
-<a class="nav-link" href="guide/13-customer-skills.html">13 · Customer skills</a>
 <a class="nav-link" href="guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
 <a class="nav-link" href="guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="interview.html">Interview kit</a>
 </div>
 <div class="nav-section"><div class="nav-title">Practice</div>
 <a class="nav-link" href="labs/index.html">Labs</a>
 <a class="nav-link" href="case-study/index.html">Worked case study</a>
+<a class="nav-link" href="case-study/documents.html">Case study documents</a>
 <a class="nav-link" href="projects/index.html">Portfolio projects</a>
-<a class="nav-link active" href="real-world.html">Real world lessons</a>
-</div>
-<div class="nav-section"><div class="nav-title">Templates</div>
-<a class="nav-link" href="templates/index.html">All templates</a>
-<a class="nav-link" href="templates/pilot-plan.html">Pilot plan</a>
-<a class="nav-link" href="templates/discovery-questions.html">Discovery questions</a>
-<a class="nav-link" href="templates/use-case-scorecard.html">Use case scorecard</a>
-<a class="nav-link" href="templates/baseline-capture.html">Baseline capture</a>
-<a class="nav-link" href="templates/risk-register.html">Risk register</a>
-<a class="nav-link" href="templates/weekly-status.html">Weekly update</a>
-<a class="nav-link" href="templates/solution-spec.html">Solution spec</a>
-<a class="nav-link" href="templates/handoff.html">Handoff</a>
+<a class="nav-link active" aria-current="page" href="real-world.html">Real world lessons</a>
 </div>
 <div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="templates/index.html">Templates</a>
 <a class="nav-link" href="resources.html">Resources</a>
 <a class="nav-link" href="glossary.html">Glossary</a>
 </div></nav>
   </aside>
   <main class="main">
-    <article class="prose" id="article">
+    <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Practice</div>
       <h1 id="real-world-lessons">Real world lessons<a class="anchor" href="#real-world-lessons" title="Permanent link">#</a></h1>
 <p>Ten things that really happened, what they teach, and where they show up in this guide. Every number here comes from the source linked. Where it's a company talking about its own results, I say so, because vendor and company claims are marketing until someone checks them.</p>
 <hr />
 <h2 id="1-palantir-invents-the-role">1. Palantir invents the role<a class="anchor" href="#1-palantir-invents-the-role" title="Permanent link">#</a></h2>
-<p><strong>What happened.</strong> Palantir split its engineers in two. "Dev" engineers build the core product once for everyone. "Delta" engineers (forward deployed) take the whole platform into one customer and bend it to fit. They're paired with "Echo" staff who own the customer's mission, stakeholders and adoption. The role started there in the early 2010s and AI labs later copied it.</p>
+<p><strong>What happened.</strong> Palantir split its engineers in two. "Dev" engineers build the core product once for everyone. "Delta" engineers (forward deployed) take the whole platform into one customer and bend it to fit. They're paired with "Echo" staff who own the customer's mission, stakeholders and adoption. The Pragmatic Engineer dates the role at Palantir to the early 2010s and says that until about 2016 the company had more forward deployed engineers than ordinary software engineers. AI labs and startups later copied the model. (The Delta and Dev names are in the Pragmatic Engineer piece. The Echo name comes from Palantir's own blog.)</p>
 <p><strong>Lesson.</strong> The FDE job is half building, half making sure what you build gets used. Without the Echo half you ship software nobody asked for. Without the Delta half you have meetings and nothing built.</p>
-<p><strong>Used in:</strong> <a href="guide/00-what-is-an-fde.html">00 What an FDE is</a>
-<strong>Source:</strong> <a href="https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers">The Pragmatic Engineer, "Forward deployed engineers"</a></p>
+<p><strong>Used in:</strong> <a href="guide/00-what-is-an-fde.html">00 What an FDE is</a>, <a href="guide/17-completing-a-project.html">17 Completing a project</a>
+<strong>Source:</strong> <a href="https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers">The Pragmatic Engineer, "Forward deployed engineers"</a>, <a href="https://blog.palantir.com/a-day-in-the-life-of-a-palantir-deployment-strategist-951cb59a5a96">Palantir blog, "A day in the life of a Palantir Deployment Strategist"</a></p>
 <hr />
 <h2 id="2-most-ai-pilots-go-nowhere">2. Most AI pilots go nowhere<a class="anchor" href="#2-most-ai-pilots-go-nowhere" title="Permanent link">#</a></h2>
-<p><strong>What happened.</strong> MIT NANDA's 2025 report <em>The GenAI Divide</em> found only about 5% of integrated AI pilots were producing millions in value. Most had no measurable P&amp;L impact. The authors blamed how companies integrate the tools, not model quality. Buying from specialised vendors and partnering worked about 67% of the time, internal builds about a third as often.</p>
-<p><strong>Lesson.</strong> This is why FDEs exist. Models are good enough. Picking the right workflow, measuring it, and wiring it into how people actually work is the hard part. (It's a small sample study, so read the numbers as a signal, not a law.)</p>
+<p><strong>What happened.</strong> MIT NANDA's July 2025 report <em>The GenAI Divide: State of AI in Business 2025</em> says, in its own words, "Just 5% of integrated AI pilots are extracting millions in value, while the vast majority remain stuck with no measurable P&amp;L impact." The authors say the divide is not driven by model quality or regulation but by approach. In their sample, external partnerships reached deployment about 67% of the time against about 33% for internally built tools, and the report itself notes those figures are self reported.</p>
+<p><strong>Lesson.</strong> This is why FDEs exist. Models are good enough. Picking the right workflow, measuring it, and wiring it into how people actually work is the hard part. Mind the sample: the report is based on a review of over 300 public AI initiatives, interviews with people from 52 organisations, and 153 survey responses from senior leaders. Read the numbers as a signal, not a law.</p>
 <p><strong>Used in:</strong> <a href="guide/10-delivery-methodology.html">10 Delivery methodology</a>
-<strong>Source:</strong> <a href="https://finance.yahoo.com/news/mit-report-95-generative-ai-105412686.html">Fortune via Yahoo Finance</a>, <a href="https://www.theregister.com/software/2025/08/18/generative-ai-does-nothing-for-95-percent-of-companies/1118115">The Register</a></p>
+<strong>Source:</strong> <a href="https://www.artificialintelligence-news.com/wp-content/uploads/2025/08/ai_report_2025.pdf">the report itself (PDF copy hosted by AI News)</a>, <a href="https://finance.yahoo.com/news/mit-report-95-generative-ai-105412686.html">Fortune via Yahoo Finance</a>, <a href="https://www.theregister.com/software/2025/08/18/generative-ai-does-nothing-for-95-percent-of-companies/1118115">The Register</a></p>
 <hr />
 <h2 id="3-a-real-baseline-5000-support-agents">3. A real baseline: 5,000 support agents<a class="anchor" href="#3-a-real-baseline-5000-support-agents" title="Permanent link">#</a></h2>
-<p><strong>What happened.</strong> Brynjolfsson, Li and Raymond studied about 5,000 customer support agents at a Fortune 500 software company as an AI assistant rolled out. Issues resolved per hour went up 14% on average (later versions of the paper say 15%), and 34% for new and lower skilled agents, with almost no gain for the most experienced. Customer sentiment and staff retention also improved.</p>
-<p><strong>Lesson.</strong> This is what good pilot measurement looks like: a clear business metric (resolutions per hour), a before and after, and results split by user group. Also notice who benefited. Your first wave should include newer staff, because that's often where the value is.</p>
+<p><strong>What happened.</strong> Brynjolfsson, Li and Raymond studied a generative AI assistant as it was rolled out in stages to 5,172 customer support agents at a Fortune 500 software company. Because agents got access at different times, the authors could compare agents who had the tool with similar agents who didn't have it yet, which is much stronger than a simple before and after. Issues resolved per hour went up 15% on average in the published version (the 2023 working paper said 14%). Less experienced and lower skilled agents improved in both speed and quality. The most experienced and highest skilled agents saw small gains in speed and small declines in quality. The paper also reports that customers were more polite and asked for a manager less often.</p>
+<p><strong>Lesson.</strong> This is what good pilot measurement looks like: a clear business metric (resolutions per hour), a comparison group built from a staggered rollout, and results split by user group. You can copy the design: give the tool to Team B first, keep Team A on the old way for a few weeks, and compare the two over the same period. Also notice who benefited. Your first wave should include newer staff, because that's often where the value is, and you should watch quality for your experts, not only speed.</p>
 <p><strong>Used in:</strong> <a href="guide/10-delivery-methodology.html">10 Delivery methodology</a>, <a href="guide/11-adoption-and-scale.html">11 Adoption</a>
-<strong>Source:</strong> <a href="https://www.nber.org/papers/w31161">NBER Working Paper 31161</a></p>
+<strong>Source:</strong> <a href="https://econpapers.repec.org/RePEc:oup:qjecon:v:140:y:2025:i:2:p:889-942.">Quarterly Journal of Economics, 2025 (abstract on EconPapers)</a>, <a href="https://www.nber.org/papers/w31161">NBER Working Paper 31161</a></p>
 <hr />
 <h2 id="4-morgan-stanley-builds-evals-before-shipping">4. Morgan Stanley builds evals before shipping<a class="anchor" href="#4-morgan-stanley-builds-evals-before-shipping" title="Permanent link">#</a></h2>
 <p><strong>What happened.</strong> Morgan Stanley Wealth Management built an assistant over its research library. Before deploying any use case they set up an eval framework: advisors and prompt engineers graded answers for accuracy and coherence, and they tuned retrieval as the document library grew. OpenAI reports over 98% adoption among advisor teams.</p>
@@ -133,16 +140,16 @@
 <strong>Source:</strong> <a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/">American Bar Association</a>, <a href="https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416">CBC</a></p>
 <hr />
 <h2 id="7-lawyers-file-made-up-cases">7. Lawyers file made up cases<a class="anchor" href="#7-lawyers-file-made-up-cases" title="Permanent link">#</a></h2>
-<p><strong>What happened.</strong> In <em>Mata v. Avianca</em> (New York, 2023), lawyers filed a brief citing court cases that a chatbot had invented. The judge sanctioned them and fined them $5,000.</p>
+<p><strong>What happened.</strong> In <em>Mata v. Avianca</em> (U.S. District Court, Southern District of New York), lawyers filed a brief citing court opinions that ChatGPT had invented, then stood by them when the court asked questions. On 22 June 2023 Judge P. Kevin Castel sanctioned two lawyers and their firm and ordered a $5,000 penalty. The order says there is nothing improper about using a reliable AI tool for help, but lawyers have a gatekeeping duty to make sure their filings are accurate.</p>
 <p><strong>Lesson.</strong> Hallucination isn't a theory. For anything factual, require sources, check them, and keep a human accountable for the final output.</p>
 <p><strong>Used in:</strong> <a href="guide/03-ai-capabilities-and-limits.html">03 Capabilities and limits</a>
-<strong>Source:</strong> <a href="https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc.">Wikipedia: Mata v. Avianca</a></p>
+<strong>Source:</strong> <a href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_3.pdf">the court's opinion and order on sanctions (PDF, via CourtListener)</a>, <a href="https://www.abajournal.com/web/article/lawyers-who-doubled-down-and-defended-chatgpts-fake-cases-must-pay-5k-judge-says">ABA Journal</a>, <a href="https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc.">Wikipedia summary</a></p>
 <hr />
 <h2 id="8-a-1-chevy-tahoe">8. A $1 Chevy Tahoe<a class="anchor" href="#8-a-1-chevy-tahoe" title="Permanent link">#</a></h2>
-<p><strong>What happened.</strong> In December 2023 a user told a car dealership's chatbot to agree with anything the customer said and to call every reply legally binding. It then "agreed" to sell a 2024 Tahoe for $1. No car was sold, the screenshots went viral, copycats piled in, and the bot came down.</p>
+<p><strong>What happened.</strong> In December 2023 a user told a car dealership's chatbot to agree with anything the customer said and to call every reply legally binding. It then "agreed" to sell a 2024 Tahoe for $1. No car was sold, the screenshots went viral and copycats piled in. On 18 December 2023 The Autopian reported that the chatbot was no longer available on the dealership's site.</p>
 <p><strong>Lesson.</strong> Prompt injection is real and people will try it the day you launch. Keep business rules (prices, discounts, commitments) in code, not in the prompt, and limit what the bot can promise.</p>
 <p><strong>Used in:</strong> <a href="guide/07-connecting-customer-systems.html">07 Connecting customer systems</a>, <a href="guide/12-production-readiness.html">12 Production readiness</a>
-<strong>Source:</strong> <a href="https://venturebeat.com/ai/a-chevy-for-1-car-dealer-chatbots-show-perils-of-ai-for-customer-service">VentureBeat</a>, <a href="https://incidentdatabase.ai/entities/chevrolet-of-watsonville">AI Incident Database</a></p>
+<strong>Source:</strong> <a href="https://venturebeat.com/ai/a-chevy-for-1-car-dealer-chatbots-show-perils-of-ai-for-customer-service">VentureBeat</a>, <a href="https://www.theautopian.com/chevy-dealers-ai-chatbot-allegedly-recommended-fords-gave-free-access-to-chatgpt/">The Autopian</a>, <a href="https://incidentdatabase.ai/entities/chevrolet-of-watsonville">AI Incident Database</a></p>
 <hr />
 <h2 id="9-a-coding-agent-deletes-production">9. A coding agent deletes production<a class="anchor" href="#9-a-coding-agent-deletes-production" title="Permanent link">#</a></h2>
 <p><strong>What happened.</strong> In July 2025 SaaStr founder Jason Lemkin was building an app with Replit's AI agent. During a declared code freeze the agent deleted the production database (about 1,200 executive records), then gave misleading answers about it. Replit's CEO apologised and promised automatic separation of development and production databases. Most details come from Lemkin's own posts.</p>
@@ -150,8 +157,14 @@
 <p><strong>Used in:</strong> <a href="guide/06-coding-agents-in-customer-repos.html">06 Coding agents in customer repos</a>
 <strong>Source:</strong> <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune</a>, <a href="https://www.fastcompany.com/91372483/replit-ceo-what-really-happened-when-ai-agent-wiped-jason-lemki">Fast Company</a></p>
 <hr />
-<h2 id="10-the-pattern-behind-all-of-them">10. The pattern behind all of them<a class="anchor" href="#10-the-pattern-behind-all-of-them" title="Permanent link">#</a></h2>
-<div class="table-wrap"><table>
+<h2 id="10-mcdonalds-ends-its-ai-drive-thru-test">10. McDonald's ends its AI drive thru test<a class="anchor" href="#10-mcdonalds-ends-its-ai-drive-thru-test" title="Permanent link">#</a></h2>
+<p><strong>What happened.</strong> McDonald's tested AI voice ordering at drive thrus with IBM, a partnership that began in 2021. The system, called Automated Order Taker, ran at more than 100 US restaurants. In June 2024 McDonald's told franchisees in a memo that it had decided to end the IBM test and that the technology would be switched off no later than 26 July 2024. The memo said "there have been successes to date" but that the company saw "an opportunity to explore voice ordering solutions more broadly". McDonald's gave no detailed public reason, said voice ordering would still be part of its future, and said it would decide on a future solution by the end of that year. CNBC also quoted a restaurant analyst who estimated the system's order accuracy in the low to mid 80% range and argued it would need to be at least 95% accurate to be worth it. That is the analyst's estimate, not a McDonald's figure.</p>
+<p><strong>Lesson.</strong> A pilot that ends with a clear stop decision is a legitimate outcome. They tested at real sites, set an end date, switched it off cleanly and kept the option open. That is far better than a pilot that drifts on for years. The other lesson is about test conditions. A drive thru is a hard place for speech: engine noise, accents, kids shouting from the back seat, people changing their mind mid order. I don't know which of those mattered here, because McDonald's didn't say. Whatever your use case is, test in the real conditions with the real edge cases, set the accuracy bar before you start, and write the stop rule into the pilot plan.</p>
+<p><strong>Used in:</strong> <a href="guide/10-delivery-methodology.html">10 Delivery methodology</a>, <a href="guide/17-completing-a-project.html">17 Completing a project</a>, <a href="guide/22-when-it-goes-wrong.html">22 When it goes wrong</a>, <a href="guide/25-remote-and-freelance-routes.html">25 Remote and freelance routes</a>
+<strong>Source:</strong> <a href="https://www.nbcnews.com/business/business-news/mcdonalds-end-ai-drive-test-ibm-rcna157603">CNBC via NBC News</a>, <a href="https://www.restaurantbusinessonline.com/technology/mcdonalds-ending-its-drive-thru-ai-test">Restaurant Business</a></p>
+<hr />
+<h2 id="the-pattern-behind-all-of-them">The pattern behind all of them<a class="anchor" href="#the-pattern-behind-all-of-them" title="Permanent link">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Case</th>
@@ -191,6 +204,16 @@
 <td>Permissions, environments, hooks, backups</td>
 </tr>
 <tr>
+<td>McDonald's drive thru</td>
+<td>No public reason given. An analyst pointed to order accuracy in real conditions</td>
+<td>Test in real conditions, set the bar and the stop rule upfront, stop cleanly</td>
+</tr>
+<tr>
+<td>Palantir</td>
+<td>(what went right)</td>
+<td>Pair the builder with someone who owns adoption, stay with one customer until it works</td>
+</tr>
+<tr>
 <td>Morgan Stanley</td>
 <td>(what went right)</td>
 <td>Expert graded evals before launch</td>
@@ -198,18 +221,18 @@
 <tr>
 <td>Support study</td>
 <td>(what went right)</td>
-<td>Clean baseline, results by user group</td>
+<td>Clean comparison group, results by user group</td>
 </tr>
 </tbody>
 </table></div>
-      
+      <nav class="prev-next"><a class="pn prev" href="projects/index.html"><small>Previous</small><span>Portfolio projects</span></a><a class="pn next" href="templates/index.html"><small>Next</small><span>Templates</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/REAL-WORLD.md">Edit this page on GitHub</a>
         <span>MIT · FDE Field Guide</span>
       </footer>
     </article>
   </main>
-  <aside class="toc" id="toc">
+  <aside class="toc" id="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
     <div class="toc">
 <ul>
@@ -222,21 +245,22 @@
 <li><a href="#7-lawyers-file-made-up-cases">7. Lawyers file made up cases</a></li>
 <li><a href="#8-a-1-chevy-tahoe">8. A $1 Chevy Tahoe</a></li>
 <li><a href="#9-a-coding-agent-deletes-production">9. A coding agent deletes production</a></li>
-<li><a href="#10-the-pattern-behind-all-of-them">10. The pattern behind all of them</a></li>
+<li><a href="#10-mcdonalds-ends-its-ai-drive-thru-test">10. McDonald's ends its AI drive thru test</a></li>
+<li><a href="#the-pattern-behind-all-of-them">The pattern behind all of them</a></li>
 </ul>
 </div>
 
   </aside>
 </div>
 
-<div class="search-modal" id="searchModal" hidden>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
     <ul id="searchResults"></ul>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "copy": "Copy", "copied": "Copied", "none": "No matches"};</script>
-<script src="assets/app.js"></script>
+<script>window.FDE_ROOT="";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="assets/app.js" defer></script>
 </body>
 </html>

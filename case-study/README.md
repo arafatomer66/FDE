@@ -1,6 +1,8 @@
 # Worked case study: a full pilot, start to finish
 
 > **Fictional example.** "Harbor Freight Co." and every number below are made up for teaching. The shape (stages, documents, decisions) is what a real engagement looks like. Use it as a model answer next to the blank [templates](../templates/).
+>
+> This page is the story. Every document the FDE wrote along the way (20 of them, from the stakeholder map to the handoff) is filled in on the [documents page](documents.md).
 
 ## The ask
 
@@ -10,7 +12,7 @@ That's not a use case yet. It's a direction.
 
 ## Week 0: discovery
 
-The FDE runs three sessions: one with the COO, one with the support lead, and two hours sitting next to agents.
+The FDE runs three sessions: one with the COO, one with the support lead, and two hours sitting next to agents. (Documents: [stakeholder map](documents.md#1-stakeholder-map), [discovery summary](documents.md#3-discovery-summary), [process map](documents.md#4-process-map).)
 
 What they learn:
 
@@ -23,14 +25,21 @@ What they learn:
 
 ## Use case scoring
 
+Each candidate gets a score from 1 to 5 on nine criteria. Each score is multiplied by the weight in the second row, from the [scorecard template](../templates/use-case-scorecard.md). The maximum is 90.
+
 | Candidate | Value | Fit | Data | Measure | Risk | Sponsor | Users | Speed | Expand | Total /90 |
 |-----------|-------|-----|------|---------|------|---------|-------|-------|--------|-----------|
+| **Weight** | **×3** | **×3** | **×2** | **×2** | **×2** | **×2** | **×2** | **×1** | **×1** | **max 90** |
 | Draft replies for WISMO + damaged tickets | 5 | 5 | 4 | 5 | 4 | 5 | 4 | 4 | 5 | **83** |
 | Fully automatic replies on all tickets | 5 | 3 | 3 | 4 | 1 | 4 | 2 | 2 | 5 | 59 (risk red flag) |
 | Auto routing by category | 3 | 5 | 5 | 4 | 5 | 3 | 3 | 5 | 3 | 72 |
 | Summarise carrier claim calls | 2 | 4 | 2 | 3 | 4 | 2 | 3 | 3 | 2 | 51 |
 
-Decision: **draft replies for WISMO and damaged item tickets, agent reviews and sends.** Routing goes on the phase 2 list.
+Check the first row yourself: 5×3 + 5×3 + 4×2 + 5×2 + 4×2 + 5×2 + 4×2 + 4×1 + 5×1 = 15 + 15 + 8 + 10 + 8 + 10 + 8 + 4 + 5 = 83.
+
+Fully automatic replies scored 59, but the 1 on Risk is a red flag whatever the total: a wrong reply would go straight to a customer with nobody to catch it.
+
+Decision: **draft replies for WISMO and damaged item tickets, agent reviews and sends.** Routing goes on the phase 2 list. (Document: [scorecard with evidence](documents.md#5-use-case-scorecard).)
 
 ## The pilot plan (summary)
 
@@ -41,12 +50,12 @@ Decision: **draft replies for WISMO and damaged item tickets, agent reviews and 
 **Out of scope.** Other ticket types, automatic sending, refunds, phone channel, routing.
 
 **Decisions (module 05).**
-- Entry point: direct API, embedded in Zendesk as a sidebar app (agents live in Zendesk, so no extra clicks)
+- Entry point: Claude through Amazon Bedrock inside Harbor Freight's own AWS account, embedded in Zendesk as a sidebar app (agents live in Zendesk, so no extra clicks, and the data stays inside the cloud account security already approved)
 - Features: tool use (orders DB, tracking API), retrieval over policies with citations, structured output for the draft and its confidence
 - Model: prototyped on the top tier. On the 150 case eval, the mid tier scored within 1 point and cost about half, so it ships with the mid tier. Revisit at the readout
 - Context: policies retrieved per ticket, order data via read only tools using a scoped service account
 
-**Baseline (2 weeks, Team B, from Zendesk timestamps + QA scores).**
+**Baseline.** Captured in week 0, before anyone saw the tool. It came from 2 weeks of historical Zendesk timestamps and QA scores for Team B, so there was no waiting: the data already existed. That's about 2,400 in scope tickets (about 1,750 WISMO and 650 damaged item) and about 120 QA scored tickets. The effort survey was the only new measurement, filled in by all 15 agents in week 0. (Document: [baseline capture](documents.md#6-baseline-capture).)
 
 | Metric | Baseline |
 |--------|----------|
@@ -66,7 +75,15 @@ Decision: **draft replies for WISMO and damaged item tickets, agent reviews and 
 | Guardrail | Wrong policy or wrong order info sent | 0 confirmed | 0 |
 | Adoption | Agents using drafts on ≥ 60% of eligible tickets by week 4 | 80% of agents | 60% |
 
-**Decision rule.** Hit primary + all guardrails → scale to all 60 agents before peak. Between minimum and target → extend 3 weeks with fixes. Any guardrail broken → stop and review.
+For a guardrail, the minimum is the limit. Go past it and the guardrail is broken.
+
+**Decision rule.**
+
+- Target met and guardrails hold → scale (to all 60 agents before peak)
+- Between minimum and target → adjust and extend (3 more weeks with fixes)
+- Below minimum OR any guardrail broken → stop and review
+
+The final numbers come from weeks 5 and 6, from the same Zendesk report and the same QA rubric as the baseline, across every in scope ticket Team B handled, whether the agent used the draft or not. (Document: [full pilot plan](documents.md#8-pilot-plan).)
 
 ## Weeks 1 to 6: what actually happened
 
@@ -76,6 +93,8 @@ Decision: **draft replies for WISMO and damaged item tickets, agent reviews and 
 - **Week 4.** A draft quoted the old 24 hour damage window instead of the new 48 hours. Cause: two versions of the policy in Confluence. Fix: retrieval limited to the "current" policy space, and the case added to the eval set. Logged in the risk register and told the sponsor the same day
 - **Week 5.** Newer agents gained the most, which matches published research on support copilots. The support lead asked for routing, which went on the phase 2 list
 - **Week 6.** Readout
+
+(Documents: [risk register](documents.md#11-risk-register), [decision log](documents.md#12-decision-log), [week 4 update](documents.md#13-weekly-update-week-4), [change request for routing](documents.md#14-change-request).)
 
 ## Results
 
@@ -87,10 +106,85 @@ Decision: **draft replies for WISMO and damaged item tickets, agent reviews and 
 | Reopen rate | 9% | 8% | ≤ 9% | ✅ |
 | Wrong info sent | n/a | 0 confirmed (1 caught by agent in review) | 0 | ✅ |
 | Adoption | n/a | 13 of 15 agents ≥ 60% | 80% | ✅ (87%) |
+| Draft use, share of eligible tickets | n/a | 70% | (no target) | for the ROI below |
+| Agent effort survey (5 = painful) | 3.9 | 2.6 | (no target) | better |
 
-**ROI (from module 15).** About 20,800 in scope tickets a month across all 60 agents (52% of 40,000). Average saving about 3.5 minutes per ticket → roughly 1,200 hours a month. At $28 loaded cost, about $34,000 a month in capacity, against about $400 a month in model cost. Enough capacity to cover most of the peak season temp hiring.
+"Week 6" means the measurement window, weeks 5 and 6: about 2,400 in scope tickets, the same size as the baseline.
 
-**Recommendation.** Scale to all 60 agents in two waves before November. Phase 2: auto routing (scored 72) and extending drafts to billing tickets.
+The percentages: WISMO (7.8 − 4.6) ÷ 7.8 = 41%. Damaged item (11.4 − 7.9) ÷ 11.4 = 31%.
+
+Target met and guardrails hold, so the decision rule says **scale**.
+
+## ROI, with the working
+
+The method is from module 15. Every rate and cost here is fictional, like the rest of the case. (Document: [business case](documents.md#7-business-case).)
+
+**Step 1. Tickets in scope, all 60 agents.**
+
+| Type | Share of 40,000 | Tickets a month |
+|------|-----------------|-----------------|
+| WISMO | 38% | 15,200 |
+| Damaged or wrong item | 14% | 5,600 |
+| **In scope** | **52%** | **20,800** |
+
+**Step 2. Minutes saved.**
+
+| Type | Before | After | Saved per ticket | Tickets | Minutes saved a month |
+|------|--------|-------|------------------|---------|-----------------------|
+| WISMO | 7.8 | 4.6 | 3.2 | 15,200 | 48,640 |
+| Damaged item | 11.4 | 7.9 | 3.5 | 5,600 | 19,600 |
+| **Total** | | | **3.28 average** | **20,800** | **68,240** |
+
+The volume weighted average is 68,240 ÷ 20,800 = 3.28 minutes, about 3.3. It sits closer to the WISMO figure because there are nearly three times as many WISMO tickets.
+
+**Step 3. Don't assume every ticket uses the draft.** In weeks 5 and 6, agents used the draft on 70% of eligible tickets. The handle times above were measured across all in scope tickets, used or not, so that 70% is already inside the 3.28 minutes. Split it out and you can see it:
+
+- Saving on a ticket where the draft was used: 3.28 ÷ 0.70 = about 4.69 minutes (this assumes tickets without a draft took the baseline time)
+- 20,800 tickets × 70% draft use × 4.69 minutes = 68,240 minutes (give or take rounding)
+
+Same number, but now the assumption is visible: **the projection only holds if the other 45 agents use drafts as much as Team B did.** Team B were picked partly because they were willing, so that's the first thing to test in the sensitivity table.
+
+**Step 4. Hours and people.**
+
+- 68,240 ÷ 60 = about 1,137 hours a month
+- At 140 productive hours per agent per month (my assumption: a full time month less breaks, meetings and training), that's 1,137 ÷ 140 = about 8.1 full time equivalents
+- At peak, volume is 60% higher: 1,137 × 1.6 = about 1,820 hours, or 13.0 full time equivalents
+
+**Step 5. Value.** At a $28 loaded hourly cost: 1,137 × $28 = about $31,800 a month. This is **capacity**, not cash. Nobody's budget goes down because agents have time back. It turns into cash only if Harbor Freight hires fewer peak season temps.
+
+**Step 6. Costs.**
+
+| Cost | One off | Per month | Working |
+|------|---------|-----------|---------|
+| Pilot and rollout services | $72,000 | | fixed fees: $45,000 pilot, $27,000 rollout |
+| Harbor Freight engineering and IT time | $15,480 | | 258 hours × $60 |
+| Agent training time | $2,520 | | 60 agents × 1.5 hours × $28 |
+| Model usage | | $400 | 20,800 × 70% = 14,560 drafts × $0.0275 |
+| Hosting and monitoring | | $300 | |
+| Owner's time to maintain it | | $1,200 | 20 hours × $60 |
+| **Total** | **$90,000** | **$1,900** | |
+
+**Step 7. Payback.**
+
+- Net value a month: $31,845 − $1,900 = about $29,900
+- Payback: $90,000 ÷ $29,945 = about 3.0 months
+
+**Step 8. Sensitivity.**
+
+| Scenario | Hours a month | Value a month | Run cost | Net a month | Payback | People (normal / peak) |
+|----------|---------------|---------------|----------|-------------|---------|------------------------|
+| As measured (3.28 min, 70% draft use) | 1,137 | $31,845 | $1,900 | $29,945 | 3.0 months | 8.1 / 13.0 |
+| Half the saving (1.64 min) | 569 | $15,923 | $1,900 | $14,022 | 6.4 months | 4.1 / 6.5 |
+| Half the adoption (35% draft use) | 569 | $15,923 | $1,700 | $14,222 | 6.3 months | 4.1 / 6.5 |
+| Both | 284 | $7,961 | $1,700 | $6,261 | 14.4 months | 2.0 / 3.2 |
+
+Half the saving and half the adoption give the same hours, because hours are just tickets × use × minutes. Half the adoption is slightly better on cost because fewer drafts are generated.
+
+**What this means for the COO's goal.** The goal was to get through peak without hiring 20 temps. At peak volume the measured saving is worth about 13 full time people, so it covers about 13 of the 20, roughly two thirds, not all of them. If the saving or the adoption comes in at half, it covers 6 or 7. So the honest advice is: plan to hire about 7 temps instead of 20, and keep an option on more until wave 1 shows the other teams adopt it like Team B did.
+
+**The cash view.** If Harbor Freight really does hire 13 fewer temps for the two peak months, at a fictional $3,500 per temp per month, that's 13 × 2 × $3,500 = $91,000 not spent each year. Year one cost is $90,000 + 12 × $1,900 = $112,800. So in cash it does not pay for itself in year one: it's about $21,800 short. From year two the cost is only the run cost, 12 × $1,900 = $22,800, against $91,000 of temp hiring avoided. The 3.0 month payback is on the capacity view, and the readout says so.
+
+**Recommendation.** Scale to all 60 agents in two waves before November: Teams A and C first (30 agents), then Team D (15). Phase 2: auto routing (scored 72) and extending drafts to billing tickets. (Documents: [exec readout](documents.md#16-exec-readout), [training plan](documents.md#15-training-plan), [support model](documents.md#17-support-model), [handoff](documents.md#18-handoff).)
 
 ## What made it work
 
@@ -102,3 +196,15 @@ Decision: **draft replies for WISMO and damaged item tickets, agent reviews and 
 6. Bad news (the policy error) went to the sponsor the same day
 
 See the real cases behind these patterns in [REAL-WORLD.md](../REAL-WORLD.md).
+
+## Every document
+
+All 20, filled in, in the order they were written: [documents.md](documents.md).
+
+| Phase | Documents |
+|-------|-----------|
+| Discover | [Stakeholder map](documents.md#1-stakeholder-map), [kickoff agenda](documents.md#2-kickoff-agenda), [discovery summary](documents.md#3-discovery-summary), [process map](documents.md#4-process-map), [use case scorecard](documents.md#5-use-case-scorecard) |
+| Plan | [Baseline capture](documents.md#6-baseline-capture), [business case](documents.md#7-business-case), [pilot plan](documents.md#8-pilot-plan), [solution spec](documents.md#9-solution-spec), [security one pager](documents.md#10-security-one-pager) |
+| Pilot | [Risk register](documents.md#11-risk-register), [decision log](documents.md#12-decision-log), [weekly update, week 4](documents.md#13-weekly-update-week-4), [change request](documents.md#14-change-request), [training plan](documents.md#15-training-plan) |
+| Prove | [Exec readout](documents.md#16-exec-readout) |
+| Hand over | [Support model](documents.md#17-support-model), [handoff](documents.md#18-handoff), [product feedback](documents.md#19-product-feedback), [internal case study](documents.md#20-internal-case-study) |

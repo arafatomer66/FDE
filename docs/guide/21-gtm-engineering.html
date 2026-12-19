@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>21. GTM engineering: the sister role · FDE Field Guide</title>
-<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<meta name="description" content="GTM (go to market) engineering is the other new hybrid job next to FDE. An FDE builds AI into a customer&#x27;s operations. A GTM engineer builds AI and…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="21. GTM engineering: the sister role">
+<meta property="og:description" content="GTM (go to market) engineering is the other new hybrid job next to FDE. An FDE builds AI into a customer&#x27;s operations. A GTM engineer builds AI and…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/guide/21-gtm-engineering.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/guide/21-gtm-engineering.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/guide/21-gtm-engineering.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/guide/21-gtm-engineering.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/guide/21-gtm-engineering.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,24 +26,25 @@
 <script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
-    <a class="lang-btn" href="../bn/guide/21-gtm-engineering.html">বাংলা</a>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../bn/guide/21-gtm-engineering.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </div>
 </header>
+<div class="backdrop" id="backdrop"></div>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <nav><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../guide/17-completing-a-project.html">Completing a project</a>
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
 <a class="nav-link" href="../roadmap.html">12 week roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
@@ -40,6 +52,9 @@
 <div class="nav-section"><div class="nav-title">Role</div>
 <a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -56,48 +71,43 @@
 </div>
 <div class="nav-section"><div class="nav-title">Deliver</div>
 <a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
-<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
-<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
-<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
 <a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
-<a class="nav-link active" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
+<a class="nav-link active" aria-current="page" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../interview.html">Interview kit</a>
 </div>
 <div class="nav-section"><div class="nav-title">Practice</div>
 <a class="nav-link" href="../labs/index.html">Labs</a>
 <a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../case-study/documents.html">Case study documents</a>
 <a class="nav-link" href="../projects/index.html">Portfolio projects</a>
 <a class="nav-link" href="../real-world.html">Real world lessons</a>
 </div>
-<div class="nav-section"><div class="nav-title">Templates</div>
-<a class="nav-link" href="../templates/index.html">All templates</a>
-<a class="nav-link" href="../templates/pilot-plan.html">Pilot plan</a>
-<a class="nav-link" href="../templates/discovery-questions.html">Discovery questions</a>
-<a class="nav-link" href="../templates/use-case-scorecard.html">Use case scorecard</a>
-<a class="nav-link" href="../templates/baseline-capture.html">Baseline capture</a>
-<a class="nav-link" href="../templates/risk-register.html">Risk register</a>
-<a class="nav-link" href="../templates/weekly-status.html">Weekly update</a>
-<a class="nav-link" href="../templates/solution-spec.html">Solution spec</a>
-<a class="nav-link" href="../templates/handoff.html">Handoff</a>
-</div>
 <div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="../templates/index.html">Templates</a>
 <a class="nav-link" href="../resources.html">Resources</a>
 <a class="nav-link" href="../glossary.html">Glossary</a>
 </div></nav>
   </aside>
   <main class="main">
-    <article class="prose" id="article">
+    <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Career</div>
       <h1 id="21-gtm-engineering-the-sister-role">21. GTM engineering: the sister role<a class="anchor" href="#21-gtm-engineering-the-sister-role" title="Permanent link">#</a></h1>
+<blockquote>
+<p><strong>Time:</strong> about 2 hours, plus 4 weeks part time if you run the starter project · <strong>Before this:</strong> modules 13 and 20 · <strong>You'll be able to:</strong> explain how GTM engineering differs from FDE work, and build one measured lead or content workflow with a human approval step</p>
+</blockquote>
 <p>GTM (go to market) engineering is the other new hybrid job next to FDE. An FDE builds AI into a <strong>customer's</strong> operations. A GTM engineer builds AI and automation into a company's <strong>own</strong> growth: finding customers, reaching them, converting them, launching products.</p>
-<p>Many FDEs end up doing some GTM work (demos, pilots that become case studies, helping sales qualify deals), and many GTM engineers came from engineering. This module gives you the map so you can choose, or do both.</p>
+<p>Many FDEs end up doing some GTM work (demos, pilots that become case studies, helping sales qualify deals), and many GTM engineers came from engineering. This module is the map, so you can choose, or do both.</p>
 <h2 id="fde-vs-gtm-engineer">FDE vs GTM engineer<a class="anchor" href="#fde-vs-gtm-engineer" title="Permanent link">#</a></h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th></th>
@@ -133,61 +143,74 @@
 </tr>
 </tbody>
 </table></div>
+<p>The method is the same in both jobs: pick one narrow thing, write the measure down first, baseline it, ship a slice, keep a human in the loop, report honestly.</p>
 <h2 id="the-gtm-engineering-skill-map">The GTM engineering skill map<a class="anchor" href="#the-gtm-engineering-skill-map" title="Permanent link">#</a></h2>
-<h3 id="1-business-and-market-intelligence">1. Business and market intelligence<a class="anchor" href="#1-business-and-market-intelligence" title="Permanent link">#</a></h3>
+<p><strong>1. Market and customer intelligence</strong></p>
 <ul>
 <li>Define the ideal customer profile (ICP): industry, size, role, pain, trigger events</li>
-<li>Size the market roughly (top down and bottom up)</li>
 <li>Track competitors: positioning, pricing, what customers say about them</li>
-<li>Build a small research agent that monitors sources and summarises weekly</li>
+<li>Same discovery skills as module 13, aimed at buyers. <em>The Mom Test</em> is required reading: ask about their past behaviour, not your idea</li>
+<li>Validate before building: interviews, landing page tests, pilots</li>
 </ul>
-<h3 id="2-customer-discovery-and-validation">2. Customer discovery and validation<a class="anchor" href="#2-customer-discovery-and-validation" title="Permanent link">#</a></h3>
-<ul>
-<li>Same discovery skills as an FDE (module 13), aimed at buyers</li>
-<li>Validate before building: interviews, landing page tests, pre orders, pilots</li>
-<li><em>The Mom Test</em> is required reading: ask about their past behaviour, not your idea</li>
-</ul>
-<h3 id="3-product-and-positioning">3. Product and positioning<a class="anchor" href="#3-product-and-positioning" title="Permanent link">#</a></h3>
+<p><strong>2. Positioning</strong></p>
 <ul>
 <li>One sentence: for [who], who [pain], [product] is a [category] that [benefit], unlike [alternative]</li>
-<li>Message testing: two or three positionings, test with real prospects, pick by response rate</li>
-<li>Brand basics: consistent name, promise, tone, visuals</li>
+<li>Test two or three positionings with real prospects and pick by reply rate, not by taste</li>
 </ul>
-<h3 id="4-lead-generation-and-crm-automation">4. Lead generation and CRM automation<a class="anchor" href="#4-lead-generation-and-crm-automation" title="Permanent link">#</a></h3>
+<p><strong>3. Lead generation and CRM automation</strong></p>
 <ul>
 <li>Clean CRM data model: accounts, contacts, deals, stages, sources</li>
 <li>Enrichment: firmographics, roles, signals (hiring, funding, new tools)</li>
-<li>Lead scoring: start with rules, add a model score, check it against won deals</li>
+<li>Lead scoring: start with rules, add a model score, check both against won deals</li>
 <li>Routing: right lead to the right rep within minutes</li>
 <li>Respect the law and the inbox: consent, opt outs, anti spam rules (GDPR, CAN SPAM), sending limits</li>
 </ul>
-<h3 id="5-ai-powered-content-systems">5. AI powered content systems<a class="anchor" href="#5-ai-powered-content-systems" title="Permanent link">#</a></h3>
+<p><strong>4. Content systems</strong></p>
 <ul>
 <li>A content engine: research → outline → draft → human edit → publish → measure</li>
-<li>Repurposing: one long piece becomes posts, emails, short videos</li>
-<li>Brand voice guide in the prompt, examples of good and bad</li>
+<li>Brand voice guide in the prompt, with examples of good and bad</li>
 <li>Never publish unreviewed AI content under a brand. Fact check every claim</li>
 </ul>
-<h3 id="6-pricing-and-monetisation">6. Pricing and monetisation<a class="anchor" href="#6-pricing-and-monetisation" title="Permanent link">#</a></h3>
+<p><strong>5. Pricing</strong></p>
 <ul>
-<li>Pricing models: per seat, usage based, outcome based, tiered</li>
+<li>Models: per seat, usage based, outcome based, tiered</li>
 <li>For AI products, know your cost per task (module 04) before you set prices</li>
 <li>Test willingness to pay in discovery ("what would you stop paying for if this worked?")</li>
 </ul>
-<h3 id="7-launch-sales-and-distribution">7. Launch, sales and distribution<a class="anchor" href="#7-launch-sales-and-distribution" title="Permanent link">#</a></h3>
+<p><strong>6. Launch, sales and distribution</strong></p>
 <ul>
 <li>Launch plan: audience, channels, date, assets, owner per task</li>
-<li>Channels: founder led sales, content, communities, partners, marketplaces, paid</li>
 <li>Sales basics: qualify (budget, authority, need, timing), demo on their problem, clear next step</li>
 <li>A pilot that ends with a measured result is the best sales asset there is (that's the FDE link)</li>
 </ul>
-<h3 id="8-growth-analytics">8. Growth analytics<a class="anchor" href="#8-growth-analytics" title="Permanent link">#</a></h3>
+<p><strong>7. Growth analytics</strong></p>
 <ul>
 <li>Funnel: visitors → leads → qualified → demo → pilot → paid → retained</li>
-<li>Instrument every step, look at conversion between steps weekly</li>
-<li>Cohorts and retention beat vanity metrics</li>
+<li>Instrument every step and look at conversion between steps weekly</li>
 <li>One experiment at a time, with a written hypothesis and a stop date</li>
 </ul>
+<h2 id="worked-example-lead-scoring-you-can-defend">Worked example: lead scoring you can defend<a class="anchor" href="#worked-example-lead-scoring-you-can-defend" title="Permanent link">#</a></h2>
+<p>Take a made up vendor, "Relay", that sells the support copilot from this course to logistics companies like Harbor Freight Co. Sales complains that most inbound leads are a waste of time. Here's how I'd build scoring, in the same order as an FDE pilot.</p>
+<p><strong>Step 1. Baseline.</strong> Before touching anything, pull last quarter's leads from the CRM. How many, how many became a qualified meeting, how long until first contact. Example numbers: 400 leads, 28 qualified meetings (7%), median 19 hours to first reply.</p>
+<p><strong>Step 2. Rules first.</strong> Sit with the two best reps and ask what they look for. Turn it into code a rep can read:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">rule_score</span><span class="p">(</span><span class="n">lead</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Return a 0 to 100 score and the reasons. Rules live in code, not in a prompt."""</span>
+    <span class="n">score</span><span class="p">,</span> <span class="n">why</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">lead</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"industry"</span><span class="p">)</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"logistics"</span><span class="p">,</span> <span class="s2">"ecommerce"</span><span class="p">,</span> <span class="s2">"retail"</span><span class="p">}:</span>
+        <span class="n">score</span> <span class="o">+=</span> <span class="mi">30</span><span class="p">;</span> <span class="n">why</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"target industry"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">lead</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"support_agents"</span><span class="p">)</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">20</span><span class="p">:</span>
+        <span class="n">score</span> <span class="o">+=</span> <span class="mi">30</span><span class="p">;</span> <span class="n">why</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"20+ support agents"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">lead</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"helpdesk"</span><span class="p">)</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"zendesk"</span><span class="p">,</span> <span class="s2">"freshdesk"</span><span class="p">,</span> <span class="s2">"intercom"</span><span class="p">}:</span>
+        <span class="n">score</span> <span class="o">+=</span> <span class="mi">20</span><span class="p">;</span> <span class="n">why</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"helpdesk we integrate with"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">lead</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"role_level"</span><span class="p">)</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"head"</span><span class="p">,</span> <span class="s2">"director"</span><span class="p">,</span> <span class="s2">"vp"</span><span class="p">,</span> <span class="s2">"c_level"</span><span class="p">}:</span>
+        <span class="n">score</span> <span class="o">+=</span> <span class="mi">20</span><span class="p">;</span> <span class="n">why</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"can sponsor a pilot"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">score</span><span class="p">,</span> <span class="n">why</span>
+</code></pre></div>
+
+<p><strong>Step 3. Add the model where rules can't see.</strong> The free text field ("what are you trying to solve?") carries most of the signal. Use structured output (lab 02) to pull out the pain, the urgency and whether it's a student or a vendor pitching you. Add that to the rule score. The model never sends anything and never changes a deal stage on its own.</p>
+<p><strong>Step 4. Check it against history.</strong> Score last quarter's 400 leads and compare with what really happened. If the top fifth by score holds most of the 28 real meetings, the score is useful. If not, go back to the reps. This is an eval set (module 09) by another name.</p>
+<p><strong>Step 5. Route with a human in the loop.</strong> High scores go to a rep within minutes with the reasons attached and a drafted first reply. The rep edits and sends. Low scores get a polite resource email. A rep can override any score with one click, and overrides get logged so you can fix the rules.</p>
+<p><strong>Step 6. Measure for four weeks.</strong> Same numbers as the baseline: qualified meeting rate, time to first reply. Add a guardrail: unsubscribe and spam complaint rate must not go up.</p>
 <h2 id="a-starter-gtm-engineering-project">A starter GTM engineering project<a class="anchor" href="#a-starter-gtm-engineering-project" title="Permanent link">#</a></h2>
 <p>Build a system for a real small business (or your own side project):</p>
 <ol>
@@ -202,37 +225,64 @@
 <li>Every FDE pilot should produce a case study the GTM team can use</li>
 <li>FDEs see which use cases convert best; feed that to positioning and targeting</li>
 <li>Product feedback from FDEs shapes what GTM sells next</li>
+<li>If you freelance (<a href="../guide/25-remote-and-freelance-routes.html">module 25</a>), you're your own GTM engineer. The ICP and positioning work above is how you find your second customer</li>
+</ul>
+<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<ol>
+<li>Write the ICP and one positioning sentence for a product you know (or for your own freelance offer). Deliverable: half a page, tested on three people in the target role, with their reactions noted</li>
+<li>Adapt <code>rule_score</code> to that ICP and run it over 50 real or public leads. Deliverable: a sheet with score, reasons, and your own gut rating next to each. Note where they disagree and why</li>
+<li>Draw the funnel for one real business with a number at every step you can get. Deliverable: the funnel, with the weakest step marked and one experiment proposed (hypothesis, measure, stop date)</li>
+<li>Write the approval step for an outreach workflow. Deliverable: a short spec saying who approves, what they see, what gets logged, and what the workflow must never do without a person</li>
+</ol>
+<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<ol>
+<li>Marketing wants the model to send personalised emails automatically to 5,000 scraped contacts. What's your answer?</li>
+<li>Your new scoring gives high scores to leads that sales says are junk. What do you do first?</li>
+<li>Reply rate doubled after you changed the subject line, the positioning and the sending time in the same week. What did you learn?</li>
+<li>A founder says "the content engine wrote 40 posts this month, great result". What's missing?</li>
+<li>When is GTM engineering the better fit for you than FDE work?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>No to automatic sending, and no to scraped contacts without checking consent rules. Offer the safe version: a smaller list you have a right to contact, drafts approved by a person, opt outs honoured, sending limits, and a complaint rate guardrail. One blacklisted domain costs more than the campaign earns.</li>
+<li>Sit with the reps and go through ten of those leads. Either the rules miss something reps know (fix the rules), or the reps' instinct is wrong (check against won deals). Don't tune the prompt until you know which.</li>
+<li>Almost nothing, because three things changed at once. Roll back to one change at a time with a written hypothesis and a stop date.</li>
+<li>An outcome. Posts published is activity. Ask what happened to qualified leads, sign ups or meetings from that content, what it cost per result, and whether a person fact checked each post.</li>
+<li>When you'd rather own one company's growth numbers over time than move between customers, and you like fast experiments on your own systems more than working inside someone else's environment and politics.</li>
+</ol>
+</details>
+<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<ul>
+<li>Company published numbers are marketing until checked, and a headline metric without guardrails can mislead its own team. See <a href="../real-world.html#5-klarna-big-numbers-then-a-rethink">Real world #5</a></li>
+<li>A company owns what its AI tells customers. That applies to AI written outreach and web content as much as to chatbots. See <a href="../real-world.html#6-air-canada-pays-for-its-chatbot">Real world #6</a></li>
+<li>Most pilots produce no measurable result, which is why a pilot with real numbers is such a strong sales asset. See <a href="../real-world.html#2-most-ai-pilots-go-nowhere">Real world #2</a></li>
 </ul>
 <h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="guide/21-gtm-engineering.html#1" ><span>You can explain FDE vs GTM engineer and which one you're aiming for</li>
-<li class="task"><label><input type="checkbox" data-key="guide/21-gtm-engineering.html#2" ><span>You've built one lead or content workflow with a human approval step and measured its results</li>
+<li class="task"><label><input type="checkbox" data-key="guide/21-gtm-engineering.html#2dad44b7" ><span>You can explain FDE vs GTM engineer and which one you're aiming for</li>
+<li class="task"><label><input type="checkbox" data-key="guide/21-gtm-engineering.html#faef8dca" ><span>You've built one lead or content workflow with a human approval step and measured its results</li>
+<li class="task"><label><input type="checkbox" data-key="guide/21-gtm-engineering.html#43cefed9" ><span>Your scoring or content system has a baseline, a guardrail and a way for a person to override it</li>
 </ul>
-      <nav class="prev-next"><a class="pn prev" href="../guide/13-customer-skills.html"><small>Previous</small><span>13 · Customer skills</span></a><a class="pn next" href="../guide/14-getting-the-job.html"><small>Next</small><span>14 · Getting the job</span></a></nav>
+      <nav class="prev-next"><a class="pn prev" href="../guide/25-remote-and-freelance-routes.html"><small>Previous</small><span>25 · Remote and freelance routes</span></a><a class="pn next" href="../interview.html"><small>Next</small><span>Interview kit</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/guide/21-gtm-engineering.md">Edit this page on GitHub</a>
         <span>MIT · FDE Field Guide</span>
       </footer>
     </article>
   </main>
-  <aside class="toc" id="toc">
+  <aside class="toc" id="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
     <div class="toc">
 <ul>
 <li><a href="#fde-vs-gtm-engineer">FDE vs GTM engineer</a></li>
-<li><a href="#the-gtm-engineering-skill-map">The GTM engineering skill map</a><ul>
-<li><a href="#1-business-and-market-intelligence">1. Business and market intelligence</a></li>
-<li><a href="#2-customer-discovery-and-validation">2. Customer discovery and validation</a></li>
-<li><a href="#3-product-and-positioning">3. Product and positioning</a></li>
-<li><a href="#4-lead-generation-and-crm-automation">4. Lead generation and CRM automation</a></li>
-<li><a href="#5-ai-powered-content-systems">5. AI powered content systems</a></li>
-<li><a href="#6-pricing-and-monetisation">6. Pricing and monetisation</a></li>
-<li><a href="#7-launch-sales-and-distribution">7. Launch, sales and distribution</a></li>
-<li><a href="#8-growth-analytics">8. Growth analytics</a></li>
-</ul>
-</li>
+<li><a href="#the-gtm-engineering-skill-map">The GTM engineering skill map</a></li>
+<li><a href="#worked-example-lead-scoring-you-can-defend">Worked example: lead scoring you can defend</a></li>
 <li><a href="#a-starter-gtm-engineering-project">A starter GTM engineering project</a></li>
 <li><a href="#how-it-connects-back-to-fde">How it connects back to FDE</a></li>
+<li><a href="#practice">Practice</a></li>
+<li><a href="#check-yourself">Check yourself</a></li>
+<li><a href="#real-world">Real world</a></li>
 <li><a href="#youre-done-when">You're done when</a></li>
 </ul>
 </div>
@@ -240,14 +290,14 @@
   </aside>
 </div>
 
-<div class="search-modal" id="searchModal" hidden>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
     <ul id="searchResults"></ul>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "copy": "Copy", "copied": "Copied", "none": "No matches"};</script>
-<script src="../assets/app.js"></script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="../assets/app.js" defer></script>
 </body>
 </html>

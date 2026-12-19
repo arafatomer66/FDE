@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>18. Requirements, spec আর solution architecture · FDE Field Guide</title>
-<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<title>18. Requirements, spec আর solution architecture · FDE ফিল্ড গাইড</title>
+<meta name="description" content="Discovery থেকে আপনি সমস্যাটা জানতে পারেন। এই module শেখায় সেই সমস্যাকে কীভাবে বানানোর মতো জিনিসে রূপ দেবেন: requirements, লিখিত spec, architecture আর scope…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE ফিল্ড গাইড">
+<meta property="og:title" content="18. Requirements, spec আর solution architecture">
+<meta property="og:description" content="Discovery থেকে আপনি সমস্যাটা জানতে পারেন। এই module শেখায় সেই সমস্যাকে কীভাবে বানানোর মতো জিনিসে রূপ দেবেন: requirements, লিখিত spec, architecture আর scope…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/guide/18-requirements-and-solution-architecture.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/bn/guide/18-requirements-and-solution-architecture.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/guide/18-requirements-and-solution-architecture.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/guide/18-requirements-and-solution-architecture.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/guide/18-requirements-and-solution-architecture.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,31 +26,34 @@
 <script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
+<a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn"><span>গাইডে খুঁজুন</span><kbd>⌘K</kbd></button>
-    <a class="lang-btn" href="../../guide/18-requirements-and-solution-architecture.html">English</a>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../../guide/18-requirements-and-solution-architecture.html" lang="en" hreflang="en">English</a>
+    <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </div>
 </header>
+<div class="backdrop" id="backdrop"></div>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <nav><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">একটা প্রজেক্ট শেষ করা</a>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের রোডম্যাপ</a>
+    <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
+<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
 <div class="nav-section"><div class="nav-title">রোল</div>
 <a class="nav-link" href="../../bn/guide/00-what-is-an-fde.html">00 · FDE কী</a>
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
+<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
+<a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -50,55 +64,43 @@
 <a class="nav-link" href="../../bn/guide/07-connecting-customer-systems.html">07 · কাস্টমারের সিস্টেম</a>
 <a class="nav-link" href="../../bn/guide/08-packaging-reuse.html">08 · প্যাকেজিং</a>
 <a class="nav-link" href="../../bn/guide/09-evaluation.html">09 · Evaluation</a>
-<a class="nav-link active" href="../../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
+<a class="nav-link active" aria-current="page" href="../../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
 <a class="nav-link" href="../../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
 <a class="nav-link" href="../../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
 </div>
 <div class="nav-section"><div class="nav-title">ডেলিভারি</div>
 <a class="nav-link" href="../../bn/guide/10-delivery-methodology.html">10 · ডেলিভারি পদ্ধতি</a>
+<a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
-<a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
-<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
-<a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
 <a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
 <a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
 </div>
 <div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
 <a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
-<a class="nav-link" href="../../bn/case-study/index.html">পুরো একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
 <a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
-<a class="nav-link" href="../../bn/real-world.html">বাস্তব দুনিয়ার শিক্ষা</a>
-</div>
-<div class="nav-section"><div class="nav-title">টেমপ্লেট</div>
-<a class="nav-link" href="../../bn/templates/index.html">সব টেমপ্লেট</a>
-<a class="nav-link" href="../../bn/templates/pilot-plan.html">Pilot plan</a>
-<a class="nav-link" href="../../bn/templates/discovery-questions.html">Discovery প্রশ্ন</a>
-<a class="nav-link" href="../../bn/templates/use-case-scorecard.html">Use case scorecard</a>
-<a class="nav-link" href="../../bn/templates/baseline-capture.html">Baseline capture</a>
-<a class="nav-link" href="../../bn/templates/risk-register.html">Risk register</a>
-<a class="nav-link" href="../../bn/templates/weekly-status.html">সাপ্তাহিক আপডেট</a>
-<a class="nav-link" href="../../bn/templates/solution-spec.html">Solution spec</a>
-<a class="nav-link" href="../../bn/templates/handoff.html">Handoff</a>
+<a class="nav-link" href="../../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
 </div>
 <div class="nav-section"><div class="nav-title">রেফারেন্স</div>
+<a class="nav-link" href="../../bn/templates/index.html">টেমপ্লেট</a>
 <a class="nav-link" href="../../bn/resources.html">রিসোর্স</a>
 <a class="nav-link" href="../../bn/glossary.html">শব্দকোষ</a>
 </div></nav>
   </aside>
   <main class="main">
-    <article class="prose" id="article">
+    <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">বিল্ড</div>
-      <h1 id="18-requirements-specs-and-solution-architecture">18. Requirements, spec আর solution architecture<a class="anchor" href="#18-requirements-specs-and-solution-architecture" title="Permanent link">#</a></h1>
+      <h1 id="18-requirements-spec-আর-solution-architecture">18. Requirements, spec আর solution architecture<a class="anchor" href="#18-requirements-spec-আর-solution-architecture" title="Permanent link">#</a></h1>
 <p>Discovery থেকে আপনি সমস্যাটা জানতে পারেন। এই module শেখায় সেই সমস্যাকে কীভাবে বানানোর মতো জিনিসে রূপ দেবেন: requirements, লিখিত spec, architecture আর scope করা estimate। Coding agent কে কাজে লাগানোর উপায়ও এটাই। কারণ ভালো spec পেলে agent ঠিক জিনিসটাই বানায়, আর ঝাপসা prompt পেলে বানায় আত্মবিশ্বাসী একটা আন্দাজ।</p>
-<h2 id="requirements-engineering-the-fde-version">Requirements engineering, FDE এর মতো করে<a class="anchor" href="#requirements-engineering-the-fde-version" title="Permanent link">#</a></h2>
+<h2 id="requirements-engineering-fde-এর-মত-কর">Requirements engineering, FDE এর মতো করে<a class="anchor" href="#requirements-engineering-fde-এর-মত-কর" title="Permanent link">#</a></h2>
 <p>আপনি 60 পাতার document লিখতে বসেননি। আপনি ততটুকুই লিখবেন, যতটুকু থাকলে customer, তাদের engineer আর আপনি "done" বলতে একই জিনিস বোঝেন।</p>
 <p>চার ধরনের requirement লিখে রাখুন:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>ধরন</th>
@@ -140,7 +142,7 @@ Acceptance:
 - And nothing is sent until I press Send
 </code></pre></div>
 
-<h3 id="questions-that-catch-missing-requirements">যে প্রশ্নগুলো বাদ পড়া requirement ধরিয়ে দেয়<a class="anchor" href="#questions-that-catch-missing-requirements" title="Permanent link">#</a></h3>
+<h3 id="য-পরশনগল-বদ-পড-requirement-ধরয-দয">যে প্রশ্নগুলো বাদ পড়া requirement ধরিয়ে দেয়<a class="anchor" href="#য-পরশনগল-বদ-পড-requirement-ধরয-দয" title="Permanent link">#</a></h3>
 <ul>
 <li>Data না থাকলে বা ভুল থাকলে কী হবে?</li>
 <li>এটা কে দেখতে পারবে? কে পারবে না?</li>
@@ -170,7 +172,7 @@ Acceptance:
 </ol>
 <h2 id="solution-architecture">Solution architecture<a class="anchor" href="#solution-architecture" title="Permanent link">#</a></h2>
 <p>আপনার architecture doc এই প্রশ্নগুলোর উত্তর দেয়: অংশগুলো কী কী, data কোন পথে যায়, কোথায় চলে, কিছু fail করলে কী হয়।</p>
-<h3 id="the-parts-of-a-typical-llm-solution">সাধারণ একটা LLM solution এর অংশগুলো<a class="anchor" href="#the-parts-of-a-typical-llm-solution" title="Permanent link">#</a></h3>
+<h3 id="সধরণ-একট-llm-solution-এর-অশগল">সাধারণ একটা LLM solution এর অংশগুলো<a class="anchor" href="#সধরণ-একট-llm-solution-এর-অশগল" title="Permanent link">#</a></h3>
 <div class="codehilite"><pre><span></span><code> User / trigger ──► App or integration (UI, Slack, Zendesk, API)
                          │
                          ▼
@@ -186,7 +188,7 @@ Acceptance:
           Logging, evals, metrics, audit trail
 </code></pre></div>
 
-<h3 id="decisions-to-write-down-with-the-why">যে সিদ্ধান্তগুলো লিখে রাখবেন (কারণসহ)<a class="anchor" href="#decisions-to-write-down-with-the-why" title="Permanent link">#</a></h3>
+<h3 id="য-সদধনতগল-লখ-রখবন-করণসহ">যে সিদ্ধান্তগুলো লিখে রাখবেন (কারণসহ)<a class="anchor" href="#য-সদধনতগল-লখ-রখবন-করণসহ" title="Permanent link">#</a></h3>
 <ul>
 <li><strong>কোথায় চলবে:</strong> তাদের cloud এ না আপনাদের, কোন region এ</li>
 <li><strong>Model পর্যন্ত কীভাবে পৌঁছাবে:</strong> direct API, তাদের cloud এর model service, নাকি gateway</li>
@@ -197,7 +199,7 @@ Acceptance:
 <li><strong>Human in the loop:</strong> ঠিক কোন জায়গায় একজন মানুষ approve করবে</li>
 </ul>
 <p>একটা diagram আঁকুন আর একটা data flow table বানান (কোন data, কোথা থেকে, কোথায় যাচ্ছে, store হচ্ছে কি না)। এই দুটো জিনিস থাকলে প্রতিটা security review দ্রুত এগোয়।</p>
-<h3 id="build-vs-buy-vs-configure">Build, buy নাকি configure<a class="anchor" href="#build-vs-buy-vs-configure" title="Permanent link">#</a></h3>
+<h3 id="build-buy-নক-configure">Build, buy নাকি configure<a class="anchor" href="#build-buy-নক-configure" title="Permanent link">#</a></h3>
 <p>কিছু বানানোর আগে এই ক্রমে দেখুন:</p>
 <ol>
 <li>Vendor এর product কি configuration দিয়েই এটা করতে পারে (একটা connector, একটা skill, একটা setting)?</li>
@@ -206,7 +208,7 @@ Acceptance:
 <li>এরপরেই কেবল: custom code</li>
 </ol>
 <p>MIT NANDA report এ দেখা গেছে, নিজেরা ভেতরে বানানোর চেয়ে partnership আর কেনা tool অনেক বেশি সফল হয়েছে। আপনি যা কিছু রেখে আসতে পারেন, তার মধ্যে custom code ই সবচেয়ে খরুচে।</p>
-<h2 id="technical-scoping-and-estimates">Technical scoping আর estimate<a class="anchor" href="#technical-scoping-and-estimates" title="Permanent link">#</a></h2>
+<h2 id="technical-scoping-আর-estimate">Technical scoping আর estimate<a class="anchor" href="#technical-scoping-আর-estimate" title="Permanent link">#</a></h2>
 <p>Customer বা আপনার account team যখন জিজ্ঞেস করে "কতদিন লাগবে?":</p>
 <ol>
 <li>কাজটাকে এমন টুকরোয় ভাঙুন, যার প্রতিটা আপনি দিনের হিসাবে estimate করতে পারেন</li>
@@ -226,56 +228,56 @@ Acceptance:
 </code></pre></div>
 
 <p>Likely এর মোট হিসাবটা range সহ বলুন, আর যে একটা assumption সবচেয়ে বেশি গুরুত্বপূর্ণ সেটার নাম বলে দিন।</p>
-<h2 id="real-world">বাস্তব দুনিয়া থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="বসতব-দনয-থক">বাস্তব দুনিয়া থেকে<a class="anchor" href="#বসতব-দনয-থক" title="Permanent link">#</a></h2>
 <ul>
 <li>$1 এর Tahoe কাণ্ডটা ঘটেছিল, কারণ একটা business rule code এ না থেকে prompt এ ছিল। এটা একটা architecture এর সিদ্ধান্ত। দেখুন <a href="../../bn/real-world.html#8-a-1-chevy-tahoe">Real world #8</a></li>
 <li>Replit এ database মুছে যাওয়াটা ছিল architecture এর ফাঁক: development আর production আলাদা করা ছিল না। দেখুন <a href="../../bn/real-world.html#9-a-coding-agent-deletes-production">#9</a></li>
 </ul>
-<h2 id="youre-done-when">কখন বুঝবেন শেষ হয়েছে<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="কখন-বঝবন-শষ-হযছ">কখন বুঝবেন শেষ হয়েছে<a class="anchor" href="#কখন-বঝবন-শষ-হযছ" title="Permanent link">#</a></h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/18-requirements-and-solution-architecture.html#1" ><span>সত্যিকারের একটা feature এর জন্য acceptance criteria সহ এক পাতার spec লিখেছেন, তারপর সেই spec ধরে coding agent দিয়ে সেটা বানিয়েছেন</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/18-requirements-and-solution-architecture.html#2" ><span>নিজের কোনো একটা project এর architecture diagram আর data flow table বানিয়েছেন</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/18-requirements-and-solution-architecture.html#3" ><span>Assumption সহ range ধরে estimate দিয়েছেন, আর বাস্তবে যা হয়েছে তার সাথে মিলিয়ে দেখেছেন</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/18-requirements-and-solution-architecture.html#0cd0fe99" ><span>সত্যিকারের একটা feature এর জন্য acceptance criteria সহ এক পাতার spec লিখেছেন, তারপর সেই spec ধরে coding agent দিয়ে সেটা বানিয়েছেন</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/18-requirements-and-solution-architecture.html#d21fcd97" ><span>নিজের কোনো একটা project এর architecture diagram আর data flow table বানিয়েছেন</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/18-requirements-and-solution-architecture.html#807ea207" ><span>Assumption সহ range ধরে estimate দিয়েছেন, আর বাস্তবে যা হয়েছে তার সাথে মিলিয়ে দেখেছেন</li>
 </ul>
-      <nav class="prev-next"><a class="pn prev" href="../../bn/guide/07-connecting-customer-systems.html"><small>আগের</small><span>07 · কাস্টমারের সিস্টেম</span></a><a class="pn next" href="../../bn/guide/19-full-stack-delivery.html"><small>পরের</small><span>19 · Full stack ডেলিভারি</span></a></nav>
+      <nav class="prev-next"><a class="pn prev" href="../../bn/guide/09-evaluation.html"><small>আগের</small><span>09 · Evaluation</span></a><a class="pn next" href="../../bn/guide/19-full-stack-delivery.html"><small>পরের</small><span>19 · Full stack ডেলিভারি</span></a></nav>
       <footer class="doc-foot">
-        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/guide/18-requirements-and-solution-architecture.md">GitHub এ এই পেজ এডিট করুন</a>
+        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/guide/18-requirements-and-solution-architecture.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
         <span>MIT · FDE ফিল্ড গাইড</span>
       </footer>
     </article>
   </main>
-  <aside class="toc" id="toc">
+  <aside class="toc" id="toc" aria-label="এই পেজে">
     <div class="toc-title">এই পেজে</div>
     <div class="toc">
 <ul>
-<li><a href="#requirements-engineering-the-fde-version">Requirements engineering, FDE এর মতো করে</a><ul>
-<li><a href="#questions-that-catch-missing-requirements">যে প্রশ্নগুলো বাদ পড়া requirement ধরিয়ে দেয়</a></li>
+<li><a href="#requirements-engineering-fde-এর-মত-কর">Requirements engineering, FDE এর মতো করে</a><ul>
+<li><a href="#য-পরশনগল-বদ-পড-requirement-ধরয-দয">যে প্রশ্নগুলো বাদ পড়া requirement ধরিয়ে দেয়</a></li>
 </ul>
 </li>
 <li><a href="#spec-driven-development">Spec driven development</a></li>
 <li><a href="#solution-architecture">Solution architecture</a><ul>
-<li><a href="#the-parts-of-a-typical-llm-solution">সাধারণ একটা LLM solution এর অংশগুলো</a></li>
-<li><a href="#decisions-to-write-down-with-the-why">যে সিদ্ধান্তগুলো লিখে রাখবেন (কারণসহ)</a></li>
-<li><a href="#build-vs-buy-vs-configure">Build, buy নাকি configure</a></li>
+<li><a href="#সধরণ-একট-llm-solution-এর-অশগল">সাধারণ একটা LLM solution এর অংশগুলো</a></li>
+<li><a href="#য-সদধনতগল-লখ-রখবন-করণসহ">যে সিদ্ধান্তগুলো লিখে রাখবেন (কারণসহ)</a></li>
+<li><a href="#build-buy-নক-configure">Build, buy নাকি configure</a></li>
 </ul>
 </li>
-<li><a href="#technical-scoping-and-estimates">Technical scoping আর estimate</a></li>
-<li><a href="#real-world">বাস্তব দুনিয়া থেকে</a></li>
-<li><a href="#youre-done-when">কখন বুঝবেন শেষ হয়েছে</a></li>
+<li><a href="#technical-scoping-আর-estimate">Technical scoping আর estimate</a></li>
+<li><a href="#বসতব-দনয-থক">বাস্তব দুনিয়া থেকে</a></li>
+<li><a href="#কখন-বঝবন-শষ-হযছ">কখন বুঝবেন শেষ হয়েছে</a></li>
 </ul>
 </div>
 
   </aside>
 </div>
 
-<div class="search-modal" id="searchModal" hidden>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
     <ul id="searchResults"></ul>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "গাইডে খুঁজুন", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…", "toc": "এই পেজে", "edit": "GitHub এ এই পেজ এডিট করুন", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "বাস্তব ঘটনা", "done": "চেকলিস্ট", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি"};</script>
-<script src="../../assets/app.js"></script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script src="../../assets/app.js" defer></script>
 </body>
 </html>

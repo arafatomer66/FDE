@@ -1,78 +1,162 @@
 # Pilot plan: [Customer] / [Use case]
 
-**Version:** 0.1  **Date:**  **Owner (FDE):**  **Sponsor sign off:** pending
+Write this at the end of week one and get it signed before you build. Keep it to three or four pages. If a section is empty, that's a question for the sponsor, not something to skip. Filled in example: [case study documents](../case-study/documents.md#8-pilot-plan).
+
+**Version:** 0.1  **Date:**  **Owner (FDE):**  **Status:** draft / with sponsor / signed
+
+| Version | Date | What changed | Changed by |
+|---------|------|--------------|------------|
+| 0.1 | | First draft | |
 
 ## 1. Problem
 
 - **Task:** what work, exactly
 - **Who does it today:** team, headcount
-- **How it's done today:** steps, tools, time
+- **How it's done today:** steps, tools, time (link the [process map](process-map.md))
 - **Why it matters:** cost, delay, risk, quality
+- **Why now:** the deadline or event behind the ask
 
 ## 2. Goal
 
-One sentence. Example: "Cut average time to draft a first reply on billing tickets from 9 minutes to under 4, with no drop in QA score."
+One sentence with a number, a group of users and a date. Example: "Cut average time to draft a first reply on billing tickets from 9 minutes to under 4, with no drop in QA score, for the 12 agents of the billing team, in 6 weeks."
 
-## 3. Slice one (what we ship first)
+## 3. Scope
 
-- In scope:
-- **Out of scope (phase 2 list):**
+| In scope (slice one) | Out of scope (phase 2 list) |
+|----------------------|-----------------------------|
+| | |
+| | |
+
+Anything not listed as in scope is out of scope until a [change request](change-request.md) is approved.
 
 ## 4. Baseline
 
-| Metric | How measured | Period | Value | Agreed by |
-|--------|--------------|--------|-------|-----------|
-| | | | | |
+Capture starts in week 0, before anyone sees the new tool. Full method in the [baseline capture](baseline-capture.md).
+
+| Metric | Definition | How measured | Period | Sample size | Value | Agreed by |
+|--------|------------|--------------|--------|-------------|-------|-----------|
+| | | | | | | |
 
 ## 5. Success measures (agreed before building)
 
-| Type | Metric | Baseline | Target | Minimum acceptable |
-|------|--------|----------|--------|--------------------|
-| Primary | | | | |
-| Guardrail | | | | |
-| Guardrail | | | | |
-| Adoption | | | | |
+| Type | Metric | Baseline | Target | Minimum acceptable | Measured how, by whom |
+|------|--------|----------|--------|--------------------|-----------------------|
+| Primary | | | | | |
+| Guardrail | | | | | |
+| Guardrail | | | | | |
+| Adoption | | | | | |
 
-**Decision rule:** if primary ≥ target and guardrails hold → scale. If between minimum and target → adjust and extend. Below minimum → stop and write up lessons.
+For a guardrail, "minimum acceptable" is the limit. Cross it and the guardrail is broken.
+
+**Decision rule.**
+
+- Target met and guardrails hold → scale
+- Between minimum and target → adjust and extend
+- Below minimum OR any guardrail broken → stop and review
+
+**Measurement window:** which weeks count for the final numbers (usually the last two).
+
+**Who decides, and when:** name, meeting date.
 
 ## 6. Solution
 
-- Entry point / model / features / context (see the decision record in module 05)
+- Entry point / model / features / context (the four decisions from module 05, with the reason for each)
 - Human in the loop: where a person reviews or approves
 - Data sources and access method
-- Architecture diagram link
+- Architecture diagram link, [solution spec](solution-spec.md) link, [security one pager](security-one-pager.md) link
 
 ## 7. First wave users
 
 - Who (names / roles), how many, why picked
-- Onboarding plan: kickoff date, training, office hours
-- Feedback channel
+- Onboarding: session date, length, who runs it (link the [training plan](training-plan.md))
+- Office hours and feedback channel
+- Time their manager has agreed to free up
 
 ## 8. Timeline
 
-| Week | Milestone |
-|------|-----------|
-| 0 | Access, security review started, baseline capture starts |
-| 1 | Prototype in their environment, eval set v1 |
-| 2 | First wave onboarded |
-| 3 to 5 | Weekly iterate and measure |
-| 6 | Results readout and decision |
+| Week | Milestone | Owner | Depends on |
+|------|-----------|-------|------------|
+| 0 | Access requested, security review started, baseline capture starts | | |
+| 1 | Prototype in their environment, eval set v1, plan signed | | |
+| 2 | First wave onboarded | | |
+| 3 to 5 | Weekly measure, fix, update | | |
+| 6 | Results readout and decision | | |
 
-## 9. Roles
+## 9. Roles and time commitment
 
-| Role | Name |
-|------|------|
-| Exec sponsor | |
-| Champion | |
-| Technical owner | |
-| Security / IT | |
-| FDE | |
+| Role | Name | Hours per week | Backup |
+|------|------|----------------|--------|
+| Exec sponsor | | | |
+| Champion | | | |
+| Technical owner | | | |
+| Security / IT | | | |
+| Domain expert for evals | | | |
+| FDE | | | |
+| Account lead (our side) | | | |
 
-## 10. Risks
+## 10. Assumptions
 
-Link to the risk register.
+If one of these turns out false, the plan changes. Say so the day you find out.
 
-## 11. Sign off
+| # | Assumption | Who confirmed it | What happens if it's wrong |
+|---|------------|------------------|----------------------------|
+| 1 | | | |
 
-- Sponsor:      Date:
-- Champion:     Date:
+## 11. Dependencies
+
+| # | We need | From whom | By when | Status | Fallback if late |
+|---|---------|-----------|---------|--------|------------------|
+| 1 | Data / system access | | | | |
+| 2 | Security approval for the pilot | | | | |
+| 3 | Users' time for onboarding | | | | |
+| 4 | Domain expert for the eval set | | | | |
+
+## 12. Commercial terms
+
+The account team owns the contract. This section only records what the pilot runs under, so nobody is surprised.
+
+| Item | Agreed |
+|------|--------|
+| Contract / order form reference | |
+| Pilot fee and what it covers | |
+| Usage costs during the pilot (who pays, any cap) | |
+| What happens at "scale": pricing basis, who signs | |
+| What happens at "stop": notice, data deletion, who keeps the code | |
+| Customer's own costs (staff time, infrastructure) | |
+| Intellectual property and reuse of what's built | |
+
+## 13. Change control
+
+- Requests that change scope, measures, users or dates go on a [change request](change-request.md)
+- The FDE writes the impact (time, cost, risk to the measures) within two working days
+- The sponsor approves, defers or rejects. Contract changes also need the account lead
+- Small fixes inside the agreed scope don't need a request. They go in the weekly update
+- Every decision is recorded in the [decision log](decision-log.md)
+
+## 14. Risks
+
+Top three here, the rest in the [risk register](risk-register.md).
+
+| Risk | Mitigation | Owner |
+|------|------------|-------|
+| | | |
+
+## 15. Communication
+
+| What | Who gets it | When | Channel |
+|------|-------------|------|---------|
+| [Weekly update](weekly-status.md) | Sponsor, champion, account lead | Every Friday | Email |
+| Working session | Champion, technical owner | Twice a week | |
+| Bad news | Sponsor | Same day | Call, then email |
+| [Results readout](exec-readout.md) | Sponsor and their guests | Final week | Meeting |
+
+## 16. Sign off
+
+By signing, you agree the baseline, the success measures and the decision rule above.
+
+| Role | Name | Signature / email approval | Date |
+|------|------|----------------------------|------|
+| Sponsor | | | |
+| Champion | | | |
+| Technical owner | | | |
+| FDE | | | |

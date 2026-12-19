@@ -13,9 +13,10 @@ BN = ROOT / "bn"
 
 # English heading (lowercase, startswith) -> the one Bangla wording used everywhere
 SHARED = {
-    "real world": "বাস্তব দুনিয়া থেকে",
-    "practice": "অনুশীলন",
-    "you're done": "কখন বুঝবেন শেষ হয়েছে",
+    "real world": "\u09b8\u09a4\u09cd\u09af\u09bf \u0998\u099f\u09a8\u09be \u09a5\u09c7\u0995\u09c7",
+    "practice": "\u09b9\u09be\u09a4\u09c7 \u0995\u09b2\u09ae\u09c7",
+    "check yourself": "\u09a8\u09bf\u099c\u09c7\u0995\u09c7 \u09af\u09be\u099a\u09be\u0987 \u0995\u09b0\u09cb",
+    "you're done": "\u0995\u0996\u09a8 \u09ac\u09c1\u099d\u09ac\u09c7 \u09b6\u09c7\u09b7",
 }
 DEVANAGARI = re.compile(r"[\u0900-\u0963\u0966-\u097F]")  # Hindi letters that slip into Bangla text (the danda । is fine)
 
@@ -47,6 +48,11 @@ def main(fix: bool) -> int:
             if DEVANAGARI.search(line):
                 print(f"{rel}:{n}: Devanagari letters: {line.strip()[:70]}")
                 problems += 1
+        formal = len(re.findall("\u0995\u09b0\u09c1\u09a8|\u0986\u09aa\u09a8\u09bf |\u0986\u09aa\u09a8\u09be\u09b0 ", bn_text))
+        casual = len(re.findall("\u09a4\u09c1\u09ae\u09bf|\u09a4\u09cb\u09ae\u09be\u09b0|\u09a4\u09cb\u09ae\u09be\u0995\u09c7", bn_text))
+        if formal > casual and formal > 5:
+            print(f"{rel}: reads formal ({formal} formal forms vs {casual} casual)")
+            problems += 1
         if bn_file.name == "README.md" and bn_file.parent == BN:
             continue  # the Bangla README is laid out differently on purpose
         bn_h, en_h = headings(bn_text), headings(en_text)

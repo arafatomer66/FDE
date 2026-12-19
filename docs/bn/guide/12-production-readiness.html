@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>12. Production readiness · FDE Field Guide</title>
-<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<title>12. Production readiness · FDE ফিল্ড গাইড</title>
+<meta name="description" content="Pilot কাজ করছে, customer এখন scale করতে চায়। এই পর্যায়ে মান অনেক উঁচুতে উঠে যায়। একটা LLM system এর জন্য &quot;production&quot; বলতে আসলে কী বোঝায়, এই module এ…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE ফিল্ড গাইড">
+<meta property="og:title" content="12. Production readiness">
+<meta property="og:description" content="Pilot কাজ করছে, customer এখন scale করতে চায়। এই পর্যায়ে মান অনেক উঁচুতে উঠে যায়। একটা LLM system এর জন্য &quot;production&quot; বলতে আসলে কী বোঝায়, এই module এ…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/guide/12-production-readiness.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/bn/guide/12-production-readiness.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/guide/12-production-readiness.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/guide/12-production-readiness.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/guide/12-production-readiness.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,31 +26,34 @@
 <script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
+<a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
 <div class="progress" id="progress"></div>
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn"><span>গাইডে খুঁজুন</span><kbd>⌘K</kbd></button>
-    <a class="lang-btn" href="../../guide/12-production-readiness.html">English</a>
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../../guide/12-production-readiness.html" lang="en" hreflang="en">English</a>
+    <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </div>
 </header>
+<div class="backdrop" id="backdrop"></div>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <nav><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">একটা প্রজেক্ট শেষ করা</a>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের রোডম্যাপ</a>
+    <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
+<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
 <div class="nav-section"><div class="nav-title">রোল</div>
 <a class="nav-link" href="../../bn/guide/00-what-is-an-fde.html">00 · FDE কী</a>
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
+<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
+<a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -56,42 +70,30 @@
 </div>
 <div class="nav-section"><div class="nav-title">ডেলিভারি</div>
 <a class="nav-link" href="../../bn/guide/10-delivery-methodology.html">10 · ডেলিভারি পদ্ধতি</a>
-<a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
-<a class="nav-link active" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
+<a class="nav-link active" aria-current="page" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
-<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
-<a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
 <a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
 <a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
 </div>
 <div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
 <a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
-<a class="nav-link" href="../../bn/case-study/index.html">পুরো একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
 <a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
-<a class="nav-link" href="../../bn/real-world.html">বাস্তব দুনিয়ার শিক্ষা</a>
-</div>
-<div class="nav-section"><div class="nav-title">টেমপ্লেট</div>
-<a class="nav-link" href="../../bn/templates/index.html">সব টেমপ্লেট</a>
-<a class="nav-link" href="../../bn/templates/pilot-plan.html">Pilot plan</a>
-<a class="nav-link" href="../../bn/templates/discovery-questions.html">Discovery প্রশ্ন</a>
-<a class="nav-link" href="../../bn/templates/use-case-scorecard.html">Use case scorecard</a>
-<a class="nav-link" href="../../bn/templates/baseline-capture.html">Baseline capture</a>
-<a class="nav-link" href="../../bn/templates/risk-register.html">Risk register</a>
-<a class="nav-link" href="../../bn/templates/weekly-status.html">সাপ্তাহিক আপডেট</a>
-<a class="nav-link" href="../../bn/templates/solution-spec.html">Solution spec</a>
-<a class="nav-link" href="../../bn/templates/handoff.html">Handoff</a>
+<a class="nav-link" href="../../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
 </div>
 <div class="nav-section"><div class="nav-title">রেফারেন্স</div>
+<a class="nav-link" href="../../bn/templates/index.html">টেমপ্লেট</a>
 <a class="nav-link" href="../../bn/resources.html">রিসোর্স</a>
 <a class="nav-link" href="../../bn/glossary.html">শব্দকোষ</a>
 </div></nav>
   </aside>
   <main class="main">
-    <article class="prose" id="article">
+    <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">ডেলিভারি</div>
       <h1 id="12-production-readiness">12. Production readiness<a class="anchor" href="#12-production-readiness" title="Permanent link">#</a></h1>
 <p>Pilot কাজ করছে, customer এখন scale করতে চায়। এই পর্যায়ে মান অনেক উঁচুতে উঠে যায়। একটা LLM system এর জন্য "production" বলতে আসলে কী বোঝায়, এই module এ সেটাই আছে।</p>
@@ -116,13 +118,13 @@
 <p>Dashboard: volume, latency (p50/p95/p99), error rate, দিনপ্রতি ও task প্রতি cost, sample করা eval থেকে quality score, user feedback rate।</p>
 <p>Alert: error হঠাৎ বেড়ে যাওয়া, latency বেড়ে যাওয়া, cost বেড়ে যাওয়া, eval score পড়ে যাওয়া।</p>
 <p>Log এ PII নিয়ে সাবধান থাকুন। Redact করুন, নয়তো access সীমিত রাখুন।</p>
-<h2 id="evaluation-in-production">Production এ evaluation<a class="anchor" href="#evaluation-in-production" title="Permanent link">#</a></h2>
+<h2 id="production-এ-evaluation">Production এ evaluation<a class="anchor" href="#production-এ-evaluation" title="Permanent link">#</a></h2>
 <ul>
 <li>প্রতিটা পরিবর্তনে offline eval gate (module 09)</li>
 <li>Online sampling: প্রতিদিন live output এর একটা sample নিজে review করুন বা model judge দিয়ে যাচাই করুন</li>
 <li>Feedback loop: user যেসব খারাপ output flag করে, সেগুলো eval set এ ঢুকে যায়</li>
 </ul>
-<h2 id="cost-and-latency">Cost আর latency<a class="anchor" href="#cost-and-latency" title="Permanent link">#</a></h2>
+<h2 id="cost-আর-latency">Cost আর latency<a class="anchor" href="#cost-আর-latency" title="Permanent link">#</a></h2>
 <ul>
 <li>Task অনুযায়ী ঠিক মাপের model বেছে নিন, দরকার হলে route করুন</li>
 <li>Stable prefix এ prompt caching</li>
@@ -143,7 +145,7 @@
 </ul>
 <h2 id="guardrails">Guardrails<a class="anchor" href="#guardrails" title="Permanent link">#</a></h2>
 <p>Guardrail হলো model এর চারপাশের সেই check গুলো, যেগুলো output কে নিরাপদ আর policy এর ভেতরে রাখে। এগুলো layer করে বসান:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Layer</th>
@@ -180,58 +182,58 @@
 <p>Guardrail কে feature এর মতোই test করুন: eval set এ red team case যোগ করুন (injection এর চেষ্টা, বিষয়ের বাইরের প্রশ্ন, abusive user)।</p>
 <h2 id="architecture-review-checklist">Architecture review checklist<a class="anchor" href="#architecture-review-checklist" title="Permanent link">#</a></h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/12-production-readiness.html#1" ><span>Data flow diagram হালনাগাদ আছে</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/12-production-readiness.html#2" ><span>Failure mode গুলোর তালিকা আছে, প্রতিটার জন্য কী করা হবে সেটাও লেখা</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/12-production-readiness.html#3" ><span>SLO নিয়ে সবাই একমত (availability, latency)</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/12-production-readiness.html#4" ><span>Customer এর দিকে on call / support owner এর নাম ঠিক করা আছে</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/12-production-readiness.html#5" ><span>সবচেয়ে বড় 5টা incident এর জন্য runbook</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/12-production-readiness.html#6" ><span>Prompt আর model পরিবর্তনের জন্য rollback plan</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/12-production-readiness.html#7" ><span>Cost forecast এ sign off হয়েছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/12-production-readiness.html#66612a3c" ><span>Data flow diagram হালনাগাদ আছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/12-production-readiness.html#5929d6f6" ><span>Failure mode গুলোর তালিকা আছে, প্রতিটার জন্য কী করা হবে সেটাও লেখা</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/12-production-readiness.html#36935f6a" ><span>SLO নিয়ে সবাই একমত (availability, latency)</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/12-production-readiness.html#b03881d4" ><span>Customer এর দিকে on call / support owner এর নাম ঠিক করা আছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/12-production-readiness.html#8e339895" ><span>সবচেয়ে বড় 5টা incident এর জন্য runbook</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/12-production-readiness.html#74ff9d3d" ><span>Prompt আর model পরিবর্তনের জন্য rollback plan</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/12-production-readiness.html#c7f5fcb1" ><span>Cost forecast এ sign off হয়েছে</li>
 </ul>
-<h2 id="real-world">বাস্তব দুনিয়া থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="বসতব-দনয-থক">বাস্তব দুনিয়া থেকে<a class="anchor" href="#বসতব-দনয-থক" title="Permanent link">#</a></h2>
 <ul>
 <li>Quality ধরে রাখতে Klarna 2025 সালে আবার human agent এর দিকে ভারসাম্য ফিরিয়েছে: প্রথম দিন থেকেই মানুষের কাছে যাওয়ার পথটা বানিয়ে রাখুন। দেখুন <a href="../../bn/real-world.html#5-klarna-big-numbers-then-a-rethink">Real world #5</a></li>
 <li>$1 এর Tahoe bot launch হওয়ার কয়েক দিনের মধ্যেই নকলকারীরা ঝাঁপিয়ে পড়েছিল: abuse হবে ধরে নিয়েই plan করুন। দেখুন <a href="../../bn/real-world.html#8-a-1-chevy-tahoe">#8</a></li>
 </ul>
-<h2 id="youre-done-when">কখন বুঝবেন শেষ হয়েছে<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="কখন-বঝবন-শষ-হযছ">কখন বুঝবেন শেষ হয়েছে<a class="anchor" href="#কখন-বঝবন-শষ-হযছ" title="Permanent link">#</a></h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/12-production-readiness.html#8" ><span>আপনার কোনো একটা project এ dashboard, alert, eval gate আর runbook আছে</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/12-production-readiness.html#9" ><span>নিজের বানানো একটা system ধরে আপনি উপরের checklist টা মুখে বুঝিয়ে বলতে পারেন</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/12-production-readiness.html#23231e73" ><span>আপনার কোনো একটা project এ dashboard, alert, eval gate আর runbook আছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/12-production-readiness.html#f55e0e02" ><span>নিজের বানানো একটা system ধরে আপনি উপরের checklist টা মুখে বুঝিয়ে বলতে পারেন</li>
 </ul>
-      <nav class="prev-next"><a class="pn prev" href="../../bn/guide/11-adoption-and-scale.html"><small>আগের</small><span>11 · Adoption ও scale</span></a><a class="pn next" href="../../bn/guide/15-engagement-playbook.html"><small>পরের</small><span>15 · Engagement playbook</span></a></nav>
+      <nav class="prev-next"><a class="pn prev" href="../../bn/guide/11-adoption-and-scale.html"><small>আগের</small><span>11 · Adoption ও scale</span></a><a class="pn next" href="../../bn/guide/16-regulated-industries.html"><small>পরের</small><span>16 · Regulated ইন্ডাস্ট্রি</span></a></nav>
       <footer class="doc-foot">
-        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/guide/12-production-readiness.md">GitHub এ এই পেজ এডিট করুন</a>
+        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/guide/12-production-readiness.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
         <span>MIT · FDE ফিল্ড গাইড</span>
       </footer>
     </article>
   </main>
-  <aside class="toc" id="toc">
+  <aside class="toc" id="toc" aria-label="এই পেজে">
     <div class="toc-title">এই পেজে</div>
     <div class="toc">
 <ul>
 <li><a href="#reliability">Reliability</a></li>
 <li><a href="#observability">Observability</a></li>
-<li><a href="#evaluation-in-production">Production এ evaluation</a></li>
-<li><a href="#cost-and-latency">Cost আর latency</a></li>
+<li><a href="#production-এ-evaluation">Production এ evaluation</a></li>
+<li><a href="#cost-আর-latency">Cost আর latency</a></li>
 <li><a href="#security">Security</a></li>
 <li><a href="#guardrails">Guardrails</a></li>
 <li><a href="#architecture-review-checklist">Architecture review checklist</a></li>
-<li><a href="#real-world">বাস্তব দুনিয়া থেকে</a></li>
-<li><a href="#youre-done-when">কখন বুঝবেন শেষ হয়েছে</a></li>
+<li><a href="#বসতব-দনয-থক">বাস্তব দুনিয়া থেকে</a></li>
+<li><a href="#কখন-বঝবন-শষ-হযছ">কখন বুঝবেন শেষ হয়েছে</a></li>
 </ul>
 </div>
 
   </aside>
 </div>
 
-<div class="search-modal" id="searchModal" hidden>
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
     <ul id="searchResults"></ul>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "গাইডে খুঁজুন", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…", "toc": "এই পেজে", "edit": "GitHub এ এই পেজ এডিট করুন", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "বাস্তব ঘটনা", "done": "চেকলিস্ট", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি"};</script>
-<script src="../../assets/app.js"></script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script src="../../assets/app.js" defer></script>
 </body>
 </html>
