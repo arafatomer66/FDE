@@ -85,8 +85,8 @@ Decision: **draft replies for WISMO and damaged item tickets, agent reviews and 
 | Handle time, damaged | 11.4 min | 7.9 min | −30% | −31% ✅ |
 | QA score | 86 | 88 | ≥ 86 | ✅ |
 | Reopen rate | 9% | 8% | ≤ 9% | ✅ |
-| Wrong info sent | — | 0 confirmed (1 caught by agent in review) | 0 | ✅ |
-| Adoption | — | 13 of 15 agents ≥ 60% | 80% | ✅ (87%) |
+| Wrong info sent | n/a | 0 confirmed (1 caught by agent in review) | 0 | ✅ |
+| Adoption | n/a | 13 of 15 agents ≥ 60% | 80% | ✅ (87%) |
 
 **ROI (from module 15).** About 20,800 in scope tickets a month across all 60 agents (52% of 40,000). Average saving about 3.5 minutes per ticket → roughly 1,200 hours a month. At $28 loaded cost, about $34,000 a month in capacity, against about $400 a month in model cost. Enough capacity to cover most of the peak season temp hiring.
 
