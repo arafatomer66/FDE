@@ -1,0 +1,68 @@
+# 12. Production readiness
+
+When the pilot works and the customer wants to scale, the bar goes up. This module covers what "production" means for an LLM system.
+
+## Reliability
+
+- Retries with backoff and jitter for API errors and rate limits
+- Timeouts on every external call
+- Fallbacks: a second model or region, or a graceful "a human will handle this"
+- Idempotent jobs so retries don't double act
+- Queue long work instead of holding HTTP requests open
+- Capacity plan against rate limits, with headroom for peaks
+
+## Observability
+
+Log for every request:
+
+- Request id, user, timestamp
+- Model, prompt version, input and output tokens, latency
+- Tool calls and results
+- Final output, and any user feedback (thumbs, edits)
+- Errors
+
+Dashboards: volume, latency (p50/p95/p99), error rate, cost per day and per task, quality score from sampled evals, user feedback rate.
+
+Alerts: error spikes, latency spikes, cost spikes, eval score drops.
+
+Be careful with PII in logs. Redact or restrict access.
+
+## Evaluation in production
+
+- Offline eval gate on every change (module 09)
+- Online sampling: review or model judge a sample of live outputs daily
+- Feedback loop: bad outputs flagged by users go into the eval set
+
+## Cost and latency
+
+- Right size the model per task, route if needed
+- Prompt caching on stable prefixes
+- Batch API for non urgent jobs
+- Trim prompts and retrieved context
+- Stream for user facing responses
+- Report cost per task, and forecast at full rollout volume
+
+## Security
+
+- Least privilege on every tool and data source
+- Per user authorization, not shared super accounts
+- Prompt injection defence: separate instructions from data, limit tool power, human approval for high impact actions, monitor for weird behaviour
+- Secrets in a manager, rotated
+- Data handling per customer policy: residency, retention, PII
+- Abuse handling and rate limiting per user
+- Pen test / red team before wide launch
+
+## Architecture review checklist
+
+- [ ] Data flow diagram up to date
+- [ ] Failure modes listed with handling for each
+- [ ] SLOs agreed (availability, latency)
+- [ ] On call / support owner named on the customer side
+- [ ] Runbook for top 5 incidents
+- [ ] Rollback plan for prompt and model changes
+- [ ] Cost forecast signed off
+
+## You're done when
+
+- [ ] One of your projects has dashboards, alerts, an eval gate, and a runbook
+- [ ] You can talk through the checklist above for a system you built

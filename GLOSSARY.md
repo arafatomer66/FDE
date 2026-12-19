@@ -1,0 +1,27 @@
+# Glossary
+
+- **Agent:** a model running in a loop, calling tools until a task is done
+- **Baseline:** how the work performs today, measured before the pilot
+- **Champion:** the person on the customer side who drives the pilot day to day
+- **Context window:** how much text the model can consider at once
+- **Eval / eval set:** a set of real examples with expected outcomes used to measure quality
+- **Extended thinking:** letting the model reason before it answers
+- **FDE:** Forward Deployed Engineer
+- **First wave:** the first group of real users in a pilot
+- **Grounding:** making the model answer from provided sources
+- **Guardrail metric:** a number that must not get worse while you improve the primary metric
+- **Hallucination:** confident output that isn't true or supported
+- **Hook:** a script that runs before or after an agent's tool call to check or block it
+- **Human in the loop:** a person reviews or approves AI output at a defined step
+- **MCP:** Model Context Protocol, an open standard for connecting models to tools and data
+- **Model as judge:** using a model to grade another model's output
+- **Permission mode:** a coding agent setting for what it may do without asking
+- **Pilot:** a time boxed, measured trial of a use case with real users
+- **Prompt caching:** reusing a processed prompt prefix to save cost and latency
+- **Prompt injection:** instructions hidden in data that try to steer the model
+- **RAG:** retrieval augmented generation, fetching relevant docs and putting them in context
+- **Skill:** a packaged folder of instructions, scripts and resources a model loads when relevant
+- **Slice one:** the smallest part of a use case shipped first to prove value
+- **Sponsor:** the exec who owns the business goal
+- **Structured output:** model output in a fixed schema (usually JSON)
+- **Tool use:** the model requesting your code run a defined function
