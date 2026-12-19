@@ -52,6 +52,21 @@ Be careful with PII in logs. Redact or restrict access.
 - Abuse handling and rate limiting per user
 - Pen test / red team before wide launch
 
+## Guardrails
+
+Guardrails are the checks around the model that keep outputs safe and on policy. Layer them:
+
+| Layer | Examples |
+|-------|----------|
+| **Input** | Size limits, PII redaction, block known injection patterns, check the user is allowed to ask this |
+| **Context** | Only retrieve what this user may see, label external content as data, not instructions |
+| **Tools** | Narrow tools, read only by default, approval gates on writes, rate limits, budgets |
+| **Output** | Schema validation, required citations, policy checks in code (prices, promises, medical or legal advice), refusal handling |
+| **Human** | Review queues for low confidence or high impact outputs |
+| **Monitoring** | Sample live outputs daily, alert on spikes in refusals, escalations or user flags |
+
+Test guardrails like features: add red team cases (injection attempts, off topic asks, abusive users) to the eval set.
+
 ## Architecture review checklist
 
 - [ ] Data flow diagram up to date

@@ -13,6 +13,11 @@ Rate yourself 0 to 3 on each row. Redo it every month. Anything at 0 or 1 tells 
 | SQL on messy real data | | | | | 02 |
 | OAuth / SSO integration | | | | | 02, 07 |
 | Observability: logs, metrics, dashboards | | | | | 12 |
+| Write a spec with acceptance criteria | | | | | 18 |
+| Design an architecture + data flow, estimate with ranges | | | | | 18 |
+| Ship API + DB + tests + Docker to staging | | | | | 19 |
+| Semantic / hybrid search with pgvector | | | | | 19 |
+| Build a workflow with LLM, rules and human approval | | | | | 20 |
 
 ## AI building
 
@@ -45,5 +50,5 @@ Rate yourself 0 to 3 on each row. Redo it every month. Anything at 0 or 1 tells 
 
 ## Score
 
-- **Engineering + AI building ≥ 30 of 45** and **Delivery ≥ 18 of 27** → you're ready to apply
+- **Engineering + AI building ≥ 40 of 60** and **Delivery ≥ 18 of 27** → you're ready to apply
 - Anything at 0 → do that module's practice before your next interview

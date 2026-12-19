@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solution spec: [Feature / slice] · FDE Field Guide</title>
+<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav><div class="nav-section"><div class="nav-title">Start</div>
+<a class="nav-link" href="../guide/17-completing-a-project.html">Completing a project</a>
+<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
+<a class="nav-link" href="../prerequisites.html">Starting from zero</a>
+</div>
+<div class="nav-section"><div class="nav-title">Role</div>
+<a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
+<a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+</div>
+<div class="nav-section"><div class="nav-title">Build</div>
+<a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
+<a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
+<a class="nav-link" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
+<a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
+<a class="nav-link" href="../guide/06-coding-agents-in-customer-repos.html">06 · Coding agents</a>
+<a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
+<a class="nav-link" href="../guide/08-packaging-reuse.html">08 · Packaging</a>
+<a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../guide/18-requirements-and-solution-architecture.html">18 · Requirements and architecture</a>
+<a class="nav-link" href="../guide/19-full-stack-delivery.html">19 · Full stack delivery</a>
+<a class="nav-link" href="../guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">Deliver</div>
+<a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
+<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+</div>
+<div class="nav-section"><div class="nav-title">Career</div>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../interview.html">Interview kit</a>
+</div>
+<div class="nav-section"><div class="nav-title">Practice</div>
+<a class="nav-link" href="../labs/index.html">Labs</a>
+<a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../projects/index.html">Portfolio projects</a>
+<a class="nav-link" href="../real-world.html">Real world lessons</a>
+</div>
+<div class="nav-section"><div class="nav-title">Templates</div>
+<a class="nav-link" href="../templates/index.html">All templates</a>
+<a class="nav-link" href="../templates/pilot-plan.html">Pilot plan</a>
+<a class="nav-link" href="../templates/discovery-questions.html">Discovery questions</a>
+<a class="nav-link" href="../templates/use-case-scorecard.html">Use case scorecard</a>
+<a class="nav-link" href="../templates/baseline-capture.html">Baseline capture</a>
+<a class="nav-link" href="../templates/risk-register.html">Risk register</a>
+<a class="nav-link" href="../templates/weekly-status.html">Weekly update</a>
+<a class="nav-link active" href="../templates/solution-spec.html">Solution spec</a>
+<a class="nav-link" href="../templates/handoff.html">Handoff</a>
+</div>
+<div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="../resources.html">Resources</a>
+<a class="nav-link" href="../glossary.html">Glossary</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article">
+      <div class="eyebrow">Templates</div>
+      <h1 id="solution-spec-feature-slice">Solution spec: [Feature / slice]<a class="anchor" href="#solution-spec-feature-slice" title="Permanent link">#</a></h1>
+<p><strong>Version:</strong>  <strong>Author:</strong>  <strong>Reviewed by (customer):</strong>  <strong>Reviewed by (their engineers):</strong></p>
+<h2 id="1-problem-and-goal">1. Problem and goal<a class="anchor" href="#1-problem-and-goal" title="Permanent link">#</a></h2>
+<p>One paragraph. Link the pilot plan.</p>
+<h2 id="2-users-and-stories">2. Users and stories<a class="anchor" href="#2-users-and-stories" title="Permanent link">#</a></h2>
+<ul>
+<li>As a [user], I want [capability], so that [outcome]</li>
+</ul>
+<h2 id="3-requirements">3. Requirements<a class="anchor" href="#3-requirements" title="Permanent link">#</a></h2>
+<h2 id="functional"><strong>Functional</strong><a class="anchor" href="#functional" title="Permanent link">#</a></h2>
+<h2 id="non-functional-speed-volume-availability"><strong>Non functional</strong> (speed, volume, availability)<a class="anchor" href="#non-functional-speed-volume-availability" title="Permanent link">#</a></h2>
+<h2 id="constraints-where-it-runs-data-residency-approved-services"><strong>Constraints</strong> (where it runs, data residency, approved services)<a class="anchor" href="#constraints-where-it-runs-data-residency-approved-services" title="Permanent link">#</a></h2>
+<h2 id="4-acceptance-criteria">4. Acceptance criteria<a class="anchor" href="#4-acceptance-criteria" title="Permanent link">#</a></h2>
+<p>Each one becomes a test or an eval case.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Given</th>
+<th>When</th>
+<th>Then</th>
+<th>Test / eval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-architecture">5. Architecture<a class="anchor" href="#5-architecture" title="Permanent link">#</a></h2>
+<ul>
+<li>Diagram link</li>
+<li>Components and where each runs</li>
+<li>Where business rules live (code, not prompt)</li>
+<li>Human in the loop: where and how</li>
+</ul>
+<h2 id="6-data-flow">6. Data flow<a class="anchor" href="#6-data-flow" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>From</th>
+<th>To</th>
+<th>Stored?</th>
+<th>Retention</th>
+<th>Contains PII?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-interfaces">7. Interfaces<a class="anchor" href="#7-interfaces" title="Permanent link">#</a></h2>
+<p>API contracts, tool definitions, events. Link OpenAPI or schema files.</p>
+<h2 id="8-failure-modes">8. Failure modes<a class="anchor" href="#8-failure-modes" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Detection</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model unavailable</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Tool / system down</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Low confidence / no sources</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Bad or missing input data</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-security-and-access">9. Security and access<a class="anchor" href="#9-security-and-access" title="Permanent link">#</a></h2>
+<p>Auth, permissions, secrets, logging, prompt injection defences.</p>
+<h2 id="10-estimate">10. Estimate<a class="anchor" href="#10-estimate" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Best</th>
+<th>Likely</th>
+<th>Worst</th>
+<th>Assumes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="11-out-of-scope">11. Out of scope<a class="anchor" href="#11-out-of-scope" title="Permanent link">#</a></h2>
+<p>-</p>
+<h2 id="12-open-questions">12. Open questions<a class="anchor" href="#12-open-questions" title="Permanent link">#</a></h2>
+<p>-</p>
+      
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/templates/solution-spec.md">Edit this page on GitHub</a>
+        <span>MIT · FDE Field Guide</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc">
+    <div class="toc-title">On this page</div>
+    <div class="toc">
+<ul>
+<li><a href="#1-problem-and-goal">1. Problem and goal</a></li>
+<li><a href="#2-users-and-stories">2. Users and stories</a></li>
+<li><a href="#3-requirements">3. Requirements</a></li>
+<li><a href="#functional">Functional</a></li>
+<li><a href="#non-functional-speed-volume-availability">Non functional (speed, volume, availability)</a></li>
+<li><a href="#constraints-where-it-runs-data-residency-approved-services">Constraints (where it runs, data residency, approved services)</a></li>
+<li><a href="#4-acceptance-criteria">4. Acceptance criteria</a></li>
+<li><a href="#5-architecture">5. Architecture</a></li>
+<li><a href="#6-data-flow">6. Data flow</a></li>
+<li><a href="#7-interfaces">7. Interfaces</a></li>
+<li><a href="#8-failure-modes">8. Failure modes</a></li>
+<li><a href="#9-security-and-access">9. Security and access</a></li>
+<li><a href="#10-estimate">10. Estimate</a></li>
+<li><a href="#11-out-of-scope">11. Out of scope</a></li>
+<li><a href="#12-open-questions">12. Open questions</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>↵</kbd> to open · <kbd>esc</kbd> to close</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

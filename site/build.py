@@ -29,6 +29,7 @@ NAV = [
         ("guide/17-completing-a-project.md", "Completing a project"),
         ("ROADMAP.md", "12 week roadmap"),
         ("SKILLS-MATRIX.md", "Skills matrix"),
+        ("PREREQUISITES.md", "Starting from zero"),
     ]),
     ("Role", [
         ("guide/00-what-is-an-fde.md", "00 · What an FDE is"),
@@ -43,6 +44,9 @@ NAV = [
         ("guide/07-connecting-customer-systems.md", "07 · Customer systems"),
         ("guide/08-packaging-reuse.md", "08 · Packaging"),
         ("guide/09-evaluation.md", "09 · Evaluation"),
+        ("guide/18-requirements-and-solution-architecture.md", "18 · Requirements and architecture"),
+        ("guide/19-full-stack-delivery.md", "19 · Full stack delivery"),
+        ("guide/20-workflow-automation.md", "20 · Workflow automation"),
     ]),
     ("Deliver", [
         ("guide/10-delivery-methodology.md", "10 · Delivery methodology"),
@@ -55,6 +59,7 @@ NAV = [
     ("Career", [
         ("guide/13-customer-skills.md", "13 · Customer skills"),
         ("guide/14-getting-the-job.md", "14 · Getting the job"),
+        ("guide/21-gtm-engineering.md", "21 · GTM engineering"),
         ("INTERVIEW.md", "Interview kit"),
     ]),
     ("Practice", [
@@ -71,6 +76,7 @@ NAV = [
         ("templates/baseline-capture.md", "Baseline capture"),
         ("templates/risk-register.md", "Risk register"),
         ("templates/weekly-status.md", "Weekly update"),
+        ("templates/solution-spec.md", "Solution spec"),
         ("templates/handoff.md", "Handoff"),
     ]),
     ("Reference", [
@@ -85,10 +91,12 @@ ORDER = [
     "guide/02-engineering-foundations.md", "guide/03-ai-capabilities-and-limits.md",
     "guide/04-building-with-llm-apis.md", "guide/05-platform-decisions.md",
     "guide/06-coding-agents-in-customer-repos.md", "guide/07-connecting-customer-systems.md",
+    "guide/18-requirements-and-solution-architecture.md", "guide/19-full-stack-delivery.md",
+    "guide/20-workflow-automation.md",
     "guide/08-packaging-reuse.md", "guide/09-evaluation.md", "guide/10-delivery-methodology.md",
     "guide/11-adoption-and-scale.md", "guide/12-production-readiness.md",
     "guide/15-engagement-playbook.md", "guide/16-regulated-industries.md",
-    "guide/13-customer-skills.md", "guide/14-getting-the-job.md",
+    "guide/13-customer-skills.md", "guide/21-gtm-engineering.md", "guide/14-getting-the-job.md",
 ]
 
 

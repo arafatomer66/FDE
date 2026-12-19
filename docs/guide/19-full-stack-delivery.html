@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19. Full stack delivery: from code to production · FDE Field Guide</title>
+<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav><div class="nav-section"><div class="nav-title">Start</div>
+<a class="nav-link" href="../guide/17-completing-a-project.html">Completing a project</a>
+<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
+<a class="nav-link" href="../prerequisites.html">Starting from zero</a>
+</div>
+<div class="nav-section"><div class="nav-title">Role</div>
+<a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
+<a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+</div>
+<div class="nav-section"><div class="nav-title">Build</div>
+<a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
+<a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
+<a class="nav-link" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
+<a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
+<a class="nav-link" href="../guide/06-coding-agents-in-customer-repos.html">06 · Coding agents</a>
+<a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
+<a class="nav-link" href="../guide/08-packaging-reuse.html">08 · Packaging</a>
+<a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../guide/18-requirements-and-solution-architecture.html">18 · Requirements and architecture</a>
+<a class="nav-link active" href="../guide/19-full-stack-delivery.html">19 · Full stack delivery</a>
+<a class="nav-link" href="../guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">Deliver</div>
+<a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
+<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+</div>
+<div class="nav-section"><div class="nav-title">Career</div>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../interview.html">Interview kit</a>
+</div>
+<div class="nav-section"><div class="nav-title">Practice</div>
+<a class="nav-link" href="../labs/index.html">Labs</a>
+<a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../projects/index.html">Portfolio projects</a>
+<a class="nav-link" href="../real-world.html">Real world lessons</a>
+</div>
+<div class="nav-section"><div class="nav-title">Templates</div>
+<a class="nav-link" href="../templates/index.html">All templates</a>
+<a class="nav-link" href="../templates/pilot-plan.html">Pilot plan</a>
+<a class="nav-link" href="../templates/discovery-questions.html">Discovery questions</a>
+<a class="nav-link" href="../templates/use-case-scorecard.html">Use case scorecard</a>
+<a class="nav-link" href="../templates/baseline-capture.html">Baseline capture</a>
+<a class="nav-link" href="../templates/risk-register.html">Risk register</a>
+<a class="nav-link" href="../templates/weekly-status.html">Weekly update</a>
+<a class="nav-link" href="../templates/solution-spec.html">Solution spec</a>
+<a class="nav-link" href="../templates/handoff.html">Handoff</a>
+</div>
+<div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="../resources.html">Resources</a>
+<a class="nav-link" href="../glossary.html">Glossary</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article">
+      <div class="eyebrow">Build</div>
+      <h1 id="19-full-stack-delivery-from-code-to-production">19. Full stack delivery: from code to production<a class="anchor" href="#19-full-stack-delivery-from-code-to-production" title="Permanent link">#</a></h1>
+<p>Pilots die in the last mile: the prototype works on your laptop, then never makes it into the customer's environment. This module is the practical stack and process to ship something real: API, database, frontend, tests, code review, CI/CD, deployment.</p>
+<p>You don't need to master one framework. You need one reliable path you can repeat, and the ability to read whatever the customer already uses.</p>
+<h2 id="a-reference-stack-that-works-for-most-pilots">A reference stack that works for most pilots<a class="anchor" href="#a-reference-stack-that-works-for-most-pilots" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Default pick</th>
+<th>Why</th>
+<th>Common alternatives you'll meet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API / orchestration</td>
+<td><strong>Python + FastAPI</strong></td>
+<td>Fast to write, typed with Pydantic, every AI SDK is first class in Python</td>
+<td>Node/Express, NestJS, Django, Spring, .NET</td>
+</tr>
+<tr>
+<td>Database</td>
+<td><strong>PostgreSQL</strong> (+ pgvector)</td>
+<td>Relational + JSON + vector search in one place</td>
+<td>MySQL, SQL Server, Snowflake, Mongo</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td><strong>Next.js (React, TypeScript)</strong></td>
+<td>Full stack React, easy deploy</td>
+<td>Plain React, Vue, Angular, or none (embed in their tool)</td>
+</tr>
+<tr>
+<td>Background jobs</td>
+<td>A queue + worker</td>
+<td>LLM calls are slow, don't block requests</td>
+<td>Celery, RQ, SQS, Cloud Tasks</td>
+</tr>
+<tr>
+<td>Packaging</td>
+<td><strong>Docker</strong></td>
+<td>Runs the same in their cloud</td>
+<td>Buildpacks, serverless</td>
+</tr>
+<tr>
+<td>CI/CD</td>
+<td>Their pipeline</td>
+<td>Use what their team runs</td>
+<td>GitHub Actions, GitLab CI, Jenkins, Azure DevOps</td>
+</tr>
+</tbody>
+</table></div>
+<p>Often the best frontend is no frontend: a Slack bot, a Zendesk sidebar, a CRM button. Put it where users already work.</p>
+<h2 id="api-engineering">API engineering<a class="anchor" href="#api-engineering" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Design the contract first.</strong> Write the request and response shapes (OpenAPI) before the code. Share them with the customer's engineers</li>
+<li><strong>Validate everything</strong> that comes in (Pydantic / Zod). Never trust model output either: validate it like user input</li>
+<li><strong>Idempotency keys</strong> on anything that writes, so retries don't duplicate</li>
+<li><strong>Timeouts and retries</strong> on every outbound call</li>
+<li><strong>Pagination and limits</strong> on every list endpoint</li>
+<li><strong>Versioning</strong> (<code>/v1/</code>) so you can change things without breaking callers</li>
+<li><strong>Errors</strong> that say what went wrong and what to do</li>
+</ul>
+<p>A minimal FastAPI endpoint wrapping a model call:</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span><span class="p">,</span> <span class="n">HTTPException</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">anthropic</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">anthropic</span><span class="o">.</span><span class="n">Anthropic</span><span class="p">()</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">DraftRequest</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">ticket_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">text</span><span class="p">:</span> <span class="nb">str</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">DraftResponse</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">ticket_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">draft</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">model</span><span class="p">:</span> <span class="nb">str</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"/v1/drafts"</span><span class="p">,</span> <span class="n">response_model</span><span class="o">=</span><span class="n">DraftResponse</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_draft</span><span class="p">(</span><span class="n">req</span><span class="p">:</span> <span class="n">DraftRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DraftResponse</span><span class="p">:</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+        <span class="n">model</span><span class="o">=</span><span class="s2">"claude-opus-5-5"</span><span class="p">,</span>
+        <span class="n">max_tokens</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span>
+        <span class="n">system</span><span class="o">=</span><span class="s2">"Draft a short, friendly support reply. If unsure, say a human will follow up."</span><span class="p">,</span>
+        <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">req</span><span class="o">.</span><span class="n">text</span><span class="p">}],</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">stop_reason</span> <span class="o">==</span> <span class="s2">"refusal"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="mi">422</span><span class="p">,</span> <span class="s2">"Model declined this ticket, route to a human"</span><span class="p">)</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">text</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">content</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"text"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">DraftResponse</span><span class="p">(</span><span class="n">ticket_id</span><span class="o">=</span><span class="n">req</span><span class="o">.</span><span class="n">ticket_id</span><span class="p">,</span> <span class="n">draft</span><span class="o">=</span><span class="n">text</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+</code></pre></div>
+
+<h2 id="database-engineering">Database engineering<a class="anchor" href="#database-engineering" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Model the domain first:</strong> tables for the real things (tickets, orders, drafts, feedback), not one big JSON blob</li>
+<li><strong>Store every AI interaction:</strong> input reference, prompt version, model, output, tokens, latency, user feedback. This is your eval goldmine and audit trail</li>
+<li><strong>Migrations</strong> in code (Alembic, Prisma, Flyway), never by hand in production</li>
+<li><strong>Indexes</strong> on what you filter by; check query plans on real volumes</li>
+<li><strong>Least privilege:</strong> the app's DB user can only do what the app needs. Read replicas for AI reads</li>
+<li><strong>Never let a model write raw SQL</strong> against production</li>
+</ul>
+<h3 id="semantic-search-with-pgvector">Semantic search with pgvector<a class="anchor" href="#semantic-search-with-pgvector" title="Permanent link">#</a></h3>
+<p>Semantic search finds text by meaning, not exact words. You turn text into vectors (embeddings) and search by similarity.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">vector</span><span class="p">;</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">doc_chunks</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">id</span><span class="w">          </span><span class="n">bigserial</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">  </span><span class="n">doc_id</span><span class="w">      </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="n">title</span><span class="w">       </span><span class="nb">text</span><span class="p">,</span>
+<span class="w">  </span><span class="n">body</span><span class="w">        </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="n">embedding</span><span class="w">   </span><span class="n">vector</span><span class="p">(</span><span class="mi">1024</span><span class="p">),</span><span class="w">          </span><span class="c1">-- size depends on your embedding model</span>
+<span class="w">  </span><span class="n">updated_at</span><span class="w">  </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">now</span><span class="p">()</span>
+<span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">doc_chunks</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">hnsw</span><span class="w"> </span><span class="p">(</span><span class="n">embedding</span><span class="w"> </span><span class="n">vector_cosine_ops</span><span class="p">);</span>
+
+<span class="c1">-- nearest chunks to a query embedding</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">doc_id</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">body</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">doc_chunks</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">embedding</span><span class="w"> </span><span class="o">&lt;=&gt;</span><span class="w"> </span><span class="err">$</span><span class="mi">1</span>
+<span class="k">LIMIT</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Practical rules:</p>
+<ul>
+<li>Use a dedicated embeddings model (Claude doesn't make embeddings; Anthropic's docs point to providers such as Voyage AI, and every cloud has one)</li>
+<li><strong>Hybrid search</strong> (vector + keyword, e.g. Postgres full text) usually beats either alone, especially for product codes, names, IDs</li>
+<li>Chunk by meaning (sections, headings), keep the title with each chunk</li>
+<li>Re-embed when documents change; store <code>updated_at</code> and the embedding model name</li>
+<li>Measure retrieval hit rate on 50 real questions before tuning anything else</li>
+</ul>
+<h2 id="software-quality-engineering">Software quality engineering<a class="anchor" href="#software-quality-engineering" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Unit tests</strong> for deterministic code: parsing, rules, tools</li>
+<li><strong>Integration tests</strong> for each tool against a test DB or sandbox</li>
+<li><strong>Evals</strong> for anything the model does (module 09). Evals are the tests for the fuzzy parts</li>
+<li><strong>Contract tests</strong> for APIs other teams call</li>
+<li><strong>Run the suite before every merge.</strong> Locally if there's no CI; in their pipeline if there is</li>
+<li><strong>Test the failure paths:</strong> model timeout, tool error, empty retrieval, refusal</li>
+</ul>
+<h2 id="code-review-and-recovery">Code review and recovery<a class="anchor" href="#code-review-and-recovery" title="Permanent link">#</a></h2>
+<p>When AI writes a lot of the code, review becomes the core engineering skill.</p>
+<p>Reviewing (yours or the agent's):</p>
+<ul>
+<li>Does it match the spec and acceptance criteria?</li>
+<li>Are there tests, and do they test the right thing?</li>
+<li>Secrets, injection, permissions, PII in logs?</li>
+<li>Error handling and timeouts on external calls?</li>
+<li>Would their engineers understand and maintain it?</li>
+</ul>
+<p>Recovery when something breaks in production:</p>
+<ol>
+<li><strong>Stop the bleeding:</strong> roll back, or turn the feature off (feature flags are your friend)</li>
+<li><strong>Tell people:</strong> the champion and sponsor, early, with what you know</li>
+<li><strong>Find the cause</strong> from logs and traces, not guesses</li>
+<li><strong>Fix + add a test or eval case</strong> so it can't silently return</li>
+<li><strong>Write a short post incident note:</strong> what happened, impact, cause, fix, prevention</li>
+</ol>
+<h2 id="cicd-basics">CI/CD basics<a class="anchor" href="#cicd-basics" title="Permanent link">#</a></h2>
+<p>A minimal pipeline:</p>
+<div class="codehilite"><pre><span></span><code>push → lint + type check → unit tests → evals (on a small fast set) → build image → deploy to staging → smoke test → manual approve → deploy to production
+</code></pre></div>
+
+<ul>
+<li>Use the customer's pipeline when they have one</li>
+<li>Keep the full eval run out of every push if it's slow or costly; run a small set on every change and the full set before release</li>
+<li>Prompts and model choice are deployable config: version them and roll them out like code</li>
+<li>Keep secrets in the platform's secret store, never in the repo</li>
+</ul>
+<h2 id="production-deployment">Production deployment<a class="anchor" href="#production-deployment" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Containerise</strong> the service with Docker; one image runs everywhere</li>
+<li><strong>Environments:</strong> dev, staging, production. Separate data and credentials. (See the Replit case below)</li>
+<li><strong>Config by environment variables</strong>, not code changes</li>
+<li><strong>Health checks</strong> and readiness checks</li>
+<li><strong>Feature flags</strong> to turn the AI path on per team, per user, or off entirely</li>
+<li><strong>Gradual rollout:</strong> one team, then more. Watch the dashboards between steps</li>
+<li><strong>Rollback plan</strong> written before you deploy</li>
+</ul>
+<p>A small Dockerfile for the FastAPI service:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim</span>
+<span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+<span class="k">COPY</span><span class="w"> </span>requirements.txt<span class="w"> </span>.
+<span class="k">RUN</span><span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--no-cache-dir<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+<span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>.
+<span class="k">EXPOSE</span><span class="w"> </span><span class="s">8000</span>
+<span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"uvicorn"</span><span class="p">,</span><span class="w"> </span><span class="s2">"main:app"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--host"</span><span class="p">,</span><span class="w"> </span><span class="s2">"0.0.0.0"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--port"</span><span class="p">,</span><span class="w"> </span><span class="s2">"8000"</span><span class="p">]</span>
+</code></pre></div>
+
+<h2 id="framework-agnostic-thinking">Framework agnostic thinking<a class="anchor" href="#framework-agnostic-thinking" title="Permanent link">#</a></h2>
+<p>Customers run everything: Java monoliths, .NET, Rails, PHP, old Angular. The skills that transfer:</p>
+<ul>
+<li>Read the code and tests before writing anything</li>
+<li>Find the seams: where can your service plug in with the smallest change?</li>
+<li>Prefer a separate small service plus an integration over rewriting their app</li>
+<li>Match their conventions, even if you'd choose differently</li>
+</ul>
+<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<ul>
+<li>The Replit incident shows why development and production must be separated, with real permissions and backups. See <a href="../real-world.html#9-a-coding-agent-deletes-production">Real world #9</a></li>
+<li>Morgan Stanley tuned retrieval as their document library grew. Plan for re-indexing and retrieval evals from day one. See <a href="../real-world.html#4-morgan-stanley-builds-evals-before-shipping">#4</a></li>
+</ul>
+<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="guide/19-full-stack-delivery.html#1" ><span>You've shipped a FastAPI (or similar) service with Postgres, tests, a Dockerfile and a deployed staging environment</li>
+<li class="task"><label><input type="checkbox" data-key="guide/19-full-stack-delivery.html#2" ><span>You've built hybrid search with pgvector and measured hit rate on 50 questions</li>
+<li class="task"><label><input type="checkbox" data-key="guide/19-full-stack-delivery.html#3" ><span>You've written a post incident note for a real (or simulated) failure</li>
+</ul>
+      <nav class="prev-next"><a class="pn prev" href="../guide/18-requirements-and-solution-architecture.html"><small>Previous</small><span>18 · Requirements and architecture</span></a><a class="pn next" href="../guide/20-workflow-automation.html"><small>Next</small><span>20 · Workflow automation</span></a></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/guide/19-full-stack-delivery.md">Edit this page on GitHub</a>
+        <span>MIT · FDE Field Guide</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc">
+    <div class="toc-title">On this page</div>
+    <div class="toc">
+<ul>
+<li><a href="#a-reference-stack-that-works-for-most-pilots">A reference stack that works for most pilots</a></li>
+<li><a href="#api-engineering">API engineering</a></li>
+<li><a href="#database-engineering">Database engineering</a><ul>
+<li><a href="#semantic-search-with-pgvector">Semantic search with pgvector</a></li>
+</ul>
+</li>
+<li><a href="#software-quality-engineering">Software quality engineering</a></li>
+<li><a href="#code-review-and-recovery">Code review and recovery</a></li>
+<li><a href="#cicd-basics">CI/CD basics</a></li>
+<li><a href="#production-deployment">Production deployment</a></li>
+<li><a href="#framework-agnostic-thinking">Framework agnostic thinking</a></li>
+<li><a href="#real-world">Real world</a></li>
+<li><a href="#youre-done-when">You're done when</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>↵</kbd> to open · <kbd>esc</kbd> to close</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

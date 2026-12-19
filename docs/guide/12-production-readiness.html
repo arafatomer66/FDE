@@ -33,6 +33,7 @@
 <a class="nav-link" href="../guide/17-completing-a-project.html">Completing a project</a>
 <a class="nav-link" href="../roadmap.html">12 week roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
+<a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
 <div class="nav-section"><div class="nav-title">Role</div>
 <a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
@@ -47,6 +48,9 @@
 <a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
 <a class="nav-link" href="../guide/08-packaging-reuse.html">08 · Packaging</a>
 <a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../guide/18-requirements-and-solution-architecture.html">18 · Requirements and architecture</a>
+<a class="nav-link" href="../guide/19-full-stack-delivery.html">19 · Full stack delivery</a>
+<a class="nav-link" href="../guide/20-workflow-automation.html">20 · Workflow automation</a>
 </div>
 <div class="nav-section"><div class="nav-title">Deliver</div>
 <a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
@@ -59,6 +63,7 @@
 <div class="nav-section"><div class="nav-title">Career</div>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
 <a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
 <a class="nav-link" href="../interview.html">Interview kit</a>
 </div>
 <div class="nav-section"><div class="nav-title">Practice</div>
@@ -75,6 +80,7 @@
 <a class="nav-link" href="../templates/baseline-capture.html">Baseline capture</a>
 <a class="nav-link" href="../templates/risk-register.html">Risk register</a>
 <a class="nav-link" href="../templates/weekly-status.html">Weekly update</a>
+<a class="nav-link" href="../templates/solution-spec.html">Solution spec</a>
 <a class="nav-link" href="../templates/handoff.html">Handoff</a>
 </div>
 <div class="nav-section"><div class="nav-title">Reference</div>
@@ -133,6 +139,43 @@
 <li>Abuse handling and rate limiting per user</li>
 <li>Pen test / red team before wide launch</li>
 </ul>
+<h2 id="guardrails">Guardrails<a class="anchor" href="#guardrails" title="Permanent link">#</a></h2>
+<p>Guardrails are the checks around the model that keep outputs safe and on policy. Layer them:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Input</strong></td>
+<td>Size limits, PII redaction, block known injection patterns, check the user is allowed to ask this</td>
+</tr>
+<tr>
+<td><strong>Context</strong></td>
+<td>Only retrieve what this user may see, label external content as data, not instructions</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>Narrow tools, read only by default, approval gates on writes, rate limits, budgets</td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td>Schema validation, required citations, policy checks in code (prices, promises, medical or legal advice), refusal handling</td>
+</tr>
+<tr>
+<td><strong>Human</strong></td>
+<td>Review queues for low confidence or high impact outputs</td>
+</tr>
+<tr>
+<td><strong>Monitoring</strong></td>
+<td>Sample live outputs daily, alert on spikes in refusals, escalations or user flags</td>
+</tr>
+</tbody>
+</table></div>
+<p>Test guardrails like features: add red team cases (injection attempts, off topic asks, abusive users) to the eval set.</p>
 <h2 id="architecture-review-checklist">Architecture review checklist<a class="anchor" href="#architecture-review-checklist" title="Permanent link">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/12-production-readiness.html#1" ><span>Data flow diagram up to date</li>
@@ -169,6 +212,7 @@
 <li><a href="#evaluation-in-production">Evaluation in production</a></li>
 <li><a href="#cost-and-latency">Cost and latency</a></li>
 <li><a href="#security">Security</a></li>
+<li><a href="#guardrails">Guardrails</a></li>
 <li><a href="#architecture-review-checklist">Architecture review checklist</a></li>
 <li><a href="#real-world">Real world</a></li>
 <li><a href="#youre-done-when">You're done when</a></li>

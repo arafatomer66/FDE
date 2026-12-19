@@ -13,9 +13,9 @@ Pick the right problem. Prove it with numbers. Leave something the customer can 
 [![Start the roadmap](https://img.shields.io/badge/start-12%20week%20roadmap-F5B971?style=for-the-badge)](ROADMAP.md)
 [![Run the labs](https://img.shields.io/badge/run-the%20labs-2B3140?style=for-the-badge)](labs/)
 
-![modules](https://img.shields.io/badge/modules-18-1f2430?style=flat-square)
+![modules](https://img.shields.io/badge/modules-22-1f2430?style=flat-square)
 ![labs](https://img.shields.io/badge/runnable%20labs-6-1f2430?style=flat-square)
-![templates](https://img.shields.io/badge/templates-7-1f2430?style=flat-square)
+![templates](https://img.shields.io/badge/templates-8-1f2430?style=flat-square)
 ![cases](https://img.shields.io/badge/real%20cases-10-1f2430?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-1f2430?style=flat-square)
 
@@ -39,8 +39,8 @@ It's vendor neutral where it can be. Code samples use the Claude API because tha
 <tr>
 <td width="33%" valign="top">
 
-### 📘 18 modules
-From what the role is, through building with LLM APIs, evals, MCP and coding agents, to delivery, adoption, compliance and getting hired.
+### 📘 22 modules
+From what the role is, through requirements, architecture, LLM APIs, evals, MCP, coding agents and full stack delivery, to adoption, compliance, GTM and getting hired.
 
 [Browse the guide →](#the-guide)
 
@@ -55,8 +55,8 @@ Python labs on one support team scenario: structured output, an agent loop with 
 </td>
 <td width="33%" valign="top">
 
-### 📄 7 templates
-Pilot plan, discovery questions, use case scorecard, baseline capture, risk register, weekly update, handoff.
+### 📄 8 templates
+Pilot plan, solution spec, discovery questions, use case scorecard, baseline capture, risk register, weekly update, handoff.
 
 [Get the templates →](templates/)
 
@@ -125,6 +125,9 @@ Your responsibilities at every step, a RACI, and the definition of done are in *
 | 07 | [Connecting customer systems](guide/07-connecting-customer-systems.md) | Build MCP integrations and pass a security review |
 | 08 | [Packaging what works](guide/08-packaging-reuse.md) | Hand over skills, prompts and runbooks the customer can own |
 | 09 | [Evaluation](guide/09-evaluation.md) | Prove quality with a number and protect it on every change |
+| 18 | [Requirements and solution architecture](guide/18-requirements-and-solution-architecture.md) | Write requirements and specs, design the architecture, scope with ranges |
+| 19 | [Full stack delivery](guide/19-full-stack-delivery.md) | FastAPI, Postgres + pgvector, Next.js, tests, code review, CI/CD, deployment |
+| 20 | [Workflow automation](guide/20-workflow-automation.md) | Workflows vs agents, n8n and friends, human approval steps |
 | **Deliver** | | |
 | 10 | [Delivery methodology](guide/10-delivery-methodology.md) | Qualify, design the pilot, capture a baseline, decide |
 | 11 | [Adoption and scale](guide/11-adoption-and-scale.md) | Get a first wave using it, then find the next workload |
@@ -133,6 +136,7 @@ Your responsibilities at every step, a RACI, and the definition of done are in *
 | 16 | [Regulated industries](guide/16-regulated-industries.md) | Work with GDPR, HIPAA, EU AI Act, SOC 2 and model risk teams |
 | **Career** | | |
 | 13 | [Customer skills](guide/13-customer-skills.md) | Run discovery, write for execs, say "not yet" well |
+| 21 | [GTM engineering](guide/21-gtm-engineering.md) | The sister role: market, positioning, lead automation, pricing, launch, growth |
 | 14 | [Getting the job](guide/14-getting-the-job.md) | Build the portfolio and pass the interview loop |
 
 Every module ends with practice tasks, real world examples and a **"you're done when"** checklist.
@@ -141,6 +145,7 @@ Every module ends with practice tasks, real world examples and a **"you're done 
 
 ## Start here
 
+0. **New to coding?** Start with [prerequisites](PREREQUISITES.md) (free courses, about 4 months)
 1. **Rate yourself** with the [skills matrix](SKILLS-MATRIX.md) (10 minutes)
 2. **Read** [17 · Completing a project](guide/17-completing-a-project.md) and the [worked case study](case-study/)
 3. **Follow** the [12 week roadmap](ROADMAP.md), about 10 to 15 hours a week
@@ -174,14 +179,15 @@ By the end you can hand a customer a **pilot plan** with the baseline you'll mea
 
 ```
 FDE/
-├── guide/            18 modules, 00 to 17
+├── guide/            22 modules, 00 to 21
 ├── labs/             6 runnable Python labs + sample data
-├── templates/        pilot plan, discovery, scorecard, baseline, risks, weekly update, handoff
+├── templates/        pilot plan, solution spec, discovery, scorecard, baseline, risks, weekly update, handoff
 ├── case-study/       one full fictional pilot, every document filled in
 ├── projects/         5 portfolio projects
 ├── REAL-WORLD.md     10 sourced real cases and their lessons
 ├── INTERVIEW.md      question bank with answer outlines
 ├── SKILLS-MATRIX.md  self assessment
+├── PREREQUISITES.md  for career switchers starting from zero
 ├── ROADMAP.md        12 week plan
 ├── RESOURCES.md      courses, docs, reading, all links checked
 ├── GLOSSARY.md
