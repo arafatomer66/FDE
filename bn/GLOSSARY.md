@@ -1,0 +1,27 @@
+# Glossary
+
+- **Agent:** একটা model যা loop এ চলে, আর কাজ শেষ না হওয়া পর্যন্ত tool call করতে থাকে
+- **Baseline:** কাজটা এখন কেমন চলছে তার মাপ, যা pilot শুরুর আগে নেওয়া হয়
+- **Champion:** customer এর দিকের সেই মানুষ, যিনি প্রতিদিন pilot টা এগিয়ে নেন
+- **Context window:** model একবারে কতটুকু text বিবেচনায় নিতে পারে
+- **Eval / eval set:** প্রত্যাশিত ফলাফল সহ আসল example এর একটা set, যা দিয়ে quality মাপা হয়
+- **Extended thinking:** উত্তর দেওয়ার আগে model কে ভেবে নিতে দেওয়া
+- **FDE:** Forward Deployed Engineer
+- **First wave:** একটা pilot এ আসল user দের প্রথম দল
+- **Grounding:** model কে দিয়ে দেওয়া source থেকেই উত্তর করানো
+- **Guardrail metric:** এমন একটা সংখ্যা, যা primary metric ভালো করতে গিয়ে খারাপ হওয়া চলবে না
+- **Hallucination:** আত্মবিশ্বাসের সাথে দেওয়া এমন output, যা সত্য নয় বা যার কোনো ভিত্তি নেই
+- **Hook:** একটা script যা agent এর tool call এর আগে বা পরে চলে, সেটা যাচাই করতে বা আটকাতে
+- **Human in the loop:** নির্দিষ্ট একটা ধাপে একজন মানুষ AI এর output review বা approve করেন
+- **MCP:** Model Context Protocol, model কে tool আর data র সাথে যুক্ত করার একটা open standard
+- **Model as judge:** একটা model দিয়ে আরেকটা model এর output grade করা
+- **Permission mode:** coding agent এর একটা setting, যা ঠিক করে সে না জিজ্ঞেস করে কী কী করতে পারবে
+- **Pilot:** আসল user নিয়ে একটা use case এর নির্দিষ্ট সময়ের, মাপা trial
+- **Prompt caching:** খরচ আর latency কমাতে process করা prompt prefix আবার ব্যবহার করা
+- **Prompt injection:** data র ভেতরে লুকানো instruction, যা model কে অন্য দিকে চালাতে চেষ্টা করে
+- **RAG:** retrieval augmented generation, প্রাসঙ্গিক doc খুঁজে এনে context এ বসিয়ে দেওয়া
+- **Skill:** instruction, script আর resource এর একটা package করা folder, যা দরকার হলে model load করে
+- **Slice one:** একটা use case এর সবচেয়ে ছোট অংশ, যা value প্রমাণ করতে সবার আগে ship করা হয়
+- **Sponsor:** সেই exec, business goal টা যাঁর
+- **Structured output:** নির্দিষ্ট schema তে model এর output (সাধারণত JSON)
+- **Tool use:** model অনুরোধ করে যেন আপনার code একটা নির্ধারিত function চালায়

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills matrix · FDE Field Guide</title>
+<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn"><span>গাইডে খুঁজুন</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../skills-matrix.html">English</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav><div class="nav-section"><div class="nav-title">শুরু</div>
+<a class="nav-link" href="../bn/guide/17-completing-a-project.html">একটা প্রজেক্ট শেষ করা</a>
+<a class="nav-link" href="../bn/roadmap.html">১২ সপ্তাহের রোডম্যাপ</a>
+<a class="nav-link active" href="../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
+<a class="nav-link" href="../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
+</div>
+<div class="nav-section"><div class="nav-title">রোল</div>
+<a class="nav-link" href="../bn/guide/00-what-is-an-fde.html">00 · FDE কী</a>
+<a class="nav-link" href="../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
+</div>
+<div class="nav-section"><div class="nav-title">বিল্ড</div>
+<a class="nav-link" href="../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
+<a class="nav-link" href="../bn/guide/03-ai-capabilities-and-limits.html">03 · AI কী পারে, কী পারে না</a>
+<a class="nav-link" href="../bn/guide/04-building-with-llm-apis.html">04 · LLM API দিয়ে বিল্ড</a>
+<a class="nav-link" href="../bn/guide/05-platform-decisions.html">05 · প্ল্যাটফর্ম সিদ্ধান্ত</a>
+<a class="nav-link" href="../bn/guide/06-coding-agents-in-customer-repos.html">06 · Coding agent</a>
+<a class="nav-link" href="../bn/guide/07-connecting-customer-systems.html">07 · কাস্টমারের সিস্টেম</a>
+<a class="nav-link" href="../bn/guide/08-packaging-reuse.html">08 · প্যাকেজিং</a>
+<a class="nav-link" href="../bn/guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
+<a class="nav-link" href="../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
+<a class="nav-link" href="../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">ডেলিভারি</div>
+<a class="nav-link" href="../bn/guide/10-delivery-methodology.html">10 · ডেলিভারি পদ্ধতি</a>
+<a class="nav-link" href="../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
+<a class="nav-link" href="../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
+<a class="nav-link" href="../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
+</div>
+<div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
+<a class="nav-link" href="../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+<a class="nav-link" href="../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../bn/interview.html">ইন্টারভিউ কিট</a>
+</div>
+<div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
+<a class="nav-link" href="../bn/labs/index.html">ল্যাব</a>
+<a class="nav-link" href="../bn/case-study/index.html">পুরো একটা কেস স্টাডি</a>
+<a class="nav-link" href="../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
+<a class="nav-link" href="../bn/real-world.html">বাস্তব দুনিয়ার শিক্ষা</a>
+</div>
+<div class="nav-section"><div class="nav-title">টেমপ্লেট</div>
+<a class="nav-link" href="../bn/templates/index.html">সব টেমপ্লেট</a>
+<a class="nav-link" href="../bn/templates/pilot-plan.html">Pilot plan</a>
+<a class="nav-link" href="../bn/templates/discovery-questions.html">Discovery প্রশ্ন</a>
+<a class="nav-link" href="../bn/templates/use-case-scorecard.html">Use case scorecard</a>
+<a class="nav-link" href="../bn/templates/baseline-capture.html">Baseline capture</a>
+<a class="nav-link" href="../bn/templates/risk-register.html">Risk register</a>
+<a class="nav-link" href="../bn/templates/weekly-status.html">সাপ্তাহিক আপডেট</a>
+<a class="nav-link" href="../bn/templates/solution-spec.html">Solution spec</a>
+<a class="nav-link" href="../bn/templates/handoff.html">Handoff</a>
+</div>
+<div class="nav-section"><div class="nav-title">রেফারেন্স</div>
+<a class="nav-link" href="../bn/resources.html">রিসোর্স</a>
+<a class="nav-link" href="../bn/glossary.html">শব্দকোষ</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article">
+      <div class="eyebrow">শুরু</div>
+      <h1 id="skills-matrix">Skills matrix<a class="anchor" href="#skills-matrix" title="Permanent link">#</a></h1>
+<p>প্রতিটা সারিতে নিজেকে 0 থেকে 3 এর মধ্যে rate করুন। প্রতি মাসে আবার করুন। যেখানে 0 বা 1 পড়বে, সেটাই বলে দেবে এরপর কোন module করতে হবে।</p>
+<p><strong>0</strong> = কখনো করিনি · <strong>1</strong> = সাহায্য নিয়ে করেছি · <strong>2</strong> = একা করতে পারি · <strong>3</strong> = অন্যকে শেখাতে পারি</p>
+<h2 id="engineering">Engineering<a class="anchor" href="#engineering" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>Module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>অচেনা repo তে এক দিনের মধ্যে productive হওয়া</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>02, 06</td>
+</tr>
+<tr>
+<td>Cloud এ একটা service, DB আর auth দাঁড় করানো</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>02</td>
+</tr>
+<tr>
+<td>এলোমেলো আসল data র উপর SQL</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>02</td>
+</tr>
+<tr>
+<td>OAuth / SSO integration</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>02, 07</td>
+</tr>
+<tr>
+<td>Observability: log, metric, dashboard</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>12</td>
+</tr>
+<tr>
+<td>Acceptance criteria সহ একটা spec লেখা</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>18</td>
+</tr>
+<tr>
+<td>Architecture + data flow design করা, range দিয়ে estimate করা</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>18</td>
+</tr>
+<tr>
+<td>API + DB + test + Docker staging এ ship করা</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>19</td>
+</tr>
+<tr>
+<td>pgvector দিয়ে semantic / hybrid search</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>19</td>
+</tr>
+<tr>
+<td>LLM, rule আর human approval দিয়ে একটা workflow বানানো</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>20</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ai-building">AI building<a class="anchor" href="#ai-building" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>Module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Non technical মানুষকে model এর সীমাবদ্ধতা বোঝানো</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>03</td>
+</tr>
+<tr>
+<td>Validation সহ structured output</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>04, lab 02</td>
+</tr>
+<tr>
+<td>Tool use আর guardrail সহ একটা agent loop</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>04, lab 03</td>
+</tr>
+<tr>
+<td>Citation সহ retrieval</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>04, lab 04</td>
+</tr>
+<tr>
+<td>খরচ কমাতে prompt caching আর batch</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>04, 12</td>
+</tr>
+<tr>
+<td>পাস করে এমন সবচেয়ে সস্তা model বাছা</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>05, lab 05</td>
+</tr>
+<tr>
+<td>একটা eval set বানানো আর calibrate করা</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>09, lab 05</td>
+</tr>
+<tr>
+<td>Auth সহ একটা MCP server বানানো</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>07, lab 06</td>
+</tr>
+<tr>
+<td>কাজকে একটা skill হিসেবে package করা</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>08</td>
+</tr>
+<tr>
+<td>একটা coding agent নিরাপদে ঘণ্টার পর ঘণ্টা চালানো</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>06</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="delivery">Delivery<a class="anchor" href="#delivery" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>Module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discovery চালানো আর সেদিনই summary লিখে ফেলা</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>13</td>
+</tr>
+<tr>
+<td>Use case score করা আর বাছা</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>10</td>
+</tr>
+<tr>
+<td>এমন baseline নেওয়া যা sponsor মেনে নেন</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>10</td>
+</tr>
+<tr>
+<td>সম্মত success measure সহ একটা pilot plan লেখা</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>10</td>
+</tr>
+<tr>
+<td>First wave কে onboard করা আর adoption এগিয়ে নেওয়া</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>11</td>
+</tr>
+<tr>
+<td>Sensitivity সহ একটা ROI model বানানো</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>15</td>
+</tr>
+<tr>
+<td>Security / compliance review পাস করা</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>07, 16</td>
+</tr>
+<tr>
+<td>এমন weekly update লেখা যা exec রা সত্যিই পড়েন</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>13</td>
+</tr>
+<tr>
+<td>এমনভাবে hand over করা যাতে customer একাই চালাতে পারে</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>08</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="score">Score<a class="anchor" href="#score" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Engineering + AI building ≥ 60 এর মধ্যে 40</strong> আর <strong>Delivery ≥ 27 এর মধ্যে 18</strong> → আপনি apply করার জন্য তৈরি</li>
+<li>কোথাও 0 থাকলে → পরের interview এর আগে সেই module এর practice টা করে ফেলুন</li>
+</ul>
+      
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/SKILLS-MATRIX.md">GitHub এ এই পেজ এডিট করুন</a>
+        <span>MIT · FDE ফিল্ড গাইড</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc">
+    <div class="toc-title">এই পেজে</div>
+    <div class="toc">
+<ul>
+<li><a href="#engineering">Engineering</a></li>
+<li><a href="#ai-building">AI building</a></li>
+<li><a href="#delivery">Delivery</a></li>
+<li><a href="#score">Score</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "গাইডে খুঁজুন", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…", "toc": "এই পেজে", "edit": "GitHub এ এই পেজ এডিট করুন", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "বাস্তব ঘটনা", "done": "চেকলিস্ট", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি"};</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

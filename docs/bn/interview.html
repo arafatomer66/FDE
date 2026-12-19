@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview প্রশ্নের ভাণ্ডার · FDE Field Guide</title>
+<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn"><span>গাইডে খুঁজুন</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../interview.html">English</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav><div class="nav-section"><div class="nav-title">শুরু</div>
+<a class="nav-link" href="../bn/guide/17-completing-a-project.html">একটা প্রজেক্ট শেষ করা</a>
+<a class="nav-link" href="../bn/roadmap.html">১২ সপ্তাহের রোডম্যাপ</a>
+<a class="nav-link" href="../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
+<a class="nav-link" href="../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
+</div>
+<div class="nav-section"><div class="nav-title">রোল</div>
+<a class="nav-link" href="../bn/guide/00-what-is-an-fde.html">00 · FDE কী</a>
+<a class="nav-link" href="../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
+</div>
+<div class="nav-section"><div class="nav-title">বিল্ড</div>
+<a class="nav-link" href="../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
+<a class="nav-link" href="../bn/guide/03-ai-capabilities-and-limits.html">03 · AI কী পারে, কী পারে না</a>
+<a class="nav-link" href="../bn/guide/04-building-with-llm-apis.html">04 · LLM API দিয়ে বিল্ড</a>
+<a class="nav-link" href="../bn/guide/05-platform-decisions.html">05 · প্ল্যাটফর্ম সিদ্ধান্ত</a>
+<a class="nav-link" href="../bn/guide/06-coding-agents-in-customer-repos.html">06 · Coding agent</a>
+<a class="nav-link" href="../bn/guide/07-connecting-customer-systems.html">07 · কাস্টমারের সিস্টেম</a>
+<a class="nav-link" href="../bn/guide/08-packaging-reuse.html">08 · প্যাকেজিং</a>
+<a class="nav-link" href="../bn/guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
+<a class="nav-link" href="../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
+<a class="nav-link" href="../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">ডেলিভারি</div>
+<a class="nav-link" href="../bn/guide/10-delivery-methodology.html">10 · ডেলিভারি পদ্ধতি</a>
+<a class="nav-link" href="../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
+<a class="nav-link" href="../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
+<a class="nav-link" href="../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
+</div>
+<div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
+<a class="nav-link" href="../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+<a class="nav-link" href="../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link active" href="../bn/interview.html">ইন্টারভিউ কিট</a>
+</div>
+<div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
+<a class="nav-link" href="../bn/labs/index.html">ল্যাব</a>
+<a class="nav-link" href="../bn/case-study/index.html">পুরো একটা কেস স্টাডি</a>
+<a class="nav-link" href="../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
+<a class="nav-link" href="../bn/real-world.html">বাস্তব দুনিয়ার শিক্ষা</a>
+</div>
+<div class="nav-section"><div class="nav-title">টেমপ্লেট</div>
+<a class="nav-link" href="../bn/templates/index.html">সব টেমপ্লেট</a>
+<a class="nav-link" href="../bn/templates/pilot-plan.html">Pilot plan</a>
+<a class="nav-link" href="../bn/templates/discovery-questions.html">Discovery প্রশ্ন</a>
+<a class="nav-link" href="../bn/templates/use-case-scorecard.html">Use case scorecard</a>
+<a class="nav-link" href="../bn/templates/baseline-capture.html">Baseline capture</a>
+<a class="nav-link" href="../bn/templates/risk-register.html">Risk register</a>
+<a class="nav-link" href="../bn/templates/weekly-status.html">সাপ্তাহিক আপডেট</a>
+<a class="nav-link" href="../bn/templates/solution-spec.html">Solution spec</a>
+<a class="nav-link" href="../bn/templates/handoff.html">Handoff</a>
+</div>
+<div class="nav-section"><div class="nav-title">রেফারেন্স</div>
+<a class="nav-link" href="../bn/resources.html">রিসোর্স</a>
+<a class="nav-link" href="../bn/glossary.html">শব্দকোষ</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article">
+      <div class="eyebrow">ক্যারিয়ার</div>
+      <h1 id="interview-question-bank">Interview প্রশ্নের ভাণ্ডার<a class="anchor" href="#interview-question-bank" title="Permanent link">#</a></h1>
+<p>FDE interview loop এ যে ধরনের প্রশ্ন সত্যিই আসে, আর একটা ভালো উত্তরে কী কী থাকে। মুখে জোরে বলে practice করুন, timer চালিয়ে।</p>
+<h2 id="llm-system-design">LLM system design<a class="anchor" href="#llm-system-design" title="Permanent link">#</a></h2>
+<h3 id="1-design-an-assistant-that-answers-employee-hr-questions-for-a-20000-person-company">1. "20,000 কর্মীর একটা company র জন্য এমন একটা assistant design করুন, যা কর্মীদের HR বিষয়ক প্রশ্নের উত্তর দেবে।"<a class="anchor" href="#1-design-an-assistant-that-answers-employee-hr-questions-for-a-20000-person-company" title="Permanent link">#</a></h3>
+<p>একটা ভালো উত্তরে যা থাকে:</p>
+<ul>
+<li>আগে পরিষ্কার হয়ে নিন: কোন প্রশ্ন, কোন কোন দেশ, volume কত, এখন কীভাবে চলে, আর একটাই metric কোনটা (কত ticket deflect হলো? উত্তর পেতে কত সময়?)</li>
+<li>HR policy র উপর retrieval, দেশ আর role ধরে filtering, hybrid search, citation</li>
+<li>Identity: উত্তর কর্মীর দেশ আর role মেনে চলে (SSO, permission)</li>
+<li>Scope এর বাইরের প্রশ্ন route করা: ব্যক্তিগত যেকোনো কিছু (আমার বেতন, আমার case) যাবে একজন মানুষের কাছে, বা সঠিক auth সহ একটা tool এ</li>
+<li>Eval: HR এর grade করা 200 টা আসল প্রশ্ন, groundedness, সঠিক জায়গায় refuse করছে কি না</li>
+<li>Risk: পুরোনো হয়ে যাওয়া policy (versioning), স্পর্শকাতর বিষয় (harassment, medical) সবসময় মানুষের কাছে route হবে</li>
+<li>Rollout: আগে একটা দেশ, first wave হিসেবে HR team, deflection আর satisfaction মাপুন</li>
+</ul>
+<h3 id="2-design-an-agent-that-reconciles-invoices-against-purchase-orders">2. "এমন একটা agent design করুন, যা invoice কে purchase order এর সাথে reconcile করবে।"<a class="anchor" href="#2-design-an-agent-that-reconciles-invoices-against-purchase-orders" title="Permanent link">#</a></h3>
+<ul>
+<li>PDF থেকে structured extraction (vision + structured output), schema দিয়ে validate করা</li>
+<li>Code এ deterministic matching, model সামলাবে এলোমেলো case গুলো আর mismatch ব্যাখ্যা করবে</li>
+<li>Tool: ERP read, আর একটা "flag for review" write। মানুষ ছাড়া কোনো payment নয়</li>
+<li>Label করা set এর উপর eval, "auto approve" এর precision আর recall আলাদা করে মাপুন</li>
+<li>প্রতি invoice এ খরচ, রাতের run এর জন্য batch API</li>
+<li>Finance এর জন্য audit log</li>
+</ul>
+<h3 id="3-the-model-is-slow-and-expensive-in-production-what-do-you-do">3. "Production এ model টা slow আর খরচও বেশি। আপনি কী করবেন?"<a class="anchor" href="#3-the-model-is-slow-and-expensive-in-production-what-do-you-do" title="Permanent link">#</a></h3>
+<ul>
+<li>আগে মাপুন: সময় আর খরচ কোথায় যাচ্ছে (input size, output size, turn এর সংখ্যা, retry)?</li>
+<li>স্থির prefix এ prompt caching, retrieve করা context ছেঁটে ফেলা, output length এ সীমা</li>
+<li>প্রতিটা route এর জন্য মানানসই মাপের model, সস্তা tier গুলোকে eval set দিয়ে যাচাই</li>
+<li>জরুরি নয় এমন কাজ batch করুন, user এর সামনে থাকা অংশ stream করুন</li>
+<li>যেখানে quality ঠিক থাকে সেখানে reasoning effort কমান</li>
+<li>খরচ report করুন প্রতি সম্পন্ন task ধরে, প্রতি call ধরে নয়</li>
+</ul>
+<h2 id="customer-case-role-play">Customer case / role play<a class="anchor" href="#customer-case-role-play" title="Permanent link">#</a></h2>
+<h3 id="4-our-vp-says-the-ai-is-useless-because-it-got-one-answer-wrong-in-a-demo">4. "আমাদের VP বলছেন AI টা কোনো কাজের না, কারণ demo তে একটা উত্তর ভুল দিয়েছে।"<a class="anchor" href="#4-our-vp-says-the-ai-is-useless-because-it-got-one-answer-wrong-in-a-demo" title="Permanent link">#</a></h3>
+<ul>
+<li>তর্ক করবেন না। উদাহরণটা চেয়ে নিন, reproduce করুন, কারণ খুঁজে বের করুন (retrieval? data নেই? prompt?)</li>
+<li>Eval এর সংখ্যা দেখান: আসল case এ কতবার ঠিক হয়, আর জানা দুর্বল জায়গাগুলো কোথায়</li>
+<li>Guardrail টা দেখান (human review, citation), যা ভুল উত্তরকে customer পর্যন্ত পৌঁছাতে দেয় না</li>
+<li>Case টা eval set এ যোগ করুন আর পরের সপ্তাহে fix টা দেখান</li>
+</ul>
+<h3 id="5-halfway-through-the-sponsor-asks-to-add-three-new-use-cases">5. "কাজের মাঝপথে sponsor তিনটা নতুন use case যোগ করতে বলছেন।"<a class="anchor" href="#5-halfway-through-the-sponsor-asks-to-add-three-new-use-cases" title="Permanent link">#</a></h3>
+<ul>
+<li>ধন্যবাদ দিন, এটা আগ্রহের লক্ষণ</li>
+<li>Trade off টা বুঝিয়ে বলুন: এখন যোগ করলে result পিছিয়ে যাবে আর measurement ঘোলা হয়ে যাবে</li>
+<li>এগুলো phase 2 list এ রাখুন, score করুন, readout এ নিয়ে আসুন</li>
+<li>কোনো একটা যদি এখনকার slice এর চেয়ে পরিষ্কারভাবে বেশি মূল্যবান হয়, তাহলে account team এর সাথে scope decision হিসেবে escalate করুন, লিখিতভাবে</li>
+</ul>
+<h3 id="6-security-says-no-data-can-leave-our-network">6. "Security বলছে কোনো data আমাদের network এর বাইরে যেতে পারবে না।"<a class="anchor" href="#6-security-says-no-data-can-leave-our-network" title="Permanent link">#</a></h3>
+<ul>
+<li>জিজ্ঞেস করুন ঠিক কী কী অনুমোদিত: তাদের cloud এর model service, region এর ভেতরে? Private endpoint? নির্দিষ্ট কিছু data class?</li>
+<li>বিকল্প দিন: তাদের cloud এর managed model offering, একটা gateway, পাঠানোর আগে redaction, non sensitive data র উপর ছোট একটা pilot</li>
+<li>সাথে আনুন data flow doc, retention আর training এর শর্ত, SOC 2 report</li>
+<li>Security কে কখনো পাশ কাটিয়ে যাবেন না। উত্তরটা লিখিত নিন</li>
+</ul>
+<h2 id="behavioural">Behavioural<a class="anchor" href="#behavioural" title="Permanent link">#</a></h2>
+<ul>
+<li>এমন একটা সময়ের কথা বলুন, যখন একটা অস্পষ্ট request কে আপনি ship করার মতো কিছুতে পরিণত করেছেন</li>
+<li>এমন একটা project এর কথা বলুন যেটা ব্যর্থ হয়েছে। কী শিখেছেন?</li>
+<li>এমন একটা সময়ের কথা বলুন, যখন আপনি কোনো stakeholder কে না বলেছেন বা আপত্তি তুলেছেন</li>
+<li>নতুন কোনো codebase বা domain দ্রুত শিখে ফেলার অভিজ্ঞতা বলুন</li>
+<li>মানুষ নিজে চায়নি এমন কিছু তাদের দিয়ে adopt করানোর অভিজ্ঞতা বলুন</li>
+</ul>
+<p>STAR ব্যবহার করুন (situation, task, action, result), আর সবসময় একটা সংখ্যা দিয়ে শেষ করুন।</p>
+<h2 id="live-build-2-to-4-hours">Live build (2 থেকে 4 ঘণ্টা)<a class="anchor" href="#live-build-2-to-4-hours" title="Permanent link">#</a></h2>
+<p>সাধারণত যে prompt গুলো আসে:</p>
+<ul>
+<li>"এমন একটা tool বানান যা এই folder এর document গুলো নিয়ে প্রশ্নের উত্তর দেয়"</li>
+<li>"এমন একটা agent বানান যা এই দুটো API ব্যবহার করে X করে"</li>
+<li>"এই 500 টা record classify করুন আর বলুন আপনি কতটা accurate"</li>
+</ul>
+<p>যা করলে জেতা যায়:</p>
+<ol>
+<li>পরিষ্কার হওয়ার জন্য দুটো প্রশ্ন করুন, তারপর শুরু করুন</li>
+<li>প্রথম ঘণ্টার মধ্যেই end to end কাজ করে এমন কিছু দাঁড় করান</li>
+<li>একটা eval যোগ করুন, 20 টা example হলেও, আর একটা সংখ্যা report করুন</li>
+<li>Error আর অদ্ভুত input সামলান</li>
+<li>ছোট একটা README: এটা কী করে, কীভাবে চালাতে হয়, সংখ্যাটা, আর এরপর আপনি কী করতেন</li>
+</ol>
+<p>এই repo র <a href="../bn/labs/index.html">lab গুলো</a> ভালো warm up।</p>
+      
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/INTERVIEW.md">GitHub এ এই পেজ এডিট করুন</a>
+        <span>MIT · FDE ফিল্ড গাইড</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc">
+    <div class="toc-title">এই পেজে</div>
+    <div class="toc">
+<ul>
+<li><a href="#llm-system-design">LLM system design</a><ul>
+<li><a href="#1-design-an-assistant-that-answers-employee-hr-questions-for-a-20000-person-company">1. "20,000 কর্মীর একটা company র জন্য এমন একটা assistant design করুন, যা কর্মীদের HR বিষয়ক প্রশ্নের উত্তর দেবে।"</a></li>
+<li><a href="#2-design-an-agent-that-reconciles-invoices-against-purchase-orders">2. "এমন একটা agent design করুন, যা invoice কে purchase order এর সাথে reconcile করবে।"</a></li>
+<li><a href="#3-the-model-is-slow-and-expensive-in-production-what-do-you-do">3. "Production এ model টা slow আর খরচও বেশি। আপনি কী করবেন?"</a></li>
+</ul>
+</li>
+<li><a href="#customer-case-role-play">Customer case / role play</a><ul>
+<li><a href="#4-our-vp-says-the-ai-is-useless-because-it-got-one-answer-wrong-in-a-demo">4. "আমাদের VP বলছেন AI টা কোনো কাজের না, কারণ demo তে একটা উত্তর ভুল দিয়েছে।"</a></li>
+<li><a href="#5-halfway-through-the-sponsor-asks-to-add-three-new-use-cases">5. "কাজের মাঝপথে sponsor তিনটা নতুন use case যোগ করতে বলছেন।"</a></li>
+<li><a href="#6-security-says-no-data-can-leave-our-network">6. "Security বলছে কোনো data আমাদের network এর বাইরে যেতে পারবে না।"</a></li>
+</ul>
+</li>
+<li><a href="#behavioural">Behavioural</a></li>
+<li><a href="#live-build-2-to-4-hours">Live build (2 থেকে 4 ঘণ্টা)</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "গাইডে খুঁজুন", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…", "toc": "এই পেজে", "edit": "GitHub এ এই পেজ এডিট করুন", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "বাস্তব ঘটনা", "done": "চেকলিস্ট", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি"};</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

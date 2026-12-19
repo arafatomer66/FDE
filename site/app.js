@@ -1,5 +1,6 @@
 (() => {
   const root = window.FDE_ROOT || "";
+  const T = window.FDE_I18N || {};
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -32,10 +33,10 @@
   const article = $("#article");
   if (article) {
     $$("h2", article).forEach(h2 => {
-      const text = h2.textContent.replace("#", "").trim().toLowerCase();
+      const id = h2.id || "";
       let kind = null, badge = "";
-      if (text === "real world") { kind = "real"; badge = "Real cases"; }
-      else if (text.startsWith("you're done") || text.startsWith("you’re done")) { kind = "done"; badge = "Checklist"; }
+      if (id === "real-world") { kind = "real"; badge = T.real || "Real cases"; }
+      else if (id.startsWith("youre-done")) { kind = "done"; badge = T.done || "Checklist"; }
       if (!kind) return;
       const box = document.createElement("section");
       box.className = "card-section " + kind;
@@ -66,11 +67,11 @@
     const host = pre.closest(".codehilite") || pre;
     const btn = document.createElement("button");
     btn.className = "copy-btn";
-    btn.textContent = "Copy";
+    btn.textContent = T.copy || "Copy";
     btn.addEventListener("click", () => {
       navigator.clipboard?.writeText(pre.innerText).then(() => {
-        btn.textContent = "Copied";
-        setTimeout(() => (btn.textContent = "Copy"), 1400);
+        btn.textContent = T.copied || "Copied";
+        setTimeout(() => (btn.textContent = T.copy || "Copy"), 1400);
       });
     });
     host.append(btn);
@@ -106,7 +107,7 @@
   let index = null, sel = 0, results = [];
   const load = async () => {
     if (index) return index;
-    try { index = await (await fetch(root + "assets/search.json")).json(); } catch (e) { index = []; }
+    try { index = await (await fetch(root + (window.FDE_SEARCH || "assets/search.en.json"))).json(); } catch (e) { index = []; }
     return index;
   };
   const open = async () => { if (!modal) return; modal.hidden = false; input.value = ""; await load(); render(""); input.focus(); };
@@ -124,7 +125,7 @@
     sel = 0;
     list.innerHTML = results.map((r, i) =>
       `<li class="${i === 0 ? "sel" : ""}"><a href="${root + r.u}"><strong>${esc(r.t)}</strong><small>${esc(r.s)}${r.hit ? " · " + esc(r.hit) : ""}</small></a></li>`
-    ).join("") || '<li><a><small>No matches</small></a></li>';
+    ).join("") || '<li><a><small>' + (T.none || 'No matches') + '</small></a></li>';
   };
   $("#searchBtn")?.addEventListener("click", open);
   input?.addEventListener("input", () => render(input.value));

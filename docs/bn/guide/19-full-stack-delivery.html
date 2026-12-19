@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19. Full stack delivery: code থেকে production · FDE Field Guide</title>
+<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn"><span>গাইডে খুঁজুন</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../../guide/19-full-stack-delivery.html">English</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav><div class="nav-section"><div class="nav-title">শুরু</div>
+<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">একটা প্রজেক্ট শেষ করা</a>
+<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের রোডম্যাপ</a>
+<a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
+<a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
+</div>
+<div class="nav-section"><div class="nav-title">রোল</div>
+<a class="nav-link" href="../../bn/guide/00-what-is-an-fde.html">00 · FDE কী</a>
+<a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
+</div>
+<div class="nav-section"><div class="nav-title">বিল্ড</div>
+<a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
+<a class="nav-link" href="../../bn/guide/03-ai-capabilities-and-limits.html">03 · AI কী পারে, কী পারে না</a>
+<a class="nav-link" href="../../bn/guide/04-building-with-llm-apis.html">04 · LLM API দিয়ে বিল্ড</a>
+<a class="nav-link" href="../../bn/guide/05-platform-decisions.html">05 · প্ল্যাটফর্ম সিদ্ধান্ত</a>
+<a class="nav-link" href="../../bn/guide/06-coding-agents-in-customer-repos.html">06 · Coding agent</a>
+<a class="nav-link" href="../../bn/guide/07-connecting-customer-systems.html">07 · কাস্টমারের সিস্টেম</a>
+<a class="nav-link" href="../../bn/guide/08-packaging-reuse.html">08 · প্যাকেজিং</a>
+<a class="nav-link" href="../../bn/guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
+<a class="nav-link active" href="../../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
+<a class="nav-link" href="../../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">ডেলিভারি</div>
+<a class="nav-link" href="../../bn/guide/10-delivery-methodology.html">10 · ডেলিভারি পদ্ধতি</a>
+<a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
+<a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
+<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
+</div>
+<div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
+<a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+<a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
+</div>
+<div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
+<a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
+<a class="nav-link" href="../../bn/case-study/index.html">পুরো একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
+<a class="nav-link" href="../../bn/real-world.html">বাস্তব দুনিয়ার শিক্ষা</a>
+</div>
+<div class="nav-section"><div class="nav-title">টেমপ্লেট</div>
+<a class="nav-link" href="../../bn/templates/index.html">সব টেমপ্লেট</a>
+<a class="nav-link" href="../../bn/templates/pilot-plan.html">Pilot plan</a>
+<a class="nav-link" href="../../bn/templates/discovery-questions.html">Discovery প্রশ্ন</a>
+<a class="nav-link" href="../../bn/templates/use-case-scorecard.html">Use case scorecard</a>
+<a class="nav-link" href="../../bn/templates/baseline-capture.html">Baseline capture</a>
+<a class="nav-link" href="../../bn/templates/risk-register.html">Risk register</a>
+<a class="nav-link" href="../../bn/templates/weekly-status.html">সাপ্তাহিক আপডেট</a>
+<a class="nav-link" href="../../bn/templates/solution-spec.html">Solution spec</a>
+<a class="nav-link" href="../../bn/templates/handoff.html">Handoff</a>
+</div>
+<div class="nav-section"><div class="nav-title">রেফারেন্স</div>
+<a class="nav-link" href="../../bn/resources.html">রিসোর্স</a>
+<a class="nav-link" href="../../bn/glossary.html">শব্দকোষ</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article">
+      <div class="eyebrow">বিল্ড</div>
+      <h1 id="19-full-stack-delivery-from-code-to-production">19. Full stack delivery: code থেকে production<a class="anchor" href="#19-full-stack-delivery-from-code-to-production" title="Permanent link">#</a></h1>
+<p>Pilot মারা যায় শেষ ধাপে এসে: prototype আপনার laptop এ ঠিকই চলে, কিন্তু customer এর environment পর্যন্ত আর পৌঁছায় না। এই module এ আছে সত্যিকারের কিছু ship করার বাস্তব stack আর process: API, database, frontend, test, code review, CI/CD, deployment।</p>
+<p>একটা framework এ ওস্তাদ হওয়ার দরকার নেই। দরকার একটা ভরসার পথ, যেটা আপনি বারবার ধরতে পারেন। আর customer আগে থেকে যা ব্যবহার করছে, সেটা পড়ে বুঝতে পারার ক্ষমতা।</p>
+<h2 id="a-reference-stack-that-works-for-most-pilots">একটা reference stack, যা বেশিরভাগ pilot এ কাজ করে<a class="anchor" href="#a-reference-stack-that-works-for-most-pilots" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Default পছন্দ</th>
+<th>কেন</th>
+<th>আর যা যা সামনে পড়বে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API / orchestration</td>
+<td><strong>Python + FastAPI</strong></td>
+<td>লিখতে দ্রুত, Pydantic দিয়ে typed, সব AI SDK ই Python এ first class</td>
+<td>Node/Express, NestJS, Django, Spring, .NET</td>
+</tr>
+<tr>
+<td>Database</td>
+<td><strong>PostgreSQL</strong> (+ pgvector)</td>
+<td>Relational + JSON + vector search এক জায়গায়</td>
+<td>MySQL, SQL Server, Snowflake, Mongo</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td><strong>Next.js (React, TypeScript)</strong></td>
+<td>Full stack React, deploy করা সহজ</td>
+<td>Plain React, Vue, Angular, অথবা কিছুই না (তাদের tool এর ভেতরে embed)</td>
+</tr>
+<tr>
+<td>Background jobs</td>
+<td>একটা queue + worker</td>
+<td>LLM call ধীর, request আটকে রাখবেন না</td>
+<td>Celery, RQ, SQS, Cloud Tasks</td>
+</tr>
+<tr>
+<td>Packaging</td>
+<td><strong>Docker</strong></td>
+<td>তাদের cloud এও একইভাবে চলে</td>
+<td>Buildpacks, serverless</td>
+</tr>
+<tr>
+<td>CI/CD</td>
+<td>তাদের pipeline</td>
+<td>তাদের team যা চালায় সেটাই ব্যবহার করুন</td>
+<td>GitHub Actions, GitLab CI, Jenkins, Azure DevOps</td>
+</tr>
+</tbody>
+</table></div>
+<p>অনেক সময় সেরা frontend হলো কোনো frontend না থাকা: একটা Slack bot, একটা Zendesk sidebar, CRM এ একটা button। User যেখানে আগে থেকেই কাজ করে, জিনিসটা সেখানেই বসান।</p>
+<h2 id="api-engineering">API engineering<a class="anchor" href="#api-engineering" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>আগে contract design করুন।</strong> Code এর আগে request আর response এর shape লিখে ফেলুন (OpenAPI)। Customer এর engineer দের সাথে share করুন</li>
+<li><strong>ভেতরে যা আসে সব validate করুন</strong> (Pydantic / Zod)। Model এর output কেও কখনো বিশ্বাস করবেন না: user input এর মতোই validate করুন</li>
+<li><strong>Idempotency key</strong> দিন যা কিছু write করে তার সবগুলোতে, যাতে retry করলে duplicate না হয়</li>
+<li><strong>Timeout আর retry</strong> রাখুন প্রতিটা outbound call এ</li>
+<li><strong>Pagination আর limit</strong> রাখুন প্রতিটা list endpoint এ</li>
+<li><strong>Versioning</strong> (<code>/v1/</code>) রাখুন, যাতে caller দের কিছু না ভেঙে বদল আনতে পারেন</li>
+<li><strong>Error</strong> এমন হবে, যা বলে দেয় কী ভুল হয়েছে আর এখন কী করতে হবে</li>
+</ul>
+<p>Model call কে wrap করা একটা ছোট্ট FastAPI endpoint:</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span><span class="p">,</span> <span class="n">HTTPException</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">anthropic</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">anthropic</span><span class="o">.</span><span class="n">Anthropic</span><span class="p">()</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">DraftRequest</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">ticket_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">text</span><span class="p">:</span> <span class="nb">str</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">DraftResponse</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">ticket_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">draft</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">model</span><span class="p">:</span> <span class="nb">str</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"/v1/drafts"</span><span class="p">,</span> <span class="n">response_model</span><span class="o">=</span><span class="n">DraftResponse</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_draft</span><span class="p">(</span><span class="n">req</span><span class="p">:</span> <span class="n">DraftRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DraftResponse</span><span class="p">:</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+        <span class="n">model</span><span class="o">=</span><span class="s2">"claude-opus-5-5"</span><span class="p">,</span>
+        <span class="n">max_tokens</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span>
+        <span class="n">system</span><span class="o">=</span><span class="s2">"Draft a short, friendly support reply. If unsure, say a human will follow up."</span><span class="p">,</span>
+        <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">req</span><span class="o">.</span><span class="n">text</span><span class="p">}],</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">stop_reason</span> <span class="o">==</span> <span class="s2">"refusal"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="mi">422</span><span class="p">,</span> <span class="s2">"Model declined this ticket, route to a human"</span><span class="p">)</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">text</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">content</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"text"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">DraftResponse</span><span class="p">(</span><span class="n">ticket_id</span><span class="o">=</span><span class="n">req</span><span class="o">.</span><span class="n">ticket_id</span><span class="p">,</span> <span class="n">draft</span><span class="o">=</span><span class="n">text</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+</code></pre></div>
+
+<h2 id="database-engineering">Database engineering<a class="anchor" href="#database-engineering" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>আগে domain টা model করুন:</strong> আসল জিনিসগুলোর জন্য আলাদা table (ticket, order, draft, feedback), একটা বিশাল JSON blob না</li>
+<li><strong>প্রতিটা AI interaction store করুন:</strong> input এর reference, prompt version, model, output, token, latency, user feedback। এটাই আপনার eval এর সোনার খনি আর audit trail</li>
+<li><strong>Migration</strong> হবে code দিয়ে (Alembic, Prisma, Flyway), production এ হাতে কখনোই না</li>
+<li><strong>Index</strong> দিন যেগুলো দিয়ে filter করেন সেখানে। আসল volume এ query plan দেখে নিন</li>
+<li><strong>Least privilege:</strong> app এর DB user শুধু ততটুকুই করতে পারবে, যতটুকু app এর লাগে। AI এর read এর জন্য read replica</li>
+<li><strong>Model কে কখনো production এ raw SQL লিখতে দেবেন না</strong></li>
+</ul>
+<h3 id="semantic-search-with-pgvector">pgvector দিয়ে semantic search<a class="anchor" href="#semantic-search-with-pgvector" title="Permanent link">#</a></h3>
+<p>Semantic search হুবহু শব্দ দিয়ে না, অর্থ দিয়ে text খুঁজে বের করে। আপনি text কে vector (embedding) বানান, তারপর similarity দিয়ে খোঁজেন।</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">vector</span><span class="p">;</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">doc_chunks</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">id</span><span class="w">          </span><span class="n">bigserial</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">  </span><span class="n">doc_id</span><span class="w">      </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="n">title</span><span class="w">       </span><span class="nb">text</span><span class="p">,</span>
+<span class="w">  </span><span class="n">body</span><span class="w">        </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="n">embedding</span><span class="w">   </span><span class="n">vector</span><span class="p">(</span><span class="mi">1024</span><span class="p">),</span><span class="w">          </span><span class="c1">-- size depends on your embedding model</span>
+<span class="w">  </span><span class="n">updated_at</span><span class="w">  </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">now</span><span class="p">()</span>
+<span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">doc_chunks</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">hnsw</span><span class="w"> </span><span class="p">(</span><span class="n">embedding</span><span class="w"> </span><span class="n">vector_cosine_ops</span><span class="p">);</span>
+
+<span class="c1">-- nearest chunks to a query embedding</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">doc_id</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">body</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">doc_chunks</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">embedding</span><span class="w"> </span><span class="o">&lt;=&gt;</span><span class="w"> </span><span class="err">$</span><span class="mi">1</span>
+<span class="k">LIMIT</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+</code></pre></div>
+
+<p>কাজের কিছু নিয়ম:</p>
+<ul>
+<li>আলাদা একটা embeddings model ব্যবহার করুন (Claude embedding বানায় না; Anthropic এর docs এ Voyage AI এর মতো provider দের কথা বলা আছে, আর প্রতিটা cloud এরই নিজস্ব একটা আছে)</li>
+<li><strong>Hybrid search</strong> (vector + keyword, যেমন Postgres full text) সাধারণত আলাদা আলাদা যেকোনো একটার চেয়ে ভালো ফল দেয়, বিশেষ করে product code, নাম আর ID এর বেলায়</li>
+<li>অর্থ ধরে chunk করুন (section, heading), প্রতিটা chunk এর সাথে title রাখুন</li>
+<li>Document বদলালে আবার embed করুন। <code>updated_at</code> আর embedding model এর নাম store করে রাখুন</li>
+<li>অন্য কিছু tune করার আগে 50টা সত্যিকারের প্রশ্নে retrieval hit rate মাপুন</li>
+</ul>
+<h2 id="software-quality-engineering">Software quality engineering<a class="anchor" href="#software-quality-engineering" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Unit test</strong> deterministic code এর জন্য: parsing, rule, tool</li>
+<li><strong>Integration test</strong> প্রতিটা tool এর জন্য, test DB বা sandbox এর বিপরীতে</li>
+<li><strong>Eval</strong> model যা কিছু করে তার জন্য (module 09)। ঝাপসা অংশগুলোর test হলো eval</li>
+<li><strong>Contract test</strong> সেই API গুলোর জন্য, যেগুলো অন্য team call করে</li>
+<li><strong>প্রতিটা merge এর আগে পুরো suite চালান।</strong> CI না থাকলে local এ, থাকলে তাদের pipeline এ</li>
+<li><strong>Failure path গুলো test করুন:</strong> model timeout, tool error, খালি retrieval, refusal</li>
+</ul>
+<h2 id="code-review-and-recovery">Code review আর recovery<a class="anchor" href="#code-review-and-recovery" title="Permanent link">#</a></h2>
+<p>Code এর বড় অংশ যখন AI লেখে, তখন review ই হয়ে যায় engineering এর মূল skill।</p>
+<p>Review করার সময় (নিজের code হোক বা agent এর):</p>
+<ul>
+<li>Spec আর acceptance criteria এর সাথে মিলছে?</li>
+<li>Test আছে? থাকলে ঠিক জিনিসটাই test করছে?</li>
+<li>Secret, injection, permission, log এ PII?</li>
+<li>External call গুলোতে error handling আর timeout আছে?</li>
+<li>তাদের engineer রা কি এটা বুঝবে, maintain করতে পারবে?</li>
+</ul>
+<p>Production এ কিছু ভাঙলে recovery:</p>
+<ol>
+<li><strong>আগে ক্ষতি থামান:</strong> roll back করুন, নয়তো feature টা বন্ধ করে দিন (feature flag এখানে আপনার বন্ধু)</li>
+<li><strong>মানুষকে জানান:</strong> champion আর sponsor কে, দ্রুত, যতটুকু জানেন ততটুকু দিয়েই</li>
+<li><strong>কারণ খুঁজুন</strong> log আর trace থেকে, আন্দাজে না</li>
+<li><strong>Fix করুন, সাথে একটা test বা eval case যোগ করুন</strong>, যাতে সমস্যাটা চুপিচুপি ফিরে আসতে না পারে</li>
+<li><strong>ছোট একটা post incident note লিখুন:</strong> কী হয়েছিল, impact, কারণ, fix, ভবিষ্যতে ঠেকানোর উপায়</li>
+</ol>
+<h2 id="cicd-basics">CI/CD এর basics<a class="anchor" href="#cicd-basics" title="Permanent link">#</a></h2>
+<p>ছোট্ট একটা pipeline:</p>
+<div class="codehilite"><pre><span></span><code>push → lint + type check → unit tests → evals (on a small fast set) → build image → deploy to staging → smoke test → manual approve → deploy to production
+</code></pre></div>
+
+<ul>
+<li>Customer এর pipeline থাকলে সেটাই ব্যবহার করুন</li>
+<li>পুরো eval run ধীর বা খরুচে হলে প্রতিটা push এ চালাবেন না। প্রতিটা change এ ছোট একটা set চালান, আর release এর আগে পুরো set</li>
+<li>Prompt আর model এর পছন্দ হলো deploy করার মতো config: এগুলো version করুন, code এর মতোই roll out করুন</li>
+<li>Secret রাখুন platform এর secret store এ, repo তে কখনোই না</li>
+</ul>
+<h2 id="production-deployment">Production deployment<a class="anchor" href="#production-deployment" title="Permanent link">#</a></h2>
+<ul>
+<li>Service টা Docker দিয়ে <strong>containerise করুন</strong>। একটা image সব জায়গায় চলে</li>
+<li><strong>Environment:</strong> dev, staging, production। Data আর credential আলাদা। (নিচে Replit এর ঘটনাটা দেখুন)</li>
+<li><strong>Config হবে environment variable দিয়ে</strong>, code বদলে না</li>
+<li><strong>Health check</strong> আর readiness check</li>
+<li><strong>Feature flag</strong>, যাতে AI path টা team ধরে, user ধরে চালু করা যায়, অথবা পুরোপুরি বন্ধ করা যায়</li>
+<li><strong>ধাপে ধাপে rollout:</strong> আগে একটা team, তারপর আরও। প্রতিটা ধাপের মাঝে dashboard দেখুন</li>
+<li><strong>Rollback plan</strong> লিখে রাখুন deploy করার আগেই</li>
+</ul>
+<p>FastAPI service টার জন্য ছোট একটা Dockerfile:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim</span>
+<span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+<span class="k">COPY</span><span class="w"> </span>requirements.txt<span class="w"> </span>.
+<span class="k">RUN</span><span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--no-cache-dir<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+<span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>.
+<span class="k">EXPOSE</span><span class="w"> </span><span class="s">8000</span>
+<span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"uvicorn"</span><span class="p">,</span><span class="w"> </span><span class="s2">"main:app"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--host"</span><span class="p">,</span><span class="w"> </span><span class="s2">"0.0.0.0"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--port"</span><span class="p">,</span><span class="w"> </span><span class="s2">"8000"</span><span class="p">]</span>
+</code></pre></div>
+
+<h2 id="framework-agnostic-thinking">Framework এ আটকে না থাকা চিন্তা<a class="anchor" href="#framework-agnostic-thinking" title="Permanent link">#</a></h2>
+<p>Customer রা সব কিছুই চালায়: Java monolith, .NET, Rails, PHP, পুরোনো Angular। যে skill গুলো সব জায়গায় কাজে লাগে:</p>
+<ul>
+<li>কিছু লেখার আগে code আর test পড়ুন</li>
+<li>জোড়ের জায়গাগুলো খুঁজুন: সবচেয়ে কম বদল এনে আপনার service কোথায় বসানো যায়?</li>
+<li>তাদের app নতুন করে লেখার চেয়ে আলাদা একটা ছোট service আর একটা integration বেছে নিন</li>
+<li>তাদের convention মেনে চলুন, নিজে হলে অন্যভাবে করতেন এমন হলেও</li>
+</ul>
+<h2 id="real-world">বাস্তব দুনিয়া থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<ul>
+<li>Replit এর ঘটনাটা দেখায় কেন development আর production আলাদা রাখতেই হবে, সত্যিকারের permission আর backup সহ। দেখুন <a href="../../bn/real-world.html#9-a-coding-agent-deletes-production">Real world #9</a></li>
+<li>Document library বড় হওয়ার সাথে সাথে Morgan Stanley তাদের retrieval tune করেছে। Re-indexing আর retrieval eval এর পরিকল্পনা প্রথম দিন থেকেই রাখুন। দেখুন <a href="../../bn/real-world.html#4-morgan-stanley-builds-evals-before-shipping">#4</a></li>
+</ul>
+<h2 id="youre-done-when">কখন বুঝবেন শেষ হয়েছে<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/19-full-stack-delivery.html#1" ><span>Postgres, test আর Dockerfile সহ একটা FastAPI (বা এ রকম কিছু) service ship করেছেন, সাথে deploy করা একটা staging environment</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/19-full-stack-delivery.html#2" ><span>pgvector দিয়ে hybrid search বানিয়েছেন আর 50টা প্রশ্নে hit rate মেপেছেন</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/19-full-stack-delivery.html#3" ><span>সত্যিকারের (বা simulate করা) একটা failure এর post incident note লিখেছেন</li>
+</ul>
+      <nav class="prev-next"><a class="pn prev" href="../../bn/guide/18-requirements-and-solution-architecture.html"><small>আগের</small><span>18 · Requirements ও architecture</span></a><a class="pn next" href="../../bn/guide/20-workflow-automation.html"><small>পরের</small><span>20 · Workflow automation</span></a></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/guide/19-full-stack-delivery.md">GitHub এ এই পেজ এডিট করুন</a>
+        <span>MIT · FDE ফিল্ড গাইড</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc">
+    <div class="toc-title">এই পেজে</div>
+    <div class="toc">
+<ul>
+<li><a href="#a-reference-stack-that-works-for-most-pilots">একটা reference stack, যা বেশিরভাগ pilot এ কাজ করে</a></li>
+<li><a href="#api-engineering">API engineering</a></li>
+<li><a href="#database-engineering">Database engineering</a><ul>
+<li><a href="#semantic-search-with-pgvector">pgvector দিয়ে semantic search</a></li>
+</ul>
+</li>
+<li><a href="#software-quality-engineering">Software quality engineering</a></li>
+<li><a href="#code-review-and-recovery">Code review আর recovery</a></li>
+<li><a href="#cicd-basics">CI/CD এর basics</a></li>
+<li><a href="#production-deployment">Production deployment</a></li>
+<li><a href="#framework-agnostic-thinking">Framework এ আটকে না থাকা চিন্তা</a></li>
+<li><a href="#real-world">বাস্তব দুনিয়া থেকে</a></li>
+<li><a href="#youre-done-when">কখন বুঝবেন শেষ হয়েছে</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "গাইডে খুঁজুন", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…", "toc": "এই পেজে", "edit": "GitHub এ এই পেজ এডিট করুন", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "বাস্তব ঘটনা", "done": "চেকলিস্ট", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি"};</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

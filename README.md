@@ -7,6 +7,8 @@
 **The complete, practical guide to becoming a Forward Deployed Engineer.**<br>
 Pick the right problem. Prove it with numbers. Leave something the customer can run without you.
 
+**English** · [বাংলা](bn/README.md)
+
 <br>
 
 [![Read the site](https://img.shields.io/badge/read-the%20site-E07A5F?style=for-the-badge)](https://arafatomer66.github.io/FDE/)

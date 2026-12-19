@@ -15,6 +15,7 @@ import shutil
 from pathlib import Path
 
 import markdown
+from markdown.extensions.toc import slugify_unicode
 from pygments.formatters import HtmlFormatter
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -84,6 +85,50 @@ NAV = [
         ("GLOSSARY.md", "Glossary"),
     ]),
 ]
+
+# Languages: code -> (path prefix in repo and site, UI strings, nav label translations)
+LANGS = {
+    "en": {
+        "prefix": "", "name": "English", "other": "bn", "other_label": "বাংলা",
+        "ui": {"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page",
+               "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide",
+               "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist",
+               "copy": "Copy", "copied": "Copied", "none": "No matches"},
+        "labels": {},
+    },
+    "bn": {
+        "prefix": "bn/", "name": "বাংলা", "other": "en", "other_label": "English",
+        "ui": {"search": "গাইডে খুঁজুন", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…", "toc": "এই পেজে",
+               "edit": "GitHub এ এই পেজ এডিট করুন", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড",
+               "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "বাস্তব ঘটনা", "done": "চেকলিস্ট",
+               "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি"},
+        "labels": {
+            "Start": "শুরু", "Role": "রোল", "Build": "বিল্ড", "Deliver": "ডেলিভারি", "Career": "ক্যারিয়ার",
+            "Practice": "প্র্যাকটিস", "Templates": "টেমপ্লেট", "Reference": "রেফারেন্স",
+            "Completing a project": "একটা প্রজেক্ট শেষ করা", "12 week roadmap": "১২ সপ্তাহের রোডম্যাপ",
+            "Skills matrix": "স্কিলস ম্যাট্রিক্স", "Starting from zero": "একদম শূন্য থেকে শুরু",
+            "00 · What an FDE is": "00 · FDE কী", "01 · Mindset": "01 · মাইন্ডসেট",
+            "02 · Engineering foundations": "02 · ইঞ্জিনিয়ারিং ভিত্তি",
+            "03 · Capabilities and limits": "03 · AI কী পারে, কী পারে না",
+            "04 · Building with LLM APIs": "04 · LLM API দিয়ে বিল্ড", "05 · Platform decisions": "05 · প্ল্যাটফর্ম সিদ্ধান্ত",
+            "06 · Coding agents": "06 · Coding agent", "07 · Customer systems": "07 · কাস্টমারের সিস্টেম",
+            "08 · Packaging": "08 · প্যাকেজিং", "09 · Evaluation": "09 · Evaluation",
+            "18 · Requirements and architecture": "18 · Requirements ও architecture",
+            "19 · Full stack delivery": "19 · Full stack ডেলিভারি", "20 · Workflow automation": "20 · Workflow automation",
+            "10 · Delivery methodology": "10 · ডেলিভারি পদ্ধতি", "11 · Adoption and scale": "11 · Adoption ও scale",
+            "12 · Production readiness": "12 · Production প্রস্তুতি", "15 · Engagement playbook": "15 · Engagement playbook",
+            "16 · Regulated industries": "16 · Regulated ইন্ডাস্ট্রি", "17 · Completing a project": "17 · প্রজেক্ট শেষ করা",
+            "13 · Customer skills": "13 · কাস্টমার স্কিল", "14 · Getting the job": "14 · চাকরি পাওয়া",
+            "21 · GTM engineering": "21 · GTM engineering", "Interview kit": "ইন্টারভিউ কিট",
+            "Labs": "ল্যাব", "Worked case study": "পুরো একটা কেস স্টাডি", "Portfolio projects": "পোর্টফোলিও প্রজেক্ট",
+            "Real world lessons": "বাস্তব দুনিয়ার শিক্ষা", "All templates": "সব টেমপ্লেট", "Pilot plan": "Pilot plan",
+            "Discovery questions": "Discovery প্রশ্ন", "Use case scorecard": "Use case scorecard",
+            "Baseline capture": "Baseline capture", "Risk register": "Risk register", "Weekly update": "সাপ্তাহিক আপডেট",
+            "Solution spec": "Solution spec", "Handoff": "Handoff", "Resources": "রিসোর্স", "Glossary": "শব্দকোষ",
+        },
+    },
+}
+BN_FONTS = '<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">'
 
 # Reading order for prev / next
 ORDER = [
@@ -157,8 +202,8 @@ def rewrite_links(body: str, src: str, page_out: str, known: set[str]) -> str:
                 new = f"{REPO}/tree/main/{t}"
         elif t.endswith(".md") and t in known:
             new = rel(page_out, out_path(t))
-        elif t == "README.md":
-            new = rel(page_out, "index.html")
+        elif t in ("README.md", "bn/README.md"):
+            new = rel(page_out, out_path(t))
         else:
             new = f"{REPO}/blob/main/{t}"
         if anchor:
@@ -195,23 +240,48 @@ def headings_for_search(md_text: str) -> list[str]:
     return [h.strip("# ").strip() for h in re.findall(r"^#{2,3} .+$", md_text, re.M)][:30]
 
 
-def nav_html(page_out: str, current: str) -> str:
+def tr(lang: str, text: str) -> str:
+    return LANGS[lang]["labels"].get(text, text)
+
+
+def nav_html(page_out: str, current: str, lang: str = "en", have: set[str] | None = None) -> str:
+    """current and have are English source paths; pages missing in this language are skipped."""
+    prefix = LANGS[lang]["prefix"]
     parts = []
     for section, items in NAV:
-        parts.append(f'<div class="nav-section"><div class="nav-title">{section}</div>')
+        parts.append(f'<div class="nav-section"><div class="nav-title">{html.escape(tr(lang, section))}</div>')
         for src, label in items:
+            if have is not None and src not in have:
+                continue
             active = " active" if src == current else ""
-            parts.append(f'<a class="nav-link{active}" href="{rel(page_out, out_path(src))}">{html.escape(label)}</a>')
+            href = rel(page_out, out_path(prefix + src))
+            parts.append(f'<a class="nav-link{active}" href="{href}">{html.escape(tr(lang, label))}</a>')
         parts.append("</div>")
     return "\n".join(parts)
 
 
-def label_for(src: str) -> str:
+def label_for(src: str, lang: str = "en") -> str:
     for _, items in NAV:
         for s, label in items:
             if s == src:
-                return label
+                return tr(lang, label)
     return src
+
+
+def heading_ids(body: str) -> list[str]:
+    return re.findall(r'<h[1-6] id="([^"]*)"', body)
+
+
+def convert(md_text: str, unicode_ids: bool = False):
+    toc_cfg = {"toc_depth": "2-3", "permalink": "#", "permalink_class": "anchor"}
+    if unicode_ids:
+        toc_cfg["slugify"] = slugify_unicode
+    md = markdown.Markdown(
+        extensions=["tables", "fenced_code", "codehilite", "toc", "sane_lists", "attr_list"],
+        extension_configs={"codehilite": {"guess_lang": False, "css_class": "codehilite"}, "toc": toc_cfg},
+    )
+    body = md.convert(fix_lists(md_text))
+    return body, (md.toc if md.toc_tokens else "")
 
 
 def page(template: str, **kw) -> str:
@@ -234,67 +304,105 @@ def build() -> None:
     (OUT / ".nojekyll").write_text("")
 
     layout = (SITE / "layout.html").read_text()
-    sources = all_sources()
-    known = set(sources)
-    search = []
+    english = all_sources()
+    total = 0
 
-    for src in sources:
-        md_text = (ROOT / src).read_text()
-        title_match = re.search(r"^# (.+)$", md_text, re.M)
-        title = title_match.group(1).strip() if title_match else label_for(src)
-        po = out_path(src)
+    for lang, cfg in LANGS.items():
+        prefix, ui = cfg["prefix"], cfg["ui"]
+        have = {src for src in english if (ROOT / prefix / src).exists()}
+        known = {prefix + src for src in have}
+        other = LANGS[cfg["other"]]
+        other_have = {src for src in english if (ROOT / other["prefix"] / src).exists()}
+        search = []
 
-        md = markdown.Markdown(
-            extensions=["tables", "fenced_code", "codehilite", "toc", "sane_lists", "attr_list"],
-            extension_configs={
-                "codehilite": {"guess_lang": False, "css_class": "codehilite"},
-                "toc": {"toc_depth": "2-3", "permalink": "#", "permalink_class": "anchor"},
-            },
-        )
-        body = md.convert(fix_lists(md_text))
-        body = rewrite_links(body, src, po, known)
-        body = checkboxes(body, po)
-        body = callouts(body)
-        body = wrap_tables(body)
+        for en_src in english:
+            if en_src not in have:
+                continue
+            src = prefix + en_src
+            md_text = (ROOT / src).read_text()
+            title_match = re.search(r"^# (.+)$", md_text, re.M)
+            title = title_match.group(1).strip() if title_match else label_for(en_src, lang)
+            po = out_path(src)
 
-        toc = md.toc if md.toc_tokens and sum(1 for _ in md.toc_tokens) else ""
-        prev_next = ""
-        if src in ORDER:
-            i = ORDER.index(src)
-            cells = []
-            if i > 0:
-                p = ORDER[i - 1]
-                cells.append(f'<a class="pn prev" href="{rel(po, out_path(p))}"><small>Previous</small><span>{html.escape(label_for(p))}</span></a>')
-            else:
-                cells.append("<span></span>")
-            if i < len(ORDER) - 1:
-                n = ORDER[i + 1]
-                cells.append(f'<a class="pn next" href="{rel(po, out_path(n))}"><small>Next</small><span>{html.escape(label_for(n))}</span></a>')
-            prev_next = f'<nav class="prev-next">{"".join(cells)}</nav>'
+            body, toc = convert(md_text, unicode_ids=(lang != "en"))
+            if lang != "en":
+                # give translated headings the English ids, so anchors match across languages
+                en_ids = heading_ids(convert((ROOT / en_src).read_text())[0])
+                my_ids = heading_ids(body)
+                if len(en_ids) == len(my_ids):
+                    for i, (old, new) in enumerate(zip(my_ids, en_ids)):
+                        tmp = f"__hid{i}__"
+                        body = body.replace(f'id="{old}"', f'id="{tmp}"', 1).replace(f'href="#{old}"', f'href="#{tmp}"')
+                        toc = toc.replace(f'href="#{old}"', f'href="#{tmp}"')
+                    for i, new in enumerate(en_ids):
+                        body = body.replace(f"__hid{i}__", new)
+                        toc = toc.replace(f"__hid{i}__", new)
+                else:
+                    print(f"  note: {src} has {len(my_ids)} headings, English has {len(en_ids)}; anchors not aligned")
+            body = rewrite_links(body, src, po, known)
+            body = checkboxes(body, po)
+            body = callouts(body)
+            body = wrap_tables(body)
 
-        section = next((s for s, items in NAV if any(x == src for x, _ in items)), "")
-        html_out = page(
-            layout,
-            title=html.escape(re.sub(r"[*`]", "", title)),
-            root=rel(po, ""),
-            nav=nav_html(po, src),
-            section=section,
-            content=body,
-            toc=toc,
-            prevnext=prev_next,
-            edit=f"{REPO}/blob/main/{src}",
-        )
-        dest = OUT / po
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(html_out)
-        search.append({"t": re.sub(r"[*`]", "", title), "u": po, "s": section, "h": headings_for_search(md_text)})
+            prev_next = ""
+            order = [o for o in ORDER if o in have]
+            if en_src in order:
+                i = order.index(en_src)
+                cells = []
+                if i > 0:
+                    p = order[i - 1]
+                    cells.append(f'<a class="pn prev" href="{rel(po, out_path(prefix + p))}"><small>{ui["prev"]}</small><span>{html.escape(label_for(p, lang))}</span></a>')
+                else:
+                    cells.append("<span></span>")
+                if i < len(order) - 1:
+                    n = order[i + 1]
+                    cells.append(f'<a class="pn next" href="{rel(po, out_path(prefix + n))}"><small>{ui["next"]}</small><span>{html.escape(label_for(n, lang))}</span></a>')
+                prev_next = f'<nav class="prev-next">{"".join(cells)}</nav>'
 
-    (OUT / "assets" / "search.json").write_text(json.dumps(search))
+            section = next((sec for sec, items in NAV if any(x == en_src for x, _ in items)), "")
+            switch_to = out_path(other["prefix"] + en_src) if en_src in other_have else out_path(other["prefix"] + "README.md")
+            html_out = page(
+                layout,
+                title=html.escape(re.sub(r"[*`]", "", title)),
+                root=rel(po, ""),
+                lang=lang,
+                fonts=BN_FONTS if lang == "bn" else "",
+                home=rel(po, out_path(prefix + "README.md")),
+                switch=rel(po, switch_to),
+                switchlabel=cfg["other_label"],
+                searchfile=f"assets/search.{lang}.json",
+                i18n=html.escape(json.dumps(ui, ensure_ascii=False), quote=False),
+                ui_search=ui["search"], ui_search_ph=ui["search_ph"], ui_toc=ui["toc"], ui_edit=ui["edit"],
+                ui_hint=ui["hint"], ui_brand=ui["brand"],
+                nav=nav_html(po, en_src, lang, have),
+                section=html.escape(tr(lang, section)),
+                content=body,
+                toc=toc,
+                prevnext=prev_next,
+                edit=f"{REPO}/blob/main/{src}",
+            )
+            dest = OUT / po
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(html_out)
+            search.append({"t": re.sub(r"[*`]", "", title), "u": po, "s": tr(lang, section), "h": headings_for_search(md_text)})
+            total += 1
 
-    # Landing page
-    landing = (SITE / "index.html").read_text()
-    (OUT / "index.html").write_text(page(landing, nav=nav_html("index.html", "")))
-    print(f"built {len(sources) + 1} pages into {OUT.relative_to(ROOT)}/")
+        (OUT / "assets" / f"search.{lang}.json").write_text(json.dumps(search, ensure_ascii=False))
+
+        # Landing page for this language
+        landing_file = SITE / ("index.html" if lang == "en" else f"index.{lang}.html")
+        if landing_file.exists() and have:
+            lp = out_path(prefix + "README.md")
+            (OUT / lp).parent.mkdir(parents=True, exist_ok=True)
+            (OUT / lp).write_text(page(
+                landing_file.read_text(),
+                root=rel(lp, ""), switch=rel(lp, out_path(other["prefix"] + "README.md")),
+                switchlabel=cfg["other_label"], searchfile=f"assets/search.{lang}.json",
+                i18n=html.escape(json.dumps(ui, ensure_ascii=False), quote=False),
+            ))
+            total += 1
+
+    print(f"built {total} pages into {OUT.relative_to(ROOT)}/")
 
 
 if __name__ == "__main__":

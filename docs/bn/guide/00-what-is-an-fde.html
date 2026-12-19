@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>00. FDE আসলে কী · FDE Field Guide</title>
+<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn"><span>গাইডে খুঁজুন</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../../guide/00-what-is-an-fde.html">English</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav><div class="nav-section"><div class="nav-title">শুরু</div>
+<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">একটা প্রজেক্ট শেষ করা</a>
+<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের রোডম্যাপ</a>
+<a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
+<a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
+</div>
+<div class="nav-section"><div class="nav-title">রোল</div>
+<a class="nav-link active" href="../../bn/guide/00-what-is-an-fde.html">00 · FDE কী</a>
+<a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
+</div>
+<div class="nav-section"><div class="nav-title">বিল্ড</div>
+<a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
+<a class="nav-link" href="../../bn/guide/03-ai-capabilities-and-limits.html">03 · AI কী পারে, কী পারে না</a>
+<a class="nav-link" href="../../bn/guide/04-building-with-llm-apis.html">04 · LLM API দিয়ে বিল্ড</a>
+<a class="nav-link" href="../../bn/guide/05-platform-decisions.html">05 · প্ল্যাটফর্ম সিদ্ধান্ত</a>
+<a class="nav-link" href="../../bn/guide/06-coding-agents-in-customer-repos.html">06 · Coding agent</a>
+<a class="nav-link" href="../../bn/guide/07-connecting-customer-systems.html">07 · কাস্টমারের সিস্টেম</a>
+<a class="nav-link" href="../../bn/guide/08-packaging-reuse.html">08 · প্যাকেজিং</a>
+<a class="nav-link" href="../../bn/guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
+<a class="nav-link" href="../../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
+<a class="nav-link" href="../../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">ডেলিভারি</div>
+<a class="nav-link" href="../../bn/guide/10-delivery-methodology.html">10 · ডেলিভারি পদ্ধতি</a>
+<a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
+<a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
+<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
+</div>
+<div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
+<a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+<a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
+</div>
+<div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
+<a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
+<a class="nav-link" href="../../bn/case-study/index.html">পুরো একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
+<a class="nav-link" href="../../bn/real-world.html">বাস্তব দুনিয়ার শিক্ষা</a>
+</div>
+<div class="nav-section"><div class="nav-title">টেমপ্লেট</div>
+<a class="nav-link" href="../../bn/templates/index.html">সব টেমপ্লেট</a>
+<a class="nav-link" href="../../bn/templates/pilot-plan.html">Pilot plan</a>
+<a class="nav-link" href="../../bn/templates/discovery-questions.html">Discovery প্রশ্ন</a>
+<a class="nav-link" href="../../bn/templates/use-case-scorecard.html">Use case scorecard</a>
+<a class="nav-link" href="../../bn/templates/baseline-capture.html">Baseline capture</a>
+<a class="nav-link" href="../../bn/templates/risk-register.html">Risk register</a>
+<a class="nav-link" href="../../bn/templates/weekly-status.html">সাপ্তাহিক আপডেট</a>
+<a class="nav-link" href="../../bn/templates/solution-spec.html">Solution spec</a>
+<a class="nav-link" href="../../bn/templates/handoff.html">Handoff</a>
+</div>
+<div class="nav-section"><div class="nav-title">রেফারেন্স</div>
+<a class="nav-link" href="../../bn/resources.html">রিসোর্স</a>
+<a class="nav-link" href="../../bn/glossary.html">শব্দকোষ</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article">
+      <div class="eyebrow">রোল</div>
+      <h1 id="00-what-an-fde-is">00. FDE আসলে কী<a class="anchor" href="#00-what-an-fde-is" title="Permanent link">#</a></h1>
+<h2 id="the-short-version">সংক্ষেপে<a class="anchor" href="#the-short-version" title="Permanent link">#</a></h2>
+<p>Forward Deployed Engineer হলেন এমন একজন software engineer, যিনি customer-এর টিমের ভেতরে বসে কাজ করেন, যাতে একটা product (সাধারণত AI বা data platform) ওই customer-এর ব্যবসায় সত্যিকারের কাজে লাগে। আপনি code লেখেন, scope ঠিক করেন, পরের ধাপটা বিক্রি করেন, আর শেখান।</p>
+<p>পদটার শুরু Palantir-এ। সেখানে engineer-দের সত্যিই client-এর অফিসে "সামনে পাঠানো" হতো। এখন বেশিরভাগ AI lab আর অনেক AI startup FDE নিয়োগ দেয়। কারণ "model এটা পারে" আর "এই কোম্পানি সত্যিই এটা করছে", এই দুইয়ের মাঝের ফাঁকটা বিশাল। সেই ফাঁক ভরাট করতে লাগে engineering, slide দিয়ে হয় না।</p>
+<h2 id="what-a-week-looks-like">একটা সপ্তাহ কেমন যায়<a class="anchor" href="#what-a-week-looks-like" title="Permanent link">#</a></h2>
+<p>চলমান একটা engagement-এ মোটামুটি এরকম:</p>
+<ul>
+<li><strong>সোম:</strong> customer-এর champion-এর সাথে status call, গত সপ্তাহের সংখ্যাগুলো দেখা, নতুন করে priority ঠিক করা</li>
+<li><strong>মঙ্গল থেকে বুধ:</strong> customer-এর repo বা environment-এ ডুবে থেকে পরের slice বানানো</li>
+<li><strong>বৃহস্পতি:</strong> দুই-তিনজন আসল user-এর পাশে বসা, তারা কীভাবে ব্যবহার করছে দেখা, কোথায় ভাঙছে লিখে রাখা</li>
+<li><strong>শুক্র:</strong> সবচেয়ে খারাপ সমস্যাটা ঠিক করা, eval set আপডেট করা, সাপ্তাহিক update লেখা, risk-গুলো জানিয়ে দেওয়া</li>
+</ul>
+<p>দুই engagement-এর মাঝের সময়ে: পরের engagement-টা যাচাই করা, বারবার কাজে লাগবে এমন tooling লেখা, আর product-এর ঘাটতিগুলো নিজের engineering টিমকে জানানো।</p>
+<h2 id="how-its-different-from-nearby-roles">কাছাকাছি role-গুলোর সাথে পার্থক্য<a class="anchor" href="#how-its-different-from-nearby-roles" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>মূল output</th>
+<th>Code লেখে?</th>
+<th>ফলাফলের দায় নেয়?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software engineer</td>
+<td>নিজের product-এর feature</td>
+<td>হ্যাঁ, সারাদিন</td>
+<td>নিজের product-এর জন্য</td>
+</tr>
+<tr>
+<td>Sales / solutions engineer</td>
+<td>Demo, technical win, deal close করার জন্য POC</td>
+<td>কিছুটা</td>
+<td>Deal close হওয়া পর্যন্ত</td>
+</tr>
+<tr>
+<td>Consultant</td>
+<td>পরামর্শ, deck, মাঝে মাঝে কিছু বানায়</td>
+<td>মাঝে মাঝে</td>
+<td>SOW-এর পরে খুব কমই</td>
+</tr>
+<tr>
+<td>Customer success</td>
+<td>Adoption, renewal</td>
+<td>না</td>
+<td>Account-এর স্বাস্থ্য</td>
+</tr>
+<tr>
+<td><strong>FDE</strong></td>
+<td><strong>Customer-এর environment-এ চালু একটা pilot, সাথে মাপা ফলাফল</strong></td>
+<td><strong>হ্যাঁ, অনেক</strong></td>
+<td><strong>হ্যাঁ, যতক্ষণ না সেটা live হয়ে মানুষ ব্যবহার করছে</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>জিনিসটা সত্যিই কাজ করছে কি না, production-এ, আসল user-দের জন্য, সংখ্যাসহ, এর জবাবদিহি একজনেরই। তিনি FDE।</p>
+<h2 id="the-three-hats">তিনটা টুপি<a class="anchor" href="#the-three-hats" title="Permanent link">#</a></h2>
+<ol>
+<li><strong>Engineer.</strong> অচেনা codebase-এ, সময়ের চাপে, আপনি আসল code লেখেন। Integration, data plumbing, agent logic, eval, deployment।</li>
+<li><strong>Product-এর মানুষ.</strong> কোনটা আগে বানাবেন আর কোনটাকে না বলবেন, সেটা আপনিই ঠিক করেন। আপনি সেই সরু slice-টা খুঁজে বের করেন যেটা দ্রুত value প্রমাণ করে।</li>
+<li><strong>ভরসার পরামর্শদাতা.</strong> আপনি সীমাবদ্ধতাগুলো সৎভাবে বোঝান, প্রত্যাশা সামলান, আর এমন ব্যবস্থা করেন যাতে আপনি চলে যাওয়ার পর customer-এর টিম নিজেরাই এটা চালাতে পারে।</li>
+</ol>
+<p>বেশিরভাগ engineer প্রথম টুপিতে ভালো। কিন্তু এই কাজে জেতা-হারা ঠিক হয় মূলত দ্বিতীয় আর তৃতীয় টুপিতে।</p>
+<h2 id="where-fdes-come-from">FDE-রা কোথা থেকে আসে<a class="anchor" href="#where-fdes-come-from" title="Permanent link">#</a></h2>
+<p>সাধারণত এই ধরনের background থেকে:</p>
+<ul>
+<li>Full stack বা backend engineer, যারা এমন feature বানাতে বানাতে ক্লান্ত যেগুলো কেউ ব্যবহার করে না</li>
+<li>Startup-এর founding engineer (সব কাজ নিজে করা আর user-দের সাথে কথা বলায় অভ্যস্ত)</li>
+<li>Solutions engineer, যারা আরও বেশি build করতে চান</li>
+<li>Data engineer আর ML engineer, যারা ব্যবসার আরও কাছে থেকে কাজ করতে চান</li>
+</ul>
+<p>আপনি যদি একটা product শুরু থেকে শেষ পর্যন্ত বানিয়ে থাকেন আর তার user-দের সাথে কথা বলে থাকেন, তাহলে দরকারি কাঁচামালের বেশিরভাগটাই আপনার আছে।</p>
+<h2 id="what-makes-it-hard">কাজটা কঠিন কেন<a class="anchor" href="#what-makes-it-hard" title="Permanent link">#</a></h2>
+<ul>
+<li>প্রতিটা customer আলাদা: stack, data-র মান, ভেতরের রাজনীতি, security-র নিয়ম</li>
+<li>পরিষ্কার requirement প্রায় কখনোই পাবেন না। পাবেন "AI কি আমাদের support queue-তে কোনো সাহায্য করতে পারবে?"</li>
+<li>অনেক সময় মিটিং রুমে আপনার কোম্পানির একমাত্র মানুষ আপনিই</li>
+<li>সাফল্য মাপা হয় customer-এর সংখ্যায়, আপনার commit-এ না</li>
+<li>আপনাকে একসময় চলে যেতে হবে। যে জিনিস শুধু আপনিই চালাতে পারেন, সেটা ব্যর্থতা</li>
+</ul>
+<h2 id="real-world">বাস্তব দুনিয়া থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<ul>
+<li>Palantir এই role-টা দাঁড় করিয়েছে "Delta" engineer-দের দিয়ে, যাদের একটাই customer-এর কাছে পাঠানো হয়। তাদের সাথে থাকে "Echo" staff, যারা mission আর adoption-এর দায়িত্বে। দেখুন <a href="../../bn/real-world.html#1-palantir-invents-the-role">বাস্তব উদাহরণ #1</a></li>
+<li>বেশিরভাগ AI pilot আটকে যায় integration আর workflow-তে, model-এর মানে না। এজন্যই কোম্পানিগুলো FDE নিয়োগ দেয়। দেখুন <a href="../../bn/real-world.html#2-most-ai-pilots-go-nowhere">#2</a></li>
+</ul>
+<h2 id="youre-done-with-this-module-when">কখন বুঝবেন শেষ হয়েছে<a class="anchor" href="#youre-done-with-this-module-when" title="Permanent link">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/00-what-is-an-fde.html#1" ><span>আপনি একজন বন্ধুকে দুই বাক্যে FDE role-টা বোঝাতে পারেন</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/00-what-is-an-fde.html#2" ><span>তিন টুপির মধ্যে কোনটায় আপনি সবচেয়ে দুর্বল সেটা বলতে পারেন, আর সেটা নিয়ে যে module আছে তা পড়ে ফেলেছেন</li>
+</ul>
+      <nav class="prev-next"><span></span><a class="pn next" href="../../bn/guide/01-mindset.html"><small>পরের</small><span>01 · মাইন্ডসেট</span></a></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/guide/00-what-is-an-fde.md">GitHub এ এই পেজ এডিট করুন</a>
+        <span>MIT · FDE ফিল্ড গাইড</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc">
+    <div class="toc-title">এই পেজে</div>
+    <div class="toc">
+<ul>
+<li><a href="#the-short-version">সংক্ষেপে</a></li>
+<li><a href="#what-a-week-looks-like">একটা সপ্তাহ কেমন যায়</a></li>
+<li><a href="#how-its-different-from-nearby-roles">কাছাকাছি role-গুলোর সাথে পার্থক্য</a></li>
+<li><a href="#the-three-hats">তিনটা টুপি</a></li>
+<li><a href="#where-fdes-come-from">FDE-রা কোথা থেকে আসে</a></li>
+<li><a href="#what-makes-it-hard">কাজটা কঠিন কেন</a></li>
+<li><a href="#real-world">বাস্তব দুনিয়া থেকে</a></li>
+<li><a href="#youre-done-with-this-module-when">কখন বুঝবেন শেষ হয়েছে</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "গাইডে খুঁজুন", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…", "toc": "এই পেজে", "edit": "GitHub এ এই পেজ এডিট করুন", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "বাস্তব ঘটনা", "done": "চেকলিস্ট", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি"};</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

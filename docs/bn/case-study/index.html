@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>হাতে কলমে case study: শুরু থেকে শেষ পর্যন্ত একটা পুরো pilot · FDE Field Guide</title>
+<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn"><span>গাইডে খুঁজুন</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../../case-study/index.html">English</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav><div class="nav-section"><div class="nav-title">শুরু</div>
+<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">একটা প্রজেক্ট শেষ করা</a>
+<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের রোডম্যাপ</a>
+<a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
+<a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
+</div>
+<div class="nav-section"><div class="nav-title">রোল</div>
+<a class="nav-link" href="../../bn/guide/00-what-is-an-fde.html">00 · FDE কী</a>
+<a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
+</div>
+<div class="nav-section"><div class="nav-title">বিল্ড</div>
+<a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
+<a class="nav-link" href="../../bn/guide/03-ai-capabilities-and-limits.html">03 · AI কী পারে, কী পারে না</a>
+<a class="nav-link" href="../../bn/guide/04-building-with-llm-apis.html">04 · LLM API দিয়ে বিল্ড</a>
+<a class="nav-link" href="../../bn/guide/05-platform-decisions.html">05 · প্ল্যাটফর্ম সিদ্ধান্ত</a>
+<a class="nav-link" href="../../bn/guide/06-coding-agents-in-customer-repos.html">06 · Coding agent</a>
+<a class="nav-link" href="../../bn/guide/07-connecting-customer-systems.html">07 · কাস্টমারের সিস্টেম</a>
+<a class="nav-link" href="../../bn/guide/08-packaging-reuse.html">08 · প্যাকেজিং</a>
+<a class="nav-link" href="../../bn/guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
+<a class="nav-link" href="../../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
+<a class="nav-link" href="../../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">ডেলিভারি</div>
+<a class="nav-link" href="../../bn/guide/10-delivery-methodology.html">10 · ডেলিভারি পদ্ধতি</a>
+<a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
+<a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
+<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
+</div>
+<div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
+<a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+<a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
+</div>
+<div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
+<a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
+<a class="nav-link active" href="../../bn/case-study/index.html">পুরো একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
+<a class="nav-link" href="../../bn/real-world.html">বাস্তব দুনিয়ার শিক্ষা</a>
+</div>
+<div class="nav-section"><div class="nav-title">টেমপ্লেট</div>
+<a class="nav-link" href="../../bn/templates/index.html">সব টেমপ্লেট</a>
+<a class="nav-link" href="../../bn/templates/pilot-plan.html">Pilot plan</a>
+<a class="nav-link" href="../../bn/templates/discovery-questions.html">Discovery প্রশ্ন</a>
+<a class="nav-link" href="../../bn/templates/use-case-scorecard.html">Use case scorecard</a>
+<a class="nav-link" href="../../bn/templates/baseline-capture.html">Baseline capture</a>
+<a class="nav-link" href="../../bn/templates/risk-register.html">Risk register</a>
+<a class="nav-link" href="../../bn/templates/weekly-status.html">সাপ্তাহিক আপডেট</a>
+<a class="nav-link" href="../../bn/templates/solution-spec.html">Solution spec</a>
+<a class="nav-link" href="../../bn/templates/handoff.html">Handoff</a>
+</div>
+<div class="nav-section"><div class="nav-title">রেফারেন্স</div>
+<a class="nav-link" href="../../bn/resources.html">রিসোর্স</a>
+<a class="nav-link" href="../../bn/glossary.html">শব্দকোষ</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article">
+      <div class="eyebrow">প্র্যাকটিস</div>
+      <h1 id="worked-case-study-a-full-pilot-start-to-finish">হাতে কলমে case study: শুরু থেকে শেষ পর্যন্ত একটা পুরো pilot<a class="anchor" href="#worked-case-study-a-full-pilot-start-to-finish" title="Permanent link">#</a></h1>
+<blockquote class="note">
+<p><strong>কাল্পনিক উদাহরণ।</strong> "Harbor Freight Co." আর নিচের প্রতিটা সংখ্যা শেখানোর জন্য বানানো। তবে এর কাঠামো (stage, document, সিদ্ধান্ত) সত্যিকারের একটা engagement এর মতোই। ফাঁকা <a href="../../bn/templates/index.html">templates</a> এর পাশে এটাকে model answer হিসেবে ব্যবহার করুন।</p>
+</blockquote>
+<h2 id="the-ask">চাওয়াটা কী<a class="anchor" href="#the-ask" title="Permanent link">#</a></h2>
+<p>Harbor Freight Co. মাঝারি আকারের একটা logistics কোম্পানি। 60 জন support agent মাসে প্রায় 40,000 email আর chat ticket সামলায়। COO account team কে বললেন: "আমরা customer support এ AI চাই।"</p>
+<p>এটা এখনো কোনো use case না। এটা শুধু একটা দিক।</p>
+<h2 id="week-0-discovery">Week 0: discovery<a class="anchor" href="#week-0-discovery" title="Permanent link">#</a></h2>
+<p>FDE তিনটা session করে: একটা COO এর সাথে, একটা support lead এর সাথে, আর দুই ঘণ্টা agent দের পাশে বসে।</p>
+<p>যা জানা গেল:</p>
+<ul>
+<li>COO এর আসল লক্ষ্য: 20 জন temp না নিয়েই peak season সামলানো (Nov থেকে Dec, volume +60%)</li>
+<li>সবচেয়ে বেশি সময় খায় যে কাজ: "আমার order কোথায়" (WISMO) আর damaged item ticket এর reply লেখা। Agent রা দুটো system থেকে tracking info copy করে, আর policy র লেখা হাতে নতুন করে লেখে</li>
+<li>38% ticket WISMO, 14% damaged বা ভুল item</li>
+<li>Quality দেখে একটা QA team, যারা 5% ticket কে 100 point এর rubric এ score করে</li>
+<li>নতুন agent দের পুরো গতিতে আসতে 6 সপ্তাহ লাগে</li>
+<li>Data: ticket আছে Zendesk এ, order একটা Postgres DB তে, carrier tracking একটা API দিয়ে, policy Confluence এ</li>
+</ul>
+<h2 id="use-case-scoring">Use case scoring<a class="anchor" href="#use-case-scoring" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Value</th>
+<th>Fit</th>
+<th>Data</th>
+<th>Measure</th>
+<th>Risk</th>
+<th>Sponsor</th>
+<th>Users</th>
+<th>Speed</th>
+<th>Expand</th>
+<th>Total /90</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WISMO + damaged ticket এর reply draft করা</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+<td><strong>83</strong></td>
+</tr>
+<tr>
+<td>সব ticket এ পুরোপুরি automatic reply</td>
+<td>5</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>1</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>5</td>
+<td>59 (risk এ red flag)</td>
+</tr>
+<tr>
+<td>Category ধরে auto routing</td>
+<td>3</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>3</td>
+<td>3</td>
+<td>5</td>
+<td>3</td>
+<td>72</td>
+</tr>
+<tr>
+<td>Carrier claim call এর summary</td>
+<td>2</td>
+<td>4</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>51</td>
+</tr>
+</tbody>
+</table></div>
+<p>সিদ্ধান্ত: <strong>WISMO আর damaged item ticket এর reply draft হবে, agent review করে পাঠাবে।</strong> Routing গেল phase 2 এর list এ।</p>
+<h2 id="the-pilot-plan-summary">Pilot plan (সংক্ষেপে)<a class="anchor" href="#the-pilot-plan-summary" title="Permanent link">#</a></h2>
+<p><strong>Goal.</strong> Team B এর 15 জন agent এর জন্য, 6 সপ্তাহে, WISMO আর damaged item ticket এর average handle time অন্তত 30% কমানো, QA score একটুও না কমিয়ে।</p>
+<p><strong>Slice one.</strong> Zendesk এ একটা "Draft reply" button। এটা order আর live tracking টেনে আনে, প্রাসঙ্গিক policy পড়ে, আর policy cite করে একটা reply draft করে। Agent edit করে পাঠায়। কিছুই নিজে থেকে পাঠানো হয় না।</p>
+<p><strong>Out of scope.</strong> অন্য ধরনের ticket, automatic sending, refund, phone channel, routing।</p>
+<p><strong>সিদ্ধান্ত (module 05)।</strong></p>
+<ul>
+<li>Entry point: direct API, Zendesk এ sidebar app হিসেবে embed করা (agent রা সারাদিন Zendesk এই থাকে, তাই বাড়তি click নেই)</li>
+<li>Feature: tool use (orders DB, tracking API), citation সহ policy র ওপর retrieval, draft আর তার confidence এর জন্য structured output</li>
+<li>Model: prototype হয়েছে top tier এ। 150 case এর eval এ mid tier এর score ছিল 1 point এর মধ্যে, আর খরচ প্রায় অর্ধেক। তাই ship হচ্ছে mid tier দিয়ে। Readout এ আবার দেখা হবে</li>
+<li>Context: প্রতিটা ticket এর জন্য policy retrieve হয়, order data আসে scoped service account দিয়ে read only tool এর মাধ্যমে</li>
+</ul>
+<p><strong>Baseline (2 সপ্তাহ, Team B, Zendesk timestamp + QA score থেকে)।</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Avg handle time, WISMO</td>
+<td>7.8 মিনিট</td>
+</tr>
+<tr>
+<td>Avg handle time, damaged item</td>
+<td>11.4 মিনিট</td>
+</tr>
+<tr>
+<td>QA score (sample করা)</td>
+<td>86 / 100</td>
+</tr>
+<tr>
+<td>7 দিনের মধ্যে reopen rate</td>
+<td>9%</td>
+</tr>
+<tr>
+<td>Agent effort survey (1 থেকে 5, 5 = কষ্টকর)</td>
+<td>3.9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Success measure (build শুরুর আগেই COO আর support lead এর সই করা)।</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ধরন</th>
+<th>Metric</th>
+<th>Target</th>
+<th>Minimum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary</td>
+<td>In scope ticket এর handle time</td>
+<td>−30%</td>
+<td>−15%</td>
+</tr>
+<tr>
+<td>Guardrail</td>
+<td>QA score</td>
+<td>≥ 86</td>
+<td>≥ 84</td>
+</tr>
+<tr>
+<td>Guardrail</td>
+<td>Reopen rate</td>
+<td>≤ 9%</td>
+<td>≤ 10%</td>
+</tr>
+<tr>
+<td>Guardrail</td>
+<td>ভুল policy বা ভুল order info পাঠানো</td>
+<td>0 confirmed</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Adoption</td>
+<td>Week 4 এর মধ্যে agent রা eligible ticket এর ≥ 60% এ draft ব্যবহার করছে</td>
+<td>80% agent</td>
+<td>60%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Decision rule.</strong> Primary + সব guardrail পূরণ হলে → peak এর আগেই 60 জন agent এর সবার কাছে scale। Minimum আর target এর মাঝামাঝি হলে → fix সহ আরও 3 সপ্তাহ। কোনো guardrail ভাঙলে → থামা আর review।</p>
+<h2 id="weeks-1-to-6-what-actually-happened">Week 1 থেকে 6: বাস্তবে যা ঘটল<a class="anchor" href="#weeks-1-to-6-what-actually-happened" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Week 1.</strong> Orders DB র access পেতে 6 দিন লাগল (আশা ছিল 2 দিন)। FDE এই ফাঁকে একটা sample export এর ওপর build করে গেছে, তাই কোনো সময় নষ্ট হয়নি। Eval set v1: 150টা সত্যিকারের ticket, সাথে QA এর grade করা reference reply</li>
+<li><strong>Week 2.</strong> প্রথম দফায় 15 জন agent কে এক ঘণ্টার hands on session এ onboard করা হলো। দুজন agent এর দারুণ পছন্দ হলো, তিনজন পাত্তাই দিল না</li>
+<li><strong>Week 3.</strong> সবচেয়ে বড় অভিযোগ: draft বেশি লম্বা আর বেশি formal। সেরা agent দের কাছ থেকে তিনটা সত্যিকারের "দারুণ reply" এর উদাহরণ নিয়ে prompt ঠিক করা হলো। Draft এর ব্যবহার 41% থেকে লাফিয়ে 67% এ উঠল</li>
+<li><strong>Week 4.</strong> একটা draft নতুন 48 ঘণ্টার বদলে পুরোনো 24 ঘণ্টার damage window উল্লেখ করল। কারণ: Confluence এ policy র দুটো version। Fix: retrieval কে "current" policy space এ সীমাবদ্ধ করা হলো, আর case টা eval set এ যোগ হলো। Risk register এ log করা হলো, আর সেদিনই sponsor কে জানানো হলো</li>
+<li><strong>Week 5.</strong> সবচেয়ে বেশি লাভ হলো নতুন agent দের, যা support copilot নিয়ে প্রকাশিত research এর সাথে মেলে। Support lead routing চাইলেন, সেটা গেল phase 2 এর list এ</li>
+<li><strong>Week 6.</strong> Readout</li>
+</ul>
+<h2 id="results">ফলাফল<a class="anchor" href="#results" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Baseline</th>
+<th>Week 6</th>
+<th>Target</th>
+<th>ফলাফল</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Handle time, WISMO</td>
+<td>7.8 মিনিট</td>
+<td>4.6 মিনিট</td>
+<td>−30%</td>
+<td>−41% ✅</td>
+</tr>
+<tr>
+<td>Handle time, damaged</td>
+<td>11.4 মিনিট</td>
+<td>7.9 মিনিট</td>
+<td>−30%</td>
+<td>−31% ✅</td>
+</tr>
+<tr>
+<td>QA score</td>
+<td>86</td>
+<td>88</td>
+<td>≥ 86</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Reopen rate</td>
+<td>9%</td>
+<td>8%</td>
+<td>≤ 9%</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>ভুল info পাঠানো</td>
+<td>n/a</td>
+<td>0 confirmed (1টা review এ agent ধরে ফেলেছে)</td>
+<td>0</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Adoption</td>
+<td>n/a</td>
+<td>15 জনের মধ্যে 13 জন agent ≥ 60%</td>
+<td>80%</td>
+<td>✅ (87%)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ROI (module 15 থেকে)।</strong> 60 জন agent মিলিয়ে মাসে প্রায় 20,800টা in scope ticket (40,000 এর 52%)। প্রতি ticket এ গড়ে প্রায় 3.5 মিনিট বাঁচে → মাসে মোটামুটি 1,200 ঘণ্টা। $28 loaded cost ধরলে মাসে প্রায় $34,000 এর capacity, যেখানে model এর খরচ মাসে প্রায় $400। Peak season এর temp hiring এর বেশিরভাগটা সামলানোর মতো capacity।</p>
+<p><strong>Recommendation.</strong> November এর আগে দুই দফায় 60 জন agent এর সবার কাছে scale করা। Phase 2: auto routing (score 72) আর draft কে billing ticket পর্যন্ত বাড়ানো।</p>
+<h2 id="what-made-it-work">কী কারণে এটা কাজ করল<a class="anchor" href="#what-made-it-work" title="Permanent link">#</a></h2>
+<ol>
+<li>ঝাপসা চাওয়াটা হয়ে গেল একটা সরু, মাপা যায় এমন workflow</li>
+<li>এক লাইন code লেখার আগেই baseline আর success measure এ সই হয়েছিল</li>
+<li>একজন মানুষ loop এ ছিল, তাই একটা ভুল policy draft হলো একটা শিক্ষা, incident না</li>
+<li>Tool টা ছিল সেখানেই, যেখানে agent রা আগে থেকে কাজ করত</li>
+<li>User দের সবচেয়ে বড় অভিযোগ যে সপ্তাহে উঠেছে, সেই সপ্তাহেই ঠিক করা হয়েছে</li>
+<li>খারাপ খবরটা (policy র ভুল) সেদিনই sponsor এর কাছে গেছে</li>
+</ol>
+<p>এই pattern গুলোর পেছনের সত্যিকারের ঘটনাগুলো দেখুন <a href="../../bn/real-world.html">REAL-WORLD.md</a> এ।</p>
+      
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/case-study/README.md">GitHub এ এই পেজ এডিট করুন</a>
+        <span>MIT · FDE ফিল্ড গাইড</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc">
+    <div class="toc-title">এই পেজে</div>
+    <div class="toc">
+<ul>
+<li><a href="#the-ask">চাওয়াটা কী</a></li>
+<li><a href="#week-0-discovery">Week 0: discovery</a></li>
+<li><a href="#use-case-scoring">Use case scoring</a></li>
+<li><a href="#the-pilot-plan-summary">Pilot plan (সংক্ষেপে)</a></li>
+<li><a href="#weeks-1-to-6-what-actually-happened">Week 1 থেকে 6: বাস্তবে যা ঘটল</a></li>
+<li><a href="#results">ফলাফল</a></li>
+<li><a href="#what-made-it-work">কী কারণে এটা কাজ করল</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "গাইডে খুঁজুন", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…", "toc": "এই পেজে", "edit": "GitHub এ এই পেজ এডিট করুন", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "বাস্তব ঘটনা", "done": "চেকলিস্ট", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি"};</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

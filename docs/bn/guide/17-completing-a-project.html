@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17. FDE হিসেবে একটা project শেষ করা: role আর তার দায়িত্ব · FDE Field Guide</title>
+<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn"><span>গাইডে খুঁজুন</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../../guide/17-completing-a-project.html">English</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav><div class="nav-section"><div class="nav-title">শুরু</div>
+<a class="nav-link active" href="../../bn/guide/17-completing-a-project.html">একটা প্রজেক্ট শেষ করা</a>
+<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের রোডম্যাপ</a>
+<a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
+<a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
+</div>
+<div class="nav-section"><div class="nav-title">রোল</div>
+<a class="nav-link" href="../../bn/guide/00-what-is-an-fde.html">00 · FDE কী</a>
+<a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
+</div>
+<div class="nav-section"><div class="nav-title">বিল্ড</div>
+<a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
+<a class="nav-link" href="../../bn/guide/03-ai-capabilities-and-limits.html">03 · AI কী পারে, কী পারে না</a>
+<a class="nav-link" href="../../bn/guide/04-building-with-llm-apis.html">04 · LLM API দিয়ে বিল্ড</a>
+<a class="nav-link" href="../../bn/guide/05-platform-decisions.html">05 · প্ল্যাটফর্ম সিদ্ধান্ত</a>
+<a class="nav-link" href="../../bn/guide/06-coding-agents-in-customer-repos.html">06 · Coding agent</a>
+<a class="nav-link" href="../../bn/guide/07-connecting-customer-systems.html">07 · কাস্টমারের সিস্টেম</a>
+<a class="nav-link" href="../../bn/guide/08-packaging-reuse.html">08 · প্যাকেজিং</a>
+<a class="nav-link" href="../../bn/guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
+<a class="nav-link" href="../../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
+<a class="nav-link" href="../../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">ডেলিভারি</div>
+<a class="nav-link" href="../../bn/guide/10-delivery-methodology.html">10 · ডেলিভারি পদ্ধতি</a>
+<a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
+<a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
+<a class="nav-link active" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
+</div>
+<div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
+<a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+<a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
+</div>
+<div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
+<a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
+<a class="nav-link" href="../../bn/case-study/index.html">পুরো একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
+<a class="nav-link" href="../../bn/real-world.html">বাস্তব দুনিয়ার শিক্ষা</a>
+</div>
+<div class="nav-section"><div class="nav-title">টেমপ্লেট</div>
+<a class="nav-link" href="../../bn/templates/index.html">সব টেমপ্লেট</a>
+<a class="nav-link" href="../../bn/templates/pilot-plan.html">Pilot plan</a>
+<a class="nav-link" href="../../bn/templates/discovery-questions.html">Discovery প্রশ্ন</a>
+<a class="nav-link" href="../../bn/templates/use-case-scorecard.html">Use case scorecard</a>
+<a class="nav-link" href="../../bn/templates/baseline-capture.html">Baseline capture</a>
+<a class="nav-link" href="../../bn/templates/risk-register.html">Risk register</a>
+<a class="nav-link" href="../../bn/templates/weekly-status.html">সাপ্তাহিক আপডেট</a>
+<a class="nav-link" href="../../bn/templates/solution-spec.html">Solution spec</a>
+<a class="nav-link" href="../../bn/templates/handoff.html">Handoff</a>
+</div>
+<div class="nav-section"><div class="nav-title">রেফারেন্স</div>
+<a class="nav-link" href="../../bn/resources.html">রিসোর্স</a>
+<a class="nav-link" href="../../bn/glossary.html">শব্দকোষ</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article">
+      <div class="eyebrow">শুরু</div>
+      <h1 id="17-completing-a-project-as-an-fde-the-role-and-its-responsibilities">17. FDE হিসেবে একটা project শেষ করা: role আর তার দায়িত্ব<a class="anchor" href="#17-completing-a-project-as-an-fde-the-role-and-its-responsibilities" title="Permanent link">#</a></h1>
+<p>এক পাতায় পুরো চাকরিটা। প্রথম engagement এর আগে যদি মাত্র একটা module পড়েন, এটাই পড়ুন।</p>
+<h2 id="what-youre-responsible-for">আপনার দায়িত্ব কী<a class="anchor" href="#what-youre-responsible-for" title="Permanent link">#</a></h2>
+<p>একজন FDE একটা জিনিসের জন্যই জবাবদিহি করেন: <strong>customer যেন product থেকে একটা মাপা result পায়, আর আপনাকে ছাড়াই সেটা চালিয়ে যেতে পারে।</strong> নিচের সবকিছু এই এক লক্ষ্যের জন্য।</p>
+<p>আপনার দায়িত্ব ছয়টা ভাগে পড়ে:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ক্ষেত্র</th>
+<th>আপনার নিজের</th>
+<th>আপনার নয় (তবে প্রভাব রাখতেই হবে)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Problem</strong></td>
+<td>যা চাওয়া হয়েছে তাকে একটা scoped, মাপা যায় এমন use case এ রূপ দেওয়া</td>
+<td>Customer এর business strategy</td>
+</tr>
+<tr>
+<td><strong>Plan</strong></td>
+<td>Pilot plan, baseline এর পদ্ধতি, success measure, timeline</td>
+<td>Contract আর pricing (account team)</td>
+</tr>
+<tr>
+<td><strong>Build</strong></td>
+<td>তাদের environment এ চালু software: integration, prompt, tool, eval</td>
+<td>তাদের infrastructure আর security policy</td>
+</tr>
+<tr>
+<td><strong>Adoption</strong></td>
+<td>First wave কে সত্যিই ব্যবহার করানো, তাদের সবচেয়ে বড় কষ্টটা দূর করা</td>
+<td>তাদের manager রা লোকজনকে সময় দিচ্ছেন কি না</td>
+</tr>
+<tr>
+<td><strong>Truth</strong></td>
+<td>সৎ সংখ্যা, খারাপ খবর আগেভাগে, পরিষ্কার সীমা</td>
+<td>সংখ্যাগুলো তাদের পছন্দ হলো কি না</td>
+</tr>
+<tr>
+<td><strong>Handover</strong></td>
+<td>Docs, runbook, একজন trained owner, পরিচ্ছন্ন exit</td>
+<td>Owner হিসেবে তারা কাকে দেবে (তবে একজন থাকতেই হবে, এটা জোর দিয়ে বলুন)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-project-phase-by-phase">Project টা, phase ধরে ধরে<a class="anchor" href="#the-project-phase-by-phase" title="Permanent link">#</a></h2>
+<h3 id="phase-1-discover-week-0-to-1">Phase 1. Discover (week 0 থেকে 1)<a class="anchor" href="#phase-1-discover-week-0-to-1" title="Permanent link">#</a></h3>
+<p><strong>লক্ষ্য:</strong> আসল সমস্যাটা বোঝা আর ঠিক slice টা বেছে নেওয়া।</p>
+<p>আপনার দায়িত্ব:</p>
+<ul>
+<li>Sales কী প্রতিশ্রুতি দিয়েছে পড়ুন। ফাঁক দেখলে সেদিনই জানান</li>
+<li>Sponsor, champion আর সত্যিকারের user দের সাথে discovery করুন (<a href="../../bn/templates/discovery-questions.html">question bank</a>)</li>
+<li>মানুষকে কাজটা করতে দেখুন আর সময় মাপুন</li>
+<li>সম্ভাব্য use case গুলো score করুন (<a href="../../bn/templates/use-case-scorecard.html">scorecard</a>)</li>
+<li>Access, data আর security review এখনই চেয়ে রাখুন</li>
+</ul>
+<p><strong>শেষ হয়েছে যখন:</strong> একটা use case বাছা হয়েছে, sponsor রাজি, access চাওয়া হয়েছে, security review শুরু হয়েছে।</p>
+<h3 id="phase-2-plan-week-1">Phase 2. Plan (week 1)<a class="anchor" href="#phase-2-plan-week-1" title="Permanent link">#</a></h3>
+<p><strong>লক্ষ্য:</strong> কেউ কিছু বানানোর আগেই ঠিক করে নেওয়া, success বলতে কী বোঝাবে।</p>
+<p>আপনার দায়িত্ব:</p>
+<ul>
+<li>Baseline ধরে রাখুন (<a href="../../bn/templates/baseline-capture.html">template</a>)</li>
+<li>Pilot plan লিখুন: slice one, out of scope, target আর minimum সহ success measure, decision rule, first wave এর user রা (<a href="../../bn/templates/pilot-plan.html">template</a>)</li>
+<li>চারটা platform decision নিন আর কেন নিলেন লিখে রাখুন (module 05)</li>
+<li>Risk register খুলুন (<a href="../../bn/templates/risk-register.html">template</a>)</li>
+</ul>
+<p><strong>শেষ হয়েছে যখন:</strong> sponsor pilot plan এ <strong>sign</strong> করেছেন, baseline এর পদ্ধতিতেও সবাই একমত।</p>
+<h3 id="phase-3-build-weeks-1-to-3">Phase 3. Build (week 1 থেকে 3)<a class="anchor" href="#phase-3-build-weeks-1-to-3" title="Permanent link">#</a></h3>
+<p><strong>লক্ষ্য:</strong> তাদের environment এ, তাদের data র ওপর একটা চালু slice।</p>
+<p>আপনার দায়িত্ব:</p>
+<ul>
+<li>আগে end to end বানান (কাঁচা হলেও চলবে), তারপর ভালো করুন</li>
+<li>একজন domain expert কে সাথে নিয়ে আসল case থেকে eval set বানান (module 09)</li>
+<li>তাদের code review, তাদের CI, তাদের convention মেনে কাজ করুন</li>
+<li>তাদের engineer দের সাথে pair করুন, যাতে কাজ করতে করতেই knowledge transfer হয়ে যায়</li>
+<li>যেখানে ভুলের দাম টাকা, নিরাপত্তা বা সুনাম, সেখানে মানুষকে loop এ রাখুন</li>
+</ul>
+<p><strong>শেষ হয়েছে যখন:</strong> slice one তাদের environment এ চলছে, eval score নির্ধারিত মান ছুঁয়েছে, security pilot এর জন্য sign off দিয়েছে।</p>
+<h3 id="phase-4-run-the-pilot-weeks-2-to-6">Phase 4. Pilot চালানো (week 2 থেকে 6)<a class="anchor" href="#phase-4-run-the-pilot-weeks-2-to-6" title="Permanent link">#</a></h3>
+<p><strong>লক্ষ্য:</strong> সত্যিকারের user, সত্যিকারের কাজ, সত্যিকারের সংখ্যা।</p>
+<p>আপনার দায়িত্ব:</p>
+<ul>
+<li>First wave কে নিজে হাতে ধরে onboard করুন (module 11)</li>
+<li>সাপ্তাহিক ছন্দটা চালান: মাপুন, user দের দেখুন, সবচেয়ে বড় সমস্যাটা ঠিক করুন, eval update করুন</li>
+<li>প্রতি শুক্রবার weekly update পাঠান (<a href="../../bn/templates/weekly-status.html">template</a>)</li>
+<li>Phase 2 list দিয়ে scope রক্ষা করুন</li>
+<li>খারাপ খবর sponsor কে সেদিনই জানান, সাথে একটা plan</li>
+</ul>
+<p><strong>শেষ হয়েছে যখন:</strong> pilot এর মেয়াদ শেষ, আর ঠিক করা প্রতিটা measure এর পরিষ্কার data হাতে আছে।</p>
+<h3 id="phase-5-prove-and-decide-final-week">Phase 5. প্রমাণ আর সিদ্ধান্ত (শেষ সপ্তাহ)<a class="anchor" href="#phase-5-prove-and-decide-final-week" title="Permanent link">#</a></h3>
+<p><strong>লক্ষ্য:</strong> একটা পরিষ্কার সিদ্ধান্ত, শুরুতেই ঠিক করা measure গুলোর ভিত্তিতে।</p>
+<p>আপনার দায়িত্ব:</p>
+<ul>
+<li>Baseline, target আর guardrail এর বিপরীতে result, কোনো রং চড়ানো ছাড়া</li>
+<li>User দের গল্প আর তাদের কথা (quote)</li>
+<li>Sensitivity সহ ROI (module 15)</li>
+<li>Recommendation: scale, adjust, নাকি stop</li>
+<li>পরের দুইটা workload, score সহ</li>
+</ul>
+<p><strong>শেষ হয়েছে যখন:</strong> sponsor সিদ্ধান্ত নিয়েছেন, লিখিতভাবে।</p>
+<h3 id="phase-6-hand-over-and-exit">Phase 6. Handover আর exit<a class="anchor" href="#phase-6-hand-over-and-exit" title="Permanent link">#</a></h3>
+<p><strong>লক্ষ্য:</strong> তারা আপনাকে ছাড়াই এটা চালায়।</p>
+<p>আপনার দায়িত্ব:</p>
+<ul>
+<li>নাম ঠিক করা owner এর সাথে বসে handoff doc ধাপে ধাপে দেখানো (<a href="../../bn/templates/handoff.html">template</a>)</li>
+<li>Owner একা একটা পরিবর্তন করবেন, আপনি শুধু দেখবেন</li>
+<li>বড় incident গুলোর জন্য runbook, eval চালানোর command লিখে রাখা</li>
+<li>Access কমানো বা সরিয়ে ফেলা</li>
+<li>নিজের কোম্পানির জন্য product feedback লিখে দেওয়া: কী ভেঙেছে, কী ছিল না, তাতে customer এর কী ক্ষতি হয়েছে</li>
+<li>ছোট একটা internal case study, যাতে পরের FDE আরও দ্রুত শুরু করতে পারেন</li>
+</ul>
+<p><strong>শেষ হয়েছে যখন:</strong> owner handoff checklist এ sign করেছেন আর আপনার access বন্ধ হয়েছে।</p>
+<h2 id="raci-who-does-what">RACI: কে কী করে<a class="anchor" href="#raci-who-does-what" title="Permanent link">#</a></h2>
+<p>R = কাজটা করেন · A = জবাবদিহি করেন · C = পরামর্শ নেওয়া হয় · I = জানানো হয়</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>কাজ</th>
+<th>FDE</th>
+<th>Customer sponsor</th>
+<th>Customer champion</th>
+<th>Customer tech owner</th>
+<th>Account team</th>
+<th>আপনার product team</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use case বাছাই</td>
+<td>R</td>
+<td>A</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Success measure</td>
+<td>R</td>
+<td>A</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>R</td>
+<td>A</td>
+<td>R</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Security review</td>
+<td>R</td>
+<td>I</td>
+<td>I</td>
+<td>A</td>
+<td>C</td>
+<td>C</td>
+</tr>
+<tr>
+<td>Slice বানানো</td>
+<td>A/R</td>
+<td>I</td>
+<td>C</td>
+<td>R</td>
+<td>I</td>
+<td>C</td>
+</tr>
+<tr>
+<td>First wave onboarding</td>
+<td>R</td>
+<td>I</td>
+<td>A</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Weekly update</td>
+<td>A/R</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Scale / stop সিদ্ধান্ত</td>
+<td>R</td>
+<td>A</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Handover</td>
+<td>R</td>
+<td>I</td>
+<td>C</td>
+<td>A</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Product feedback</td>
+<td>A/R</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+<td>C</td>
+</tr>
+<tr>
+<td>Contract scope পরিবর্তন</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+<td>A/R</td>
+<td>I</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="definition-of-done-for-the-whole-project">পুরো project এর definition of done<a class="anchor" href="#definition-of-done-for-the-whole-project" title="Permanent link">#</a></h2>
+<p>নিচের সবগুলো সত্যি হলে তবেই আপনি project টা শেষ করেছেন:</p>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#1" ><span>Build এর <strong>আগে</strong> ঠিক করা measure গুলোর বিপরীতে result report করা হয়েছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#2" ><span>Sponsor লিখিতভাবে scale / adjust / stop সিদ্ধান্ত দিয়েছেন</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#3" ><span>User রা সত্যিকারের কাজে এটা ব্যবহার করছে (অথবা পরিষ্কারভাবে stop এর সিদ্ধান্ত হয়েছে)</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#4" ><span>Customer এর একজন নাম ঠিক করা owner আপনাকে ছাড়াই এটা চালিয়েছেন আর বদলেছেন</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#5" ><span>Code, prompt, eval আর runbook তাদের system এ আছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#6" ><span>Phase 2 list আর পরের workload গুলো sponsor ও account team এর হাতে দেওয়া হয়েছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#7" ><span>Product feedback আপনার কোম্পানিতে জমা দেওয়া হয়েছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/17-completing-a-project.html#8" ><span>আপনার access বন্ধ হয়েছে</li>
+</ul>
+<p>যে project "কাজ করে" কিন্তু কোনো মাপা result নেই, owner নেই বা সিদ্ধান্ত নেই, সেটা শেষ <strong>হয়নি</strong>।</p>
+<h2 id="the-10-habits-of-fdes-who-finish-projects">যে FDE রা project শেষ করেন, তাদের 10টা অভ্যাস<a class="anchor" href="#the-10-habits-of-fdes-who-finish-projects" title="Permanent link">#</a></h2>
+<ol>
+<li>Build এর আগে success measure গুলো লিখে ফেলুন আর sign করিয়ে নিন</li>
+<li>প্রথম সপ্তাহেই চালু কিছু একটা দেখান</li>
+<li>প্রতি সপ্তাহে user দের পাশে বসুন</li>
+<li>সবচেয়ে বড় অভিযোগটা সেই সপ্তাহেই ঠিক করুন</li>
+<li>প্রতি শুক্রবার পাঁচ লাইনের একটা update পাঠান, কিছু না বদলালেও</li>
+<li>খারাপ খবর সেদিনই, সাথে একটা plan</li>
+<li>"slice one এ নেই" কথাটা ভদ্রভাবে আর বারবার বলুন</li>
+<li>দ্বিতীয়বার prompt বদলানোর আগেই eval বসিয়ে ফেলুন</li>
+<li>প্রথম দিন থেকেই তাদের engineer দের সাথে pair করুন</li>
+<li>প্রথম সপ্তাহ থেকেই নিজের exit এর plan করুন</li>
+</ol>
+<h2 id="real-world">বাস্তব দুনিয়া থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<ul>
+<li>FDE role টা Palantir এ ঠিক এই ভাগাভাগি ঘিরেই তৈরি হয়েছিল: engineer রা একজন customer এর জন্য বানান, আর তাদের জুটি হন এমন মানুষ যারা adoption এর দায়িত্ব নেন। দেখুন <a href="../../bn/real-world.html#1-palantir-invents-the-role">Real world lessons #1</a></li>
+<li>Document আর সংখ্যাসহ এই lifecycle এর একটা পুরো উদাহরণ: <a href="../../bn/case-study/index.html">worked case study</a></li>
+</ul>
+      <nav class="prev-next"><a class="pn prev" href="../../bn/guide/01-mindset.html"><small>আগের</small><span>01 · মাইন্ডসেট</span></a><a class="pn next" href="../../bn/guide/02-engineering-foundations.html"><small>পরের</small><span>02 · ইঞ্জিনিয়ারিং ভিত্তি</span></a></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/guide/17-completing-a-project.md">GitHub এ এই পেজ এডিট করুন</a>
+        <span>MIT · FDE ফিল্ড গাইড</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc">
+    <div class="toc-title">এই পেজে</div>
+    <div class="toc">
+<ul>
+<li><a href="#what-youre-responsible-for">আপনার দায়িত্ব কী</a></li>
+<li><a href="#the-project-phase-by-phase">Project টা, phase ধরে ধরে</a><ul>
+<li><a href="#phase-1-discover-week-0-to-1">Phase 1. Discover (week 0 থেকে 1)</a></li>
+<li><a href="#phase-2-plan-week-1">Phase 2. Plan (week 1)</a></li>
+<li><a href="#phase-3-build-weeks-1-to-3">Phase 3. Build (week 1 থেকে 3)</a></li>
+<li><a href="#phase-4-run-the-pilot-weeks-2-to-6">Phase 4. Pilot চালানো (week 2 থেকে 6)</a></li>
+<li><a href="#phase-5-prove-and-decide-final-week">Phase 5. প্রমাণ আর সিদ্ধান্ত (শেষ সপ্তাহ)</a></li>
+<li><a href="#phase-6-hand-over-and-exit">Phase 6. Handover আর exit</a></li>
+</ul>
+</li>
+<li><a href="#raci-who-does-what">RACI: কে কী করে</a></li>
+<li><a href="#definition-of-done-for-the-whole-project">পুরো project এর definition of done</a></li>
+<li><a href="#the-10-habits-of-fdes-who-finish-projects">যে FDE রা project শেষ করেন, তাদের 10টা অভ্যাস</a></li>
+<li><a href="#real-world">বাস্তব দুনিয়া থেকে</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "গাইডে খুঁজুন", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খুঁজুন…", "toc": "এই পেজে", "edit": "GitHub এ এই পেজ এডিট করুন", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "বাস্তব ঘটনা", "done": "চেকলিস্ট", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি"};</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
