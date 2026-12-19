@@ -56,6 +56,10 @@ Write a short architecture diagram and data flow doc. It speeds up every securit
 2. Add OAuth to it so each user only sees their own rows
 3. Write the security one pager for it using the questions above
 
+## Real world
+
+- The $1 Tahoe: business rules lived in the prompt, so a user rewrote them. Keep prices, discounts and commitments in code behind narrow tools. See [Real world #8](../REAL-WORLD.md#8-a-1-chevy-tahoe)
+
 ## You're done when
 
 - [ ] You've built and used an MCP server with real auth

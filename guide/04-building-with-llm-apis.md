@@ -2,7 +2,24 @@
 
 This is the core technical module. Do all the exercises with real code. The examples point at the Claude API since it's the one I use most, but every concept maps directly to other providers.
 
+> **Hands on:** every section here has a runnable lab in [`labs/`](../labs/). Do them as you read.
+
 ## 1. The first API call
+
+```python
+import anthropic
+
+client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY or an `ant auth login` profile
+response = client.messages.create(
+    model="claude-opus-5-5",
+    max_tokens=1024,
+    system="You help a support team. If unsure, say so.",
+    messages=[{"role": "user", "content": "A customer was charged twice. What should we check first?"}],
+)
+print(response.stop_reason, response.usage.input_tokens, response.usage.output_tokens)
+```
+
+Lab: [`01_first_call.py`](../labs/01_first_call.py)
 
 Learn the request shape: model, system prompt, messages (user / assistant turns), max tokens. Learn the response shape: content blocks, stop reason, token usage.
 
@@ -25,6 +42,19 @@ Things to get right early:
 ## 3. Structured output
 
 Most business workflows need JSON, not prose. Use the provider's structured output or tool schema features so you get valid, typed output, then validate it anyway (Pydantic, Zod).
+
+```python
+class Triage(BaseModel):
+    category: Literal["billing", "account", "delivery", "how_to", "bug"]
+    urgency: Literal["low", "medium", "high"]
+    needs_human: bool
+
+result = client.messages.parse(model=MODEL, max_tokens=1024,
+                               messages=[{"role": "user", "content": ticket}],
+                               output_format=Triage).parsed_output
+```
+
+Lab: [`02_structured_output.py`](../labs/02_structured_output.py)
 
 ## 4. Tool use
 
@@ -51,7 +81,7 @@ loop:
         return response
 ```
 
-Add: a max step limit, a cost budget, logging of every step, and approval gates for risky tools. Most SDKs now ship a tool runner that handles this loop for you. Build it by hand once so you understand it, then use the runner.
+Add: a max step limit, a cost budget, logging of every step, and approval gates for risky tools. Lab [`03_agent_loop.py`](../labs/03_agent_loop.py) has all four, including a refund tool that waits for a human yes. Most SDKs now ship a tool runner that handles this loop for you. Build it by hand once so you understand it, then use the runner.
 
 ## 6. Extended thinking / reasoning
 
@@ -74,13 +104,15 @@ When the answer lives in the customer's documents:
 4. Generate: answer with the chunks in context, require citations
 5. Evaluate: did it retrieve the right chunk? Did it answer from it?
 
-Common failure: the retrieval is bad, and people blame the model. Always evaluate retrieval separately.
+Common failure: the retrieval is bad, and people blame the model. Always evaluate retrieval separately. Lab [`04_rag_citations.py`](../labs/04_rag_citations.py) keeps the two steps apart and prints every citation.
 
 ## 9. Skills, MCP and managed agents
 
 - **MCP (Model Context Protocol):** an open standard for connecting models to tools and data. Build one MCP server for a system and any MCP client can use it. Covered in module 07
 - **Skills:** packaged instructions plus scripts plus resources that a model loads when relevant. Good for packaging repeatable workflows. Covered in module 08
 - **Managed / hosted agents:** the provider runs the agent loop and sandbox for you. Less code to own, less control. Good for pilots where speed matters
+
+Eval harness: [`05_eval_harness.py`](../labs/05_eval_harness.py). MCP server: [`06_mcp_server.py`](../labs/06_mcp_server.py).
 
 ## 10. Cost and latency basics
 

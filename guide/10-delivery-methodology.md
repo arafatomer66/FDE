@@ -91,6 +91,12 @@ Common pilot risks and what to do:
 | Accuracy below target | Evals early, narrow the slice, add human review |
 | Baseline disputed | Agree the method and sign off before pilot starts |
 
+## Real world
+
+- A study of about 5,000 support agents measured resolutions per hour before and after, split by experience: +14% on average, +34% for newer agents. That's a model baseline. See [Real world #3](../REAL-WORLD.md#3-a-real-baseline-5000-support-agents)
+- Klarna's headline numbers looked great, then the CEO said cost focus had hurt quality. Always pair the primary metric with guardrails. See [#5](../REAL-WORLD.md#5-klarna-big-numbers-then-a-rethink)
+- Full worked pilot with every document filled in: [case study](../case-study/README.md)
+
 ## You're done when
 
 - [ ] You've written a full pilot plan for a real or realistic use case, including baseline method and agreed success measures

@@ -45,6 +45,10 @@ When the use case itself is "make our engineers faster":
 2. Write two hooks: one that blocks `rm -rf` and force pushes, one that runs the linter after every edit
 3. Write a one page "how our team uses the coding agent" guide as if for a customer
 
+## Real world
+
+- A coding agent deleted a production database during a declared code freeze. A freeze in a prompt is not a control; permissions, separate environments, hooks and backups are. See [Real world #9](../REAL-WORLD.md#9-a-coding-agent-deletes-production)
+
 ## You're done when
 
 - [ ] You've run a multi hour hands off session that ended with passing tests

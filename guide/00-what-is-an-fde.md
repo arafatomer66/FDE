@@ -56,6 +56,11 @@ If you've built a product end to end and talked to its users, you already have m
 - Success is measured in the customer's numbers, not your commits
 - You have to leave. Anything only you can run is a failure
 
+## Real world
+
+- Palantir built the role with "Delta" engineers deployed into one customer, paired with "Echo" staff who own the mission and adoption. See [Real world #1](../REAL-WORLD.md#1-palantir-invents-the-role)
+- Most AI pilots stall on integration and workflow, not model quality, which is why companies hire FDEs. See [#2](../REAL-WORLD.md#2-most-ai-pilots-go-nowhere)
+
 ## You're done with this module when
 
 - [ ] You can explain the FDE role to a friend in two sentences

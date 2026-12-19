@@ -58,6 +58,11 @@ When going beyond the first wave:
 
 The best next use cases come from users. Ask in every check in: "What else do you wish it could do?" Keep a list, score them with the use case scorecard, and bring the top two to the sponsor with the pilot results.
 
+## Real world
+
+- Morgan Stanley reports over 98% adoption among advisor teams after an eval first rollout (vendor reported). See [Real world #4](../REAL-WORLD.md#4-morgan-stanley-builds-evals-before-shipping)
+- Newer staff gained the most in the support study, so put them in your first wave. See [#3](../REAL-WORLD.md#3-a-real-baseline-5000-support-agents)
+
 ## You're done when
 
 - [ ] You've written an enablement plan for a first wave of 20 users

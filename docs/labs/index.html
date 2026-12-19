@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labs · FDE Field Guide</title>
+<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav><div class="nav-section"><div class="nav-title">Start</div>
+<a class="nav-link" href="../guide/17-completing-a-project.html">Completing a project</a>
+<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
+</div>
+<div class="nav-section"><div class="nav-title">Role</div>
+<a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
+<a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+</div>
+<div class="nav-section"><div class="nav-title">Build</div>
+<a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
+<a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
+<a class="nav-link" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
+<a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
+<a class="nav-link" href="../guide/06-coding-agents-in-customer-repos.html">06 · Coding agents</a>
+<a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
+<a class="nav-link" href="../guide/08-packaging-reuse.html">08 · Packaging</a>
+<a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
+</div>
+<div class="nav-section"><div class="nav-title">Deliver</div>
+<a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
+<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+</div>
+<div class="nav-section"><div class="nav-title">Career</div>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../interview.html">Interview kit</a>
+</div>
+<div class="nav-section"><div class="nav-title">Practice</div>
+<a class="nav-link active" href="../labs/index.html">Labs</a>
+<a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../projects/index.html">Portfolio projects</a>
+<a class="nav-link" href="../real-world.html">Real world lessons</a>
+</div>
+<div class="nav-section"><div class="nav-title">Templates</div>
+<a class="nav-link" href="../templates/index.html">All templates</a>
+<a class="nav-link" href="../templates/pilot-plan.html">Pilot plan</a>
+<a class="nav-link" href="../templates/discovery-questions.html">Discovery questions</a>
+<a class="nav-link" href="../templates/use-case-scorecard.html">Use case scorecard</a>
+<a class="nav-link" href="../templates/baseline-capture.html">Baseline capture</a>
+<a class="nav-link" href="../templates/risk-register.html">Risk register</a>
+<a class="nav-link" href="../templates/weekly-status.html">Weekly update</a>
+<a class="nav-link" href="../templates/handoff.html">Handoff</a>
+</div>
+<div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="../resources.html">Resources</a>
+<a class="nav-link" href="../glossary.html">Glossary</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article">
+      <div class="eyebrow">Practice</div>
+      <h1 id="labs">Labs<a class="anchor" href="#labs" title="Permanent link">#</a></h1>
+<p>Six small, runnable Python labs. Each one is the hands on half of a module, built around one support team scenario so they connect.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>What you build</th>
+<th>Module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/arafatomer66/FDE/blob/main/labs/01_first_call.py"><code>01_first_call.py</code></a></td>
+<td>First API call, read stop reason, tokens and cost</td>
+<td>04</td>
+</tr>
+<tr>
+<td><a href="https://github.com/arafatomer66/FDE/blob/main/labs/02_structured_output.py"><code>02_structured_output.py</code></a></td>
+<td>Ticket triage into a validated Pydantic object</td>
+<td>04</td>
+</tr>
+<tr>
+<td><a href="https://github.com/arafatomer66/FDE/blob/main/labs/03_agent_loop.py"><code>03_agent_loop.py</code></a></td>
+<td>Hand written agent loop with step limit, cost budget and a human approval gate</td>
+<td>04, 06</td>
+</tr>
+<tr>
+<td><a href="https://github.com/arafatomer66/FDE/blob/main/labs/04_rag_citations.py"><code>04_rag_citations.py</code></a></td>
+<td>Answers over policy docs with citations, retrieval kept separate</td>
+<td>04, 09</td>
+</tr>
+<tr>
+<td><a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py"><code>05_eval_harness.py</code></a></td>
+<td>Accuracy, latency and cost per ticket over a labelled set, pass/fail bar</td>
+<td>05, 09</td>
+</tr>
+<tr>
+<td><a href="https://github.com/arafatomer66/FDE/blob/main/labs/06_mcp_server.py"><code>06_mcp_server.py</code></a></td>
+<td>Read only MCP server over an orders DB with an audit log</td>
+<td>07</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="setup">Setup<a class="anchor" href="#setup" title="Permanent link">#</a></h2>
+<p>Python 3.10 or newer.</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>labs
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+
+<span class="c1"># credentials: browser sign in to the Claude Console (no key to copy)</span>
+ant<span class="w"> </span>auth<span class="w"> </span>login<span class="w">          </span><span class="c1"># or: export ANTHROPIC_API_KEY=...</span>
+</code></pre></div>
+
+<p>Then run any lab, for example <code>python 01_first_call.py</code>.</p>
+<h2 id="try-different-models">Try different models<a class="anchor" href="#try-different-models" title="Permanent link">#</a></h2>
+<p>Every lab reads the <code>MODEL</code> environment variable (default <code>claude-opus-5-5</code>):</p>
+<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>05_eval_harness.py
+<span class="nv">MODEL</span><span class="o">=</span>claude-sonnet-5-5<span class="w"> </span>python<span class="w"> </span>05_eval_harness.py
+<span class="nv">MODEL</span><span class="o">=</span>claude-haiku-5-5<span class="w">  </span>python<span class="w"> </span>05_eval_harness.py
+</code></pre></div>
+
+<p>Pick the cheapest model that clears the bar. That's module 05 in one command.</p>
+<h2 id="use-the-mcp-server-from-claude-code">Use the MCP server from Claude Code<a class="anchor" href="#use-the-mcp-server-from-claude-code" title="Permanent link">#</a></h2>
+<div class="codehilite"><pre><span></span><code>claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>orders<span class="w"> </span>--<span class="w"> </span>python<span class="w"> </span><span class="s2">"</span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">/06_mcp_server.py"</span>
+</code></pre></div>
+
+<p>Then ask Claude Code: "which orders were charged twice?" and look at <code>data/audit.log</code>.</p>
+<h2 id="cost">Cost<a class="anchor" href="#cost" title="Permanent link">#</a></h2>
+<p>Each lab costs cents or less to run once. The eval harness prints its own cost per ticket.</p>
+<h2 id="stretch-exercises">Stretch exercises<a class="anchor" href="#stretch-exercises" title="Permanent link">#</a></h2>
+<ol>
+<li>Lab 02: add a <code>language</code> field and route non English tickets to a human</li>
+<li>Lab 03: replace the <code>input()</code> approval with a Slack message and a webhook</li>
+<li>Lab 04: swap the keyword scorer for embeddings + keyword (hybrid) and measure retrieval hit rate on 20 questions</li>
+<li>Lab 05: add a model as judge grader for the <code>summary</code> field and check it against your own scores</li>
+<li>Lab 06: add a <code>flag_for_refund</code> write tool that only creates a review task, never a refund</li>
+</ol>
+      
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/labs/README.md">Edit this page on GitHub</a>
+        <span>MIT · FDE Field Guide</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc">
+    <div class="toc-title">On this page</div>
+    <div class="toc">
+<ul>
+<li><a href="#setup">Setup</a></li>
+<li><a href="#try-different-models">Try different models</a></li>
+<li><a href="#use-the-mcp-server-from-claude-code">Use the MCP server from Claude Code</a></li>
+<li><a href="#cost">Cost</a></li>
+<li><a href="#stretch-exercises">Stretch exercises</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>↵</kbd> to open · <kbd>esc</kbd> to close</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

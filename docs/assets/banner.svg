@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="FDE: from software engineer to Forward Deployed Engineer">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0D12"/>
+      <stop offset="1" stop-color="#151A24"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F5B971"/>
+      <stop offset="1" stop-color="#E07A5F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.3" r="0.55">
+      <stop offset="0" stop-color="#E07A5F" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#E07A5F" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="420" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="420" rx="24" fill="url(#grid)"/>
+  <rect width="1280" height="420" rx="24" fill="url(#glow)"/>
+
+  <text x="72" y="96" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" letter-spacing="4" fill="#F5B971">THE FIELD GUIDE</text>
+  <text x="68" y="206" font-family="Georgia,'Times New Roman',serif" font-size="128" font-weight="700" fill="#F4F1EA">FDE</text>
+  <text x="72" y="256" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="30" fill="#C9C4BA">From software engineer to Forward Deployed Engineer</text>
+  <rect x="72" y="282" width="120" height="4" rx="2" fill="url(#accent)"/>
+  <text x="72" y="330" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#8A8F99">18 modules · 6 runnable labs · 7 templates · 10 real cases · 1 full pilot</text>
+
+  <!-- lifecycle -->
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#C9C4BA">
+    <path d="M820 120 C 900 120, 900 200, 980 200 S 1060 280, 1140 280" fill="none" stroke="url(#accent)" stroke-width="2" stroke-dasharray="6 8"/>
+    <circle cx="820" cy="120" r="9" fill="#F5B971"/><text x="840" y="114">discover</text>
+    <circle cx="900" cy="160" r="9" fill="#EFA56C"/><text x="920" y="154">plan</text>
+    <circle cx="980" cy="200" r="9" fill="#EA9566"/><text x="1000" y="194">build</text>
+    <circle cx="1060" cy="240" r="9" fill="#E58861"/><text x="1080" y="234">pilot</text>
+    <circle cx="1140" cy="280" r="9" fill="#E07A5F"/><text x="1088" y="316">prove · hand over</text>
+  </g>
+</svg>

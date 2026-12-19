@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Delivery methodology · FDE Field Guide</title>
+<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav><div class="nav-section"><div class="nav-title">Start</div>
+<a class="nav-link" href="../guide/17-completing-a-project.html">Completing a project</a>
+<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
+</div>
+<div class="nav-section"><div class="nav-title">Role</div>
+<a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
+<a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+</div>
+<div class="nav-section"><div class="nav-title">Build</div>
+<a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
+<a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
+<a class="nav-link" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
+<a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
+<a class="nav-link" href="../guide/06-coding-agents-in-customer-repos.html">06 · Coding agents</a>
+<a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
+<a class="nav-link" href="../guide/08-packaging-reuse.html">08 · Packaging</a>
+<a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
+</div>
+<div class="nav-section"><div class="nav-title">Deliver</div>
+<a class="nav-link active" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
+<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+</div>
+<div class="nav-section"><div class="nav-title">Career</div>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../interview.html">Interview kit</a>
+</div>
+<div class="nav-section"><div class="nav-title">Practice</div>
+<a class="nav-link" href="../labs/index.html">Labs</a>
+<a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../projects/index.html">Portfolio projects</a>
+<a class="nav-link" href="../real-world.html">Real world lessons</a>
+</div>
+<div class="nav-section"><div class="nav-title">Templates</div>
+<a class="nav-link" href="../templates/index.html">All templates</a>
+<a class="nav-link" href="../templates/pilot-plan.html">Pilot plan</a>
+<a class="nav-link" href="../templates/discovery-questions.html">Discovery questions</a>
+<a class="nav-link" href="../templates/use-case-scorecard.html">Use case scorecard</a>
+<a class="nav-link" href="../templates/baseline-capture.html">Baseline capture</a>
+<a class="nav-link" href="../templates/risk-register.html">Risk register</a>
+<a class="nav-link" href="../templates/weekly-status.html">Weekly update</a>
+<a class="nav-link" href="../templates/handoff.html">Handoff</a>
+</div>
+<div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="../resources.html">Resources</a>
+<a class="nav-link" href="../glossary.html">Glossary</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article">
+      <div class="eyebrow">Deliver</div>
+      <h1 id="10-delivery-methodology">10. Delivery methodology<a class="anchor" href="#10-delivery-methodology" title="Permanent link">#</a></h1>
+<p>This is the module that makes you an FDE and not just an engineer who's on site. It covers the path from "we want AI" to a pilot with a result.</p>
+<h2 id="the-five-stages">The five stages<a class="anchor" href="#the-five-stages" title="Permanent link">#</a></h2>
+<div class="codehilite"><pre><span></span><code>Qualify  →  Design the pilot  →  Capture baseline  →  Build and run  →  Decide (scale / change / stop)
+</code></pre></div>
+
+<h2 id="1-qualify-the-use-case">1. Qualify the use case<a class="anchor" href="#1-qualify-the-use-case" title="Permanent link">#</a></h2>
+<p>Not every use case deserves a pilot. Score each candidate (see <a href="../templates/use-case-scorecard.html">templates/use-case-scorecard.md</a>):</p>
+<ul>
+<li><strong>Value:</strong> how much time, money or risk is involved? How many people do this task?</li>
+<li><strong>Fit:</strong> is it the kind of work models are good at (reading, drafting, extracting, classifying, reasoning over docs)?</li>
+<li><strong>Data access:</strong> can we actually get the data in the pilot window?</li>
+<li><strong>Measurability:</strong> is there a number we can baseline and move?</li>
+<li><strong>Risk:</strong> what happens when it's wrong? Can a human catch it?</li>
+<li><strong>Sponsor:</strong> is there an exec who cares and a champion who'll do the work?</li>
+<li><strong>Users:</strong> are there real users willing to try it?</li>
+</ul>
+<p>Good first pilots: high volume, text heavy, a human already reviews the output, clear metric, willing team.</p>
+<p>Bad first pilots: fully autonomous high stakes decisions, no data access, "transform the whole company," no named users.</p>
+<h2 id="2-design-the-pilot">2. Design the pilot<a class="anchor" href="#2-design-the-pilot" title="Permanent link">#</a></h2>
+<p>Write the pilot plan (<a href="../templates/pilot-plan.html">templates/pilot-plan.md</a>). It answers:</p>
+<ul>
+<li><strong>Problem:</strong> what task, for whom, how it's done today</li>
+<li><strong>Scope of slice one:</strong> the smallest part of the use case that proves value. Be ruthless</li>
+<li><strong>Out of scope:</strong> written down, so it can't creep in</li>
+<li><strong>Success measures:</strong> agreed and signed off <strong>before</strong> building. Primary metric, guardrail metrics, target and threshold</li>
+<li><strong>Users:</strong> who's in the first wave, how many, how picked</li>
+<li><strong>Timeline:</strong> usually 4 to 8 weeks</li>
+<li><strong>Decision:</strong> what result means "scale", "adjust", "stop"</li>
+<li><strong>Risks and mitigations</strong></li>
+<li><strong>Roles:</strong> sponsor, champion, users, their engineers, you</li>
+</ul>
+<h3 id="good-success-measures">Good success measures<a class="anchor" href="#good-success-measures" title="Permanent link">#</a></h3>
+<ul>
+<li>Tied to the business, not the model ("average handle time" not "BLEU score")</li>
+<li>Have a baseline</li>
+<li>Have a target and a minimum acceptable</li>
+<li>Include guardrails ("quality score doesn't drop", "zero PII leaks")</li>
+<li>Include adoption ("70% of pilot users use it weekly by week 4")</li>
+</ul>
+<h2 id="3-capture-the-baseline">3. Capture the baseline<a class="anchor" href="#3-capture-the-baseline" title="Permanent link">#</a></h2>
+<p>Before anyone touches the new tool, measure how the work is done now. See <a href="../templates/baseline-capture.html">templates/baseline-capture.md</a>.</p>
+<ul>
+<li>Time per task (time studies, system timestamps, or self reported logs)</li>
+<li>Volume per person per day</li>
+<li>Quality / error rate (sample review by an expert)</li>
+<li>Cost per task</li>
+<li>User sentiment (short survey)</li>
+</ul>
+<p>Get at least two weeks of data if you can. Get the sponsor to agree the baseline is fair.</p>
+<h2 id="4-build-and-run">4. Build and run<a class="anchor" href="#4-build-and-run" title="Permanent link">#</a></h2>
+<ul>
+<li>Ship slice one to the first wave fast, even rough</li>
+<li>Weekly rhythm: measure, watch users, fix top issues, update evals, send update (<a href="../templates/weekly-status.html">templates/weekly-status.md</a>)</li>
+<li>Keep a risk register (<a href="../templates/risk-register.html">templates/risk-register.md</a>)</li>
+<li>Collect stories and quotes, not just numbers. Execs remember stories</li>
+<li>Protect scope. New ideas go to a "phase 2" list</li>
+</ul>
+<h2 id="5-decide">5. Decide<a class="anchor" href="#5-decide" title="Permanent link">#</a></h2>
+<p>At the end, present results against the agreed measures:</p>
+<ul>
+<li>Did we hit the target? Guardrails held?</li>
+<li>What did we learn?</li>
+<li>Recommendation: scale (to whom, when, what it needs), adjust and rerun, or stop</li>
+<li>Next workload candidates</li>
+</ul>
+<p>A clean "stop" with lessons is still a successful pilot. A fuzzy "it went well I think" is not.</p>
+<h2 id="managing-risk">Managing risk<a class="anchor" href="#managing-risk" title="Permanent link">#</a></h2>
+<p>Common pilot risks and what to do:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data access delayed</td>
+<td>Ask for access in week 0, have a synthetic / sample fallback</td>
+</tr>
+<tr>
+<td>Security review blocks</td>
+<td>Start it in parallel with design, bring the one pager</td>
+</tr>
+<tr>
+<td>Champion leaves or loses interest</td>
+<td>Have two champions, keep sponsor updated weekly</td>
+</tr>
+<tr>
+<td>Users don't adopt</td>
+<td>Pick willing users, embed in their existing tool, fix their top complaint fast</td>
+</tr>
+<tr>
+<td>Scope creep</td>
+<td>Written out of scope list, phase 2 parking lot</td>
+</tr>
+<tr>
+<td>Accuracy below target</td>
+<td>Evals early, narrow the slice, add human review</td>
+</tr>
+<tr>
+<td>Baseline disputed</td>
+<td>Agree the method and sign off before pilot starts</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<ul>
+<li>A study of about 5,000 support agents measured resolutions per hour before and after, split by experience: +14% on average, +34% for newer agents. That's a model baseline. See <a href="../real-world.html#3-a-real-baseline-5000-support-agents">Real world #3</a></li>
+<li>Klarna's headline numbers looked great, then the CEO said cost focus had hurt quality. Always pair the primary metric with guardrails. See <a href="../real-world.html#5-klarna-big-numbers-then-a-rethink">#5</a></li>
+<li>Full worked pilot with every document filled in: <a href="../case-study/index.html">case study</a></li>
+</ul>
+<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="guide/10-delivery-methodology.html#1" ><span>You've written a full pilot plan for a real or realistic use case, including baseline method and agreed success measures</li>
+<li class="task"><label><input type="checkbox" data-key="guide/10-delivery-methodology.html#2" ><span>You can explain why the success measures are agreed before building</li>
+</ul>
+      <nav class="prev-next"><a class="pn prev" href="../guide/09-evaluation.html"><small>Previous</small><span>09 · Evaluation</span></a><a class="pn next" href="../guide/11-adoption-and-scale.html"><small>Next</small><span>11 · Adoption and scale</span></a></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/guide/10-delivery-methodology.md">Edit this page on GitHub</a>
+        <span>MIT · FDE Field Guide</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc">
+    <div class="toc-title">On this page</div>
+    <div class="toc">
+<ul>
+<li><a href="#the-five-stages">The five stages</a></li>
+<li><a href="#1-qualify-the-use-case">1. Qualify the use case</a></li>
+<li><a href="#2-design-the-pilot">2. Design the pilot</a><ul>
+<li><a href="#good-success-measures">Good success measures</a></li>
+</ul>
+</li>
+<li><a href="#3-capture-the-baseline">3. Capture the baseline</a></li>
+<li><a href="#4-build-and-run">4. Build and run</a></li>
+<li><a href="#5-decide">5. Decide</a></li>
+<li><a href="#managing-risk">Managing risk</a></li>
+<li><a href="#real-world">Real world</a></li>
+<li><a href="#youre-done-when">You're done when</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>↵</kbd> to open · <kbd>esc</kbd> to close</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

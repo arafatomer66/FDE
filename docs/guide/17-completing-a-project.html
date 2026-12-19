@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17. Completing a project as an FDE: the role and its responsibilities · FDE Field Guide</title>
+<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav><div class="nav-section"><div class="nav-title">Start</div>
+<a class="nav-link active" href="../guide/17-completing-a-project.html">Completing a project</a>
+<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
+</div>
+<div class="nav-section"><div class="nav-title">Role</div>
+<a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
+<a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+</div>
+<div class="nav-section"><div class="nav-title">Build</div>
+<a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
+<a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
+<a class="nav-link" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
+<a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
+<a class="nav-link" href="../guide/06-coding-agents-in-customer-repos.html">06 · Coding agents</a>
+<a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
+<a class="nav-link" href="../guide/08-packaging-reuse.html">08 · Packaging</a>
+<a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
+</div>
+<div class="nav-section"><div class="nav-title">Deliver</div>
+<a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
+<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
+<a class="nav-link active" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+</div>
+<div class="nav-section"><div class="nav-title">Career</div>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../interview.html">Interview kit</a>
+</div>
+<div class="nav-section"><div class="nav-title">Practice</div>
+<a class="nav-link" href="../labs/index.html">Labs</a>
+<a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../projects/index.html">Portfolio projects</a>
+<a class="nav-link" href="../real-world.html">Real world lessons</a>
+</div>
+<div class="nav-section"><div class="nav-title">Templates</div>
+<a class="nav-link" href="../templates/index.html">All templates</a>
+<a class="nav-link" href="../templates/pilot-plan.html">Pilot plan</a>
+<a class="nav-link" href="../templates/discovery-questions.html">Discovery questions</a>
+<a class="nav-link" href="../templates/use-case-scorecard.html">Use case scorecard</a>
+<a class="nav-link" href="../templates/baseline-capture.html">Baseline capture</a>
+<a class="nav-link" href="../templates/risk-register.html">Risk register</a>
+<a class="nav-link" href="../templates/weekly-status.html">Weekly update</a>
+<a class="nav-link" href="../templates/handoff.html">Handoff</a>
+</div>
+<div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="../resources.html">Resources</a>
+<a class="nav-link" href="../glossary.html">Glossary</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article">
+      <div class="eyebrow">Start</div>
+      <h1 id="17-completing-a-project-as-an-fde-the-role-and-its-responsibilities">17. Completing a project as an FDE: the role and its responsibilities<a class="anchor" href="#17-completing-a-project-as-an-fde-the-role-and-its-responsibilities" title="Permanent link">#</a></h1>
+<p>This is the whole job on one page. If you only read one module before your first engagement, read this one.</p>
+<h2 id="what-youre-responsible-for">What you're responsible for<a class="anchor" href="#what-youre-responsible-for" title="Permanent link">#</a></h2>
+<p>An FDE is accountable for one thing: <strong>the customer getting a measured result from the product, and being able to keep it going without you.</strong> Everything below serves that.</p>
+<p>Your responsibilities fall into six areas:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>You own</th>
+<th>You don't own (but must influence)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Problem</strong></td>
+<td>Turning the ask into one scoped, measurable use case</td>
+<td>The customer's business strategy</td>
+</tr>
+<tr>
+<td><strong>Plan</strong></td>
+<td>The pilot plan, baseline method, success measures, timeline</td>
+<td>The contract and pricing (account team)</td>
+</tr>
+<tr>
+<td><strong>Build</strong></td>
+<td>Working software in their environment: integrations, prompts, tools, evals</td>
+<td>Their infrastructure and security policy</td>
+</tr>
+<tr>
+<td><strong>Adoption</strong></td>
+<td>Getting the first wave actually using it, fixing their top pain</td>
+<td>Their managers giving people time</td>
+</tr>
+<tr>
+<td><strong>Truth</strong></td>
+<td>Honest numbers, early bad news, clear limits</td>
+<td>Whether they like the numbers</td>
+</tr>
+<tr>
+<td><strong>Handover</strong></td>
+<td>Docs, runbooks, a trained owner, a clean exit</td>
+<td>Who they assign as owner (but insist on one)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-project-phase-by-phase">The project, phase by phase<a class="anchor" href="#the-project-phase-by-phase" title="Permanent link">#</a></h2>
+<h3 id="phase-1-discover-week-0-to-1">Phase 1. Discover (week 0 to 1)<a class="anchor" href="#phase-1-discover-week-0-to-1" title="Permanent link">#</a></h3>
+<p><strong>Goal:</strong> understand the real problem and pick the right slice.</p>
+<p>Your responsibilities:</p>
+<ul>
+<li>Read what sales promised. Flag gaps the same day</li>
+<li>Run discovery with the sponsor, the champion and real users (<a href="../templates/discovery-questions.html">question bank</a>)</li>
+<li>Watch people do the task and time it</li>
+<li>Score candidate use cases (<a href="../templates/use-case-scorecard.html">scorecard</a>)</li>
+<li>Request access, data and the security review now</li>
+</ul>
+<p><strong>Done when:</strong> one use case picked, sponsor agrees, access requested, security review started.</p>
+<h3 id="phase-2-plan-week-1">Phase 2. Plan (week 1)<a class="anchor" href="#phase-2-plan-week-1" title="Permanent link">#</a></h3>
+<p><strong>Goal:</strong> agree what success means before anyone builds.</p>
+<p>Your responsibilities:</p>
+<ul>
+<li>Capture the baseline (<a href="../templates/baseline-capture.html">template</a>)</li>
+<li>Write the pilot plan: slice one, out of scope, success measures with targets and minimums, decision rule, first wave users (<a href="../templates/pilot-plan.html">template</a>)</li>
+<li>Make the four platform decisions and write down why (module 05)</li>
+<li>Open the risk register (<a href="../templates/risk-register.html">template</a>)</li>
+</ul>
+<p><strong>Done when:</strong> pilot plan <strong>signed</strong> by the sponsor, with the baseline method agreed.</p>
+<h3 id="phase-3-build-weeks-1-to-3">Phase 3. Build (weeks 1 to 3)<a class="anchor" href="#phase-3-build-weeks-1-to-3" title="Permanent link">#</a></h3>
+<p><strong>Goal:</strong> a working slice in their environment, on their data.</p>
+<p>Your responsibilities:</p>
+<ul>
+<li>Build end to end first (ugly is fine), then improve</li>
+<li>Build the eval set from real cases with a domain expert (module 09)</li>
+<li>Work through their code review, their CI, their conventions</li>
+<li>Pair with their engineers so knowledge transfers as you go</li>
+<li>Keep humans in the loop where errors cost money, safety or reputation</li>
+</ul>
+<p><strong>Done when:</strong> slice one runs in their environment, eval score meets the bar, security has signed off for the pilot.</p>
+<h3 id="phase-4-run-the-pilot-weeks-2-to-6">Phase 4. Run the pilot (weeks 2 to 6)<a class="anchor" href="#phase-4-run-the-pilot-weeks-2-to-6" title="Permanent link">#</a></h3>
+<p><strong>Goal:</strong> real users, real work, real numbers.</p>
+<p>Your responsibilities:</p>
+<ul>
+<li>Onboard the first wave hands on (module 11)</li>
+<li>Run the weekly rhythm: measure, watch users, fix the top issue, update evals</li>
+<li>Send the weekly update every Friday (<a href="../templates/weekly-status.html">template</a>)</li>
+<li>Protect scope with the phase 2 list</li>
+<li>Tell the sponsor bad news the same day, with a plan</li>
+</ul>
+<p><strong>Done when:</strong> the pilot period ends with clean data on every agreed measure.</p>
+<h3 id="phase-5-prove-and-decide-final-week">Phase 5. Prove and decide (final week)<a class="anchor" href="#phase-5-prove-and-decide-final-week" title="Permanent link">#</a></h3>
+<p><strong>Goal:</strong> a clear decision, based on the measures you agreed upfront.</p>
+<p>Your responsibilities:</p>
+<ul>
+<li>Results against baseline, targets and guardrails, no spin</li>
+<li>User stories and quotes</li>
+<li>ROI with sensitivity (module 15)</li>
+<li>Recommendation: scale, adjust, or stop</li>
+<li>The next two workloads, scored</li>
+</ul>
+<p><strong>Done when:</strong> the sponsor makes a decision, in writing.</p>
+<h3 id="phase-6-hand-over-and-exit">Phase 6. Hand over and exit<a class="anchor" href="#phase-6-hand-over-and-exit" title="Permanent link">#</a></h3>
+<p><strong>Goal:</strong> they run it without you.</p>
+<p>Your responsibilities:</p>
+<ul>
+<li>Handoff doc walked through with the named owner (<a href="../templates/handoff.html">template</a>)</li>
+<li>Owner makes a change alone while you watch</li>
+<li>Runbook for the top incidents, eval command documented</li>
+<li>Access reduced or removed</li>
+<li>Product feedback written up for your own company: what broke, what was missing, what it cost the customer</li>
+<li>A short internal case study so the next FDE starts faster</li>
+</ul>
+<p><strong>Done when:</strong> owner signs the handoff checklist and your access is closed.</p>
+<h2 id="raci-who-does-what">RACI: who does what<a class="anchor" href="#raci-who-does-what" title="Permanent link">#</a></h2>
+<p>R = does it · A = accountable · C = consulted · I = informed</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>FDE</th>
+<th>Customer sponsor</th>
+<th>Customer champion</th>
+<th>Customer tech owner</th>
+<th>Account team</th>
+<th>Your product team</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pick the use case</td>
+<td>R</td>
+<td>A</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Success measures</td>
+<td>R</td>
+<td>A</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>R</td>
+<td>A</td>
+<td>R</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Security review</td>
+<td>R</td>
+<td>I</td>
+<td>I</td>
+<td>A</td>
+<td>C</td>
+<td>C</td>
+</tr>
+<tr>
+<td>Build the slice</td>
+<td>A/R</td>
+<td>I</td>
+<td>C</td>
+<td>R</td>
+<td>I</td>
+<td>C</td>
+</tr>
+<tr>
+<td>First wave onboarding</td>
+<td>R</td>
+<td>I</td>
+<td>A</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Weekly update</td>
+<td>A/R</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Scale / stop decision</td>
+<td>R</td>
+<td>A</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Handover</td>
+<td>R</td>
+<td>I</td>
+<td>C</td>
+<td>A</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Product feedback</td>
+<td>A/R</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+<td>C</td>
+</tr>
+<tr>
+<td>Contract scope changes</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+<td>A/R</td>
+<td>I</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="definition-of-done-for-the-whole-project">Definition of done for the whole project<a class="anchor" href="#definition-of-done-for-the-whole-project" title="Permanent link">#</a></h2>
+<p>You've completed the project when all of these are true:</p>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="guide/17-completing-a-project.html#1" ><span>Results reported against the measures agreed <strong>before</strong> the build</li>
+<li class="task"><label><input type="checkbox" data-key="guide/17-completing-a-project.html#2" ><span>Sponsor made a written scale / adjust / stop decision</li>
+<li class="task"><label><input type="checkbox" data-key="guide/17-completing-a-project.html#3" ><span>Users are using it on real work (or a clean stop decision was made)</li>
+<li class="task"><label><input type="checkbox" data-key="guide/17-completing-a-project.html#4" ><span>A named customer owner has run and changed it without you</li>
+<li class="task"><label><input type="checkbox" data-key="guide/17-completing-a-project.html#5" ><span>Code, prompts, evals and runbook live in their systems</li>
+<li class="task"><label><input type="checkbox" data-key="guide/17-completing-a-project.html#6" ><span>Phase 2 list and next workloads handed to the sponsor and account team</li>
+<li class="task"><label><input type="checkbox" data-key="guide/17-completing-a-project.html#7" ><span>Product feedback filed with your company</li>
+<li class="task"><label><input type="checkbox" data-key="guide/17-completing-a-project.html#8" ><span>Your access closed</li>
+</ul>
+<p>A project that "works" but has no measured result, no owner, or no decision is <strong>not</strong> done.</p>
+<h2 id="the-10-habits-of-fdes-who-finish-projects">The 10 habits of FDEs who finish projects<a class="anchor" href="#the-10-habits-of-fdes-who-finish-projects" title="Permanent link">#</a></h2>
+<ol>
+<li>Write the success measures down and get them signed before building</li>
+<li>Show something working in the first week</li>
+<li>Sit with users every week</li>
+<li>Fix the top complaint the same week</li>
+<li>Send a five line update every Friday, even when nothing changed</li>
+<li>Bad news the same day, with a plan</li>
+<li>Say "not in slice one" kindly and often</li>
+<li>Put the eval in before the second prompt change</li>
+<li>Pair with their engineers from day one</li>
+<li>Plan your exit from the first week</li>
+</ol>
+<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<ul>
+<li>The FDE role was built at Palantir around exactly this split: engineers who build for one customer, paired with people who own adoption. See <a href="../real-world.html#1-palantir-invents-the-role">Real world lessons #1</a></li>
+<li>A full run of this lifecycle with documents and numbers: <a href="../case-study/index.html">worked case study</a></li>
+</ul>
+      <nav class="prev-next"><a class="pn prev" href="../guide/01-mindset.html"><small>Previous</small><span>01 · Mindset</span></a><a class="pn next" href="../guide/02-engineering-foundations.html"><small>Next</small><span>02 · Engineering foundations</span></a></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/guide/17-completing-a-project.md">Edit this page on GitHub</a>
+        <span>MIT · FDE Field Guide</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc">
+    <div class="toc-title">On this page</div>
+    <div class="toc">
+<ul>
+<li><a href="#what-youre-responsible-for">What you're responsible for</a></li>
+<li><a href="#the-project-phase-by-phase">The project, phase by phase</a><ul>
+<li><a href="#phase-1-discover-week-0-to-1">Phase 1. Discover (week 0 to 1)</a></li>
+<li><a href="#phase-2-plan-week-1">Phase 2. Plan (week 1)</a></li>
+<li><a href="#phase-3-build-weeks-1-to-3">Phase 3. Build (weeks 1 to 3)</a></li>
+<li><a href="#phase-4-run-the-pilot-weeks-2-to-6">Phase 4. Run the pilot (weeks 2 to 6)</a></li>
+<li><a href="#phase-5-prove-and-decide-final-week">Phase 5. Prove and decide (final week)</a></li>
+<li><a href="#phase-6-hand-over-and-exit">Phase 6. Hand over and exit</a></li>
+</ul>
+</li>
+<li><a href="#raci-who-does-what">RACI: who does what</a></li>
+<li><a href="#definition-of-done-for-the-whole-project">Definition of done for the whole project</a></li>
+<li><a href="#the-10-habits-of-fdes-who-finish-projects">The 10 habits of FDEs who finish projects</a></li>
+<li><a href="#real-world">Real world</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>↵</kbd> to open · <kbd>esc</kbd> to close</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

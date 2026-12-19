@@ -62,6 +62,11 @@ Be careful with PII in logs. Redact or restrict access.
 - [ ] Rollback plan for prompt and model changes
 - [ ] Cost forecast signed off
 
+## Real world
+
+- Klarna rebalanced toward human agents in 2025 to protect quality: build the path to a human in from day one. See [Real world #5](../REAL-WORLD.md#5-klarna-big-numbers-then-a-rethink)
+- Copycats piled onto the $1 Tahoe bot within days of launch: plan for abuse. See [#8](../REAL-WORLD.md#8-a-1-chevy-tahoe)
+
 ## You're done when
 
 - [ ] One of your projects has dashboards, alerts, an eval gate, and a runbook

@@ -1,0 +1,20 @@
+{"id": "t01", "text": "I was charged twice for my March invoice, please refund one of them.", "label": "billing"}
+{"id": "t02", "text": "Can't log in, the reset password email never arrives.", "label": "account"}
+{"id": "t03", "text": "My parcel shows delivered but nothing came. Order 88213.", "label": "delivery"}
+{"id": "t04", "text": "How do I export my data to CSV?", "label": "how_to"}
+{"id": "t05", "text": "The app crashes every time I open the reports tab on Android.", "label": "bug"}
+{"id": "t06", "text": "Why did my subscription price go up this month?", "label": "billing"}
+{"id": "t07", "text": "Please change the email on my account to my work address.", "label": "account"}
+{"id": "t08", "text": "Driver left the box in the rain, everything is soaked.", "label": "delivery"}
+{"id": "t09", "text": "Is there a way to add a second user to my plan?", "label": "how_to"}
+{"id": "t10", "text": "Clicking save on settings gives a 500 error.", "label": "bug"}
+{"id": "t11", "text": "I cancelled last week but still got billed.", "label": "billing"}
+{"id": "t12", "text": "My account got locked after two tries, I need access for a meeting.", "label": "account"}
+{"id": "t13", "text": "Tracking hasn't updated in five days.", "label": "delivery"}
+{"id": "t14", "text": "Where do I find my API key?", "label": "how_to"}
+{"id": "t15", "text": "Dark mode makes the table text invisible.", "label": "bug"}
+{"id": "t16", "text": "Need a VAT invoice with our company number on it.", "label": "billing"}
+{"id": "t17", "text": "Turn on two factor for my login please.", "label": "account"}
+{"id": "t18", "text": "Wrong item delivered, I ordered blue and got red.", "label": "delivery"}
+{"id": "t19", "text": "Can I schedule reports to go out every Monday?", "label": "how_to"}
+{"id": "t20", "text": "Search returns nothing even for products I know exist.", "label": "bug"}

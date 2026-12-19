@@ -31,7 +31,7 @@ List them, then check they're available on the entry point you picked.
 
 ## 3. Model
 
-Most providers have a tier ladder: a fast cheap model, a balanced middle model, and a top model for the hardest work.
+Most providers have a tier ladder: a fast cheap model, a balanced middle model, and a top model for the hardest work. With Claude today that's Haiku, Sonnet and Opus (plus Fable at the very top). Names change every few months, the method below doesn't.
 
 How to pick:
 
@@ -39,6 +39,9 @@ How to pick:
 2. Build an eval set (module 09)
 3. Try the cheaper tiers against it
 4. Pick the cheapest one that passes. Use routing if some tasks need the big model and most don't
+5. Also try the top model at lower reasoning effort. Newer models at low effort often beat older ones at high effort, and one model is simpler to run than a cascade
+
+Lab [`05_eval_harness.py`](../labs/05_eval_harness.py) does exactly this: `MODEL=claude-haiku-5-5 python 05_eval_harness.py`.
 
 Also check: rate limits on the customer's plan, how each model draws on that limit, latency for user facing paths, and whether the model is available in their region / cloud.
 

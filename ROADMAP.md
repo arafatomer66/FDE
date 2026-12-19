@@ -4,18 +4,18 @@ About 10 to 15 hours a week alongside a full time job. Each week ends with somet
 
 | Week | Focus | Modules | Output |
 |------|-------|---------|--------|
-| 1 | The role and mindset, AI limits | 00, 01, 03 | One page "what AI can and can't do" for a made up use case |
-| 2 | First API calls, prompting, structured output | 04 (1 to 3) | Ticket classifier with JSON output |
-| 3 | Tools and the agent loop | 04 (4 to 6) | Agent with 3 tools, hand written loop |
+| 1 | The role, responsibilities, mindset, AI limits | 00, 01, 17, 03 | One page "what AI can and can't do" for a made up use case; skills matrix baseline |
+| 2 | First API calls, prompting, structured output | 04 (1 to 3) | Labs 01 and 02: ticket classifier with JSON output |
+| 3 | Tools and the agent loop | 04 (4 to 6) | Lab 03: agent with tools, guardrails, approval gate |
 | 4 | Context, RAG, caching | 04 (7 to 10), 05 | Project 1 v1: doc Q&A with citations |
-| 5 | Evaluation | 09 | Eval sets for project 1 and the classifier, model tier comparison |
+| 5 | Evaluation | 09 | Lab 05 + eval sets for project 1, model tier comparison |
 | 6 | Coding agents | 06 | Merged PR in an unfamiliar open source repo, hooks written |
-| 7 | MCP and integrations | 07 | Project 3: MCP server with OAuth + security one pager |
+| 7 | MCP and integrations | 07 | Lab 06, then project 3: MCP server with OAuth + security one pager |
 | 8 | Packaging | 08 | A skill for a repeat task, handoff doc for project 1 |
-| 9 | Delivery methodology | 10 | Discovery with a real org, scorecard, pilot plan |
+| 9 | Delivery methodology and engagement playbook | 10, 15 | Discovery with a real org, scorecard, pilot plan, ROI model |
 | 10 | Build slice one | 10, 11 | Project 5 slice one live with real users, baseline captured |
-| 11 | Production and adoption | 11, 12 | Dashboards, alerts, eval gate; weekly update sent |
-| 12 | Results and job prep | 13, 14 | Results readout, case study write up, CV rewrite, mock interviews |
+| 11 | Production, adoption, compliance | 11, 12, 16 | Dashboards, alerts, eval gate, model card; weekly update sent |
+| 12 | Results and job prep | 13, 14 | Results readout, case study write up, CV rewrite, mock interviews from INTERVIEW.md |
 
 ## After week 12
 

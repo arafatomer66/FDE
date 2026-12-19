@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. Adoption and scale · FDE Field Guide</title>
+<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav><div class="nav-section"><div class="nav-title">Start</div>
+<a class="nav-link" href="../guide/17-completing-a-project.html">Completing a project</a>
+<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
+</div>
+<div class="nav-section"><div class="nav-title">Role</div>
+<a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
+<a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+</div>
+<div class="nav-section"><div class="nav-title">Build</div>
+<a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
+<a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
+<a class="nav-link" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
+<a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
+<a class="nav-link" href="../guide/06-coding-agents-in-customer-repos.html">06 · Coding agents</a>
+<a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
+<a class="nav-link" href="../guide/08-packaging-reuse.html">08 · Packaging</a>
+<a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
+</div>
+<div class="nav-section"><div class="nav-title">Deliver</div>
+<a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link active" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
+<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+</div>
+<div class="nav-section"><div class="nav-title">Career</div>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../interview.html">Interview kit</a>
+</div>
+<div class="nav-section"><div class="nav-title">Practice</div>
+<a class="nav-link" href="../labs/index.html">Labs</a>
+<a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../projects/index.html">Portfolio projects</a>
+<a class="nav-link" href="../real-world.html">Real world lessons</a>
+</div>
+<div class="nav-section"><div class="nav-title">Templates</div>
+<a class="nav-link" href="../templates/index.html">All templates</a>
+<a class="nav-link" href="../templates/pilot-plan.html">Pilot plan</a>
+<a class="nav-link" href="../templates/discovery-questions.html">Discovery questions</a>
+<a class="nav-link" href="../templates/use-case-scorecard.html">Use case scorecard</a>
+<a class="nav-link" href="../templates/baseline-capture.html">Baseline capture</a>
+<a class="nav-link" href="../templates/risk-register.html">Risk register</a>
+<a class="nav-link" href="../templates/weekly-status.html">Weekly update</a>
+<a class="nav-link" href="../templates/handoff.html">Handoff</a>
+</div>
+<div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="../resources.html">Resources</a>
+<a class="nav-link" href="../glossary.html">Glossary</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article">
+      <div class="eyebrow">Deliver</div>
+      <h1 id="11-adoption-and-scale">11. Adoption and scale<a class="anchor" href="#11-adoption-and-scale" title="Permanent link">#</a></h1>
+<p>A pilot that works but nobody uses is a failed pilot. This module is about people.</p>
+<h2 id="the-adoption-curve-on-an-account">The adoption curve on an account<a class="anchor" href="#the-adoption-curve-on-an-account" title="Permanent link">#</a></h2>
+<div class="codehilite"><pre><span></span><code>Activation  →  First wave  →  Proven value  →  Rollout  →  Next workload  →  Platform
+</code></pre></div>
+
+<ul>
+<li><strong>Activation:</strong> accounts set up, access working, first users log in</li>
+<li><strong>First wave:</strong> a small group uses it on real work</li>
+<li><strong>Proven value:</strong> numbers beat the baseline</li>
+<li><strong>Rollout:</strong> more teams, more users</li>
+<li><strong>Next workload:</strong> a second use case, often found by users themselves</li>
+<li><strong>Platform:</strong> AI becomes a standard part of how they work, with their own internal owners</li>
+</ul>
+<h2 id="bringing-on-the-first-wave">Bringing on the first wave<a class="anchor" href="#bringing-on-the-first-wave" title="Permanent link">#</a></h2>
+<ul>
+<li>Pick 10 to 30 people. Mix of enthusiasts and respected sceptics</li>
+<li>Get their manager's buy in so they have time to try it</li>
+<li>Kickoff session: what it does, what it doesn't, how to give feedback. Hands on, on their real work</li>
+<li>Put it where they already work (their tool, Slack, IDE). Every extra click kills adoption</li>
+<li>Office hours twice a week for the first two weeks</li>
+<li>A feedback channel you actually answer within a day</li>
+<li>Fix their first top complaint visibly and fast. "You said X, we fixed it" builds trust like nothing else</li>
+</ul>
+<h2 id="enablement">Enablement<a class="anchor" href="#enablement" title="Permanent link">#</a></h2>
+<ul>
+<li>Short tips doc with real examples from their work</li>
+<li>Prompt library / skills for their common tasks</li>
+<li>Champions program: power users who help peers, get early access, get credit</li>
+<li>Record a 5 minute demo for people who missed the session</li>
+</ul>
+<h2 id="the-success-team">The success team<a class="anchor" href="#the-success-team" title="Permanent link">#</a></h2>
+<p>On the customer's side you want:</p>
+<ul>
+<li><strong>Exec sponsor:</strong> owns the business goal, unblocks budget and politics</li>
+<li><strong>Champion / program lead:</strong> runs it day to day</li>
+<li><strong>Technical owner:</strong> their engineer who'll own the system</li>
+<li><strong>Security / IT partner:</strong> involved early, not at the end</li>
+<li><strong>Power users:</strong> the voice of the users</li>
+</ul>
+<p>Map these in week one. Gaps here are risks.</p>
+<h2 id="launch">Launch<a class="anchor" href="#launch" title="Permanent link">#</a></h2>
+<p>When going beyond the first wave:</p>
+<ul>
+<li>Announcement from a leader the users respect</li>
+<li>Training at scale (sessions, recordings, docs)</li>
+<li>Support plan (who answers questions, how fast)</li>
+<li>Usage dashboard by team</li>
+<li>Stories from the pilot users</li>
+</ul>
+<h2 id="finding-the-next-workload">Finding the next workload<a class="anchor" href="#finding-the-next-workload" title="Permanent link">#</a></h2>
+<p>The best next use cases come from users. Ask in every check in: "What else do you wish it could do?" Keep a list, score them with the use case scorecard, and bring the top two to the sponsor with the pilot results.</p>
+<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<ul>
+<li>Morgan Stanley reports over 98% adoption among advisor teams after an eval first rollout (vendor reported). See <a href="../real-world.html#4-morgan-stanley-builds-evals-before-shipping">Real world #4</a></li>
+<li>Newer staff gained the most in the support study, so put them in your first wave. See <a href="../real-world.html#3-a-real-baseline-5000-support-agents">#3</a></li>
+</ul>
+<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="guide/11-adoption-and-scale.html#1" ><span>You've written an enablement plan for a first wave of 20 users</li>
+<li class="task"><label><input type="checkbox" data-key="guide/11-adoption-and-scale.html#2" ><span>You can name the five roles on the customer's success team and why each matters</li>
+</ul>
+      <nav class="prev-next"><a class="pn prev" href="../guide/10-delivery-methodology.html"><small>Previous</small><span>10 · Delivery methodology</span></a><a class="pn next" href="../guide/12-production-readiness.html"><small>Next</small><span>12 · Production readiness</span></a></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/guide/11-adoption-and-scale.md">Edit this page on GitHub</a>
+        <span>MIT · FDE Field Guide</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc">
+    <div class="toc-title">On this page</div>
+    <div class="toc">
+<ul>
+<li><a href="#the-adoption-curve-on-an-account">The adoption curve on an account</a></li>
+<li><a href="#bringing-on-the-first-wave">Bringing on the first wave</a></li>
+<li><a href="#enablement">Enablement</a></li>
+<li><a href="#the-success-team">The success team</a></li>
+<li><a href="#launch">Launch</a></li>
+<li><a href="#finding-the-next-workload">Finding the next workload</a></li>
+<li><a href="#real-world">Real world</a></li>
+<li><a href="#youre-done-when">You're done when</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>↵</kbd> to open · <kbd>esc</kbd> to close</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

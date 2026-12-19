@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14. Getting the job · FDE Field Guide</title>
+<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav><div class="nav-section"><div class="nav-title">Start</div>
+<a class="nav-link" href="../guide/17-completing-a-project.html">Completing a project</a>
+<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
+</div>
+<div class="nav-section"><div class="nav-title">Role</div>
+<a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
+<a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+</div>
+<div class="nav-section"><div class="nav-title">Build</div>
+<a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
+<a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
+<a class="nav-link" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
+<a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
+<a class="nav-link" href="../guide/06-coding-agents-in-customer-repos.html">06 · Coding agents</a>
+<a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
+<a class="nav-link" href="../guide/08-packaging-reuse.html">08 · Packaging</a>
+<a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
+</div>
+<div class="nav-section"><div class="nav-title">Deliver</div>
+<a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
+<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+</div>
+<div class="nav-section"><div class="nav-title">Career</div>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link active" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../interview.html">Interview kit</a>
+</div>
+<div class="nav-section"><div class="nav-title">Practice</div>
+<a class="nav-link" href="../labs/index.html">Labs</a>
+<a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../projects/index.html">Portfolio projects</a>
+<a class="nav-link" href="../real-world.html">Real world lessons</a>
+</div>
+<div class="nav-section"><div class="nav-title">Templates</div>
+<a class="nav-link" href="../templates/index.html">All templates</a>
+<a class="nav-link" href="../templates/pilot-plan.html">Pilot plan</a>
+<a class="nav-link" href="../templates/discovery-questions.html">Discovery questions</a>
+<a class="nav-link" href="../templates/use-case-scorecard.html">Use case scorecard</a>
+<a class="nav-link" href="../templates/baseline-capture.html">Baseline capture</a>
+<a class="nav-link" href="../templates/risk-register.html">Risk register</a>
+<a class="nav-link" href="../templates/weekly-status.html">Weekly update</a>
+<a class="nav-link" href="../templates/handoff.html">Handoff</a>
+</div>
+<div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="../resources.html">Resources</a>
+<a class="nav-link" href="../glossary.html">Glossary</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article">
+      <div class="eyebrow">Career</div>
+      <h1 id="14-getting-the-job">14. Getting the job<a class="anchor" href="#14-getting-the-job" title="Permanent link">#</a></h1>
+<h2 id="who-hires-fdes">Who hires FDEs<a class="anchor" href="#who-hires-fdes" title="Permanent link">#</a></h2>
+<ul>
+<li>AI labs (Anthropic, OpenAI, and others) for enterprise deployments</li>
+<li>AI application startups selling to enterprises (agents for support, legal, finance, coding)</li>
+<li>Data and analytics platforms (Palantir started it, plus others)</li>
+<li>Consulting and partner firms building on AI platforms (partner programs often have their own certifications and tiers)</li>
+<li>Big companies building internal "AI enablement" teams. The title might be AI engineer, solutions architect, or applied AI engineer, but the work is the same</li>
+</ul>
+<h2 id="what-they-screen-for">What they screen for<a class="anchor" href="#what-they-screen-for" title="Permanent link">#</a></h2>
+<ol>
+<li>Can you code, fast, in unfamiliar places?</li>
+<li>Do you understand LLMs deeply enough to build real systems and explain limits?</li>
+<li>Can you talk to customers and figure out the real problem?</li>
+<li>Have you owned outcomes, not just tasks?</li>
+</ol>
+<h2 id="portfolio">Portfolio<a class="anchor" href="#portfolio" title="Permanent link">#</a></h2>
+<p>Your portfolio should prove all four. Build the projects in <a href="../projects/index.html">projects/README.md</a>. For each one, the README should have:</p>
+<ul>
+<li>The problem and who it's for</li>
+<li>A short demo video or GIF</li>
+<li>Architecture diagram</li>
+<li>Eval results with numbers</li>
+<li>Cost per task</li>
+<li>What you'd do next</li>
+</ul>
+<p>One project with a real user and real numbers beats five toy demos.</p>
+<h2 id="your-story">Your story<a class="anchor" href="#your-story" title="Permanent link">#</a></h2>
+<p>Rewrite your CV and LinkedIn around outcomes:</p>
+<ul>
+<li>"Built X that cut Y from A to B for Z users"</li>
+<li>Any customer facing work: demos, onboarding, support escalations, talking to users</li>
+<li>Any time you scoped something from a vague ask</li>
+</ul>
+<h2 id="interview-loop-typical">Interview loop (typical)<a class="anchor" href="#interview-loop-typical" title="Permanent link">#</a></h2>
+<p>Full question bank with answer outlines: <a href="../interview.html">INTERVIEW.md</a>. Rate yourself first with the <a href="../skills-matrix.html">skills matrix</a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>What it tests</th>
+<th>How to prep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coding</td>
+<td>Practical coding, often in a realistic setting (debug, build an API, data wrangling)</td>
+<td>Practise building small apps end to end, not just algorithm puzzles</td>
+</tr>
+<tr>
+<td>LLM system design</td>
+<td>Design an agent / RAG system for a business problem</td>
+<td>Use modules 04, 05, 07, 09, 12. Always cover evals, cost, security, failure modes</td>
+</tr>
+<tr>
+<td>Customer case / role play</td>
+<td>Discovery, scoping, handling a tough customer</td>
+<td>Use module 10 and 13, practise out loud</td>
+</tr>
+<tr>
+<td>Take home or live build</td>
+<td>Build a small LLM app in a few hours</td>
+<td>Have a starter template ready; ship evals with it</td>
+</tr>
+<tr>
+<td>Behavioural</td>
+<td>Ownership, ambiguity, conflict, failure</td>
+<td>Prepare 6 stories with numbers</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="stories-to-prepare">Stories to prepare<a class="anchor" href="#stories-to-prepare" title="Permanent link">#</a></h3>
+<ol>
+<li>A time you turned a vague request into a scoped deliverable</li>
+<li>A time you delivered under a hard deadline</li>
+<li>A time you said no to a stakeholder</li>
+<li>A time something you built failed, and what you did</li>
+<li>A time you learned a new system or stack fast</li>
+<li>A time you got people to adopt something</li>
+</ol>
+<h2 id="certifications">Certifications<a class="anchor" href="#certifications" title="Permanent link">#</a></h2>
+<p>Not required, but they help, especially with partners. Examples:</p>
+<ul>
+<li>Vendor developer certifications (for example the Claude Certified Developer track, Foundations and Professional)</li>
+<li>Cloud certs (AWS, GCP or Azure associate level)</li>
+<li>Vendor learning paths built for this role (Anthropic's Forward Deployed Engineer path on its academy covers capabilities, platform, Claude Code, MCP, skills, delivery methodology and enterprise adoption)</li>
+</ul>
+<p>Do the cert after you've built things, not instead.</p>
+<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="guide/14-getting-the-job.html#1" ><span>Portfolio has at least three projects with evals and numbers</li>
+<li class="task"><label><input type="checkbox" data-key="guide/14-getting-the-job.html#2" ><span>Six stories written and practised out loud</li>
+<li class="task"><label><input type="checkbox" data-key="guide/14-getting-the-job.html#3" ><span>You've done at least two mock LLM system design interviews</li>
+</ul>
+      <nav class="prev-next"><a class="pn prev" href="../guide/13-customer-skills.html"><small>Previous</small><span>13 · Customer skills</span></a></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/guide/14-getting-the-job.md">Edit this page on GitHub</a>
+        <span>MIT · FDE Field Guide</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc">
+    <div class="toc-title">On this page</div>
+    <div class="toc">
+<ul>
+<li><a href="#who-hires-fdes">Who hires FDEs</a></li>
+<li><a href="#what-they-screen-for">What they screen for</a></li>
+<li><a href="#portfolio">Portfolio</a></li>
+<li><a href="#your-story">Your story</a></li>
+<li><a href="#interview-loop-typical">Interview loop (typical)</a><ul>
+<li><a href="#stories-to-prepare">Stories to prepare</a></li>
+</ul>
+</li>
+<li><a href="#certifications">Certifications</a></li>
+<li><a href="#youre-done-when">You're done when</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>↵</kbd> to open · <kbd>esc</kbd> to close</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

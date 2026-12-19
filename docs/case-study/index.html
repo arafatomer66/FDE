@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked case study: a full pilot, start to finish · FDE Field Guide</title>
+<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav><div class="nav-section"><div class="nav-title">Start</div>
+<a class="nav-link" href="../guide/17-completing-a-project.html">Completing a project</a>
+<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
+</div>
+<div class="nav-section"><div class="nav-title">Role</div>
+<a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
+<a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+</div>
+<div class="nav-section"><div class="nav-title">Build</div>
+<a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
+<a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
+<a class="nav-link" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
+<a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
+<a class="nav-link" href="../guide/06-coding-agents-in-customer-repos.html">06 · Coding agents</a>
+<a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
+<a class="nav-link" href="../guide/08-packaging-reuse.html">08 · Packaging</a>
+<a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
+</div>
+<div class="nav-section"><div class="nav-title">Deliver</div>
+<a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
+<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+</div>
+<div class="nav-section"><div class="nav-title">Career</div>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../interview.html">Interview kit</a>
+</div>
+<div class="nav-section"><div class="nav-title">Practice</div>
+<a class="nav-link" href="../labs/index.html">Labs</a>
+<a class="nav-link active" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../projects/index.html">Portfolio projects</a>
+<a class="nav-link" href="../real-world.html">Real world lessons</a>
+</div>
+<div class="nav-section"><div class="nav-title">Templates</div>
+<a class="nav-link" href="../templates/index.html">All templates</a>
+<a class="nav-link" href="../templates/pilot-plan.html">Pilot plan</a>
+<a class="nav-link" href="../templates/discovery-questions.html">Discovery questions</a>
+<a class="nav-link" href="../templates/use-case-scorecard.html">Use case scorecard</a>
+<a class="nav-link" href="../templates/baseline-capture.html">Baseline capture</a>
+<a class="nav-link" href="../templates/risk-register.html">Risk register</a>
+<a class="nav-link" href="../templates/weekly-status.html">Weekly update</a>
+<a class="nav-link" href="../templates/handoff.html">Handoff</a>
+</div>
+<div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="../resources.html">Resources</a>
+<a class="nav-link" href="../glossary.html">Glossary</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article">
+      <div class="eyebrow">Practice</div>
+      <h1 id="worked-case-study-a-full-pilot-start-to-finish">Worked case study: a full pilot, start to finish<a class="anchor" href="#worked-case-study-a-full-pilot-start-to-finish" title="Permanent link">#</a></h1>
+<blockquote class="note">
+<p><strong>Fictional example.</strong> "Harbor Freight Co." and every number below are made up for teaching. The shape (stages, documents, decisions) is what a real engagement looks like. Use it as a model answer next to the blank <a href="../templates/index.html">templates</a>.</p>
+</blockquote>
+<h2 id="the-ask">The ask<a class="anchor" href="#the-ask" title="Permanent link">#</a></h2>
+<p>Harbor Freight Co. is a mid sized logistics company. 60 support agents handle about 40,000 email and chat tickets a month. The COO tells the account team: "We want AI in customer support."</p>
+<p>That's not a use case yet. It's a direction.</p>
+<h2 id="week-0-discovery">Week 0: discovery<a class="anchor" href="#week-0-discovery" title="Permanent link">#</a></h2>
+<p>The FDE runs three sessions: one with the COO, one with the support lead, and two hours sitting next to agents.</p>
+<p>What they learn:</p>
+<ul>
+<li>The COO's real goal: handle peak season (Nov to Dec, +60% volume) without hiring 20 temps</li>
+<li>The task that eats the most time: writing replies to "where is my order" (WISMO) and damaged item tickets. Agents copy tracking info from two systems and rewrite policy text by hand</li>
+<li>38% of tickets are WISMO, 14% damaged or wrong item</li>
+<li>Quality is checked by a QA team that scores 5% of tickets on a 100 point rubric</li>
+<li>New agents take 6 weeks to reach full speed</li>
+<li>Data: tickets in Zendesk, orders in a Postgres DB, carrier tracking via an API, policies in Confluence</li>
+</ul>
+<h2 id="use-case-scoring">Use case scoring<a class="anchor" href="#use-case-scoring" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Value</th>
+<th>Fit</th>
+<th>Data</th>
+<th>Measure</th>
+<th>Risk</th>
+<th>Sponsor</th>
+<th>Users</th>
+<th>Speed</th>
+<th>Expand</th>
+<th>Total /90</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draft replies for WISMO + damaged tickets</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+<td><strong>83</strong></td>
+</tr>
+<tr>
+<td>Fully automatic replies on all tickets</td>
+<td>5</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>1</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>5</td>
+<td>59 (risk red flag)</td>
+</tr>
+<tr>
+<td>Auto routing by category</td>
+<td>3</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>3</td>
+<td>3</td>
+<td>5</td>
+<td>3</td>
+<td>72</td>
+</tr>
+<tr>
+<td>Summarise carrier claim calls</td>
+<td>2</td>
+<td>4</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>51</td>
+</tr>
+</tbody>
+</table></div>
+<p>Decision: <strong>draft replies for WISMO and damaged item tickets, agent reviews and sends.</strong> Routing goes on the phase 2 list.</p>
+<h2 id="the-pilot-plan-summary">The pilot plan (summary)<a class="anchor" href="#the-pilot-plan-summary" title="Permanent link">#</a></h2>
+<p><strong>Goal.</strong> Cut average handle time on WISMO and damaged item tickets by at least 30%, with no drop in QA score, for the 15 agents of Team B, in 6 weeks.</p>
+<p><strong>Slice one.</strong> In Zendesk, a "Draft reply" button. It pulls the order and live tracking, reads the relevant policy, and drafts a reply with the policy cited. The agent edits and sends. Nothing is sent automatically.</p>
+<p><strong>Out of scope.</strong> Other ticket types, automatic sending, refunds, phone channel, routing.</p>
+<p><strong>Decisions (module 05).</strong></p>
+<ul>
+<li>Entry point: direct API, embedded in Zendesk as a sidebar app (agents live in Zendesk, so no extra clicks)</li>
+<li>Features: tool use (orders DB, tracking API), retrieval over policies with citations, structured output for the draft and its confidence</li>
+<li>Model: prototyped on the top tier. On the 150 case eval, the mid tier scored within 1 point and cost about half, so it ships with the mid tier. Revisit at the readout</li>
+<li>Context: policies retrieved per ticket, order data via read only tools using a scoped service account</li>
+</ul>
+<p><strong>Baseline (2 weeks, Team B, from Zendesk timestamps + QA scores).</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Avg handle time, WISMO</td>
+<td>7.8 min</td>
+</tr>
+<tr>
+<td>Avg handle time, damaged item</td>
+<td>11.4 min</td>
+</tr>
+<tr>
+<td>QA score (sampled)</td>
+<td>86 / 100</td>
+</tr>
+<tr>
+<td>Reopen rate within 7 days</td>
+<td>9%</td>
+</tr>
+<tr>
+<td>Agent effort survey (1 to 5, 5 = painful)</td>
+<td>3.9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Success measures (signed by COO and support lead before building).</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Metric</th>
+<th>Target</th>
+<th>Minimum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary</td>
+<td>Handle time on in scope tickets</td>
+<td>−30%</td>
+<td>−15%</td>
+</tr>
+<tr>
+<td>Guardrail</td>
+<td>QA score</td>
+<td>≥ 86</td>
+<td>≥ 84</td>
+</tr>
+<tr>
+<td>Guardrail</td>
+<td>Reopen rate</td>
+<td>≤ 9%</td>
+<td>≤ 10%</td>
+</tr>
+<tr>
+<td>Guardrail</td>
+<td>Wrong policy or wrong order info sent</td>
+<td>0 confirmed</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Adoption</td>
+<td>Agents using drafts on ≥ 60% of eligible tickets by week 4</td>
+<td>80% of agents</td>
+<td>60%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Decision rule.</strong> Hit primary + all guardrails → scale to all 60 agents before peak. Between minimum and target → extend 3 weeks with fixes. Any guardrail broken → stop and review.</p>
+<h2 id="weeks-1-to-6-what-actually-happened">Weeks 1 to 6: what actually happened<a class="anchor" href="#weeks-1-to-6-what-actually-happened" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Week 1.</strong> Access to the orders DB took 6 days (expected 2). The FDE built against a sample export meanwhile, so no time was lost. Eval set v1: 150 real tickets with QA graded reference replies</li>
+<li><strong>Week 2.</strong> First wave of 15 agents onboarded in a one hour hands on session. Two agents loved it, three ignored it</li>
+<li><strong>Week 3.</strong> Top complaint: drafts too long and too formal. Fixed the prompt with three real "great reply" examples from the best agents. Draft use jumped from 41% to 67%</li>
+<li><strong>Week 4.</strong> A draft quoted the old 24 hour damage window instead of the new 48 hours. Cause: two versions of the policy in Confluence. Fix: retrieval limited to the "current" policy space, and the case added to the eval set. Logged in the risk register and told the sponsor the same day</li>
+<li><strong>Week 5.</strong> Newer agents gained the most, which matches published research on support copilots. The support lead asked for routing, which went on the phase 2 list</li>
+<li><strong>Week 6.</strong> Readout</li>
+</ul>
+<h2 id="results">Results<a class="anchor" href="#results" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Baseline</th>
+<th>Week 6</th>
+<th>Target</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Handle time, WISMO</td>
+<td>7.8 min</td>
+<td>4.6 min</td>
+<td>−30%</td>
+<td>−41% ✅</td>
+</tr>
+<tr>
+<td>Handle time, damaged</td>
+<td>11.4 min</td>
+<td>7.9 min</td>
+<td>−30%</td>
+<td>−31% ✅</td>
+</tr>
+<tr>
+<td>QA score</td>
+<td>86</td>
+<td>88</td>
+<td>≥ 86</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Reopen rate</td>
+<td>9%</td>
+<td>8%</td>
+<td>≤ 9%</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Wrong info sent</td>
+<td>—</td>
+<td>0 confirmed (1 caught by agent in review)</td>
+<td>0</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Adoption</td>
+<td>—</td>
+<td>13 of 15 agents ≥ 60%</td>
+<td>80%</td>
+<td>✅ (87%)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ROI (from module 15).</strong> About 20,800 in scope tickets a month across all 60 agents (52% of 40,000). Average saving about 3.5 minutes per ticket → roughly 1,200 hours a month. At $28 loaded cost, about $34,000 a month in capacity, against about $400 a month in model cost. Enough capacity to cover most of the peak season temp hiring.</p>
+<p><strong>Recommendation.</strong> Scale to all 60 agents in two waves before November. Phase 2: auto routing (scored 72) and extending drafts to billing tickets.</p>
+<h2 id="what-made-it-work">What made it work<a class="anchor" href="#what-made-it-work" title="Permanent link">#</a></h2>
+<ol>
+<li>The vague ask became one narrow, measurable workflow</li>
+<li>Baseline and success measures were signed before any code was written</li>
+<li>A human stayed in the loop, so one wrong policy draft was a lesson, not an incident</li>
+<li>The tool lived where agents already worked</li>
+<li>The top user complaint was fixed in the same week it was raised</li>
+<li>Bad news (the policy error) went to the sponsor the same day</li>
+</ol>
+<p>See the real cases behind these patterns in <a href="../real-world.html">REAL-WORLD.md</a>.</p>
+      
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/case-study/README.md">Edit this page on GitHub</a>
+        <span>MIT · FDE Field Guide</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc">
+    <div class="toc-title">On this page</div>
+    <div class="toc">
+<ul>
+<li><a href="#the-ask">The ask</a></li>
+<li><a href="#week-0-discovery">Week 0: discovery</a></li>
+<li><a href="#use-case-scoring">Use case scoring</a></li>
+<li><a href="#the-pilot-plan-summary">The pilot plan (summary)</a></li>
+<li><a href="#weeks-1-to-6-what-actually-happened">Weeks 1 to 6: what actually happened</a></li>
+<li><a href="#results">Results</a></li>
+<li><a href="#what-made-it-work">What made it work</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>↵</kbd> to open · <kbd>esc</kbd> to close</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

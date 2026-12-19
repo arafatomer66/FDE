@@ -38,6 +38,9 @@ Rewrite your CV and LinkedIn around outcomes:
 
 ## Interview loop (typical)
 
+Full question bank with answer outlines: [INTERVIEW.md](../INTERVIEW.md). Rate yourself first with the [skills matrix](../SKILLS-MATRIX.md).
+
+
 | Round | What it tests | How to prep |
 |-------|---------------|-------------|
 | Coding | Practical coding, often in a realistic setting (debug, build an API, data wrangling) | Practise building small apps end to end, not just algorithm puzzles |

@@ -46,6 +46,10 @@ Calibrate any model judge against human scores before you trust it.
 1. Build a 100 example eval for the classifier from module 04. Run it against three model tiers. Chart accuracy vs cost
 2. Write a model judge for a RAG app, score 30 answers yourself, measure agreement with the judge
 
+## Real world
+
+- Morgan Stanley had advisors and prompt engineers grade answers for every use case before deployment. See [Real world #4](../REAL-WORLD.md#4-morgan-stanley-builds-evals-before-shipping)
+
 ## You're done when
 
 - [ ] Every project you build has an eval you can run with one command

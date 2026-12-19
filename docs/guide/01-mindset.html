@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01. Mindset · FDE Field Guide</title>
+<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav><div class="nav-section"><div class="nav-title">Start</div>
+<a class="nav-link" href="../guide/17-completing-a-project.html">Completing a project</a>
+<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
+</div>
+<div class="nav-section"><div class="nav-title">Role</div>
+<a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
+<a class="nav-link active" href="../guide/01-mindset.html">01 · Mindset</a>
+</div>
+<div class="nav-section"><div class="nav-title">Build</div>
+<a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
+<a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
+<a class="nav-link" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
+<a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
+<a class="nav-link" href="../guide/06-coding-agents-in-customer-repos.html">06 · Coding agents</a>
+<a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
+<a class="nav-link" href="../guide/08-packaging-reuse.html">08 · Packaging</a>
+<a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
+</div>
+<div class="nav-section"><div class="nav-title">Deliver</div>
+<a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
+<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+</div>
+<div class="nav-section"><div class="nav-title">Career</div>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+<a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../interview.html">Interview kit</a>
+</div>
+<div class="nav-section"><div class="nav-title">Practice</div>
+<a class="nav-link" href="../labs/index.html">Labs</a>
+<a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../projects/index.html">Portfolio projects</a>
+<a class="nav-link" href="../real-world.html">Real world lessons</a>
+</div>
+<div class="nav-section"><div class="nav-title">Templates</div>
+<a class="nav-link" href="../templates/index.html">All templates</a>
+<a class="nav-link" href="../templates/pilot-plan.html">Pilot plan</a>
+<a class="nav-link" href="../templates/discovery-questions.html">Discovery questions</a>
+<a class="nav-link" href="../templates/use-case-scorecard.html">Use case scorecard</a>
+<a class="nav-link" href="../templates/baseline-capture.html">Baseline capture</a>
+<a class="nav-link" href="../templates/risk-register.html">Risk register</a>
+<a class="nav-link" href="../templates/weekly-status.html">Weekly update</a>
+<a class="nav-link" href="../templates/handoff.html">Handoff</a>
+</div>
+<div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="../resources.html">Resources</a>
+<a class="nav-link" href="../glossary.html">Glossary</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article">
+      <div class="eyebrow">Role</div>
+      <h1 id="01-mindset">01. Mindset<a class="anchor" href="#01-mindset" title="Permanent link">#</a></h1>
+<p>Technical skill gets you the interview. These habits keep you on the engagement.</p>
+<h2 id="1-outcome-over-output">1. Outcome over output<a class="anchor" href="#1-outcome-over-output" title="Permanent link">#</a></h2>
+<p>Nobody at the customer cares how elegant the agent loop is. They care that tickets close faster, or contracts get reviewed in half the time. Start every piece of work by asking: which number moves if this works?</p>
+<h2 id="2-narrow-first-then-wide">2. Narrow first, then wide<a class="anchor" href="#2-narrow-first-then-wide" title="Permanent link">#</a></h2>
+<p>The biggest pilot killer is scope. "Automate customer support" fails. "Draft first replies for password reset and billing tickets, for the 12 agents on the EMEA team" works. Ship the narrow slice, measure, then widen.</p>
+<h2 id="3-measure-before-you-build">3. Measure before you build<a class="anchor" href="#3-measure-before-you-build" title="Permanent link">#</a></h2>
+<p>If you don't capture a baseline before the pilot starts, you can't prove anything later. Time per task, error rate, volume handled, cost per case. Get it written down and agreed in week one.</p>
+<h2 id="4-be-honest-about-limits-on-day-one">4. Be honest about limits on day one<a class="anchor" href="#4-be-honest-about-limits-on-day-one" title="Permanent link">#</a></h2>
+<p>Models get things wrong. Say it early, say it clearly, and show what the guardrails are (human review, confidence thresholds, evals). Customers forgive limits they were told about. They don't forgive surprises.</p>
+<h2 id="5-bias-to-working-software">5. Bias to working software<a class="anchor" href="#5-bias-to-working-software" title="Permanent link">#</a></h2>
+<p>A rough working prototype in their environment beats a perfect architecture doc. Show something real within the first week if you can, even if it's ugly.</p>
+<h2 id="6-write-everything-down">6. Write everything down<a class="anchor" href="#6-write-everything-down" title="Permanent link">#</a></h2>
+<p>Decisions, agreed metrics, scope changes, risks. A short written weekly update saves you from "but we thought you were building X." It's also how your own company learns what's going on.</p>
+<h2 id="7-leave-them-able-to-run-it">7. Leave them able to run it<a class="anchor" href="#7-leave-them-able-to-run-it" title="Permanent link">#</a></h2>
+<p>From day one, ask "who owns this after I'm gone?" Pair with their engineers. Write runbooks. Package prompts and workflows so they can change them. If it breaks the week you leave, you didn't finish.</p>
+<h2 id="8-low-ego-high-standards">8. Low ego, high standards<a class="anchor" href="#8-low-ego-high-standards" title="Permanent link">#</a></h2>
+<p>You'll be wrong about the use case sometimes. You'll be told no by a security team. Their engineers will know their system better than you. Listen, adapt, and still hold the line on quality and honesty.</p>
+<h2 id="9-feed-it-back">9. Feed it back<a class="anchor" href="#9-feed-it-back" title="Permanent link">#</a></h2>
+<p>You see product gaps nobody at HQ sees. Write them up clearly (what the customer tried, what broke, what it cost them) and send them to your product team. Good FDEs make the product better for every future customer.</p>
+<h2 id="self-check">Self check<a class="anchor" href="#self-check" title="Permanent link">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="guide/01-mindset.html#1" ><span>For your current or last project, can you name the one number it was supposed to move?</li>
+<li class="task"><label><input type="checkbox" data-key="guide/01-mindset.html#2" ><span>Do you have a habit of writing a weekly summary? If not, start now on any project</li>
+</ul>
+      <nav class="prev-next"><a class="pn prev" href="../guide/00-what-is-an-fde.html"><small>Previous</small><span>00 · What an FDE is</span></a><a class="pn next" href="../guide/17-completing-a-project.html"><small>Next</small><span>Completing a project</span></a></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/guide/01-mindset.md">Edit this page on GitHub</a>
+        <span>MIT · FDE Field Guide</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc">
+    <div class="toc-title">On this page</div>
+    <div class="toc">
+<ul>
+<li><a href="#1-outcome-over-output">1. Outcome over output</a></li>
+<li><a href="#2-narrow-first-then-wide">2. Narrow first, then wide</a></li>
+<li><a href="#3-measure-before-you-build">3. Measure before you build</a></li>
+<li><a href="#4-be-honest-about-limits-on-day-one">4. Be honest about limits on day one</a></li>
+<li><a href="#5-bias-to-working-software">5. Bias to working software</a></li>
+<li><a href="#6-write-everything-down">6. Write everything down</a></li>
+<li><a href="#7-leave-them-able-to-run-it">7. Leave them able to run it</a></li>
+<li><a href="#8-low-ego-high-standards">8. Low ego, high standards</a></li>
+<li><a href="#9-feed-it-back">9. Feed it back</a></li>
+<li><a href="#self-check">Self check</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="Search modules, labs, templates…" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>↵</kbd> to open · <kbd>esc</kbd> to close</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

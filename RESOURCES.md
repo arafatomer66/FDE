@@ -1,31 +1,55 @@
 # Resources
 
-## Learning paths and courses
+Hand picked. Every link was checked when this was written.
 
-- **Anthropic Academy** (anthropic.skilljar.com): Forward Deployed Engineer path (about 9.5 hours) covering AI capabilities and limits, AI fluency, Claude platform and model foundations, Claude Platform 101, Claude Code 101 and in action, intro to MCP, intro to agent skills, delivery methodology, and driving enterprise adoption. Also Building with the Claude API, and versions for Bedrock and Vertex AI
-- **Claude Certified Developer** (Foundations, then Professional) and **Claude Certified Architect** prep courses
-- Cloud provider AI courses (AWS, Google Cloud, Azure) for customers who buy through their cloud
+## Courses and learning paths
 
-## Docs
+| Resource | Why |
+|----------|-----|
+| [Anthropic Academy](https://anthropic.skilljar.com) | Free courses. The Forward Deployed Engineer path (about 9.5 hours) covers AI capabilities and limits, AI fluency, platform foundations, Claude Platform 101, Claude Code, MCP, agent skills, delivery methodology and enterprise adoption. Also Building with the Claude API, with Bedrock and Vertex AI versions |
+| [Anthropic Learn](https://www.anthropic.com/learn) | Entry point to courses, guides and certifications (Claude Certified Developer, Architect) |
+| [AI Fluency framework](https://www.anthropic.com/ai-fluency) | The 4D framework (delegation, description, discernment, diligence) used in module 03 |
+| [anthropics/courses](https://github.com/anthropics/courses) | Hands on notebooks: API fundamentals, prompting, tool use, evals |
 
-- Claude API docs: docs.claude.com (tool use, prompt caching, batch, extended thinking, structured output, evals)
-- Claude Code docs: code.claude.com (permission modes, hooks, subagents, settings, skills)
-- Model Context Protocol: modelcontextprotocol.io (spec, SDKs, server examples)
-- Agent skills: the Anthropic skills docs and the public skills repo on GitHub
+## Docs you'll live in
 
-## Reading
+| Resource | Use it for |
+|----------|------------|
+| [Claude Platform docs](https://platform.claude.com/docs) | API, tool use, structured outputs, prompt caching, batch, citations, pricing |
+| [Claude Code docs](https://code.claude.com/docs) | Permission modes, hooks, subagents, settings, MCP, skills |
+| [Model Context Protocol](https://modelcontextprotocol.io) | Spec, SDKs, example servers |
+| [anthropics/skills](https://github.com/anthropics/skills) | Real agent skills to read and copy |
+| [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) | Recipes: RAG, tool use, evals, sub agents |
 
-- Anthropic engineering blog posts on building effective agents, context engineering, and writing tools for agents
-- "The AI native SDLC" style material on evals in CI and hooks as approval gates
-- Any good writing on Palantir's forward deployed model (where the role came from)
-- *The Mom Test* by Rob Fitzpatrick (how to ask customers questions that get real answers)
-- *Crossing the Chasm* by Geoffrey Moore (adoption, early users vs mainstream)
+## Essential reading
+
+| Read | Why |
+|------|-----|
+| [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) | When to use workflows vs agents. The best short guide to agent design |
+| [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | Managing what goes in the context window |
+| [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents) | Tool design, the thing most pilots get wrong |
+| [Equipping agents with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) | Packaging work for reuse (module 08) |
+| [Claude Code best practices](https://www.anthropic.com/engineering/claude-code-best-practices) | Running coding agents well in real repos (module 06) |
+| [Hamel Husain: Your AI product needs evals](https://hamel.dev/blog/posts/evals/) | Practical eval thinking from someone who ships |
+| [Eugene Yan: Patterns for building LLM systems](https://eugeneyan.com/writing/llm-patterns/) | Evals, RAG, guardrails, caching, feedback, in one long read |
+| [The Pragmatic Engineer: Forward deployed engineers](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers) | How the role works at Palantir, OpenAI and others |
+| [Generative AI at Work (NBER)](https://www.nber.org/papers/w31161) | The best public example of measuring an AI rollout |
+
+## Books
+
+- [*The Mom Test*](https://www.momtestbook.com) by Rob Fitzpatrick: how to ask questions that get honest answers (discovery)
+- *Crossing the Chasm* by Geoffrey Moore: early adopters vs everyone else (adoption)
+- *The Pyramid Principle* by Barbara Minto: lead with the point (writing for execs)
 
 ## Tools to be fluent in
 
-- One LLM SDK (Python + TypeScript)
+- One LLM SDK in Python and TypeScript
 - One coding agent
-- One vector store + a hybrid search setup
-- One eval tool or your own small harness
-- One observability stack (OpenTelemetry + a dashboard)
+- One vector store and a hybrid search setup
+- One eval harness (your own is fine, see lab 05)
+- OpenTelemetry plus a dashboard
 - Docker, Terraform, one cloud
+
+## Real world cases
+
+See [REAL-WORLD.md](REAL-WORLD.md) for ten sourced stories and what each one teaches.

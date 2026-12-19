@@ -1,0 +1,7 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+labs/data/orders.db
+labs/data/audit.log
+.DS_Store
