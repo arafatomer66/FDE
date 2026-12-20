@@ -44,7 +44,7 @@ It's vendor neutral where it can be. Code samples use the Claude API because tha
 
 | You are | Path | Time |
 |---------|------|------|
-| **An experienced engineer** | [Fast track](ROADMAP.md): modules 17, 10, 15, 09, the [case study](case-study/), 22, then the labs | About 2 weeks |
+| **An experienced engineer** | [Fast track](ROADMAP.md): modules 00, 01, 17, 10, 13, 15, 09, the [case study](case-study/), 22, then the labs | About 2 weeks |
 | **A working engineer who wants the whole thing** | [24 week roadmap](ROADMAP.md): every module, every lab, five projects, a real pilot as the capstone. There's an 18 week core plan too | 10 to 15 hours a week |
 | **New to coding** | [Start from zero](PREREQUISITES.md): a free week by week path to your first deployed app, then the roadmap | About 16 weeks first |
 

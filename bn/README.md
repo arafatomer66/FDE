@@ -37,7 +37,7 @@ Model এখন যথেষ্ট ভালো। ঝামেলাটা mode
 
 | তুমি কে | পথ | সময় |
 |---------|-----|------|
-| **অভিজ্ঞ ইঞ্জিনিয়ার** | [ফাস্ট ট্র্যাক](ROADMAP.md): মডিউল 17, 10, 15, 09, [কেস স্টাডি](case-study/README.md), 22, তারপর ল্যাব | প্রায় 2 সপ্তাহ |
+| **অভিজ্ঞ ইঞ্জিনিয়ার** | [ফাস্ট ট্র্যাক](ROADMAP.md): মডিউল 00, 01, 17, 10, 13, 15, 09, [কেস স্টাডি](case-study/README.md), 22, তারপর ল্যাব | প্রায় 2 সপ্তাহ |
 | **চাকরির পাশাপাশি পুরোটা করতে চাও** | [24 সপ্তাহের প্ল্যান](ROADMAP.md): সব মডিউল, সব ল্যাব, পাঁচটা প্রজেক্ট, শেষে একটা আসল pilot। সময় কম থাকলে 18 সপ্তাহের core প্ল্যানও আছে | সপ্তাহে 10 থেকে 15 ঘণ্টা |
 | **কোডিং এ নতুন** | [শূন্য থেকে শুরু](PREREQUISITES.md): ফ্রি রিসোর্স দিয়ে প্রথম deploy করা app পর্যন্ত, তারপর প্ল্যান | আগে প্রায় 16 সপ্তাহ |
 
@@ -50,7 +50,7 @@ Model এখন যথেষ্ট ভালো। ঝামেলাটা mode
 | | কী | কোথায় |
 |:-:|----|--------|
 | 📘 | **26 মডিউল**: রোল, LLM API দিয়ে বিল্ড, eval, MCP, coding agent, full stack ডেলিভারি, pilot চালানো, adoption, security আর legal, ঝামেলা বাধলে কী করবে, চাকরি পাওয়া | [কোর্স](#কোর্স) |
-| 🧪 | **13টা ল্যাব**: একটা সাপোর্ট টিমের গল্প ধরে প্রথম API call থেকে hybrid retrieval, end to end eval, tracing আর red team পর্যন্ত। 203টা টেস্ট API key ছাড়াই চলে | [ল্যাব](labs/README.md) |
+| 🧪 | **14টা ল্যাব**: একটা সাপোর্ট টিমের গল্প ধরে প্রথম API call থেকে hybrid retrieval, end to end eval, tracing, red team আর একটা ছোট FastAPI service পর্যন্ত। 240টা টেস্ট API key ছাড়াই চলে | [ল্যাব](labs/README.md) |
 | 📄 | **27টা টেমপ্লেট**: stakeholder map, kickoff, pilot plan, solution spec, security one pager, exec readout, change request, handoff, রেডি ইমেইল | [টেমপ্লেট](templates/README.md) |
 | 🧭 | **আগাগোড়া একটা pilot**: ঝাপসা চাওয়া থেকে সই করা scale সিদ্ধান্ত, 20টা ডকুমেন্ট পূরণ করা, ROI এর পুরো হিসাব | [কেস স্টাডি](case-study/README.md) |
 | 🌍 | **10টা সত্যি ঘটনা**: Klarna, Air Canada, Morgan Stanley, McDonald's, $1 এর Tahoe, মুছে যাওয়া production database। সোর্সসহ | [সত্যি ঘটনা](REAL-WORLD.md) |
@@ -120,7 +120,7 @@ flowchart LR
 ```bash
 git clone https://github.com/arafatomer66/FDE.git && cd FDE/labs
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-python -m pytest -q        # 203টা টেস্ট, API key লাগে না
+python -m pytest -q        # 240টা টেস্ট, API key লাগে না
 export ANTHROPIC_API_KEY=...   # অথবা ant CLI দিয়ে: ant auth login
 python 03_agent_loop.py    # refund দেওয়ার আগে মানুষকে জিজ্ঞেস করে এমন agent
 ```
