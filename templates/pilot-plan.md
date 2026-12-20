@@ -1,6 +1,6 @@
 # Pilot plan: [Customer] / [Use case]
 
-Write this at the end of week one and get it signed before you build. Keep it to three or four pages. If a section is empty, that's a question for the sponsor, not something to skip. Filled in example: [case study documents](../case-study/documents.md#8-pilot-plan).
+Draft it at the end of week 0, once the use case is chosen, and get it signed on the Monday of week 1, before you build (Tidewell Freight's was drafted Friday of week 0 and signed Monday of week 1). Keep it to three or four pages. If a section is empty, that's a question for the sponsor, not something to skip. Filled in example: [case study documents](../case-study/documents.md#8-pilot-plan).
 
 **Version:** 0.1  **Date:**  **Owner (FDE):**  **Status:** draft / with sponsor / signed
 
@@ -54,9 +54,12 @@ For a guardrail, "minimum acceptable" is the limit. Cross it and the guardrail i
 
 - Target met and guardrails hold → scale
 - Between minimum and target → adjust and extend
-- Below minimum OR any guardrail broken → stop and review
+- Primary below minimum OR any guardrail broken → stop and review
+- Adoption below its minimum → adjust and extend, even if everything else is met
 
 **Measurement window:** which weeks count for the final numbers (usually the last two).
+
+**Data cut-off:** when the numbers are pulled, and the readout date. Leave room after the window for any measure that needs days to settle, such as a 7 day reopen rate, or say in advance that it will be reported as provisional.
 
 **How the result is reported:** the pilot group's change, the comparison group's change over the same weeks, and the difference between them.
 

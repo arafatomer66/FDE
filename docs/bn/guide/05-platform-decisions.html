@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -260,12 +261,12 @@ Context:       ___   (sources, how fetched, permissions model)
 Revisit when:  ___
 </code></pre></div>
 
-<h2 id="worked-example-harbor-freight-co">হাতে ধরে একটা উদাহরণ: Harbor Freight Co.<a class="anchor" aria-label="এই অংশের লিংক" href="#worked-example-harbor-freight-co">#</a></h2>
-<p>Harbor Freight Co. এই কোর্সের উদাহরণ কাস্টমার: একটা logistics কোম্পানি, 60 জন সাপোর্ট agent, Zendesk এ মাসে প্রায় 40,000 টিকেট, order আছে Postgres এ, policy আছে Confluence এ। Slice one হলো "আমার order কোথায়" (WISMO) আর damaged item টিকেটের reply ড্রাফট, Team B এর 15 জন agent এর জন্য। নিচের সব নাম আর সংখ্যা উদাহরণের জন্য বানানো, আর <a href="../../bn/case-study/index.html">কেস স্টাডি</a> এর সাথে মেলে।</p>
-<div class="codehilite"><pre><span></span><code>DECISION RECORD  ·  Harbor Freight reply drafts  ·  v1, pilot week 1
+<h2 id="worked-example-tidewell-freight-co">হাতে ধরে একটা উদাহরণ: Tidewell Freight Co.<a class="anchor" aria-label="এই অংশের লিংক" href="#worked-example-tidewell-freight-co">#</a></h2>
+<p>Tidewell Freight Co. এই কোর্সের উদাহরণ কাস্টমার: একটা logistics কোম্পানি, 60 জন সাপোর্ট agent, Zendesk এ মাসে প্রায় 40,000 টিকেট, order আছে Postgres এ, policy আছে Confluence এ। Slice one হলো "আমার order কোথায়" (WISMO) আর damaged item টিকেটের reply ড্রাফট, Team B এর 15 জন agent এর জন্য। নিচের সব নাম আর সংখ্যা উদাহরণের জন্য বানানো, আর <a href="../../bn/case-study/index.html">কেস স্টাডি</a> এর সাথে মেলে।</p>
+<div class="codehilite"><pre><span></span><code>DECISION RECORD  ·  Tidewell Freight reply drafts  ·  v1, pilot week 1
 
 Entry point:   Claude through Amazon Bedrock, called from a small draft service
-               in Harbor Freight's own AWS account, behind a Zendesk sidebar app.
+               in Tidewell Freight's own AWS account, behind a Zendesk sidebar app.
                Because: agents live in Zendesk all day, and a separate chat tab
                would not get used. Bedrock, because their security team only
                allows model traffic inside their AWS account, and the service
@@ -363,7 +364,7 @@ champion), Priya Nair (platform engineer, technical owner).
 <li><a href="#3-model">3. Model</a></li>
 <li><a href="#4-context">4. Context</a></li>
 <li><a href="#decision-record-template">Decision record এর টেমপ্লেট</a></li>
-<li><a href="#worked-example-harbor-freight-co">হাতে ধরে একটা উদাহরণ: Harbor Freight Co.</a></li>
+<li><a href="#worked-example-tidewell-freight-co">হাতে ধরে একটা উদাহরণ: Tidewell Freight Co.</a></li>
 <li><a href="#practice">হাতে কলমে</a></li>
 <li><a href="#check-yourself">নিজেকে যাচাই করো</a></li>
 <li><a href="#real-world">সত্যি ঘটনা থেকে</a></li>
@@ -376,7 +377,7 @@ champion), Priya Nair (platform engineer, technical owner).
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>

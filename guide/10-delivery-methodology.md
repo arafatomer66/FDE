@@ -41,7 +41,7 @@ The scorecard has nine criteria. Score each 1 to 5 and multiply by its weight:
 | **Time to value** | 1 | Can slice one ship in about two weeks? |
 | **Expansion** | 1 | Does success open the next workloads? |
 
-The maximum is 90. A score of 1 on Data access, Sponsor or Risk of errors is a red flag whatever the total. At Harbor Freight, "fully automatic replies on all tickets" scored 59 with a 1 on risk, so it lost to "draft replies, agent reviews and sends" at 83.
+The maximum is 90. A score of 1 on Data access, Sponsor or Risk of errors is a red flag whatever the total. At Tidewell Freight, "fully automatic replies on all tickets" scored 59 with a 1 on risk, so it lost to "draft replies, agent reviews and sends" at 83.
 
 Good first pilots: high volume, text heavy, a human already reviews the output, clear metric, willing team.
 
@@ -73,7 +73,7 @@ Write the pilot plan ([templates/pilot-plan.md](../templates/pilot-plan.md)). It
 
 A guardrail that rests on a sample can break by chance. If you don't allow for that, you'll stop a good pilot over a number that never really moved, or worse, you'll learn to ignore the guardrail.
 
-The working, with Harbor Freight's fictional numbers. QA scores 5% of tickets, so each two week window has about 120 scored in scope tickets for Team B. One ticket's score has a standard deviation of 12 points (ask the QA team, or work it out from their export).
+The working, with Tidewell Freight's fictional numbers. QA scores 5% of tickets, so each two week window has about 120 scored in scope tickets for Team B. One ticket's score has a standard deviation of 12 points (ask the QA team, or work it out from their export).
 
 ```
 Wobble of one window's average   = 12 ÷ √120          = about 1.1 points
@@ -89,7 +89,7 @@ Three ways to set a guardrail that noise won't trip. Pick before you sign:
 
 1. **Widen the margin to about twice the wobble.** 2 × 1.5 = 3 points, so the minimum would be 83, not 84. Then chance alone breaks it about 1 time in 40. Only do this if a real 3 point drop is something the sponsor could live with for a few weeks
 2. **Score more tickets.** To keep a 2 point margin at twice the wobble, the gap has to be good to 1 point: n = 2 × (12 ÷ 1)² = 288 scored tickets per window, which is 12% of Team B's 2,400 instead of 5%. That's a real cost in QA hours, so ask for it at the kickoff, not in week 5
-3. **Recheck before you stop.** Keep the 2 point margin and the normal sample, and write into the plan that a reading under the minimum triggers a bigger sample (290 per window here) within two working days. Under the minimum again means broken. This is what Harbor Freight signed
+3. **Recheck before you stop.** Keep the 2 point margin and the normal sample, and write into the plan that a reading under the minimum triggers a bigger sample (290 per window here) within two working days. Under the minimum again means broken. This is what Tidewell Freight signed
 
 The general sum, for an average: margin ≥ 2 × SD × √(2 ÷ n), where SD is the spread of one item and n is the sample in each window. For a rate such as reopens, the wobble of one window is √(p × (1 − p) ÷ n): at 9% on 2,400 tickets that's 0.6 points, 0.8 for the gap, so a 1 point margin is also thin.
 
@@ -104,6 +104,9 @@ Write it into the plan in these exact terms, so the readout is a lookup and not 
 | Primary metric at or above target **and** all guardrails hold | Scale |
 | Primary metric between minimum and target, guardrails hold | Adjust and extend |
 | Primary metric below minimum **or** any guardrail broken | Stop and review |
+| Adoption below its minimum, even if everything above is met | Adjust and extend |
+
+The adoption line matters because a great primary number from a few keen users isn't evidence for everyone. If only 6 of 15 agents used the tool, the handle time result describes those 6, and scaling on it is a guess. Adjust and extend: find out why the others don't use it, fix it, and measure again. Tidewell Freight's minimum was 9 of 15 agents using drafts on at least 60% of eligible tickets.
 
 "Stop and review" doesn't always mean the end. It means the pilot stops running as designed until you and the sponsor have looked at why. A broken guardrail stops the pilot even when the primary metric looks wonderful. That's the whole point of a guardrail.
 
@@ -122,7 +125,7 @@ How long it takes depends on where the number lives:
 - **The system already records it** (ticket timestamps, QA scores, volumes). Pull the last few weeks of history. You can have a baseline in days. Check the period was normal: no peak season, no outage, no staffing change
 - **Nobody records it** (time on a manual step, rework, user effort). You have to collect it by time study, self logging or survey. Plan two weeks of collection, starting in week 0, running while you design and build
 
-Either way the baseline closes before the first wave gets the tool, and the sponsor signs that it's fair. Harbor Freight used two weeks of Team B's Zendesk timestamps and QA scores, plus a short effort survey.
+Either way the baseline closes before the first wave gets the tool, and the sponsor signs that it's fair. Tidewell Freight used two weeks of Team B's Zendesk timestamps and QA scores, plus a short effort survey.
 
 ### A comparison group
 
@@ -136,7 +139,7 @@ The fix is cheap when the customer has more than one team doing the same work: m
 | Teams A, C and D (no tool yet), WISMO handle time | 7.9 min | 7.8 min | −0.1 |
 | **Effect of the tool** | | | **−3.2 − (−0.1) = −3.1 min** |
 
-Those are the fictional Harbor Freight numbers from the [case study](../case-study/README.md). How to set one up:
+Those are the fictional Tidewell Freight numbers from the [case study](../case-study/README.md). How to set one up:
 
 - **Pick it before the pilot starts** and write it in the baseline. A comparison group chosen after the results are in is an excuse, not a control
 - **Same work, same weeks, same report.** Different levels are fine (7.9 against 7.8). You compare changes, not levels
@@ -186,7 +189,7 @@ When one of these actually happens, go to [module 22](22-when-it-goes-wrong.md).
 
 ## Practice
 
-1. Pick three candidate use cases from a company you know (your employer, a past client, or Harbor Freight's phase 2 list). Score all three on the nine criteria with the [scorecard](../templates/use-case-scorecard.md). Write one line on each red flag.
+1. Pick three candidate use cases from a company you know (your employer, a past client, or Tidewell Freight's phase 2 list). Score all three on the nine criteria with the [scorecard](../templates/use-case-scorecard.md). Write one line on each red flag.
 2. For the winner, fill in the [pilot plan](../templates/pilot-plan.md): slice one, out of scope, one primary metric, two guardrails, one adoption measure, each with a target and a minimum.
 3. Write the decision rule for that plan in the three line form above. Then test it: invent three sets of results (one for each line) and check the rule gives an answer without any argument.
 4. Write the baseline method: which metrics come from system history, which need two weeks of collection, who the comparison group is, and who signs.

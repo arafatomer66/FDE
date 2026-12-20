@@ -59,7 +59,7 @@ FDE এর পাশে আরেকটা নতুন hybrid চাকরি �
 
 ## হাতে করা উদাহরণ: এমন lead scoring যেটার পক্ষে দাঁড়ানো যায়
 
-ধরো একটা বানানো vendor, "Relay", যে এই কোর্সের সাপোর্ট copilot টা Harbor Freight Co. এর মতো logistics কোম্পানির কাছে বিক্রি করে। sales এর অভিযোগ, বেশিরভাগ inbound lead ই সময় নষ্ট। আমি scoring টা কীভাবে বানাতাম সেটা নিচে, FDE pilot এর সেই একই ক্রমে।
+ধরো একটা বানানো vendor, "Relay", যে এই কোর্সের সাপোর্ট copilot টা Tidewell Freight Co. এর মতো logistics কোম্পানির কাছে বিক্রি করে। sales এর অভিযোগ, বেশিরভাগ inbound lead ই সময় নষ্ট। আমি scoring টা কীভাবে বানাতাম সেটা নিচে, FDE pilot এর সেই একই ক্রমে।
 
 **Step 1. Baseline।** কিছু ছোঁয়ার আগে CRM থেকে গত quarter এর lead গুলো টেনে আনো। কয়টা ছিল, কয়টা qualified মিটিং হলো, প্রথম যোগাযোগ পর্যন্ত কত সময় লাগল। উদাহরণের সংখ্যা: 400 টা lead, 28 টা qualified মিটিং (7%), প্রথম রিপ্লাই পর্যন্ত median 19 ঘণ্টা।
 

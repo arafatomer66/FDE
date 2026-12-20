@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -158,7 +159,7 @@
 <li><strong>অ্যাক্সেস provisioning।</strong> অ্যাকাউন্ট, VPN, service account, ডেটা। প্রায়ই আলাদা একটা লাইন, নিজস্ব অনুমোদনসহ</li>
 </ol>
 <p>এগুলো আংশিক পাশাপাশি চলে আর প্রতিটার নিজস্ব owner আছে। কাস্টমারের ওখানে কেউই সাতটা একসাথে দেখছে না। এই ফাঁকটাই তুমি ভরাট করো।</p>
-<p>ক্রম আর অপেক্ষাগুলো কেমন হয় তার একটা আন্দাজ পেতে দেখো কাল্পনিক Harbor Freight pilot টা কীভাবে গেছে (পুরো টেবিল আছে <a href="../../bn/case-study/index.html#before-week-0-the-paperwork">কেস স্টাডি</a> তে): NDA আর supplier onboarding শুরু হয়েছে সপ্তাহ 0 এর এক মাস আগে, master agreement সই হয়েছে তার আগের শুক্রবারে, security questionnaire এসেছে সপ্তাহ 0 তে, one pager গেছে যেদিন use case বাছা হলো সেদিনই, সীমিত read only pilot এর অনুমোদন এসেছে সপ্তাহ 1 এর শেষে, pilot order form সই হয়েছে pilot প্ল্যানের সাথে, আর production এর অনুমোদন পেতে পেতে সপ্তাহ 6। এটা কিন্তু তাড়াতাড়ি হওয়া একটা উদাহরণ, কারণ model চলেছে কাস্টমারের নিজের cloud account এ আর নতুন কোনো data processing agreement লাগেনি।</p>
+<p>ক্রম আর অপেক্ষাগুলো কেমন হয় তার একটা আন্দাজ পেতে দেখো কাল্পনিক Tidewell Freight pilot টা কীভাবে গেছে (পুরো টেবিল আছে <a href="../../bn/case-study/index.html#before-week-0-the-paperwork">কেস স্টাডি</a> তে): NDA আর supplier onboarding শুরু হয়েছে সপ্তাহ 0 এর এক মাস আগে, master agreement সই হয়েছে তার আগের শুক্রবারে, security questionnaire এসেছে আর তার উত্তরও দেওয়া হয়েছে সপ্তাহ 0 তে, one pager গেছে যেদিন use case বাছা হলো সেদিনই, eval set এর জন্য mask করা পুরনো টিকেট ব্যবহারের একটা অন্তর্বর্তী অনুমোদন এসেছে সপ্তাহ 1 এর সোমবারে, live টিকেট নিয়ে সীমিত read only pilot এর অনুমোদন এসেছে সপ্তাহ 1 এর শেষে, pilot order form সই হয়েছে pilot প্ল্যানের সাথে, আর production এর অনুমোদন পেতে পেতে সপ্তাহ 6। এটা কিন্তু তাড়াতাড়ি হওয়া একটা উদাহরণ, কারণ model চলেছে কাস্টমারের নিজের cloud account এ আর নতুন কোনো data processing agreement লাগেনি।</p>
 <h2 id="the-documents-at-concept-level">ডকুমেন্টগুলো, ধারণার স্তরে<a class="anchor" aria-label="এই অংশের লিংক" href="#the-documents-at-concept-level">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -264,7 +265,7 @@
 <li><strong>সময় বেঁধে দাও আর log করো।</strong> অ্যাক্সেস এর একটা শেষ তারিখ প্রস্তাব করো আর বলো কী কী log হবে। Handover এ অ্যাক্সেস সরিয়ে নেওয়ার প্রস্তাব দাও, তারপর সত্যিই সেটা করো</li>
 <li><strong>লিখে দাও।</strong> একটা অনুরোধ, এক পাতা, যাতে যে অনুমোদন দেবে তার কাছে ফরোয়ার্ড করা যায়</li>
 </ol>
-<h3 id="worked-example-the-harbor-freight-request">হাতে ধরে উদাহরণ: Harbor Freight এর অনুরোধ<a class="anchor" aria-label="এই অংশের লিংক" href="#worked-example-the-harbor-freight-request">#</a></h3>
+<h3 id="worked-example-the-tidewell-freight-request">হাতে ধরে উদাহরণ: Tidewell Freight এর অনুরোধ<a class="anchor" aria-label="এই অংশের লিংক" href="#worked-example-the-tidewell-freight-request">#</a></h3>
 <p>কাল্পনিক। মানুষগুলো <a href="../../bn/case-study/documents.html">কেস স্টাডি</a> এর চরিত্র: Alex Rivera হলো FDE, Sam Kowalski database administrator, orders DB টা যার দায়িত্বে, Priya Nair platform ইঞ্জিনিয়ার আর Zendesk admin, Tom Becker IT security lead।</p>
 <blockquote>
 <p><strong>Subject: Support drafts pilot এর জন্য ডেটা অ্যাক্সেস এর অনুরোধ (read only, 6 সপ্তাহ)</strong></p>
@@ -332,9 +333,9 @@
 <td>Questionnaire</td>
 <td>Tom Becker (IT security lead)</td>
 <td>আমাদের security টিম, deployment এর প্রশ্নে FDE</td>
-<td>সপ্তাহ 1, মঙ্গল</td>
-<td>চলছে</td>
-<td>Deployment এর 12 টা প্রশ্ন FDE এর কাছে, মঙ্গলবারের মধ্যে</td>
+<td>সপ্তাহ 0, বৃহস্পতি</td>
+<td>উত্তর দেওয়া হয়েছে সপ্তাহ 0, বৃহস্পতি। Tom রিভিউ করছে। Mask করা পুরনো টিকেটের অন্তর্বর্তী অনুমোদন সোমবারে দেওয়া হয়েছে</td>
+<td>Architecture কলের পরে Tom এর সাইন অফ</td>
 <td>নেই</td>
 </tr>
 <tr>
@@ -405,7 +406,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>সারিগুলো Harbor Freight Co. এর জন্য বানানো একটা উদাহরণ, সপ্তাহ 1 এর মাঝামাঝি tracker টা যেমন ছিল। এগুলো <a href="../../bn/case-study/documents.html">কেস স্টাডি</a> র সাথে মেলে: শেষ পর্যন্ত নতুন DPA লাগেনি, orders database টা Sam এর দায়িত্বে, আর Zendesk admin হলো Priya। খেয়াল করো, সারি 9 আর 10 নির্ভর করছে সারি 4 আর 5 এর ওপর। এই নির্ভরতাগুলো আগেভাগে খুঁজে পাওয়াই tracker এর আসল কাজ। এর security এর দিকটা, পূরণ করা অবস্থায়, কেস স্টাডি ডকুমেন্টের <a href="../../bn/case-study/documents.html#10-security-one-pager">security one pager</a> এ আছে।</p>
+<p>সারিগুলো Tidewell Freight Co. এর জন্য বানানো একটা উদাহরণ, সপ্তাহ 1 এর মাঝামাঝি tracker টা যেমন ছিল। এগুলো <a href="../../bn/case-study/documents.html">কেস স্টাডি</a> র সাথে মেলে: শেষ পর্যন্ত নতুন DPA লাগেনি, orders database টা Sam এর দায়িত্বে, আর Zendesk admin হলো Priya। খেয়াল করো, সারি 9 আর 10 নির্ভর করছে সারি 4 আর 5 এর ওপর। এই নির্ভরতাগুলো আগেভাগে খুঁজে পাওয়াই tracker এর আসল কাজ। এর security এর দিকটা, পূরণ করা অবস্থায়, কেস স্টাডি ডকুমেন্টের <a href="../../bn/case-study/documents.html#10-security-one-pager">security one pager</a> এ আছে।</p>
 <h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
 <ol>
 <li>একটা সত্যিকারের বা বাস্তবসম্মত pilot এর জন্য tracker বানাও: legal, procurement, security, privacy আর অ্যাক্সেস মিলিয়ে কমপক্ষে আটটা সারি, প্রতিটায় দুই দিকের owner আর একটা পরের ধাপ। সারিগুলোর মধ্যে নির্ভরতা দাগ দিয়ে দেখাও।</li>
@@ -463,7 +464,7 @@
 <li><a href="#handling-a-security-questionnaire">Security questionnaire সামলানো</a></li>
 <li><a href="#shortening-the-wait">অপেক্ষা ছোট করা</a></li>
 <li><a href="#the-data-access-playbook">ডেটা অ্যাক্সেস এর playbook</a><ul>
-<li><a href="#worked-example-the-harbor-freight-request">হাতে ধরে উদাহরণ: Harbor Freight এর অনুরোধ</a></li>
+<li><a href="#worked-example-the-tidewell-freight-request">হাতে ধরে উদাহরণ: Tidewell Freight এর অনুরোধ</a></li>
 </ul>
 </li>
 <li><a href="#the-tracker">Tracker</a></li>
@@ -479,7 +480,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>

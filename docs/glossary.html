@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -129,11 +130,13 @@
 <li><strong>RAG:</strong> retrieval augmented generation, fetching relevant docs and putting them in context (04)</li>
 <li><strong>Reciprocal rank fusion (RRF):</strong> a way to merge two ranked result lists, such as keyword and vector search, using positions only. Each list gives a result 1 divided by (60 plus its rank), and the sums decide the final order (19)</li>
 <li><strong>Reranking:</strong> a second, slower pass over the top results of a search, where a model scores each one against the query and you keep the best few. Use it when the right chunk is found but ranked too low (19)</li>
+<li><strong>Server sent events (SSE):</strong> a simple way to stream over plain HTTP. The response stays open and the server writes small <code>event:</code> and <code>data:</code> lines as text arrives. The browser's built in <code>EventSource</code> only does GET, so a POST is read with <code>fetch</code> (19)</li>
 <li><strong>Skill:</strong> a packaged folder of instructions, scripts and resources a model loads when relevant (08)</li>
 <li><strong>Streaming:</strong> receiving the model's output piece by piece as it's generated, instead of waiting for the whole response (04)</li>
 <li><strong>Structured output:</strong> model output in a fixed schema (usually JSON)</li>
 <li><strong>Subagent:</strong> a separate model run with its own context window that a lead agent hands a task to and gets a short result back from (04)</li>
 <li><strong>Token:</strong> the unit a model reads and writes, a word or a piece of a word. Prices, context windows, output limits and rate limits are all counted in tokens (04)</li>
+<li><strong>Tool runner:</strong> an SDK helper that runs the agent loop for you: it calls the model, runs the tools the model asks for and sends the results back until the model stops. You still check the stop reason, cap the spend and keep approval steps in your own loop (04)</li>
 <li><strong>Tool use:</strong> the model requesting your code run a defined function</li>
 </ul>
 <h2 id="evaluation-terms">Evaluation terms<a class="anchor" aria-label="Link to this section" href="#evaluation-terms">#</a></h2>
@@ -142,14 +145,15 @@
 <li><strong>Confidence interval:</strong> the range a measured score could plausibly fall in given the sample size. 18 of 20 correct is "somewhere between about 70% and 97%" (09)</li>
 <li><strong>Confusion matrix:</strong> a table of what the grader or classifier said against what was true, so you can see which kind of mistake it makes (09)</li>
 <li><strong>Eval / eval set:</strong> a set of real examples with expected outcomes used to measure quality (09)</li>
-<li><strong>Groundedness:</strong> whether every claim in an answer is supported by the sources the model was given. Different from correctness: an answer can be grounded in the wrong or an out of date source (09)</li>
-<li><strong>Held out set:</strong> eval cases you never tune on, kept to check that improvements are real (09)</li>
+<li><strong>Groundedness:</strong> whether every claim in an answer is supported by the sources the model was given. Different from correctness: an answer can be grounded in the wrong or an out of date source, and an answer can be correct but not grounded (right from memory, with nothing it was given to back it). So the judge sees only what the model was given (09)</li>
+<li><strong>Held out set:</strong> eval cases you never tune on, kept to check that improvements are real. In the labs the retrieval question sets have a <code>split</code> field: <code>dev</code> to tune on, <code>test</code> held out (09)</li>
 <li><strong>Model as judge:</strong> using a model to grade another model's output. Needs calibrating against human labels before you trust it (09)</li>
 <li><strong>MRR (mean reciprocal rank):</strong> a retrieval metric. For each question take 1 divided by the position of the first correct result, then average. Shows how high the right result lands (09)</li>
 <li><strong>Recall@k:</strong> a retrieval metric. Of the results that should have been found, the share that appear in the top k (09)</li>
 <li><strong>McNemar's test:</strong> a test for comparing two versions on the same cases. It looks only at the cases where they disagree and asks whether the split could be luck (09)</li>
-<li><strong>Release gate:</strong> thresholds on the eval, agreed in advance, that a change must clear before it ships (09)</li>
+<li><strong>Release gate:</strong> thresholds on the eval, agreed in advance, that a change must clear before it ships. The labs check the low end of the 95% interval against the bar, not the score itself (09)</li>
 <li><strong>Task success rate:</strong> for an agent, the share of test tasks where the tool calls and the end state were all as expected, checked by code (09)</li>
+<li><strong>Wilson interval:</strong> the confidence interval the labs use for a pass rate. It behaves well near 0% and 100% and on small sets. 96 of 100 has a low end just over 90%, 95 of 100 just under (09)</li>
 </ul>
 <h2 id="production-and-security-terms">Production and security terms<a class="anchor" aria-label="Link to this section" href="#production-and-security-terms">#</a></h2>
 <ul>
@@ -161,6 +165,7 @@
 <li><strong>OWASP Top 10 for LLM Applications:</strong> a published list of the main security risks for LLM systems, useful as a shared checklist with security teams (12)</li>
 <li><strong>Rate limit:</strong> a cap on how much you can call an API in a period, usually counted in requests and in input and output tokens per minute (12)</li>
 <li><strong>Rollback:</strong> returning to the previous known good version of a prompt, model or release (12)</li>
+<li><strong>Semantic conventions:</strong> OpenTelemetry's agreed attribute names, so any backend can read your spans. The generative AI ones start with <code>gen_ai.</code>, for example <code>gen_ai.request.model</code> and <code>gen_ai.usage.input_tokens</code> (12)</li>
 <li><strong>Span:</strong> one timed step inside a trace, such as a model call or a tool call, with attributes like model, token counts and stop reason. Keep raw customer text out of span attributes (12)</li>
 <li><strong>Trace:</strong> the record of one task from start to finish, made of spans arranged as a tree. It answers "what happened to this ticket?" (12)</li>
 <li><strong>ZDR (zero data retention):</strong> an arrangement with a model provider under which prompts and responses are not stored after the response is returned, apart from limited legal and misuse exceptions. Agreed per organisation and limited to eligible features (12)</li>
@@ -183,7 +188,7 @@
 <li><strong>SOW (statement of work):</strong> the contract document that defines what will be delivered, by when, and for how much</li>
 <li><strong>Sponsor:</strong> the exec who owns the business goal</li>
 <li><strong>Stakeholder map:</strong> a list of everyone who can help or block the project, with what each one cares about and how much influence they have</li>
-<li><strong>WISMO:</strong> "where is my order", the most common kind of ticket in retail and logistics support, and the main ticket type in this guide's Harbor Freight example</li>
+<li><strong>WISMO:</strong> "where is my order", the most common kind of ticket in retail and logistics support, and the main ticket type in this guide's Tidewell Freight example</li>
 </ul>
       <nav class="prev-next"><a class="pn prev" href="resources.html"><small>Previous</small><span>Resources</span></a></nav>
       <footer class="doc-foot">
@@ -208,7 +213,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>

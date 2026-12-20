@@ -187,6 +187,9 @@ def test_lab08_judge(monkeypatch):
     seen = []
     verdict = {"reason": "The 30 day rule does not apply to duplicate charges.", "verdict": "fail"}
     monkeypatch.setattr(lab08, "client", sdk_client([reply([{"type": "text", "text": json.dumps(verdict)}])], seen))
-    response = lab08.judge("I was charged twice four months ago.", "Sorry, refunds are only within 30 days.")
+    docs = [d for d in lab04.load_docs() if d[0] == "refund-policy"]
+    response = lab08.judge("I was charged twice four months ago.", "Sorry, refunds are only within 30 days.", docs)
     assert response.parsed_output.verdict == "fail"
     assert seen[0]["output_config"]["format"]["type"] == "json_schema"
+    prompt = seen[0]["messages"][0]["content"]
+    assert '<document title="refund-policy">' in prompt and "escalation" not in prompt  # only what it was given

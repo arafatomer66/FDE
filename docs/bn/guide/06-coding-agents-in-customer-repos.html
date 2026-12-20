@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -107,7 +108,7 @@
 <p>কাস্টমারের অফিসে বসে prototype বানানোর সময় তোমার মূল হাতিয়ার হলো coding agent (Claude Code, বা এই ধরনের কিছু)। অচেনা codebase কয়েক ঘণ্টায় বুঝে ফেলা যায়, আর কয়েক দিনে একটা চালু slice দাঁড় করানো যায়। আবার অনেক কাস্টমার এই জিনিসটাই তাদের নিজেদের ইঞ্জিনিয়ারদের হাতে দিতে চাইবে। তাই এটা কীভাবে deploy করতে হয় আর কীভাবে নিয়ন্ত্রণে রাখতে হয়, দুটোই তোমার জানা লাগবে।</p>
 <p>উদাহরণগুলো Claude Code দিয়ে দিয়েছি, কারণ এখানে আমি তোমাকে একদম নির্দিষ্ট config দেখাতে পারি। তবে আইডিয়াগুলো (memory file, permissions, hooks, আগে plan, isolation) অন্য agent এও খাটে। config এর চেহারা বদলায়, তাই কাস্টমারের repo তে কিছু কপি করার আগে <a href="https://code.claude.com/docs/en/overview">official docs</a> একবার দেখে নিও।</p>
 <h2 id="day-one-in-their-repo-a-worked-session">তাদের repo তে প্রথম দিন: একটা সেশন ধাপে ধাপে<a class="anchor" aria-label="এই অংশের লিংক" href="#day-one-in-their-repo-a-worked-session">#</a></h2>
-<p>ধরো, এইমাত্র Harbor Freight এর (আমাদের উদাহরণের কাস্টমার) <code>support-tools</code> repo তে অ্যাক্সেস পেলে। প্রথম দিনটা এভাবে যায়।</p>
+<p>ধরো, এইমাত্র Tidewell Freight এর (আমাদের উদাহরণের কাস্টমার) <code>support-tools</code> repo তে অ্যাক্সেস পেলে। প্রথম দিনটা এভাবে যায়।</p>
 <p><strong>1. agent চালু করার আগে।</strong> clone করো, একটা branch বানাও, README টা নিজে পড়ো। তোমার credentials কোন environment এর দিকে তাক করা, সেটা দেখে নাও। <code>.env</code> এ যদি production database এর URL থাকে, ওখানেই থামো আর একটা dev URL চেয়ে নাও। শুধু এই একটা চেক থাকলেই Replit এর ঘটনাটা ঘটত না (নিচে "সত্যি ঘটনা থেকে" দেখো)।</p>
 <p><strong>2. plan mode এ শুরু করো।</strong> plan mode এ agent পড়ে, ঘুরে দেখে, তারপর একটা plan লেখে। ফাইল এডিট করার আগে তোমার অনুমোদনের জন্য অপেক্ষা করে। <code>claude --permission-mode plan</code> দিয়ে শুরু করো, অথবা সেশনের মাঝখানে Shift+Tab চেপে mode বদলাও।</p>
 <div class="codehilite"><pre><span></span><code>You: Map this repo for me. Main services, entry points, how a Zendesk
@@ -121,10 +122,10 @@
 <p><strong>6. যা শিখলে লিখে রাখো।</strong> gotcha গুলো যাবে <code>CLAUDE.md</code> তে। যে প্রশ্নগুলোর উত্তর পাওনি সেগুলো যাবে তোমার champion এর কাছে।</p>
 <h2 id="the-project-memory-file">প্রজেক্টের memory file<a class="anchor" aria-label="এই অংশের লিংক" href="#the-project-memory-file">#</a></h2>
 <p>repo এর root এ থাকা <code>CLAUDE.md</code> প্রতিটা সেশনের শুরুতে লোড হয়। এটা ছোট আর নির্দিষ্ট রাখো। মনে রেখো, এটা নির্দেশনা, ডকুমেন্টেশন না। এর বাইরে আছে <code>~/.claude/CLAUDE.md</code>, তোমার নিজের পছন্দ অপছন্দের জন্য, আর <code>CLAUDE.local.md</code>, এই প্রজেক্ট নিয়ে তোমার ব্যক্তিগত নোটের জন্য (এটা <code>.gitignore</code> এ দিয়ে দিও)।</p>
-<p>Harbor Freight এর জন্য একটা উদাহরণ (কাল্পনিক):</p>
+<p>Tidewell Freight এর জন্য একটা উদাহরণ (কাল্পনিক):</p>
 <div class="codehilite"><pre><span></span><code><span class="gh"># support-tools</span>
 
-Internal tools for the Harbor Freight Co. support team. Python 3.12, FastAPI, Postgres.
+Internal tools for the Tidewell Freight Co. support team. Python 3.12, FastAPI, Postgres.
 
 <span class="gu">## Commands</span>
 <span class="k">-</span><span class="w"> </span>Install: <span class="sb">`make install`</span>
@@ -155,7 +156,7 @@ Internal tools for the Harbor Freight Co. support team. Python 3.12, FastAPI, Po
 <p>"never connect to production" লাইনটা খেয়াল করো। এটা কাজে দেয়, কারণ agent সাধারণত কথাটা মানে। কিন্তু এটা একটা অনুরোধ, control না। আসল control হলো পরের দুটো সেকশন।</p>
 <h2 id="permissions">Permissions<a class="anchor" aria-label="এই অংশের লিংক" href="#permissions">#</a></h2>
 <p>permission এর নিয়মগুলো থাকে settings ফাইলে। প্রজেক্টের সবার জন্য যে ফাইল সেটা <code>.claude/settings.json</code> (এটা commit করো)। তোমার নিজের override যাবে <code>.claude/settings.local.json</code> এ। ইউজার লেভেলে একটা ফাইল আছে <code>~/.claude/settings.json</code> এ, আর প্রতিষ্ঠান চাইলে managed settings চাপিয়ে দিতে পারে, যেটা সবগুলোর উপরে বসে।</p>
-<p>Harbor Freight এর repo র জন্য শুরু করার মতো একটা সেটআপ:</p>
+<p>Tidewell Freight এর repo র জন্য শুরু করার মতো একটা সেটআপ:</p>
 <div class="codehilite"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"permissions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"allow"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -305,7 +306,7 @@ block<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <li>উপরের destructive command hook টা বসাও। agent কে একটা scratch ফোল্ডারে <code>rm -rf</code> চালাতে বলো আর দেখো আটকাচ্ছে কি না। তারপর এমন একটা কমান্ড খুঁজে বের করো যেটা ফাঁক গলে বেরিয়ে যায়, আর hook টা ঠিক করো। <strong>জমা দেবে:</strong> উন্নত script টা, আর এখনো কী কী পার হয়ে যায় তার একটা নোট</li>
 <li>আরেকটা hook লেখো যেটা প্রতিটা ফাইল এডিটের পর linter চালায়। <strong>জমা দেবে:</strong> settings এর টুকরোটা আর script</li>
 <li>checklist ধরে কম করে এক ঘণ্টার একটা hands off সেশন চালাও। <strong>জমা দেবে:</strong> টিক দেওয়া checklist, শেষের diff, আর টেস্টের output</li>
-<li>এক পাতার একটা গাইড লেখো, "আমাদের টিম coding agent কীভাবে ব্যবহার করে", যেন Harbor Freight এর ইঞ্জিনিয়ারদের জন্য লিখছ</li>
+<li>এক পাতার একটা গাইড লেখো, "আমাদের টিম coding agent কীভাবে ব্যবহার করে", যেন Tidewell Freight এর ইঞ্জিনিয়ারদের জন্য লিখছ</li>
 </ol>
 <h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" aria-label="এই অংশের লিংক" href="#check-yourself">#</a></h2>
 <ol>
@@ -367,7 +368,7 @@ block<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>

@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -154,7 +155,7 @@
 <td>কার্ডের ডেটা prompt আর log থেকে পুরোপুরি বাইরে রাখো</td>
 </tr>
 <tr>
-<td><strong>Model risk management (যেমন US SR 11-7)</strong></td>
+<td><strong>Model risk management (যেমন US Federal Reserve এর <a href="https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm">SR 26-2</a>, April 2026, যেটা বহুদিন ধরে উদ্ধৃত হয়ে আসা SR 11-7 কে সরিয়ে তার জায়গা নিয়েছে, যাচাই করা 21 December 2026। ব্যাংকের policy আর পুরনো লেখায় এখনও SR 11-7 লেখা থাকতে পারে)</strong></td>
 <td>ব্যাংক</td>
 <td>যে model সিদ্ধান্তে প্রভাব ফেলে, তার documentation, validation আর monitoring লাগে। ব্যাংকগুলো প্রায়ই এটা LLM সিস্টেমেও খাটায়</td>
 </tr>
@@ -186,7 +187,7 @@
 </ul>
 <h2 id="a-model-card-example">model card এর একটা উদাহরণ<a class="anchor" aria-label="এই অংশের লিংক" href="#a-model-card-example">#</a></h2>
 <p>model card হলো এক বা দুই পাতার একটা ডকুমেন্ট। এটা রিভিউয়ারকে বলে দেয় সিস্টেমটা কী, কীসের ওপর টেস্ট হয়েছে আর কোথায় দুর্বল। risk আর compliance টিম একটা ডকুমেন্ট রিভিউ করতে পারে। ডেমো রিভিউ করতে পারে না। তাই এমন একজন পাঠকের জন্য লেখো যে বুদ্ধিমান, সন্দেহপ্রবণ, কিন্তু ইঞ্জিনিয়ার না।</p>
-<p>কাল্পনিক Harbor Freight Co. এর pilot এর জন্য উদাহরণ (এটা কোনো regulated ফার্ম না, তবে আকারটা একই। প্রতিটা সংখ্যা বানানো, আর <a href="../../bn/case-study/index.html">কেস স্টাডি</a> এর সাথে মেলে):</p>
+<p>কাল্পনিক Tidewell Freight Co. এর pilot এর জন্য উদাহরণ (এটা কোনো regulated ফার্ম না, তবে আকারটা একই। প্রতিটা সংখ্যা বানানো, আর <a href="../../bn/case-study/index.html">কেস স্টাডি</a> এর সাথে মেলে):</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -323,7 +324,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>

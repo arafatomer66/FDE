@@ -6,7 +6,7 @@
 
 ## পৌঁছানোর আগে (সপ্তাহ 0)
 
-এই মডিউল, [টেমপ্লেটগুলো](../templates/README.md) আর [কেস স্টাডি](../case-study/documents.md#2-kickoff-agenda), তিন জায়গাতেই একটাই ক্রম চলে: kickoff হলো সপ্তাহ 0 এর প্রথম মিটিং, ওই সপ্তাহের বাকিটা যায় discovery তে, আর pilot প্ল্যান সই হয় সপ্তাহ 1 এর শুরুতে। তাই এই checklist এর দুই ভাগ: kickoff এর আগের সপ্তাহে কী করবে, আর সপ্তাহ 0 তে কী করবে।
+এই মডিউল, [টেমপ্লেটগুলো](../templates/README.md) আর [কেস স্টাডি](../case-study/documents.md#2-kickoff-agenda), তিন জায়গাতেই একটাই ক্রম চলে: kickoff হলো সপ্তাহ 0 এর প্রথম মিটিং, ওই সপ্তাহের বাকিটা যায় discovery তে, আর pilot প্ল্যান সই হয় সপ্তাহ 1 এর সোমবারে। তাই এই checklist এর দুই ভাগ: kickoff এর আগের সপ্তাহে কী করবে, আর সপ্তাহ 0 তে কী করবে।
 
 **Kickoff এর আগের সপ্তাহ।**
 
@@ -43,7 +43,7 @@
 
 ### সময় ধরা agenda (60 মিনিট)
 
-এটা [kickoff টেমপ্লেট](../templates/kickoff.md) এর সেই একই agenda, আর Harbor Freight এর kickoff ও এটা ধরেই চলেছিল।
+এটা [kickoff টেমপ্লেট](../templates/kickoff.md) এর সেই একই agenda, আর Tidewell Freight এর kickoff ও এটা ধরেই চলেছিল।
 
 | মিনিট | বিষয় | কে চালাবে | কী বের হবে |
 |---------|------|-----------|--------|
@@ -60,7 +60,7 @@
 
 ### Kickoff ইমেইল
 
-সেদিনই পাঠাও। Harbor Freight Co. এর উদাহরণ (কাল্পনিক, আর এটা [কেস স্টাডি র kickoff](../case-study/documents.md#2-kickoff-agenda) এর সাথে মেলে, যেটা হয়েছিল সপ্তাহ 0 এর সোমবারে, use case বাছার আগে)। Alex হলো FDE, Dana Whitfield COO আর sponsor, Marcus Oyelaran সাপোর্ট lead আর champion, Priya Nair platform ইঞ্জিনিয়ার, Tom Becker IT security lead:
+সেদিনই পাঠাও। Tidewell Freight Co. এর উদাহরণ (কাল্পনিক, আর এটা [কেস স্টাডি র kickoff](../case-study/documents.md#2-kickoff-agenda) এর সাথে মেলে, যেটা হয়েছিল সপ্তাহ 0 এর সোমবারে, use case বাছার আগে)। Alex হলো FDE, Dana Whitfield COO আর sponsor, Marcus Oyelaran সাপোর্ট lead আর champion, Priya Nair platform ইঞ্জিনিয়ার, Tom Becker IT security lead:
 
 > **Subject: Support AI pilot: kickoff summary আর এই সপ্তাহের action**
 >
@@ -105,9 +105,9 @@
 
 তারপর সপ্তাহ 1 এ:
 
-- Pilot প্ল্যান সই করিয়ে নাও, যার ভেতরে baseline, comparison group, success measure আর decision rule আছে
+- সোমবারেই pilot প্ল্যান সই করিয়ে নাও, যার ভেতরে baseline, comparison group, success measure আর decision rule আছে
 - আসল (বা আসলের মতো) ডেটার ওপর দেখতে বিশ্রী একটা end to end prototype বানাও
-- Eval set এর জন্য প্রথম 50 টা আসল উদাহরণ জোগাড় করো, আর এটাকে 100 পার করানোর প্ল্যান রাখো (ছোট set কেন তেমন কিছু প্রমাণ করে না, সেটা [মডিউল 09](09-evaluation.md) এ)। Harbor Freight এর হাতে সপ্তাহ 1 এর শেষে grade করা 150 টা টিকেট ছিল
+- Eval set এর জন্য প্রথম 50 টা আসল উদাহরণ জোগাড় করো, আর এটাকে 100 পার করানোর প্ল্যান রাখো (ছোট set কেন তেমন কিছু প্রমাণ করে না, সেটা [মডিউল 09](09-evaluation.md) এ)। Tidewell Freight এর হাতে সপ্তাহ 1 এর শেষে grade করা 150 টা টিকেট ছিল। এগুলো ছিল পুরনো টিকেট, ব্যবহারের আগে mask করা, আর ঠিক এই কাজের জন্য security lead সোমবারেই একটা অন্তর্বর্তী লিখিত অনুমতি দিয়েছিল, শুক্রবারে তার পুরো pilot অনুমতির আগে। কাস্টমারের আসল ডেটা ছোঁয়ার আগে একটা "হ্যাঁ" লাগে, তাই পুরো রিভিউ এর জন্য বসে না থেকে এই ছোট অন্তর্বর্তী ধাপটা চেয়ে নাও
 - অ্যাক্সেস আর security রিভিউ এর পেছনে লেগে থাকো। তোমার তারিখ সরিয়ে দেওয়ার সম্ভাবনা সবচেয়ে বেশি এই দুটোরই
 
 ## ছন্দ (সপ্তাহ 2 থেকে 6)
@@ -121,8 +121,9 @@
 
 ## Readout আর handover
 
+- Measurement window বন্ধ হওয়ার পরে একটা data cut-off, তারপর readout এর দুই কর্মদিবস আগে pre read। Tidewell Freight এর window ছিল সপ্তাহ 5 আর 6, cut-off সপ্তাহ 7 এর সোমবার, pre read মঙ্গলবার আর readout বৃহস্পতিবার। Window এর শেষ কয়দিনে readout গুঁজে দিও না: তাহলে তুমি যতটা দাবি করছ, তোমার সংখ্যা তার চেয়ে কম সময় ধরবে
 - ঠিক করা মাপকাঠির বিপরীতে ফলাফল, guardrail, adoption, ইউজারদের কথা। Readout এর কাঠামো আছে [মডিউল 17](17-completing-a-project.md) এ, ফর্ম আছে [templates/exec-readout.md](../templates/exec-readout.md) এ
-- Recommendation: scale, adjust নাকি stop, আর তার জন্য কী লাগবে
+- Recommendation: scale, adjust and extend নাকি stop and review, আর তার জন্য কী লাগবে
 - Handoff ডকুমেন্ট, owner এর সাথে বসে ধরে ধরে দেখানো
 - পরের workload এর candidate গুলো, স্কোরসহ
 
@@ -158,7 +159,7 @@ Exec রা সিদ্ধান্ত নেয় টাকা দেখে�
 | Pilot এর ফলাফল scale এ | যেটা মাপা হয়েছে সেটাই rollout করা | সংখ্যা আর guardrail দুটোই টিকেছে |
 | আরও বড় ভার্সন | আরও automation, আরও ধরনের টিকেট | পরে, scale স্থির হওয়ার পর |
 
-পাতায় "AI ছাড়াই ঠিক করা" রাখলেই বাকিটা বিশ্বাসযোগ্য হয়ে ওঠে।
+পাতায় "AI ছাড়াই ঠিক করা" রাখলেই বাকিটা বিশ্বাসযোগ্য হয়ে ওঠে। Tidewell Freight এর [business case](../case-study/documents.md#7-business-case) এ এটার দাম ধরা হয়েছিল option D হিসেবে: সাধারণ কোডে বানানো একটা order আর tracking প্যানেল, আরো ভালো macro, গোছানো policy পেজ। আমার হিসাব ছিল এককালীন $24,000 আর মাসে $600, বিনিময়ে মাসে প্রায় 473 ঘণ্টা বাঁচে। এটার টাকা AI option এর চেয়ে তাড়াতাড়ি উঠে আসত (1.9 মাস, যেখানে AI option এ 3.0), আর আমি সেটা খোলাখুলিই বলেছিলাম। তবু এটা হেরেছে, কারণ লক্ষ্য ছিল peak season, আর peak এ এটা কভার করত মোটে প্রায় 5 জনের কাজ, যেখানে AI option করত 13 জনের। তার ওপর এটার সবচেয়ে বড় সাশ্রয়, মানে lookup গুলো, AI option এর ভেতরেই আগে থেকে ছিল। সস্তা option খরচে জিতলে সেটা বলো, তারপর বলো ওটা কী করে না।
 
 ### Capacity saving মানেই cash saving না
 
@@ -167,7 +168,7 @@ Exec রা সিদ্ধান্ত নেয় টাকা দেখে�
 - **Capacity saving:** যে ঘণ্টাগুলো ফাঁকা হলো। সত্যি, কিন্তু কারও ব্যাংক ব্যালেন্স বদলায় না। টিম আরও বেশি volume নিতে পারে, জমে থাকা কাজ শেষ করতে পারে, বা কঠিন কেসে বেশি সময় দিতে পারে
 - **Cash saving:** যে টাকা সত্যিই খরচ হলো না। কম temp নেওয়া, কম overtime দেওয়া, একটা outsourcing contract ছোট করা, প্ল্যান করা একটা hire না করা
 
-ঘণ্টাকে loaded hourly cost দিয়ে গুণ করলে পাও **capacity র মূল্য**। এটা cash হয় তখনই, যখন কেউ এমন একটা সিদ্ধান্ত নেয় যাতে একটা খরচ বাদ যায়। তুমি কোনটা দাবি করছ সেটা বলে দাও। Harbor Freight এ সৎ দাবিটা হলো: "এতে মাসে প্রায় 1,137 ঘণ্টা ফাঁকা হয়। এটা cash হবে তখনই, যদি আপনারা peak season এ কম temp নেন, আর সেটা COO র সিদ্ধান্ত।"
+ঘণ্টাকে loaded hourly cost দিয়ে গুণ করলে পাও **capacity র মূল্য**। এটা cash হয় তখনই, যখন কেউ এমন একটা সিদ্ধান্ত নেয় যাতে একটা খরচ বাদ যায়। তুমি কোনটা দাবি করছ সেটা বলে দাও। Tidewell Freight এ সৎ দাবিটা হলো: "এতে মাসে প্রায় 1,137 ঘণ্টা ফাঁকা হয়। এটা cash হবে তখনই, যদি আপনারা peak season এ কম temp নেন, আর সেটা COO র সিদ্ধান্ত।"
 
 ### একটা সৎ ROI model
 
@@ -185,7 +186,7 @@ Payback in months         = one time cost (build + rollout + training) ÷ net va
 
 Usage rate নিয়ে একটা ফাঁদ আছে: গুণ করার আগে দেখে নাও saving টা কীভাবে মাপা হয়েছিল। যদি শুধু সেই task গুলোর সময় মেপে থাকো যেখানে tool ব্যবহার হয়েছে, তাহলে usage rate দিয়ে গুণ করো। আর যদি scope এর ভেতরের প্রতিটা task মেপে থাকো, tool ব্যবহার হোক বা না হোক, তাহলে usage rate তোমার গড়ের মধ্যেই ঢুকে আছে, আবার গুণ করলে দুইবার গোনা হয়ে যাবে।
 
-**উদাহরণ ধরে দেখি।** Harbor Freight Co. কাল্পনিক, আর এখানকার প্রতিটা সংখ্যা শেখানোর জন্য বানানো। এগুলো [কেস স্টাডি](../case-study/README.md#roi-with-the-working) আর ভরা [business case](../case-study/documents.md#7-business-case) এর সাথে মেলে।
+**উদাহরণ ধরে দেখি।** Tidewell Freight Co. কাল্পনিক, আর এখানকার প্রতিটা সংখ্যা শেখানোর জন্য বানানো। এগুলো [কেস স্টাডি](../case-study/README.md#roi-with-the-working) আর ভরা [business case](../case-study/documents.md#7-business-case) এর সাথে মেলে।
 
 Pilot এ handle time মাপা হয়েছিল Team B এর সামলানো scope এর ভেতরের প্রতিটা টিকেটে, agent ড্রাফট ব্যবহার করুক বা না করুক। তাই মাপা saving এর মধ্যে 70% ড্রাফট ব্যবহারটা আগে থেকেই ধরা আছে। বাকি তিন টিমকে একই সপ্তাহগুলোতে tool ছাড়া মাপা হয়েছিল, আর তারা নড়েছে −0.1 আর +0.2 মিনিট, মানে baseline সরে যায়নি। ওটুকু বাদ দিলে নিচের মোট সংখ্যাটা বদলাত 0.6% (68,240 এর জায়গায় 67,840 মিনিট), যা noise, তাই হিসাবে Team B র সোজাসাপ্টা আগে আর পরের মাপটাই নেওয়া হয়েছে।
 
@@ -246,7 +247,7 @@ Adoption অর্ধেক হলে চালানোর খরচ একট�
 ## হাতে কলমে
 
 1. একটা আসল বা আসলের মতো pilot এর জন্য একটা kickoff pre read আর সময় ধরা 60 মিনিটের একটা agenda লেখো। তারপর মিটিং এর পরে যে kickoff ইমেইলটা পাঠাতে সেটা লেখো, সিদ্ধান্ত আর নামসহ action দিয়ে।
-2. তোমার একটা প্রজেক্টের জন্য spreadsheet এ ROI model টা বানাও, usage rate আর এককালীন খরচ আলাদা input হিসেবে রেখে। তিনটা sensitivity সারি যোগ করো। কোনো প্রজেক্ট না থাকলে Harbor Freight এর উদাহরণটা আবার বানাও আর মিলিয়ে দেখো একই সংখ্যা পাও কি না।
+2. তোমার একটা প্রজেক্টের জন্য spreadsheet এ ROI model টা বানাও, usage rate আর এককালীন খরচ আলাদা input হিসেবে রেখে। তিনটা sensitivity সারি যোগ করো। কোনো প্রজেক্ট না থাকলে Tidewell Freight এর উদাহরণটা আবার বানাও আর মিলিয়ে দেখো একই সংখ্যা পাও কি না।
 3. ওই একই প্রজেক্টের জন্য দুটো বাক্য লেখো: একটায় capacity saving টা, আরেকটায় কোন সিদ্ধান্তে সেটা cash হবে আর সিদ্ধান্তটা কে নেয়।
 4. অন্তত তিনটা option দিয়ে এক পাতার business case টা লেখো, "কিছু না করা" আর "AI ছাড়াই ঠিক করা" সহ।
 5. আগের কোনো একটা প্রজেক্টের সাথে সপ্তাহ 0 এর checklist টা মিলিয়ে দেখো। কোন কোন item বাদ দিয়েছিলে, আর প্রতিটার জন্য পরে কী দাম দিতে হয়েছিল?

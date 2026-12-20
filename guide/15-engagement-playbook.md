@@ -6,7 +6,7 @@ The other modules teach skills. This one is the calendar: what you actually do, 
 
 ## Before you arrive (week 0)
 
-One sequence runs through this module, the [templates](../templates/README.md) and the [case study](../case-study/documents.md#2-kickoff-agenda): the kickoff is the first meeting of week 0, discovery fills the rest of that week, and the pilot plan is signed at the start of week 1. So this checklist has two halves: what you do the week before, and what you do in week 0 itself.
+One sequence runs through this module, the [templates](../templates/README.md) and the [case study](../case-study/documents.md#2-kickoff-agenda): the kickoff is the first meeting of week 0, discovery fills the rest of that week, and the pilot plan is signed on the Monday of week 1. So this checklist has two halves: what you do the week before, and what you do in week 0 itself.
 
 **The week before the kickoff.**
 
@@ -43,7 +43,7 @@ Two pages at most, sent two working days before. People who read it arrive with 
 
 ### Timed agenda (60 minutes)
 
-This is the same agenda as the [kickoff template](../templates/kickoff.md), and the one Harbor Freight's kickoff ran to.
+This is the same agenda as the [kickoff template](../templates/kickoff.md), and the one Tidewell Freight's kickoff ran to.
 
 | Minutes | Item | Who leads | Output |
 |---------|------|-----------|--------|
@@ -60,7 +60,7 @@ Get the sponsor to speak first after the introductions. Ten minutes from them do
 
 ### The kickoff email
 
-Send it the same day. Example for Harbor Freight Co. (fictional, and it matches the [kickoff in the case study](../case-study/documents.md#2-kickoff-agenda), which was held on the Monday of week 0, before the use case was chosen). Alex is the FDE, Dana Whitfield the COO and sponsor, Marcus Oyelaran the support lead and champion, Priya Nair the platform engineer, Tom Becker the IT security lead:
+Send it the same day. Example for Tidewell Freight Co. (fictional, and it matches the [kickoff in the case study](../case-study/documents.md#2-kickoff-agenda), which was held on the Monday of week 0, before the use case was chosen). Alex is the FDE, Dana Whitfield the COO and sponsor, Marcus Oyelaran the support lead and champion, Priya Nair the platform engineer, Tom Becker the IT security lead:
 
 > **Subject: Support AI pilot: kickoff summary and this week's actions**
 >
@@ -105,9 +105,9 @@ By the end of week 0 you should have:
 
 Then in week 1:
 
-- Get the pilot plan signed, with the baseline, the comparison group, the success measures and the decision rule in it
+- Get the pilot plan signed on the Monday, with the baseline, the comparison group, the success measures and the decision rule in it
 - Build an ugly end to end prototype on real (or realistic) data
-- Collect the first 50 real examples for the eval set, and plan to grow it past 100 ([module 09](09-evaluation.md) on why small sets prove little). Harbor Freight had 150 graded tickets by the end of week 1
+- Collect the first 50 real examples for the eval set, and plan to grow it past 100 ([module 09](09-evaluation.md) on why small sets prove little). Tidewell Freight had 150 graded tickets by the end of week 1. They were historical tickets, masked before use, and the security lead gave an interim written approval for exactly that on the Monday, before his full pilot approval on the Friday. Real customer data needs a yes first, so ask for that small interim step instead of waiting for the full review
 - Chase access and the security review. These are the two things most likely to move your dates
 
 ## The rhythm (weeks 2 to 6)
@@ -121,8 +121,9 @@ Then in week 1:
 
 ## Readout and handover
 
+- A data cut-off after the measurement window closes, then the pre read two working days before the readout. Tidewell Freight's window was weeks 5 and 6, the cut-off Monday of week 7, the pre read Tuesday and the readout Thursday. Don't squeeze the readout into the last days of the window: your numbers would cover less than you claim
 - Results against the agreed measures, guardrails, adoption, user quotes. The readout structure is in [module 17](17-completing-a-project.md), the form in [templates/exec-readout.md](../templates/exec-readout.md)
-- Recommendation: scale, adjust or stop, with what it needs
+- Recommendation: scale, adjust and extend, or stop and review, with what it needs
 - Handoff document walked through with the owner
 - Next workload candidates, scored
 
@@ -158,7 +159,7 @@ Execs decide on money. At the readout (and often before the pilot, as a forecast
 | Pilot result at scale | Roll out what was measured | The numbers and guardrails held |
 | The bigger version | More automation, more ticket types | Later, after scale is stable |
 
-Putting "fix it without AI" on the page is what makes the rest believable.
+Putting "fix it without AI" on the page is what makes the rest believable. Tidewell Freight's [business case](../case-study/documents.md#7-business-case) priced it as option D: an order and tracking panel in plain code, better macros, tidier policy pages. My estimate was $24,000 one off and $600 a month for about 473 hours a month saved. It paid back faster than the AI option (1.9 months against 3.0), and I said so. It lost because the goal was peak season and it covered only about 5 people at peak against 13, and because its biggest saving, the lookups, was already inside the AI option. When the cheap option wins on cost, say it, then say what it doesn't do.
 
 ### Capacity saving is not cash saving
 
@@ -167,7 +168,7 @@ This is the mistake that gets business cases thrown out by finance.
 - **Capacity saving:** hours freed up. Real, but nobody's bank balance changes. The team can absorb more volume, clear a backlog, or spend longer on hard cases
 - **Cash saving:** money that actually isn't spent. Fewer temps hired, less overtime paid, an outsourcing contract reduced, a planned hire not made
 
-Hours multiplied by loaded hourly cost is the **value of capacity**. It only becomes cash when someone makes a decision that removes a cost. Say which one you're claiming. At Harbor Freight the honest claim is: "This frees about 1,137 hours a month. That becomes cash only if you hire fewer temps for peak season, and that's the COO's decision."
+Hours multiplied by loaded hourly cost is the **value of capacity**. It only becomes cash when someone makes a decision that removes a cost. Say which one you're claiming. At Tidewell Freight the honest claim is: "This frees about 1,137 hours a month. That becomes cash only if you hire fewer temps for peak season, and that's the COO's decision."
 
 ### An honest ROI model
 
@@ -185,7 +186,7 @@ Two things people leave out: the usage rate (it is never 100%) and the one time 
 
 One trap with the usage rate: check how the saving was measured before you multiply. If you timed only the tasks where the tool was used, multiply by the usage rate. If you measured every in scope task, used or not, the usage rate is already inside your average, and multiplying again counts it twice.
 
-**Worked example.** Harbor Freight Co. is fictional and every number here is made up for teaching. They match the [case study](../case-study/README.md#roi-with-the-working) and the filled in [business case](../case-study/documents.md#7-business-case).
+**Worked example.** Tidewell Freight Co. is fictional and every number here is made up for teaching. They match the [case study](../case-study/README.md#roi-with-the-working) and the filled in [business case](../case-study/documents.md#7-business-case).
 
 The pilot measured handle time across every in scope ticket Team B handled, whether the agent used the draft or not. So the measured saving already includes the 70% draft use. The other three teams were measured over the same weeks without the tool and moved by −0.1 and +0.2 minutes, so the baseline didn't drift. Netting that off would change the total below by 0.6% (67,840 minutes instead of 68,240), which is noise, so the model uses Team B's plain before and after.
 
@@ -246,7 +247,7 @@ Why the wider rollout might do worse than the pilot: Team B was picked because t
 ## Practice
 
 1. Write a kickoff pre read and a timed 60 minute agenda for a real or realistic pilot. Then write the kickoff email you'd send afterwards, with decisions and named actions.
-2. Build the ROI model in a spreadsheet for one of your projects, with usage rate and one time cost as separate inputs. Add three sensitivity rows. If you have no project, rebuild the Harbor Freight example and check you get the same numbers.
+2. Build the ROI model in a spreadsheet for one of your projects, with usage rate and one time cost as separate inputs. Add three sensitivity rows. If you have no project, rebuild the Tidewell Freight example and check you get the same numbers.
 3. For the same project, write two sentences: one stating the capacity saving, one stating what decision would turn it into cash and who makes that decision.
 4. Write the one page business case with at least three options, including "do nothing" and "fix it without AI".
 5. Run the week 0 checklist against a past project. Which items did you skip, and what did each one cost you later?

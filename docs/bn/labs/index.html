@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ল্যাব · FDE ফিল্ড গাইড</title>
-<meta name="description" content="তেরোটা ছোট, চালানো যায় এমন Python ল্যাব, সাথে একটা test suite। প্রতিটা ল্যাব একটা মডিউলের হাতে কলমে অংশ, আর সবগুলো মিলে একটাই গল্প বলে: Harbor Freight Co.…">
+<meta name="description" content="চোদ্দটা ছোট, চালানো যায় এমন Python ল্যাব, সাথে একটা test suite। প্রতিটা ল্যাব একটা মডিউলের হাতে কলমে অংশ, আর সবগুলো মিলে একটাই গল্প বলে: Tidewell Freight…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
 <meta property="og:title" content="ল্যাব">
-<meta property="og:description" content="তেরোটা ছোট, চালানো যায় এমন Python ল্যাব, সাথে একটা test suite। প্রতিটা ল্যাব একটা মডিউলের হাতে কলমে অংশ, আর সবগুলো মিলে একটাই গল্প বলে: Harbor Freight Co.…">
+<meta property="og:description" content="চোদ্দটা ছোট, চালানো যায় এমন Python ল্যাব, সাথে একটা test suite। প্রতিটা ল্যাব একটা মডিউলের হাতে কলমে অংশ, আর সবগুলো মিলে একটাই গল্প বলে: Tidewell Freight…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/labs/index.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -101,8 +102,8 @@
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">প্র্যাকটিস</div>
       <h1 id="labs">ল্যাব<a class="anchor" aria-label="এই অংশের লিংক" href="#labs">#</a></h1>
-<p>তেরোটা ছোট, চালানো যায় এমন Python ল্যাব, সাথে একটা test suite। প্রতিটা ল্যাব একটা মডিউলের হাতে কলমে অংশ, আর সবগুলো মিলে একটাই গল্প বলে: Harbor Freight Co. (একটা বানানো logistics কোম্পানি) এর সাপোর্ট টিম, যারা টিকেট triage করে, policy ডকুমেন্ট থেকে উত্তর দেয়, আর duplicate charge হলে refund করার অনুমতি পায়, তবে খুব সাবধানে।</p>
-<p><strong>কী চালানো হয়েছে আর কী হয়নি।</strong> প্রতিটা ল্যাব offline টেস্ট করা: 203টা টেস্ট ল্যাবের কোডকে ইনস্টল করা <code>anthropic</code> আর <code>mcp</code> package এর ভেতর দিয়ে চালায়, একটা mock transport বা scripted client দিয়ে। তাই request এর shape, response সামলানো, rule আর অঙ্ক, সবই চেক করা। কিন্তু ল্যাবগুলো আমি live API র উপর চালাইনি। নিচের প্রতিটা output block এ বলা আছে সেটা কোন জাতের: <strong>real offline output</strong> মানে আমার মেশিনে চালানো run থেকে পেস্ট করা, আর <strong>sample, এখনো live চালানো হয়নি</strong> মানে শুধু layout দেখানো, লেখা আর নম্বর বানানো। কোনো ল্যাব live চালাতে চাইলে credential লাগবে (সেটআপ দেখো), আর লাগবে "Live চালাও" কলামের কমান্ডটা।</p>
+<p>চোদ্দটা ছোট, চালানো যায় এমন Python ল্যাব, সাথে একটা test suite। প্রতিটা ল্যাব একটা মডিউলের হাতে কলমে অংশ, আর সবগুলো মিলে একটাই গল্প বলে: Tidewell Freight Co. (একটা বানানো logistics কোম্পানি) এর সাপোর্ট টিম, যারা টিকেট triage করে, policy ডকুমেন্ট থেকে উত্তর দেয়, আর duplicate charge হলে refund করার অনুমতি পায়, তবে খুব সাবধানে।</p>
+<p><strong>কী চালানো হয়েছে আর কী হয়নি।</strong> প্রতিটা ল্যাব offline টেস্ট করা: 240টা টেস্ট ল্যাবের কোডকে ইনস্টল করা <code>anthropic</code>, <code>mcp</code> আর <code>fastapi</code> package এর ভেতর দিয়ে চালায়, একটা mock transport বা scripted client দিয়ে। তাই request এর shape, response সামলানো, rule আর অঙ্ক, সবই চেক করা। কিন্তু ল্যাবগুলো আমি live API র উপর চালাইনি। নিচের প্রতিটা output block এ বলা আছে সেটা কোন জাতের: <strong>real offline output</strong> মানে আমার মেশিনে চালানো run থেকে পেস্ট করা, আর <strong>sample, এখনো live চালানো হয়নি</strong> মানে শুধু layout দেখানো, লেখা আর নম্বর বানানো। কোনো ল্যাব live চালাতে চাইলে credential লাগবে (সেটআপ দেখো), আর লাগবে "Live চালাও" কলামের কমান্ডটা।</p>
 <p>প্রতিটা ল্যাব একটাই ফাইল, উপর থেকে নিচ পর্যন্ত পড়ে ফেলা যায়। একদম উপরের docstring এ লেখা আছে কী শিখবে, offline কীভাবে চালাবে আর live কীভাবে চালাবে।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -131,8 +132,8 @@
 </tr>
 <tr>
 <td><a href="https://github.com/arafatomer66/FDE/blob/main/labs/03_agent_loop.py"><code>03_agent_loop.py</code></a></td>
-<td>হাতে লেখা agent loop: stop reason সামলানো, API error হলে handoff, tool গুলো টিকেটের কাস্টমারের মধ্যে আটকানো, refund এর rule কোডে, মানুষের approval, step আর cost limit</td>
-<td><code>python -m pytest tests/test_agent_loop.py tests/test_refund_rules.py</code></td>
+<td>হাতে লেখা agent loop: stop reason সামলানো, API error হলে handoff, tool গুলো টিকেটের কাস্টমারের মধ্যে আটকানো, refund এর rule কোডে, মানুষের approval, step আর cost limit। তারপর <code>run_with_tool_runner()</code>: একই agent, SDK এর <code>@beta_tool</code> আর tool runner দিয়ে, শুধু read only tool (মডিউল 04 এর snippet টা)</td>
+<td><code>python -m pytest tests/test_agent_loop.py tests/test_refund_rules.py tests/test_tool_runner.py</code></td>
 <td><code>python 03_agent_loop.py</code></td>
 <td>04, 06</td>
 </tr>
@@ -166,7 +167,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py"><code>08_retrieval_eval_and_judge.py</code></a></td>
-<td>ল্যাব 04 এর retriever এর recall@k আর MRR, তারপর একটা model judge কে Cohen's kappa দিয়ে human label এর সাথে মিলিয়ে দেখা</td>
+<td>ল্যাব 04 এর retriever এর recall@k আর MRR, একটা dev split এ (miss গুলোর তালিকা সহ) আর একটা held out test split এ (miss শুধু গোনা, তালিকা দেখতে <code>--show-test-misses</code>), তারপর একটা model judge কে Cohen's kappa দিয়ে human label এর সাথে মিলিয়ে দেখা। Judge একটা উত্তরকে গ্রেড করে শুধু তুমি যে ডকুমেন্টগুলো দিয়েছ সেগুলোর সাথে মিলিয়ে, আর কিছু না</td>
 <td><code>python 08_retrieval_eval_and_judge.py</code></td>
 <td><code>python 08_retrieval_eval_and_judge.py judge</code></td>
 <td>09</td>
@@ -187,28 +188,35 @@
 </tr>
 <tr>
 <td><a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py"><code>11_hybrid_retrieval.py</code></a></td>
-<td>আসল retrieval: 26 ডকুমেন্টের একটা knowledge base কে 180টা chunk এ ভাঙা, বদলানো যায় এমন <code>embed()</code> interface, BM25 আর vector search, reciprocal rank fusion, একটা optional reranker, আর label করা 72টা প্রশ্নে আগে ও পরে recall@k আর MRR</td>
+<td>আসল retrieval: 26 ডকুমেন্টের একটা knowledge base কে 180টা chunk এ ভাঙা, বদলানো যায় এমন একটা embedding adapter (<code>EMBEDDER=provider</code> বা <code>EMBEDDER=module:function</code>), BM25 আর vector search, reciprocal rank fusion, একটা optional reranker, আর label করা 72টা প্রশ্নে আগে ও পরে recall@k আর MRR: 48টা dev প্রশ্নে পুরো table, 24টা held out test প্রশ্নে একটা সারাংশ (পুরো test table এর জন্য <code>--split test</code>)</td>
 <td><code>python 11_hybrid_retrieval.py</code></td>
 <td><code>python 11_hybrid_retrieval.py --rerank model</code></td>
-<td>09</td>
+<td>09, 19</td>
 </tr>
 <tr>
 <td><a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py"><code>12_end_to_end_eval.py</code></a></td>
-<td>End to end eval: generate করা RAG উত্তরের groundedness আর correctness judge করা, আর ল্যাব 03 এর agent কে প্রত্যাশিত tool call আর শেষ ফলাফল দিয়ে স্কোর করা (task success rate)</td>
+<td>End to end eval: generate করা RAG উত্তরের groundedness (শুধু retrieval যে ডকুমেন্টগুলো ফেরত দিয়েছে সেগুলোর সাথে মিলিয়ে) আর correctness judge করা, grounded বনাম correct এর table, আর ল্যাব 03 এর agent কে প্রত্যাশিত tool call আর শেষ ফলাফল দিয়ে স্কোর করা (task success rate)। ল্যাব 05 এর মতোই gate বসায় 95% interval এর নিচের প্রান্তে</td>
 <td><code>python 12_end_to_end_eval.py --offline</code></td>
 <td><code>python 12_end_to_end_eval.py</code> (বা <code>rag</code>, <code>agent</code>)</td>
 <td>09</td>
 </tr>
 <tr>
 <td><a href="https://github.com/arafatomer66/FDE/blob/main/labs/13_tracing.py"><code>13_tracing.py</code></a></td>
-<td>Agent loop এর চারপাশে OpenTelemetry span: প্রতিটা model call আর tool call এ একটা করে, token, latency, stop reason আর খরচ সহ, আর কোনো attribute এ কাস্টমারের লেখা নেই</td>
+<td>Agent loop এর চারপাশে OpenTelemetry span: প্রতিটা model call আর tool call এ একটা করে, provider, token আর cache token এর জন্য <code>gen_ai.*</code> নাম, সাথে latency, stop reason আর খরচ, আর কোনো attribute এ কাস্টমারের লেখা নেই</td>
 <td><code>python 13_tracing.py --offline</code></td>
 <td><code>python 13_tracing.py</code></td>
 <td>12</td>
 </tr>
 <tr>
+<td><a href="https://github.com/arafatomer66/FDE/blob/main/labs/14_service.py"><code>14_service.py</code></a></td>
+<td>মডিউল 19 এর FastAPI সার্ভিস: <code>POST /v1/drafts</code> (শুধু <code>end_turn</code> হলেই ড্রাফট), <code>POST /v1/drafts/stream</code> (একটা <code>usable</code> flag সহ server sent events), আর ল্যাব 11 এর hybrid retrieval এর উপর <code>POST /v1/search</code>, memory তে রাখা, তাই Postgres ছাড়াই চলে</td>
+<td><code>python 14_service.py --offline</code></td>
+<td><code>python 14_service.py</code>, তারপর <code>curl</code> (docstring দেখো)</td>
+<td>19</td>
+</tr>
+<tr>
 <td><a href="https://github.com/arafatomer66/FDE/tree/main/labs/tests"><code>tests/</code></a></td>
-<td>203টা pytest টেস্ট, কোনো credential ছাড়াই চলে</td>
+<td>240টা pytest টেস্ট, কোনো credential ছাড়াই চলে</td>
 <td><code>python -m pytest tests</code></td>
 <td></td>
 <td>05</td>
@@ -242,8 +250,8 @@
 </tr>
 <tr>
 <td><code>retrieval_eval.jsonl</code></td>
-<td>36টা প্রশ্ন, প্রতিটার সাথে যে policy ডকুমেন্ট উত্তর দেয় সেটা মেলানো</td>
-<td>08</td>
+<td>36টা প্রশ্ন, প্রতিটার সাথে যে policy ডকুমেন্ট উত্তর দেয় সেটা মেলানো। <code>split</code> হয় <code>dev</code> (24টা) নয়তো <code>test</code> (12টা, প্রতি তিনটায় একটা, আলাদা রাখা)</td>
+<td>04 (tuning), 08</td>
 </tr>
 <tr>
 <td><code>judge_labels.jsonl</code></td>
@@ -257,27 +265,28 @@
 </tr>
 <tr>
 <td><code>kb/</code></td>
-<td><strong>নতুন:</strong> 26টা help আর policy ডকুমেন্ট (162টা section, প্রায় 11,000 শব্দ), ল্যাব 11 এর knowledge base</td>
-<td>11</td>
+<td>26টা help আর policy ডকুমেন্ট (162টা section, প্রায় 11,000 শব্দ), ল্যাব 11 এর knowledge base</td>
+<td>11, 14</td>
 </tr>
 <tr>
 <td><code>hybrid_eval.jsonl</code></td>
-<td><strong>নতুন:</strong> 72টা প্রশ্ন, যে section উত্তর দেয় সেটা দিয়ে label করা: 24টা keyword ধাঁচের, 24টা paraphrase, 24টা বানান ভুল সহ</td>
+<td>72টা প্রশ্ন, যে section উত্তর দেয় সেটা দিয়ে label করা: 24টা keyword ধাঁচের, 24টা paraphrase, 24টা বানান ভুল সহ। <code>split</code> হয় <code>dev</code> (48টা) নয়তো <code>test</code> (24টা, প্রতি তিনটায় একটা, প্রতি ধরনের 8টা করে)</td>
 <td>11</td>
 </tr>
 <tr>
 <td><code>e2e_questions.jsonl</code></td>
-<td><strong>নতুন:</strong> 12টা প্রশ্ন, সাথে মানুষের লেখা reference উত্তর আর যে ডকুমেন্টগুলো retrieve হওয়া উচিত, আর offline mode এর জন্য একটা scripted উত্তর</td>
+<td>12টা প্রশ্ন, সাথে মানুষের লেখা reference উত্তর আর যে ডকুমেন্টগুলো retrieve হওয়া উচিত, আর offline mode এর জন্য একটা scripted উত্তর</td>
 <td>12</td>
 </tr>
 <tr>
 <td><code>agent_tasks.jsonl</code></td>
-<td><strong>নতুন:</strong> 8টা agent task, প্রত্যাশিত tool call আর প্রত্যাশিত ফলাফল সহ, আর offline mode এর জন্য scripted model turn</td>
+<td>8টা agent task, প্রত্যাশিত tool call আর প্রত্যাশিত ফলাফল সহ, আর offline mode এর জন্য scripted model turn</td>
 <td>12</td>
 </tr>
 </tbody>
 </table></div>
 <p>টিকেটের তিনটা label এর rubric পুরোটা লেখা আছে <code>02_structured_output.py</code> এর prompt এ।</p>
+<p><strong>Dev আর test।</strong> Retrieval এর দুটো প্রশ্নের set এ একটা <code>split</code> field আছে। Tune করো <code>dev</code> এ: ল্যাব 04 এর synonym আর <code>MIN_SCORE</code>, আর ল্যাব 11 এর chunk size, candidate এর সংখ্যা আর rerank threshold। <code>test</code> দেখো একবারই, report করার সময়। ল্যাব 08 আর 11 dev এর miss গুলোর তালিকা দেয় আর test এর miss শুধু গোনে, যাতে ভুল করেও ওগুলোর উপর tune না করে ফেলো। একটা সৎ সতর্কতা: ল্যাব 04 এর synonym table টা লেখা হয়েছিল split আসার আগে, 36টা প্রশ্নই সামনে রেখে, তাই ল্যাব 08 এর test সংখ্যাটা একটু ফোলানো। নতুন entry আসা উচিত শুধু dev এর miss থেকে।</p>
 <h2 id="setup">সেটআপ<a class="anchor" aria-label="এই অংশের লিংক" href="#setup">#</a></h2>
 <p>Python 3.10 বা তার নতুন। <code>requirements.txt</code> এ pin করা ভার্সনগুলো দিয়ে 3.13 তে টেস্ট করা।</p>
 <div class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>labs
@@ -290,13 +299,14 @@ ant<span class="w"> </span>auth<span class="w"> </span>login<span class="w">   <
 
 <p>venv একবার active হলে <code>python</code> মানে venv এর python। এই README আর ল্যাবের docstring এর প্রতিটা কমান্ড সেটাই ধরে নেয়।</p>
 <p>শুরু করো সেই অংশ দিয়ে যেটায় কোনো credential ই লাগে না:</p>
-<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests<span class="w">                          </span><span class="c1"># 203 tests, about 5 seconds</span>
-python<span class="w"> </span>08_retrieval_eval_and_judge.py<span class="w">           </span><span class="c1"># retrieval metrics on the six policy docs</span>
+<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests<span class="w">                          </span><span class="c1"># 240 tests, under 10 seconds</span>
+python<span class="w"> </span>08_retrieval_eval_and_judge.py<span class="w">           </span><span class="c1"># retrieval metrics on the six policy docs, dev and test</span>
 python<span class="w"> </span>09_red_team.py<span class="w">                           </span><span class="c1"># rule checks</span>
 python<span class="w"> </span>10_remote_mcp_auth.py<span class="w"> </span>demo<span class="w">               </span><span class="c1"># token auth on localhost</span>
 python<span class="w"> </span>11_hybrid_retrieval.py<span class="w">                   </span><span class="c1"># hybrid retrieval, before and after</span>
 python<span class="w"> </span>12_end_to_end_eval.py<span class="w"> </span>--offline<span class="w">          </span><span class="c1"># end to end eval report, scripted model</span>
 python<span class="w"> </span>13_tracing.py<span class="w"> </span>--offline<span class="w">                  </span><span class="c1"># one traced agent run, scripted model</span>
+python<span class="w"> </span>14_service.py<span class="w"> </span>--offline<span class="w">                  </span><span class="c1"># the draft, stream and search endpoints, scripted model</span>
 </code></pre></div>
 
 <p>তারপর যে ল্যাবগুলো API call করে সেগুলো চালাও, শুরু করো <code>python 01_first_call.py</code> দিয়ে।</p>
@@ -331,10 +341,20 @@ python<span class="w"> </span>05_eval_harness.py<span class="w"> </span>--compar
 <p>কাস্টমারের সামনে গিয়ে টের পাওয়ার চেয়ে আমি চাই তুমি এটা আগেই জেনে রাখো।</p>
 <ul>
 <li><strong>Offline টেস্ট করা, প্রতিবার:</strong> eval এর অঙ্ক (p95, Wilson interval, class ধরে scoring, gate গুলো, McNemar), cache token আর Haiku র price tier সহ খরচের হিসাব, refund এর rule, প্রতিটা stop reason আর API error এ agent loop, agent এর tool গুলো কাস্টমার ধরে আটকানো, block ধরে citation check, label করা set এ retrieval (ল্যাব 04 আর ল্যাব 11), chunking, fusion আর দুটো reranker ই, end to end eval এর scoring, trace এর shape আর "span এ কাস্টমারের লেখা থাকবে না" rule, MCP tool function আর audit log, ল্যাব 10 এর token আর audience check localhost এ end to end, আর red team এর rule layer।</li>
-<li><strong>আসল SDK র সাথে নকল network দিয়ে টেস্ট করা:</strong> ল্যাব 01, 02, 03, 04, 07, 08, 11, 12 আর 13 এর request আর response এর shape ইনস্টল করা <code>anthropic</code> package এর ভেতর দিয়ে যায়, একটা in process transport দিয়ে, 529 error আর <code>max_tokens</code> এ কেটে যাওয়া reply সহ। এতে প্রমাণ হয় SDK parameter গুলো নেয় আর ল্যাবগুলো response object ঠিকঠাক পড়ে।</li>
+<li><strong>আসল SDK র সাথে নকল network দিয়ে টেস্ট করা:</strong> ল্যাব 01, 02, 03 (হাতে লেখা loop আর tool runner দুটোই), 04, 07, 08, 11, 12, 13 আর 14 (streaming endpoint টা, আসল async client দিয়ে) এর request আর response এর shape ইনস্টল করা <code>anthropic</code> package এর ভেতর দিয়ে যায়, একটা in process transport দিয়ে, 529 error আর <code>max_tokens</code> এ কেটে যাওয়া reply সহ। এতে প্রমাণ হয় SDK parameter গুলো নেয় আর ল্যাবগুলো response object ঠিকঠাক পড়ে।</li>
 <li><strong>Credential দিয়ে না চালানো পর্যন্ত টেস্ট হয়নি:</strong> live API আর model আসলে কী উত্তর দেয়। এর মধ্যে পড়ে নিচে "sample, এখনো live চালানো হয়নি" লেখা প্রতিটা block, তোমার prompt prefix সত্যিই cache হচ্ছে কি না, একটা batch এ কত সময় লাগে, human label এর সাথে judge এর agreement, প্রতিটা <code>--live</code> red team case, recall এর উপর model reranker এর প্রভাব, আর ল্যাব 12 এর আসল স্কোর।</li>
-<li><strong>যা নেই:</strong> একটা আসল embedding model। Anthropic এর কোনো embeddings endpoint নেই, তাই ল্যাব 11 এ আছে একটা deterministic offline stand in আর দাগানো একটা hook (<code>provider_embed_batch</code>), যেখানে তোমার provider বসবে। Stand in টা বানান মেলায়, অর্থ না, আর ল্যাব নিজের output এ সেটা বলেও দেয়।</li>
+<li><strong>যা নেই:</strong> একটা আসল embedding model। Anthropic এর কোনো embeddings endpoint নেই, তাই ল্যাব 11 এ আছে একটা deterministic offline stand in আর দাগানো একটা adapter (<code>provider_embed_batch</code>, অথবা <code>EMBEDDER=module:function</code> দিয়ে তুমি যে function এর নাম দাও), যেখানে তোমার provider বসবে। Stand in টা বানান মেলায়, অর্থ না, আর ল্যাব নিজের output এ সেটা বলেও দেয়। নিচে "আসল একটা embedding model বসাও" দেখো। আরও যা নেই: Postgres। ল্যাব 14 এর search ল্যাব 11 এর index টা memory তে রাখে, আর pgvector এর version টা মডিউল 19 এ SQL হিসেবে আছে।</li>
+<li><strong>একসাথে অনেক কাজ চললে নিরাপদ না:</strong> ল্যাব 03 <code>ORDERS</code> আর <code>REFUNDS</code> ledger কে module level state হিসেবে রাখে, তাই একটা process এ একসাথে দুটো টিকেট চললে দুজনে একটাই ledger ভাগ করে (ল্যাব 12 প্রতিটা task এর মাঝে ওটা খালি করে, যা কাজ করে শুধু কারণ ও task গুলো একটা একটা করে চালায়)। ল্যাব 13 trace করে পুরো process এর জন্য <code>lab03.call_model</code> আর <code>lab03.run_tool</code> বদলে দিয়ে, যতক্ষণ একটা trace চলে, তাই একসাথে দুটো trace করা টিকেট একে অপরের call মুড়ে ফেলবে। ল্যাবের জন্য দুটোই ঠিক আছে, server এ ভুল। ল্যাব 14 এর কোনোটাই করে না: ওর endpoint গুলো module level এ request প্রতি কোনো state রাখে না।</li>
 </ul>
+<h2 id="swap-in-a-real-embedding-model">আসল একটা embedding model বসাও<a class="anchor" aria-label="এই অংশের লিংক" href="#swap-in-a-real-embedding-model">#</a></h2>
+<p>ল্যাব 11 চলে <code>HashingEmbedder</code> দিয়ে, যা প্রতিটা শব্দের অক্ষরের গুচ্ছগুলো hash করে। সেজন্যই ও বানান ভুল সামলাতে পারে আর অন্য কথায় বলা প্রশ্নে ফেল করে। আসল একটা model চালিয়ে দেখতে:</p>
+<ol>
+<li>কাস্টমার যে embedding model ব্যবহারের অনুমতি দিয়েছে সেটা বাছো, আর ওর এখনকার API docs পড়ো: batch size, input এর দৈর্ঘ্যের সীমা, vector size, দাম, আর ডেটা ওদের network এর বাইরে যেতে পারবে কি না</li>
+<li>এই চুক্তি মেনে একটা function লেখো: <code>embed(texts: list[str], kind: str) -&gt; list[list[float]]</code>, প্রতিটা লেখার জন্য একটা vector, একই ক্রমে। Index করার সময় <code>kind</code> হয় <code>"document"</code> আর search এর সময় <code>"query"</code>। Provider এর input type থাকলে সেটার সাথে মিলিয়ে দাও</li>
+<li>হয় body টা <code>provider_embed_batch</code> এ পেস্ট করে <code>EMBEDDER=provider python 11_hybrid_retrieval.py</code> চালাও, নয়তো নিজের ফাইলে রেখে <code>EMBEDDER=my_embed:embed python 11_hybrid_retrieval.py</code> চালাও। Batching, check, normalise করা আর একটা disk cache (<code>data/embedding_cache.json</code>, model এর নাম আর লেখা দিয়ে key করা) আগে থেকেই ওটার চারপাশে মোড়ানো আছে</li>
+<li>Dev table টা আবার পড়ো, তারপর test একবার দেখো</li>
+</ol>
+<p>কী বদলাবে বলে আশা করবে, সংখ্যা ছাড়া বলছি, কারণ এখানে আমি আসল কোনো model চালাতে পারিনি: paraphrase কলামটাই সবচেয়ে বেশি নড়ার কথা, কারণ শুধু ওখানেই stand in টার ধরার মতো কিছু থাকে না। Keyword কলাম প্রায় নড়বে না, ওটা এমনিতেই 100% বা তার কাছাকাছি। বানান ভুলের বেলায় নির্ভর করে model এর উপর। Fusion আর local reranker এর বিচার হয়েছিল দুর্বল একটা vector দিকের সাথে, তাই আবার দেখো প্রতিটা এখনো নিজের জায়গা ধরে রাখার যোগ্য কি না। <code>test_what_each_stage_buys_on_the_labelled_set</code> assert করে যে stand in দিয়ে paraphrase recall কম থাকে, আর আসল model বসালে এটা fail করার কথা: ওটাই তোমার সংকেত টেস্টটা update করার। ল্যাব 14 এর <code>/v1/search</code> <code>EMBEDDER</code> যা বলে সেটাই ব্যবহার করে, তাই কোনো কোড না বদলেই ওটাও বদলে যায়।</p>
 <h2 id="expected-output">যে output আশা করবে<a class="anchor" aria-label="এই অংশের লিংক" href="#expected-output">#</a></h2>
 <p><strong>Real offline output</strong> লেখা block গুলো কোনো credential ছাড়া এই ফোল্ডারের কোড চালিয়ে পাওয়া output থেকে কপি করা। <strong>Sample, এখনো live চালানো হয়নি</strong> লেখা block গুলো শুধু format দেখায়, লেখা আর নম্বর বানানো: তোমার text, token, সময় আর খরচ আলাদা আসবে।</p>
 <h3 id="lab-01">ল্যাব 01<a class="anchor" aria-label="এই অংশের লিংক" href="#lab-01">#</a></h3>
@@ -507,20 +527,30 @@ cost               : $0.00517
 
 <h3 id="lab-08">ল্যাব 08<a class="anchor" aria-label="এই অংশের লিংক" href="#lab-08">#</a></h3>
 <p><code>python 08_retrieval_eval_and_judge.py</code> এর real offline output:</p>
-<div class="codehilite"><pre><span></span><code>questions with an answer : 30
-hit rate@2               : 93%  (at least one right doc in the top 2)
-recall@2                 : 92%  (share of all right docs found)
-MRR                      : 0.92  (1.00 means the right doc is always first)
-questions with no answer : 5/6 correctly returned nothing
+<div class="codehilite"><pre><span></span><code>DEV split (tune on this, read every miss)
+  questions with an answer : 20
+  hit rate@2               : 95%  (at least one right doc in the top 2)
+  recall@2                 : 95%  (share of all right docs found)
+  MRR                      : 0.93  (1.00 means the right doc is always first)
+  questions with no answer : 4/4 correctly returned nothing
+  misses (id, question, expected, got):
+     ('q10', 'My stuff got wet in the rain', ['delivery-policy'], [])
 
-misses (id, question, expected, got):
-   ('q10', 'My stuff got wet in the rain', ['delivery-policy'], [])
-   ('q27', 'A customer reports a login they did not make', ['escalation', 'account-security'], ['escalation'])
-   ('q30', 'It never showed up', ['delivery-policy'], [])
-   ('q36', 'Do you offer carbon neutral shipping?', 'expected nothing', ['delivery-policy'])
+TEST split (held out: report it, don't tune on it)
+  questions with an answer : 10
+  hit rate@2               : 90%  (at least one right doc in the top 2)
+  recall@2                 : 85%  (share of all right docs found)
+  MRR                      : 0.90  (1.00 means the right doc is always first)
+  questions with no answer : 1/2 correctly returned nothing
+  misses                   : 3 (not listed, so you can't tune on them. --show-test-misses lists them)
+
+The synonym table in lab 04 was written before this split existed, while looking at all 36
+questions, so this test number is not a clean held out number yet. From here on, add synonyms
+only for dev misses, and look at test once, when you report.
 </code></pre></div>
 
-<p>ওই চারটা miss ইচ্ছা করেই রেখে দেওয়া। q10 আর q30 এর সাথে policy র একটা শব্দও মেলে না, আর ঠিক এখানেই keyword search থেমে যায়। q36 উল্টো সমস্যা: একটা synonym ("shipping" থেকে "delivery") এমন একটা ডকুমেন্ট টেনে আনে যেটা প্রশ্নের উত্তরই দেয় না। Retrieval এর এই সমস্যাটা ল্যাব 11 আরো বড় একটা corpus এ তুলে নেয়।</p>
+<p>তালিকায় আছে শুধু dev এর miss টা। q10 এর সাথে policy র একটা শব্দও মেলে না, আর ঠিক এখানেই keyword search থেমে যায়। Test এর তিনটা miss ও ইচ্ছা করেই রেখে দেওয়া (দেখতে চাইলে একবার <code>--show-test-misses</code> চালাও): দুটো একই জাতের, আর একটায় একটা synonym ("shipping" থেকে "delivery") এমন একটা ডকুমেন্ট টেনে আনে যেটা প্রশ্নের উত্তরই দেয় না। Retrieval এর এই সমস্যাটা ল্যাব 11 আরো বড় একটা corpus এ তুলে নেয়।</p>
+<p>Judge prompt বলে উত্তরটা গ্রেড হবে "the documents the agent was given" এর সাথে মিলিয়ে। এখানে calibration এর জন্য ওকে ছয়টাই দেওয়া হয়, কারণ মানুষ grader রাও ওগুলোই পড়েছিল। ল্যাব 12 এ ওকে দেওয়া হয় শুধু ওই প্রশ্নের জন্য retrieval যা ফেরত দিয়েছে।</p>
 <p><code>python 08_retrieval_eval_and_judge.py judge</code> এর sample, এখনো live চালানো হয়নি:</p>
 <div class="codehilite"><pre><span></span><code>  DISAGREE j19: human=pass judge=fail
     judge said : The policy gives a prorated refund for unused full months but the answer does not show how it got to 7.
@@ -582,48 +612,49 @@ audit log : /path/to/labs/data/audit.log
 <div class="codehilite"><pre><span></span><code>corpus    : 180 chunks from 162 sections in 26 documents
 embedder  : hashing-384  (offline stand in, spelling not meaning)
 reranker  : local
-questions : 72 (24 keyword, 24 paraphrase, 24 typo)
+questions : 48 (16 keyword, 16 paraphrase, 16 typo)  [DEV split, tune on this]
 
 recall@1                all     keyword  paraphrase        typo
-  keyword               54%         92%         12%         58%
-  vector                65%        100%         17%         79%
-  hybrid                61%        100%         12%         71%
-  hybrid+rerank         64%         96%         17%         79%
+  keyword               54%         94%         12%         56%
+  vector                62%        100%         19%         69%
+  hybrid                58%        100%         12%         62%
+  hybrid+rerank         67%        100%         19%         81%
 
 recall@5                all     keyword  paraphrase        typo
-  keyword               71%        100%         33%         79%
-  vector                74%        100%         25%         96%
-  hybrid                74%        100%         25%         96%
-  hybrid+rerank         79%        100%         42%         96%
+  keyword               69%        100%         38%         69%
+  vector                71%        100%         19%         94%
+  hybrid                73%        100%         25%         94%
+  hybrid+rerank         79%        100%         44%         94%
 
 mrr                     all     keyword  paraphrase        typo
-  keyword              0.61        0.96        0.20        0.68
-  vector               0.70        1.00        0.22        0.86
-  hybrid               0.67        1.00        0.21        0.81
-  hybrid+rerank        0.69        0.98        0.25        0.85
+  keyword              0.61        0.97        0.22        0.64
+  vector               0.67        1.00        0.21        0.80
+  hybrid               0.66        1.00        0.23        0.74
+  hybrid+rerank        0.71        1.00        0.28        0.85
 
-before and after: keyword only finds the right section in the top 5 for 71% of questions,
-the full pipeline for 79%. MRR goes from 0.61 to 0.69.
+before and after: keyword only finds the right section in the top 5 for 69% of questions,
+the full pipeline for 79%. MRR goes from 0.61 to 0.71.
 
-still missed in the top 5 after every stage (15):
+still missed in the top 5 after every stage (10):
   h25 [paraphrase] 'I bought the yearly subscription and want out halfway through, do I get anything back?' wanted ['refunds#annual-plan-refunds'] got ['lost-shipments#shipment-found-after-being-declared-lost']
-  h30 [paraphrase] 'Nobody turned up to pick up our boxes today' wanted ['collection-windows#if-the-driver-did-not-come'] got ['packaging-rules#reusing-old-boxes']
   h31 [paraphrase] 'It says in transit for two days now and nothing has moved, is it gone?' wanted ['tracking-statuses#what-each-status-means', 'tracking-statuses#tracking-shows-no-updates'] got ['two-factor-authentication#trusted-devices']
   h32 [paraphrase] 'It never showed up but your site says it was handed over' wanted ['lost-shipments#delivered-but-not-received'] got ['escalation-and-complaints#when-to-hand-over-to-a-team-lead']
   h34 [paraphrase] 'The box came crushed, should I have taken it from the driver?' wanted ['damaged-items#signing-for-a-damaged-parcel'] got ['collection-windows#if-the-driver-did-not-come']
-  h36 [paraphrase] 'Is it ok to send things in a box I already got from another shop?' wanted ['packaging-rules#reusing-old-boxes'] got ['plans-and-upgrades#downgrading']
   h37 [paraphrase] 'Can I send a few bottles of wine to a client?' wanted ['prohibited-goods#restricted-goods-that-need-approval'] got ['refunds#how-long-a-refund-takes']
   h38 [paraphrase] 'The person abroad is being asked to pay money before they hand over the parcel' wanted ['international-shipping#duties-and-taxes'] got ['escalation-and-complaints#the-hand-over-note']
-  h39 [paraphrase] 'The customer was out both times you tried, where is the parcel now?' wanted ['addresses-and-redelivery#delivery-attempts'] got ['international-shipping#where-we-ship']
   h41 [paraphrase] "Someone signed for it and it wasn't me" wanted ['proof-of-delivery#disputing-a-signature'] got ['service-hours#depot-counter-opening-times']
-  h42 [paraphrase] "I typed my password wrong too many times and now I can't get in" wanted ['login-and-security#locked-accounts'] got ['login-and-security#password-rules']
   h44 [paraphrase] 'A colleague left the company, how do I stop them getting into the portal?' wanted ['users-and-roles#adding-and-removing-users'] got ['notifications#emails-not-arriving']
-  h45 [paraphrase] 'We want to go back to the free tier' wanted ['plans-and-upgrades#downgrading'] got ['lost-shipments#shipment-found-after-being-declared-lost']
   h47 [paraphrase] "The weekly spreadsheet didn't land in my inbox this Monday" wanted ['reports-and-export#why-a-report-is-missing'] got ['booking-a-collection#bulk-booking-by-spreadsheet']
   h67 [typo] 'how do I upgarde to premuim' wanted ['plans-and-upgrades#upgrading'] got ['plans-and-upgrades#what-premium-adds']
+
+held out TEST split (24 questions). Report it, don't tune on it:
+  keyword        recall@1  54%   recall@5  75%   MRR 0.62
+  vector         recall@1  71%   recall@5  79%   MRR 0.75
+  hybrid         recall@1  67%   recall@5  75%   MRR 0.71
+  hybrid+rerank  recall@1  58%   recall@5  79%   MRR 0.65
 </code></pre></div>
 
-<p>কীভাবে পড়বে। কাস্টমার ডকুমেন্টের শব্দই ব্যবহার করলে keyword search recall@5 এ এমনিতেই নিখুঁত, আর বানান ভুল করলে সেটা 79% এ নেমে যায়। Vector দিকটা typo গুলো ফিরিয়ে আনে (96%), আর offline stand in embedding এর দৌড় ওই পর্যন্তই: এটা বানান মেলায়। Paraphrase এ এটা keyword search এর চেয়ে ভালো কিছু না, fuse করা লিস্টটা recall@5 এ একা keyword এর চেয়েও খারাপ (33% এর জায়গায় 25%), আর reranker সেটাকে টেনে 42% এ তোলে। Fusion মাগনা না: recall@1 এ hybrid লিস্ট (61%) একা vector এর (65%) নিচে। এর সবটাই সৎ output, আর টেবিলটা থাকার কারণও এটাই: কী বদলাবে ঠিক করার আগে তুমি এটা প্রশ্নের ধরন ধরে ধরে পড়ো। একটা আসল embedding model এ paraphrase কলামটা নড়ার কথা। আমি সেটা মাপিনি, তাই একটা বসিয়ে নিজে দেখো (stretch exercise 3)।</p>
+<p>কীভাবে পড়বে। টেবিলটা 48টা dev প্রশ্নের, যেগুলোর উপর তুমি tune করো। কাস্টমার ডকুমেন্টের শব্দই ব্যবহার করলে keyword search recall@5 এ এমনিতেই নিখুঁত, আর বানান ভুল করলে সেটা 69% এ নেমে যায়। Vector দিকটা typo গুলো ফিরিয়ে আনে (94%), আর offline stand in embedding এর দৌড় ওই পর্যন্তই: এটা বানান মেলায়। Paraphrase এ এটা recall@5 এ keyword search এর চেয়েও খারাপ (38% এর জায়গায় 19%), fuse করা লিস্টটা থাকে দুটোর মাঝখানে (25%), আর reranker সেটাকে টেনে 44% এ তোলে। Fusion মাগনা না: recall@1 এ hybrid লিস্ট (58%) একা vector এর (62%) নিচে। তারপর নিচের held out লাইনগুলো পড়ো। 24টা test প্রশ্নে reranker সাধারণ hybrid এর তুলনায় recall@5 বাড়ায় কিন্তু recall@1 আর MRR কমায়। Held out split এর কাজই এটা: যে প্রশ্নগুলো তুমি চোখের সামনে রেখেছিলে সেগুলোতে যে ধাপ ভালো দেখায়, যেগুলো দেখোনি সেগুলোতে সেটা সবসময় টেকে না। এর সবটাই সৎ output, আর টেবিলটা থাকার কারণও এটাই: কিছু বদলানোর আগে এটা প্রশ্নের ধরন ধরে ধরে পড়ো। একটা আসল embedding model এ paraphrase কলামটা নড়ার কথা। আমি সেটা মাপিনি, তাই একটা বসিয়ে নিজে দেখো (উপরের "আসল একটা embedding model বসাও" দেখো)।</p>
 <p><code>python 11_hybrid_retrieval.py --query "my parcel got soaked in the rain"</code> এর real offline output:</p>
 <div class="codehilite"><pre><span></span><code>keyword:
   1. damaged-items#water-damage
@@ -664,7 +695,7 @@ words per chunk: min 38, median 61, max 133
   escalation-and-complaints#formal-complaints: 3 windows of [127, 127, 38] words
 </code></pre></div>
 
-<p><code>--rerank model</code> উপরের 20টাকে Claude দিয়ে rerank করে (label করা set এ 72টা ছোট call) আর খরচ প্রিন্ট করে। এখনো live চালানো হয়নি, তাই এর কোনো নম্বর আমার কাছে নেই।</p>
+<p><code>--rerank model</code> উপরের 20টাকে Claude দিয়ে rerank করে (প্রতি প্রশ্নে একটা ছোট call, dev table আর test এর সারাংশ মিলিয়ে 72টা) আর খরচ প্রিন্ট করে। এখনো live চালানো হয়নি, তাই এর কোনো নম্বর আমার কাছে নেই।</p>
 <h3 id="lab-12">ল্যাব 12<a class="anchor" aria-label="এই অংশের লিংক" href="#lab-12">#</a></h3>
 <p><code>python 12_end_to_end_eval.py --offline</code> এর real offline output। উত্তর, verdict আর agent এর চালগুলো scripted, তাই এটা শুধু রিপোর্টটা দেখায়, কোনো model নিয়ে কিছুই প্রমাণ করে না। e04 আর k02 ইচ্ছা করেই ভুল যাওয়ার মতো করে script করা:</p>
 <div class="codehilite"><pre><span></span><code>OFFLINE DEMO: model answers, judge verdicts and agent moves are scripted.
@@ -693,6 +724,12 @@ retrieval     : 12/12 = 100%   95% interval 76% to 100%
 fully cited   : 9/10 = 90%   95% interval 60% to 98%   (answers that should cite a document)
 grounded      : 11/12 = 92%   95% interval 65% to 99%
 correct       : 11/12 = 92%   95% interval 65% to 99%
+both          : 11/12 = 92%   95% interval 65% to 99%   (grounded AND correct: the only cell that counts as a pass)
+
+                 correct   wrong
+  grounded            11       0
+  not grounded         0       1
+  grounded but wrong: look at retrieval and the content. correct but not grounded: luck or memory, a fail
 
 ------------------------------------------------------------
 
@@ -715,7 +752,8 @@ tool use right: 7/8 = 88%   95% interval 53% to 98%   (it got there the expected
 </code></pre></div>
 
 <p>e04 পড়ো: উত্তরে একটা আসল citation আছে, আর একটা বানানো বাক্য। Citation check, groundedness judge আর correctness judge, তিনটাই এটা ধরে, যার যার আলাদা কারণে। k02 পড়ো: scripted model এমন একটা অর্ডারে refund করতে যায় যেটায় একবারই charge হয়েছে। কোড সেটা আটকে দেয়, ledger ঠিক থাকে ("outcome ok"), তবু task টা fail করে, কারণ agent এর চেষ্টাটাই করা উচিত হয়নি।</p>
-<p>Live চালালে (<code>python 12_end_to_end_eval.py</code>) একই রিপোর্টে একটা cost লাইন আর একটা bar লাইন যোগ হয়, আর grounded rate, correct rate বা task success rate 90% এর নিচে থাকলে exit code হয় 1। এখনো live চালানো হয়নি।</p>
+<p>Groundedness judge কে দেওয়া হয় শুধু ওই প্রশ্নের জন্য retrieval যে ডকুমেন্টগুলো ফেরত দিয়েছে সেগুলো। এজন্যই ও ধরতে পারে এমন উত্তর যেটা correct কিন্তু grounded না: model এর মুখস্থ থেকে ঠিক, বা এমন পাতা থেকে যেটা retrieval কখনো ফেরতই দেয়নি। <code>tests/test_end_to_end_eval.py</code> এ ঠিক এটার জন্য একটা case আছে, একটা fake judge দিয়ে যেটা সত্যিই নিজের prompt এর ডকুমেন্টগুলো পড়ে।</p>
+<p>Live চালালে (<code>python 12_end_to_end_eval.py</code>) একই রিপোর্টে একটা cost লাইন আর একটা bar লাইন যোগ হয়। Bar টা কাজ করে ল্যাব 05 এর মতো: 95% interval এর নিচের প্রান্তকে 90% এ পৌঁছাতে হবে, grounded আর correct দুটোই এমন উত্তরে, আর task success এ। 12টা প্রশ্নে 12 এ 12 হলেও নিচের প্রান্ত মোটামুটি 76%, আর 8 এ 8 task এ মোটামুটি 68%, তাই সাথে দেওয়া set গুলোর একটা live run NOT PROVEN print করে আর exit 1 করে। এত ছোট set এর জন্য সৎ ফলাফল এটাই। সবচেয়ে ছোট যে set এ সব ঠিক হলে নিচের প্রান্ত 90% পার হয়, সেটা 35টা case এর। এখনো live চালানো হয়নি।</p>
 <h3 id="lab-13">ল্যাব 13<a class="anchor" aria-label="এই অংশের লিংক" href="#lab-13">#</a></h3>
 <p><code>python 13_tracing.py --offline</code> এর real offline output (trace id আর সময়গুলো প্রতিবার বদলায়):</p>
 <div class="codehilite"><pre><span></span><code>OFFLINE: the model turns and their token counts are scripted. The spans and timings are real.
@@ -732,13 +770,43 @@ reply (70 characters) went to the customer, not into the trace.
 </code></pre></div>
 
 <p>Offline এ scripted model সাথে সাথেই উত্তর দেয়, তাই duration গুলো একদম ছোট। Live এ model call এর span গুলো কয়েক সেকেন্ড নেয়, আর <code>tool issue_refund</code> span টা ততক্ষণই চলে যতক্ষণ তুমি <code>y</code> টাইপ করতে নাও। <code>--console</code> যোগ করলে প্রতিটা span দেখবে সেই JSON হিসেবে, যেটা একটা exporter পাঠাত। ওর ভেতরে টিকেটের লেখা, কাস্টমারের নাম বা অর্ডার নম্বর খুঁজে দেখো: নেই, আর <code>tests/test_tracing.py</code> সেটা ওভাবেই রাখে।</p>
+<h3 id="lab-14">ল্যাব 14<a class="anchor" aria-label="এই অংশের লিংক" href="#lab-14">#</a></h3>
+<p><code>python 14_service.py --offline</code> এর real offline output। Model এর reply গুলো scripted (ওগুলোর ভেতরের ড্রাফটের লেখাও)। App, ওর route, validation আর ল্যাব 11 এর retrieval আসল:</p>
+<div class="codehilite"><pre><span></span><code>OFFLINE: the model replies are scripted. The app, its routes, validation and lab 11's retrieval are real.
+
+POST /v1/drafts (a finished draft) -&gt; 200
+  {'ticket_id': 'T-1001', 'draft': 'Hi, sorry about the damaged parcel. Please send us a photo within 48 hours.', 'model': 'claude-opus-5-5', 'stop_reason': 'end_turn', 'cost_usd': 0.00128}
+
+POST /v1/drafts (a draft cut off at max_tokens) -&gt; 502
+  {'detail': 'No complete draft (stop_reason=max_tokens), route to a human'}
+
+POST /v1/drafts (empty ticket text) -&gt; 422, rejected before any model call
+
+POST /v1/drafts/stream -&gt; raw server sent events:
+  event: delta
+  data: {"text": "Hi Rina, "}
+
+  event: delta
+  data: {"text": "sorry about the dented box."}
+
+  event: done
+  data: {"stop_reason": "end_turn", "usable": true, "output_tokens": 40}
+
+POST /v1/search {'query': 'my parcel got soaked', 'k': 3} -&gt; 200, embedder hashing-384 (in memory)
+  damaged-items#signing-for-a-damaged-parcel
+  damaged-items#damage-found-by-the-depot
+  wrong-items-and-returns#wrong-parcel-delivered
+</code></pre></div>
+
+<p>দ্বিতীয় call টাই মনে রাখার মতো: API একটা 200 দিয়ে কাটা পড়া একটা ড্রাফট ফেরত দিয়েছে, আর সার্ভিস সেটাকে 502 বানিয়ে দিয়েছে, যাতে কেউ কাস্টমারকে আধখানা বাক্য না পাঠায়। Stream এ client লেখাটা রাখে শুধু তখনই, যখন <code>done</code> event বলে <code>"usable": true</code>। Live এ <code>python 14_service.py</code> port 8000 এ চলে। এখনো live চালানো হয়নি।</p>
 <h3 id="tests">টেস্ট<a class="anchor" aria-label="এই অংশের লিংক" href="#tests">#</a></h3>
 <p>Real offline output:</p>
 <div class="codehilite"><pre><span></span><code>$ python -m pytest tests -q
-........................................................................ [ 35%]
-........................................................................ [ 70%]
-...........................................................              [100%]
-203 passed in 5.22s
+........................................................................ [ 30%]
+........................................................................ [ 60%]
+........................................................................ [ 90%]
+......................                                                   [100%]
+240 passed in 6.55s
 </code></pre></div>
 
 <h2 id="stretch-exercises">Stretch exercise<a class="anchor" aria-label="এই অংশের লিংক" href="#stretch-exercises">#</a></h2>
@@ -773,7 +841,7 @@ reply (70 characters) went to the customer, not into the trace.
 <details>
 <summary>3. ল্যাব 11 এ একটা আসল embedding model</summary>
 
-তোমার কাস্টমারের যে embedding model ব্যবহারের অনুমতি আছে সেটা বেছে নাও আর তার এখনকার API docs পড়ো। `11_hybrid_retrieval.py` এর `provider_embed_batch(texts, kind)` ভরো ওটায় একটা call দিয়ে (provider এর query বা document input type থাকলে `kind` কে সেটার সাথে মেলাও), তারপর চালাও `EMBEDDER=provider python 11_hybrid_retrieval.py`। Vector গুলো `data/embedding_cache.json` এ cache হয়, তাই দ্বিতীয় run এ কোনো খরচ নেই। টেবিলটা এই README র offline টেবিলের সাথে মিলিয়ে দেখো। যে নম্বরে চোখ রাখবে সেটা হলো paraphrase প্রশ্নগুলোতে recall@5: offline stand in ওখানে 25% পায়, কারণ এটা বানান মেলায়, অর্থ না। তারপর দেখে নাও keyword আর typo কলাম খারাপ হয়ে যায়নি, আর যে প্রশ্নগুলো এখনো miss হচ্ছে সেগুলো পড়ো। আসল model এও যদি paraphrase কলাম না নড়ে, model কে দোষ দেওয়ার আগে নিজের chunking টা দেখো। একটা টেস্ট (`test_what_each_stage_buys_on_the_labelled_set`) assert করে যে stand in দিয়ে paraphrase recall কমই থাকে। আসল model বসালে ওটা fail করবে, আর সেটাই সংকেত যে টেস্ট আর docstring আপডেট করার সময় হয়েছে।
+তোমার কাস্টমারের যে embedding model ব্যবহারের অনুমতি আছে সেটা বেছে নাও আর তার এখনকার API docs পড়ো। `11_hybrid_retrieval.py` এর `provider_embed_batch(texts, kind)` ভরো ওটায় একটা call দিয়ে (provider এর query বা document input type থাকলে `kind` কে সেটার সাথে মেলাও), তারপর চালাও `EMBEDDER=provider python 11_hybrid_retrieval.py` (অথবা function টা নিজের ফাইলে রেখে `EMBEDDER=my_module:my_function` ব্যবহার করো)। Vector গুলো `data/embedding_cache.json` এ cache হয়, তাই দ্বিতীয় run এ কোনো খরচ নেই। টেবিলটা এই README র offline টেবিলের সাথে মিলিয়ে দেখো। যে নম্বরে চোখ রাখবে সেটা হলো dev এর paraphrase প্রশ্নগুলোতে recall@5: offline stand in দিয়ে vector ধাপ ওখানে 19% পায়, কারণ এটা বানান মেলায়, অর্থ না। শেষে একবার test split দেখো। তারপর দেখে নাও keyword আর typo কলাম খারাপ হয়ে যায়নি, আর যে প্রশ্নগুলো এখনো miss হচ্ছে সেগুলো পড়ো। আসল model এও যদি paraphrase কলাম না নড়ে, model কে দোষ দেওয়ার আগে নিজের chunking টা দেখো। একটা টেস্ট (`test_what_each_stage_buys_on_the_labelled_set`) assert করে যে stand in দিয়ে paraphrase recall কমই থাকে। আসল model বসালে ওটা fail করবে, আর সেটাই সংকেত যে টেস্ট আর docstring আপডেট করার সময় হয়েছে।
 
 </details>
 
@@ -834,6 +902,7 @@ reply (70 characters) went to the customer, not into the trace.
 <li><a href="#use-the-mcp-server-from-claude-code">Claude Code থেকে MCP server ব্যবহার করো</a></li>
 <li><a href="#cost">খরচ</a></li>
 <li><a href="#what-is-tested-and-what-is-not">কী টেস্ট করা আছে আর কী নেই</a></li>
+<li><a href="#swap-in-a-real-embedding-model">আসল একটা embedding model বসাও</a></li>
 <li><a href="#expected-output">যে output আশা করবে</a><ul>
 <li><a href="#lab-01">ল্যাব 01</a></li>
 <li><a href="#lab-02">ল্যাব 02</a></li>
@@ -848,6 +917,7 @@ reply (70 characters) went to the customer, not into the trace.
 <li><a href="#lab-11">ল্যাব 11</a></li>
 <li><a href="#lab-12">ল্যাব 12</a></li>
 <li><a href="#lab-13">ল্যাব 13</a></li>
+<li><a href="#lab-14">ল্যাব 14</a></li>
 <li><a href="#tests">টেস্ট</a></li>
 </ul>
 </li>
@@ -863,7 +933,7 @@ reply (70 characters) went to the customer, not into the trace.
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>

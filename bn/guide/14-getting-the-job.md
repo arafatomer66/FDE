@@ -66,7 +66,7 @@ Level শুরু হয় new graduate রোল থেকে, তারপ�
 
 ## বেতন নিয়ে খোঁজখবর
 
-আমি এখানে বেতনের সংখ্যা ছাপছি না। এক মাসেই সেগুলো পুরনো হয়ে যাবে, আর তোমার দেশের জন্য ভুলও হবে। তার বদলে এটা করো:
+এই মডিউলে আমি বেতনের সংখ্যা ছাপি না, কারণ সেগুলো খুব তাড়াতাড়ি পুরনো হয়ে যায় আর দেশভেদে আলাদা। যে অল্প কয়টা প্রকাশিত সংখ্যার উৎস আমি খুঁজে পেয়েছি, প্রতিটা তার উৎস আর কবে যাচাই করেছি সেই তারিখসহ, সব এক জায়গায় রাখা আছে: মডিউল 25 এর [প্রকাশিত anchor গুলো](25-remote-and-freelance-routes.md#published-anchors-checked-20-december-2026), পাশেই একটা job, contract বা লোকাল pilot এর জন্য নিজের সংখ্যা বের করার উপায়। ওগুলোকে anchor হিসেবে ধরো, offer না। আর যে রোলগুলো আসলেই দেখছ সেগুলোর জন্য এটা করো:
 
 1. US এর অনেক posting এ post এর মধ্যেই একটা pay range লেখা থাকে, কারণ US এর কয়েকটা state এ এটা বাধ্যতামূলক। এমন দশটা একটা sheet এ জমা করো
 2. কোম্পানি আর level ধরে [levels.fyi](https://www.levels.fyi/) এর মতো crowd sourced pay সাইট দেখো, আর ওটাকে একটা মোটামুটি range হিসেবে ধরো
@@ -83,7 +83,7 @@ Level শুরু হয় new graduate রোল থেকে, তারপ�
 চেহারাটা এরকম। নিচের সংখ্যাগুলো উদাহরণের জন্য বানানো, তোমারগুলো আসল হতে হবে।
 
 ```markdown
-# Support reply copilot (pilot for Harbor Freight Co., a fictional example)
+# Support reply copilot (pilot for Tidewell Freight Co., a fictional example)
 
 Drafts first replies to "where is my order" and damaged item tickets from order
 data and the support policies. An agent approves every reply before it is sent.
@@ -236,7 +236,7 @@ Cert করো জিনিস বানানোর পরে, বানান�
 ## কখন বুঝবে শেষ
 
 - [ ] তুমি তিনটা চালু posting কে নিজের প্রমাণের সাথে মিলিয়েছ আর নিজের ফাঁকগুলো জানো
-- [ ] পোর্টফোলিওতে eval আর সংখ্যাসহ অন্তত তিনটা প্রজেক্ট আছে, আর একটার আসল ইউজার আছে
+- [ ] পোর্টফোলিওতে eval আর সংখ্যাসহ অন্তত দুটো প্রজেক্ট আছে (capstone আর একটা build প্রজেক্ট, যেমন [core plan](../ROADMAP.md#the-core-plan-18-weeks) এ আছে), আর একটার আসল ইউজার আছে
 - [ ] CV আর LinkedIn ফলাফলকে ঘিরে নতুন করে লেখা, এমন কোনো সংখ্যা নেই যা তুমি বোঝাতে পারবে না
 - [ ] ছয়টা গল্প লেখা আর মুখে বলে practice করা হয়েছে
 - [ ] তুমি অন্তত দুটো mock LLM system design ইন্টারভিউ দিয়েছ

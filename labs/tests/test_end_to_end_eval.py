@@ -267,18 +267,90 @@ def test_offline_main_prints_both_reports_and_is_clearly_labelled(capsys):
     assert (lab12.client, lab03.client, lab04.client, lab08.client) == real  # the real clients are back
 
 
-def test_live_exit_code_follows_the_bars(monkeypatch, capsys):
-    perfect = [{"id": "a", "retrieved": ["d"], "retrieval_ok": True, "cited": True, "grounded": True, "correct": True, "reasons": [], "cost": 0.01}]
-    assert lab12.print_rag(perfect) is True
-    assert lab12.print_rag([dict(perfect[0], correct=False, reasons=["correct: wrong number"])]) is False
-    agent_ok = [{"id": "k", "outcome_ok": True, "tools_ok": True, "success": True, "problems": [], "steps": 2, "tool_calls": 1, "cost": 0.01}]
-    assert lab12.print_agent(agent_ok) is True
-    assert lab12.print_agent([dict(agent_ok[0], success=False, tools_ok=False, problems=["x"])]) is False
+def test_live_exit_code_follows_the_low_end_of_the_interval(monkeypatch, capsys):
+    row = {"id": "a", "retrieved": ["d"], "retrieval_ok": True, "cited": True, "grounded": True, "correct": True, "reasons": [], "cost": 0.01}
+    # 35 of 35 is the smallest all right set whose interval starts above 90%. 34 of 34 is not enough.
+    assert lab12.print_rag([row] * 35) is True
+    assert lab12.print_rag([row] * 34) is False
+    assert lab12.print_rag([row] * 12) is False  # the shipped question set can never pass live: NOT PROVEN
+    assert lab12.print_rag([row] * 34 + [dict(row, correct=False, reasons=["correct: wrong number"])]) is False
+    task_row = {"id": "k", "outcome_ok": True, "tools_ok": True, "success": True, "problems": [], "steps": 2, "tool_calls": 1, "cost": 0.01}
+    assert lab12.print_agent([task_row] * 35) is True
+    assert lab12.print_agent([task_row] * 8) is False
     out = capsys.readouterr().out
-    assert "->  PASS" in out and "->  FAIL" in out and "cost          : $0.0100" in out
+    assert "->  PASS" in out and "->  NOT PROVEN" in out and "->  FAIL" not in out
+    assert "cost          : $0.3500" in out
 
-    monkeypatch.setattr(lab12, "run_rag", lambda cases, scripted=None: perfect)
-    monkeypatch.setattr(lab12, "run_agent", lambda tasks, scripted=None: [dict(agent_ok[0], success=False, tools_ok=False)])
+    # A rate under the bar is a FAIL, not just NOT PROVEN.
+    lab12.print_agent([dict(task_row, success=False, tools_ok=False, problems=["x"])] * 35)
+    assert "->  FAIL" in capsys.readouterr().out
+
+    monkeypatch.setattr(lab12, "run_rag", lambda cases, scripted=None: [row] * 35)
+    monkeypatch.setattr(lab12, "run_agent", lambda tasks, scripted=None: [task_row] * 8)
     assert lab12.main(["rag"]) == 0
     assert lab12.main(["agent"]) == 1
     assert lab12.main([]) == 1
+
+
+class EvidenceJudge:
+    """A fake model that really reads its prompt. The grounded judge passes an answer only
+    when every sentence of it is in the documents it was handed. The correctness judge
+    always says pass: in this story the answer IS right, the question is whether the
+    evidence the model had backs it."""
+
+    def __init__(self, answer_text):
+        self.answer_text = answer_text
+        self.judge_prompts = []
+        self.messages = type("M", (), {})()
+        self.messages.create = self._create
+        self.messages.parse = self._parse
+
+    def _create(self, **kwargs):
+        return response("end_turn", text_block(self.answer_text))  # no citation: it came from memory
+
+    def _parse(self, **kwargs):
+        content = kwargs["messages"][0]["content"]
+        if kwargs["system"] != lab08.JUDGE_SYSTEM:
+            return verdict_response("pass", "same outcome as the reference")
+        self.judge_prompts.append(content)
+        documents = content.split("<documents>")[1].split("</documents>")[0]
+        answer = content.split("<answer>")[1].split("</answer>")[0]
+        sentences = [s.strip() for s in answer.split(".") if s.strip()]
+        backed = all(s in documents for s in sentences)
+        return verdict_response("pass" if backed else "fail", "backed" if backed else "not in the documents given")
+
+
+def test_correct_but_not_grounded_is_caught_because_the_judge_only_sees_what_was_retrieved(monkeypatch):
+    # Retrieval misses: for a refund timing question it returns only the escalation rules.
+    escalation = [d for d in lab04.load_docs() if d[0] == "escalation"]
+    monkeypatch.setattr(lab04, "retrieve", lambda question, docs=None: escalation)
+    # The model answers anyway, correctly, from memory, citing nothing it was given.
+    true_but_unseen = "Refunds go back to the original payment method within 5 to 10 business days."
+    assert true_but_unseen in dict(lab04.load_docs())["refund-policy"]  # it IS policy, just not retrieved
+    case = {"id": "x", "question": "How long does a refund take to reach my card?", "reference": true_but_unseen, "expected_docs": ["refund-policy"]}
+
+    fake = EvidenceJudge(true_but_unseen)
+    with lab12.use_client(fake):
+        row = lab12.eval_rag_case(case)
+
+    # The judge was handed the escalation rules and nothing else.
+    prompt = fake.judge_prompts[0]
+    assert 'title="escalation"' in prompt and "refund-policy" not in prompt and true_but_unseen not in prompt.split("<answer>")[0]
+    # So the answer is right and still fails: the correct but not grounded cell.
+    assert row["correct"] is True and row["grounded"] is False
+    assert row["cited"] is False and row["retrieval_ok"] is False
+    assert any(r.startswith("grounded: not in the documents given") for r in row["reasons"])
+
+    # The same answer, judged against every policy (what this lab used to do), would pass.
+    every_policy = lab04.load_docs()
+    with lab12.use_client(EvidenceJudge(true_but_unseen)):
+        verdict, _ = lab08.judge_verdict(case["question"], true_but_unseen, every_policy)
+    assert verdict.verdict == "pass"
+
+
+def test_the_report_puts_that_answer_in_the_correct_but_not_grounded_cell(capsys):
+    row = {"id": "x", "retrieved": ["escalation"], "retrieval_ok": False, "cited": False, "grounded": False, "correct": True, "reasons": [], "cost": 0.0}
+    lab12.print_rag([row], live=False)
+    out = capsys.readouterr().out
+    assert "correct but not grounded: ['x']" in out
+    assert "both          : 0/1" in out

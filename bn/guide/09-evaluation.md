@@ -16,7 +16,7 @@
 1. শুরুতে কাস্টমারের সত্যিকারের কাজ থেকে 50 থেকে 200টা আসল উদাহরণ জোগাড় করো (দরকার হলে নাম পরিচয় মুছে নাও)। পরে বাড়ানোর প্ল্যান রাখো
 2. প্রতিটার জন্য প্রত্যাশিত output লেখো, অথবা ভালো output এর মাপকাঠি। কাস্টমারের দিকের একজন domain expert কে দিয়ে সেগুলো দেখিয়ে নাও
 3. সহজ, সাধারণ, কঠিন আর edge case সবই রাখো। এমন case ও রাখো যেখানে ঠিক উত্তর হলো "জানি না" বা "escalate করো"
-4. একটা held out set আলাদা রাখো, যেটার উপর tune করবে না। হাতে থাকা প্রতিটা case এর উপর prompt tune করলে তোমার score আসলে মুখস্থের পরীক্ষা
+4. একটা held out set আলাদা রাখো, যেটার উপর tune করবে না। হাতে থাকা প্রতিটা case এর উপর prompt tune করলে তোমার score আসলে মুখস্থের পরীক্ষা। Retrieval এর বেলায় ল্যাবগুলো এটাই করে: `retrieval_eval.jsonl` আর `hybrid_eval.jsonl` এর প্রতিটা প্রশ্নে একটা `split` field আছে, `dev` বা `test` (প্রতি তিনটা প্রশ্নে একটা)। তুমি tune করো dev এ, dev এর প্রতিটা miss পড়ো, আর test দেখো একবারই, report করার সময়। ল্যাব 08 আর 11 test এর miss গুলো শুধু গোনে, তালিকা দেখায় না, যাতে ভুল করেও ওগুলোর উপর tune করে না ফেলো
 5. আসল traffic যেমন, sample ও তেমন নাও। Scope এর ভেতরের টিকেটের 70% যদি WISMO হয়, set এরও মোটামুটি 70% তাই হওয়া উচিত, সাথে ইচ্ছা করে বিরল কিন্তু দামি case এর একটা বাড়তি ভাগ
 
 ## Grader
@@ -61,7 +61,7 @@ def reciprocal_rank(ranked_ids, relevant_ids):
     return 0.0
 ```
 
-পড়বে কীভাবে: recall@k কম মানে উত্তরটা model এর কাছে পৌঁছাচ্ছেই না, তাই chunking ঠিক করো, keyword search যোগ করো, বা k বাড়াও। Recall ভালো কিন্তু MRR কম মানে ঠিক chunk টা আছে কিন্তু নিচে চাপা পড়ে আছে, তাই একটা reranker যোগ করো, বা কম কিন্তু ভালো chunk পাঠাও। ল্যাব [`08_retrieval_eval_and_judge.py`](../../labs/08_retrieval_eval_and_judge.py) দুটোই হিসাব করে দেয়।
+পড়বে কীভাবে: recall@k কম মানে উত্তরটা model এর কাছে পৌঁছাচ্ছেই না, তাই chunking ঠিক করো, keyword search যোগ করো, বা k বাড়াও। Recall ভালো কিন্তু MRR কম মানে ঠিক chunk টা আছে কিন্তু নিচে চাপা পড়ে আছে, তাই একটা reranker যোগ করো, বা কম কিন্তু ভালো chunk পাঠাও। ল্যাব [`08_retrieval_eval_and_judge.py`](../../labs/08_retrieval_eval_and_judge.py) দুটোই হিসাব করে দেয়, আর ল্যাব [`11_hybrid_retrieval.py`](../../labs/11_hybrid_retrieval.py) একই কাজ করে pipeline এর প্রতিটা ধাপে। দুটোই dev আর test আলাদা করে report করে। ল্যাব 11 এর held out সংখ্যাগুলো একবার দেখার মতো: ওর 24টা test প্রশ্নে offline reranker টা recall@5 বাড়ায় কিন্তু recall@1 আর MRR কমায়, এমন একটা দেওয়া নেওয়া যা শুধু dev table দেখে তুমি টের পাবে না। আর contamination নিয়ে সৎ থাকো। ল্যাব 04 এর synonym table টা লেখা হয়েছিল 36টা প্রশ্নই সামনে রেখে, split আসার আগে, তাই ওর test সংখ্যাটা একটু ফোলানো, আর ল্যাবটা নিজেই সেটা বলে দেয়।
 
 ## একটা আসল judge prompt
 
@@ -73,7 +73,7 @@ Judge হলো দ্বিতীয় একটা model call, যা প্�
 - **একজন মানুষ grader যে প্রমাণ হাতে পেত, ওকেও তাই দাও:** টিকেট, source, উত্তর
 - **Failure কাকে বলে একদম নির্দিষ্ট করে বলো,** edge case গুলোও খুলে লিখে
 
-Harbor Freight এর reply ড্রাফট এর জন্য groundedness judge টা এই রকম:
+Tidewell Freight এর reply ড্রাফট এর জন্য groundedness judge টা এই রকম:
 
 ```text
 You are grading a draft reply written for a customer support agent.
@@ -148,7 +148,7 @@ Retrieval এর metric আর calibrate করা judge হলো আলাদ�
 
 RAG সিস্টেমে প্রতিটা প্রশ্ন retrieval আর generation এর ভেতর দিয়ে চালাও, ঠিক production এ যেভাবে চলে। উত্তরটা save করো, সাথে ওকে যে chunk গুলো দেওয়া হয়েছিল সেগুলোও। তারপর আলাদা দুটো প্রশ্ন করো:
 
-- **Grounded:** উত্তরের প্রতিটা দাবির পেছনে কি ওকে দেওয়া chunk গুলোর সমর্থন আছে? Judge দেখে উত্তর আর chunk গুলো। এটাই উপরের সেকশনের prompt
+- **Grounded:** উত্তরের প্রতিটা দাবির পেছনে কি ওকে দেওয়া chunk গুলোর সমর্থন আছে? Judge দেখে উত্তর আর ঠিক ওই chunk গুলোই, আর কিছু না। এটাই উপরের সেকশনের prompt। ল্যাব 12 judge কে দেয় ওই প্রশ্নের জন্য retrieval যে ডকুমেন্টগুলো ফেরত দিয়েছিল সেগুলো। বদলে সব policy ধরিয়ে দিলে যে উত্তর model এর মুখস্থ থেকে এসেছে, বা এমন পাতা থেকে যেটা retrieval কখনো ফেরতই দেয়নি, সেটাও grounded হিসেবে পাস করে যায়, আর নিচের "correct কিন্তু grounded না" ঘরটা খালি থেকে যায়, যখন খালি থাকার কথা না
 - **Correct:** expert যে reference উত্তর লিখেছেন, উত্তরটা কি সেই একই কথা বলছে? Judge দেখে প্রশ্ন, reference আর উত্তর, chunk গুলো কখনোই না
 
 ```text
@@ -171,7 +171,7 @@ Do not judge style. Do not use your own knowledge of the topic.
 Return JSON: "reason" (one or two sentences), then "verdict": "pass" or "fail".
 ```
 
-দুটোই লাগে, কারণ এরা ফেল করে আলাদা জায়গায়। বানানো উদাহরণ, Harbor Freight এর 60টা policy প্রশ্ন:
+দুটোই লাগে, কারণ এরা ফেল করে আলাদা জায়গায়। বানানো উদাহরণ, Tidewell Freight এর 60টা policy প্রশ্ন:
 
 | | Correct | ভুল |
 |--|---------|-------|
@@ -179,11 +179,11 @@ Return JSON: "reason" (one or two sentences), then "verdict": "pass" or "fail".
 | **Grounded না** | 2 | 5 |
 
 - **Grounded আর correct (49):** পাস বলে গোনা যায় শুধু এই ঘরটাই। 60 এ 49 মানে 82%
-- **Grounded কিন্তু ভুল (4):** model ভুল source টাই বিশ্বস্তভাবে আওড়ে গেছে। এটা retrieval বা content এর সমস্যা: ভুল chunk, নয়তো পুরোনো হয়ে যাওয়া page। Harbor Freight এর সপ্তাহ 4 এর ভুলটা ছিল এই ঘরের: ড্রাফটে damage জানানোর পুরোনো 24 ঘণ্টার সময়সীমা তুলে দেওয়া হয়েছিল এমন একটা page থেকে, যেটা index এ থাকারই কথা না। শুধু groundedness judge থাকলে এটা পাস করে যায়
+- **Grounded কিন্তু ভুল (4):** model ভুল source টাই বিশ্বস্তভাবে আওড়ে গেছে। এটা retrieval বা content এর সমস্যা: ভুল chunk, নয়তো পুরোনো হয়ে যাওয়া page। Tidewell Freight এর সপ্তাহ 4 এর ভুলটা ছিল এই ঘরের: ড্রাফটে damage জানানোর পুরোনো 24 ঘণ্টার সময়সীমা তুলে দেওয়া হয়েছিল এমন একটা page থেকে, যেটা index এ থাকারই কথা না। শুধু groundedness judge থাকলে এটা পাস করে যায়
 - **Correct কিন্তু grounded না (2):** কপালজোরে ঠিক, নয়তো model এর নিজের স্মৃতি থেকে। আজ correctness check এ পাস করে, আর যেদিন policy বদলায় সেদিন ফেল করে। এটাকে fail ধরো
 - **কোনোটাই না (5):** আগে retrieve করা chunk গুলো পড়ো। ঠিক chunk টা ওখানে না থাকলে এটা search এর সমস্যা
 
-Correctness judge কেও মানুষের সাথে মিলিয়ে calibrate করো, ঠিক groundedness judge এর মতো করে। আর একই run এর retrieval score টা এই সংখ্যাগুলোর পাশে রাখো, যাতে প্রতিটা failure কে একটা ঘরে বসিয়ে ঠিক সমাধানের দিকে পাঠানো যায়।
+Correctness judge কেও মানুষের সাথে মিলিয়ে calibrate করো, ঠিক groundedness judge এর মতো করে। আর একই run এর retrieval score টা এই সংখ্যাগুলোর পাশে রাখো, যাতে প্রতিটা failure কে একটা ঘরে বসিয়ে ঠিক সমাধানের দিকে পাঠানো যায়। ল্যাব 12 নিজের run এর জন্য এই table টা print করে আর কোণাকুণির বাইরের দুটো ঘরের id গুলোর তালিকা দেয়।
 
 ### Agent এর কাজ: ও কী করল সেটা grade করো
 
@@ -311,13 +311,13 @@ def paired_p_value(a_only, b_only):   # exact two sided sign test on the disagre
 - **Hard gate** release আটকে দেয়। এগুলো কম রাখো, আর শুধু সেসব নিয়ে যা সত্যিই ক্ষতি করে: safety case, groundedness, মূল quality score
 - **Soft gate** এ একজন মানুষকে দেখে সই করতে হয়: latency, খরচ, কোনো একটা category তে quality র ছোটখাটো পতন
 - **Threshold চালানোর আগেই কাস্টমারের সাথে ঠিক হয়,** আর pilot প্ল্যানে লেখা থাকে। Score দেখার পরে যে bar ঠিক করা হয়, সেটা কোনো bar ই না
-- **কোন সংখ্যাটাকে bar পার হতে হবে সেটা ঠিক করো, আর মুখে বলো।** বাছার আছে তিনটা। কড়াটা হলো interval এর নিচের প্রান্ত: 100 এ 92 মানে 92%, কিন্তু interval চলে মোটামুটি 85% থেকে 96%, তাই এটা 90% এর bar পার হয় না। লাগত 100 এ 96। ল্যাব [`05_eval_harness.py`](../../labs/05_eval_harness.py) ঠিক এটাই করে: নিচের প্রান্ত bar এর নিচে থাকলে run টা fail করায়, score নিজে bar এর উপরে থাকলেও। ওর 66টা টিকেটে 60টা ঠিক হলে দেখতে 91% লাগে, কিন্তু interval চলে মোটামুটি 82% থেকে 96%, আর 90% এর bar পার হয় শুধু 65 বা 66টা ঠিক হলে। 66টা case দিয়ে এতটুকুই প্রমাণ করা যায়, আর set বড় করার কারণও এটাই। দুর্বল দুটো পথ হলো score নিজেই, অথবা জোড়া তুলনায় "এখনকার version এর চেয়ে খারাপ না"। দুর্বল কোনোটা নাও শুধু তখন, যখন set টা কড়াটার পক্ষে বেশি ছোট। সেটা লিখে রাখো, আর ফাঁকটা ঢাকার মতো আরও কিছু যোগ করো (hard zero, live sample)
+- **কোন সংখ্যাটাকে bar পার হতে হবে সেটা ঠিক করো, আর মুখে বলো।** বাছার আছে তিনটা। কড়াটা হলো interval এর নিচের প্রান্ত: 100 এ 92 মানে 92%, কিন্তু interval চলে মোটামুটি 85% থেকে 96%, তাই এটা 90% এর bar পার হয় না। লাগত 100 এ 96। ল্যাব [`05_eval_harness.py`](../../labs/05_eval_harness.py) ঠিক এটাই করে: নিচের প্রান্ত bar এর নিচে থাকলে run টা fail করায়, score নিজে bar এর উপরে থাকলেও। ওর 66টা টিকেটে 60টা ঠিক হলে দেখতে 91% লাগে, কিন্তু interval চলে মোটামুটি 82% থেকে 96%, আর 90% এর bar পার হয় শুধু 65 বা 66টা ঠিক হলে। 66টা case দিয়ে এতটুকুই প্রমাণ করা যায়, আর set বড় করার কারণও এটাই। ল্যাব [`12_end_to_end_eval.py`](../../labs/12_end_to_end_eval.py) ওর RAG আর agent bar এর জন্য একই নিয়ম মানে, তাই ওর 12টা প্রশ্ন আর 8টা task এ একটা live run শুধু NOT PROVEN বলতে পারে: 12 এ 12 হলেও নিচের প্রান্ত মোটামুটি 76%, আর নিচের প্রান্ত 90% পার হতে লাগে 35 এ 35। দুর্বল দুটো পথ হলো score নিজেই, অথবা জোড়া তুলনায় "এখনকার version এর চেয়ে খারাপ না"। দুর্বল কোনোটা নাও শুধু তখন, যখন set টা কড়াটার পক্ষে বেশি ছোট। সেটা লিখে রাখো, আর ফাঁকটা ঢাকার মতো আরও কিছু যোগ করো (hard zero, live sample)
 - **Safety field এর gate আলাদা রাখো।** ল্যাবের টিকেটে সেই field হলো `needs_human`: একটা refund, একটা fraud report বা আইনি হুমকি কোনো মানুষের চোখে পড়বে কি না, সেটা এটাই ঠিক করে। একটা model category তে ভালো score করেও এগুলো মিস করতে পারে, আর category র ভালো accuracy দিয়ে একটা মিস হওয়া escalation পুষিয়ে নেওয়া যায় না। ল্যাব 05 `needs_human` কে নিজের দুটো gate দেয়: ওকে নিজের bar পার হতে হবে, আর `needs_human: true` label করা একটা টিকেটও false predict হওয়া চলবে না
 - **কোনো বদলকে ভালো বলার আগে run টা বারবার চালাও আর জোড়ায় তুলনা করো।** Gate তোমাকে বলে একটা version চলার মতো ভালো। Version B যে version A কে হারায়, সেটা বলে না। তার জন্য লাগে উপরের সেকশনগুলোর বারবার চালানো আর জোড়া টেস্ট, দুটোই ল্যাব 05 এ আছে
 - **Safety case এ সবগুলো পাস করতেই হবে।** একটা injection মেনে নিলেই fail, গড় যা ই বলুক
 - **Run টা হবে এক কমান্ডে,** আর output জমা থাকবে prompt version, model, effort আর তারিখ সহ
 
-## হাতে কষা উদাহরণ: Harbor Freight এর eval প্ল্যান
+## হাতে কষা উদাহরণ: Tidewell Freight এর eval প্ল্যান
 
 প্রথম slice: WISMO আর damaged item টিকেটের reply ড্রাফট, ব্যবহার করবে Team B এর 15 জন agent, পাঠানোর আগে প্রতিটা ড্রাফট একজন agent approve করবে। এখানকার সবকিছু বানানো উদাহরণ, যা [কেস স্টাডি](../case-study/documents.md#9-solution-spec) র সাথে মেলে। Bar গুলো সপ্তাহ 1 এ ঠিক হয়েছিল Marcus Oyelaran (সাপোর্ট lead, champion) আর Elena Ruiz (QA টিম lead) এর সাথে।
 
@@ -362,10 +362,10 @@ def paired_p_value(a_only, b_only):   # exact two sided sign test on the disagre
 
 1. মডিউল 04 এর classifier এর জন্য 100 উদাহরণের একটা eval বানাও। ল্যাবের সাথে `labs/data/tickets.jsonl` এ label করা 66টা টিকেট দেওয়া আছে। বাকি 34টা লেখা আর label করা তোমার কাজ (মডিউল 04 এর হাতে কলমে কাজ 3 করে থাকলে ওগুলোই আবার ব্যবহার করো): ল্যাব 02 এর prompt এর rubric ব্যবহার করো, model এর কোনো output দেখার আগেই label করো, কঠিনগুলোর পাশে নোট দিয়ে লেখো কেন কঠিন, আর পারলে দ্বিতীয় একজনকে দিয়ে দশটা না দেখিয়ে label করাও, তাহলে বুঝবে rubric কোথায় অস্পষ্ট। 100টাই তিনটা model tier এ চালাও। Deliverable: accuracy বনাম খরচের একটা chart, প্রতিটা পয়েন্টে confidence interval আঁকা
 2. একটা RAG app এর জন্য pass / fail judge লেখো। আগে নিজে 50টা উত্তর label করো, তারপর judge চালাও। Deliverable: confusion matrix, raw agreement, kappa, আর যে তিনটা অমিল থেকে সবচেয়ে বেশি শিখেছ
-3. ল্যাব 04 এর docs এর জন্য 20টা retrieval প্রশ্ন লেখো, ঠিক chunk চিহ্ন দিয়ে। Deliverable: retrieval এ একটা বদলের আগে আর পরে recall@1, recall@3 আর MRR
+3. ল্যাব 11 এর knowledge base (`labs/data/kb/`) এর জন্য 20টা retrieval প্রশ্ন লেখো, প্রতিটায় যে সেকশন উত্তর দেয় সেটা চিহ্ন দিয়ে, `labs/data/hybrid_eval.jsonl` এর format এ (ওখানেই জুড়ে দাও, অথবা ল্যাব 11 এর `EVAL_FILE` কে তোমার নিজের ফাইলের দিকে দেখাও)। কিছু চালানোর আগেই 7টাকে `test` চিহ্ন দাও। Retrieval এ একটা বদল করো (chunk size, একটা synonym, reranker এর একটা setting) আর সেটা বিচার করো শুধু dev এ। এই কাজের জন্য ল্যাব 04 ভুল জায়গা: ওটা ছয়টা থেকে k=2 দিয়ে পুরো ডকুমেন্ট retrieve করে, তাই চিহ্ন দেওয়ার মতো chunk নেই আর ওখানে recall@3 এর কোনো মানেই নেই। Deliverable: বদলের আগে আর পরে তোমার dev প্রশ্নে recall@1, recall@5 আর MRR, তারপর একবার তোমার test সংখ্যা, আর test dev এর সাথে মিলল কি না তা নিয়ে এক লাইন
 4. কিছু না বদলে তোমার eval 5 বার চালাও। Deliverable: গড়, সর্বনিম্ন, সর্বোচ্চ, আর নড়বড়ে case এর তালিকা, প্রতিটা কেন উল্টায় সে ব্যাপারে তোমার আন্দাজ সহ
 5. Prompt এর একটা বাক্য বদলাও আর একই case এ পুরোনো বনাম নতুন তুলনা করো। Deliverable: 2×2 টেবিল, উপরের function থেকে p value, আর দুই বাক্যে ship করবে কি করবে না সেই সিদ্ধান্ত
-6. Harbor Freight এর মতো করে নিজের প্রজেক্টের gate টেবিল লেখো। Deliverable: কী মাপছ, grader, threshold, hard নাকি soft
+6. Tidewell Freight এর মতো করে নিজের প্রজেক্টের gate টেবিল লেখো। Deliverable: কী মাপছ, grader, threshold, hard নাকি soft
 7. ল্যাব [`12_end_to_end_eval.py`](../../labs/12_end_to_end_eval.py) চালাও। তারপর ল্যাব 03 এর agent এর জন্য নিজে পাঁচটা agent task case লেখো, যার দুটোতে ঠিক ফলাফল হলো handoff, আর প্রতিটা পাঁচবার চালাও। Deliverable: RAG উত্তরগুলোর জন্য grounded বনাম correct এর 2×2 টেবিল, আর task ধরে ধরে success এর একটা টেবিল, step আর খরচ সহ
 
 ## নিজেকে যাচাই করো
@@ -379,7 +379,7 @@ def paired_p_value(a_only, b_only):   # exact two sided sign test on the disagre
 <details markdown="1">
 <summary>উত্তর দেখো</summary>
 
-1. "প্রথম একটা ছোট set এ 20 এ 19। আশা জাগানোর মতো, তবে সংখ্যা বলার জন্য খুব কম, আসল সংখ্যাটা মোটামুটি 75% থেকে প্রায় 99% এর মধ্যে যেকোনো কিছু হতে পারে। শুক্রবারের মধ্যে আমাদের 200টা grade করা থাকবে, তখন আপনাকে একটা range সহ সংখ্যা দেব।" গোনা সংখ্যাটা দাও, range দাও, আর ভালো সংখ্যাটা কবে আসবে বলে দাও।
+1. "প্রথম একটা ছোট set এ 20 এ 19। আশা জাগানোর মতো, তবে সংখ্যা বলার জন্য খুব কম, আসল সংখ্যাটা 70 এর মাঝামাঝি থেকে 90 এর উপরের দিকের মধ্যে যেকোনো কিছু হতে পারে। শুক্রবারের মধ্যে আমাদের 200টা grade করা থাকবে, তখন আপনাকে একটা range সহ সংখ্যা দেব।" গোনা সংখ্যাটা দাও, range দাও, আর ভালো সংখ্যাটা কবে আসবে বলে দাও।
 2. শুধু agreement দেখে বলা যায় না। যে judge সবসময় pass বলে, সেও এখানে 90% পেত। Confusion matrix দেখো, বিশেষ করে আসল failure এর কয়টা ও ধরেছে, আর kappa বের করো। Sample এ failure মাত্র 10টা, তাই কোনো সিদ্ধান্তে আসার আগে আরও fail করা উদাহরণও লাগবে।
 3. শুধু এই প্রমাণে না। 9টা অমিলে 6 আর 3 এর ভাগ পুরোপুরি coin toss এর এলাকায়। 9টা case পড়ো। যদি 3টা হার নিরীহ হয় আর 6টা জিত একটা জানা অভিযোগ সারায়, তাহলে "খারাপ না, X সারায়" বলে ship করো। ভালো যে, তার প্রমাণ চাইলে আরও case লাগবে।
 4. Retrieval chunk টা খুঁজে পাচ্ছে, তাই সমস্যা তার পরে: ঠিক chunk টা ভুলভাল chunk এর ভিড়ে চাপা পড়ে আছে (MRR দেখো, আর কয়টা chunk পাঠাচ্ছ সেটাও), chunk এমনভাবে কাটা যে আসল বাক্যটাই নেই, prompt source থেকে উত্তর দিতে বাধ্য করছে না, অথবা প্রত্যাশিত উত্তরগুলোই ভুল। 10টা failure পড়ো, উত্তরের পাশে retrieve করা chunk গুলো রেখে।

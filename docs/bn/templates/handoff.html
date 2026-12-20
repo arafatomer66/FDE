@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -364,20 +365,26 @@
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td>ভুল output কাস্টমার এর কাছে পৌঁছে গেছে, অথবা ডেটা ফাঁস হয়েছে, অথবা সবার জন্য বন্ধ</td>
+<td>1 Critical</td>
+<td>ভুল output কাস্টমারের কাছে বা কোনো system of record এ পৌঁছে গেছে, অথবা ডেটা ফাঁস হয়েছে, অথবা সবার জন্য বন্ধ</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td>2</td>
-<td>অনেক ইউজার এর জন্য খারাপ চলছে, workaround আছে</td>
+<td>2 High</td>
+<td>অনেক ইউজারের জন্য খারাপ চলছে, অথবা মান স্পষ্টতই স্বাভাবিকের নিচে। Workaround আছে</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td>3</td>
-<td>একজন ইউজার, ছোটখাটো, অথবা একটা প্রশ্ন</td>
+<td>3 Normal</td>
+<td>একজন ইউজার ভুগছে, ছোটখাটো ত্রুটি</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4 Request</td>
+<td>প্রশ্ন, আইডিয়া, change request</td>
 <td></td>
 <td></td>
 </tr>
@@ -500,7 +507,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pilot প্ল্যান: [কাস্টমার] / [Use case] · FDE ফিল্ড গাইড</title>
-<meta name="description" content="এটা লেখো প্রথম সপ্তাহের শেষে, আর বানানো শুরুর আগেই সই করিয়ে নাও। তিন চার পাতার মধ্যে রাখো। কোনো অংশ ফাঁকা থাকলে সেটা বাদ দেওয়ার জিনিস না, sponsor কে…">
+<meta name="description" content="ড্রাফট করো সপ্তাহ 0 এর শেষে, use case বাছা হয়ে গেলে, আর বানানো শুরুর আগেই সপ্তাহ 1 এর সোমবার সই করিয়ে নাও (Tidewell Freight এরটা ড্রাফট হয়েছিল সপ্তাহ 0…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
 <meta property="og:title" content="Pilot প্ল্যান: [কাস্টমার] / [Use case]">
-<meta property="og:description" content="এটা লেখো প্রথম সপ্তাহের শেষে, আর বানানো শুরুর আগেই সই করিয়ে নাও। তিন চার পাতার মধ্যে রাখো। কোনো অংশ ফাঁকা থাকলে সেটা বাদ দেওয়ার জিনিস না, sponsor কে…">
+<meta property="og:description" content="ড্রাফট করো সপ্তাহ 0 এর শেষে, use case বাছা হয়ে গেলে, আর বানানো শুরুর আগেই সপ্তাহ 1 এর সোমবার সই করিয়ে নাও (Tidewell Freight এরটা ড্রাফট হয়েছিল সপ্তাহ 0…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/templates/pilot-plan.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -101,7 +102,7 @@
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রেফারেন্স</div>
       <h1 id="pilot-plan-customer-use-case">Pilot প্ল্যান: [কাস্টমার] / [Use case]<a class="anchor" aria-label="এই অংশের লিংক" href="#pilot-plan-customer-use-case">#</a></h1>
-<p>এটা লেখো প্রথম সপ্তাহের শেষে, আর বানানো শুরুর আগেই সই করিয়ে নাও। তিন চার পাতার মধ্যে রাখো। কোনো অংশ ফাঁকা থাকলে সেটা বাদ দেওয়ার জিনিস না, sponsor কে জিজ্ঞেস করার প্রশ্ন। পূরণ করা উদাহরণ: <a href="../../bn/case-study/documents.html#8-pilot-plan">কেস স্টাডি ডকুমেন্ট</a>।</p>
+<p>ড্রাফট করো সপ্তাহ 0 এর শেষে, use case বাছা হয়ে গেলে, আর বানানো শুরুর আগেই সপ্তাহ 1 এর সোমবার সই করিয়ে নাও (Tidewell Freight এরটা ড্রাফট হয়েছিল সপ্তাহ 0 এর শুক্রবার, সই হয়েছিল সপ্তাহ 1 এর সোমবার)। তিন চার পাতার মধ্যে রাখো। কোনো অংশ ফাঁকা থাকলে সেটা বাদ দেওয়ার জিনিস না, sponsor কে জিজ্ঞেস করার প্রশ্ন। পূরণ করা উদাহরণ: <a href="../../bn/case-study/documents.html#8-pilot-plan">কেস স্টাডি ডকুমেন্ট</a>।</p>
 <p><strong>ভার্সন:</strong> 0.1  <strong>তারিখ:</strong>  <strong>Owner (FDE):</strong>  <strong>অবস্থা:</strong> খসড়া / sponsor এর কাছে / সই হয়েছে</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -232,9 +233,11 @@
 <ul>
 <li>Target পূরণ হয়েছে আর guardrail ঠিক আছে → scale</li>
 <li>ন্যূনতম আর target এর মাঝামাঝি → adjust করে সময় বাড়ানো</li>
-<li>ন্যূনতমের নিচে অথবা কোনো একটা guardrail ভেঙেছে → stop করে রিভিউ</li>
+<li>Primary metric ন্যূনতমের নিচে অথবা কোনো একটা guardrail ভেঙেছে → stop করে রিভিউ</li>
+<li>Adoption তার ন্যূনতমের নিচে → adjust করে সময় বাড়ানো, বাকি সব পূরণ হলেও</li>
 </ul>
 <p><strong>মাপার সময়:</strong> চূড়ান্ত সংখ্যার জন্য কোন সপ্তাহগুলো ধরা হবে (সাধারণত শেষ দুই সপ্তাহ)।</p>
+<p><strong>Data cut-off:</strong> কখন নম্বরগুলো টানা হবে, আর readout এর তারিখ। যে মাপ থিতু হতে কয়েক দিন নেয়, যেমন 7 দিনের reopen rate, তার জন্য window এর পরে জায়গা রাখো, নয়তো আগেই বলে দাও যে ওটা সাময়িক হিসেবে রিপোর্ট হবে।</p>
 <p><strong>ফলাফল যেভাবে রিপোর্ট হবে:</strong> pilot এর দলের বদল, একই সপ্তাহগুলোতে তুলনার দলের বদল, আর দুটোর মধ্যে তফাত।</p>
 <p><strong>Guardrail এর noise:</strong> যে guardrail নমুনার ওপর দাঁড়িয়ে, তার প্রতিটার জন্য: প্রতি window তে নমুনার সংখ্যা, একটা আইটেমের ছড়ানো, আর baseline ও ন্যূনতমের মাঝের margin। Margin যদি ফারাকটার noise এর মোটামুটি দ্বিগুণের কম হয় (2 × ছড়ানো × √(2 ÷ নমুনার সংখ্যা)), তাহলে লিখে রাখো কোনটা করবে: margin বাড়াবে, আরো বড় নমুনা স্কোর করবে, নাকি guardrail ভেঙেছে ধরার আগে বড় নমুনায় আবার যাচাই করবে। যে guardrail নিশ্চিত হওয়া ঘটনা গোনে (যেমন "একটাও ভুল উত্তর পাঠানো হয়নি"), তার জন্য এসবের কিছুই লাগে না।</p>
 <p><strong>কে সিদ্ধান্ত নেবেন, আর কবে:</strong> নাম, মিটিং এর তারিখ।</p>
@@ -593,7 +596,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>

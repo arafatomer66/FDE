@@ -2,7 +2,7 @@
 
 One page between you, working for yourself, and a client, for a small paid pilot. It says what you'll do, how you'll both know it worked, what it costs, what happens to their data, who owns the result, and how either of you can stop. Sign it before any work starts, together with the [data permission](data-permission.md). The detail lives in the [pilot plan](pilot-plan.md); this page is the promise around it.
 
-**This is a starting point, not legal advice.** I'm an engineer, not a lawyer. Contract, tax and data protection rules differ between countries, and a clause that's normal in one place can be unenforceable in another. Have a lawyer in your country read it once before you use it, and again if a client sends back changes you don't understand.
+> **This is a starting point, not legal advice.** I'm an engineer, not a lawyer. Contract, tax and data protection rules differ between countries, and a clause that's normal in one place can be unenforceable in another. The starting clauses below for payment, withholding tax, late interest, liability, governing law and disputes are there so you have something concrete to take to a lawyer, not something to sign as is. Have a lawyer in your country read it once before you use it, and again if a client sends back changes you don't understand.
 
 **Agreement date:**  **Agreement number:**
 
@@ -35,7 +35,7 @@ Agreed before any building. Copied from the pilot plan.
 | Primary | | | | |
 | Guardrail (what must not get worse) | | | | |
 
-- **Decision at the end:** target met and guardrail holds → the client may continue to a wider rollout (priced separately). Between minimum and target → we talk about a short extension. Below minimum or guardrail broken → the pilot stops
+- **Decision at the end:** target met and guardrail holds → the client may continue to a wider rollout (priced separately). Between minimum and target → we talk about a short extension. Below minimum or guardrail broken → stop and review: the pilot stops running as designed while you both look at why, and then decide whether to fix, extend or end it
 - The fee in section 4 is for doing the work properly and reporting the result honestly. It is not conditional on hitting the target, unless you both write that in here: ___
 
 ## 4. Price and payment
@@ -46,9 +46,12 @@ Agreed before any building. Copied from the pilot plan.
 | Running costs (model usage, hosting) | Estimate: ___ a month | | Paid by the client directly to the provider, or passed on at cost with receipts |
 | Support after the end date | ___ weeks included. After that: ___ a month, or none | | |
 
+- **Deposit before start.** The first instalment is paid before paid work starts. Work starts on the day it arrives, and the end date moves by the same number of days if it's late
 - **Invoices** are sent with the [invoice template](invoice.md) and are payable within ___ days
 - **Payment route:** (bank transfer / other), and who pays the transfer fees
 - **Taxes:** each side handles its own. The fee is stated (including / excluding) ___
+- **Tax deducted at source.** Starting clause: "If the client is required by law to deduct tax from a payment, it deducts only the amount the law requires, pays it to the tax authority on time, and gives the engineer the official receipt or certificate within ___ days. The amount deducted counts as paid." Ask a tax adviser whether this applies to you and at what rate, and say in the agreement whether the fee is gross (before deduction) or net
+- **Late payment.** Starting clause: "Amounts unpaid more than ___ days after they are due carry interest at ___% a month until paid, to the extent the law allows." Many small clients never pay this, but writing it down makes late payment a choice with a cost. Ask your lawyer what rate is allowed where you are
 - **If a payment is more than ___ days late,** the engineer may pause work until it's paid
 
 ## 5. What the client provides
@@ -73,7 +76,7 @@ If these are late, the dates move by the same number of days. The fee doesn't ch
 | Thing | Owner |
 |-------|-------|
 | The client's data, documents and systems | Client, always |
-| What's built for this pilot (code, prompts, configuration, test cases made from the client's data) | Client, once the fee is paid in full. Until then the client may use it for the pilot only |
+| What's built for this pilot (code, prompts, configuration, test cases made from the client's data) | Client, once everything due under this agreement has been paid. If the agreement ends early, that means the amounts due under section 9, not the full fee. Until then the client may use it for the pilot only |
 | Tools, libraries and templates the engineer had before or builds for general use | Engineer. The client gets a permanent right to use whatever is inside the delivered work |
 | Third party software and model services | Their own licences and terms. Listed here: ___ |
 | What the engineer learned (general skills and methods, no client data) | Engineer may reuse |
@@ -92,7 +95,11 @@ Anything outside section 2 is written down first: what, how long, how much. Work
 
 - The engineer will work with care and tell the client the truth about results. No specific business result is guaranteed
 - A person at the client reviews what the tool produces before it reaches a customer, unless section 2 says otherwise. The client is responsible for what it sends to its own customers
-- Limits on liability, which country's law applies and how disputes are settled: ___ (ask your lawyer what to put here. Don't leave it blank and don't copy it from someone else's contract)
+- **Limit of liability.** Starting clause: "Each side's total liability under this agreement is limited to the fees paid and payable under it. Neither side is liable for indirect losses or lost profits. These limits don't apply to a breach of confidentiality or of the data permission, or to fraud or deliberate wrongdoing, or to anything the law doesn't allow to be limited." ___
+- **Governing law.** Starting clause: "This agreement is governed by the laws of ___." Pick the country where you both are if you can. With a client abroad, expect them to ask for their own, and ask a lawyer before agreeing ___
+- **Disputes.** Starting clause: "If we disagree, the two people who signed meet (or call) within 14 days to settle it. If that fails, either side may refer it to mediation by ___, or to the courts of ___." ___
+
+> These three are starting points to take to a lawyer, not legal advice. Whether a liability limit holds, and which courts or arbitration rules make sense, depends on your country and the client's. Don't leave them blank, and don't copy someone else's contract without understanding it.
 
 ## 11. Signatures
 
@@ -141,12 +148,15 @@ The fee is not conditional on hitting the target.
 
 | Item | Amount | Currency | When it's due |
 |------|--------|----------|---------------|
-| Pilot fee, fixed | 60,000 | BDT | 50% on signing, 50% on delivery of the results summary |
+| Pilot fee, fixed | 60,000 | BDT | 50% (30,000) on signing, before paid work starts. 50% (30,000) on delivery of the results summary |
 | Running costs (model usage, hosting) | Estimate: 2,500 a month | BDT | Paid by Padma Parcel on its own account with the model provider and its own server |
 | Support after the end date | 4 weeks included. After that: to be agreed, or none | | |
 
+- Paid work starts when the first 30,000 BDT arrives. It arrived on 3 March, the day of signing
 - Invoices payable within 7 days. Bank transfer. Each side pays its own bank's fees
 - The fee is stated before any tax that applies. Each side handles its own taxes
+- Tax deducted at source: if Padma Parcel must deduct tax from a payment by law, it deducts only what the law requires, pays it to the tax authority, and gives Tania the official receipt within 15 days. The deducted amount counts as paid. (Tania checked with her tax adviser whether this applies, and at what rate. The example doesn't state a rate.)
+- Late payment: amounts unpaid 14 days after they're due carry interest at 1% a month until paid, to the extent the law allows
 - If a payment is more than 14 days late, work pauses until it's paid
 
 **What the client provides.**
@@ -160,10 +170,15 @@ The fee is not conditional on hitting the target.
 
 **Data and confidentiality.** As the data permission dated 24 February. Confidentiality for 2 years. Tania may describe the work publicly, naming Padma Parcel, with numbers checked by Kamal first.
 
-**Who owns what.** As the table in section 7. Third party services: the model provider's API (Padma Parcel's own account, under that provider's terms) and the open source libraries listed in the handoff document.
+**Who owns what.** As the table in section 7: Padma Parcel owns the work once everything due has been paid, which after an early end means the amounts in "Ending early" below. Third party services: the model provider's API (Padma Parcel's own account, under that provider's terms) and the open source libraries listed in the handoff document.
 
 **Ending early.** 7 days' written notice from either side. Padma Parcel pays the first instalment plus a daily rate of 3,000 BDT for days worked after it, up to the fee. Data returned or deleted within 7 days, confirmed by email.
 
-**What this agreement doesn't promise.** As section 10. Staff review every draft before it's sent. Liability and governing law: the wording Tania's lawyer gave her, not reproduced here.
+**What this agreement doesn't promise.** As section 10. Staff review every draft before it's sent.
+
+- **Limit of liability:** each side's total liability is limited to the fee, 60,000 BDT. Neither side is liable for indirect losses or lost profits. The limit doesn't apply to a breach of confidentiality or of the data permission, or to fraud or deliberate wrongdoing, or to anything the law doesn't allow to be limited
+- **Governing law:** the laws of Bangladesh
+- **Disputes:** Tania and Kamal meet within 14 days to settle it. If that fails, either may go to the courts in Dhaka
+- Tania took this wording to a lawyer before using it, and changed what the lawyer told her to. It's a fictional example of a filled in form, not tested wording
 
 **Signatures.** Tania Ahmed, 3 March. Kamal Hossain, 3 March (reply by email: "Agreed").

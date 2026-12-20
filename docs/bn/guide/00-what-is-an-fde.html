@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -161,13 +162,13 @@
 </tbody>
 </table></div>
 <p>জিনিসটা সত্যিই কাজ করছে কিনা, production এ, আসল ইউজারের জন্য, সংখ্যা সহ, এর জবাবদিহি একজনেরই। সে হলো FDE।</p>
-<h2 id="the-three-hats">তিনটা টুপি<a class="anchor" aria-label="এই অংশের লিংক" href="#the-three-hats">#</a></h2>
+<h2 id="the-three-hats">তিনটা ভূমিকা<a class="anchor" aria-label="এই অংশের লিংক" href="#the-three-hats">#</a></h2>
 <ol>
 <li><strong>ইঞ্জিনিয়ার।</strong> অচেনা codebase এ, সময়ের চাপে, আসল কোড লেখো। Integration, ডেটার পাইপলাইন, agent এর logic, eval, deployment।</li>
 <li><strong>Product এর লোক।</strong> কোনটা আগে বানাবে আর কোনটাকে না বলবে, সেটা তুমি ঠিক করো। সেই সরু slice টা খুঁজে বের করো যেটা দ্রুত value প্রমাণ করে।</li>
 <li><strong>ভরসার পরামর্শদাতা।</strong> সীমাবদ্ধতা সৎভাবে বোঝাও, প্রত্যাশা সামলাও, আর তুমি চলে যাওয়ার পর কাস্টমারের টিম যেন নিজেরাই চালাতে পারে সেই ব্যবস্থা করো।</li>
 </ol>
-<p>বেশিরভাগ ইঞ্জিনিয়ার প্রথম টুপিতে ভালো। কিন্তু এই চাকরিতে হার জিত ঠিক হয় মূলত দুই আর তিন নম্বর টুপিতে।</p>
+<p>বেশিরভাগ ইঞ্জিনিয়ার প্রথম ভূমিকায় ভালো। কিন্তু এই চাকরিতে হার জিত ঠিক হয় মূলত দুই আর তিন নম্বর ভূমিকায়।</p>
 <h2 id="where-fdes-come-from">FDE রা কোথা থেকে আসে<a class="anchor" aria-label="এই অংশের লিংক" href="#where-fdes-come-from">#</a></h2>
 <p>সাধারণত এই ধরনের background থেকে:</p>
 <ul>
@@ -197,9 +198,9 @@
 <p>ওই জায়গায় পৌঁছানোর পুরো lifecycle আছে <a href="../../bn/guide/17-completing-a-project.html">মডিউল 17</a> এ। আর যখন সব উল্টাপাল্টা হয়ে যায় তখন কী করবে, সেটা <a href="../../bn/guide/22-when-it-goes-wrong.html">মডিউল 22</a> এ।</p>
 <h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
 <ol>
-<li>টেক এর বাইরের এক বন্ধুকে FDE রোল টা বোঝাতে যে দুই বাক্য বলতে, সেটা লেখো। জোরে পড়ো। ওতে "solutions" শব্দটা থাকলে আবার লেখো।</li>
+<li>টেক এর বাইরের এক বন্ধুকে FDE রোলটা যে দুই বাক্যে বোঝাবে, সেটা লেখো। জোরে পড়ো। ওতে "solutions" শব্দটা থাকলে আবার লেখো।</li>
 <li>শেষ যে প্রজেক্ট ship করেছ সেটা নাও। লেখো: কোন একটা সংখ্যা নড়ানোর কথা ছিল, কে ব্যবহার করত, আর তোমার পরে কে এর owner ছিল। যেটা ফাঁকা থাকবে সেটাই ঘাটতি, আর এই গাইড সেটা পূরণ করতে সাহায্য করবে।</li>
-<li>তিন টুপির প্রতিটায় নিজেকে 1 থেকে 5 এ নম্বর দাও, প্রতিটা নম্বরের পক্ষে একটা করে প্রমাণ সহ। ফলটা তোমার নোটের একদম উপরে রাখো, আর ওখান থেকে প্রথম তিনটা মডিউল বেছে নাও।</li>
+<li>তিন ভূমিকার প্রতিটায় নিজেকে 1 থেকে 5 এ নম্বর দাও, প্রতিটা নম্বরের পক্ষে একটা করে প্রমাণ সহ। ফলটা তোমার নোটের একদম উপরে রাখো, আর ওখান থেকে প্রথম তিনটা মডিউল বেছে নাও।</li>
 </ol>
 <h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" aria-label="এই অংশের লিংক" href="#check-yourself">#</a></h2>
 <ol>
@@ -224,8 +225,8 @@
 </ul>
 <h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" aria-label="এই অংশের লিংক" href="#youre-done-when">#</a></h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/00-what-is-an-fde.html#0638b372" ><span>এক বন্ধুকে দুই বাক্যে FDE রোল টা বোঝাতে পারো</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/00-what-is-an-fde.html#99d68357" ><span>তিন টুপির কোনটায় তুমি সবচেয়ে দুর্বল বলতে পারো, আর সেটা নিয়ে যে মডিউল সেটা পড়ে ফেলেছ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/00-what-is-an-fde.html#0de7bbfd" ><span>এক বন্ধুকে দুই বাক্যে FDE রোল টা বোঝাতে পারো</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/00-what-is-an-fde.html#8d5010de" ><span>তিন ভূমিকার কোনটায় তুমি সবচেয়ে দুর্বল বলতে পারো, আর সেটা নিয়ে যে মডিউল সেটা পড়ে ফেলেছ</li>
 </ul>
       <nav class="prev-next"><a class="pn prev" href="../../bn/prerequisites.html"><small>আগের</small><span>একদম শূন্য থেকে শুরু</span></a><a class="pn next" href="../../bn/guide/01-mindset.html"><small>পরের</small><span>01 · মাইন্ডসেট</span></a></nav>
       <footer class="doc-foot">
@@ -241,7 +242,7 @@
 <li><a href="#the-short-version">ছোট করে বললে</a></li>
 <li><a href="#what-a-week-looks-like">একটা সপ্তাহ কেমন যায়</a></li>
 <li><a href="#how-its-different-from-nearby-roles">কাছাকাছি রোল গুলোর সাথে তফাত</a></li>
-<li><a href="#the-three-hats">তিনটা টুপি</a></li>
+<li><a href="#the-three-hats">তিনটা ভূমিকা</a></li>
 <li><a href="#where-fdes-come-from">FDE রা কোথা থেকে আসে</a></li>
 <li><a href="#what-makes-it-hard">কঠিন কেন</a></li>
 <li><a href="#what-youre-judged-on">তোমাকে কী দিয়ে বিচার করা হবে</a></li>
@@ -257,7 +258,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>

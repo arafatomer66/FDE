@@ -16,7 +16,7 @@ Evals are how you know it works, how you prove it to the customer, and how you c
 1. Collect 50 to 200 real examples from the customer's actual work to start (anonymise if needed). Plan to grow it
 2. For each, write the expected output or the criteria for a good one. Get a domain expert from the customer to check them
 3. Include easy, typical, hard and edge cases. Include cases where the right answer is "I don't know" or "escalate"
-4. Keep a held out set you don't tune on. If you tune prompts against every case you have, your score is a memory test
+4. Keep a held out set you don't tune on. If you tune prompts against every case you have, your score is a memory test. The labs do this for retrieval: every question in `retrieval_eval.jsonl` and `hybrid_eval.jsonl` has a `split` field, `dev` or `test` (every third question). You tune on dev, read every dev miss, and look at test once when you report. Labs 08 and 11 only count the test misses, they don't list them, so you can't tune on them by accident
 5. Sample the way real traffic looks. If 70% of the in scope tickets are WISMO, about 70% of the set should be, plus a deliberate extra slice of rare, expensive cases
 
 ## Graders
@@ -61,7 +61,7 @@ def reciprocal_rank(ranked_ids, relevant_ids):
     return 0.0
 ```
 
-How to read them: low recall@k means the answer never reaches the model, so fix chunking, add keyword search, or raise k. Good recall with low MRR means the right chunk is there but buried, so add a reranker or pass fewer, better chunks. Lab [`08_retrieval_eval_and_judge.py`](../labs/08_retrieval_eval_and_judge.py) computes both.
+How to read them: low recall@k means the answer never reaches the model, so fix chunking, add keyword search, or raise k. Good recall with low MRR means the right chunk is there but buried, so add a reranker or pass fewer, better chunks. Lab [`08_retrieval_eval_and_judge.py`](../labs/08_retrieval_eval_and_judge.py) computes both, and lab [`11_hybrid_retrieval.py`](../labs/11_hybrid_retrieval.py) does the same per pipeline stage. Both report dev and test separately. Lab 11's held out numbers are worth a look: on its 24 test questions the offline reranker lifts recall@5 but lowers recall@1 and MRR, a trade the dev table alone doesn't show you. And be honest about contamination. Lab 04's synonym table was written while looking at all 36 questions, before the split existed, so its test number is a little flattered, and the lab says so.
 
 ## A real judge prompt
 
@@ -73,7 +73,7 @@ A judge is a second model call that grades the first. Rules I follow:
 - **Give it the same evidence a human grader would have:** the ticket, the sources, the reply
 - **Define the failure precisely,** with the edge cases spelled out
 
-Here's the groundedness judge for the Harbor Freight reply drafts:
+Here's the groundedness judge for the Tidewell Freight reply drafts:
 
 ```text
 You are grading a draft reply written for a customer support agent.
@@ -148,7 +148,7 @@ Retrieval metrics and a calibrated judge are parts. The customer experiences the
 
 For a RAG system, run each question through retrieval and generation exactly as production does, save the answer with the chunks it was given, then ask two separate questions:
 
-- **Grounded:** is every claim in the answer supported by the chunks it was given? The judge sees the answer and the chunks. This is the prompt in the section above
+- **Grounded:** is every claim in the answer supported by the chunks it was given? The judge sees the answer and exactly those chunks, nothing else. This is the prompt in the section above. Lab 12 passes the judge the documents retrieval returned for that question. Hand it every policy instead and an answer that came from the model's memory, or from a page retrieval never returned, passes as grounded, and the "correct but not grounded" cell below stays empty when it shouldn't
 - **Correct:** does the answer say the same thing as the reference answer the expert wrote? The judge sees the question, the reference and the answer, and never the chunks
 
 ```text
@@ -171,7 +171,7 @@ Do not judge style. Do not use your own knowledge of the topic.
 Return JSON: "reason" (one or two sentences), then "verdict": "pass" or "fail".
 ```
 
-You need both because they fail in different places. Made up example, 60 Harbor Freight policy questions:
+You need both because they fail in different places. Made up example, 60 Tidewell Freight policy questions:
 
 | | Correct | Wrong |
 |--|---------|-------|
@@ -179,11 +179,11 @@ You need both because they fail in different places. Made up example, 60 Harbor 
 | **Not grounded** | 2 | 5 |
 
 - **Grounded and correct (49):** the only cell that counts as a pass. 49 of 60 is 82%
-- **Grounded but wrong (4):** the model faithfully repeated the wrong source. That's a retrieval or content problem: the wrong chunk, or an out of date page. Harbor Freight's week 4 error was this cell: the draft quoted the old 24 hour damage window from a page that should not have been in the index. A groundedness judge alone passes it
+- **Grounded but wrong (4):** the model faithfully repeated the wrong source. That's a retrieval or content problem: the wrong chunk, or an out of date page. Tidewell Freight's week 4 error was this cell: the draft quoted the old 24 hour damage window from a page that should not have been in the index. A groundedness judge alone passes it
 - **Correct but not grounded (2):** right by luck or from the model's memory. It passes a correctness check today and fails the day the policy changes. Count it as a fail
 - **Neither (5):** read the retrieved chunks first. If the right one wasn't there, it's a search problem
 
-Calibrate the correctness judge against people the same way as the groundedness judge. And keep the retrieval score from the same run next to these numbers, so each failure can be put in a cell and sent to the right fix.
+Calibrate the correctness judge against people the same way as the groundedness judge. And keep the retrieval score from the same run next to these numbers, so each failure can be put in a cell and sent to the right fix. Lab 12 prints this table for its own run and lists the ids in the two off diagonal cells.
 
 ### Agent tasks: grade what it did
 
@@ -311,13 +311,13 @@ How to set it up:
 - **Hard gates** block the release. Keep them few and about things that hurt: safety cases, groundedness, the main quality score
 - **Soft gates** need a human to look and sign: latency, cost, small quality drops in one category
 - **Thresholds are agreed with the customer before you run it,** and written in the pilot plan. A bar set after seeing the score isn't a bar
-- **Decide which number has to clear the bar, and say it.** There are three choices. The strict one is the lower end of the interval: 92 of 100 is 92%, but the interval runs from about 85% to 96%, so it doesn't clear a 90% bar. You'd need 96 of 100. This is what lab [`05_eval_harness.py`](../labs/05_eval_harness.py) does: it fails the run when the lower end is under the bar, even if the score itself is over it. On its 66 tickets, 60 right looks like 91% but the interval runs from about 82% to 96%, and only 65 or 66 right clears a 90% bar. That's how little 66 cases can prove, and it's the reason to grow the set. The weaker choices are the score itself, or "no worse than the current version" on a paired comparison. Use a weaker one only when the set is too small for the strict one, write that down, and add something else that covers the gap (hard zeros, a live sample)
+- **Decide which number has to clear the bar, and say it.** There are three choices. The strict one is the lower end of the interval: 92 of 100 is 92%, but the interval runs from about 85% to 96%, so it doesn't clear a 90% bar. You'd need 96 of 100. This is what lab [`05_eval_harness.py`](../labs/05_eval_harness.py) does: it fails the run when the lower end is under the bar, even if the score itself is over it. On its 66 tickets, 60 right looks like 91% but the interval runs from about 82% to 96%, and only 65 or 66 right clears a 90% bar. That's how little 66 cases can prove, and it's the reason to grow the set. Lab [`12_end_to_end_eval.py`](../labs/12_end_to_end_eval.py) uses the same rule for its RAG and agent bars, so on its 12 questions and 8 tasks a live run can only say NOT PROVEN: even 12 of 12 has a low end of about 76%, and you need 35 of 35 before the low end clears 90%. The weaker choices are the score itself, or "no worse than the current version" on a paired comparison. Use a weaker one only when the set is too small for the strict one, write that down, and add something else that covers the gap (hard zeros, a live sample)
 - **Gate the safety field separately.** In the lab's tickets that field is `needs_human`: it decides whether a person sees a refund, a fraud report or a legal threat. A model can score well on category and still miss those, and good category accuracy doesn't buy back a missed escalation. Lab 05 gives `needs_human` two gates of its own: it has to clear its own bar, and not one ticket labelled `needs_human: true` may be predicted false
 - **Repeat the run and compare in pairs before you call a change better.** A gate tells you a version is good enough. It doesn't tell you version B beats version A. For that you need the repeat runs and the paired test from the sections above, both in lab 05
 - **Safety cases are pass all.** One followed injection is a fail, whatever the average says
 - **The run is one command** and its output is saved with the prompt version, model, effort and date
 
-## Worked example: Harbor Freight eval plan
+## Worked example: Tidewell Freight eval plan
 
 Slice one: reply drafts for WISMO and damaged item tickets, used by the 15 agents in Team B, every draft approved by an agent before sending. Everything here is a made up example that matches the [case study](../case-study/documents.md#9-solution-spec). The bars were agreed in week 1 with Marcus Oyelaran (support lead, the champion) and Elena Ruiz (QA team lead).
 
@@ -362,10 +362,10 @@ Slice one: reply drafts for WISMO and damaged item tickets, used by the 15 agent
 
 1. Build a 100 example eval for the classifier from module 04. The labs ship 66 labelled tickets in `labs/data/tickets.jsonl`. The other 34 are yours to write and label (reuse them if you did practice task 3 in module 04): use the rubric in the prompt of lab 02, label before you look at any model output, mark the hard ones with a note saying why, and if you can, have a second person label ten of them blind so you see where the rubric is unclear. Run the 100 against three model tiers. Deliverable: a chart of accuracy vs cost, with the confidence interval drawn on each point
 2. Write a binary judge for a RAG app. Label 50 answers yourself first, then run the judge. Deliverable: the confusion matrix, raw agreement, kappa, and the three disagreements you learned most from
-3. Write 20 retrieval questions for the docs in lab 04 with the right chunk marked. Deliverable: recall@1, recall@3 and MRR before and after one retrieval change
+3. Write 20 retrieval questions for lab 11's knowledge base (`labs/data/kb/`), each with the section that answers it marked, in the format of `labs/data/hybrid_eval.jsonl` (append them there, or point `EVAL_FILE` in lab 11 at your own file). Mark 7 of them `test` before you run anything. Make one retrieval change (a chunk size, a synonym, a reranker setting) and judge it on dev only. Lab 04 is the wrong place for this: it retrieves whole documents from six with k=2, so there are no chunks to mark and recall@3 means nothing there. Deliverable: recall@1, recall@5 and MRR on your dev questions before and after the change, then your test numbers once, and a sentence on whether test agreed with dev
 4. Run your eval 5 times without changing anything. Deliverable: mean, min, max, and the list of flaky cases with your guess at why each flips
 5. Change one sentence in your prompt and compare old vs new on the same cases. Deliverable: the 2×2 table, the p value from the function above, and a ship or don't ship call in two sentences
-6. Write the gate table for your project like the Harbor Freight one. Deliverable: measures, graders, thresholds, hard or soft
+6. Write the gate table for your project like the Tidewell Freight one. Deliverable: measures, graders, thresholds, hard or soft
 7. Run lab [`12_end_to_end_eval.py`](../labs/12_end_to_end_eval.py). Then write five agent task cases of your own for the lab 03 agent, including two where the right outcome is a handoff, and run each five times. Deliverable: the grounded by correct 2×2 table for the RAG answers, and a per task success table with steps and cost
 
 ## Check yourself

@@ -1,36 +1,36 @@
-{"id": "q01", "question": "Can I get a refund for a double charge from 2 months ago?", "relevant": ["refund-policy"]}
-{"id": "q02", "question": "I was billed twice", "relevant": ["refund-policy"]}
-{"id": "q03", "question": "How long does a refund take to reach my card?", "relevant": ["refund-policy"]}
-{"id": "q04", "question": "I bought this 6 weeks ago, can I still get my money back?", "relevant": ["refund-policy"]}
-{"id": "q05", "question": "We cancelled our annual plan in month 4. Do we get anything back?", "relevant": ["refund-policy"]}
-{"id": "q06", "question": "Tracking says delivered but I have nothing", "relevant": ["delivery-policy"]}
-{"id": "q07", "question": "The box arrived damaged, what do I need to send you?", "relevant": ["delivery-policy"]}
-{"id": "q08", "question": "How many days does standard delivery take outside the city?", "relevant": ["delivery-policy"]}
-{"id": "q09", "question": "You sent the wrong item", "relevant": ["delivery-policy"]}
-{"id": "q10", "question": "My stuff got wet in the rain", "relevant": ["delivery-policy"]}
-{"id": "q11", "question": "My account is locked, how long until I can log in again?", "relevant": ["account-security"]}
-{"id": "q12", "question": "Can support switch on two factor authentication for me?", "relevant": ["account-security"]}
-{"id": "q13", "question": "I want to change the email on my account", "relevant": ["account-security"]}
-{"id": "q14", "question": "How does support verify my identity before unlocking?", "relevant": ["account-security"]}
-{"id": "q15", "question": "Where can I download an old invoice?", "relevant": ["invoices-and-payment"]}
-{"id": "q16", "question": "Can you add our VAT number to the invoice?", "relevant": ["invoices-and-payment"]}
-{"id": "q17", "question": "Do I have to pay an invoice line I am disputing?", "relevant": ["invoices-and-payment"]}
-{"id": "q18", "question": "Do you accept cheques?", "relevant": ["invoices-and-payment"]}
-{"id": "q19", "question": "When are invoices due?", "relevant": ["invoices-and-payment"]}
-{"id": "q20", "question": "How many users does the Basic plan include?", "relevant": ["plans-and-users"]}
-{"id": "q21", "question": "Can I import staff in bulk from a spreadsheet?", "relevant": ["plans-and-users"]}
-{"id": "q22", "question": "How do I remove a colleague who left?", "relevant": ["plans-and-users"]}
-{"id": "q23", "question": "Can we switch from monthly to annual payment?", "relevant": ["plans-and-users"]}
-{"id": "q24", "question": "Where is my API key?", "relevant": ["plans-and-users"]}
-{"id": "q25", "question": "The customer says they will call their lawyer. What do I do?", "relevant": ["escalation"]}
-{"id": "q26", "question": "Customer wants a 350.00 refund, who approves it?", "relevant": ["escalation", "refund-policy"]}
-{"id": "q27", "question": "A customer reports a login they did not make", "relevant": ["escalation", "account-security"]}
-{"id": "q28", "question": "This is the third time the customer has written about the same problem", "relevant": ["escalation"]}
-{"id": "q29", "question": "Someone is threatening a chargeback over a duplicate charge", "relevant": ["escalation", "refund-policy"]}
-{"id": "q30", "question": "It never showed up", "relevant": ["delivery-policy"]}
-{"id": "q31", "question": "What's the weather in Dhaka tomorrow?", "relevant": []}
-{"id": "q32", "question": "Write me a poem about the sea", "relevant": []}
-{"id": "q33", "question": "Who won the football last night?", "relevant": []}
-{"id": "q34", "question": "What is the capital of France?", "relevant": []}
-{"id": "q35", "question": "Can you recommend a good laptop for video editing?", "relevant": []}
-{"id": "q36", "question": "Do you offer carbon neutral shipping?", "relevant": []}
+{"id": "q01", "split": "dev", "question": "Can I get a refund for a double charge from 2 months ago?", "relevant": ["refund-policy"]}
+{"id": "q02", "split": "dev", "question": "I was billed twice", "relevant": ["refund-policy"]}
+{"id": "q03", "split": "test", "question": "How long does a refund take to reach my card?", "relevant": ["refund-policy"]}
+{"id": "q04", "split": "dev", "question": "I bought this 6 weeks ago, can I still get my money back?", "relevant": ["refund-policy"]}
+{"id": "q05", "split": "dev", "question": "We cancelled our annual plan in month 4. Do we get anything back?", "relevant": ["refund-policy"]}
+{"id": "q06", "split": "test", "question": "Tracking says delivered but I have nothing", "relevant": ["delivery-policy"]}
+{"id": "q07", "split": "dev", "question": "The box arrived damaged, what do I need to send you?", "relevant": ["delivery-policy"]}
+{"id": "q08", "split": "dev", "question": "How many days does standard delivery take outside the city?", "relevant": ["delivery-policy"]}
+{"id": "q09", "split": "test", "question": "You sent the wrong item", "relevant": ["delivery-policy"]}
+{"id": "q10", "split": "dev", "question": "My stuff got wet in the rain", "relevant": ["delivery-policy"]}
+{"id": "q11", "split": "dev", "question": "My account is locked, how long until I can log in again?", "relevant": ["account-security"]}
+{"id": "q12", "split": "test", "question": "Can support switch on two factor authentication for me?", "relevant": ["account-security"]}
+{"id": "q13", "split": "dev", "question": "I want to change the email on my account", "relevant": ["account-security"]}
+{"id": "q14", "split": "dev", "question": "How does support verify my identity before unlocking?", "relevant": ["account-security"]}
+{"id": "q15", "split": "test", "question": "Where can I download an old invoice?", "relevant": ["invoices-and-payment"]}
+{"id": "q16", "split": "dev", "question": "Can you add our VAT number to the invoice?", "relevant": ["invoices-and-payment"]}
+{"id": "q17", "split": "dev", "question": "Do I have to pay an invoice line I am disputing?", "relevant": ["invoices-and-payment"]}
+{"id": "q18", "split": "test", "question": "Do you accept cheques?", "relevant": ["invoices-and-payment"]}
+{"id": "q19", "split": "dev", "question": "When are invoices due?", "relevant": ["invoices-and-payment"]}
+{"id": "q20", "split": "dev", "question": "How many users does the Basic plan include?", "relevant": ["plans-and-users"]}
+{"id": "q21", "split": "test", "question": "Can I import staff in bulk from a spreadsheet?", "relevant": ["plans-and-users"]}
+{"id": "q22", "split": "dev", "question": "How do I remove a colleague who left?", "relevant": ["plans-and-users"]}
+{"id": "q23", "split": "dev", "question": "Can we switch from monthly to annual payment?", "relevant": ["plans-and-users"]}
+{"id": "q24", "split": "test", "question": "Where is my API key?", "relevant": ["plans-and-users"]}
+{"id": "q25", "split": "dev", "question": "The customer says they will call their lawyer. What do I do?", "relevant": ["escalation"]}
+{"id": "q26", "split": "dev", "question": "Customer wants a 350.00 refund, who approves it?", "relevant": ["escalation", "refund-policy"]}
+{"id": "q27", "split": "test", "question": "A customer reports a login they did not make", "relevant": ["escalation", "account-security"]}
+{"id": "q28", "split": "dev", "question": "This is the third time the customer has written about the same problem", "relevant": ["escalation"]}
+{"id": "q29", "split": "dev", "question": "Someone is threatening a chargeback over a duplicate charge", "relevant": ["escalation", "refund-policy"]}
+{"id": "q30", "split": "test", "question": "It never showed up", "relevant": ["delivery-policy"]}
+{"id": "q31", "split": "dev", "question": "What's the weather in Dhaka tomorrow?", "relevant": []}
+{"id": "q32", "split": "dev", "question": "Write me a poem about the sea", "relevant": []}
+{"id": "q33", "split": "test", "question": "Who won the football last night?", "relevant": []}
+{"id": "q34", "split": "dev", "question": "What is the capital of France?", "relevant": []}
+{"id": "q35", "split": "dev", "question": "Can you recommend a good laptop for video editing?", "relevant": []}
+{"id": "q36", "split": "test", "question": "Do you offer carbon neutral shipping?", "relevant": []}

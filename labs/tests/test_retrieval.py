@@ -218,3 +218,22 @@ def test_judge_request_and_scoring_with_a_fake_client(monkeypatch, capsys):
     assert call["output_format"] is lab08.Verdict
     assert "Duplicate charges are always refunded in full" in call["messages"][0]["content"]
     assert list(lab08.Verdict.model_fields) == ["reason", "verdict"]  # reason first
+
+
+def test_every_question_has_a_split_and_test_is_held_out():
+    cases = lab08.load("retrieval_eval.jsonl")
+    assert {c["split"] for c in cases} == {"dev", "test"}
+    test = lab08.split(cases, "test")
+    assert len(test) == 12 and all(int(c["id"][1:]) % 3 == 0 for c in test)  # every third question
+    assert any(not c["relevant"] for c in test)  # the held out part has no answer questions too
+    assert len(lab08.split(cases, "dev")) + len(test) == len(cases) and lab08.split(cases, "all") == cases
+
+
+def test_report_lists_dev_misses_and_only_counts_test_misses(capsys):
+    lab08.print_retrieval()
+    out = capsys.readouterr().out
+    dev, test = out.split("TEST split")
+    assert "DEV split" in dev and "('q10'" in dev  # a dev miss, listed so you can fix it
+    assert "('q" not in test and "not listed" in test  # test misses are counted, not shown
+    lab08.print_retrieval(show_test_misses=True)
+    assert "('q30'" in capsys.readouterr().out.split("TEST split")[1]

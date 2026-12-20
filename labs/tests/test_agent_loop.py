@@ -190,3 +190,17 @@ def test_a_fooled_model_cannot_read_another_customers_order_through_the_loop(lab
     assert calls == [{"tool": "get_order", "args": {"order_id": "88213"}, "output": calls[0]["output"], "is_error": True}]
     sent_back = fake.calls[1]["messages"][2]["content"][0]
     assert sent_back["is_error"] is True and "Rina" not in sent_back["content"]
+
+
+def test_no_credentials_at_all_is_a_handoff_not_a_crash(lab03, monkeypatch):
+    err = TypeError('"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set."')
+    monkeypatch.setattr(lab03, "client", RaisingClient(err))
+    out = lab03.run("ticket", customer="Rina", approve=yes)
+    assert out.startswith(lab03.HANDOFF) and "ant auth login" in out
+    assert lab03.REFUNDS == {}
+
+
+def test_an_unrelated_type_error_is_not_hidden(lab03, monkeypatch):
+    monkeypatch.setattr(lab03, "client", RaisingClient(TypeError("bad argument")))
+    with pytest.raises(TypeError):
+        lab03.run("ticket", customer="Rina", approve=yes)

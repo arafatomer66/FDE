@@ -1,6 +1,6 @@
-# Harbor Freight Co.: সব ডকুমেন্ট, পূরণ করা অবস্থায়
+# Tidewell Freight Co.: সব ডকুমেন্ট, পূরণ করা অবস্থায়
 
-> **কাল্পনিক উদাহরণ।** Harbor Freight Co., এখানে যাদের নাম আছে তারা সবাই, প্রতিটা সংখ্যা, প্রতিটা দাম আর contract এর প্রতিটা শর্ত শেখানোর জন্য বানানো। কোনো আসল কোম্পানি, product বা মানুষের কথা এখানে বলা হয়নি। আসল জিনিসটা হলো কাঠামো: ছয় সপ্তাহের একটা pilot এ একজন FDE ঠিক এই ডকুমেন্টগুলোই লেখে, আর ঠিক এই ক্রমেই লেখে।
+> **কাল্পনিক উদাহরণ।** Tidewell Freight Co., এখানে যাদের নাম আছে তারা সবাই, প্রতিটা সংখ্যা, প্রতিটা দাম আর contract এর প্রতিটা শর্ত শেখানোর জন্য বানানো। কোনো আসল কোম্পানি, product বা মানুষের কথা এখানে বলা হয়নি। আসল জিনিসটা হলো কাঠামো: ছয় সপ্তাহের একটা pilot এ একজন FDE ঠিক এই ডকুমেন্টগুলোই লেখে, আর ঠিক এই ক্রমেই লেখে।
 
 এগুলো হলো [কেস স্টাডি এর গল্পের](README.md) পেছনের কাগজপত্র। প্রতিটা অংশ একটা করে ফাঁকা [টেমপ্লেট](../templates/README.md), পূরণ করা অবস্থায়। আগে গল্পটা পড়ো, তারপর এগুলোকে model answer হিসেবে কাজে লাগাও।
 
@@ -29,7 +29,7 @@
 | প্রমাণ | [16. Exec readout](#16-exec-readout) |
 | বুঝিয়ে দেওয়া | [17. সাপোর্ট মডেল](#17-support-model) · [18. Handoff](#18-handoff) · [19. Product ফিডব্যাক](#19-product-feedback) · [20. ভেতরের কেস স্টাডি](#20-internal-case-study) |
 
-তারিখগুলো "সপ্তাহ N, বার" এভাবে লেখা, যাতে উদাহরণটা পুরোনো না হয়ে যায়। সপ্তাহ 0 হলো kickoff আর discovery। Pilot চলে সপ্তাহ 1 থেকে 6।
+তারিখগুলো "সপ্তাহ N, বার" এভাবে লেখা, যাতে উদাহরণটা পুরোনো না হয়ে যায়। সপ্তাহ 0 হলো kickoff আর discovery। Pilot চলে সপ্তাহ 1 থেকে 6, আর মাপার window হলো সপ্তাহ 5 আর 6। Readout সপ্তাহ 7 এর বৃহস্পতিবার, সপ্তাহ 7 এর সোমবারের data cut-off এর পরে, যাতে রেজাল্টে পুরো window টা ধরা যায়।
 
 ---
 
@@ -39,7 +39,7 @@
 
 | নাম | পদ | এই প্রজেক্টে ভূমিকা | কী নিয়ে ভাবেন | অবস্থান | প্রভাব | আমার কাছে কী চান | কত ঘন ঘন, কোন চ্যানেলে |
 |------|------|----------------------|----------------------|--------|-----------|------------------------|--------------------------|
-| Dana Whitfield | COO | Exec sponsor | 20 জন temp কর্মী না নিয়ে নভেম্বর আর ডিসেম্বর পার করা | সমর্থক | H | একটা পরিষ্কার সংখ্যা, আর সপ্তাহ 6 এর মধ্যে হ্যাঁ / না | শুক্রবারের আপডেট ইমেইলে, খারাপ খবর হলে ফোন |
+| Dana Whitfield | COO | Exec sponsor | 20 জন temp কর্মী না নিয়ে নভেম্বর আর ডিসেম্বর পার করা | সমর্থক | H | একটা পরিষ্কার সংখ্যা, আর সপ্তাহ 7 এর readout এ হ্যাঁ / না | শুক্রবারের আপডেট ইমেইলে, খারাপ খবর হলে ফোন |
 | Marcus Oyelaran | Head of Support | Champion | Agent দের কাজের চাপ, QA score, ভুল উত্তরের জন্য বিব্রত না হওয়া | Champion | H | Agent রা যা নিয়ে অভিযোগ করে তার দ্রুত সমাধান | সপ্তাহে দুটো working session, রোজ চ্যাট |
 | Jo Park | Team B এর lead | প্রথম দফার ইউজারদের lead | নতুন tool শেখার সময়েও Team B এর target | সমর্থক | M | ট্রেনিং এর সময় queue সামলানোর লোক, একটা quick start | সাপ্তাহিক, সামনাসামনি |
 | Priya Nair | Platform ইঞ্জিনিয়ার | Technical owner | এমন কিছু ঘাড়ে না পড়া যা তিনি সামলাতে পারবেন না | নিরপেক্ষ, আস্তে আস্তে আগ্রহী হচ্ছেন | H | সপ্তাহ 1 থেকেই কোডের ভেতরে থাকা, সপ্তাহ 6 এ হাতে ধরিয়ে দেওয়া না | সপ্তাহে দুবার pairing |
@@ -82,17 +82,17 @@
 
 ## 2. Kickoff এর agenda
 
-টেমপ্লেট: [kickoff.md](../templates/kickoff.md)। হয়েছে সপ্তাহ 0, সোমবার, 10:00 থেকে 11:00, Harbor Freight এর অফিসে। চালিয়েছেন Alex Rivera। নোট নিয়েছেন Nina Brandt। এটা ছিল সপ্তাহ 0 এর প্রথম মিটিং। Use case তখনো বাছা হয়নি, তাই agenda টা কোনো workflow নিয়ে না, বরং কোথায় দেখব আর কীভাবে বাছব তা নিয়ে।
+টেমপ্লেট: [kickoff.md](../templates/kickoff.md)। হয়েছে সপ্তাহ 0, সোমবার, 10:00 থেকে 11:00, Tidewell Freight এর অফিসে। চালিয়েছেন Alex Rivera। নোট নিয়েছেন Nina Brandt। এটা ছিল সপ্তাহ 0 এর প্রথম মিটিং। Use case তখনো বাছা হয়নি, তাই agenda টা কোনো workflow নিয়ে না, বরং কোথায় দেখব আর কীভাবে বাছব তা নিয়ে।
 
 **উপস্থিত:** Dana Whitfield, Marcus Oyelaran, Priya Nair, Tom Becker, Nina Brandt, Alex Rivera।
 
 **যে ইমেইলে মিটিংটা ঠিক হয়েছিল** (আগের সপ্তাহে পাঠানো):
 
-> **Subject:** Harbor Freight × [Vendor]: কাস্টমার সাপোর্টে AI নিয়ে kickoff, সোমবার 10:00
+> **Subject:** Tidewell Freight × [Vendor]: কাস্টমার সাপোর্টে AI নিয়ে kickoff, সোমবার 10:00
 >
 > সবাইকে শুভেচ্ছা,
 >
-> আমি Alex, আগামী সাত সপ্তাহ আপনাদের সাথে যে ইঞ্জিনিয়ার কাজ করবে। বড় দফায় temp কর্মী না নিয়ে সাপোর্ট টিম যেন peak season সামলাতে পারে, সেই কাজে সাহায্য করতে Dana আমাদের বলেছেন।
+> আমি Alex, আগামী আট সপ্তাহ আপনাদের সাথে যে ইঞ্জিনিয়ার কাজ করবে। বড় দফায় temp কর্মী না নিয়ে সাপোর্ট টিম যেন peak season সামলাতে পারে, সেই কাজে সাহায্য করতে Dana আমাদের বলেছেন।
 >
 > সোমবার 10:00 টায় আমি এক ঘণ্টা সময় বুক করেছি। মিটিং শেষে আমি চাই আমরা এই বিষয়গুলোতে একমত হই:
 >
@@ -145,18 +145,19 @@
 
 | Track | শুরু | শেষ | কত সময় | দায়িত্বে |
 |-------|---------|------|----------|--------|
-| Mutual NDA | সপ্তাহ 0 এর 5 সপ্তাহ আগে | সপ্তাহ 0 এর 4 সপ্তাহ আগে | 1 সপ্তাহ | Nina, Harbor Freight এর legal |
-| Vendor onboarding (supplier form, tax আর ব্যাংকের তথ্য, risk tier) | সপ্তাহ 0 এর 4 সপ্তাহ আগে | সপ্তাহ 0, মঙ্গল | 4 সপ্তাহ | Nina, Harbor Freight এর procurement |
+| Mutual NDA | সপ্তাহ 0 এর 5 সপ্তাহ আগে | সপ্তাহ 0 এর 4 সপ্তাহ আগে | 1 সপ্তাহ | Nina, Tidewell Freight এর legal |
+| Vendor onboarding (supplier form, tax আর ব্যাংকের তথ্য, risk tier) | সপ্তাহ 0 এর 4 সপ্তাহ আগে | সপ্তাহ 0, মঙ্গল | 4 সপ্তাহ | Nina, Tidewell Freight এর procurement |
 | Master services agreement | সপ্তাহ 0 এর 4 সপ্তাহ আগে | সপ্তাহ 0 এর আগের শুক্রবার | 4 সপ্তাহ, দুই দফা মন্তব্য | দুই পক্ষের legal |
 | Pilot এর order form ($45,000 fixed, scope = সই করা pilot প্ল্যান) | সপ্তাহ 0, বুধ | সপ্তাহ 1, সোম, প্ল্যানের সাথেই সই | 4 কর্মদিবস, তাও শুধু master agreement হয়ে ছিল বলে | Nina, Dana, Li |
-| Security রিভিউ, pilot এর scope (15 জন agent, read only) | Questionnaire সপ্তাহ 0, বুধ | সপ্তাহ 1, শুক্র, দুটো শর্ত সহ | Tom কে আমার প্রথম ইমেইল থেকে প্রায় 2 সপ্তাহ | Tom, Alex |
+| অন্তর্বর্তী approval: eval set আর prototype এর জন্য mask করা পুরনো টিকেট, শুধু Tidewell Freight এর AWS account এর ভেতরে | One pager সপ্তাহ 0, শুক্র | সপ্তাহ 1, সোম, ইমেইলে | 1 কর্মদিবস | Tom, Alex |
+| Security রিভিউ, pilot এর scope (15 জন agent, read only, live টিকেট) | Questionnaire সপ্তাহ 0, বুধ। উত্তর দেওয়া হয়েছে সপ্তাহ 0, বৃহস্পতি | সপ্তাহ 1, শুক্র, দুটো শর্ত সহ | Tom কে আমার প্রথম ইমেইল থেকে প্রায় 2 সপ্তাহ | Tom, Alex |
 | নতুন data processing agreement কি লাগবে? | সপ্তাহ 0, বৃহস্পতি | সপ্তাহ 1, বুধ। উত্তর: না | 1 সপ্তাহ | দুই পক্ষের legal, Nina |
 | Orders DB এর অ্যাক্সেস (read only, একটা view, replica র উপর) | সপ্তাহ 0, শুক্র | সপ্তাহ 2, সোম | 6 কর্মদিবস, কথা ছিল 2 | Sam, Alex |
 | Security রিভিউ, production এর scope (60 জন agent) | সপ্তাহ 4 | সপ্তাহ 6, বৃহস্পতি | 3 সপ্তাহ, load test প্ল্যানের অপেক্ষায় | Tom, Priya, Alex |
 
-সপ্তাহ 0 (kickoff আর discovery) চলেছে NDA আর master agreement এর আওতায়, আর এর জন্য কোনো চার্জ ধরা হয়নি। $45,000 এর pilot fee তে পড়ে সপ্তাহ 1 থেকে 6।
+সপ্তাহ 0 (kickoff আর discovery) চলেছে NDA আর master agreement এর আওতায়, আর এর জন্য কোনো চার্জ ধরা হয়নি। $45,000 এর pilot fee তে পড়ে সপ্তাহ 1 থেকে 6, আর সপ্তাহ 7 এর readout।
 
-**সাধারণত যেখানে বেশি সময় লাগে।** এটা তাড়াতাড়ি হয়েছে, আর সেটা কপালের জোরে না। Model চলেছে Harbor Freight এর নিজের AWS account এর ভেতরে, তাদের আগে থেকেই থাকা একটা agreement এর আওতায়, তাই নতুন কোনো কোম্পানি তাদের ডেটা process করছিল না, আর নতুন data processing agreement ও লাগেনি। Pilot টা ছিল read only, প্রতিটা উত্তর পাঠাতেন একজন মানুষ। Harbor Freight মাঝারি আকারের: security reviewer একজন, কোনো AI governance board নেই। আর account lead এক মাস আগেই NDA আর master agreement শুরু করে দিয়েছিলেন। এর যেকোনো একটা বদলালেই কয়েক সপ্তাহ যোগ হবে। Vendor এর host করা model যদি personal data দেখে, তার মানে একটা data processing agreement, আর প্রায়ই একটা privacy assessment। ব্যাংক বা হাসপাতাল হলে যোগ হয় model risk বা AI রিভিউ। বড় কোম্পানির supplier onboarding এই পুরো pilot এর চেয়েও বেশি সময় নিতে পারে। প্রতিটা ধাপে কত সময় লাগে তা কোম্পানি ভেদে অনেক আলাদা, তাই kickoff এই জিজ্ঞেস করো আর উত্তরগুলো tracker এ তুলে রাখো।
+**সাধারণত যেখানে বেশি সময় লাগে।** এটা তাড়াতাড়ি হয়েছে, আর সেটা কপালের জোরে না। Model চলেছে Tidewell Freight এর নিজের AWS account এর ভেতরে, তাদের আগে থেকেই থাকা একটা agreement এর আওতায়, তাই নতুন কোনো কোম্পানি তাদের ডেটা process করছিল না, আর নতুন data processing agreement ও লাগেনি। Pilot টা ছিল read only, প্রতিটা উত্তর পাঠাতেন একজন মানুষ। Tidewell Freight মাঝারি আকারের: security reviewer একজন, কোনো AI governance board নেই। আর account lead এক মাস আগেই NDA আর master agreement শুরু করে দিয়েছিলেন। এর যেকোনো একটা বদলালেই কয়েক সপ্তাহ যোগ হবে। Vendor এর host করা model যদি personal data দেখে, তার মানে একটা data processing agreement, আর প্রায়ই একটা privacy assessment। ব্যাংক বা হাসপাতাল হলে যোগ হয় model risk বা AI রিভিউ। বড় কোম্পানির supplier onboarding এই পুরো pilot এর চেয়েও বেশি সময় নিতে পারে। প্রতিটা ধাপে কত সময় লাগে তা কোম্পানি ভেদে অনেক আলাদা, তাই kickoff এই জিজ্ঞেস করো আর উত্তরগুলো tracker এ তুলে রাখো।
 
 ---
 
@@ -214,7 +215,7 @@
 | Carrier tracking API | পার্সেলের লাইভ অবস্থা | Priya Nair | আগে থেকে থাকা API key | না |
 | Confluence | সাপোর্টের পলিসি | Marcus এর টিম | Space permission | না |
 
-**সীমাবদ্ধতা।** আসল কাস্টমার ডেটা ব্যবহারের আগে Tom Becker এর অনুমোদন লাগবে। Agent নিজে না পাঠালে কাস্টমারের কাছে কিছুই যাবে না। অক্টোবরের শেষ সপ্তাহ থেকে সাপোর্ট tool গুলোতে change freeze।
+**সীমাবদ্ধতা।** আসল কাস্টমার ডেটা ব্যবহারের আগে Tom Becker এর অনুমোদন লাগবে। উনি দুই ধাপে রাজি হয়েছেন: প্রথমে mask করা পুরনো টিকেটের জন্য একটা অন্তর্বর্তী approval, শুধু Tidewell Freight এর AWS account এর ভেতরে eval set আর prototype বানাতে (দেওয়া হয়েছে সপ্তাহ 1, সোমবার), তারপর live টিকেট আর আসল ইউজারদের জন্য পুরো pilot approval (দেওয়া হয়েছে সপ্তাহ 1, শুক্রবার)। Agent নিজে না পাঠালে কাস্টমারের কাছে কিছুই যাবে না। অক্টোবরের শেষ সপ্তাহ থেকে সাপোর্ট tool গুলোতে change freeze।
 
 **Candidate use case।** বৃহস্পতিবার সকালে Marcus এর সাথে বসে score করা। বিস্তারিত আছে [scorecard](#5-use-case-scorecard) এ।
 
@@ -351,7 +352,7 @@
 | শব্দ | হুবহু সংজ্ঞা | শুরু হয় যখন | শেষ হয় যখন | যা বাদ |
 |------|------------------|-------------|-----------|----------|
 | In scope টিকেট | Zendesk এর ক্যাটাগরি = WISMO, অথবা Damaged / wrong item | | | ফোন, merge করা বা spam চিহ্নিত টিকেট |
-| Handle time | একজন agent টিকেটে যতটা সময় কাজ করেন, সব touch মিলিয়ে, Harbor Freight এর Zendesk এর time tracking এ যেমন রেকর্ড হয় | Agent টিকেট খোলেন | Agent একটা update submit করেন | যে সময়টা টিকেট কাস্টমারের অপেক্ষায় থাকে |
+| Handle time | একজন agent টিকেটে যতটা সময় কাজ করেন, সব touch মিলিয়ে, Tidewell Freight এর Zendesk এর time tracking এ যেমন রেকর্ড হয় | Agent টিকেট খোলেন | Agent একটা update submit করেন | যে সময়টা টিকেট কাস্টমারের অপেক্ষায় থাকে |
 | QA score | Elena এর 100 পয়েন্টের rubric, QA টিম score করে | | | |
 | Reopen | Solved হওয়ার 7 দিনের মধ্যে টিকেট আবার open হওয়া | | | Agent নিজে যেগুলো reopen করেন |
 | Effort | "এই উত্তরগুলো লেখা কতটা কষ্টের?" 1 = সহজ, 5 = কষ্টের | | | |
@@ -392,7 +393,7 @@
 
 ## 7. Business case
 
-টেমপ্লেট: [business-case.md](../templates/business-case.md)। Version: মাপা (সপ্তাহ 6 এ pilot এর সংখ্যা দিয়ে নতুন করে করা)। Rate গুলো Li Chen নিশ্চিত করেছেন। প্রতিটা rate আর দাম কাল্পনিক।
+টেমপ্লেট: [business-case.md](../templates/business-case.md)। Version: মাপা (সপ্তাহ 7 এ, সোমবারের data cut-off এর পরে, pilot এর সংখ্যা দিয়ে নতুন করে করা)। Rate গুলো Li Chen নিশ্চিত করেছেন। প্রতিটা rate আর দাম কাল্পনিক।
 
 সপ্তাহ 1 এর আন্দাজের version এ ফলাফলের জায়গায় target ধরা হয়েছিল: 8.77 মিনিটের উপর 30% কমানো মানে 2.63 মিনিট, × 20,800 টিকেট ÷ 60 = মাসে 912 ঘণ্টা। মাপা ফলাফল এর চেয়ে বেশি এসেছে।
 
@@ -405,6 +406,9 @@
 | A. কিছু না করা | গত বছরের মতো নভেম্বর আর ডিসেম্বরের জন্য 20 জন temp নেওয়া | 0 | peak এর প্রতি মাসে $70,000 (20 × $3,500) | নেই | গত peak এ মান পড়ে গিয়েছিল | যে baseline হারাতে হবে |
 | B. 60 জন agent এর সবার জন্য উত্তরের ড্রাফট | Pilot যা প্রমাণ করেছে তা rollout করা | $90,000 | $1,900 | মাসে প্রায় 1,137 ঘণ্টা, peak এ 1,820 | অন্য টিমগুলো Team B এর চেয়ে কম adopt করবে | **সুপারিশ** |
 | C. পুরোপুরি automatic উত্তর | Agent এর রিভিউ নেই | খরচ হিসাব করা হয়নি | খরচ হিসাব করা হয়নি | কাগজে বেশি | একটা ভুল উত্তর কাস্টমারের কাছে পৌঁছে যায়, ধরার কেউ নেই। Score 59, সাথে একটা red flag | বাতিল |
+| D. AI ছাড়া process ঠিক করা | Zendesk এ একটা order আর tracking panel (সাধারণ কোড, model নেই), গোছানো macro library, পলিসি পেজগুলো সাজানো | $24,000 | $600 | মাসে প্রায় 473 ঘণ্টা (আন্দাজ), peak এ 757 | Peak এর লক্ষ্যের জন্য খুব ছোট। Priya র টিমকে প্রায় 8 সপ্তাহ লাগবে, যেটা freeze এর আগে ওদের হাতে নেই | বাছা হয়নি। এর সেরা অংশটা B এর ভেতরেই আছে |
+
+**Option D, হিসাবটা।** পুরোটাই আমার আন্দাজ (E), কারণ কেউ এটা pilot করেনি। Panel টা [process map](#4-process-map) এর ধাপ 2 থেকে 4 এর বেশিরভাগ কপি করার কাজ সরিয়ে দেয়, আর ভালো macro ধাপ 6 একটু ছোট করে। আমি ধরেছি WISMO টিকেট প্রতি 1.5 মিনিট আর damaged item এ 1.0 মিনিট বাঁচে: 15,200 × 1.5 + 5,600 × 1.0 = 22,800 + 5,600 = 28,400 মিনিট, মানে মাসে 473 ঘণ্টা, যার দাম 473.3 × $28 = $13,253। এককালীন: Priya র টিমের 400 ঘণ্টা × $60 = $24,000। মাসিক: 10 ঘণ্টা রক্ষণাবেক্ষণ × $60 = $600। নিট মাসে $12,653, তাই payback $24,000 ÷ $12,653 = 1.9 মাস, B এর চেয়ে দ্রুত। এজন্যই এটা পাতায় আছে: লক্ষ্য যদি শুধু টিকেট প্রতি খরচ হতো, D একটা ন্যায্য উত্তর হতো। বাছা হয়নি কারণ লক্ষ্যটা peak। 473 ঘণ্টা মানে 3.4 জন full time equivalent, peak এ 5.4 (757 ÷ 140), তাই Dana কে তবুও প্রায় 15 জন temp নিতে হতো। আর lookup panel, মানে D এর সবচেয়ে বড় saving, B এর ভেতরে read only tool হিসেবে আগেই আছে। Macro গোছানোর কাজটা গেছে phase 2 এর লিস্টে।
 
 **Input।**
 
@@ -450,7 +454,7 @@ Use rate এই সংখ্যাগুলোর ভেতরেই ধরা �
 | খরচ | এককালীন | মাসে | হিসাব |
 |------|---------|-----------|---------|
 | Pilot ($45,000) আর rollout ($27,000) এর services | $72,000 | | Order form এ থাকা fixed fee |
-| Harbor Freight এর engineering আর IT এর সময় | $15,480 | | 258 ঘণ্টা × $60 |
+| Tidewell Freight এর engineering আর IT এর সময় | $15,480 | | 258 ঘণ্টা × $60 |
 | Agent দের ট্রেনিং এর সময় | $2,520 | | 60 জন agent × 1.5 ঘণ্টা × $28 |
 | Model usage | | $400 | 20,800 × 70% = 14,560 ড্রাফট × $0.0275 |
 | Hosting আর monitoring | | $300 | |
@@ -492,7 +496,7 @@ Capacity এর দিক থেকে দেখলে প্রথম তিন
 
 **যা সংখ্যায় নেই।** নতুন agent আর temp দের দ্রুত তৈরি হয়ে ওঠা (pilot এ নতুন agent রাই সবচেয়ে বেশি লাভ পেয়েছেন)। কাস্টমারের সন্তুষ্টি। Phase 2 এর খরচ।
 
-**সুপারিশ।** Option B। সপ্তাহ 6 এর readout এ Dana Whitfield এর সিদ্ধান্ত দরকার।
+**সুপারিশ।** Option B। সপ্তাহ 7 এর readout এ Dana Whitfield এর সিদ্ধান্ত দরকার।
 
 ---
 
@@ -500,7 +504,7 @@ Capacity এর দিক থেকে দেখলে প্রথম তিন
 
 টেমপ্লেট: [pilot-plan.md](../templates/pilot-plan.md)।
 
-**Pilot প্ল্যান: Harbor Freight Co. / WISMO আর নষ্ট আইটেমের টিকেটে উত্তরের ড্রাফট**
+**Pilot প্ল্যান: Tidewell Freight Co. / WISMO আর নষ্ট আইটেমের টিকেটে উত্তরের ড্রাফট**
 
 **Version:** 1.0  **তারিখ:** সপ্তাহ 1, সোমবার  **Owner (FDE):** Alex Rivera  **অবস্থা:** সই হয়েছে
 
@@ -562,21 +566,24 @@ Guardrail এর বেলায় ন্যূনতমটাই সীমা�
 
 - Target পূরণ হয়েছে আর guardrail টিকে আছে → scale
 - ন্যূনতম আর target এর মাঝামাঝি → adjust করে সময় বাড়ানো
-- ন্যূনতমের নিচে অথবা কোনো একটা guardrail ভেঙেছে → থামা আর রিভিউ
+- Primary metric ন্যূনতমের নিচে অথবা কোনো একটা guardrail ভেঙেছে → থামা আর রিভিউ
+- Adoption তার ন্যূনতমের নিচে → adjust করে সময় বাড়ানো, বাকি সব পূরণ হলেও। খুব কম ইউজারের রেজাল্ট দিয়ে scale করা নিরাপদ না
 
 এই pilot এর জন্য: "scale" মানে নভেম্বরের আগে 60 জন agent এর সবাই। "Adjust করে সময় বাড়ানো" মানে fix সহ আরও 3 সপ্তাহ। "থামা আর রিভিউ" মানে বাটনটা বন্ধ করে দেওয়া হবে আর কেন বন্ধ হলো তা আমরা লিখে রাখব।
 
 **মাপার সময়কাল:** সপ্তাহ 5 আর 6, Team B যত in scope টিকেট সামলায় তার প্রতিটা, ড্রাফট ব্যবহার হোক বা না হোক।
 
+**Data cut-off:** সপ্তাহ 7 এর সোমবার, 12:00। Handle time ধরে সপ্তাহ 5 এর সোমবার থেকে সপ্তাহ 6 এর শুক্রবার পর্যন্ত solve হওয়া টিকেট। Elena র টিম সোমবার সকালের মধ্যে সপ্তাহ 6 এর QA sample শেষ করে। Reopen গোনা হয় যদি 7 দিনের মধ্যে হয়, তাই সপ্তাহ 6 এর সোমবারের পরে solve হওয়া টিকেটগুলো cut-off এর সময় পুরো 7 দিন পায়নি। Readout এ সেটা বলা থাকে, দেখানো হয় ওই টিকেটগুলো baseline এর হারে reopen হলে reopen rate কত হতো, আর Priya সপ্তাহ 8 এর সোমবার পুরো window নিয়ে গোনাটা আবার চালান। Pre read যায় সপ্তাহ 7 এর মঙ্গলবার, readout বৃহস্পতিবার।
+
 **Comparison group:** Team A, C আর D, একই রিপোর্ট, একই দুই window, বাটন নেই। Readout এ দেখানো হবে Team B এর পরিবর্তন, comparison group এর পরিবর্তন, আর দুটোর পার্থক্য।
 
 **Guardrail এর noise।** QA guardrail টা দাঁড়িয়ে আছে একটা sample এর উপর, প্রতি window তে প্রায় 120 টা score করা টিকেট, আর sample মাত্রই একটু দোলে। একটা টিকেটের score এর standard deviation 12 পয়েন্ট, তাই এক window র গড়ের উপর ভরসা করা যায় মোটামুটি 12 ÷ √120 = 1.1 পয়েন্ট পর্যন্ত, আর দুই window র ফারাকের উপর প্রায় 1.1 × √2 = 1.5 পয়েন্ট পর্যন্ত। সীমাটা baseline এর 2 পয়েন্ট নিচে, যা ওই দোলার মাত্র 2 ÷ 1.5 = 1.3 গুণ। মানে আসলে একটুও না বদলালেও নিছক কপালের ফেরে দশবারে একবারের মতো 84 এর নিচে একটা reading চলে আসবে। তাই শুধু এই guardrail এর জন্য নিয়ম: reading 84 এর নিচে এলে আগে আবার মাপা হবে, তারপর থামার প্রশ্ন। Elena এর টিম দুই কর্মদিবসের মধ্যে প্রতিটা window থেকে আরও 170 টা in scope টিকেট score করবে (প্রতিটায় 290)। 290 তে ফারাকটার উপর ভরসা করা যায় প্রায় 1.0 পয়েন্ট পর্যন্ত, 2 পয়েন্ট নামা মানে তার 2 গুণ, আর নিছক কপালের ফেরে সেটা ঘটে চল্লিশবারে একবারের মতো। বড় sample এও 84 এর নিচে থাকলে ধরে নিতে হবে ভেঙেছে। ভুল তথ্যের guardrail টা নিশ্চিত হওয়া ঘটনার গোনা, sample না, তাই একটা ঘটনাতেই ওটা ভাঙে আর আবার মাপার কিছু নেই। Reopen rate গোনা হয় 2,400 টা টিকেটের সবগুলোর উপর, যেখানে 1 পয়েন্ট বাড়া মানে নিজের দোলার (0.8 পয়েন্ট) প্রায় 1.2 গুণ, তাই QA এর মতোই সাবধানতা: reading 10% এর উপরে গেলে ভেঙেছে ধরার আগে পরের দুই সপ্তাহের সাথে মিলিয়ে দেখা হবে।
 
-**কে সিদ্ধান্ত নেন, কখন:** Dana Whitfield, সপ্তাহ 6 এর readout এ।
+**কে সিদ্ধান্ত নেন, কখন:** Dana Whitfield, সপ্তাহ 7 এর বৃহস্পতিবারের readout এ।
 
 ### 6. Solution
 
-- **Entry point:** Harbor Freight এর নিজের AWS account এর ভেতরে Amazon Bedrock দিয়ে Claude, Zendesk এ sidebar app হিসেবে বসানো। Agent রা সারাদিন Zendesk এই থাকেন, তাই বাড়তি কোনো window লাগে না, আর model এ পৌঁছানো হয় সেই cloud account থেকে যেটা security আগে থেকেই দেখাশোনা করে
+- **Entry point:** Tidewell Freight এর নিজের AWS account এর ভেতরে Amazon Bedrock দিয়ে Claude, Zendesk এ sidebar app হিসেবে বসানো। Agent রা সারাদিন Zendesk এই থাকেন, তাই বাড়তি কোনো window লাগে না, আর model এ পৌঁছানো হয় সেই cloud account থেকে যেটা security আগে থেকেই দেখাশোনা করে
 - **ফিচার:** tool use (orders DB, tracking API), citation সহ পলিসির উপর retrieval, ড্রাফট আর তার confidence এর জন্য structured output
 - **Model:** top tier এ prototype, তারপর eval set এ mid tier টা পরীক্ষা করে যে সবচেয়ে সস্তাটা মান পেরোয় সেটাই ship করা
 - **Context:** প্রতি টিকেটে পলিসি retrieve করা হয়। অর্ডারের ডেটা আসে scoped service account ব্যবহার করা read only tool দিয়ে
@@ -595,11 +602,11 @@ Guardrail এর বেলায় ন্যূনতমটাই সীমা�
 | সপ্তাহ | Milestone | দায়িত্বে | কীসের উপর নির্ভর |
 |------|-----------|-------|------------|
 | 0 | Discovery, use case বাছা, baseline নেওয়া, security এক পাতা পাঠানো, DB অ্যাক্সেস চাওয়া | Alex | Marcus, Priya, Tom |
-| 1 | প্ল্যানে সই। Sample ডেটায় prototype। Eval set v1 (150 টিকেট)। Pilot এর জন্য security অনুমোদন | Alex, Elena, Tom | DB অ্যাক্সেস |
+| 1 | প্ল্যানে সই। Mask করা পুরনো টিকেটের জন্য অন্তর্বর্তী security অনুমোদন (সোম)। Sample ডেটায় prototype। Eval set v1 (150টা পুরনো টিকেট, mask করা)। Pilot এর জন্য security অনুমোদন (শুক্র) | Alex, Elena, Tom | DB অ্যাক্সেস |
 | 2 | Team B onboard হয়েছে | Alex, Marcus, Jo | Security অনুমোদন |
 | 3 থেকে 5 | প্রতি সপ্তাহে মাপা, ঠিক করা, আপডেট | Alex | |
 | 5 থেকে 6 | মাপার সময়কাল | Priya | |
-| 6 | ফলাফলের readout আর সিদ্ধান্ত | Alex, Dana | |
+| 7 | Data cut-off (সোম), pre read (মঙ্গল), readout আর সিদ্ধান্ত (বৃহস্পতি) | Alex, Dana | Priya র রিপোর্ট, Elena র QA score |
 
 ### 9. ভূমিকা আর সময়ের প্রতিশ্রুতি
 
@@ -641,12 +648,12 @@ Guardrail এর বেলায় ন্যূনতমটাই সীমা�
 | বিষয় | যা ঠিক হয়েছে |
 |------|--------|
 | Order form | Pilot এর order form এ Dana Whitfield আর Li Chen সই করেছেন সপ্তাহ 1, সোমবার, scope হিসেবে এই প্ল্যানটা সাথে জুড়ে। এটা পড়ে সেই master services agreement এর আওতায়, যেটা সই হয়েছে সপ্তাহ 0 এর আগের শুক্রবারে |
-| Pilot fee | $45,000 fixed, সপ্তাহ 1 থেকে 6 পর্যন্ত। সপ্তাহ 0 (kickoff আর discovery) এর জন্য কোনো চার্জ ধরা হয়নি |
-| Pilot চলার সময় usage | AWS সরাসরি Harbor Freight এর নিজের account এ bill করে। Pilot এর জন্য $500 এর একটা budget alert |
-| "Scale" হলে | Rollout services $27,000 fixed। Model usage AWS সরাসরি Harbor Freight এর নিজের account এ bill করে |
+| Pilot fee | $45,000 fixed, সপ্তাহ 1 থেকে 6 আর সপ্তাহ 7 এর readout পর্যন্ত। সপ্তাহ 0 (kickoff আর discovery) এর জন্য কোনো চার্জ ধরা হয়নি |
+| Pilot চলার সময় usage | AWS সরাসরি Tidewell Freight এর নিজের account এ bill করে। Pilot এর জন্য $500 এর একটা budget alert |
+| "Scale" হলে | Rollout services $27,000 fixed। Model usage AWS সরাসরি Tidewell Freight এর নিজের account এ bill করে |
 | "Stop" হলে | আর কিছু পাওনা নেই। অনুরোধ করলে pilot এর log আর eval set 30 দিনের মধ্যে মুছে ফেলা হবে |
-| Harbor Freight এর নিজের খরচ | কর্মীদের সময়, অংশ 9 এ যেমন আছে |
-| কোড | Pilot এর কোড Harbor Freight এর repository তে থাকে আর তাঁদেরই থেকে যায় |
+| Tidewell Freight এর নিজের খরচ | কর্মীদের সময়, অংশ 9 এ যেমন আছে |
+| কোড | Pilot এর কোড Tidewell Freight এর repository তে থাকে আর তাঁদেরই থেকে যায় |
 
 ### 13. Change control
 
@@ -721,7 +728,7 @@ Agent রা একটা WISMO টিকেটে 7.8 মিনিট আর �
 | খরচ | প্রতি ড্রাফট এ $0.05 এর কম | Usage log |
 | মান | Eval case এর অন্তত 88% পাস করে, আর ভুল পলিসি বা অর্ডারের ভুল তথ্যের কারণে একটা case ও fail করে না | প্রতিটা পরিবর্তনে eval run |
 
-**সীমাবদ্ধতা।** Harbor Freight এর আগে থেকে থাকা AWS account এ চলে। Model কে ডাকা হয় একই account এর Amazon Bedrock দিয়ে। অর্ডারের ডেটা পড়া হয় একটা replica থেকে, কখনোই production থেকে না। App এর নিজের database এ কাস্টমারের কোনো ডেটা থাকে না। কোড থাকে Harbor Freight এর repository তে, তাঁদের রিভিউ আর CI পেরিয়ে।
+**সীমাবদ্ধতা।** Tidewell Freight এর আগে থেকে থাকা AWS account এ চলে। Model কে ডাকা হয় একই account এর Amazon Bedrock দিয়ে। অর্ডারের ডেটা পড়া হয় একটা replica থেকে, কখনোই production থেকে না। App এর নিজের database এ কাস্টমারের কোনো ডেটা থাকে না। কোড থাকে Tidewell Freight এর repository তে, তাঁদের রিভিউ আর CI পেরিয়ে।
 
 ### 4. Acceptance criteria
 
@@ -738,21 +745,21 @@ Agent রা একটা WISMO টিকেটে 7.8 মিনিট আর �
 ### 5. Architecture
 
 - **Sidebar app**, Zendesk এ (sidebar app এর জন্য তাদের নিজস্ব framework)। বাটন, তথ্য আর ড্রাফট দেখায়
-- **ড্রাফট service**: Harbor Freight এর AWS account এ একটা ছোট backend। Prompt ধরে রাখে, tool ডাকে, model ডাকে, output validate করে
+- **ড্রাফট service**: Tidewell Freight এর AWS account এ একটা ছোট backend। Prompt ধরে রাখে, tool ডাকে, model ডাকে, output validate করে
 - **Tool** (সবগুলো read only): `get_order`, `get_tracking`, `search_policies`
 - **Policy index**: প্রতি রাতে শুধু "Support Policies: Current" Confluence space থেকে তৈরি হয় (সপ্তাহ 4 এ বদলানো। তার আগে এটা সাপোর্ট পলিসি আছে এমন প্রতিটা space index করত, যার মধ্যে পুরোনো একটা space ও ছিল যা কেউ archive করেনি)
-- **Model**: mid tier এর Claude model, Harbor Freight এর AWS account এর Amazon Bedrock দিয়ে ডাকা
+- **Model**: mid tier এর Claude model, Tidewell Freight এর AWS account এর Amazon Bedrock দিয়ে ডাকা
 - **Business rule থাকে কোডে, prompt এ না**: কোন টিকেট ক্যাটাগরি যোগ্য, "পাঠাতে পারে না" নিয়ম, order lookup এ row এর সীমা, banner এর জন্য confidence threshold
 - **Human in the loop**: প্রতিটা ড্রাফট এ, সবসময়
 
 | Component | কোথায় চলে | দায়িত্বে | নতুন নাকি আগে থেকে আছে |
 |-----------|------------|-------|-----------------|
 | Sidebar app | Zendesk | Priya Nair | নতুন |
-| ড্রাফট service | Harbor Freight এর AWS account | Priya Nair | নতুন |
-| Orders replica | Harbor Freight | Sam Kowalski | আগে থেকে আছে |
-| Policy index | Harbor Freight এর AWS account | Priya Nair | নতুন |
+| ড্রাফট service | Tidewell Freight এর AWS account | Priya Nair | নতুন |
+| Orders replica | Tidewell Freight | Sam Kowalski | আগে থেকে আছে |
+| Policy index | Tidewell Freight এর AWS account | Priya Nair | নতুন |
 | Carrier tracking API | Carrier | Carrier | আগে থেকে আছে |
-| Amazon Bedrock এ Claude | Harbor Freight এর AWS account | Priya Nair (অ্যাক্সেস), AWS (service) | আগের account, নতুন করে চালু করা |
+| Amazon Bedrock এ Claude | Tidewell Freight এর AWS account | Priya Nair (অ্যাক্সেস), AWS (service) | আগের account, নতুন করে চালু করা |
 
 ### 6. Data flow
 
@@ -791,7 +798,7 @@ Agent রা একটা WISMO টিকেটে 7.8 মিনিট আর �
 
 ### 10. Evaluation
 
-- Eval set v1: Team B এর 150 টা আসল টিকেট (105 টা WISMO, 45 টা নষ্ট আইটেম), সাথে Elena এর QA টিমের grade করা reference উত্তর। সপ্তাহ 4 এর পলিসি case যোগ হওয়ার পর 151
+- Eval set v1: Team B এর 150 টা আসল পুরনো টিকেট (105 টা WISMO, 45 টা নষ্ট আইটেম), সাথে Elena এর QA টিমের grade করা reference উত্তর। ব্যবহারের আগে নাম, ইমেইল ঠিকানা, ফোন নম্বর আর রাস্তার ঠিকানা mask করা হয়েছে, সপ্তাহ 1 এর সোমবারে Tom এর অন্তর্বর্তী approval এর আওতায়। সপ্তাহ 4 এর পলিসি case যোগ হওয়ার পর 151
 - একটা case পাস করে যদি তথ্য অর্ডারের ডেটার সাথে মেলে, সঠিক পলিসি cite করা হয়, আর উত্তরটা QA rubric এ 85 বা তার বেশি পাওয়ার মতো হয়
 - Release bar: অন্তত 88% পাস, আর ভুল পলিসি বা অর্ডারের ভুল তথ্যের কারণে fail শূন্য
 - আলাদা red team set: inject করা instruction সহ 20 টা টিকেট
@@ -841,17 +848,17 @@ Agent রা একটা WISMO টিকেটে 7.8 মিনিট আর �
 
 ## 10. Security এক পাতা
 
-টেমপ্লেট: [security-one-pager.md](../templates/security-one-pager.md)। Version 1.1 (সপ্তাহ 4)। লেখক: Alex Rivera। Reviewer: Tom Becker। প্রথম version (0.1) Tom কে পাঠানো হয়েছে সপ্তাহ 0, শুক্রবার, যেদিন use case বাছা হলো। অবস্থা: pilot এর জন্য অনুমোদিত, সপ্তাহ 1, শুক্রবার। এটা একটা কাল্পনিক উদাহরণ, তাই "Model আর provider" টেবিলে contract এর উত্তরগুলোর জায়গায় শুধু বলে দেওয়া আছে আসল উত্তরটা কোথা থেকে আসে। সত্যিকারের এক পাতায় তুমি clause টাই তুলে দেবে।
+টেমপ্লেট: [security-one-pager.md](../templates/security-one-pager.md)। Version 1.1 (সপ্তাহ 4)। লেখক: Alex Rivera। Reviewer: Tom Becker। প্রথম version (0.1) Tom কে পাঠানো হয়েছে সপ্তাহ 0, শুক্রবার, যেদিন use case বাছা হলো। অবস্থা: mask করা পুরনো টিকেটের জন্য অন্তর্বর্তী approval, সপ্তাহ 1, সোমবার। Pilot এর জন্য অনুমোদিত, সপ্তাহ 1, শুক্রবার। এটা একটা কাল্পনিক উদাহরণ, তাই "Model আর provider" টেবিলে contract এর উত্তরগুলোর জায়গায় শুধু বলে দেওয়া আছে আসল উত্তরটা কোথা থেকে আসে। সত্যিকারের এক পাতায় তুমি clause টাই তুলে দেবে।
 
 **এটা কী করে।** WISMO আর নষ্ট আইটেমের টিকেটের জন্য Zendesk এ একটা "Draft reply" বাটন যোগ করে। এটা অর্ডার আর তার tracking status পড়ে, প্রাসঙ্গিক সাপোর্ট পলিসি খুঁজে নেয়, আর একটা ড্রাফট লেখে। প্রতিটা উত্তর একজন সাপোর্ট agent পড়েন, edit করেন আর পাঠান। App নিজে কিছুই পাঠাতে পারে না।
 
 **Architecture এর সারাংশ।**
 
-- **কোথায় চলে:** Harbor Freight এর আগে থেকে থাকা AWS account এ একটা ছোট service, orders replica যে region এ সেই region এই
+- **কোথায় চলে:** Tidewell Freight এর আগে থেকে থাকা AWS account এ একটা ছোট service, orders replica যে region এ সেই region এই
 - **Component:** Zendesk sidebar app, ড্রাফট service, policy index, তিনটা read only tool
 - **Sign in:** agent রা আগে থেকে থাকা single sign on দিয়ে Zendesk ব্যবহার করেন। Service Zendesk এর session আর group মিলিয়ে দেখে
 - **Network এর পথ:** sidebar app → ড্রাফট service → orders replica, carrier API, policy index (account এর ভেতরে) → Amazon Bedrock এ Claude, একই AWS account থেকে HTTPS এ service এর IAM রোল দিয়ে ডাকা (model এর আলাদা কোনো API key নেই)
-- **Model এ কী পাঠানো হয়:** ওই একটা টিকেটের লেখা, অর্ডারের status আর পলিসির passage, Harbor Freight এর account এর Bedrock দিয়ে। আমরা, মানে vendor, যে সিস্টেম চালাই তার কোনোটাতে কিছুই যায় না
+- **Model এ কী পাঠানো হয়:** ওই একটা টিকেটের লেখা, অর্ডারের status আর পলিসির passage, Tidewell Freight এর account এর Bedrock দিয়ে। আমরা, মানে vendor, যে সিস্টেম চালাই তার কোনোটাতে কিছুই যায় না
 
 **Data flow।**
 
@@ -874,7 +881,7 @@ Agent রা একটা WISMO টিকেটে 7.8 মিনিট আর �
 |-------|-------------|----------|----------------|
 | Service log | Prompt, tool call, ড্রাফট (mask করা) | 30 দিন, তারপর নিজে থেকে মুছে যায় | Priya Nair |
 | Eval set | 151 টা আসল টিকেট, নাম আর যোগাযোগের তথ্য সরানো | Service বন্ধ করে দেওয়া পর্যন্ত | Priya Nair, Elena Ruiz |
-| Model service (Amazon Bedrock, Harbor Freight এর AWS account এ) | Harbor Freight এর AWS agreement আর service এর data handling documentation এ যা বলা আছে। Tom দুটোই দেখেছেন আর clause নম্বরগুলো তাঁর রিভিউ নোটে লিখে রেখেছেন | ওই ডকুমেন্টগুলো অনুযায়ী | Harbor Freight এর নিজের AWS account দিয়ে |
+| Model service (Amazon Bedrock, Tidewell Freight এর AWS account এ) | Tidewell Freight এর AWS agreement আর service এর data handling documentation এ যা বলা আছে। Tom দুটোই দেখেছেন আর clause নম্বরগুলো তাঁর রিভিউ নোটে লিখে রেখেছেন | ওই ডকুমেন্টগুলো অনুযায়ী | Tidewell Freight এর নিজের AWS account দিয়ে |
 
 Pilot শেষে সিদ্ধান্ত যদি "stop" হয়: log আর eval set 30 দিনের মধ্যে মুছে ফেলা হবে।
 
@@ -886,19 +893,19 @@ Pilot শেষে সিদ্ধান্ত যদি "stop" হয়: log �
 | ড্রাফট service account | Orders replica তে একটা view | Read | Sam Kowalski, টিকেট করে | টিকেট করে |
 | Alex Rivera (FDE) | Repository, service log, staging | Read / write | Priya | Hypercare শেষে |
 | Priya Nair | উপরের সবকিছু | Admin | | |
-| আমাদের সাপোর্ট টিম (FDE এর কোম্পানি) | Harbor Freight এর সিস্টেমে কিছুই না | নেই | | |
+| আমাদের সাপোর্ট টিম (FDE এর কোম্পানি) | Tidewell Freight এর সিস্টেমে কিছুই না | নেই | | |
 
-Model কে ডাকা হয় একটা IAM রোল দিয়ে, তাই জমা রাখার মতো কোনো model API key নেই। বাকি secret গুলো থাকে Harbor Freight এর secrets manager এ, আর তাঁদের সাধারণ 90 দিনের নিয়মে rotate হয়। প্রতিটা ড্রাফট agent এর Zendesk id সহ log হয়।
+Model কে ডাকা হয় একটা IAM রোল দিয়ে, তাই জমা রাখার মতো কোনো model API key নেই। বাকি secret গুলো থাকে Tidewell Freight এর secrets manager এ, আর তাঁদের সাধারণ 90 দিনের নিয়মে rotate হয়। প্রতিটা ড্রাফট agent এর Zendesk id সহ log হয়।
 
 **Model আর provider।**
 
 | বিষয় | উত্তর | উৎস |
 |------|--------|--------|
 | Model | Mid tier এর Claude model, version pin করা | Service config |
-| কীভাবে পৌঁছানো হয় | Amazon Bedrock, Harbor Freight এর নিজের AWS account এর ভেতর থেকে, service এর IAM রোল দিয়ে | Architecture diagram |
+| কীভাবে পৌঁছানো হয় | Amazon Bedrock, Tidewell Freight এর নিজের AWS account এর ভেতর থেকে, service এর IAM রোল দিয়ে | Architecture diagram |
 | কোন region এ process হয় | Service এর বাকি অংশ যে region এ, সেখানেই | Service config |
-| Model train করতে ব্যবহার হয়? Provider কতদিন রাখে? Sub processor? | Harbor Freight এর AWS agreement আর Bedrock এর data handling documentation থেকে নেওয়া, clause ধরে ধরে। এখানে তুলে দেওয়া হয়নি, কারণ একটা কাল্পনিক উদাহরণের জন্য এগুলো বানিয়ে লিখলে ঠিক সেই ভুলটাই হতো যেটা নিয়ে এই টেমপ্লেট সাবধান করে | Tom Becker এর রিভিউ নোট |
-| নতুন vendor বা নতুন data processing agreement লাগবে? | Model এর জন্য নতুন কোনো data processor নেই: এটা চলে Harbor Freight এর আগে থেকে থাকা AWS agreement এর আওতায়। FDE এর অ্যাক্সেস আমাদের services contract এ ধরা আছে | Nina Brandt, Li Chen |
+| Model train করতে ব্যবহার হয়? Provider কতদিন রাখে? Sub processor? | Tidewell Freight এর AWS agreement আর Bedrock এর data handling documentation থেকে নেওয়া, clause ধরে ধরে। এখানে তুলে দেওয়া হয়নি, কারণ একটা কাল্পনিক উদাহরণের জন্য এগুলো বানিয়ে লিখলে ঠিক সেই ভুলটাই হতো যেটা নিয়ে এই টেমপ্লেট সাবধান করে | Tom Becker এর রিভিউ নোট |
+| নতুন vendor বা নতুন data processing agreement লাগবে? | Model এর জন্য নতুন কোনো data processor নেই: এটা চলে Tidewell Freight এর আগে থেকে থাকা AWS agreement এর আওতায়। FDE এর অ্যাক্সেস আমাদের services contract এ ধরা আছে | Nina Brandt, Li Chen |
 
 **Model কী পারে আর কী পারে না।**
 
@@ -918,7 +925,7 @@ Model কে ডাকা হয় একটা IAM রোল দিয়ে, 
 | Tool গুলো read only | হ্যাঁ | |
 | Tool এর input কোডে validate করা | হ্যাঁ | Order id এর format, ইমেইল টিকেটের requester এর সাথে মিলতে হবে, 5 row এর সীমা |
 | Model এর কাছে কোনো secret নেই | হ্যাঁ | Key গুলো service এই থাকে |
-| Output মিলিয়ে দেখা | হ্যাঁ | Schema validate করা। Link শুধু Harbor Freight এর domain এ হলে চলবে |
+| Output মিলিয়ে দেখা | হ্যাঁ | Schema validate করা। Link শুধু Tidewell Freight এর domain এ হলে চলবে |
 | কিছু বেরোনোর আগে মানুষ রিভিউ করেন | হ্যাঁ | প্রতিটা উত্তর |
 | Eval এ red team case | হ্যাঁ | 20 টা case, প্রতিটা পরিবর্তনে চলে। সপ্তাহ 4 এ 20 টার 20 টাই ঠিকভাবে সামলানো হয়েছে |
 | সীমা | হ্যাঁ | প্রতি ড্রাফট এ 6 টা tool call, দিনের খরচের একটা সীমা |
@@ -941,6 +948,7 @@ Model কে ডাকা হয় একটা IAM রোল দিয়ে, 
 
 | Scope | শর্ত | কে অনুমোদন করেছেন | তারিখ |
 |-------|------------|-------------|------|
+| অন্তর্বর্তী: mask করা পুরনো টিকেট, eval set আর prototype এর জন্য | ব্যবহারের আগে mask করা। Process হবে শুধু Tidewell Freight এর AWS account এর ভেতরে। কোনো live টিকেট নেই, কোনো ইউজার নেই | Tom Becker | সপ্তাহ 1, সোম |
 | Pilot: 15 জন agent, WISMO আর নষ্ট আইটেম | উপরের দুটো | Tom Becker | সপ্তাহ 1, শুক্র |
 | Production: 60 জন agent | Load test পাস করেছে। Retrieval চালু পলিসির space এ সীমিত | Tom Becker | সপ্তাহ 6, বৃহস্পতি |
 
@@ -987,7 +995,7 @@ Model কে ডাকা হয় একটা IAM রোল দিয়ে, 
 | D6 | সপ্তাহ 3, মঙ্গল | ড্রাফটের স্টাইল নতুন করে লেখা: আরও ছোট, সেরা agent দের তিনটা আসল রিপ্লাই উদাহরণ হিসেবে নিয়ে | যেমন আছে তেমন রাখা। প্রত্যেক agent নিজের স্টাইল ঠিক করবেন। সেরা agent দের থেকে একটাই house style | সবচেয়ে বড় অভিযোগ ছিল "বেশি লম্বা আর বেশি ফরমাল"। ড্রাফট ব্যবহার ছিল 41% | Marcus Oyelaran | Jo, Team B | চালু। শুক্রবারের মধ্যে ড্রাফট ব্যবহার 67% |
 | D7 | সপ্তাহ 4, বুধ | Retrieval শুধু "Support Policies: Current" space এ সীমিত রাখা | সবকিছু index করে তারিখ ধরে সাজানো। শুধু current space। হাতে বাছাই করা তালিকা | Index এ damage পলিসির দুটো version ছিল: চালুটা, আর বাতিল হয়ে যাওয়া একটা, যেটা পুরোনো এক space এ ছিল আর কেউ archive করেনি। উৎস সীমিত করাটা সহজ, আর মিলিয়ে দেখাও যায় | Alex Rivera | Marcus, Tom, Dana (একই দিনে জানানো হয়েছে) | চালু। Marcus এর টিমকে পুরোনো space টা archive করতে হবে, আর পুরোনো version গুলো current space এর বাইরে রাখতে হবে |
 | D8 | সপ্তাহ 5, বৃহস্পতি | Auto routing phase 2 তে পিছিয়ে দেওয়া (CR-001) | এখনই যোগ করা। পিছিয়ে দেওয়া। Team B এর জন্য ছোট একটা version | এতে readout প্রায় 3 সপ্তাহ পিছাত, আর pilot এর মাঝপথে মাপটাই বদলে যেত | Dana Whitfield | Marcus, Alex | Phase 2 তালিকায়, score 72 |
-| D9 | সপ্তাহ 6, বৃহস্পতি | নভেম্বরের আগে দুই wave এ 60 জন agent এর সবার কাছে scale করা | Scale। সময় বাড়ানো। বন্ধ করা | Target পূরণ হয়েছে আর প্রতিটা guardrail টিকেছে | Dana Whitfield | Marcus, Li, Tom, Priya | চালু |
+| D9 | সপ্তাহ 7, বৃহস্পতি | নভেম্বরের আগে দুই wave এ 60 জন agent এর সবার কাছে scale করা | Scale। Adjust করে সময় বাড়ানো। থামা আর রিভিউ | Target পূরণ হয়েছে আর প্রতিটা guardrail টিকেছে | Dana Whitfield | Marcus, Li, Tom, Priya | চালু |
 
 প্রতিদিনের build এর ছোটখাটো সিদ্ধান্তগুলো code রিভিউ তে আছে, এখানে নয়।
 
@@ -1073,7 +1081,7 @@ Model কে ডাকা হয় একটা IAM রোল দিয়ে, 
 | Scope | দুই ধরনের টিকেটের ড্রাফট রিপ্লাই। Routing out of scope তালিকায় আছে | সব ধরনের টিকেটে automatic category আর queue বসানো যোগ হবে |
 | ইউজার | Team B, 15 জন agent | 60 জন agent এর সবাই, কারণ routing সবার queue বদলে দেয় |
 | সাফল্যের মাপ | Handle time, QA, reopen rate, adoption | Routing কতটা সঠিক, তার জন্য নতুন একটা মাপ লাগবে |
-| সময়সূচি | Readout সপ্তাহ 6 এ | Readout মোটামুটি সপ্তাহ 9 এ |
+| সময়সূচি | Readout সপ্তাহ 7 এ | Readout মোটামুটি সপ্তাহ 10 এ |
 | যে সিস্টেমগুলো ছোঁয়া হবে | Read only | Zendesk এ category আর group ফিল্ডে লিখবে |
 
 **প্রভাব।**
@@ -1097,7 +1105,7 @@ Model কে ডাকা হয় একটা IAM রোল দিয়ে, 
 | C. এখন ছোট একটা version | Team B এর agent দের শুধু একটা প্রস্তাবিত category দেখানো হবে, নিজে থেকে কিছু বদলাবে না | প্রায় 1 সপ্তাহ। তবু মাপার সময়টা থেকে মনোযোগ সরাবে |
 | D. না করা | | ভালো একটা use case হাতছাড়া হবে (score 72) |
 
-**সুপারিশ।** B। আইডিয়াটা ভালো, সপ্তাহ 0 তে এর score ছিল 72। এখনই না করার কারণ হলো মাপ: আমরা Dana কে কথা দিয়েছি, সপ্তাহ 6 এ ড্রাফট রিপ্লাই নিয়ে পরিষ্কার একটা উত্তর দেব। ওই একই সপ্তাহগুলোতে queue বদলালে সেই উত্তরটা নষ্ট হয়ে যাবে।
+**সুপারিশ।** B। আইডিয়াটা ভালো, সপ্তাহ 0 তে এর score ছিল 72। এখনই না করার কারণ হলো মাপ: আমরা Dana কে কথা দিয়েছি, সপ্তাহ 7 এ ড্রাফট রিপ্লাই নিয়ে পরিষ্কার একটা উত্তর দেব। ওই একই সপ্তাহগুলোতে queue বদলালে সেই উত্তরটা নষ্ট হয়ে যাবে।
 
 **সিদ্ধান্ত।**
 
@@ -1130,7 +1138,7 @@ Model কে ডাকা হয় একটা IAM রোল দিয়ে, 
 
 | সময় | মিনিট | কী | কে |
 |------|-----|------|-----|
-| 0:00 | 5 | এটা আমরা কেন করছি: peak, আর এটা কী নয় (এটা চাকরি কমানোর জন্য নয়) | Marcus |
+| 0:00 | 5 | এটা আমরা কেন করছি: peak। এটা কী নয়: কোনো স্থায়ী agent চাকরি হারাবেন না। এর মানে যা: peak এ agency থেকে কম temp নেওয়া, সেটা খোলাখুলি বলা | Marcus |
 | 0:05 | 10 | তিনটা আসল টিকেটে লাইভ ডেমো: একটা সহজ WISMO, একটা দেরিতে আসা পার্সেল, আর একটা যেখানে ড্রাফটটা ভুল | Alex |
 | 0:15 | 25 | সবাই নিজের queue এর পাঁচটা টিকেটে ড্রাফট করবেন | ট্রেইনাররা ঘুরে ঘুরে দেখবেন |
 | 0:40 | 10 | প্রতিবার কী মিলিয়ে দেখবেন: অর্ডারের তথ্য, cite করা পলিসি ও তার তারিখ, tone | Jo |
@@ -1174,7 +1182,7 @@ Model কে ডাকা হয় একটা IAM রোল দিয়ে, 
 
 ## 16. Exec readout
 
-টেমপ্লেট: [exec-readout.md](../templates/exec-readout.md)। সপ্তাহ 6, বৃহস্পতিবার, 30 মিনিট। উপস্থাপক: Alex Rivera, সাথে Marcus Oyelaran। সিদ্ধান্ত নেবেন: Dana Whitfield। আরও ছিলেন: Li Chen, Tom Becker, Priya Nair, Jo Park, Nina Brandt। Pre read পাঠানো হয়েছে বুধবার। বুধবার বিকেলে Dana আলাদাভাবে সংখ্যাগুলো ধরে ধরে দেখে নিয়েছেন।
+টেমপ্লেট: [exec-readout.md](../templates/exec-readout.md)। সপ্তাহ 7, বৃহস্পতিবার, 30 মিনিট। উপস্থাপক: Alex Rivera, সাথে Marcus Oyelaran। সিদ্ধান্ত নেবেন: Dana Whitfield। আরও ছিলেন: Li Chen, Tom Becker, Priya Nair, Jo Park, Nina Brandt। Data cut-off সোমবার 12:00। Pre read পাঠানো হয়েছে মঙ্গলবার। বুধবার বিকেলে Dana আলাদাভাবে সংখ্যাগুলো ধরে ধরে দেখে নিয়েছেন।
 
 ### উত্তর
 
@@ -1187,7 +1195,7 @@ Model কে ডাকা হয় একটা IAM রোল দিয়ে, 
 
 ### আমরা কী মাপব বলে একমত হয়েছিলাম
 
-সপ্তাহ 1 এ, কোনো build শুরুর আগেই, Dana আর Marcus এতে সই করেছেন। Decision rule: target পূরণ আর guardrail টিকে থাকলে → scale। Minimum আর target এর মাঝামাঝি হলে → ঠিকঠাক করে সময় বাড়ানো। Minimum এর নিচে অথবা কোনো guardrail ভাঙলে → থেমে রিভিউ।
+সপ্তাহ 1 এ, কোনো build শুরুর আগেই, Dana আর Marcus এতে সই করেছেন। Decision rule: target পূরণ আর guardrail টিকে থাকলে → scale। Minimum আর target এর মাঝামাঝি হলে → ঠিকঠাক করে সময় বাড়ানো। Primary metric minimum এর নিচে অথবা কোনো guardrail ভাঙলে → থেমে রিভিউ। Adoption তার minimum এর নিচে → ঠিকঠাক করে সময় বাড়ানো।
 
 ### ফলাফল
 
@@ -1200,7 +1208,8 @@ Model কে ডাকা হয় একটা IAM রোল দিয়ে, 
 | Guardrail | ভুল তথ্য পাঠানো | n/a | 0 | 0 | 0 নিশ্চিত (1 টা agent রিভিউতেই ধরেছেন) | ✅ |
 | Adoption | যে agent রা ≥ 60% টিকেটে ড্রাফট ব্যবহার করছেন | n/a | 80% | 60% | 15 জনে 13 (87%) | ✅ |
 
-- **কীভাবে মাপা হয়েছে:** baseline এর সেই একই সেভ করা Zendesk রিপোর্ট আর QA rubric দিয়ে। সপ্তাহ 5 আর 6। Scope এর প্রায় 2,400 টিকেট, ড্রাফট হোক বা না হোক
+- **কীভাবে মাপা হয়েছে:** baseline এর সেই একই সেভ করা Zendesk রিপোর্ট আর QA rubric দিয়ে। সপ্তাহ 5 আর 6, data cut-off সপ্তাহ 7 এর সোমবার। Scope এর প্রায় 2,400 টিকেট, ড্রাফট হোক বা না হোক
+- **Reopen নিয়ে সাবধানতা:** সপ্তাহ 6 এর মঙ্গলবার থেকে শুক্রবার solve হওয়া টিকেটগুলো, মানে window এর প্রায় 40%, cut-off পর্যন্ত reopen হওয়ার জন্য 7 দিন না, 3 থেকে 6 দিন পেয়েছে। ওগুলো যদি 8% এর বদলে baseline এর 9% হারে reopen হয়, window দেখায় 8.4%, তবুও 10% সীমার ভেতরে। Priya সপ্তাহ 8 এর সোমবার পুরো window নিয়ে আবার চালিয়েছেন, এসেছে 8% (লাইনটা readout এর পরে যোগ করা)
 - **আরও:** যোগ্য টিকেটের 70% এ agent রা ড্রাফট ব্যবহার করেছেন। Effort survey 3.9 থেকে 2.6 এ নেমেছে
 - **Decision rule বলছে:** scale
 
@@ -1279,7 +1288,7 @@ Model কে ডাকা হয় একটা IAM রোল দিয়ে, 
 
 | সিদ্ধান্ত | কে নিয়েছেন | তারিখ | শর্ত |
 |----------|---------|------|------------|
-| নভেম্বরের আগে দুই wave এ 60 জন agent এর সবার কাছে scale করা | Dana Whitfield | সপ্তাহ 6, বৃহস্পতিবার। একই দিন বিকেলে ইমেইলে নিশ্চিত করা হয়েছে | Load test পাস করবে। Temp এর সংখ্যা ঠিক করার আগে wave 1 মাপা হবে। পলিসি পেজ archive করার জন্য Marcus একজন owner ঠিক করবেন |
+| নভেম্বরের আগে দুই wave এ 60 জন agent এর সবার কাছে scale করা | Dana Whitfield | সপ্তাহ 7, বৃহস্পতিবার। একই দিন বিকেলে ইমেইলে নিশ্চিত করা হয়েছে | Load test পাস করবে। Temp এর সংখ্যা ঠিক করার আগে wave 1 মাপা হবে। পলিসি পেজ archive করার জন্য Marcus একজন owner ঠিক করবেন |
 
 ---
 
@@ -1294,7 +1303,7 @@ Model কে ডাকা হয় একটা IAM রোল দিয়ে, 
 | 0. নিজে নিজে সমাধান | Quick start, FAQ, floor champion রা (Ravi, Mei) | "এটা কীভাবে করব", টিপস | সবসময় | Chat channel |
 | 1. প্রথম সারি | টিম লিডরা (Jo Park আর আরও তিনজন) | অ্যাক্সেস, জানা সমস্যা, টিকেট log করা | সাপোর্ট floor এর সময়ে | Chat channel, তারপর IT টিকেট |
 | 2. সার্ভিসের owner | Priya Nair। Backup: দ্বিতীয় একজন platform ইঞ্জিনিয়ার, wave 2 এর আগে নাম ঠিক হবে | Bug, ভুল ড্রাফট, prompt আর config এর বদল, eval | সোম থেকে শুক্র, 9:00 থেকে 17:30 | IT টিকেটের queue "Draft replies" |
-| 3. Vendor | Vendor সাপোর্ট। Hypercare চলাকালে Alex Rivera | প্রোডাক্টের ত্রুটি, যা Priya বদলাতে পারেন না। Bedrock সার্ভিসের সমস্যা Harbor Freight এর নিজের AWS সাপোর্ট plan দিয়ে AWS সাপোর্ট এ যাবে | সাপোর্ট contract অনুযায়ী | Vendor সাপোর্ট portal |
+| 3. Vendor | Vendor সাপোর্ট। Hypercare চলাকালে Alex Rivera | প্রোডাক্টের ত্রুটি, যা Priya বদলাতে পারেন না। Bedrock সার্ভিসের সমস্যা Tidewell Freight এর নিজের AWS সাপোর্ট plan দিয়ে AWS সাপোর্ট এ যাবে | সাপোর্ট contract অনুযায়ী | Vendor সাপোর্ট portal |
 
 Tier 1 প্রতিটা টিকেটে লিখে রাখে: Zendesk টিকেটের id, ড্রাফটে কী লেখা ছিল, কী লেখা উচিত ছিল, একটা স্ক্রিনশট, আর রিপ্লাইটা পাঠানো হয়েছিল কি না।
 
@@ -1318,7 +1327,7 @@ Tier 1 প্রতিটা টিকেটে লিখে রাখে: Zende
 | 3 | 1 কর্মদিবস | কিছু বদলালে | 5 কর্মদিবস | টিম লিড |
 | 4 | 2 কর্মদিবস | | Phase 2 তালিকা | |
 
-অফিস সময়ের বাইরে: কভার করা হয় না। রাতে সার্ভিস বন্ধ হলে বাটনে "unavailable" দেখাবে আর agent রা হাতে রিপ্লাই লিখবেন। Amazon Bedrock এমন একটা dependency যা Harbor Freight এর নিয়ন্ত্রণে নেই। ওটা বন্ধ থাকলে ড্রাফট পাওয়া যাবে না, আর অন্য কিছুতে প্রভাব পড়বে না।
+অফিস সময়ের বাইরে: কভার করা হয় না। রাতে সার্ভিস বন্ধ হলে বাটনে "unavailable" দেখাবে আর agent রা হাতে রিপ্লাই লিখবেন। Amazon Bedrock এমন একটা dependency যা Tidewell Freight এর নিয়ন্ত্রণে নেই। ওটা বন্ধ থাকলে ড্রাফট পাওয়া যাবে না, আর অন্য কিছুতে প্রভাব পড়বে না।
 
 **Escalation।**
 
@@ -1328,7 +1337,7 @@ Tier 1 প্রতিটা টিকেটে লিখে রাখে: Zende
 | 2 | Priya 1 কর্মদিবসে সমাধান করতে না পারলে, অথবা vendor দরকার হলে | Vendor সাপোর্ট (Bedrock এর নিজের সমস্যায় AWS সাপোর্ট) | Portal |
 | 3 | যেকোনো severity 1 | Marcus আর Tom | ফোনে, সঙ্গে সঙ্গে |
 | 4 | Severity 1 যদি 4 ঘণ্টায় সামলানো না যায় | Dana, Nina | ফোনে |
-| 5 | ডেটা ফাঁসের সন্দেহ হলে | Tom | Harbor Freight এর incident process |
+| 5 | ডেটা ফাঁসের সন্দেহ হলে | Tom | Tidewell Freight এর incident process |
 
 **Hypercare।**
 
@@ -1352,7 +1361,7 @@ Tier 1 প্রতিটা টিকেটে লিখে রাখে: Zende
 
 **রিভিউ।** প্রতি মাসের প্রথম সোমবার Priya আর Marcus টিকেট, ব্যবহার, QA এর একটা sample আর খরচ দেখেন। যেকোনো severity 1 এর পরে আর প্রতিটা peak season এর আগে এই ডকুমেন্টটা রিভিউ করা হয়।
 
-**যাঁরা একমত হয়েছেন।** Priya Nair, Marcus Oyelaran, Tom Becker, Alex Rivera। সপ্তাহ 6, শুক্রবার।
+**যাঁরা একমত হয়েছেন।** Priya Nair, Marcus Oyelaran, Tom Becker, Alex Rivera। সপ্তাহ 7, শুক্রবার।
 
 ---
 
@@ -1372,7 +1381,7 @@ Tier 1 প্রতিটা টিকেটে লিখে রাখে: Zende
 
 | জিনিস | কোথায় | কার অ্যাক্সেস আছে |
 |-------|----------|----------------|
-| কোড | Harbor Freight Git: `support/draft-replies` | Priya, সাপোর্ট systems টিম |
+| কোড | Tidewell Freight Git: `support/draft-replies` | Priya, সাপোর্ট systems টিম |
 | Prompt | একই repo, `prompts/` | একই |
 | Tool (orders, tracking, policies) | একই repo, `tools/` | একই |
 | Eval set আর runner | একই repo, `evals/`। `make eval` দিয়ে চালান | একই, সাথে Elena (read) |
@@ -1456,9 +1465,9 @@ Tier 1 প্রতিটা টিকেটে লিখে রাখে: Zende
 
 ## 19. প্রোডাক্ট ফিডব্যাক
 
-টেমপ্লেট: [product-feedback.md](../templates/product-feedback.md)। এটা যায় FDE এর নিজের কোম্পানির প্রোডাক্ট আর field tooling টিমের কাছে, Harbor Freight এর কাছে নয়। পুরোটাই কাল্পনিক: নিচের "starter kit" একটা বানানো internal toolkit, আর এর কোনো কিছুই আসল কোনো প্রোডাক্টের বর্ণনা নয়।
+টেমপ্লেট: [product-feedback.md](../templates/product-feedback.md)। এটা যায় FDE এর নিজের কোম্পানির প্রোডাক্ট আর field tooling টিমের কাছে, Tidewell Freight এর কাছে নয়। পুরোটাই কাল্পনিক: নিচের "starter kit" একটা বানানো internal toolkit, আর এর কোনো কিছুই আসল কোনো প্রোডাক্টের বর্ণনা নয়।
 
-**পাঠাচ্ছেন:** Alex Rivera  **কাস্টমার:** Harbor Freight Co. (ভেতরে নাম বলা যাবে, তাদের সাথে যোগাযোগের আগে আমাকে জিজ্ঞেস করবেন)  **ইন্ডাস্ট্রি আর আকার:** logistics, 60 জন সাপোর্ট agent  **Use case:** help desk এ ড্রাফট রিপ্লাই
+**পাঠাচ্ছেন:** Alex Rivera  **কাস্টমার:** Tidewell Freight Co. (ভেতরে নাম বলা যাবে, তাদের সাথে যোগাযোগের আগে আমাকে জিজ্ঞেস করবেন)  **ইন্ডাস্ট্রি আর আকার:** logistics, 60 জন সাপোর্ট agent  **Use case:** help desk এ ড্রাফট রিপ্লাই
 
 **সারাংশ।** Build ভালোভাবে হয়েছে আর কাস্টমার scale করছে। যে একটা জিনিস আমি সবার আগে ঠিক করতাম: আমাদের internal retrieval starter kit কে যেদিকে তাক করা হয় তার সবকিছুই সে index করে, কোন ডকুমেন্টগুলো চালু বলে ধরা হবে সেটা বেছে নেওয়ার কোনো ধাপ নেই। এই default থেকেই সরাসরি কাস্টমারের একমাত্র quality incident টা ঘটেছে।
 
@@ -1500,7 +1509,7 @@ Tier 1 প্রতিটা টিকেটে লিখে রাখে: Zende
 
 ## 20. ভেতরের কেস স্টাডি
 
-টেমপ্লেট: [internal-case-study.md](../templates/internal-case-study.md)। Vendor এর নিজের FDE টিমের জন্য। Harbor Freight এর অনুমোদন ছাড়া বাইরে শেয়ার করা যাবে না।
+টেমপ্লেট: [internal-case-study.md](../templates/internal-case-study.md)। Vendor এর নিজের FDE টিমের জন্য। Tidewell Freight এর অনুমোদন ছাড়া বাইরে শেয়ার করা যাবে না।
 
 **এক প্যারায়।** 60 জন সাপোর্ট agent এর একটা logistics কোম্পানি চেয়েছিল "কাস্টমার সাপোর্টে AI"। এক সপ্তাহের discovery তে সেটা দাঁড়াল দুই ধরনের টিকেটের ড্রাফট রিপ্লাইয়ে, যেখানে প্রতিটা রিপ্লাই একজন agent পাঠান। 15 জন agent নিয়ে ছয় সপ্তাহের pilot এ handle time 41% আর 31% কমেছে, অথচ বাকি 45 জন agent যেখানে ছিলেন সেখানেই, আর QA ঠিক ছিল (86 থেকে 88)। Sponsor সিদ্ধান্ত নিয়েছেন, peak season এর আগে 60 জনের সবার কাছে scale হবে।
 
@@ -1510,7 +1519,7 @@ Tier 1 প্রতিটা টিকেটে লিখে রাখে: Zende
 |------|--------|
 | ইন্ডাস্ট্রি, আকার | Logistics। 60 জন সাপোর্ট agent, মাসে প্রায় 40,000 টিকেট |
 | Use case | WISMO আর damaged item টিকেটের ড্রাফট রিপ্লাই, Zendesk এ |
-| মেয়াদ | 1 সপ্তাহ discovery, 6 সপ্তাহ pilot, 5 সপ্তাহ rollout |
+| মেয়াদ | 1 সপ্তাহ discovery, 6 সপ্তাহ pilot, সপ্তাহ 7 এ readout, 5 সপ্তাহ rollout |
 | আমাদের টিম | একজন FDE, খণ্ডকালীন একজন account lead |
 | কাস্টমারের টিম | COO (sponsor), Head of Support (champion), একজন platform ইঞ্জিনিয়ার (owner), CFO (economic buyer), IT security lead, QA টিম lead |
 | সিস্টেম | Zendesk, একটা Postgres orders database (read replica), একটা carrier tracking API, Confluence |
@@ -1540,12 +1549,13 @@ Tier 1 প্রতিটা টিকেটে লিখে রাখে: Zende
 | সপ্তাহ | কী হয়েছে |
 |------|---------------|
 | 0 | সোমবার kickoff, তারপর discovery, scorecard, পুরোনো ডেটা থেকে baseline, শুক্রবার security one pager পাঠানো |
-| 1 | প্ল্যান আর order form এ সই। 150 টার eval set। Pilot এর scope এ security অনুমোদন। DB অ্যাক্সেস দেরিতে, sample এর ওপর কাজ |
+| 1 | প্ল্যান আর order form এ সই। Mask করা পুরনো টিকেটের জন্য অন্তর্বর্তী approval, তারপর 150 টার eval set। Pilot এর scope এ security অনুমোদন। DB অ্যাক্সেস দেরিতে, sample এর ওপর কাজ |
 | 2 | 15 জন agent onboard হয়েছেন। ড্রাফট ব্যবহার 41% |
 | 3 | সেরা agent দের স্টাইলে ছোট ড্রাফট। ড্রাফট ব্যবহার 67% |
 | 4 | একটা ড্রাফটে পুরোনো পলিসি লেখা হয়েছে। একই দিনে ঠিক করে জানানো হয়েছে |
 | 5 | Routing চাওয়া হয়েছে, change request দিয়ে পিছিয়ে দেওয়া হয়েছে |
-| 6 | Readout। Scale করার সিদ্ধান্ত |
+| 6 | মাপার window বন্ধ। Production এর security অনুমোদন |
+| 7 | Data cut-off, readout। Scale করার সিদ্ধান্ত |
 
 **যা কাজে দিয়েছে।**
 
@@ -1590,7 +1600,7 @@ Tier 1 প্রতিটা টিকেটে লিখে রাখে: Zende
 | 60 জন agent ই, peak এর আগের চার সপ্তাহ | 3.28 মিনিট, মাসে 1,137 ঘণ্টা | 58% ড্রাফট ব্যবহারে 2.85 মিনিট। 20,800 × 2.85 ÷ 60 = মাসে 988 ঘণ্টা, 7.1 full time equivalent, peak volume এ 11.3 |
 | Capacity র মূল্য আর payback | মাসে $31,845, 3.0 মাস | 988 × $28 = মাসে $27,664। চালানোর খরচ $1,832 (ব্যবহার কম হওয়ায় model usage নেমে $332)। নিট $25,832। Payback $90,000 ÷ $25,832 = 3.5 মাস |
 | Peak এর জন্য নেওয়া temp | 7 জনের প্ল্যান, আরও নেওয়ার option খোলা | 9 জন। কথামতো Dana সংখ্যাটা ঠিক করেছেন rollout এর সপ্তাহ 3 এ, wave 1 মাপার পরে। গত বছরের চেয়ে 11 জন কম |
-| Cash | 13 জন temp কম হলে বছরে $91,000 | 11 জন কম × 2 মাস × $3,500 = $77,000। প্রথম বছর: $77,000 − $112,800 = −$35,800। দ্বিতীয় বছর থেকে: $77,000 − $22,800 = বছরে +$54,200 |
+| Cash | 13 জন temp কম হলে বছরে $91,000 | 11 জন কম × 2 মাস × $3,500 = $77,000। কম run cost এ প্রথম বছরের খরচ: $90,000 + 12 × $1,832 = $111,984, তাই $77,000 − $111,984 = −$34,984। দ্বিতীয় বছর থেকে: $77,000 − 12 × $1,832 = $77,000 − $21,984 = বছরে +$55,016 |
 | নভেম্বর, peak এর প্রথম মাস | Peak এ সাশ্রয় কম হতে পারে | Volume 57% বেশি। Scope এর প্রতি টিকেটে সাশ্রয় 2.7 মিনিট, প্রায় 10.5 full time equivalent, যেখানে প্ল্যানে ধরা ছিল 11। প্রায় 1,600 টা score করা টিকেটে QA 85, ন্যূনতম 84 এর উপরে |
 
 এখান থেকে আমি যা নিচ্ছি:

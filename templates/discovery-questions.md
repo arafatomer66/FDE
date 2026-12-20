@@ -90,11 +90,11 @@ Put the names into the [stakeholder map](stakeholder-map.md).
 - [ ] Names added to the stakeholder map
 - [ ] Summary sent the same day
 
-## Filled in example: Harbor Freight Co.
+## Filled in example: Tidewell Freight Co.
 
 Fictional, from the [case study](../case-study/README.md). This is the second discovery meeting of week 0.
 
-**Customer:** Harbor Freight Co.  **Date:** week 0, Tuesday  **Who I met (name, role):** Marcus Oyelaran, Head of Support, 60 minutes, then a walk round the floor  **My goal for this meeting:** find the task that eats the most agent time, and the number we could move
+**Customer:** Tidewell Freight Co.  **Date:** week 0, Tuesday  **Who I met (name, role):** Marcus Oyelaran, Head of Support, 60 minutes, then a walk round the floor  **My goal for this meeting:** find the task that eats the most agent time, and the number we could move
 
 The ten I picked, and what I got. He's the champion, so I skipped the budget questions.
 

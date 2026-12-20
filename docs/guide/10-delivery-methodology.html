@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -204,7 +205,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>The maximum is 90. A score of 1 on Data access, Sponsor or Risk of errors is a red flag whatever the total. At Harbor Freight, "fully automatic replies on all tickets" scored 59 with a 1 on risk, so it lost to "draft replies, agent reviews and sends" at 83.</p>
+<p>The maximum is 90. A score of 1 on Data access, Sponsor or Risk of errors is a red flag whatever the total. At Tidewell Freight, "fully automatic replies on all tickets" scored 59 with a 1 on risk, so it lost to "draft replies, agent reviews and sends" at 83.</p>
 <p>Good first pilots: high volume, text heavy, a human already reviews the output, clear metric, willing team.</p>
 <p>Bad first pilots: fully autonomous high stakes decisions, no data access, "transform the whole company," no named users.</p>
 <h2 id="2-design-the-pilot">2. Design the pilot<a class="anchor" aria-label="Link to this section" href="#2-design-the-pilot">#</a></h2>
@@ -230,7 +231,7 @@
 </ul>
 <h3 id="guardrail-noise">Guardrail noise<a class="anchor" aria-label="Link to this section" href="#guardrail-noise">#</a></h3>
 <p>A guardrail that rests on a sample can break by chance. If you don't allow for that, you'll stop a good pilot over a number that never really moved, or worse, you'll learn to ignore the guardrail.</p>
-<p>The working, with Harbor Freight's fictional numbers. QA scores 5% of tickets, so each two week window has about 120 scored in scope tickets for Team B. One ticket's score has a standard deviation of 12 points (ask the QA team, or work it out from their export).</p>
+<p>The working, with Tidewell Freight's fictional numbers. QA scores 5% of tickets, so each two week window has about 120 scored in scope tickets for Team B. One ticket's score has a standard deviation of 12 points (ask the QA team, or work it out from their export).</p>
 <div class="codehilite"><pre><span></span><code>Wobble of one window's average   = 12 ÷ √120          = about 1.1 points
 Wobble of the gap between two    = 1.1 × √2            = about 1.5 points
 The signed margin                = 86 − 84             = 2 points
@@ -243,7 +244,7 @@ Chance of a false alarm          = about 1 in 10, with no real change in quality
 <ol>
 <li><strong>Widen the margin to about twice the wobble.</strong> 2 × 1.5 = 3 points, so the minimum would be 83, not 84. Then chance alone breaks it about 1 time in 40. Only do this if a real 3 point drop is something the sponsor could live with for a few weeks</li>
 <li><strong>Score more tickets.</strong> To keep a 2 point margin at twice the wobble, the gap has to be good to 1 point: n = 2 × (12 ÷ 1)² = 288 scored tickets per window, which is 12% of Team B's 2,400 instead of 5%. That's a real cost in QA hours, so ask for it at the kickoff, not in week 5</li>
-<li><strong>Recheck before you stop.</strong> Keep the 2 point margin and the normal sample, and write into the plan that a reading under the minimum triggers a bigger sample (290 per window here) within two working days. Under the minimum again means broken. This is what Harbor Freight signed</li>
+<li><strong>Recheck before you stop.</strong> Keep the 2 point margin and the normal sample, and write into the plan that a reading under the minimum triggers a bigger sample (290 per window here) within two working days. Under the minimum again means broken. This is what Tidewell Freight signed</li>
 </ol>
 <p>The general sum, for an average: margin ≥ 2 × SD × √(2 ÷ n), where SD is the spread of one item and n is the sample in each window. For a rate such as reopens, the wobble of one window is √(p × (1 − p) ÷ n): at 9% on 2,400 tickets that's 0.6 points, 0.8 for the gap, so a 1 point margin is also thin.</p>
 <p>Two limits on all this. A guardrail that counts confirmed cases ("zero wrong policy sent") isn't a sample, so one case breaks it and there's nothing to recheck. And noise cuts both ways: Team B's QA went from 86 to 88, and plus 2 on 120 scores is no more proof of improvement than minus 2 would be proof of harm. Report it as "held".</p>
@@ -269,8 +270,13 @@ Chance of a false alarm          = about 1 in 10, with no real change in quality
 <td>Primary metric below minimum <strong>or</strong> any guardrail broken</td>
 <td>Stop and review</td>
 </tr>
+<tr>
+<td>Adoption below its minimum, even if everything above is met</td>
+<td>Adjust and extend</td>
+</tr>
 </tbody>
 </table></div>
+<p>The adoption line matters because a great primary number from a few keen users isn't evidence for everyone. If only 6 of 15 agents used the tool, the handle time result describes those 6, and scaling on it is a guess. Adjust and extend: find out why the others don't use it, fix it, and measure again. Tidewell Freight's minimum was 9 of 15 agents using drafts on at least 60% of eligible tickets.</p>
 <p>"Stop and review" doesn't always mean the end. It means the pilot stops running as designed until you and the sponsor have looked at why. A broken guardrail stops the pilot even when the primary metric looks wonderful. That's the whole point of a guardrail.</p>
 <h2 id="3-capture-the-baseline">3. Capture the baseline<a class="anchor" aria-label="Link to this section" href="#3-capture-the-baseline">#</a></h2>
 <p>Before anyone touches the new tool, measure how the work is done now. See <a href="../templates/baseline-capture.html">templates/baseline-capture.md</a>. Baseline capture starts in week 0, the same week you ask for access.</p>
@@ -286,7 +292,7 @@ Chance of a false alarm          = about 1 in 10, with no real change in quality
 <li><strong>The system already records it</strong> (ticket timestamps, QA scores, volumes). Pull the last few weeks of history. You can have a baseline in days. Check the period was normal: no peak season, no outage, no staffing change</li>
 <li><strong>Nobody records it</strong> (time on a manual step, rework, user effort). You have to collect it by time study, self logging or survey. Plan two weeks of collection, starting in week 0, running while you design and build</li>
 </ul>
-<p>Either way the baseline closes before the first wave gets the tool, and the sponsor signs that it's fair. Harbor Freight used two weeks of Team B's Zendesk timestamps and QA scores, plus a short effort survey.</p>
+<p>Either way the baseline closes before the first wave gets the tool, and the sponsor signs that it's fair. Tidewell Freight used two weeks of Team B's Zendesk timestamps and QA scores, plus a short effort survey.</p>
 <h3 id="a-comparison-group">A comparison group<a class="anchor" aria-label="Link to this section" href="#a-comparison-group">#</a></h3>
 <p>Before and after on the same people is the weakest design that still counts. If handle time drops, was it the tool, a quiet fortnight, a new macro, or the carrier having a good month? You can't tell.</p>
 <p>The fix is cheap when the customer has more than one team doing the same work: measure a group that doesn't get the tool, over the same weeks, with the same report. Then report the difference between the two changes.</p>
@@ -320,7 +326,7 @@ Chance of a false alarm          = about 1 in 10, with no real change in quality
 </tr>
 </tbody>
 </table></div>
-<p>Those are the fictional Harbor Freight numbers from the <a href="../case-study/index.html">case study</a>. How to set one up:</p>
+<p>Those are the fictional Tidewell Freight numbers from the <a href="../case-study/index.html">case study</a>. How to set one up:</p>
 <ul>
 <li><strong>Pick it before the pilot starts</strong> and write it in the baseline. A comparison group chosen after the results are in is an excuse, not a control</li>
 <li><strong>Same work, same weeks, same report.</strong> Different levels are fine (7.9 against 7.8). You compare changes, not levels</li>
@@ -391,7 +397,7 @@ Chance of a false alarm          = about 1 in 10, with no real change in quality
 <p>When one of these actually happens, go to <a href="../guide/22-when-it-goes-wrong.html">module 22</a>.</p>
 <h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
-<li>Pick three candidate use cases from a company you know (your employer, a past client, or Harbor Freight's phase 2 list). Score all three on the nine criteria with the <a href="../templates/use-case-scorecard.html">scorecard</a>. Write one line on each red flag.</li>
+<li>Pick three candidate use cases from a company you know (your employer, a past client, or Tidewell Freight's phase 2 list). Score all three on the nine criteria with the <a href="../templates/use-case-scorecard.html">scorecard</a>. Write one line on each red flag.</li>
 <li>For the winner, fill in the <a href="../templates/pilot-plan.html">pilot plan</a>: slice one, out of scope, one primary metric, two guardrails, one adoption measure, each with a target and a minimum.</li>
 <li>Write the decision rule for that plan in the three line form above. Then test it: invent three sets of results (one for each line) and check the rule gives an answer without any argument.</li>
 <li>Write the baseline method: which metrics come from system history, which need two weeks of collection, who the comparison group is, and who signs.</li>
@@ -470,7 +476,7 @@ Chance of a false alarm          = about 1 in 10, with no real change in quality
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>

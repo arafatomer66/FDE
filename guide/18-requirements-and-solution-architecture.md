@@ -13,7 +13,7 @@ Capture four kinds of requirements:
 | Kind | Question | Example |
 |------|----------|---------|
 | **Functional** | What must it do? | "Draft a reply for WISMO tickets using order + tracking data" |
-| **Non functional** | How well? | "Draft appears in under 5 seconds for 95% of tickets" |
+| **Non functional** | How well? | "Draft appears within 8 seconds for 95% of requests" |
 | **Constraints** | What can't change? | "Must run inside their AWS account, data stays in eu-west-1" |
 | **Acceptance criteria** | How do we check it? | "On the 150 case eval, ≥ 88% of drafts pass, and none has a wrong policy or a wrong order fact" |
 
@@ -26,7 +26,7 @@ so that I can answer damaged item tickets without searching Confluence.
 Acceptance:
 - Given a damaged item ticket with an order number
 - When I click "Draft reply"
-- Then I see a draft within 5 seconds that cites the current damage policy
+- Then I see a draft within 8 seconds that cites the current damage policy
 - And nothing is sent until I press Send
 ```
 
@@ -63,12 +63,12 @@ A good spec is short. Use [templates/solution-spec.md](../templates/solution-spe
 
 ### A filled in spec excerpt
 
-Here's part of the spec for Harbor Freight Co. (our fictional customer), slice one. It follows the [template](../templates/solution-spec.md). All names and numbers are examples.
+Here's part of the spec for Tidewell Freight Co. (our fictional customer), slice one, as it stood at version 1.2 in week 4. It follows the [template](../templates/solution-spec.md) and is a shortened version of the spec in the [case study documents](../case-study/documents.md#9-solution-spec), which wins if the two ever disagree. All names and numbers are examples.
 
 ```markdown
 # Solution spec: reply drafting for WISMO and damaged item tickets
 
-Version: 0.3   Author: Alex Rivera (FDE)   Reviewed by (customer): Marcus Oyelaran (support lead)   Reviewed by (their engineers): Priya Nair (platform engineer)
+Version: 1.2 (week 4)   Author: Alex Rivera (FDE)   Reviewed by (customer): Marcus Oyelaran (support lead)   Reviewed by (their engineers): Priya Nair (platform engineer)
 
 ## 1. Problem and goal
 Team B (15 agents) spends most of each WISMO and damaged item ticket looking up the
@@ -87,14 +87,14 @@ Functional
 - F5 Thumbs up or down on every draft, stored with the draft
 
 Non functional
-- N1 Draft appears in under 5 seconds for 95% of tickets
+- N1 Draft shown within 8 seconds for 95% of requests
 - N2 Handles Team B's peak hour without queueing more than 10 seconds
 - N3 If the model or a tool is down, the sidebar says so and the agent works as before
 
 Constraints
-- C1 Runs in Harbor Freight's own AWS account. The model is called through Amazon Bedrock in the same account
-- C2 Orders DB access is read only, through two views, no payment columns
-- C3 Only pages in the "current policies" Confluence space are used
+- C1 Runs in Tidewell Freight's own AWS account. The model is called through Amazon Bedrock in the same account
+- C2 Orders DB access is read only, from the replica, through one view, no payment or address columns
+- C3 Only pages in the "Support Policies: Current" Confluence space are indexed (added in week 4, decision D7, after a draft quoted a superseded damage policy from an old space. Versions 0.1 to 1.1 indexed every space with policies in it)
 
 ## 4. Acceptance criteria
 | # | Given | When | Then | Test / eval |
@@ -108,7 +108,7 @@ Constraints
 ## 8. Failure modes
 | Failure | Detection | Behaviour the user sees |
 |---------|-----------|-------------------------|
-| Model unavailable or slow | Timeout at 8 seconds, error rate alert | "Drafting unavailable right now" |
+| Model unavailable or slow | Timeout at 15 seconds, error rate alert | "Drafting unavailable right now" |
 | Orders DB down | Tool error | Draft is not produced. Message names the cause |
 | No policy section found | Retrieval returns nothing above threshold | Draft with "AGENT NOTE: no policy found, check manually" |
 ```
@@ -116,10 +116,11 @@ Constraints
 Things to notice:
 
 - **Out of scope is written down.** When someone asks for Spanish in week three, you point at this line and open a change request
-- **Every non functional requirement has a number.** "Fast" can't be tested. "Under 5 seconds for 95%" can
+- **Every non functional requirement has a number.** "Fast" can't be tested. "Within 8 seconds for 95%" can
 - **A2 has a zero tolerance line.** Some failures aren't averages. One promised refund is one too many, so it gets its own rule
 - **Acceptance criteria name their test.** A1 and A2 become the eval set (module 09). A3 to A5 become ordinary tests
 - **Two reviewers on the customer side.** The support lead checks it solves the right problem. Their engineer checks it can live in their stack
+- **C3 says when and why it arrived.** It wasn't in the spec Alex built from. It came out of the week 4 incident. A constraint you learn mid pilot goes in with its date and the decision behind it, so nobody later thinks the original design ignored it
 
 ### The spec review meeting
 
@@ -186,20 +187,26 @@ When the customer or your account team asks "how long?":
 4. List risks that would blow the estimate
 5. Add time for the stuff people forget: security review, access, evals, user training, handover
 
+Here is the build estimate from the Tidewell Freight spec, exactly as in the [case study](../case-study/documents.md#9-solution-spec):
+
 ```
-| Piece                        | Best | Likely | Worst | Assumes                  |
-|------------------------------|------|--------|-------|--------------------------|
-| Zendesk sidebar app          | 2d   | 3d     | 5d    | Admin access to sandbox  |
-| Orders + tracking tools      | 2d   | 4d     | 8d    | Read replica available   |
-| Policy retrieval + citations | 2d   | 3d     | 5d    | One "current" space      |
-| Eval set (150 cases)         | 2d   | 3d     | 4d    | QA team lead 4 hrs/week  |
-| Security review support      | 1d   | 2d     | 10d   | Review starts week 0     |
-| Onboarding + handover        | 2d   | 3d     | 4d    |                          |
+| Piece                        | Best | Likely | Worst | Assumes                                   |
+|------------------------------|------|--------|-------|-------------------------------------------|
+| Sidebar app                  | 2d   | 3d     | 5d    | Priya can install private apps            |
+| Tools: orders, tracking      | 1d   | 2d     | 6d    | Replica access on time                    |
+| Policy index and retrieval   | 1d   | 2d     | 3d    | One current version of each policy        |
+| Prompt, schema, eval harness | 2d   | 3d     | 4d    | Elena's graded references by week 1, Thu  |
+| Logging and dashboard        | 1d   | 1d     | 2d    |                                           |
+| Total                        | 7d   | 11d    | 20d   |                                           |
 ```
 
-Quote the likely total with the range, and name the one assumption that matters most. For the table above that's 18 days likely, 11 best, 36 worst, and what I'd say out loud is:
+That's my days of build. The waits that people forget (the security review, the database access, training, handover) are calendar time, not build days, so they go on the pilot plan timeline and the tracker in [module 23](23-security-procurement-legal.md), each with an owner and a date. Don't bury them inside a build estimate where nobody can see them slipping.
 
-> "About three and a half weeks of build, likely. It could be two if access lands on day one. The big risk is the security review: if it starts late, it alone can add two weeks. Can we start it this week?"
+Quote the likely total with the range, and name the one assumption that matters most. For the table above that's 11 days likely, 7 best, 20 worst, and what I'd say out loud is:
+
+> "About eleven working days of build, likely, so a bit over two weeks. Seven if the orders database access lands on day one. The worst case is twenty, about four weeks, and the thing that gets us there is that access. Can we request it today?"
+
+The worst case nearly happened. Replica access took 6 working days against a promised 2, the build ran on a sample export meanwhile, and the actual build was 12 days: just over the likely figure, well inside the range. The second assumption, one current version of each policy, was false too, and cost a day in week 4.
 
 Never give a single number. A single number becomes a promise, and the range is the honest answer.
 
@@ -215,7 +222,7 @@ Never give a single number. A single number becomes a promise, and the range is 
 ## Practice
 
 1. Take a feature you built recently. Write the four kinds of requirements for it, three of each. **Deliverable:** one page. Mark every requirement that has no number or no test
-2. Write the Harbor Freight spec sections that the excerpt above skips (2 users and stories, 6 data flow, 7 interfaces) using the [template](../templates/solution-spec.md). **Deliverable:** the completed spec
+2. Write the Tidewell Freight spec sections that the excerpt above skips (2 users and stories, 6 data flow, 7 interfaces) using the [template](../templates/solution-spec.md). **Deliverable:** the completed spec
 3. Give your spec to a coding agent in plan mode and ask for a plan only. **Deliverable:** a list of every question or wrong assumption in its plan. Each one is a gap in your spec. Fix the spec and repeat until the plan is boring
 4. Draw the architecture diagram and the data flow table for the same feature. **Deliverable:** one diagram, one table, and the seven decisions from "Decisions to write down", each with a one line why, entered in the [decision log](../templates/decision-log.md)
 5. Estimate the build as a ranged table with assumptions. Then build it (or look at how long it really took) and compare. **Deliverable:** the table with an "actual" column and one sentence on the biggest miss

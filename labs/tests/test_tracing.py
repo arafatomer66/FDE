@@ -60,7 +60,9 @@ def test_model_call_spans_carry_tokens_stop_reason_cost_and_latency(traced):
     assert [a["gen_ai.usage.output_tokens"] for a in calls] == [80, 120, 150]
     assert [a["app.stop_reason"] for a in calls] == ["tool_use", "tool_use", "end_turn"]
     assert [list(a["gen_ai.response.finish_reasons"]) for a in calls] == [["tool_use"], ["tool_use"], ["end_turn"]]
-    assert calls[1]["app.cache_read_tokens"] == 900 and calls[0]["app.cache_read_tokens"] == 0
+    assert calls[1]["gen_ai.usage.cache_read.input_tokens"] == 900 and calls[0]["gen_ai.usage.cache_read.input_tokens"] == 0
+    assert all(a["gen_ai.usage.cache_creation.input_tokens"] == 0 for a in calls)
+    assert all(a["gen_ai.provider.name"] == "anthropic" for a in calls)
     for a in calls:
         assert a["gen_ai.operation.name"] == "chat" and a["gen_ai.request.model"] == lab13.MODEL
         assert a["gen_ai.request.max_tokens"] == lab03.MAX_TOKENS
@@ -176,9 +178,9 @@ def test_real_sdk_response_objects_are_read_correctly(traced):
     reply, spans = traced(client)
     assert reply == "Hi Rina."
     first, second = [s.attributes for s in spans if s.name == "model_call"]
-    assert (first["gen_ai.usage.input_tokens"], first["gen_ai.usage.output_tokens"], first["app.cache_read_tokens"]) == (500, 60, 400)
+    assert (first["gen_ai.usage.input_tokens"], first["gen_ai.usage.output_tokens"], first["gen_ai.usage.cache_read.input_tokens"]) == (500, 60, 400)
     assert first["app.tool_calls_requested"] == 1 and second["app.stop_reason"] == "end_turn"
-    assert second["app.cache_read_tokens"] == 0  # the field is missing on this response, not a crash
+    assert second["gen_ai.usage.cache_read.input_tokens"] == 0  # the field is missing on this response, not a crash
 
 
 def test_offline_demo_prints_the_tree_and_leaves_lab03_untouched(capsys):

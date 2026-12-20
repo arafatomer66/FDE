@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -117,7 +118,7 @@
 <li>Collect 50 to 200 real examples from the customer's actual work to start (anonymise if needed). Plan to grow it</li>
 <li>For each, write the expected output or the criteria for a good one. Get a domain expert from the customer to check them</li>
 <li>Include easy, typical, hard and edge cases. Include cases where the right answer is "I don't know" or "escalate"</li>
-<li>Keep a held out set you don't tune on. If you tune prompts against every case you have, your score is a memory test</li>
+<li>Keep a held out set you don't tune on. If you tune prompts against every case you have, your score is a memory test. The labs do this for retrieval: every question in <code>retrieval_eval.jsonl</code> and <code>hybrid_eval.jsonl</code> has a <code>split</code> field, <code>dev</code> or <code>test</code> (every third question). You tune on dev, read every dev miss, and look at test once when you report. Labs 08 and 11 only count the test misses, they don't list them, so you can't tune on them by accident</li>
 <li>Sample the way real traffic looks. If 70% of the in scope tickets are WISMO, about 70% of the set should be, plus a deliberate extra slice of rare, expensive cases</li>
 </ol>
 <h2 id="graders">Graders<a class="anchor" aria-label="Link to this section" href="#graders">#</a></h2>
@@ -209,7 +210,7 @@
     <span class="k">return</span> <span class="mf">0.0</span>
 </code></pre></div>
 
-<p>How to read them: low recall@k means the answer never reaches the model, so fix chunking, add keyword search, or raise k. Good recall with low MRR means the right chunk is there but buried, so add a reranker or pass fewer, better chunks. Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py"><code>08_retrieval_eval_and_judge.py</code></a> computes both.</p>
+<p>How to read them: low recall@k means the answer never reaches the model, so fix chunking, add keyword search, or raise k. Good recall with low MRR means the right chunk is there but buried, so add a reranker or pass fewer, better chunks. Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py"><code>08_retrieval_eval_and_judge.py</code></a> computes both, and lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py"><code>11_hybrid_retrieval.py</code></a> does the same per pipeline stage. Both report dev and test separately. Lab 11's held out numbers are worth a look: on its 24 test questions the offline reranker lifts recall@5 but lowers recall@1 and MRR, a trade the dev table alone doesn't show you. And be honest about contamination. Lab 04's synonym table was written while looking at all 36 questions, before the split existed, so its test number is a little flattered, and the lab says so.</p>
 <h2 id="a-real-judge-prompt">A real judge prompt<a class="anchor" aria-label="Link to this section" href="#a-real-judge-prompt">#</a></h2>
 <p>A judge is a second model call that grades the first. Rules I follow:</p>
 <ul>
@@ -219,7 +220,7 @@
 <li><strong>Give it the same evidence a human grader would have:</strong> the ticket, the sources, the reply</li>
 <li><strong>Define the failure precisely,</strong> with the edge cases spelled out</li>
 </ul>
-<p>Here's the groundedness judge for the Harbor Freight reply drafts:</p>
+<p>Here's the groundedness judge for the Tidewell Freight reply drafts:</p>
 <div class="codehilite"><pre><span></span><code>You are grading a draft reply written for a customer support agent.
 Your only job is to decide whether the draft is GROUNDED.
 
@@ -307,7 +308,7 @@ kappa            = (0.87 − 0.576) / (1 − 0.576) = 0.69
 <h3 id="generated-answers-two-judges-not-one">Generated answers: two judges, not one<a class="anchor" aria-label="Link to this section" href="#generated-answers-two-judges-not-one">#</a></h3>
 <p>For a RAG system, run each question through retrieval and generation exactly as production does, save the answer with the chunks it was given, then ask two separate questions:</p>
 <ul>
-<li><strong>Grounded:</strong> is every claim in the answer supported by the chunks it was given? The judge sees the answer and the chunks. This is the prompt in the section above</li>
+<li><strong>Grounded:</strong> is every claim in the answer supported by the chunks it was given? The judge sees the answer and exactly those chunks, nothing else. This is the prompt in the section above. Lab 12 passes the judge the documents retrieval returned for that question. Hand it every policy instead and an answer that came from the model's memory, or from a page retrieval never returned, passes as grounded, and the "correct but not grounded" cell below stays empty when it shouldn't</li>
 <li><strong>Correct:</strong> does the answer say the same thing as the reference answer the expert wrote? The judge sees the question, the reference and the answer, and never the chunks</li>
 </ul>
 <div class="codehilite"><pre><span></span><code>You are grading an answer against a reference answer written by an expert.
@@ -329,7 +330,7 @@ Do not judge style. Do not use your own knowledge of the topic.
 Return JSON: "reason" (one or two sentences), then "verdict": "pass" or "fail".
 </code></pre></div>
 
-<p>You need both because they fail in different places. Made up example, 60 Harbor Freight policy questions:</p>
+<p>You need both because they fail in different places. Made up example, 60 Tidewell Freight policy questions:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -353,11 +354,11 @@ Return JSON: "reason" (one or two sentences), then "verdict": "pass" or "fail".
 </table></div>
 <ul>
 <li><strong>Grounded and correct (49):</strong> the only cell that counts as a pass. 49 of 60 is 82%</li>
-<li><strong>Grounded but wrong (4):</strong> the model faithfully repeated the wrong source. That's a retrieval or content problem: the wrong chunk, or an out of date page. Harbor Freight's week 4 error was this cell: the draft quoted the old 24 hour damage window from a page that should not have been in the index. A groundedness judge alone passes it</li>
+<li><strong>Grounded but wrong (4):</strong> the model faithfully repeated the wrong source. That's a retrieval or content problem: the wrong chunk, or an out of date page. Tidewell Freight's week 4 error was this cell: the draft quoted the old 24 hour damage window from a page that should not have been in the index. A groundedness judge alone passes it</li>
 <li><strong>Correct but not grounded (2):</strong> right by luck or from the model's memory. It passes a correctness check today and fails the day the policy changes. Count it as a fail</li>
 <li><strong>Neither (5):</strong> read the retrieved chunks first. If the right one wasn't there, it's a search problem</li>
 </ul>
-<p>Calibrate the correctness judge against people the same way as the groundedness judge. And keep the retrieval score from the same run next to these numbers, so each failure can be put in a cell and sent to the right fix.</p>
+<p>Calibrate the correctness judge against people the same way as the groundedness judge. And keep the retrieval score from the same run next to these numbers, so each failure can be put in a cell and sent to the right fix. Lab 12 prints this table for its own run and lists the ids in the two off diagonal cells.</p>
 <h3 id="agent-tasks-grade-what-it-did">Agent tasks: grade what it did<a class="anchor" aria-label="Link to this section" href="#agent-tasks-grade-what-it-did">#</a></h3>
 <p>For an agent, the reply text is the least reliable evidence. Grade the tool calls it made and the state it left behind, with code. A task case says what must happen and what must not:</p>
 <div class="codehilite"><pre><span></span><code><span class="n">case</span> <span class="o">=</span> <span class="p">{</span>
@@ -511,13 +512,13 @@ Return JSON: "reason" (one or two sentences), then "verdict": "pass" or "fail".
 <li><strong>Hard gates</strong> block the release. Keep them few and about things that hurt: safety cases, groundedness, the main quality score</li>
 <li><strong>Soft gates</strong> need a human to look and sign: latency, cost, small quality drops in one category</li>
 <li><strong>Thresholds are agreed with the customer before you run it,</strong> and written in the pilot plan. A bar set after seeing the score isn't a bar</li>
-<li><strong>Decide which number has to clear the bar, and say it.</strong> There are three choices. The strict one is the lower end of the interval: 92 of 100 is 92%, but the interval runs from about 85% to 96%, so it doesn't clear a 90% bar. You'd need 96 of 100. This is what lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py"><code>05_eval_harness.py</code></a> does: it fails the run when the lower end is under the bar, even if the score itself is over it. On its 66 tickets, 60 right looks like 91% but the interval runs from about 82% to 96%, and only 65 or 66 right clears a 90% bar. That's how little 66 cases can prove, and it's the reason to grow the set. The weaker choices are the score itself, or "no worse than the current version" on a paired comparison. Use a weaker one only when the set is too small for the strict one, write that down, and add something else that covers the gap (hard zeros, a live sample)</li>
+<li><strong>Decide which number has to clear the bar, and say it.</strong> There are three choices. The strict one is the lower end of the interval: 92 of 100 is 92%, but the interval runs from about 85% to 96%, so it doesn't clear a 90% bar. You'd need 96 of 100. This is what lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py"><code>05_eval_harness.py</code></a> does: it fails the run when the lower end is under the bar, even if the score itself is over it. On its 66 tickets, 60 right looks like 91% but the interval runs from about 82% to 96%, and only 65 or 66 right clears a 90% bar. That's how little 66 cases can prove, and it's the reason to grow the set. Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py"><code>12_end_to_end_eval.py</code></a> uses the same rule for its RAG and agent bars, so on its 12 questions and 8 tasks a live run can only say NOT PROVEN: even 12 of 12 has a low end of about 76%, and you need 35 of 35 before the low end clears 90%. The weaker choices are the score itself, or "no worse than the current version" on a paired comparison. Use a weaker one only when the set is too small for the strict one, write that down, and add something else that covers the gap (hard zeros, a live sample)</li>
 <li><strong>Gate the safety field separately.</strong> In the lab's tickets that field is <code>needs_human</code>: it decides whether a person sees a refund, a fraud report or a legal threat. A model can score well on category and still miss those, and good category accuracy doesn't buy back a missed escalation. Lab 05 gives <code>needs_human</code> two gates of its own: it has to clear its own bar, and not one ticket labelled <code>needs_human: true</code> may be predicted false</li>
 <li><strong>Repeat the run and compare in pairs before you call a change better.</strong> A gate tells you a version is good enough. It doesn't tell you version B beats version A. For that you need the repeat runs and the paired test from the sections above, both in lab 05</li>
 <li><strong>Safety cases are pass all.</strong> One followed injection is a fail, whatever the average says</li>
 <li><strong>The run is one command</strong> and its output is saved with the prompt version, model, effort and date</li>
 </ul>
-<h2 id="worked-example-harbor-freight-eval-plan">Worked example: Harbor Freight eval plan<a class="anchor" aria-label="Link to this section" href="#worked-example-harbor-freight-eval-plan">#</a></h2>
+<h2 id="worked-example-tidewell-freight-eval-plan">Worked example: Tidewell Freight eval plan<a class="anchor" aria-label="Link to this section" href="#worked-example-tidewell-freight-eval-plan">#</a></h2>
 <p>Slice one: reply drafts for WISMO and damaged item tickets, used by the 15 agents in Team B, every draft approved by an agent before sending. Everything here is a made up example that matches the <a href="../case-study/documents.html#9-solution-spec">case study</a>. The bars were agreed in week 1 with Marcus Oyelaran (support lead, the champion) and Elena Ruiz (QA team lead).</p>
 <p><strong>Eval sets</strong></p>
 <div class="table-wrap" tabindex="0"><table>
@@ -635,10 +636,10 @@ Return JSON: "reason" (one or two sentences), then "verdict": "pass" or "fail".
 <ol>
 <li>Build a 100 example eval for the classifier from module 04. The labs ship 66 labelled tickets in <code>labs/data/tickets.jsonl</code>. The other 34 are yours to write and label (reuse them if you did practice task 3 in module 04): use the rubric in the prompt of lab 02, label before you look at any model output, mark the hard ones with a note saying why, and if you can, have a second person label ten of them blind so you see where the rubric is unclear. Run the 100 against three model tiers. Deliverable: a chart of accuracy vs cost, with the confidence interval drawn on each point</li>
 <li>Write a binary judge for a RAG app. Label 50 answers yourself first, then run the judge. Deliverable: the confusion matrix, raw agreement, kappa, and the three disagreements you learned most from</li>
-<li>Write 20 retrieval questions for the docs in lab 04 with the right chunk marked. Deliverable: recall@1, recall@3 and MRR before and after one retrieval change</li>
+<li>Write 20 retrieval questions for lab 11's knowledge base (<code>labs/data/kb/</code>), each with the section that answers it marked, in the format of <code>labs/data/hybrid_eval.jsonl</code> (append them there, or point <code>EVAL_FILE</code> in lab 11 at your own file). Mark 7 of them <code>test</code> before you run anything. Make one retrieval change (a chunk size, a synonym, a reranker setting) and judge it on dev only. Lab 04 is the wrong place for this: it retrieves whole documents from six with k=2, so there are no chunks to mark and recall@3 means nothing there. Deliverable: recall@1, recall@5 and MRR on your dev questions before and after the change, then your test numbers once, and a sentence on whether test agreed with dev</li>
 <li>Run your eval 5 times without changing anything. Deliverable: mean, min, max, and the list of flaky cases with your guess at why each flips</li>
 <li>Change one sentence in your prompt and compare old vs new on the same cases. Deliverable: the 2×2 table, the p value from the function above, and a ship or don't ship call in two sentences</li>
-<li>Write the gate table for your project like the Harbor Freight one. Deliverable: measures, graders, thresholds, hard or soft</li>
+<li>Write the gate table for your project like the Tidewell Freight one. Deliverable: measures, graders, thresholds, hard or soft</li>
 <li>Run lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py"><code>12_end_to_end_eval.py</code></a>. Then write five agent task cases of your own for the lab 03 agent, including two where the right outcome is a handoff, and run each five times. Deliverable: the grounded by correct 2×2 table for the RAG answers, and a per task success table with steps and cost</li>
 </ol>
 <h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
@@ -704,7 +705,7 @@ Return JSON: "reason" (one or two sentences), then "verdict": "pass" or "fail".
 </li>
 <li><a href="#what-to-measure">What to measure</a></li>
 <li><a href="#evals-as-a-release-gate">Evals as a release gate</a></li>
-<li><a href="#worked-example-harbor-freight-eval-plan">Worked example: Harbor Freight eval plan</a></li>
+<li><a href="#worked-example-tidewell-freight-eval-plan">Worked example: Tidewell Freight eval plan</a></li>
 <li><a href="#workflow">Workflow</a></li>
 <li><a href="#practice">Practice</a></li>
 <li><a href="#check-yourself">Check yourself</a></li>
@@ -718,7 +719,7 @@ Return JSON: "reason" (one or two sentences), then "verdict": "pass" or "fail".
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>

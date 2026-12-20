@@ -56,7 +56,7 @@ Rules from the spec that trip people up:
 
 ### Worked example: draft a damaged item reply
 
-For Harbor Freight (our fictional customer), agents on Team B answer damaged item tickets all day. The folder:
+For Tidewell Freight (our fictional customer), agents on Team B answer damaged item tickets all day. The folder:
 
 ```
 .claude/skills/damaged-item-reply/
@@ -73,7 +73,7 @@ And `SKILL.md`:
 ```markdown
 ---
 name: damaged-item-reply
-description: Drafts a reply to a customer whose parcel arrived damaged, following Harbor Freight's damage policy. Use when a support ticket reports a damaged, broken, crushed or wet item and the agent asks for a draft reply.
+description: Drafts a reply to a customer whose parcel arrived damaged, following Tidewell Freight's damage policy. Use when a support ticket reports a damaged, broken, crushed or wet item and the agent asks for a draft reply.
 ---
 
 # Damaged item reply

@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -106,7 +107,7 @@
 </blockquote>
 <p>The other modules teach skills. This one is the calendar: what you actually do, day by day, from the moment a deal is signed to the day you hand over. Plus the money side, because every pilot is really a business case.</p>
 <h2 id="before-you-arrive-week-0">Before you arrive (week 0)<a class="anchor" aria-label="Link to this section" href="#before-you-arrive-week-0">#</a></h2>
-<p>One sequence runs through this module, the <a href="../templates/index.html">templates</a> and the <a href="../case-study/documents.html#2-kickoff-agenda">case study</a>: the kickoff is the first meeting of week 0, discovery fills the rest of that week, and the pilot plan is signed at the start of week 1. So this checklist has two halves: what you do the week before, and what you do in week 0 itself.</p>
+<p>One sequence runs through this module, the <a href="../templates/index.html">templates</a> and the <a href="../case-study/documents.html#2-kickoff-agenda">case study</a>: the kickoff is the first meeting of week 0, discovery fills the rest of that week, and the pilot plan is signed on the Monday of week 1. So this checklist has two halves: what you do the week before, and what you do in week 0 itself.</p>
 <p><strong>The week before the kickoff.</strong></p>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/15-engagement-playbook.html#990eb4aa" ><span>Read everything sales has: call notes, the use case they sold, the contract scope. Find the gap between what was promised and what's realistic now, not in week 3</li>
@@ -138,7 +139,7 @@
 <li>Three open questions you want answered in the meeting</li>
 </ul>
 <h3 id="timed-agenda-60-minutes">Timed agenda (60 minutes)<a class="anchor" aria-label="Link to this section" href="#timed-agenda-60-minutes">#</a></h3>
-<p>This is the same agenda as the <a href="../templates/kickoff.html">kickoff template</a>, and the one Harbor Freight's kickoff ran to.</p>
+<p>This is the same agenda as the <a href="../templates/kickoff.html">kickoff template</a>, and the one Tidewell Freight's kickoff ran to.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -201,7 +202,7 @@
 </table></div>
 <p>Get the sponsor to speak first after the introductions. Ten minutes from them does more for adoption than fifty from you.</p>
 <h3 id="the-kickoff-email">The kickoff email<a class="anchor" aria-label="Link to this section" href="#the-kickoff-email">#</a></h3>
-<p>Send it the same day. Example for Harbor Freight Co. (fictional, and it matches the <a href="../case-study/documents.html#2-kickoff-agenda">kickoff in the case study</a>, which was held on the Monday of week 0, before the use case was chosen). Alex is the FDE, Dana Whitfield the COO and sponsor, Marcus Oyelaran the support lead and champion, Priya Nair the platform engineer, Tom Becker the IT security lead:</p>
+<p>Send it the same day. Example for Tidewell Freight Co. (fictional, and it matches the <a href="../case-study/documents.html#2-kickoff-agenda">kickoff in the case study</a>, which was held on the Monday of week 0, before the use case was chosen). Alex is the FDE, Dana Whitfield the COO and sponsor, Marcus Oyelaran the support lead and champion, Priya Nair the platform engineer, Tom Becker the IT security lead:</p>
 <blockquote>
 <p><strong>Subject: Support AI pilot: kickoff summary and this week's actions</strong></p>
 <p>Thanks all for today. Here's what we agreed.</p>
@@ -236,9 +237,9 @@
 </ul>
 <p>Then in week 1:</p>
 <ul>
-<li>Get the pilot plan signed, with the baseline, the comparison group, the success measures and the decision rule in it</li>
+<li>Get the pilot plan signed on the Monday, with the baseline, the comparison group, the success measures and the decision rule in it</li>
 <li>Build an ugly end to end prototype on real (or realistic) data</li>
-<li>Collect the first 50 real examples for the eval set, and plan to grow it past 100 (<a href="../guide/09-evaluation.html">module 09</a> on why small sets prove little). Harbor Freight had 150 graded tickets by the end of week 1</li>
+<li>Collect the first 50 real examples for the eval set, and plan to grow it past 100 (<a href="../guide/09-evaluation.html">module 09</a> on why small sets prove little). Tidewell Freight had 150 graded tickets by the end of week 1. They were historical tickets, masked before use, and the security lead gave an interim written approval for exactly that on the Monday, before his full pilot approval on the Friday. Real customer data needs a yes first, so ask for that small interim step instead of waiting for the full review</li>
 <li>Chase access and the security review. These are the two things most likely to move your dates</li>
 </ul>
 <h2 id="the-rhythm-weeks-2-to-6">The rhythm (weeks 2 to 6)<a class="anchor" aria-label="Link to this section" href="#the-rhythm-weeks-2-to-6">#</a></h2>
@@ -270,8 +271,9 @@
 </table></div>
 <h2 id="readout-and-handover">Readout and handover<a class="anchor" aria-label="Link to this section" href="#readout-and-handover">#</a></h2>
 <ul>
+<li>A data cut-off after the measurement window closes, then the pre read two working days before the readout. Tidewell Freight's window was weeks 5 and 6, the cut-off Monday of week 7, the pre read Tuesday and the readout Thursday. Don't squeeze the readout into the last days of the window: your numbers would cover less than you claim</li>
 <li>Results against the agreed measures, guardrails, adoption, user quotes. The readout structure is in <a href="../guide/17-completing-a-project.html">module 17</a>, the form in <a href="../templates/exec-readout.html">templates/exec-readout.md</a></li>
-<li>Recommendation: scale, adjust or stop, with what it needs</li>
+<li>Recommendation: scale, adjust and extend, or stop and review, with what it needs</li>
 <li>Handoff document walked through with the owner</li>
 <li>Next workload candidates, scored</li>
 </ul>
@@ -323,14 +325,14 @@
 </tr>
 </tbody>
 </table></div>
-<p>Putting "fix it without AI" on the page is what makes the rest believable.</p>
+<p>Putting "fix it without AI" on the page is what makes the rest believable. Tidewell Freight's <a href="../case-study/documents.html#7-business-case">business case</a> priced it as option D: an order and tracking panel in plain code, better macros, tidier policy pages. My estimate was $24,000 one off and $600 a month for about 473 hours a month saved. It paid back faster than the AI option (1.9 months against 3.0), and I said so. It lost because the goal was peak season and it covered only about 5 people at peak against 13, and because its biggest saving, the lookups, was already inside the AI option. When the cheap option wins on cost, say it, then say what it doesn't do.</p>
 <h3 id="capacity-saving-is-not-cash-saving">Capacity saving is not cash saving<a class="anchor" aria-label="Link to this section" href="#capacity-saving-is-not-cash-saving">#</a></h3>
 <p>This is the mistake that gets business cases thrown out by finance.</p>
 <ul>
 <li><strong>Capacity saving:</strong> hours freed up. Real, but nobody's bank balance changes. The team can absorb more volume, clear a backlog, or spend longer on hard cases</li>
 <li><strong>Cash saving:</strong> money that actually isn't spent. Fewer temps hired, less overtime paid, an outsourcing contract reduced, a planned hire not made</li>
 </ul>
-<p>Hours multiplied by loaded hourly cost is the <strong>value of capacity</strong>. It only becomes cash when someone makes a decision that removes a cost. Say which one you're claiming. At Harbor Freight the honest claim is: "This frees about 1,137 hours a month. That becomes cash only if you hire fewer temps for peak season, and that's the COO's decision."</p>
+<p>Hours multiplied by loaded hourly cost is the <strong>value of capacity</strong>. It only becomes cash when someone makes a decision that removes a cost. Say which one you're claiming. At Tidewell Freight the honest claim is: "This frees about 1,137 hours a month. That becomes cash only if you hire fewer temps for peak season, and that's the COO's decision."</p>
 <h3 id="an-honest-roi-model">An honest ROI model<a class="anchor" aria-label="Link to this section" href="#an-honest-roi-model">#</a></h3>
 <div class="codehilite"><pre><span></span><code>Saving per assisted task  = baseline minutes − minutes when the tool is used
 Usage rate                = share of eligible tasks where the tool is actually used
@@ -343,7 +345,7 @@ Payback in months         = one time cost (build + rollout + training) ÷ net va
 
 <p>Two things people leave out: the usage rate (it is never 100%) and the one time cost (your time and the customer's time aren't free).</p>
 <p>One trap with the usage rate: check how the saving was measured before you multiply. If you timed only the tasks where the tool was used, multiply by the usage rate. If you measured every in scope task, used or not, the usage rate is already inside your average, and multiplying again counts it twice.</p>
-<p><strong>Worked example.</strong> Harbor Freight Co. is fictional and every number here is made up for teaching. They match the <a href="../case-study/index.html#roi-with-the-working">case study</a> and the filled in <a href="../case-study/documents.html#7-business-case">business case</a>.</p>
+<p><strong>Worked example.</strong> Tidewell Freight Co. is fictional and every number here is made up for teaching. They match the <a href="../case-study/index.html#roi-with-the-working">case study</a> and the filled in <a href="../case-study/documents.html#7-business-case">business case</a>.</p>
 <p>The pilot measured handle time across every in scope ticket Team B handled, whether the agent used the draft or not. So the measured saving already includes the 70% draft use. The other three teams were measured over the same weeks without the tool and moved by −0.1 and +0.2 minutes, so the baseline didn't drift. Netting that off would change the total below by 0.6% (67,840 minutes instead of 68,240), which is noise, so the model uses Team B's plain before and after.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -506,7 +508,7 @@ In people       = 1,137 ÷ 140 productive hours a month = about 8.1 full time eq
 <h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Write a kickoff pre read and a timed 60 minute agenda for a real or realistic pilot. Then write the kickoff email you'd send afterwards, with decisions and named actions.</li>
-<li>Build the ROI model in a spreadsheet for one of your projects, with usage rate and one time cost as separate inputs. Add three sensitivity rows. If you have no project, rebuild the Harbor Freight example and check you get the same numbers.</li>
+<li>Build the ROI model in a spreadsheet for one of your projects, with usage rate and one time cost as separate inputs. Add three sensitivity rows. If you have no project, rebuild the Tidewell Freight example and check you get the same numbers.</li>
 <li>For the same project, write two sentences: one stating the capacity saving, one stating what decision would turn it into cash and who makes that decision.</li>
 <li>Write the one page business case with at least three options, including "do nothing" and "fix it without AI".</li>
 <li>Run the week 0 checklist against a past project. Which items did you skip, and what did each one cost you later?</li>
@@ -584,7 +586,7 @@ In people       = 1,137 ÷ 140 productive hours a month = about 8.1 full time eq
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>

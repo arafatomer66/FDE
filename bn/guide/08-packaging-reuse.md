@@ -56,7 +56,7 @@ spec এর যে নিয়মগুলোতে মানুষ হোঁ�
 
 ### হাতে ধরা উদাহরণ: damaged item এর reply এর খসড়া
 
-Harbor Freight এ (আমাদের কাল্পনিক কাস্টমার) Team B এর agent রা সারাদিন damaged item এর টিকেটের উত্তর দেয়। ফোল্ডারটা:
+Tidewell Freight এ (আমাদের কাল্পনিক কাস্টমার) Team B এর agent রা সারাদিন damaged item এর টিকেটের উত্তর দেয়। ফোল্ডারটা:
 
 ```
 .claude/skills/damaged-item-reply/
@@ -73,7 +73,7 @@ Harbor Freight এ (আমাদের কাল্পনিক কাস্ট�
 ```markdown
 ---
 name: damaged-item-reply
-description: Drafts a reply to a customer whose parcel arrived damaged, following Harbor Freight's damage policy. Use when a support ticket reports a damaged, broken, crushed or wet item and the agent asks for a draft reply.
+description: Drafts a reply to a customer whose parcel arrived damaged, following Tidewell Freight's damage policy. Use when a support ticket reports a damaged, broken, crushed or wet item and the agent asks for a draft reply.
 ---
 
 # Damaged item reply

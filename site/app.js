@@ -167,11 +167,13 @@
   };
   const mark = i => {
     $$("li", list).forEach((li, n) => { li.classList.toggle("sel", n === i); if (li.id) li.setAttribute("aria-selected", String(n === i)); });
-    i >= 0 ? input.setAttribute("aria-activedescendant", "sr-" + i) : input.removeAttribute("aria-activedescendant");
+    const has = i >= 0 && document.getElementById("sr-" + i);
+    input.setAttribute("aria-expanded", String(!!list.querySelector('[role="option"]')));
+    has ? input.setAttribute("aria-activedescendant", "sr-" + i) : input.removeAttribute("aria-activedescendant");
   };
   const open = async () => {
     if (!modal) return;
-    lastFocus = document.activeElement;
+    lastFocus = document.activeElement && document.activeElement !== document.body ? document.activeElement : ($("#article") || $("#main"));
     modal.hidden = false;
     input.value = "";
     await load();
@@ -189,7 +191,7 @@
     if (!modal || modal.hidden) return;
     const items = $$("li", list);
     if (e.key === "Tab") { e.preventDefault(); input.focus(); }  // combobox: focus stays on the input, arrows move the option
-    if (e.key === "ArrowDown") sel = Math.min(sel + 1, items.length - 1);
+    if (e.key === "ArrowDown") sel = Math.min(sel + 1, Math.max(0, $$('[role="option"]', list).length - 1));
     if (e.key === "ArrowUp") sel = Math.max(sel - 1, 0);
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();

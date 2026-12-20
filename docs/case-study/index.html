@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Worked case study: a full pilot, start to finish · FDE Field Guide</title>
-<meta name="description" content="Harbor Freight Co. is a mid sized logistics company. 60 support agents handle about 40,000 email and chat tickets a month. The COO tells the account team:…">
+<meta name="description" content="Tidewell Freight Co. is a mid sized logistics company. 60 support agents handle about 40,000 email and chat tickets a month. The COO tells the account team:…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE Field Guide">
 <meta property="og:title" content="Worked case study: a full pilot, start to finish">
-<meta property="og:description" content="Harbor Freight Co. is a mid sized logistics company. 60 support agents handle about 40,000 email and chat tickets a month. The COO tells the account team:…">
+<meta property="og:description" content="Tidewell Freight Co. is a mid sized logistics company. 60 support agents handle about 40,000 email and chat tickets a month. The COO tells the account team:…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/case-study/index.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -102,11 +103,11 @@
       <div class="eyebrow">Practice</div>
       <h1 id="worked-case-study-a-full-pilot-start-to-finish">Worked case study: a full pilot, start to finish<a class="anchor" aria-label="Link to this section" href="#worked-case-study-a-full-pilot-start-to-finish">#</a></h1>
 <blockquote>
-<p><strong>Fictional example.</strong> "Harbor Freight Co." and every number below are made up for teaching. The shape (stages, documents, decisions) is what a real engagement looks like. Use it as a model answer next to the blank <a href="../templates/index.html">templates</a>.</p>
+<p><strong>Fictional example.</strong> "Tidewell Freight Co." and every number below are made up for teaching. The shape (stages, documents, decisions) is what a real engagement looks like. Use it as a model answer next to the blank <a href="../templates/index.html">templates</a>.</p>
 <p>This page is the story. Every document the FDE wrote along the way (20 of them, from the stakeholder map to the handoff) is filled in on the <a href="../case-study/documents.html">documents page</a>.</p>
 </blockquote>
 <h2 id="the-ask">The ask<a class="anchor" aria-label="Link to this section" href="#the-ask">#</a></h2>
-<p>Harbor Freight Co. is a mid sized logistics company. 60 support agents handle about 40,000 email and chat tickets a month. The COO tells the account team: "We want AI in customer support."</p>
+<p>Tidewell Freight Co. is a mid sized logistics company. 60 support agents handle about 40,000 email and chat tickets a month. The COO tells the account team: "We want AI in customer support."</p>
 <p>That's not a use case yet. It's a direction.</p>
 <h2 id="before-week-0-the-paperwork">Before week 0: the paperwork<a class="anchor" aria-label="Link to this section" href="#before-week-0-the-paperwork">#</a></h2>
 <p>The FDE doesn't walk in the day after the COO asks. The account lead started the paperwork a month earlier, and it's the reason week 0 could start on time.</p>
@@ -140,7 +141,12 @@
 <td>Week 1, Monday, signed with the plan</td>
 </tr>
 <tr>
-<td>Security review for the pilot (15 agents, read only)</td>
+<td>Interim security approval for masked historical tickets (eval set and prototype only)</td>
+<td>1 working day after the one pager</td>
+<td>Week 1, Monday</td>
+</tr>
+<tr>
+<td>Security review for the pilot (15 agents, read only, live tickets)</td>
 <td>About 2 weeks from the first email</td>
 <td>Week 1, Friday, with two conditions</td>
 </tr>
@@ -161,8 +167,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>Week 0 ran under the NDA and the master agreement and wasn't charged. The pilot fee covers weeks 1 to 6. The security one pager couldn't be written before there was a use case, so before the kickoff the FDE sent one page on where the model would run and asked the security lead how his review works. The real one pager went out on the Friday of week 0, the day the use case was chosen.</p>
-<p><strong>What usually takes longer.</strong> This went fast for reasons you can design for. The model ran inside Harbor Freight's own AWS account under an agreement they already had, so no new company was processing their data and no new data processing agreement was needed. The pilot was read only with a person sending every reply. Harbor Freight is mid sized, with one security reviewer and no AI governance board. Change any of those and add weeks: a vendor hosted model that sees personal data, a regulated industry, or a big company's supplier onboarding queue can each outlast this whole pilot. <a href="../guide/23-security-procurement-legal.html">Module 23</a> has the tracker and how to keep the tracks moving. (Document: <a href="../case-study/documents.html#2-kickoff-agenda">the full tracker</a>, under the kickoff.)</p>
+<p>Week 0 ran under the NDA and the master agreement and wasn't charged. The pilot fee covers weeks 1 to 6 and the readout in week 7. The security one pager couldn't be written before there was a use case, so before the kickoff the FDE sent one page on where the model would run and asked the security lead how his review works. The real one pager went out on the Friday of week 0, the day the use case was chosen.</p>
+<p><strong>What usually takes longer.</strong> This went fast for reasons you can design for. The model ran inside Tidewell Freight's own AWS account under an agreement they already had, so no new company was processing their data and no new data processing agreement was needed. The pilot was read only with a person sending every reply. Tidewell Freight is mid sized, with one security reviewer and no AI governance board. Change any of those and add weeks: a vendor hosted model that sees personal data, a regulated industry, or a big company's supplier onboarding queue can each outlast this whole pilot. <a href="../guide/23-security-procurement-legal.html">Module 23</a> has the tracker and how to keep the tracks moving. (Document: <a href="../case-study/documents.html#2-kickoff-agenda">the full tracker</a>, under the kickoff.)</p>
 <h2 id="week-0-discovery">Week 0: discovery<a class="anchor" aria-label="Link to this section" href="#week-0-discovery">#</a></h2>
 <p>The week opens with the <a href="../case-study/documents.html#2-kickoff-agenda">kickoff</a> on Monday, before any use case is chosen: its job is to agree where to look, how one workflow gets picked, and who owns access and security. Then the FDE runs three sessions: one with the COO, one with the support lead, and two hours sitting next to agents. (Documents: <a href="../case-study/documents.html#1-stakeholder-map">stakeholder map</a>, <a href="../case-study/documents.html#3-discovery-summary">discovery summary</a>, <a href="../case-study/documents.html#4-process-map">process map</a>.)</p>
 <p>What they learn:</p>
@@ -270,7 +276,7 @@
 <p><strong>Out of scope.</strong> Other ticket types, automatic sending, refunds, phone channel, routing.</p>
 <p><strong>Decisions (module 05).</strong></p>
 <ul>
-<li>Entry point: Claude through Amazon Bedrock inside Harbor Freight's own AWS account, embedded in Zendesk as a sidebar app (agents live in Zendesk, so no extra clicks, and the data stays inside the cloud account security already approved)</li>
+<li>Entry point: Claude through Amazon Bedrock inside Tidewell Freight's own AWS account, embedded in Zendesk as a sidebar app (agents live in Zendesk, so no extra clicks, and the data stays inside the cloud account security already approved)</li>
 <li>Features: tool use (orders DB, tracking API), retrieval over policies with citations, structured output for the draft and its confidence</li>
 <li>Model: prototyped on the top tier. On the 150 case eval, the mid tier scored within 1 point and cost about half, so it ships with the mid tier. Revisit at the readout</li>
 <li>Context: policies retrieved per ticket, order data via read only tools using a scoped service account</li>
@@ -362,17 +368,19 @@
 <ul>
 <li>Target met and guardrails hold → scale (to all 60 agents before peak)</li>
 <li>Between minimum and target → adjust and extend (3 more weeks with fixes)</li>
-<li>Below minimum OR any guardrail broken → stop and review</li>
+<li>Primary below minimum OR any guardrail broken → stop and review</li>
+<li>Adoption below its minimum → adjust and extend, even if everything else is met</li>
 </ul>
-<p>The final numbers come from weeks 5 and 6, from the same Zendesk report and the same QA rubric as the baseline, across every in scope ticket Team B handled, whether the agent used the draft or not. (Document: <a href="../case-study/documents.html#8-pilot-plan">full pilot plan</a>.)</p>
+<p>The final numbers come from weeks 5 and 6, from the same Zendesk report and the same QA rubric as the baseline, across every in scope ticket Team B handled, whether the agent used the draft or not. The data cut-off is Monday of week 7, the pre read goes out Tuesday and the readout is Thursday, so the results cover the whole window. (Document: <a href="../case-study/documents.html#8-pilot-plan">full pilot plan</a>.)</p>
 <h2 id="weeks-1-to-6-what-actually-happened">Weeks 1 to 6: what actually happened<a class="anchor" aria-label="Link to this section" href="#weeks-1-to-6-what-actually-happened">#</a></h2>
 <ul>
-<li><strong>Week 1.</strong> Access to the orders DB took 6 days (expected 2). The FDE built against a sample export meanwhile, so no time was lost. Eval set v1: 150 real tickets with QA graded reference replies</li>
+<li><strong>Week 1.</strong> Access to the orders DB took 6 days (expected 2). The FDE built against a sample export meanwhile, so no time was lost. Eval set v1: 150 real historical tickets with QA graded reference replies, masked before use. The security lead gave an interim approval for exactly that on Monday, and the full pilot approval on Friday</li>
 <li><strong>Week 2.</strong> First wave of 15 agents onboarded in a one hour hands on session. Two agents loved it, three ignored it</li>
 <li><strong>Week 3.</strong> Top complaint: drafts too long and too formal. Fixed the prompt with three real "great reply" examples from the best agents. Draft use jumped from 41% to 67%</li>
 <li><strong>Week 4.</strong> A draft quoted the old 24 hour damage window instead of the new 48 hours. Cause: two versions of the damage policy in Confluence, the current one and a superseded one in an old space nobody had archived, and the index had both. In discovery the FDE had been told there was one current version and hadn't checked. Fix: retrieval limited to the "Support Policies: Current" space, and the case added to the eval set. Logged in the risk register and told the sponsor the same day</li>
 <li><strong>Week 5.</strong> Newer agents gained the most, which matches published research on support copilots. The support lead asked for routing, which went on the phase 2 list</li>
-<li><strong>Week 6.</strong> Readout</li>
+<li><strong>Week 6.</strong> Measurement window closes. Security approval for production</li>
+<li><strong>Week 7.</strong> Data cut-off on Monday, pre read on Tuesday, readout on Thursday</li>
 </ul>
 <p>(Documents: <a href="../case-study/documents.html#11-risk-register">risk register</a>, <a href="../case-study/documents.html#12-decision-log">decision log</a>, <a href="../case-study/documents.html#13-weekly-update-week-4">week 4 update</a>, <a href="../case-study/documents.html#14-change-request">change request for routing</a>.)</p>
 <h2 id="results">Results<a class="anchor" aria-label="Link to this section" href="#results">#</a></h2>
@@ -381,7 +389,7 @@
 <tr>
 <th>Metric</th>
 <th>Baseline</th>
-<th>Week 6</th>
+<th>Weeks 5 and 6</th>
 <th>Target</th>
 <th>Result</th>
 </tr>
@@ -445,7 +453,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>"Week 6" means the measurement window, weeks 5 and 6: about 2,400 in scope tickets, the same size as the baseline.</p>
+<p>"Weeks 5 and 6" is the measurement window: about 2,400 in scope tickets, the same size as the baseline. The reopen rate is the one number the cut-off squeezes: tickets solved in the last four days of week 6 hadn't had their full 7 days. If they reopen at the baseline 9%, the window reads 8.4%, still inside the limit, and a rerun with full windows a week later read 8%.</p>
 <p>The percentages: WISMO (7.8 − 4.6) ÷ 7.8 = 41%. Damaged item (11.4 − 7.9) ÷ 11.4 = 31%.</p>
 <p><strong>Was it the tool, or the fortnight?</strong> The comparison group, same weeks, same report, no tool:</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -578,7 +586,7 @@
 <li>At 140 productive hours per agent per month (my assumption: a full time month less breaks, meetings and training), that's 1,137 ÷ 140 = about 8.1 full time equivalents</li>
 <li>At peak, volume is 60% higher: 1,137 × 1.6 = about 1,820 hours, or 13.0 full time equivalents</li>
 </ul>
-<p><strong>Step 5. Value.</strong> At a $28 loaded hourly cost: 1,137 × $28 = about $31,800 a month. This is <strong>capacity</strong>, not cash. Nobody's budget goes down because agents have time back. It turns into cash only if Harbor Freight hires fewer peak season temps.</p>
+<p><strong>Step 5. Value.</strong> At a $28 loaded hourly cost: 1,137 × $28 = about $31,800 a month. This is <strong>capacity</strong>, not cash. Nobody's budget goes down because agents have time back. It turns into cash only if Tidewell Freight hires fewer peak season temps.</p>
 <p><strong>Step 6. Costs.</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -597,7 +605,7 @@
 <td>fixed fees: $45,000 pilot, $27,000 rollout</td>
 </tr>
 <tr>
-<td>Harbor Freight engineering and IT time</td>
+<td>Tidewell Freight engineering and IT time</td>
 <td>$15,480</td>
 <td></td>
 <td>258 hours × $60</td>
@@ -693,14 +701,15 @@
 </table></div>
 <p>Half the saving and half the adoption give the same hours, because hours are just tickets × use × minutes. Half the adoption is slightly better on cost because fewer drafts are generated.</p>
 <p><strong>What this means for the COO's goal.</strong> The goal was to get through peak without hiring 20 temps. At peak volume the measured saving is worth about 13 full time people, so it covers about 13 of the 20, roughly two thirds, not all of them. If the saving or the adoption comes in at half, it covers 6 or 7. So the honest advice is: plan to hire about 7 temps instead of 20, and keep an option on more until wave 1 shows the other teams adopt it like Team B did.</p>
-<p><strong>The cash view.</strong> If Harbor Freight really does hire 13 fewer temps for the two peak months, at a fictional $3,500 per temp per month, that's 13 × 2 × $3,500 = $91,000 not spent each year. Year one cost is $90,000 + 12 × $1,900 = $112,800. So in cash it does not pay for itself in year one: it's about $21,800 short. From year two the cost is only the run cost, 12 × $1,900 = $22,800, against $91,000 of temp hiring avoided. The 3.0 month payback is on the capacity view, and the readout says so.</p>
+<p><strong>The cash view.</strong> If Tidewell Freight really does hire 13 fewer temps for the two peak months, at a fictional $3,500 per temp per month, that's 13 × 2 × $3,500 = $91,000 not spent each year. Year one cost is $90,000 + 12 × $1,900 = $112,800. So in cash it does not pay for itself in year one: it's about $21,800 short. From year two the cost is only the run cost, 12 × $1,900 = $22,800, against $91,000 of temp hiring avoided. The 3.0 month payback is on the capacity view, and the readout says so.</p>
+<p><strong>The option without AI.</strong> The business case also priced fixing the process with no model at all: an order and tracking panel in plain code, better macros, tidier policy pages. My estimate was $24,000 one off, $600 a month and about 473 hours a month saved, so it pays back faster (1.9 months) but covers only about 5 people at peak. It lost on the peak goal, and its biggest saving, the lookups, is already inside the draft tool. (Working in the <a href="../case-study/documents.html#7-business-case">business case</a>.)</p>
 <p><strong>Recommendation.</strong> Scale to all 60 agents in two waves before November: Teams A and C first (30 agents), then Team D (15). Phase 2: auto routing (scored 72) and extending drafts to billing tickets. (Documents: <a href="../case-study/documents.html#16-exec-readout">exec readout</a>, <a href="../case-study/documents.html#15-training-plan">training plan</a>, <a href="../case-study/documents.html#17-support-model">support model</a>, <a href="../case-study/documents.html#18-handoff">handoff</a>.)</p>
 <h2 id="three-months-later">Three months later<a class="anchor" aria-label="Link to this section" href="#three-months-later">#</a></h2>
 <p>The story usually stops at the decision. Here is what the fictional numbers looked like in December, after the rollout and most of peak. (Document: <a href="../case-study/documents.html#20-internal-case-study">the full table</a>, at the end of the internal case study.)</p>
 <ul>
 <li><strong>Wave 1 adopted less than Team B.</strong> Teams A and C used the draft on 58% of eligible tickets, against 70%. Handle time went from 7.9 to 5.3 minutes on WISMO and from 11.6 to 8.6 on damaged item: a volume weighted 2.71 minutes saved, 83% of Team B's 3.28. Guardrails held, so wave 2 went ahead</li>
 <li><strong>All 60 agents, the four weeks before peak.</strong> 2.85 minutes saved per in scope ticket at 58% draft use. 20,800 × 2.85 ÷ 60 = 988 hours a month, not 1,137. Worth 988 × $28 = $27,664 a month, net $25,832 after a $1,832 run cost, so payback on the capacity view is 3.5 months instead of 3.0</li>
-<li><strong>The temp hiring.</strong> Dana waited for the wave 1 numbers, as agreed, and hired 9 temps instead of 20. Not the 7 the readout suggested, and not zero. Cash not spent: 11 × 2 × $3,500 = $77,000, against a year one cost of $112,800. Short by $35,800 in year one, ahead by $54,200 a year after that</li>
+<li><strong>The temp hiring.</strong> Dana waited for the wave 1 numbers, as agreed, and hired 9 temps instead of 20. Not the 7 the readout suggested, and not zero. Cash not spent: 11 × 2 × $3,500 = $77,000. With the run cost down to $1,832, year one cost $90,000 + 12 × $1,832 = $111,984. Short by $34,984 in year one, ahead by $55,016 a year after that</li>
 <li><strong>November.</strong> Volume up 57%. The saving dipped to 2.7 minutes per in scope ticket, worth about 10.5 full time people against the 11 planned on. QA was 85, above the minimum of 84</li>
 <li><strong>What came back.</strong> Someone copied a seasonal returns page into the current policy space without archiving the old one. An agent spotted the older date on the citation and it was fixed the same day</li>
 </ul>
@@ -778,7 +787,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>

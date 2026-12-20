@@ -315,3 +315,42 @@ def test_results_are_identical_across_two_builds(cases):
     a, b = lab11.Retriever(), lab11.Retriever()
     for case in cases[:10]:
         assert [c.id for c in a.search(case["question"])] == [c.id for c in b.search(case["question"])]
+
+
+def test_embedder_can_be_any_function_with_the_adapter_contract(monkeypatch, tmp_path):
+    # A stand in for "your own embedding function": a module on sys.path with one function.
+    (tmp_path / "my_embed.py").write_text(
+        "def embed(texts, kind):\n"
+        "    return [[float(len(t)), 1.0 if kind == 'query' else 0.0, 1.0] for t in texts]\n"
+    )
+    monkeypatch.syspath_prepend(str(tmp_path))
+    monkeypatch.setattr(lab11, "DATA", tmp_path)  # the vector cache goes to tmp, not labs/data
+    monkeypatch.setenv("EMBEDDER", "my_embed:embed")
+    embedder = lab11.get_embedder()
+    assert embedder.name == "my_embed:embed"
+    vectors = embedder.embed(["abc", "abcdef"], kind="document")
+    assert len(vectors) == 2 and all(abs(sum(x * x for x in v) - 1) < 1e-9 for v in vectors)  # normalised
+    assert (tmp_path / "embedding_cache.json").exists()
+    monkeypatch.setenv("EMBEDDER", "my_embed:")
+    with pytest.raises(ValueError, match="module:function"):
+        lab11.get_embedder()
+
+
+def test_hybrid_set_has_a_held_out_test_split():
+    dev, test = lab11.load_cases("dev"), lab11.load_cases("test")
+    assert len(dev) == 48 and len(test) == 24 and len(lab11.load_cases()) == 72
+    assert all(int(c["id"][1:]) % 3 == 0 for c in test)
+    for kind in ("keyword", "paraphrase", "typo"):  # every question type is held out, 8 each
+        assert sum(c["type"] == kind for c in test) == 8
+
+
+def test_report_summarises_test_without_listing_its_misses(retriever, capsys):
+    lab11.print_report(retriever, "dev")
+    out = capsys.readouterr().out
+    assert "[DEV split, tune on this]" in out and "held out TEST split (24 questions)" in out
+    test_ids = {c["id"] for c in lab11.load_cases("test")}
+    listed = out.split("still missed")[1].split("held out")[0]
+    assert not any(f"  {i} [" in listed for i in test_ids)
+    lab11.print_report(retriever, "test")
+    out = capsys.readouterr().out
+    assert "[TEST split, held out]" in out and "not listed" in out

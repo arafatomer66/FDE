@@ -68,7 +68,7 @@ Error ধরবে type দিয়ে (`anthropic.RateLimitError`, `anthropic.
 
 ### আগে আর পরে
 
-ধরো Harbor Freight Co. তে (পুরো কোর্সে যে উদাহরণ কাস্টমার ব্যবহার হয়েছে) "আমার order কোথায়" ধরনের টিকেটের উত্তর ড্রাফট করতে হবে। প্রথম ড্রাফট এ সাধারণত এমন একটা prompt ই দেখি।
+ধরো Tidewell Freight Co. তে (পুরো কোর্সে যে উদাহরণ কাস্টমার ব্যবহার হয়েছে) "আমার order কোথায়" ধরনের টিকেটের উত্তর ড্রাফট করতে হবে। প্রথম ড্রাফট এ সাধারণত এমন একটা prompt ই দেখি।
 
 আগে:
 
@@ -79,7 +79,7 @@ You are a helpful support agent. Answer the customer's question about their orde
 পরে:
 
 ```text
-You draft replies for Harbor Freight Co. support agents. A human agent reads and
+You draft replies for Tidewell Freight Co. support agents. A human agent reads and
 edits every draft before it is sent, so write for them to approve quickly.
 
 <task>
@@ -155,7 +155,7 @@ Model এর হাতে documentation বলতে শুধু এই descrip
 ```json
 {
   "name": "get_order_status",
-  "description": "Look up one Harbor Freight order by its order number and return status, carrier, tracking number, promised delivery date and the last 5 tracking events. Use this whenever a ticket asks where an order is, or before saying anything about a delivery date. Read only. Returns an error if the order number does not exist; in that case ask the customer to confirm the number, do not guess another one.",
+  "description": "Look up one Tidewell Freight order by its order number and return status, carrier, tracking number, promised delivery date and the last 5 tracking events. Use this whenever a ticket asks where an order is, or before saying anything about a delivery date. Read only. Returns an error if the order number does not exist; in that case ask the customer to confirm the number, do not guess another one.",
   "input_schema": {
     "type": "object",
     "properties": {
@@ -186,51 +186,58 @@ loop:
 
 এর সাথে যোগ করো: সর্বোচ্চ কত step তার সীমা, খরচের budget, প্রতিটা step এর log, আর রিস্কি tool এর জন্য approval gate। ল্যাব [`03_agent_loop.py`](../../labs/03_agent_loop.py) এ চারটাই আছে, সাথে একটা refund tool যেটা মানুষের "হ্যাঁ" না পাওয়া পর্যন্ত অপেক্ষা করে।
 
-একবার নিজের হাতে বানাও, যাতে ব্যাপারটা বোঝো। তারপর সহজ কেসগুলোতে loop টা SDK কেই চালাতে দাও। Python SDK তে সেটা `@beta_tool` decorator আর `client.beta.messages.tool_runner(...)`। দুটোই এখনো beta, তাই তোমার version এর SDK docs দেখে নিও। আমি এটা মিলিয়ে দেখেছি `anthropic` package এর version 2.23 এর সাথে।
+একবার নিজের হাতে বানাও, যাতে ব্যাপারটা বোঝো। তারপর সহজ কেসগুলোতে loop টা SDK কেই চালাতে দাও। Python SDK তে সেটা `@beta_tool` decorator আর `client.beta.messages.tool_runner(...)`। দুটোই এখনো beta, তাই তোমার version এর SDK docs দেখে নিও। নিচের কোডটা ল্যাব 03 এর `run_with_tool_runner()`, একটু ছেঁটে নেওয়া। আমি এটা চালিয়েছি `anthropic` package এর version 2.23 এর সাথে, API এর জায়গায় একটা নকল network বসিয়ে ([`tests/test_tool_runner.py`](../../labs/tests/test_tool_runner.py)): decorator টা tool বানায়, runner সেটা চালিয়ে result ফেরত পাঠায়, আর refusal বা step limit এ গিয়ে শেষ হয় একটা handoff এ। Live API এর সাথে এখনো চালাইনি।
 
 ```python
-import json
-
-import anthropic
 from anthropic import beta_tool
-
-client = anthropic.Anthropic()
-
-
-@beta_tool
-def get_order_status(order_number: str) -> str:
-    """Look up one Harbor Freight order and return status, carrier and promised date.
-
-    Args:
-        order_number: 5 digit order number, for example 88213. Not the invoice number.
-    """
-    return json.dumps(lookup_order(order_number))   # lookup_order is your own code
+from anthropic.lib.tools import ToolError
 
 
-runner = client.beta.messages.tool_runner(
-    model="claude-opus-5-5",
-    max_tokens=16000,
-    output_config={"effort": "medium"},
-    tools=[get_order_status],
-    max_iterations=8,                      # the step limit
-    messages=[{"role": "user", "content": "Where is order 88213?"}],
-)
+def runner_tools(customer: str | None):
+    @beta_tool
+    def get_order(order_id: str) -> str:
+        """Look up one of this customer's own orders by its number. Returns customer, amount, how many times it was charged, and status.
 
-output_tokens = 0
-for message in runner:                     # one message per model turn
-    output_tokens += message.usage.output_tokens
-    print(message.stop_reason, [block.type for block in message.content])
+        Args:
+            order_id: Order number, digits only, for example 88213.
+        """
+        output, is_error = run_tool("get_order", {"order_id": order_id}, customer=customer)
+        if is_error:
+            raise ToolError(output)   # the runner sends this back with is_error set
+        return output
 
-if message.stop_reason != "end_turn":      # cut off, refused, or out of steps
-    raise RuntimeError(f"hand off to a human, stop_reason={message.stop_reason}")
-print("".join(block.text for block in message.content if block.type == "text"))
+    return [get_order]
+
+
+def run_with_tool_runner(task: str, customer: str | None = None) -> str:
+    runner = client.beta.messages.tool_runner(
+        model=MODEL,
+        max_tokens=MAX_TOKENS,
+        system=SYSTEM,
+        tools=runner_tools(customer),
+        max_iterations=MAX_STEPS,           # the step limit
+        messages=[{"role": "user", "content": task}],
+    )
+    spent, steps, message = 0.0, 0, None
+    for message in runner:                  # one message per model turn
+        steps += 1
+        spent += cost_usd(message.usage)
+        if spent > MAX_COST_USD:            # the runner has no budget, so I keep one
+            runner.close()
+            return f"{HANDOFF}cost budget reached at step {steps}."
+    if message is None or message.stop_reason != "end_turn":   # cut off, refused, or out of steps
+        reason = None if message is None else message.stop_reason
+        return f"{HANDOFF}the tool runner stopped with '{reason}' after {steps} steps."
+    return text_of(message)
 ```
 
-Decorator কী করে: function টা থেকে tool definition বানিয়ে ফেলে। Docstring এর প্রথম অংশটা হয় description, `Args:` এর লাইনগুলো হয় parameter এর description, আর type hint গুলো হয় JSON schema। মানে সেকশন 4 এ ভালো description লেখা নিয়ে যা যা বলা হয়েছে, সব এখন তোমার docstring এর বেলায় খাটে। Tool টা একটা string ফেরত দেয়, সেজন্যই dict টা `json.dumps` এর ভেতর দিয়ে যায়।
+`run_tool`, `MODEL`, `SYSTEM`, limit গুলো আর `HANDOFF` হলো ল্যাব 03 এর হাতে লেখা loop যেগুলো আগে থেকেই ব্যবহার করে, তাই tool টা কাস্টমারের সীমাটাও একই রাখে: অন্য কারো order চাইলে সেটা error হয়ে ফেরত আসে, ঠিক যে কথায় আসে না থাকা একটা order।
+
+Decorator কী করে: function টা থেকে tool definition বানিয়ে ফেলে। Docstring এর প্রথম অংশটা হয় description, `Args:` এর লাইনগুলো হয় parameter এর description, আর type hint গুলো হয় JSON schema। মানে সেকশন 4 এ ভালো description লেখা নিয়ে যা যা বলা হয়েছে, সব এখন তোমার docstring এর বেলায় খাটে। Tool টা একটা string ফেরত দেয় (ল্যাব 03 এর `run_tool` আগে থেকেই JSON text ফেরত দেয়)। Model কে জানাতে চাইলে যে call টা fail করেছে, `ToolError` raise করো: runner ওর লেখাটা tool result হিসেবে ফেরত পাঠায়, `is_error` set করে।
 
 Runner কী করে: model কে call করে, model যে tool চায় সেটা চালায়, result ফেরত পাঠায়, আর model চাওয়া বন্ধ না করা পর্যন্ত এটাই চালিয়ে যায়। এর উপর iterate করলে প্রতিটা assistant message হাতে পাও, তাই ধাপগুলো log করা আর usage যোগ করা তখনো চলে। শুধু শেষ message টা লাগলে `runner.until_done()` সেটাই ফেরত দেয়।
 
-যা তোমার হয়ে করে না: খারাপ একটা stop reason এর মানে কী সেটা ঠিক করা, খরচে লাগাম দেওয়া, বা ঝুঁকির কোনো tool চলার আগে মানুষের জন্য থামা। উপরের stop reason এর check টা তোমাকেই লিখতে হবে। Tool চাওয়া আর সেটা চালানোর মাঝখানে approval এর ধাপ বা নিজের কোনো logic লাগলে হাতে লেখা loop টাই রেখে দাও, যেমন ল্যাব 03 এর refund tool।
+যা তোমার হয়ে করে না: খারাপ একটা stop reason এর মানে কী সেটা ঠিক করা, খরচে লাগাম দেওয়া, বা ঝুঁকির কোনো tool চলার আগে মানুষের জন্য থামা। উপরের stop reason এর check আর budget টা তোমাকেই লিখতে হবে। `max_iterations` ফুরিয়ে গেলেও শেষ message টা `tool_use` ই বলে, সেজন্যই শুধু `end_turn` কে উত্তর হিসেবে ধরা হয়। Tool চাওয়া আর সেটা চালানোর মাঝখানে approval এর ধাপ বা নিজের কোনো logic লাগলে হাতে লেখা loop টাই রেখে দাও। এই কারণেই ল্যাব 03 runner কে শুধু read only `get_order` দেয়, আর refund tool টা থাকে হাতে লেখা loop এ।
 
 ## 6. Thinking আর effort
 
@@ -324,7 +331,7 @@ with client.messages.stream(
 print(final.stop_reason, final.usage.output_tokens)
 ```
 
-যদি UI তে stream করো আর তারপর output validate করো (schema, policy check), তাহলে আগেই ঠিক করে রাখো: ইউজার অর্ধেক লেখা পড়ে ফেলার পর validation fail করলে ও কী দেখবে। Harbor Freight এর ড্রাফট আমি stream করি agent এর ড্রাফট বক্সে, কখনোই সরাসরি কাস্টমারের কাছে না।
+যদি UI তে stream করো আর তারপর output validate করো (schema, policy check), তাহলে আগেই ঠিক করে রাখো: ইউজার অর্ধেক লেখা পড়ে ফেলার পর validation fail করলে ও কী দেখবে। Tidewell Freight এর ড্রাফট আমি stream করি agent এর ড্রাফট বক্সে, কখনোই সরাসরি কাস্টমারের কাছে না।
 
 ## 9. Batch
 
@@ -474,7 +481,7 @@ Skills, managed agent আর computer use এর কোনো ল্যাব �
 
 1. একটা CLI যা ছোট এক ফোল্ডার PDF নিয়ে প্রশ্নের উত্তর দেয়, citation সহ, সেকশন 13 এর document block দিয়ে। হাতের কাছে PDF না থাকলে `labs/data/docs/` এর ছয়টা policy page PDF এ print করে নাও। ফাইলগুলো আস্ত পাঠাও, কোনো index না। Deliverable: tool টা, আর 10টা প্রশ্ন, প্রতিটার সাথে cite করা অংশ আর পাতা, সাথে একটা call এর input token
 2. তিনটা tool (search, read file, write file) সহ একটা agent, যা ছোট একটা research এর কাজ শুরু থেকে শেষ পর্যন্ত করে। Deliverable: transcript, যার শেষে step এর সংখ্যা আর মোট খরচ print করা
-3. একটা টিকেট classifier যা কড়া JSON ফেরত দেয়, validate করা, আর label করা 100টা উদাহরণে 95%+ accuracy। ল্যাবের সাথে `labs/data/tickets.jsonl` এ label করা 66টা টিকেট দেওয়া আছে। বাকি 34টা তুমি নিজে লিখবে আর label করবে: ল্যাব 02 এর prompt এর rubric মেনে চলো, category গুলোর ভাগ মোটামুটি একই রাখো, প্রায় অর্ধেক ইচ্ছা করেই কঠিন বানাও (দুটো label ই খাটতে পারে, বা জরুরি কথাটা ভেতরে চাপা পড়ে আছে), প্রতিটা কঠিন কেসের পাশে এক লাইনে লেখো কেন ওটা কঠিন, আর model চালানোর আগেই label করে ফেলো, যাতে ওর উত্তর তোমাকে প্রভাবিত করতে না পারে। Deliverable: eval এর output আর তোমার 34টা কেস
+3. একটা টিকেট classifier যা কড়া JSON ফেরত দেয়, validate করা, আর label করা 100টা উদাহরণে ল্যাব 05 এর gate গুলো পার করে। Category তে এর মানে 100 এ অন্তত 96টা ঠিক: 100 এ 95 দেখতে 95% লাগে, কিন্তু ওর 95% interval এর নিচের প্রান্ত মোটামুটি 88.8%, ল্যাব 05 এর 90% bar এর নিচে। 100 এ 96 হলে নিচের প্রান্ত 90% এর একটু উপরে যায় (gate কেন নিচের প্রান্ত ধরে সেটা মডিউল 09 এ বলা আছে)। `needs_human` এর bar ও একই, আর মানুষ লাগে এমন একটা টিকেটও বাদ পড়া চলবে না। ল্যাবের সাথে `labs/data/tickets.jsonl` এ label করা 66টা টিকেট দেওয়া আছে। বাকি 34টা তুমি নিজে লিখবে আর label করবে: ল্যাব 02 এর prompt এর rubric মেনে চলো, category গুলোর ভাগ মোটামুটি একই রাখো, প্রায় অর্ধেক ইচ্ছা করেই কঠিন বানাও (দুটো label ই খাটতে পারে, বা জরুরি কথাটা ভেতরে চাপা পড়ে আছে), প্রতিটা কঠিন কেসের পাশে এক লাইনে লেখো কেন ওটা কঠিন, আর model চালানোর আগেই label করে ফেলো, যাতে ওর উত্তর তোমাকে প্রভাবিত করতে না পারে। Deliverable: eval এর output আর তোমার 34টা কেস
 4. একই classifier, প্রথমে cached prefix দিয়ে, তারপর batch job হিসেবে। Deliverable: তিন সারির একটা টেবিল (সাধারণ, cached, batch), আসল `usage` সংখ্যা থেকে প্রতি 1,000 টিকেটের খরচ
 5. হাতে কলমে কাজ 2 এর একটা tool description সেকশন 4 এর মতো করে নতুন করে লেখো। Deliverable: আগে আর পরে, সাথে 10টা টেস্ট কাজে agent এর tool বাছাই বদলালো কি না
 6. হাতে কলমে কাজ 3 এর classifier টা চালাও `low`, `medium` আর `high` effort এ (ল্যাব 05 `--effort` নেয়)। Deliverable: প্রতিটার accuracy, p50 latency আর প্রতি টিকেটের খরচ
@@ -484,7 +491,7 @@ Skills, managed agent আর computer use এর কোনো ল্যাব �
 
 1. তোমার cached prompt প্রতিটা call এ `cache_read_input_tokens: 0` দেখাচ্ছে, আর বিল বেড়ে গেছে। তিনটা জিনিসের নাম বলো যা তুমি দেখবে।
 2. টিমের একজন প্রতিটা API call কে `time.sleep` সহ একটা `for attempt in range(5)` loop এ মুড়ে দিয়েছে। ওকে কী বলবে?
-3. Harbor Freight আগামী সপ্তাহে জমা দিতে হবে এমন একটা রিপোর্টের জন্য 400,000 পুরোনো টিকেটে category ধরে নতুন করে tag লাগাতে চায়, আবার agent দের জন্য live reply ড্রাফট ও চায়। কোনটার জন্য কোন API mode, আর কেন?
+3. Tidewell Freight আগামী সপ্তাহে জমা দিতে হবে এমন একটা রিপোর্টের জন্য 400,000 পুরোনো টিকেটে category ধরে নতুন করে tag লাগাতে চায়, আবার agent দের জন্য live reply ড্রাফট ও চায়। কোনটার জন্য কোন API mode, আর কেন?
 4. একটা agent বারবার `search_orders` call করছে, অথচ করার কথা `get_order_status`। প্রথমে কোথায় তাকাবে?
 5. একজন sponsor জিজ্ঞেস করলেন, Opus 5.5 এ "টাকা বাঁচাতে thinking বন্ধ করে দেওয়া যায় না?" তোমার উত্তর কী?
 

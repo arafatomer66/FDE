@@ -28,7 +28,7 @@ From day one of a pilot you'll be explaining what the model can and can't do, to
 
 ### What each one looks like in a support pilot
 
-Abstract lists don't stick. Here's how each limit would show up at Harbor Freight Co., the example customer in this course (a logistics company whose agents answer "where is my order" and damaged item tickets):
+Abstract lists don't stick. Here's how each limit would show up at Tidewell Freight Co., the example customer in this course (a logistics company whose agents answer "where is my order" and damaged item tickets):
 
 | Limit | What you'd actually see |
 |-------|-------------------------|
@@ -70,7 +70,7 @@ Before you promise anything, run the use case through five questions:
 4. **Is the knowledge it needs available to hand it?** If the rules live only in three people's heads, the first project is writing them down
 5. **Is there enough volume to matter?** Forty thousand tickets a month, yes. Six board reports a year, probably not
 
-Harbor Freight reply drafts: language in, agent approves every draft, a wrong draft costs a minute of editing, policies are in Confluence and orders in Postgres, 40,000 tickets a month. Good fit. "Let the AI approve refunds on its own" fails question 3 on day one, so it's not slice one.
+Tidewell Freight reply drafts: language in, agent approves every draft, a wrong draft costs a minute of editing, policies are in Confluence and orders in Postgres, 40,000 tickets a month. Good fit. "Let the AI approve refunds on its own" fails question 3 on day one, so it's not slice one.
 
 ## Human in the loop
 

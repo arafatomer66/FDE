@@ -41,7 +41,7 @@ from common import MODEL, client
 DOCS_DIR = Path(__file__).parent / "data" / "docs"
 TOP_K = 2
 # One ordinary matching word is noise ("last night" matches "last 4 digits"). To pass, a doc
-# needs two matching words, or one that is in its title. Tune this with lab 08, not by feel.
+# needs two matching words, or one that is in its title. Tune this on lab 08's dev split, not by feel.
 MIN_SCORE = 2.0
 # A text block with no citation is treated as a claim when it has this many words, or any
 # digit at all (an amount, a number of days). Shorter bits like "Yes." or "In short:" are
@@ -58,7 +58,10 @@ STOPWORDS = set(
 )
 
 # Words customers use, mapped to the word the policies use.
-# This is the cheap version of what embeddings give you. Grow it from real misses in lab 08.
+# This is the cheap version of what embeddings give you. Grow it from the DEV misses that
+# lab 08 lists, never from the test split it holds out. Honest note: this table was written
+# while looking at all 36 questions, before the split existed, so lab 08's test number is
+# a little flattered. New entries should come from dev only.
 SYNONYMS = {
     "billed": "charge",
     "twice": "duplicate",
@@ -165,7 +168,10 @@ def is_claim(text: str) -> bool:
 
 
 def answer(question: str, docs: list[tuple[str, str]] | None = None) -> dict:
-    """Returns {"retrieved", "answer", "sources", "unsupported", "supported", "stop_reason", "usage"}.
+    """Returns {"retrieved", "documents", "answer", "sources", "unsupported", "supported", "stop_reason", "usage"}.
+
+    documents is the (name, body) pairs the model was given. Lab 12's groundedness judge
+    checks the answer against exactly these, and nothing else.
 
     unsupported lists every claim in the answer that cites no document.
     supported is True only when there is at least one citation and unsupported is empty.
@@ -174,6 +180,7 @@ def answer(question: str, docs: list[tuple[str, str]] | None = None) -> dict:
     found = retrieve(question, docs=docs)
     result = {
         "retrieved": [name for name, _ in found],
+        "documents": found,
         "answer": "",
         "sources": [],
         "unsupported": [],

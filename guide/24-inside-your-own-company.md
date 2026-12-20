@@ -61,7 +61,7 @@ Use [templates/product-feedback.md](../templates/product-feedback.md).
 
 ### A weak version
 
-> "Harbor Freight really needs better retrieval. The current one keeps picking up old documents. This is blocking the pilot. Can we prioritise?"
+> "Tidewell Freight really needs better retrieval. The current one keeps picking up old documents. This is blocking the pilot. Can we prioritise?"
 
 Nobody can act on that. Which retrieval? How often? Blocking how?
 
@@ -71,7 +71,7 @@ Fictional example. The product behaviour described is made up for illustration.
 
 > **Title.** No way to restrict retrieval by document status, so superseded policy versions get cited
 >
-> **Customer and context.** Harbor Freight Co., support drafting pilot, 15 agents, week 4 of 6. Policies live in Confluence. The current ones are in a "Support Policies: Current" space. An older space with superseded versions was never archived, and our index was pointed at both.
+> **Customer and context.** Tidewell Freight Co., support drafting pilot, 15 agents, week 4 of 6. Policies live in Confluence. The current ones are in a "Support Policies: Current" space. An older space with superseded versions was never archived, and our index was pointed at both.
 >
 > **What they were trying to do.** Draft replies that cite the current damage policy only.
 >
@@ -152,7 +152,7 @@ Cost per task = (input tokens × input price + output tokens × output price) ×
                 + any tool, search or hosting cost per task
 ```
 
-Then compare it with the value per task from your ROI model ([module 15](15-engagement-playbook.md)). In the fictional Harbor Freight example, about $400 a month of model cost across 14,560 drafts is under 3 cents a draft, against several minutes of agent time saved. That's a comfortable margin. A long agent loop that makes forty calls on a top tier model to save two minutes of work is a different story.
+Then compare it with the value per task from your ROI model ([module 15](15-engagement-playbook.md)). In the fictional Tidewell Freight example, about $400 a month of model cost across 14,560 drafts is under 3 cents a draft, against several minutes of agent time saved. That's a comfortable margin. A long agent loop that makes forty calls on a top tier model to save two minutes of work is a different story.
 
 What moves cost per task, and it's all in your hands: which model tier you use, how much context you send on every call, how many calls a task takes, whether you cache repeated context, and whether work that isn't urgent can run in batch. [Module 05](05-platform-decisions.md) covers those decisions. Use current prices from the provider's official pricing page, never from memory, because they change.
 
@@ -188,7 +188,7 @@ When the engagement ends, you know things that would save the next FDE weeks. If
 
 Internal and external are different documents. The internal one is candid and may contain confidential detail, so it stays internal and respects the NDA. A public case study, a logo on a slide or a quote from the customer needs the customer's written approval, and that goes through marketing and the account team, not through you.
 
-For Harbor Freight, the "what didn't" section would say: orders database access took six days against two planned, so ask in week 0 and have a sample ready. Two policy versions in Confluence caused the only serious incident, so check for duplicate sources in discovery. First drafts were too formal, so collect real "great reply" examples before writing the prompt.
+For Tidewell Freight, the "what didn't" section would say: orders database access took six days against two planned, so ask in week 0 and have a sample ready. Two policy versions in Confluence caused the only serious incident, so check for duplicate sources in discovery. First drafts were too formal, so collect real "great reply" examples before writing the prompt.
 
 ## Practice
 

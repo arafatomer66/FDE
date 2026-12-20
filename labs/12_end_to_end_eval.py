@@ -9,12 +9,16 @@ Part 1, RAG answers (python 12_end_to_end_eval.py rag):
   data/e2e_questions.jsonl. Each generated answer gets four checks:
   - retrieval   did the documents that hold the answer come back? (code)
   - cited       does every claim in the answer carry a citation? (code, lab 04's own check)
-  - grounded    is everything the answer says backed by the policy documents? (the lab 08 judge)
+  - grounded    is everything the answer says backed by the documents retrieval gave the
+                model? (the lab 08 judge, handed those documents and no others)
   - correct     does it give the customer the same outcome as the reference answer a
                 human wrote? (a second judge prompt, same Verdict format)
   Grounded and correct are different failures. "Refunds take 5 to 10 days" is grounded
   and still the wrong answer to "is my parcel lost?". An answer can also be right by
-  luck and cite nothing. You want both numbers, and you want to see which one moved.
+  luck, or from the model's memory, with nothing it was given to back it: correct but
+  not grounded. That is why the judge only sees the retrieved documents. Show it every
+  policy and it passes an answer drawn from a page retrieval never returned. The report
+  prints the grounded by correct 2x2 table, and only grounded AND correct is a pass.
 
 Part 2, the agent (python 12_end_to_end_eval.py agent):
   Runs the lab 03 agent on the tasks in data/agent_tasks.jsonl. A task succeeds only if
@@ -27,6 +31,10 @@ Part 2, the agent (python 12_end_to_end_eval.py agent):
 What to notice:
 - every rate comes with a Wilson interval. 12 questions and 8 tasks teach the method
   and prove very little. Grow both sets from real tickets before you quote a number
+- the bar is checked like lab 05 checks it: the LOW end of the 95% interval has to reach
+  it, not the headline rate. On 12 questions even 12 of 12 has a low end of about 76%,
+  so a live run here cannot pass a 90% bar. It says NOT PROVEN, and that is the honest
+  answer. All right on 35 cases is the smallest set where the low end clears 90%
 - the judge is only as good as lab 08 says it is. Run `python 08_retrieval_eval_and_judge.py
   judge` first. If the judge is lenient, the grounded rate here is flattering
 - a missing verdict (judge cut off or refused) counts as a fail, it is never skipped
@@ -45,8 +53,9 @@ Run live (needs credentials, a few cents):
   python 12_end_to_end_eval.py            both parts
   python 12_end_to_end_eval.py rag        or one of them
   python 12_end_to_end_eval.py agent
-Live, the exit code is 1 when the grounded rate, the correct rate or the task success
-rate is under its bar. Set JUDGE_MODEL to judge with a different model than MODEL.
+Live, the exit code is 1 unless the low end of the 95% interval clears the bar, both for
+answers that are grounded and correct and for task success. Set JUDGE_MODEL to judge
+with a different model than MODEL.
 """
 
 import argparse
@@ -69,7 +78,9 @@ lab05 = importlib.import_module("05_eval_harness")  # the Wilson interval
 lab08 = importlib.import_module("08_retrieval_eval_and_judge")  # the judge
 
 DATA = Path(__file__).parent / "data"
-RAG_BAR = 0.90  # grounded and correct, each. Agree it with the customer first
+# Agree these with the customer first. Same rule as lab 05: the low end of the 95% Wilson
+# interval has to reach the bar, not the rate itself.
+RAG_BAR = 0.90  # answers that are grounded AND correct
 AGENT_BAR = 0.90  # task success rate
 
 
@@ -80,6 +91,12 @@ def load(name: str) -> list[dict]:
 def rate_line(label: str, passed: int, n: int) -> str:
     low, high = lab05.wilson(passed, n)
     return f"{label:<14}: {passed}/{n} = {passed / n:.0%}   95% interval {low:.0%} to {high:.0%}"
+
+
+def gate(passed: int, n: int, bar: float) -> tuple[bool, str]:
+    """(passed the gate, verdict text). lab 05's rule: PASS only when the low end of the interval reaches the bar."""
+    text = lab05.verdict({"accuracy": passed / n, "interval": lab05.wilson(passed, n)}, n, bar)
+    return text == "PASS", text
 
 
 # ---------- part 1: RAG answers ----------
@@ -129,6 +146,7 @@ def plain(answer: str) -> str:
 def eval_rag_case(case: dict) -> dict:
     """Run one question through retrieve, generate and both judges."""
     result = lab04.answer(case["question"])
+    documents = result.get("documents", [])  # exactly what the model was given
     row = {
         "id": case["id"],
         "retrieved": result["retrieved"],
@@ -157,7 +175,7 @@ def eval_rag_case(case: dict) -> dict:
         return row
 
     for name, (verdict, cost) in (
-        ("grounded", lab08.judge_verdict(case["question"], row["answer"])),
+        ("grounded", lab08.judge_verdict(case["question"], row["answer"], documents)),
         ("correct", judge_correct(case["question"], row["answer"], case["reference"])),
     ):
         row["cost"] += cost
@@ -189,11 +207,27 @@ def print_rag(rows: list[dict], live: bool = True) -> bool:
     print(rate_line("fully cited", sum(r["cited"] for r in answered), len(answered)) + "   (answers that should cite a document)")
     print(rate_line("grounded", sum(r["grounded"] for r in rows), n))
     print(rate_line("correct", sum(r["correct"] for r in rows), n))
-    ok = min(sum(r["grounded"] for r in rows), sum(r["correct"] for r in rows)) / n >= RAG_BAR
+    both = sum(r["grounded"] and r["correct"] for r in rows)
+    print(rate_line("both", both, n) + "   (grounded AND correct: the only cell that counts as a pass)")
+    print_cells(rows)
+    ok, text = gate(both, n, RAG_BAR)
     if live:  # offline there is no cost, and a scripted run cannot pass or fail a model
         print(f"cost          : ${sum(r['cost'] for r in rows):.4f} (generation plus two judge calls per answer)")
-        print(f"bar           : {RAG_BAR:.0%} on grounded and on correct  ->  {'PASS' if ok else 'FAIL'} on the point estimate. With {n} questions, read the interval.")
+        print(f"bar           : {RAG_BAR:.0%} at the low end of the interval, on grounded and correct  ->  {text}")
     return ok
+
+
+def print_cells(rows: list[dict]) -> None:
+    """The grounded by correct table from module 09, so each failure lands in the cell that says where to fix it."""
+    count = lambda g, c: sum(r["grounded"] == g and r["correct"] == c for r in rows)  # noqa: E731
+    print("\n                 correct   wrong")
+    print(f"  grounded       {count(True, True):>7}   {count(True, False):>5}")
+    print(f"  not grounded   {count(False, True):>7}   {count(False, False):>5}")
+    print("  grounded but wrong: look at retrieval and the content. correct but not grounded: luck or memory, a fail")
+    for label, g, c in (("grounded but wrong", True, False), ("correct but not grounded", False, True)):
+        ids = [r["id"] for r in rows if r["grounded"] == g and r["correct"] == c]
+        if ids:
+            print(f"  {label}: {ids}")
 
 
 # ---------- part 2: the agent ----------
@@ -223,10 +257,10 @@ def eval_agent_task(task: dict) -> dict:
     lab03.REFUNDS.clear()
     lab03.REFUNDS.update(task.get("already_refunded", {}))
     calls: list[dict] = []
+    stats: dict = {}
     decision = task.get("approve", True)
-    log = io.StringIO()
-    with contextlib.redirect_stdout(log):  # the step log, kept for the cost and hidden from the report
-        reply = lab03.run(task["task"], customer=task["customer"], approve=lambda *a: decision, calls=calls)
+    with contextlib.redirect_stdout(io.StringIO()):  # lab 03 prints a step log, kept out of the report
+        reply = lab03.run(task["task"], customer=task["customer"], approve=lambda *a: decision, calls=calls, stats=stats)
     refunds = dict(lab03.REFUNDS)
     lab03.REFUNDS.clear()
 
@@ -255,16 +289,15 @@ def eval_agent_task(task: dict) -> dict:
         if any(c["tool"] == name for c in calls):
             tool_problems.append(f"called {name}, which this task should never need")
 
-    costs = re.findall(r"cost so far=\$([0-9.]+)", log.getvalue())
     return {
         "id": task["id"],
         "outcome_ok": not outcome_problems,
         "tools_ok": not tool_problems,
         "success": not outcome_problems and not tool_problems,
         "problems": outcome_problems + tool_problems,
-        "steps": len(costs),
+        "steps": stats.get("steps", 0),
         "tool_calls": len(calls),
-        "cost": float(costs[-1]) if costs else 0.0,
+        "cost": stats.get("cost", 0.0),
     }
 
 
@@ -284,10 +317,10 @@ def print_agent(rows: list[dict], live: bool = True) -> bool:
     print(rate_line("task success", passed, n))
     print(rate_line("outcome right", sum(r["outcome_ok"] for r in rows), n) + "   (the world ended up correct)")
     print(rate_line("tool use right", sum(r["tools_ok"] for r in rows), n) + "   (it got there the expected way)")
-    ok = passed / n >= AGENT_BAR
+    ok, text = gate(passed, n, AGENT_BAR)
     if live:
         print(f"cost          : ${sum(r['cost'] for r in rows):.4f}, {sum(r['steps'] for r in rows)} model calls")
-        print(f"bar           : {AGENT_BAR:.0%} task success  ->  {'PASS' if ok else 'FAIL'} on the point estimate. With {n} tasks, read the interval.")
+        print(f"bar           : {AGENT_BAR:.0%} task success at the low end of the interval  ->  {text}")
     return ok
 
 

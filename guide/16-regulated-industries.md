@@ -17,7 +17,7 @@ The biggest AI budgets sit in banks, insurers, hospitals, governments and law fi
 | **EU AI Act** | EU | Risk based rules for AI systems. Some uses are banned, "high risk" ones (hiring, credit, some public services) carry heavy obligations, chatbots must tell people they're talking to AI. Obligations phase in over several years, so check what applies now |
 | **HIPAA** | US healthcare | Protected health information needs a Business Associate Agreement (BAA) with every vendor touching it, and only BAA covered services can be used |
 | **PCI DSS** | Card payments | Keep card data out of prompts and logs entirely |
-| **Model risk management (e.g. US SR 11-7)** | Banks | Models that inform decisions need documentation, validation, monitoring. Banks often apply this to LLM systems |
+| **Model risk management (e.g. the US Federal Reserve's [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm), April 2026, which supersedes and replaces the long cited SR 11-7, checked 21 December 2026. Bank policies and older articles may still say SR 11-7)** | Banks | Models that inform decisions need documentation, validation, monitoring. Banks often apply this to LLM systems |
 | **NIST AI RMF** | US, voluntary | A framework for managing AI risk (govern, map, measure, manage). A good structure for your risk docs |
 
 ## Questions to ask in week one
@@ -43,7 +43,7 @@ The biggest AI budgets sit in banks, insurers, hospitals, governments and law fi
 
 A model card is one or two pages that tell a reviewer what the system is, what it was tested on and where it's weak. Risk and compliance teams can review a document. They can't review a demo. Write it for a reader who is clever, sceptical and not an engineer.
 
-Example for the fictional Harbor Freight Co. pilot (not a regulated firm, but the shape is the same; every number is made up and matches the [case study](../case-study/README.md)):
+Example for the fictional Tidewell Freight Co. pilot (not a regulated firm, but the shape is the same; every number is made up and matches the [case study](../case-study/README.md)):
 
 | Section | Content |
 |---------|---------|

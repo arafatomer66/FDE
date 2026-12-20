@@ -1,6 +1,6 @@
-# Harbor Freight Co.: every document, filled in
+# Tidewell Freight Co.: every document, filled in
 
-> **Fictional example.** Harbor Freight Co., every person named here, every number, every price and every contract term is made up for teaching. No real company, product or person is described. What's real is the shape: these are the documents an FDE writes on a six week pilot, in the order they get written.
+> **Fictional example.** Tidewell Freight Co., every person named here, every number, every price and every contract term is made up for teaching. No real company, product or person is described. What's real is the shape: these are the documents an FDE writes on a six week pilot, in the order they get written.
 
 This is the paperwork behind the [case study story](README.md). Each section is one of the blank [templates](../templates/README.md), filled in. Read the story first, then use these as model answers.
 
@@ -29,7 +29,7 @@ This is the paperwork behind the [case study story](README.md). Each section is 
 | Prove | [16. Exec readout](#16-exec-readout) |
 | Hand over | [17. Support model](#17-support-model) · [18. Handoff](#18-handoff) · [19. Product feedback](#19-product-feedback) · [20. Internal case study](#20-internal-case-study) |
 
-Dates are written as "week N, day" so the example doesn't go stale. Week 0 is the kickoff and discovery. The pilot runs weeks 1 to 6.
+Dates are written as "week N, day" so the example doesn't go stale. Week 0 is the kickoff and discovery. The pilot runs weeks 1 to 6, and the measurement window is weeks 5 and 6. The readout is on Thursday of week 7, after the data cut-off on Monday of week 7, so the results can cover the whole window.
 
 ---
 
@@ -39,7 +39,7 @@ Template: [stakeholder-map.md](../templates/stakeholder-map.md). Private to the 
 
 | Name | Role | Part in this project | What they care about | Stance | Influence | What they need from me | How often, which channel |
 |------|------|----------------------|----------------------|--------|-----------|------------------------|--------------------------|
-| Dana Whitfield | COO | Exec sponsor | Getting through Nov and Dec without hiring 20 temps | Supporter | H | A clear number and a yes / no by week 6 | Friday update by email, call if bad news |
+| Dana Whitfield | COO | Exec sponsor | Getting through Nov and Dec without hiring 20 temps | Supporter | H | A clear number and a yes / no at the week 7 readout | Friday update by email, call if bad news |
 | Marcus Oyelaran | Head of Support | Champion | Agent workload, QA score, not being embarrassed by a wrong reply | Champion | H | Fast fixes for what agents complain about | Two working sessions a week, chat daily |
 | Jo Park | Team B lead | First wave user lead | Team B's targets while they learn a new tool | Supporter | M | Queue cover during training, a quick start | Weekly, in person |
 | Priya Nair | Platform engineer | Technical owner | Not inheriting something she can't maintain | Neutral, warming | H | To be in the code from week 1, not handed it in week 6 | Pairing twice a week |
@@ -82,17 +82,17 @@ Template: [stakeholder-map.md](../templates/stakeholder-map.md). Private to the 
 
 ## 2. Kickoff agenda
 
-Template: [kickoff.md](../templates/kickoff.md). Held week 0, Monday, 10:00 to 11:00, at Harbor Freight's office. Run by Alex Rivera. Notes by Nina Brandt. It was the first meeting of week 0. The use case hadn't been chosen yet, so the agenda is about where to look and how to choose, not about a workflow.
+Template: [kickoff.md](../templates/kickoff.md). Held week 0, Monday, 10:00 to 11:00, at Tidewell Freight's office. Run by Alex Rivera. Notes by Nina Brandt. It was the first meeting of week 0. The use case hadn't been chosen yet, so the agenda is about where to look and how to choose, not about a workflow.
 
 **There:** Dana Whitfield, Marcus Oyelaran, Priya Nair, Tom Becker, Nina Brandt, Alex Rivera.
 
 **The email that set it up** (sent the week before):
 
-> **Subject:** Harbor Freight × [Vendor]: kickoff for AI in customer support, Monday 10:00
+> **Subject:** Tidewell Freight × [Vendor]: kickoff for AI in customer support, Monday 10:00
 >
 > Hi all,
 >
-> I'm Alex, the engineer who'll be working with you for the next seven weeks. Dana asked us to help the support team handle peak season without a big round of temp hiring.
+> I'm Alex, the engineer who'll be working with you for the next eight weeks. Dana asked us to help the support team handle peak season without a big round of temp hiring.
 >
 > I've booked one hour on Monday at 10:00. By the end I'd like us to have agreed:
 >
@@ -145,18 +145,19 @@ Notes went out at 11:40 the same morning.
 
 | Track | Started | Done | How long | Owners |
 |-------|---------|------|----------|--------|
-| Mutual NDA | 5 weeks before week 0 | 4 weeks before week 0 | 1 week | Nina, Harbor Freight legal |
-| Vendor onboarding (supplier form, tax and bank details, risk tier) | 4 weeks before week 0 | Week 0, Tue | 4 weeks | Nina, Harbor Freight procurement |
+| Mutual NDA | 5 weeks before week 0 | 4 weeks before week 0 | 1 week | Nina, Tidewell Freight legal |
+| Vendor onboarding (supplier form, tax and bank details, risk tier) | 4 weeks before week 0 | Week 0, Tue | 4 weeks | Nina, Tidewell Freight procurement |
 | Master services agreement | 4 weeks before week 0 | The Friday before week 0 | 4 weeks, two rounds of comments | Legal on both sides |
 | Pilot order form ($45,000 fixed, scope = the signed pilot plan) | Week 0, Wed | Week 1, Mon, signed with the plan | 4 working days, only because the master agreement was done | Nina, Dana, Li |
-| Security review, pilot scope (15 agents, read only) | Questionnaire week 0, Wed | Week 1, Fri, with two conditions | About 2 weeks from my first email to Tom | Tom, Alex |
+| Interim approval: masked historical tickets for the eval set and prototype, inside Tidewell Freight's AWS account only | One pager week 0, Fri | Week 1, Mon, by email | 1 working day | Tom, Alex |
+| Security review, pilot scope (15 agents, read only, live tickets) | Questionnaire week 0, Wed. Answered week 0, Thu | Week 1, Fri, with two conditions | About 2 weeks from my first email to Tom | Tom, Alex |
 | Is a new data processing agreement needed? | Week 0, Thu | Week 1, Wed. Answer: no | 1 week | Legal on both sides, Nina |
 | Orders DB access (read only, one view, on the replica) | Week 0, Fri | Week 2, Mon | 6 working days against a promised 2 | Sam, Alex |
 | Security review, production scope (60 agents) | Week 4 | Week 6, Thu | 3 weeks, waiting on the load test plan | Tom, Priya, Alex |
 
-Week 0 (the kickoff and discovery) ran under the NDA and the master agreement and wasn't charged. The $45,000 pilot fee covers weeks 1 to 6.
+Week 0 (the kickoff and discovery) ran under the NDA and the master agreement and wasn't charged. The $45,000 pilot fee covers weeks 1 to 6 and the readout in week 7.
 
-**What usually takes longer.** This was quick, and not by luck. The model ran inside Harbor Freight's own AWS account under an agreement they already had, so there was no new company processing their data and no new data processing agreement. The pilot was read only, with a person sending every reply. Harbor Freight is mid sized: one security reviewer, no AI governance board. And the account lead had started the NDA and the master agreement a month early. Change any one of those and you add weeks. A vendor hosted model that sees personal data means a data processing agreement and often a privacy assessment. A bank or a hospital adds a model risk or AI review. A large company's supplier onboarding can outlast this whole pilot. How long each step takes differs a lot between companies, so ask at the kickoff and put the answers in the tracker.
+**What usually takes longer.** This was quick, and not by luck. The model ran inside Tidewell Freight's own AWS account under an agreement they already had, so there was no new company processing their data and no new data processing agreement. The pilot was read only, with a person sending every reply. Tidewell Freight is mid sized: one security reviewer, no AI governance board. And the account lead had started the NDA and the master agreement a month early. Change any one of those and you add weeks. A vendor hosted model that sees personal data means a data processing agreement and often a privacy assessment. A bank or a hospital adds a model risk or AI review. A large company's supplier onboarding can outlast this whole pilot. How long each step takes differs a lot between companies, so ask at the kickoff and put the answers in the tracker.
 
 ---
 
@@ -214,7 +215,7 @@ The number behind it: peak (November and December) is +60% ticket volume. The de
 | Carrier tracking API | Live parcel status | Priya Nair | Existing API key | No |
 | Confluence | Support policies | Marcus's team | Space permission | No |
 
-**Constraints.** Tom Becker must approve before real customer data is used. Nothing may be sent to a customer without an agent sending it. Change freeze on support tools from the last week of October.
+**Constraints.** Tom Becker must approve before real customer data is used. He agreed to two steps: an interim approval for masked historical tickets, used only inside Tidewell Freight's AWS account to build the eval set and the prototype (given week 1, Monday), and the full pilot approval for live tickets and real users (given week 1, Friday). Nothing may be sent to a customer without an agent sending it. Change freeze on support tools from the last week of October.
 
 **Candidate use cases.** Scored with Marcus on Thursday morning. Detail in the [scorecard](#5-use-case-scorecard).
 
@@ -351,7 +352,7 @@ Why this method: the history already existed, so the baseline took two days inst
 | Term | Exact definition | Starts when | Ends when | Excludes |
 |------|------------------|-------------|-----------|----------|
 | In scope ticket | Zendesk category = WISMO, or Damaged / wrong item | | | Phone, tickets merged or marked spam |
-| Handle time | Time an agent spends working the ticket, summed over all touches, as recorded by the time tracking in Harbor Freight's Zendesk | Agent opens the ticket | Agent submits an update | Time the ticket waits for the customer |
+| Handle time | Time an agent spends working the ticket, summed over all touches, as recorded by the time tracking in Tidewell Freight's Zendesk | Agent opens the ticket | Agent submits an update | Time the ticket waits for the customer |
 | QA score | Elena's 100 point rubric, scored by the QA team | | | |
 | Reopen | Ticket set back to open within 7 days of being solved | | | Reopens by the agent themselves |
 | Effort | "How painful is writing these replies?" 1 = easy, 5 = painful | | | |
@@ -392,7 +393,7 @@ Why this method: the history already existed, so the baseline took two days inst
 
 ## 7. Business case
 
-Template: [business-case.md](../templates/business-case.md). Version: measured (redone in week 6 with pilot numbers). Rates confirmed by Li Chen. Every rate and price is fictional.
+Template: [business-case.md](../templates/business-case.md). Version: measured (redone in week 7 with pilot numbers, after the Monday data cut-off). Rates confirmed by Li Chen. Every rate and price is fictional.
 
 The week 1 estimate version used the target instead of a result: a 30% cut on 8.77 minutes is 2.63 minutes, × 20,800 tickets ÷ 60 = 912 hours a month. The measured result came in higher.
 
@@ -405,6 +406,9 @@ The week 1 estimate version used the target instead of a result: a 30% cut on 8.
 | A. Do nothing | Hire 20 temps for Nov and Dec, as last year | 0 | $70,000 in each peak month (20 × $3,500) | None | Quality dipped last peak | Baseline to beat |
 | B. Draft replies for all 60 agents | Roll out what the pilot proved | $90,000 | $1,900 | About 1,137 hours a month, 1,820 at peak | Other teams adopt less than Team B | **Recommended** |
 | C. Fully automatic replies | No agent review | Not costed | Not costed | Larger on paper | A wrong reply reaches a customer with nobody to catch it. Scored 59 with a red flag | Rejected |
+| D. Fix the process without AI | An order and tracking panel in Zendesk (plain code, no model), a cleaned up macro library, the policy pages tidied | $24,000 | $600 | About 473 hours a month (estimate), 757 at peak | Too small for the peak goal. Needs Priya's team for about 8 weeks they don't have before the freeze | Not chosen. Its best part is inside B |
+
+**Option D, the working.** All of it is my estimate (E), because nobody piloted it. The panel removes most of the copying in steps 2 to 4 of the [process map](#4-process-map), and better macros trim step 6. I assumed 1.5 minutes saved per WISMO ticket and 1.0 per damaged item: 15,200 × 1.5 + 5,600 × 1.0 = 22,800 + 5,600 = 28,400 minutes, which is 473 hours a month, worth 473.3 × $28 = $13,253. One off: 400 hours of Priya's team × $60 = $24,000. Monthly: 10 hours of upkeep × $60 = $600. Net $12,653 a month, so payback is $24,000 ÷ $12,653 = 1.9 months, faster than B. That's why it's on the page: if the goal were cost per ticket alone, D would be a fair answer. It isn't chosen because the goal is peak. 473 hours is 3.4 full time equivalents, 5.4 at peak (757 ÷ 140), so Dana would still hire about 15 temps. And the lookup panel, D's biggest saving, is already inside B as the read only tools. The macro clean up went on the phase 2 list.
 
 **Inputs.**
 
@@ -450,7 +454,7 @@ These are Team B's before and after figures. The comparison group moved by −0.
 | Cost | One off | Per month | Working |
 |------|---------|-----------|---------|
 | Pilot ($45,000) and rollout ($27,000) services | $72,000 | | Fixed fees on the order form |
-| Harbor Freight engineering and IT time | $15,480 | | 258 hours × $60 |
+| Tidewell Freight engineering and IT time | $15,480 | | 258 hours × $60 |
 | Agent training time | $2,520 | | 60 agents × 1.5 hours × $28 |
 | Model usage | | $400 | 20,800 × 70% = 14,560 drafts × $0.0275 |
 | Hosting and monitoring | | $300 | |
@@ -492,7 +496,7 @@ On the capacity view the case holds in the first three rows (payback inside 7 mo
 
 **Not in the numbers.** Faster ramp for new agents and temps (newer agents gained the most in the pilot). Customer satisfaction. The cost of phase 2.
 
-**Recommendation.** Option B. Decision needed from Dana Whitfield at the week 6 readout.
+**Recommendation.** Option B. Decision needed from Dana Whitfield at the week 7 readout.
 
 ---
 
@@ -500,7 +504,7 @@ On the capacity view the case holds in the first three rows (payback inside 7 mo
 
 Template: [pilot-plan.md](../templates/pilot-plan.md).
 
-**Pilot plan: Harbor Freight Co. / Draft replies for WISMO and damaged item tickets**
+**Pilot plan: Tidewell Freight Co. / Draft replies for WISMO and damaged item tickets**
 
 **Version:** 1.0  **Date:** week 1, Monday  **Owner (FDE):** Alex Rivera  **Status:** signed
 
@@ -562,21 +566,24 @@ For a guardrail, the minimum is the limit. Cross it and the guardrail is broken.
 
 - Target met and guardrails hold → scale
 - Between minimum and target → adjust and extend
-- Below minimum OR any guardrail broken → stop and review
+- Primary below minimum OR any guardrail broken → stop and review
+- Adoption below its minimum → adjust and extend, even if everything else is met. A result from too few users isn't safe to scale
 
 For this pilot: "scale" means all 60 agents before November. "Adjust and extend" means 3 more weeks with fixes. "Stop and review" means the button is switched off and we write up why.
 
 **Measurement window:** weeks 5 and 6, every in scope ticket Team B handles, whether the draft was used or not.
 
+**Data cut-off:** Monday of week 7, 12:00. Handle time covers tickets solved from Monday of week 5 to Friday of week 6. Elena's team finishes the QA sample for week 6 by Monday morning. A reopen counts if it happens within 7 days, so tickets solved after Monday of week 6 haven't had their full 7 days at the cut-off. The readout says so, shows what the reopen rate would be if those tickets reopened at the baseline rate, and Priya reruns the count with full windows on Monday of week 8. Pre read out Tuesday of week 7, readout Thursday.
+
 **Comparison group:** Teams A, C and D, same report, same two windows, no button. The readout shows Team B's change, the comparison group's change, and the difference.
 
 **Guardrail noise.** The QA guardrail rests on a sample, about 120 scored tickets per window, and a sample wobbles. One ticket's score has a standard deviation of 12 points, so a window's average is good to about 12 ÷ √120 = 1.1 points, and the gap between two windows to about 1.1 × √2 = 1.5 points. The limit is 2 points under the baseline, which is only 2 ÷ 1.5 = 1.3 of those. With no real change in quality at all, a reading under 84 would turn up by chance about one time in ten. So for this guardrail only: a reading under 84 triggers a recheck before it triggers the stop. Elena's team scores 170 more in scope tickets from each window (290 each) within two working days. On 290 the gap is good to about 1.0 point, a 2 point drop is 2 of those, and chance alone gives that about one time in forty. Still under 84 on the larger sample means broken. The wrong info guardrail is a count of confirmed cases, not a sample, so one case breaks it and there is nothing to recheck. The reopen rate is counted on all 2,400 tickets, where a 1 point rise is about 1.2 times its own wobble (0.8 points), so it gets the same care as QA: a reading over 10% is checked against the next two weeks before it counts as broken.
 
-**Who decides, and when:** Dana Whitfield, at the readout in week 6.
+**Who decides, and when:** Dana Whitfield, at the readout on Thursday of week 7.
 
 ### 6. Solution
 
-- **Entry point:** Claude through Amazon Bedrock inside Harbor Freight's own AWS account, embedded in Zendesk as a sidebar app. Agents live in Zendesk, so no extra window, and the model is reached from the cloud account security already governs
+- **Entry point:** Claude through Amazon Bedrock inside Tidewell Freight's own AWS account, embedded in Zendesk as a sidebar app. Agents live in Zendesk, so no extra window, and the model is reached from the cloud account security already governs
 - **Features:** tool use (orders DB, tracking API), retrieval over policies with citations, structured output for the draft and its confidence
 - **Model:** prototype on the top tier, then test the mid tier on the eval set and ship the cheapest one that clears the bar
 - **Context:** policies retrieved per ticket. Order data through read only tools using a scoped service account
@@ -595,11 +602,11 @@ For this pilot: "scale" means all 60 agents before November. "Adjust and extend"
 | Week | Milestone | Owner | Depends on |
 |------|-----------|-------|------------|
 | 0 | Discovery, use case chosen, baseline captured, security one pager sent, DB access requested | Alex | Marcus, Priya, Tom |
-| 1 | Plan signed. Prototype on sample data. Eval set v1 (150 tickets). Security approval for the pilot | Alex, Elena, Tom | DB access |
+| 1 | Plan signed. Interim security approval for masked historical tickets (Mon). Prototype on sample data. Eval set v1 (150 historical tickets, masked). Security approval for the pilot (Fri) | Alex, Elena, Tom | DB access |
 | 2 | Team B onboarded | Alex, Marcus, Jo | Security approval |
 | 3 to 5 | Weekly measure, fix, update | Alex | |
 | 5 to 6 | Measurement window | Priya | |
-| 6 | Results readout and decision | Alex, Dana | |
+| 7 | Data cut-off (Mon), pre read (Tue), readout and decision (Thu) | Alex, Dana | Priya's report, Elena's QA scores |
 
 ### 9. Roles and time commitment
 
@@ -641,12 +648,12 @@ Fictional terms. The account team owns the contract.
 | Item | Agreed |
 |------|--------|
 | Order form | Pilot order form signed by Dana Whitfield and Li Chen in week 1, Monday, with this plan attached as the scope. It sits under the master services agreement signed the Friday before week 0 |
-| Pilot fee | $45,000 fixed, covering weeks 1 to 6. Week 0 (kickoff and discovery) was not charged |
-| Usage during the pilot | Billed by AWS to Harbor Freight's own account. A $500 budget alert for the pilot |
-| If "scale" | Rollout services $27,000 fixed. Model usage is billed by AWS to Harbor Freight's own account |
+| Pilot fee | $45,000 fixed, covering weeks 1 to 6 and the readout in week 7. Week 0 (kickoff and discovery) was not charged |
+| Usage during the pilot | Billed by AWS to Tidewell Freight's own account. A $500 budget alert for the pilot |
+| If "scale" | Rollout services $27,000 fixed. Model usage is billed by AWS to Tidewell Freight's own account |
 | If "stop" | Nothing further owed. Pilot logs and the eval set deleted within 30 days on request |
-| Harbor Freight's own costs | Staff time as in section 9 |
-| Code | The pilot code lives in Harbor Freight's repository and stays theirs |
+| Tidewell Freight's own costs | Staff time as in section 9 |
+| Code | The pilot code lives in Tidewell Freight's repository and stays theirs |
 
 ### 13. Change control
 
@@ -721,7 +728,7 @@ Agents spend 7.8 minutes on a WISMO ticket and 11.4 on a damaged item ticket, mo
 | Cost | Under $0.05 per draft | Usage log |
 | Quality | At least 88% of eval cases pass, and no case fails for wrong policy or wrong order facts | Eval run on every change |
 
-**Constraints.** Runs in Harbor Freight's existing AWS account. The model is called through Amazon Bedrock in the same account. Orders data is read from a replica, never production. No customer data in the app's own database. Code in Harbor Freight's repository, through their review and CI.
+**Constraints.** Runs in Tidewell Freight's existing AWS account. The model is called through Amazon Bedrock in the same account. Orders data is read from a replica, never production. No customer data in the app's own database. Code in Tidewell Freight's repository, through their review and CI.
 
 ### 4. Acceptance criteria
 
@@ -738,21 +745,21 @@ Agents spend 7.8 minutes on a WISMO ticket and 11.4 on a damaged item ticket, mo
 ### 5. Architecture
 
 - **Sidebar app** in Zendesk (their framework for sidebar apps). Shows the button, the facts and the draft
-- **Draft service**: a small backend in Harbor Freight's AWS account. Holds the prompt, calls the tools, calls the model, validates the output
+- **Draft service**: a small backend in Tidewell Freight's AWS account. Holds the prompt, calls the tools, calls the model, validates the output
 - **Tools** (all read only): `get_order`, `get_tracking`, `search_policies`
 - **Policy index**: built nightly from the "Support Policies: Current" Confluence space only (changed in week 4. Before that it indexed every space with support policies in it, including an old one nobody had archived)
-- **Model**: the mid tier Claude model, called through Amazon Bedrock in Harbor Freight's AWS account
+- **Model**: the mid tier Claude model, called through Amazon Bedrock in Tidewell Freight's AWS account
 - **Business rules in code, not in the prompt**: which ticket categories are eligible, the "can't send" rule, the row limit on order lookups, the confidence threshold for the banner
 - **Human in the loop**: every draft, always
 
 | Component | Runs where | Owner | New or existing |
 |-----------|------------|-------|-----------------|
 | Sidebar app | Zendesk | Priya Nair | New |
-| Draft service | Harbor Freight AWS account | Priya Nair | New |
-| Orders replica | Harbor Freight | Sam Kowalski | Existing |
-| Policy index | Harbor Freight AWS account | Priya Nair | New |
+| Draft service | Tidewell Freight AWS account | Priya Nair | New |
+| Orders replica | Tidewell Freight | Sam Kowalski | Existing |
+| Policy index | Tidewell Freight AWS account | Priya Nair | New |
 | Carrier tracking API | Carrier | Carrier | Existing |
-| Claude on Amazon Bedrock | Harbor Freight AWS account | Priya Nair (access), AWS (service) | Existing account, newly enabled |
+| Claude on Amazon Bedrock | Tidewell Freight AWS account | Priya Nair (access), AWS (service) | Existing account, newly enabled |
 
 ### 6. Data flow
 
@@ -791,7 +798,7 @@ See the [security one pager](#10-security-one-pager). In short: read only tools,
 
 ### 10. Evaluation
 
-- Eval set v1: 150 real Team B tickets (105 WISMO, 45 damaged item) with reference replies graded by Elena's QA team. 151 after the week 4 policy case was added
+- Eval set v1: 150 real historical Team B tickets (105 WISMO, 45 damaged item) with reference replies graded by Elena's QA team. Names, email addresses, phone numbers and street addresses were masked before use, under Tom's interim approval of week 1, Monday. 151 after the week 4 policy case was added
 - A case passes if the facts match the order data, the right policy is cited, and the reply would score 85 or more on the QA rubric
 - Release bar: at least 88% pass, and zero failures for wrong policy or wrong order facts
 - Separate red team set: 20 tickets with injected instructions
@@ -841,17 +848,17 @@ Sending. Refunds or any write. Other ticket types. Phone. Routing. Languages oth
 
 ## 10. Security one pager
 
-Template: [security-one-pager.md](../templates/security-one-pager.md). Version 1.1 (week 4). Author: Alex Rivera. Reviewer: Tom Becker. First version (0.1) sent to Tom in week 0, Friday, the day the use case was chosen. Status: approved for pilot, week 1, Friday. This is a fictional example, so the contract answers in the "Model and provider" table are left as pointers to where the real answer comes from. In a real one pager you quote the clause.
+Template: [security-one-pager.md](../templates/security-one-pager.md). Version 1.1 (week 4). Author: Alex Rivera. Reviewer: Tom Becker. First version (0.1) sent to Tom in week 0, Friday, the day the use case was chosen. Status: interim approval for masked historical tickets, week 1, Monday. Approved for pilot, week 1, Friday. This is a fictional example, so the contract answers in the "Model and provider" table are left as pointers to where the real answer comes from. In a real one pager you quote the clause.
 
 **What it does.** Adds a "Draft reply" button to Zendesk for WISMO and damaged item tickets. It reads the order and its tracking status, finds the relevant support policy, and writes a draft. A support agent reads, edits and sends every reply. The app cannot send anything.
 
 **Architecture summary.**
 
-- **Where it runs:** a small service in Harbor Freight's existing AWS account, same region as the orders replica
+- **Where it runs:** a small service in Tidewell Freight's existing AWS account, same region as the orders replica
 - **Components:** Zendesk sidebar app, draft service, policy index, three read only tools
 - **Sign in:** agents use Zendesk with the existing single sign on. The service checks the Zendesk session and group
 - **Network path:** sidebar app → draft service → orders replica, carrier API, policy index (inside the account) → Claude on Amazon Bedrock, called from the same AWS account over HTTPS using the service's IAM role (no separate model API key)
-- **What is sent to the model:** the ticket text, order status and policy passages for that one ticket, through Bedrock in Harbor Freight's account. Nothing goes to any system run by us, the vendor
+- **What is sent to the model:** the ticket text, order status and policy passages for that one ticket, through Bedrock in Tidewell Freight's account. Nothing goes to any system run by us, the vendor
 
 **Data flow.**
 
@@ -874,7 +881,7 @@ Template: [security-one-pager.md](../templates/security-one-pager.md). Version 1
 |-------|-------------|----------|----------------|
 | Service logs | Prompts, tool calls, drafts (masked) | 30 days, then deleted automatically | Priya Nair |
 | Eval set | 151 real tickets, names and contact details removed | Until the service is retired | Priya Nair, Elena Ruiz |
-| Model service (Amazon Bedrock, in Harbor Freight's AWS account) | Whatever Harbor Freight's AWS agreement and the service's data handling documentation say. Tom checked both and recorded the clause numbers in his review notes | As per those documents | Through Harbor Freight's own AWS account |
+| Model service (Amazon Bedrock, in Tidewell Freight's AWS account) | Whatever Tidewell Freight's AWS agreement and the service's data handling documentation say. Tom checked both and recorded the clause numbers in his review notes | As per those documents | Through Tidewell Freight's own AWS account |
 
 At the end of the pilot, if the decision is "stop": logs and the eval set are deleted within 30 days.
 
@@ -886,19 +893,19 @@ At the end of the pilot, if the decision is "stop": logs and the eval set are de
 | Draft service account | One view on the orders replica | Read | Sam Kowalski, by ticket | By ticket |
 | Alex Rivera (FDE) | Repository, service logs, staging | Read / write | Priya | End of hypercare |
 | Priya Nair | Everything above | Admin | | |
-| Our support team (the FDE's company) | Nothing in Harbor Freight's systems | None | | |
+| Our support team (the FDE's company) | Nothing in Tidewell Freight's systems | None | | |
 
-The model is called with an IAM role, so there is no model API key to store. The other secrets live in Harbor Freight's secrets manager and are rotated on their normal 90 day schedule. Every draft is logged with the agent's Zendesk id.
+The model is called with an IAM role, so there is no model API key to store. The other secrets live in Tidewell Freight's secrets manager and are rotated on their normal 90 day schedule. Every draft is logged with the agent's Zendesk id.
 
 **Model and provider.**
 
 | Item | Answer | Source |
 |------|--------|--------|
 | Model | The mid tier Claude model, version pinned | Service config |
-| How it's reached | Amazon Bedrock, from inside Harbor Freight's own AWS account, using the service's IAM role | Architecture diagram |
+| How it's reached | Amazon Bedrock, from inside Tidewell Freight's own AWS account, using the service's IAM role | Architecture diagram |
 | Processing region | The same region as the rest of the service | Service config |
-| Used to train models? Provider retention? Sub processors? | Taken from Harbor Freight's AWS agreement and the Bedrock data handling documentation, clause by clause. Not reproduced here, because inventing them for a fictional example would be exactly the mistake this template warns about | Tom Becker's review notes |
-| New vendor or new data processing agreement needed? | No new data processor for the model: it runs under the AWS agreement Harbor Freight already has. Our services contract covers the FDE's access | Nina Brandt, Li Chen |
+| Used to train models? Provider retention? Sub processors? | Taken from Tidewell Freight's AWS agreement and the Bedrock data handling documentation, clause by clause. Not reproduced here, because inventing them for a fictional example would be exactly the mistake this template warns about | Tom Becker's review notes |
+| New vendor or new data processing agreement needed? | No new data processor for the model: it runs under the AWS agreement Tidewell Freight already has. Our services contract covers the FDE's access | Nina Brandt, Li Chen |
 
 **What the model can and cannot do.**
 
@@ -918,7 +925,7 @@ The model is called with an IAM role, so there is no model API key to store. The
 | Tools read only | Yes | |
 | Tool inputs validated in code | Yes | Order id format, email must match the ticket requester, 5 row limit |
 | Model has no secrets | Yes | Keys stay in the service |
-| Output checked | Yes | Schema validated. Links allowed only to Harbor Freight domains |
+| Output checked | Yes | Schema validated. Links allowed only to Tidewell Freight domains |
 | Human reviews before anything leaves | Yes | Every reply |
 | Red team cases in the evals | Yes | 20 cases, run on every change. 20 of 20 handled correctly at week 4 |
 | Limits | Yes | 6 tool calls per draft, a daily spend limit |
@@ -941,6 +948,7 @@ The model is called with an IAM role, so there is no model API key to store. The
 
 | Scope | Conditions | Approved by | Date |
 |-------|------------|-------------|------|
+| Interim: masked historical tickets, for the eval set and the prototype | Masked before use. Processed only inside Tidewell Freight's AWS account. No live tickets, no users | Tom Becker | Week 1, Mon |
 | Pilot: 15 agents, WISMO and damaged item | The two above | Tom Becker | Week 1, Fri |
 | Production: 60 agents | Load test passed. Retrieval limited to the current policy space | Tom Becker | Week 6, Thu |
 
@@ -987,7 +995,7 @@ Template: [decision-log.md](../templates/decision-log.md). Kept by Alex Rivera i
 | D6 | Wk 3, Tue | Rewrite the draft style: shorter, using three real replies from the best agents as examples | Leave as is. Let each agent set a style. One house style from the best agents | Top complaint was "too long and too formal". Draft use was 41% | Marcus Oyelaran | Jo, Team B | Active. Draft use 67% by Friday |
 | D7 | Wk 4, Wed | Limit retrieval to the "Support Policies: Current" space | Index everything and rank by date. Current space only. A hand picked list | Two versions of the damage policy were in the index: the current one, and a superseded one in an old space nobody had archived. Limiting the source is simple and can be checked | Alex Rivera | Marcus, Tom, Dana (told the same day) | Active. Marcus's team must archive the old space and keep old versions out of the current one |
 | D8 | Wk 5, Thu | Defer auto routing to phase 2 (CR-001) | Add it now. Defer. A smaller version for Team B | It would move the readout by about 3 weeks and change the measure mid pilot | Dana Whitfield | Marcus, Alex | Phase 2 list, scored 72 |
-| D9 | Wk 6, Thu | Scale to all 60 agents in two waves before November | Scale. Extend. Stop | Target met and every guardrail held | Dana Whitfield | Marcus, Li, Tom, Priya | Active |
+| D9 | Wk 7, Thu | Scale to all 60 agents in two waves before November | Scale. Adjust and extend. Stop and review | Target met and every guardrail held | Dana Whitfield | Marcus, Li, Tom, Priya | Active |
 
 Day to day build choices are in the code reviews, not here.
 
@@ -1073,7 +1081,7 @@ Template: [change-request.md](../templates/change-request.md).
 | Scope | Draft replies for two ticket types. Routing listed as out of scope | Add automatic category and queue assignment for all ticket types |
 | Users | Team B, 15 agents | All 60 agents, because routing changes everyone's queue |
 | Success measures | Handle time, QA, reopen rate, adoption | A new measure for routing accuracy would be needed |
-| Timeline | Readout in week 6 | Readout in about week 9 |
+| Timeline | Readout in week 7 | Readout in about week 10 |
 | Systems touched | Read only | Writes the category and group fields in Zendesk |
 
 **Impact.**
@@ -1097,7 +1105,7 @@ Template: [change-request.md](../templates/change-request.md).
 | C. Smaller version now | Show a suggested category to Team B agents, no automatic change | About 1 week. Still distracts from the measurement window |
 | D. Don't do it | | Loses a good use case (scored 72) |
 
-**Recommendation.** B. It's a good idea and it scored 72 in week 0. The reason not to do it now is the measurement: we promised Dana a clean answer on draft replies in week 6, and changing queues in the same weeks would spoil it.
+**Recommendation.** B. It's a good idea and it scored 72 in week 0. The reason not to do it now is the measurement: we promised Dana a clean answer on draft replies in week 7, and changing queues in the same weeks would spoil it.
 
 **Decision.**
 
@@ -1130,7 +1138,7 @@ Template: [training-plan.md](../templates/training-plan.md). Owner: Marcus Oyela
 
 | Time | Min | What | Who |
 |------|-----|------|-----|
-| 0:00 | 5 | Why we're doing this: peak, and what it's not (it's not about cutting jobs) | Marcus |
+| 0:00 | 5 | Why we're doing this: peak. What it's not: no permanent agent loses their job. What it does mean: fewer agency temps at peak, said plainly | Marcus |
 | 0:05 | 10 | Live demo on three real tickets: an easy WISMO, a late parcel, and one where the draft is wrong | Alex |
 | 0:15 | 25 | Everyone drafts on five tickets from their own queue | Trainers walk the room |
 | 0:40 | 10 | What to check every time: the order facts, the cited policy and its date, the tone | Jo |
@@ -1174,7 +1182,7 @@ Template: [training-plan.md](../templates/training-plan.md). Owner: Marcus Oyela
 
 ## 16. Exec readout
 
-Template: [exec-readout.md](../templates/exec-readout.md). Week 6, Thursday, 30 minutes. Presenter: Alex Rivera, with Marcus Oyelaran. Decision maker: Dana Whitfield. Also there: Li Chen, Tom Becker, Priya Nair, Jo Park, Nina Brandt. Pre read sent Wednesday. Dana walked through the numbers privately on Wednesday afternoon.
+Template: [exec-readout.md](../templates/exec-readout.md). Week 7, Thursday, 30 minutes. Presenter: Alex Rivera, with Marcus Oyelaran. Decision maker: Dana Whitfield. Also there: Li Chen, Tom Becker, Priya Nair, Jo Park, Nina Brandt. Data cut-off Monday 12:00. Pre read sent Tuesday. Dana walked through the numbers privately on Wednesday afternoon.
 
 ### The answer
 
@@ -1187,7 +1195,7 @@ Template: [exec-readout.md](../templates/exec-readout.md). Week 6, Thursday, 30 
 
 ### What we agreed to measure
 
-Signed by Dana and Marcus in week 1, before any build. Decision rule: target met and guardrails hold → scale. Between minimum and target → adjust and extend. Below minimum OR any guardrail broken → stop and review.
+Signed by Dana and Marcus in week 1, before any build. Decision rule: target met and guardrails hold → scale. Between minimum and target → adjust and extend. Primary below minimum OR any guardrail broken → stop and review. Adoption below its minimum → adjust and extend.
 
 ### Results
 
@@ -1200,7 +1208,8 @@ Signed by Dana and Marcus in week 1, before any build. Decision rule: target met
 | Guardrail | Wrong info sent | n/a | 0 | 0 | 0 confirmed (1 caught by the agent in review) | ✅ |
 | Adoption | Agents using drafts on ≥ 60% of tickets | n/a | 80% | 60% | 13 of 15 (87%) | ✅ |
 
-- **Measured how:** the same saved Zendesk report and QA rubric as the baseline. Weeks 5 and 6. About 2,400 in scope tickets, drafted or not
+- **Measured how:** the same saved Zendesk report and QA rubric as the baseline. Weeks 5 and 6, data cut-off Monday of week 7. About 2,400 in scope tickets, drafted or not
+- **Reopen caveat:** tickets solved Tuesday to Friday of week 6, about 40% of the window, had 3 to 6 days to reopen by the cut-off, not 7. If they reopen at the baseline 9% instead of 8%, the window reads 8.4%, still inside the 10% limit. Priya reran it with full windows on Monday of week 8 and it read 8% (line added after the readout)
 - **Also:** agents used the draft on 70% of eligible tickets. Effort survey went from 3.9 to 2.6
 - **Decision rule says:** scale
 
@@ -1279,7 +1288,7 @@ All of it finishes before the late October change freeze.
 
 | Decision | Made by | Date | Conditions |
 |----------|---------|------|------------|
-| Scale to all 60 agents in two waves before November | Dana Whitfield | Week 6, Thursday. Confirmed by email the same afternoon | Load test passes. Wave 1 is measured before the temp number is set. Marcus names an owner for archiving policy pages |
+| Scale to all 60 agents in two waves before November | Dana Whitfield | Week 7, Thursday. Confirmed by email the same afternoon | Load test passes. Wave 1 is measured before the temp number is set. Marcus names an owner for archiving policy pages |
 
 ---
 
@@ -1294,7 +1303,7 @@ Template: [support-model.md](../templates/support-model.md). Service: Draft repl
 | 0. Self help | Quick start, FAQ, floor champions (Ravi, Mei) | "How do I", tips | Always | Chat channel |
 | 1. First line | Team leads (Jo Park and three others) | Access, known issues, logging the ticket | Support floor hours | Chat channel, then an IT ticket |
 | 2. Service owner | Priya Nair. Backup: a second platform engineer, named before wave 2 | Bugs, wrong drafts, prompt and config changes, evals | Mon to Fri, 9:00 to 17:30 | IT ticket queue "Draft replies" |
-| 3. Vendor | Vendor support. Alex Rivera during hypercare | Product defects, things Priya can't change. Bedrock service problems go to AWS support through Harbor Freight's own AWS support plan | Per the support contract | Vendor support portal |
+| 3. Vendor | Vendor support. Alex Rivera during hypercare | Product defects, things Priya can't change. Bedrock service problems go to AWS support through Tidewell Freight's own AWS support plan | Per the support contract | Vendor support portal |
 
 Tier 1 captures on every ticket: the Zendesk ticket id, what the draft said, what it should have said, a screenshot, and whether the reply was sent.
 
@@ -1318,7 +1327,7 @@ Tier 1 captures on every ticket: the Zendesk ticket id, what the draft said, wha
 | 3 | 1 working day | On change | 5 working days | Team lead |
 | 4 | 2 working days | | Phase 2 list | |
 
-Out of hours: not covered. If the service fails at night, the button shows "unavailable" and agents reply manually. Amazon Bedrock is a dependency Harbor Freight doesn't control. When it's down, drafts are unavailable and nothing else is affected.
+Out of hours: not covered. If the service fails at night, the button shows "unavailable" and agents reply manually. Amazon Bedrock is a dependency Tidewell Freight doesn't control. When it's down, drafts are unavailable and nothing else is affected.
 
 **Escalation.**
 
@@ -1328,7 +1337,7 @@ Out of hours: not covered. If the service fails at night, the button shows "unav
 | 2 | Priya can't resolve in 1 working day, or it needs the vendor | Vendor support (AWS support for Bedrock itself) | Portal |
 | 3 | Any severity 1 | Marcus and Tom | Phone, straight away |
 | 4 | Severity 1 not contained in 4 hours | Dana, Nina | Phone |
-| 5 | Suspected data exposure | Tom | Harbor Freight's incident process |
+| 5 | Suspected data exposure | Tom | Tidewell Freight's incident process |
 
 **Hypercare.**
 
@@ -1352,7 +1361,7 @@ Out of hours: not covered. If the service fails at night, the button shows "unav
 
 **Review.** Priya and Marcus look at tickets, usage, a QA sample and cost on the first Monday of each month. This document is reviewed after any severity 1 and before each peak season.
 
-**Agreed by.** Priya Nair, Marcus Oyelaran, Tom Becker, Alex Rivera. Week 6, Friday.
+**Agreed by.** Priya Nair, Marcus Oyelaran, Tom Becker, Alex Rivera. Week 7, Friday.
 
 ---
 
@@ -1372,7 +1381,7 @@ Template: [handoff.md](../templates/handoff.md).
 
 | Thing | Location | Who has access |
 |-------|----------|----------------|
-| Code | Harbor Freight Git: `support/draft-replies` | Priya, support systems team |
+| Code | Tidewell Freight Git: `support/draft-replies` | Priya, support systems team |
 | Prompts | Same repo, `prompts/` | Same |
 | Tools (orders, tracking, policies) | Same repo, `tools/` | Same |
 | Eval set and runner | Same repo, `evals/`. Run with `make eval` | Same, plus Elena (read) |
@@ -1456,9 +1465,9 @@ Template: [handoff.md](../templates/handoff.md).
 
 ## 19. Product feedback
 
-Template: [product-feedback.md](../templates/product-feedback.md). Goes to the product and field tooling team at the FDE's own company, not to Harbor Freight. Entirely fictional: the "starter kit" below is an invented internal toolkit, and none of this describes a real product.
+Template: [product-feedback.md](../templates/product-feedback.md). Goes to the product and field tooling team at the FDE's own company, not to Tidewell Freight. Entirely fictional: the "starter kit" below is an invented internal toolkit, and none of this describes a real product.
 
-**From:** Alex Rivera  **Customer:** Harbor Freight Co. (can be named internally, ask me before contacting them)  **Industry and size:** logistics, 60 support agents  **Use case:** draft replies in the help desk
+**From:** Alex Rivera  **Customer:** Tidewell Freight Co. (can be named internally, ask me before contacting them)  **Industry and size:** logistics, 60 support agents  **Use case:** draft replies in the help desk
 
 **Summary.** The build went well and the customer is scaling. The one thing I'd fix first: our internal retrieval starter kit indexes everything it's pointed at, with no step for choosing which documents count as current. That default led directly to the customer's only quality incident.
 
@@ -1500,7 +1509,7 @@ Template: [product-feedback.md](../templates/product-feedback.md). Goes to the p
 
 ## 20. Internal case study
 
-Template: [internal-case-study.md](../templates/internal-case-study.md). For the vendor's own FDE team. Not shareable outside without Harbor Freight's approval.
+Template: [internal-case-study.md](../templates/internal-case-study.md). For the vendor's own FDE team. Not shareable outside without Tidewell Freight's approval.
 
 **In one paragraph.** A logistics company with 60 support agents asked for "AI in customer support". In one week of discovery that became draft replies for two ticket types, with an agent sending every one. A six week pilot with 15 agents cut handle time by 41% and 31% while the other 45 agents stayed flat, with QA holding (86 to 88). The sponsor decided to scale to all 60 before peak season.
 
@@ -1510,7 +1519,7 @@ Template: [internal-case-study.md](../templates/internal-case-study.md). For the
 |------|--------|
 | Industry, size | Logistics. 60 support agents, about 40,000 tickets a month |
 | Use case | Draft replies for WISMO and damaged item tickets, in Zendesk |
-| Length | 1 week discovery, 6 week pilot, 5 week rollout |
+| Length | 1 week discovery, 6 week pilot, readout in week 7, 5 week rollout |
 | Our team | One FDE, an account lead part time |
 | Customer team | COO (sponsor), Head of Support (champion), a platform engineer (owner), CFO (economic buyer), IT security lead, QA team lead |
 | Systems | Zendesk, a Postgres orders database (read replica), a carrier tracking API, Confluence |
@@ -1540,12 +1549,13 @@ Over the same weeks the comparison group (Teams A, C and D, no tool) went from 7
 | Week | What happened |
 |------|---------------|
 | 0 | Kickoff on Monday, then discovery, scorecard, baseline from history, security one pager sent on Friday |
-| 1 | Plan and order form signed. Eval set of 150. Security approved for the pilot scope. DB access late, built on a sample |
+| 1 | Plan and order form signed. Interim approval for masked historical tickets, then an eval set of 150. Security approved for the pilot scope. DB access late, built on a sample |
 | 2 | 15 agents onboarded. Draft use 41% |
 | 3 | Shorter drafts in the best agents' style. Draft use 67% |
 | 4 | Old policy quoted in one draft. Fixed and reported the same day |
 | 5 | Routing requested, deferred by change request |
-| 6 | Readout. Decision to scale |
+| 6 | Measurement window closes. Production security approval |
+| 7 | Data cut-off, readout. Decision to scale |
 
 **What worked.**
 
@@ -1590,7 +1600,7 @@ Over the same weeks the comparison group (Teams A, C and D, no tool) went from 7
 | All 60 agents, the four weeks before peak | 3.28 minutes, 1,137 hours a month | 2.85 minutes at 58% draft use. 20,800 × 2.85 ÷ 60 = 988 hours a month, 7.1 full time equivalents, 11.3 at peak volume |
 | Capacity value and payback | $31,845 a month, 3.0 months | 988 × $28 = $27,664 a month. Run cost $1,832 (model usage fell to $332 with lower use). Net $25,832. Payback $90,000 ÷ $25,832 = 3.5 months |
 | Temps hired for peak | Plan for 7, hold an option on more | 9. Dana set the number in rollout week 3, after the wave 1 measurement, as agreed. 11 fewer than last year |
-| Cash | $91,000 a year if 13 fewer temps | 11 fewer × 2 months × $3,500 = $77,000. Year one: $77,000 − $112,800 = −$35,800. From year two: $77,000 − $22,800 = +$54,200 a year |
+| Cash | $91,000 a year if 13 fewer temps | 11 fewer × 2 months × $3,500 = $77,000. Year one cost at the lower run cost: $90,000 + 12 × $1,832 = $111,984, so $77,000 − $111,984 = −$34,984. From year two: $77,000 − 12 × $1,832 = $77,000 − $21,984 = +$55,016 a year |
 | November, the first peak month | Saving may be smaller at peak | Volume up 57%. Saving 2.7 minutes per in scope ticket, about 10.5 full time equivalents against the 11 planned on. QA 85 on about 1,600 scored tickets, above the minimum of 84 |
 
 What I take from it:

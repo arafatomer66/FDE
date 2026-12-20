@@ -29,11 +29,13 @@ Plain definitions for the terms used across the guide. Where a term has a home m
 - **RAG:** retrieval augmented generation, fetching relevant docs and putting them in context (04)
 - **Reciprocal rank fusion (RRF):** a way to merge two ranked result lists, such as keyword and vector search, using positions only. Each list gives a result 1 divided by (60 plus its rank), and the sums decide the final order (19)
 - **Reranking:** a second, slower pass over the top results of a search, where a model scores each one against the query and you keep the best few. Use it when the right chunk is found but ranked too low (19)
+- **Server sent events (SSE):** a simple way to stream over plain HTTP. The response stays open and the server writes small `event:` and `data:` lines as text arrives. The browser's built in `EventSource` only does GET, so a POST is read with `fetch` (19)
 - **Skill:** a packaged folder of instructions, scripts and resources a model loads when relevant (08)
 - **Streaming:** receiving the model's output piece by piece as it's generated, instead of waiting for the whole response (04)
 - **Structured output:** model output in a fixed schema (usually JSON)
 - **Subagent:** a separate model run with its own context window that a lead agent hands a task to and gets a short result back from (04)
 - **Token:** the unit a model reads and writes, a word or a piece of a word. Prices, context windows, output limits and rate limits are all counted in tokens (04)
+- **Tool runner:** an SDK helper that runs the agent loop for you: it calls the model, runs the tools the model asks for and sends the results back until the model stops. You still check the stop reason, cap the spend and keep approval steps in your own loop (04)
 - **Tool use:** the model requesting your code run a defined function
 
 ## Evaluation terms
@@ -42,14 +44,15 @@ Plain definitions for the terms used across the guide. Where a term has a home m
 - **Confidence interval:** the range a measured score could plausibly fall in given the sample size. 18 of 20 correct is "somewhere between about 70% and 97%" (09)
 - **Confusion matrix:** a table of what the grader or classifier said against what was true, so you can see which kind of mistake it makes (09)
 - **Eval / eval set:** a set of real examples with expected outcomes used to measure quality (09)
-- **Groundedness:** whether every claim in an answer is supported by the sources the model was given. Different from correctness: an answer can be grounded in the wrong or an out of date source (09)
-- **Held out set:** eval cases you never tune on, kept to check that improvements are real (09)
+- **Groundedness:** whether every claim in an answer is supported by the sources the model was given. Different from correctness: an answer can be grounded in the wrong or an out of date source, and an answer can be correct but not grounded (right from memory, with nothing it was given to back it). So the judge sees only what the model was given (09)
+- **Held out set:** eval cases you never tune on, kept to check that improvements are real. In the labs the retrieval question sets have a `split` field: `dev` to tune on, `test` held out (09)
 - **Model as judge:** using a model to grade another model's output. Needs calibrating against human labels before you trust it (09)
 - **MRR (mean reciprocal rank):** a retrieval metric. For each question take 1 divided by the position of the first correct result, then average. Shows how high the right result lands (09)
 - **Recall@k:** a retrieval metric. Of the results that should have been found, the share that appear in the top k (09)
 - **McNemar's test:** a test for comparing two versions on the same cases. It looks only at the cases where they disagree and asks whether the split could be luck (09)
-- **Release gate:** thresholds on the eval, agreed in advance, that a change must clear before it ships (09)
+- **Release gate:** thresholds on the eval, agreed in advance, that a change must clear before it ships. The labs check the low end of the 95% interval against the bar, not the score itself (09)
 - **Task success rate:** for an agent, the share of test tasks where the tool calls and the end state were all as expected, checked by code (09)
+- **Wilson interval:** the confidence interval the labs use for a pass rate. It behaves well near 0% and 100% and on small sets. 96 of 100 has a low end just over 90%, 95 of 100 just under (09)
 
 ## Production and security terms
 
@@ -61,6 +64,7 @@ Plain definitions for the terms used across the guide. Where a term has a home m
 - **OWASP Top 10 for LLM Applications:** a published list of the main security risks for LLM systems, useful as a shared checklist with security teams (12)
 - **Rate limit:** a cap on how much you can call an API in a period, usually counted in requests and in input and output tokens per minute (12)
 - **Rollback:** returning to the previous known good version of a prompt, model or release (12)
+- **Semantic conventions:** OpenTelemetry's agreed attribute names, so any backend can read your spans. The generative AI ones start with `gen_ai.`, for example `gen_ai.request.model` and `gen_ai.usage.input_tokens` (12)
 - **Span:** one timed step inside a trace, such as a model call or a tool call, with attributes like model, token counts and stop reason. Keep raw customer text out of span attributes (12)
 - **Trace:** the record of one task from start to finish, made of spans arranged as a tree. It answers "what happened to this ticket?" (12)
 - **ZDR (zero data retention):** an arrangement with a model provider under which prompts and responses are not stored after the response is returned, apart from limited legal and misuse exceptions. Agreed per organisation and limited to eligible features (12)
@@ -83,4 +87,4 @@ Plain definitions for the terms used across the guide. Where a term has a home m
 - **SOW (statement of work):** the contract document that defines what will be delivered, by when, and for how much
 - **Sponsor:** the exec who owns the business goal
 - **Stakeholder map:** a list of everyone who can help or block the project, with what each one cares about and how much influence they have
-- **WISMO:** "where is my order", the most common kind of ticket in retail and logistics support, and the main ticket type in this guide's Harbor Freight example
+- **WISMO:** "where is my order", the most common kind of ticket in retail and logistics support, and the main ticket type in this guide's Tidewell Freight example

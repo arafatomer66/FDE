@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -102,7 +103,7 @@
       <div class="eyebrow">শুরু</div>
       <h1 id="prerequisites-if-youre-starting-from-zero">আগে যা জানা লাগবে: একদম শূন্য থেকে শুরু করলে<a class="anchor" aria-label="এই অংশের লিংক" href="#prerequisites-if-youre-starting-from-zero">#</a></h1>
 <p>মূল গাইড ধরে নেয় তুমি আগে থেকেই software বানাতে পারো। তুমি যদি ক্যারিয়ার বদলাচ্ছ বা এখনো কোড শিখছ, তাহলে আগে এটা করো। এখানে যত কোর্সের লিংক আছে সব ফ্রিতে পড়া যায় (কিছু সাইট বাড়তি সার্টিফিকেট বিক্রি করে, ওটা তোমার লাগবে না)। একটা জিনিস শুধু ফ্রি না: সপ্তাহ 15 আর 16 তে তুমি একটা live model API call করবে, আর ওটার জন্য টাকা লাগে। অঙ্কটা ছোট, আর শুরুর আগেই যাতে জানা থাকে, তাই হিসাবটা নিচে <a href="#what-it-costs">খরচ কত পড়বে</a> অংশে দিয়ে রেখেছি।</p>
-<p>সপ্তাহে 10 থেকে 12 ঘণ্টা দিলে মোটামুটি 16 সপ্তাহ লাগে। জীবনে প্রথমবার প্রোগ্রামিং করলে আরও বেশি লাগবে, আর সেটাই স্বাভাবিক। তাড়াহুড়ো কোরো না। গাইডের পরের সব FDE skill এর ওপরেই দাঁড়িয়ে আছে।</p>
+<p>নিচের প্ল্যানটা সাজানো হয়েছে সপ্তাহে 10 থেকে 12 ঘণ্টা ধরে, 16 সপ্তাহে। এই গতি ধরে নেয় যে তোমার আগে থেকে একটু ভিত আছে: আগে অল্পস্বল্প কোড লিখেছ, বা নতুন tool তাড়াতাড়ি ধরে ফেলো, আর প্রতি সপ্তাহেই ওই ঘণ্টাগুলো পাচ্ছ। একদম শূন্য থেকে শুরু করলে, বা তোমার সপ্তাহগুলো সমান না গেলে, ধরে রাখো বেশি সময় লাগবে, দ্বিগুণও লাগতে পারে। সেটা ঠিক আছে, আর অফিস বা পরিবারের জন্য একটা সপ্তাহ হারালে সেটা ব্যর্থতা না। সপ্তাহগুলোকে কাজের ক্রম হিসেবে দেখো, deadline হিসেবে না। তাড়াহুড়ো কোরো না। গাইডের পরের সব FDE skill এর ওপরেই দাঁড়িয়ে আছে।</p>
 <h2 id="what-it-costs">খরচ কত পড়বে<a class="anchor" aria-label="এই অংশের লিংক" href="#what-it-costs">#</a></h2>
 <ul>
 <li><strong>কোর্স, tool আর hosting:</strong> ফ্রি। সপ্তাহ 14 তে free tier আছে এমন যেকোনো host নাও</li>
@@ -393,7 +394,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>

@@ -21,13 +21,22 @@ What to notice:
 - every step is logged
 
 Run live:     python 03_agent_loop.py              (needs credentials, you approve the refund by hand)
-Run offline:  python -m pytest tests/test_agent_loop.py tests/test_refund_rules.py
+Run offline:  python -m pytest tests/test_agent_loop.py tests/test_refund_rules.py tests/test_tool_runner.py
+
+run_with_tool_runner() at the bottom is the same agent with the SDK's tool runner doing the
+loop (module 04, section 5). It gets the read only tool only, because the runner has no
+place for a human approval between the model's request and the tool running.
+
+Not safe for concurrent use: ORDERS and REFUNDS are module level, so two tickets running
+at once in one process share one refund ledger. Fine for a lab, wrong for a server.
 Lab 12 scores this agent on a task set, lab 13 traces it, lab 09 attacks it.
 """
 
 import json
 
 import anthropic
+from anthropic import beta_tool
+from anthropic.lib.tools import ToolError
 
 from common import MODEL, client, cost_usd, text_of
 
@@ -163,15 +172,25 @@ def call_model(messages: list):
     )
 
 
-def run(task: str, customer: str | None = None, approve=ask_human, calls: list | None = None) -> str:
+def run(
+    task: str,
+    customer: str | None = None,
+    approve=ask_human,
+    calls: list | None = None,
+    stats: dict | None = None,
+) -> str:
     """Returns the reply for the customer, or a string starting with HANDOFF.
 
     customer: whose ticket this is. The tools only return this customer's orders.
     calls:    pass a list and every tool call is appended to it as a dict
               {"tool", "args", "output", "is_error"}. Labs 09 and 12 check outcomes with it.
+    stats:    pass a dict and it ends up holding {"steps": model calls made, "cost": USD}.
+              Lab 12 adds up cost per task from it.
     """
     messages = [{"role": "user", "content": task}]
     spent = 0.0
+    if stats is not None:
+        stats.update(steps=0, cost=0.0)
 
     for step in range(1, MAX_STEPS + 1):
         try:
@@ -181,7 +200,15 @@ def run(task: str, customer: str | None = None, approve=ask_human, calls: list |
             # rate limited, still overloaded, no connection, a rejected request) will not
             # be fixed by this loop. Tools that already ran stay run, so say which step.
             return f"{HANDOFF}the API call failed at step {step} ({exc.__class__.__name__}). Nothing further was done."
+        except TypeError as exc:
+            # The SDK raises TypeError, not APIError, when no credentials are set up at all.
+            # That's a setup problem, not a ticket problem, but the ticket still goes to a person.
+            if "authentication" not in str(exc):
+                raise
+            return f"{HANDOFF}no API credentials are set up (run `ant auth login` or set ANTHROPIC_API_KEY). Nothing was done."
         spent += cost_usd(response.usage)
+        if stats is not None:
+            stats.update(steps=step, cost=spent)
         print(f"[step {step}] stop={response.stop_reason} cost so far=${spent:.4f}")
 
         if response.stop_reason == "end_turn":
@@ -214,6 +241,60 @@ def run(task: str, customer: str | None = None, approve=ask_human, calls: list |
         messages.append({"role": "user", "content": results})
 
     return f"{HANDOFF}step limit of {MAX_STEPS} reached."
+
+
+# ---------- the same loop, run by the SDK's tool runner ----------
+# Module 04 section 5 shows this. It is here so that snippet is real code with a test
+# (tests/test_tool_runner.py drives it through the installed SDK with a mock transport).
+# It only gets the read only tool. The refund tool needs a human yes between the model's
+# request and the tool running, and the runner has no place for that, so refunds stay
+# in the hand written loop above.
+
+
+def runner_tools(customer: str | None):
+    """The tools for the runner, scoped to this ticket's customer like run_tool() is."""
+
+    @beta_tool
+    def get_order(order_id: str) -> str:
+        """Look up one of this customer's own orders by its number. Returns customer, amount, how many times it was charged, and status.
+
+        Args:
+            order_id: Order number, digits only, for example 88213.
+        """
+        output, is_error = run_tool("get_order", {"order_id": order_id}, customer=customer)
+        if is_error:
+            raise ToolError(output)  # the runner sends this back with is_error set
+        return output
+
+    return [get_order]
+
+
+def run_with_tool_runner(task: str, customer: str | None = None, stats: dict | None = None) -> str:
+    """The SDK runs the loop. I still check the stop reason and cap the spend myself."""
+    runner = client.beta.messages.tool_runner(
+        model=MODEL,
+        max_tokens=MAX_TOKENS,
+        system=SYSTEM,
+        tools=runner_tools(customer),
+        max_iterations=MAX_STEPS,  # the step limit
+        messages=[{"role": "user", "content": task}],
+    )
+    spent, steps, message = 0.0, 0, None
+    for message in runner:  # one message per model turn, after any tools it asked for have run
+        steps += 1
+        spent += cost_usd(message.usage)
+        print(f"[step {steps}] stop={message.stop_reason} cost so far=${spent:.4f}")
+        if spent > MAX_COST_USD:
+            runner.close()
+            return f"{HANDOFF}cost budget of ${MAX_COST_USD:.2f} reached at step {steps}."
+    if stats is not None:
+        stats.update(steps=steps, cost=spent)
+    if message is None or message.stop_reason != "end_turn":
+        # Cut off, refused, or out of steps (the runner stops after max_iterations and the
+        # last message then still says tool_use). None of those is an answer.
+        reason = None if message is None else message.stop_reason
+        return f"{HANDOFF}the tool runner stopped with '{reason}' after {steps} steps. Nothing further was done."
+    return text_of(message)
 
 
 if __name__ == "__main__":

@@ -66,11 +66,11 @@ Exact words that show what someone really cares about.
 
 > Hi all, notes from today are below. The [N] decisions and [N] actions are at the top. If I've got anything wrong, reply by [day] and I'll correct it. Otherwise I'll take these as agreed.
 
-## Filled in example: Harbor Freight Co.
+## Filled in example: Tidewell Freight Co.
 
 Fictional, from the [case study](../case-study/README.md). The working session where the draft style was changed.
 
-**Date:** week 3, Tuesday  **Time:** 14:00 to 14:40  **Customer:** Harbor Freight Co.  **Note taker:** Alex Rivera
+**Date:** week 3, Tuesday  **Time:** 14:00 to 14:40  **Customer:** Tidewell Freight Co.  **Note taker:** Alex Rivera
 
 **There:** Marcus Oyelaran, Jo Park, Priya Nair, Alex Rivera
 

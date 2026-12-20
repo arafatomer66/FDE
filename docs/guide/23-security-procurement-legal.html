@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -158,7 +159,7 @@
 <li><strong>Access provisioning.</strong> Accounts, VPN, service accounts, data. Often a separate queue with its own approvals</li>
 </ol>
 <p>These run partly in parallel and each has its own owner. Nobody at the customer is watching all seven. That's the gap you fill.</p>
-<p>For a feel of the order and the waits, here is how the fictional Harbor Freight pilot went (full table in the <a href="../case-study/index.html#before-week-0-the-paperwork">case study</a>): NDA and supplier onboarding started a month before week 0, the master agreement was signed the Friday before, the security questionnaire arrived in week 0, the one pager went out the day the use case was chosen, approval for a limited read only pilot came at the end of week 1, the pilot order form was signed with the pilot plan, and approval for production took until week 6. That was a fast one, because the model ran in the customer's own cloud account and no new data processing agreement was needed.</p>
+<p>For a feel of the order and the waits, here is how the fictional Tidewell Freight pilot went (full table in the <a href="../case-study/index.html#before-week-0-the-paperwork">case study</a>): NDA and supplier onboarding started a month before week 0, the master agreement was signed the Friday before, the security questionnaire arrived and was answered in week 0, the one pager went out the day the use case was chosen, an interim approval to use masked historical tickets for the eval set came on the Monday of week 1, approval for a limited read only pilot with live tickets came at the end of week 1, the pilot order form was signed with the pilot plan, and approval for production took until week 6. That was a fast one, because the model ran in the customer's own cloud account and no new data processing agreement was needed.</p>
 <h2 id="the-documents-at-concept-level">The documents, at concept level<a class="anchor" aria-label="Link to this section" href="#the-documents-at-concept-level">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -264,7 +265,7 @@
 <li><strong>Time box and log.</strong> Offer an end date for the access and say what will be logged. Offer to have access removed at handover, then actually do it</li>
 <li><strong>Put it in writing.</strong> One request, one page, so it can be forwarded to whoever approves</li>
 </ol>
-<h3 id="worked-example-the-harbor-freight-request">Worked example: the Harbor Freight request<a class="anchor" aria-label="Link to this section" href="#worked-example-the-harbor-freight-request">#</a></h3>
+<h3 id="worked-example-the-tidewell-freight-request">Worked example: the Tidewell Freight request<a class="anchor" aria-label="Link to this section" href="#worked-example-the-tidewell-freight-request">#</a></h3>
 <p>Fictional. The people are the cast of the <a href="../case-study/documents.html">case study</a>: Alex Rivera is the FDE, Sam Kowalski the database administrator who owns the orders DB, Priya Nair the platform engineer and Zendesk admin, Tom Becker the IT security lead.</p>
 <blockquote>
 <p><strong>Subject: Data access request for the support drafts pilot (read only, 6 weeks)</strong></p>
@@ -332,9 +333,9 @@
 <td>Questionnaire</td>
 <td>Tom Becker (IT security lead)</td>
 <td>Our security team, FDE for deployment questions</td>
-<td>Week 1, Tue</td>
-<td>In progress</td>
-<td>12 deployment questions with FDE, due Tuesday</td>
+<td>Week 0, Thu</td>
+<td>Answered week 0, Thu. Tom reviewing. Interim approval for masked historical tickets given Monday</td>
+<td>Tom's sign off after the architecture call</td>
 <td>None</td>
 </tr>
 <tr>
@@ -405,7 +406,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>The rows are a made up example for Harbor Freight Co., as the tracker stood in the middle of week 1. They agree with the <a href="../case-study/documents.html">case study</a>: no new DPA was needed in the end, Sam owns the orders database, and Priya is the Zendesk admin. Notice rows 9 and 10 depend on rows 4 and 5. Finding those dependencies early is the point of the tracker. The security side of it, filled in, is the <a href="../case-study/documents.html#10-security-one-pager">security one pager</a> in the case study documents.</p>
+<p>The rows are a made up example for Tidewell Freight Co., as the tracker stood in the middle of week 1. They agree with the <a href="../case-study/documents.html">case study</a>: no new DPA was needed in the end, Sam owns the orders database, and Priya is the Zendesk admin. Notice rows 9 and 10 depend on rows 4 and 5. Finding those dependencies early is the point of the tracker. The security side of it, filled in, is the <a href="../case-study/documents.html#10-security-one-pager">security one pager</a> in the case study documents.</p>
 <h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Build the tracker for a real or realistic pilot: at least eight rows across legal, procurement, security, privacy and access, each with an owner on both sides and a next step. Mark the dependencies between rows.</li>
@@ -463,7 +464,7 @@
 <li><a href="#handling-a-security-questionnaire">Handling a security questionnaire</a></li>
 <li><a href="#shortening-the-wait">Shortening the wait</a></li>
 <li><a href="#the-data-access-playbook">The data access playbook</a><ul>
-<li><a href="#worked-example-the-harbor-freight-request">Worked example: the Harbor Freight request</a></li>
+<li><a href="#worked-example-the-tidewell-freight-request">Worked example: the Tidewell Freight request</a></li>
 </ul>
 </li>
 <li><a href="#the-tracker">The tracker</a></li>
@@ -479,7 +480,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>

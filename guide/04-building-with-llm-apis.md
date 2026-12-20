@@ -68,7 +68,7 @@ Catch typed errors (`anthropic.RateLimitError`, `anthropic.APIStatusError`, `ant
 
 ### Before and after
 
-Here's a prompt I'd expect from a first draft at Harbor Freight Co. (the example customer used across this course), for drafting replies to "where is my order" tickets.
+Here's a prompt I'd expect from a first draft at Tidewell Freight Co. (the example customer used across this course), for drafting replies to "where is my order" tickets.
 
 Before:
 
@@ -79,7 +79,7 @@ You are a helpful support agent. Answer the customer's question about their orde
 After:
 
 ```text
-You draft replies for Harbor Freight Co. support agents. A human agent reads and
+You draft replies for Tidewell Freight Co. support agents. A human agent reads and
 edits every draft before it is sent, so write for them to approve quickly.
 
 <task>
@@ -155,7 +155,7 @@ Good:
 ```json
 {
   "name": "get_order_status",
-  "description": "Look up one Harbor Freight order by its order number and return status, carrier, tracking number, promised delivery date and the last 5 tracking events. Use this whenever a ticket asks where an order is, or before saying anything about a delivery date. Read only. Returns an error if the order number does not exist; in that case ask the customer to confirm the number, do not guess another one.",
+  "description": "Look up one Tidewell Freight order by its order number and return status, carrier, tracking number, promised delivery date and the last 5 tracking events. Use this whenever a ticket asks where an order is, or before saying anything about a delivery date. Read only. Returns an error if the order number does not exist; in that case ask the customer to confirm the number, do not guess another one.",
   "input_schema": {
     "type": "object",
     "properties": {
@@ -186,51 +186,58 @@ loop:
 
 Add: a max step limit, a cost budget, logging of every step, and approval gates for risky tools. Lab [`03_agent_loop.py`](../labs/03_agent_loop.py) has all four, including a refund tool that waits for a human yes.
 
-Build it by hand once so you understand it, then let the SDK run the loop for the simple cases. In the Python SDK that's the `@beta_tool` decorator plus `client.beta.messages.tool_runner(...)`. Both are still marked beta, so check the SDK docs for your version. I checked this against version 2.23 of the `anthropic` package.
+Build it by hand once so you understand it, then let the SDK run the loop for the simple cases. In the Python SDK that's the `@beta_tool` decorator plus `client.beta.messages.tool_runner(...)`. Both are still marked beta, so check the SDK docs for your version. The code below is `run_with_tool_runner()` from lab 03, cut down a little. I ran it against version 2.23 of the `anthropic` package with a fake network in place of the API ([`tests/test_tool_runner.py`](../labs/tests/test_tool_runner.py)): the decorator builds the tool, the runner runs it and sends the result back, and a refusal or the step limit ends in a handoff. I have not run it against the live API.
 
 ```python
-import json
-
-import anthropic
 from anthropic import beta_tool
-
-client = anthropic.Anthropic()
-
-
-@beta_tool
-def get_order_status(order_number: str) -> str:
-    """Look up one Harbor Freight order and return status, carrier and promised date.
-
-    Args:
-        order_number: 5 digit order number, for example 88213. Not the invoice number.
-    """
-    return json.dumps(lookup_order(order_number))   # lookup_order is your own code
+from anthropic.lib.tools import ToolError
 
 
-runner = client.beta.messages.tool_runner(
-    model="claude-opus-5-5",
-    max_tokens=16000,
-    output_config={"effort": "medium"},
-    tools=[get_order_status],
-    max_iterations=8,                      # the step limit
-    messages=[{"role": "user", "content": "Where is order 88213?"}],
-)
+def runner_tools(customer: str | None):
+    @beta_tool
+    def get_order(order_id: str) -> str:
+        """Look up one of this customer's own orders by its number. Returns customer, amount, how many times it was charged, and status.
 
-output_tokens = 0
-for message in runner:                     # one message per model turn
-    output_tokens += message.usage.output_tokens
-    print(message.stop_reason, [block.type for block in message.content])
+        Args:
+            order_id: Order number, digits only, for example 88213.
+        """
+        output, is_error = run_tool("get_order", {"order_id": order_id}, customer=customer)
+        if is_error:
+            raise ToolError(output)   # the runner sends this back with is_error set
+        return output
 
-if message.stop_reason != "end_turn":      # cut off, refused, or out of steps
-    raise RuntimeError(f"hand off to a human, stop_reason={message.stop_reason}")
-print("".join(block.text for block in message.content if block.type == "text"))
+    return [get_order]
+
+
+def run_with_tool_runner(task: str, customer: str | None = None) -> str:
+    runner = client.beta.messages.tool_runner(
+        model=MODEL,
+        max_tokens=MAX_TOKENS,
+        system=SYSTEM,
+        tools=runner_tools(customer),
+        max_iterations=MAX_STEPS,           # the step limit
+        messages=[{"role": "user", "content": task}],
+    )
+    spent, steps, message = 0.0, 0, None
+    for message in runner:                  # one message per model turn
+        steps += 1
+        spent += cost_usd(message.usage)
+        if spent > MAX_COST_USD:            # the runner has no budget, so I keep one
+            runner.close()
+            return f"{HANDOFF}cost budget reached at step {steps}."
+    if message is None or message.stop_reason != "end_turn":   # cut off, refused, or out of steps
+        reason = None if message is None else message.stop_reason
+        return f"{HANDOFF}the tool runner stopped with '{reason}' after {steps} steps."
+    return text_of(message)
 ```
 
-What the decorator does: it builds the tool definition from the function. The first part of the docstring becomes the description, the `Args:` lines become the parameter descriptions, and the type hints become the JSON schema. So everything in section 4 about writing good descriptions now applies to your docstrings. The tool returns a string, which is why the dict goes through `json.dumps`.
+`run_tool`, `MODEL`, `SYSTEM`, the limits and `HANDOFF` are the ones the hand written loop in lab 03 already uses, so the tool keeps the same customer scoping: an order that belongs to someone else comes back as an error, with the same words as an order that doesn't exist.
+
+What the decorator does: it builds the tool definition from the function. The first part of the docstring becomes the description, the `Args:` lines become the parameter descriptions, and the type hints become the JSON schema. So everything in section 4 about writing good descriptions now applies to your docstrings. The tool returns a string (lab 03's `run_tool` already returns JSON text). To tell the model a call failed, raise `ToolError`: the runner sends its text back as a tool result with `is_error` set.
 
 What the runner does: it calls the model, runs any tool the model asks for, sends the results back, and repeats until the model stops asking. Iterating over it gives you each assistant message, so you can still log steps and add up usage. If you only want the last message, `runner.until_done()` returns it.
 
-What it doesn't do for you: decide what a bad stop reason means, cap the spend, or pause for a human before a risky tool runs. The stop reason check above is yours to write. Keep the hand written loop when you need an approval step or custom logic between a tool request and its execution, like the refund tool in lab 03.
+What it doesn't do for you: decide what a bad stop reason means, cap the spend, or pause for a human before a risky tool runs. The stop reason check and the budget above are yours to write. When `max_iterations` runs out, the last message still says `tool_use`, which is why only `end_turn` counts as an answer. Keep the hand written loop when you need an approval step or custom logic between a tool request and its execution. That's why lab 03 only gives the runner the read only `get_order`, and the refund tool stays in the hand written loop.
 
 ## 6. Thinking and effort
 
@@ -324,7 +331,7 @@ with client.messages.stream(
 print(final.stop_reason, final.usage.output_tokens)
 ```
 
-If you stream into a UI and then validate the output (schema, policy check), decide what the user sees when validation fails after they've already read half the text. For Harbor Freight drafts I stream into the agent's draft box, never straight to the customer.
+If you stream into a UI and then validate the output (schema, policy check), decide what the user sees when validation fails after they've already read half the text. For Tidewell Freight drafts I stream into the agent's draft box, never straight to the customer.
 
 ## 9. Batch
 
@@ -474,7 +481,7 @@ Build all of these. Each has a deliverable you can show.
 
 1. A CLI that answers questions about a small folder of PDFs with citations, using the document block from section 13. If you have no PDFs to hand, print the six policy pages in `labs/data/docs/` to PDF. Send the files whole, no index. Deliverable: the tool plus 10 questions with the cited passage and page for each, and the input tokens of one call
 2. An agent with three tools (search, read file, write file) that does a small research task end to end. Deliverable: the transcript with step count and total cost printed at the end
-3. A ticket classifier that returns strict JSON, validated, with 95%+ accuracy on 100 labelled examples. The labs ship 66 labelled tickets in `labs/data/tickets.jsonl`. You write and label the other 34 yourself: follow the rubric in the prompt of lab 02, keep roughly the same mix of categories, make about half of them hard on purpose (two labels could fit, or the urgent bit is buried), add a one line note saying why each hard one is hard, and label them before you run the model so its answer can't sway you. Deliverable: the eval output and your 34 cases
+3. A ticket classifier that returns strict JSON, validated, that clears lab 05's gates on 100 labelled examples. On category that means at least 96 of 100 right: 95 of 100 looks like 95%, but the low end of its 95% interval is about 88.8%, under lab 05's 90% bar. 96 of 100 puts the low end just over 90% (module 09 explains why the gate uses the low end). `needs_human` has the same bar, and no ticket that needs a human may be missed. The labs ship 66 labelled tickets in `labs/data/tickets.jsonl`. You write and label the other 34 yourself: follow the rubric in the prompt of lab 02, keep roughly the same mix of categories, make about half of them hard on purpose (two labels could fit, or the urgent bit is buried), add a one line note saying why each hard one is hard, and label them before you run the model so its answer can't sway you. Deliverable: the eval output and your 34 cases
 4. The same classifier with a cached prefix, then as a batch job. Deliverable: a three row table (plain, cached, batch) of cost per 1,000 tickets from real `usage` numbers
 5. Rewrite one tool description from practice task 2 the way section 4 shows. Deliverable: before and after, plus whether the agent's tool choice changed on 10 test tasks
 6. Run the classifier from practice task 3 at `low`, `medium` and `high` effort (lab 05 takes `--effort`). Deliverable: accuracy, p50 latency and cost per ticket for each
@@ -484,7 +491,7 @@ Build all of these. Each has a deliverable you can show.
 
 1. Your cached prompt shows `cache_read_input_tokens: 0` on every call, and the bill went up. Name three things you'd check.
 2. A teammate wraps every API call in a `for attempt in range(5)` loop with `time.sleep`. What do you tell them?
-3. Harbor Freight wants to re-tag 400,000 old tickets by category for a report due next week, and also wants live reply drafts for agents. Which API mode for each, and why?
+3. Tidewell Freight wants to re-tag 400,000 old tickets by category for a report due next week, and also wants live reply drafts for agents. Which API mode for each, and why?
 4. An agent keeps calling `search_orders` when it should call `get_order_status`. Where do you look first?
 5. A sponsor asks "can we turn thinking off to save money?" on Opus 5.5. What's your answer?
 

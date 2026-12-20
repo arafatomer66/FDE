@@ -1,12 +1,12 @@
 # হাতে কলমে কেস স্টাডি: একটা পুরো pilot, শুরু থেকে শেষ
 
-> **কাল্পনিক উদাহরণ।** "Harbor Freight Co." আর নিচের প্রতিটা নম্বর শেখানোর জন্য বানানো। তবে গড়নটা (stage, ডকুমেন্ট, সিদ্ধান্ত) একটা আসল engagement এ যেমন হয় তেমনই। ফাঁকা [টেমপ্লেট](../templates/) গুলোর পাশে এটাকে model answer হিসেবে রাখো।
+> **কাল্পনিক উদাহরণ।** "Tidewell Freight Co." আর নিচের প্রতিটা নম্বর শেখানোর জন্য বানানো। তবে গড়নটা (stage, ডকুমেন্ট, সিদ্ধান্ত) একটা আসল engagement এ যেমন হয় তেমনই। ফাঁকা [টেমপ্লেট](../templates/) গুলোর পাশে এটাকে model answer হিসেবে রাখো।
 >
 > এই পেজটা হলো গল্পটা। পথে FDE যত ডকুমেন্ট লিখেছে (20টা, stakeholder map থেকে handoff পর্যন্ত) সব ভরা অবস্থায় আছে [documents পেজে](documents.md)।
 
 ## চাওয়াটা কী ছিল
 
-Harbor Freight Co. মাঝারি সাইজের একটা logistics কোম্পানি। 60 জন সাপোর্ট agent মাসে প্রায় 40,000 ইমেইল আর chat টিকেট সামলায়। COO account টিমকে বলেন: "আমরা কাস্টমার সাপোর্টে AI চাই।"
+Tidewell Freight Co. মাঝারি সাইজের একটা logistics কোম্পানি। 60 জন সাপোর্ট agent মাসে প্রায় 40,000 ইমেইল আর chat টিকেট সামলায়। COO account টিমকে বলেন: "আমরা কাস্টমার সাপোর্টে AI চাই।"
 
 এটা এখনো কোনো use case না। এটা শুধু একটা দিক।
 
@@ -20,14 +20,15 @@ COO বলার পরদিনই FDE গিয়ে হাজির হয�
 | Vendor onboarding (supplier form, tax আর ব্যাংকের তথ্য, risk tier) | 4 সপ্তাহ | সপ্তাহ 0, মঙ্গলবার |
 | Master services agreement | 4 সপ্তাহ, দুই দফা comment | সপ্তাহ 0 এর আগের শুক্রবার |
 | Pilot order form ($45,000 fixed, pilot প্ল্যানটাই এর scope) | 4 কর্মদিবস | সপ্তাহ 1, সোমবার, প্ল্যানের সাথেই সাইন |
-| Pilot এর security রিভিউ (15 জন agent, read only) | প্রথম ইমেইল থেকে প্রায় 2 সপ্তাহ | সপ্তাহ 1, শুক্রবার, দুটো শর্ত সহ |
+| Mask করা পুরনো টিকেটের জন্য অন্তর্বর্তী security approval (শুধু eval set আর prototype) | one pager এর পর 1 কর্মদিবস | সপ্তাহ 1, সোমবার |
+| Pilot এর security রিভিউ (15 জন agent, read only, live টিকেট) | প্রথম ইমেইল থেকে প্রায় 2 সপ্তাহ | সপ্তাহ 1, শুক্রবার, দুটো শর্ত সহ |
 | নতুন data processing agreement লাগবে কি না, সেই যাচাই | 1 সপ্তাহ | সপ্তাহ 1, বুধবার। উত্তর: না |
 | Orders DB র অ্যাক্সেস | 6 কর্মদিবস, কথা ছিল 2 | সপ্তাহ 2, সোমবার |
 | Production এর security রিভিউ (60 জন agent) | 3 সপ্তাহ | সপ্তাহ 6, বৃহস্পতিবার |
 
-সপ্তাহ 0 চলেছে NDA আর master agreement এর আওতায়, আর এর জন্য কোনো চার্জ ধরা হয়নি। Pilot fee তে পড়ে সপ্তাহ 1 থেকে 6। Use case ঠিক হওয়ার আগে security one pager লেখা সম্ভব ছিল না, তাই kickoff এর আগে FDE এক পাতায় লিখে পাঠায় model টা কোথায় চলবে, আর security lead কে জিজ্ঞেস করে তাঁর রিভিউ কীভাবে চলে। আসল one pager টা গেছে সপ্তাহ 0 এর শুক্রবারে, যেদিন use case বাছা হলো।
+সপ্তাহ 0 চলেছে NDA আর master agreement এর আওতায়, আর এর জন্য কোনো চার্জ ধরা হয়নি। Pilot fee তে পড়ে সপ্তাহ 1 থেকে 6, আর সপ্তাহ 7 এর readout। Use case ঠিক হওয়ার আগে security one pager লেখা সম্ভব ছিল না, তাই kickoff এর আগে FDE এক পাতায় লিখে পাঠায় model টা কোথায় চলবে, আর security lead কে জিজ্ঞেস করে তাঁর রিভিউ কীভাবে চলে। আসল one pager টা গেছে সপ্তাহ 0 এর শুক্রবারে, যেদিন use case বাছা হলো।
 
-**সাধারণত যেখানে বেশি সময় লাগে।** এখানে কাজটা তাড়াতাড়ি হয়েছে এমন কিছু কারণে, যেগুলো তুমি আগে থেকেই design করে নিতে পারো। Model চলেছে Harbor Freight এর নিজের AWS account এর ভেতরে, তাদের আগে থেকেই থাকা একটা agreement এর আওতায়, তাই নতুন কোনো কোম্পানি তাদের ডেটা process করছিল না, আর নতুন data processing agreement ও লাগেনি। Pilot টা ছিল read only, প্রতিটা reply পাঠাত একজন মানুষ। Harbor Freight মাঝারি সাইজের, security reviewer একজনই, কোনো AI governance board নেই। এর যেকোনো একটা বদলালেই সপ্তাহ যোগ হবে: vendor এর host করা model যেটা personal data দেখে, regulated industry, বা বড় কোম্পানির supplier onboarding এর লম্বা লাইন, এর যেকোনোটা এই পুরো pilot এর চেয়েও বেশি সময় নিতে পারে। Tracker টা, আর track গুলো কীভাবে সচল রাখতে হয়, সেটা আছে [মডিউল 23](../guide/23-security-procurement-legal.md) এ। (ডকুমেন্ট: [পুরো tracker](documents.md#2-kickoff-agenda), kickoff এর নিচে।)
+**সাধারণত যেখানে বেশি সময় লাগে।** এখানে কাজটা তাড়াতাড়ি হয়েছে এমন কিছু কারণে, যেগুলো তুমি আগে থেকেই design করে নিতে পারো। Model চলেছে Tidewell Freight এর নিজের AWS account এর ভেতরে, তাদের আগে থেকেই থাকা একটা agreement এর আওতায়, তাই নতুন কোনো কোম্পানি তাদের ডেটা process করছিল না, আর নতুন data processing agreement ও লাগেনি। Pilot টা ছিল read only, প্রতিটা reply পাঠাত একজন মানুষ। Tidewell Freight মাঝারি সাইজের, security reviewer একজনই, কোনো AI governance board নেই। এর যেকোনো একটা বদলালেই সপ্তাহ যোগ হবে: vendor এর host করা model যেটা personal data দেখে, regulated industry, বা বড় কোম্পানির supplier onboarding এর লম্বা লাইন, এর যেকোনোটা এই পুরো pilot এর চেয়েও বেশি সময় নিতে পারে। Tracker টা, আর track গুলো কীভাবে সচল রাখতে হয়, সেটা আছে [মডিউল 23](../guide/23-security-procurement-legal.md) এ। (ডকুমেন্ট: [পুরো tracker](documents.md#2-kickoff-agenda), kickoff এর নিচে।)
 
 ## সপ্তাহ 0: discovery
 
@@ -70,7 +71,7 @@ COO বলার পরদিনই FDE গিয়ে হাজির হয�
 **Scope এর বাইরে।** অন্য ধরনের টিকেট, automatic পাঠানো, refund, ফোন চ্যানেল, routing।
 
 **সিদ্ধান্তগুলো (মডিউল 05)।**
-- Entry point: Harbor Freight এর নিজের AWS account এর ভেতরে Amazon Bedrock দিয়ে Claude, Zendesk এ sidebar app হিসেবে বসানো (agent রা সারাদিন Zendesk এই থাকে, তাই বাড়তি ক্লিক নেই, আর ডেটা থাকে সেই cloud account এর ভেতরেই যেটা security আগেই approve করেছে)
+- Entry point: Tidewell Freight এর নিজের AWS account এর ভেতরে Amazon Bedrock দিয়ে Claude, Zendesk এ sidebar app হিসেবে বসানো (agent রা সারাদিন Zendesk এই থাকে, তাই বাড়তি ক্লিক নেই, আর ডেটা থাকে সেই cloud account এর ভেতরেই যেটা security আগেই approve করেছে)
 - Features: tool use (orders DB, tracking API), citation সহ policy র উপর retrieval, ড্রাফট আর তার confidence এর জন্য structured output
 - Model: prototype হয়েছে top tier এ। 150 case এর eval এ mid tier এর স্কোর 1 পয়েন্টের মধ্যে ছিল আর খরচ প্রায় অর্ধেক, তাই ship হচ্ছে mid tier দিয়ে। Readout এ আবার দেখা হবে
 - Context: টিকেট ধরে policy retrieve করা, অর্ডারের ডেটা আসে scoped service account দিয়ে read only tool এর মাধ্যমে
@@ -105,24 +106,26 @@ Guardrail এর বেলায় minimum টাই সীমা। ওটা 
 
 - Target পূরণ আর guardrail ঠিক আছে → scale (peak এর আগে 60 জন agent এর সবার কাছে)
 - Minimum আর target এর মাঝে → adjust আর extend (fix সহ আরও 3 সপ্তাহ)
-- Minimum এর নিচে বা কোনো guardrail ভাঙলে → stop আর রিভিউ
+- Primary metric minimum এর নিচে বা কোনো guardrail ভাঙলে → stop আর রিভিউ
+- Adoption তার minimum এর নিচে → adjust আর extend, বাকি সব পূরণ হলেও
 
-ফাইনাল নম্বর আসে সপ্তাহ 5 আর 6 থেকে, baseline এর সেই একই Zendesk রিপোর্ট আর একই QA rubric থেকে, Team B র সামলানো প্রতিটা in scope টিকেট ধরে, agent ড্রাফট ব্যবহার করুক বা না করুক। (ডকুমেন্ট: [পুরো pilot প্ল্যান](documents.md#8-pilot-plan)।)
+ফাইনাল নম্বর আসে সপ্তাহ 5 আর 6 থেকে, baseline এর সেই একই Zendesk রিপোর্ট আর একই QA rubric থেকে, Team B র সামলানো প্রতিটা in scope টিকেট ধরে, agent ড্রাফট ব্যবহার করুক বা না করুক। Data cut-off সপ্তাহ 7 এর সোমবার, pre read যায় মঙ্গলবার আর readout বৃহস্পতিবার, তাই রেজাল্টে পুরো window টাই ধরা পড়ে। (ডকুমেন্ট: [পুরো pilot প্ল্যান](documents.md#8-pilot-plan)।)
 
 ## সপ্তাহ 1 থেকে 6: আসলে যা ঘটল
 
-- **সপ্তাহ 1।** Orders DB র অ্যাক্সেস পেতে লাগল 6 দিন (আশা ছিল 2)। FDE ততদিন একটা sample export এর উপর বানিয়ে গেছে, তাই সময় নষ্ট হয়নি। Eval set v1: 150টা আসল টিকেট, QA র গ্রেড করা reference reply সহ
+- **সপ্তাহ 1।** Orders DB র অ্যাক্সেস পেতে লাগল 6 দিন (আশা ছিল 2)। FDE ততদিন একটা sample export এর উপর বানিয়ে গেছে, তাই সময় নষ্ট হয়নি। Eval set v1: 150টা আসল পুরনো টিকেট, QA র গ্রেড করা reference reply সহ, ব্যবহারের আগে mask করা। ঠিক এটুকুর জন্য security lead সোমবার একটা অন্তর্বর্তী approval দিলেন, আর পুরো pilot এর approval দিলেন শুক্রবার
 - **সপ্তাহ 2।** প্রথম wave এর 15 জন agent কে এক ঘণ্টার হাতে কলমে session এ onboard করা হলো। দুজন agent এর দারুণ লাগল, তিনজন পাত্তাই দিল না
 - **সপ্তাহ 3।** সবচেয়ে বড় অভিযোগ: ড্রাফট বেশি লম্বা আর বেশি formal। সেরা agent দের তিনটা আসল "great reply" উদাহরণ দিয়ে prompt ঠিক করা হলো। ড্রাফট এর ব্যবহার 41% থেকে লাফ দিয়ে 67% হলো
 - **সপ্তাহ 4।** একটা ড্রাফট নতুন 48 ঘণ্টার বদলে পুরনো 24 ঘণ্টার damage window লিখে দিল। কারণ: Confluence এ damage policy র দুটো ভার্সন ছিল, একটা current আর একটা বাতিল হয়ে যাওয়া, যেটা পুরনো এক space এ পড়ে ছিল আর কেউ archive করেনি, আর index এ দুটোই ঢুকেছিল। Discovery তে FDE কে বলা হয়েছিল current ভার্সন একটাই, আর সে যাচাই করেনি। Fix: retrieval শুধু "Support Policies: Current" space এ সীমিত করা, আর case টা eval set এ যোগ করা। Risk register এ লেখা হলো আর সেদিনই sponsor কে জানানো হলো
 - **সপ্তাহ 5।** সবচেয়ে বেশি লাভ হলো নতুন agent দের, যা সাপোর্ট copilot নিয়ে প্রকাশিত research এর সাথে মেলে। সাপোর্ট lead routing চাইলেন, সেটা গেল phase 2 এর লিস্টে
-- **সপ্তাহ 6।** Readout
+- **সপ্তাহ 6।** মাপার window বন্ধ। Production এর security approval
+- **সপ্তাহ 7।** সোমবার data cut-off, মঙ্গলবার pre read, বৃহস্পতিবার readout
 
 (ডকুমেন্ট: [risk register](documents.md#11-risk-register), [decision log](documents.md#12-decision-log), [সপ্তাহ 4 এর আপডেট](documents.md#13-weekly-update-week-4), [routing এর change request](documents.md#14-change-request)।)
 
 ## রেজাল্ট
 
-| Metric | Baseline | সপ্তাহ 6 | Target | Result |
+| Metric | Baseline | সপ্তাহ 5 আর 6 | Target | Result |
 |--------|----------|--------|--------|--------|
 | Handle time, WISMO | 7.8 min | 4.6 min | −30% | −41% ✅ |
 | Handle time, damaged | 11.4 min | 7.9 min | −30% | −31% ✅ |
@@ -133,7 +136,7 @@ Guardrail এর বেলায় minimum টাই সীমা। ওটা 
 | ড্রাফট ব্যবহার, eligible টিকেটের কত ভাগ | n/a | 70% | (target নেই) | নিচের ROI র জন্য |
 | Agent effort survey (5 = কষ্টকর) | 3.9 | 2.6 | (target নেই) | আগের চেয়ে ভালো |
 
-"সপ্তাহ 6" মানে মাপার window, সপ্তাহ 5 আর 6: প্রায় 2,400টা in scope টিকেট, baseline এর সমান সাইজ।
+"সপ্তাহ 5 আর 6" হলো মাপার window: প্রায় 2,400টা in scope টিকেট, baseline এর সমান সাইজ। Cut-off এর চাপে পড়ে শুধু একটা নম্বর: reopen rate। সপ্তাহ 6 এর শেষ চার দিনে solve হওয়া টিকেটগুলো পুরো 7 দিন সময় পায়নি। ওগুলো যদি baseline এর 9% হারে reopen হয়, window টা দেখায় 8.4%, তবুও সীমার ভেতরে, আর এক সপ্তাহ পরে পুরো window নিয়ে আবার চালালে এসেছে 8%।
 
 শতাংশগুলো: WISMO (7.8 − 4.6) ÷ 7.8 = 41%। Damaged item (11.4 − 7.9) ÷ 11.4 = 31%।
 
@@ -187,14 +190,14 @@ Volume weighted গড় হলো 68,240 ÷ 20,800 = 3.28 মিনিট, ম
 - Agent প্রতি মাসে 140 productive ঘণ্টা ধরলে (এটা আমার ধরে নেওয়া: পুরো এক মাসের full time থেকে বিরতি, মিটিং আর training বাদ), দাঁড়ায় 1,137 ÷ 140 = প্রায় 8.1 full time equivalent
 - Peak এ volume 60% বেশি: 1,137 × 1.6 = প্রায় 1,820 ঘণ্টা, বা 13.0 full time equivalent
 
-**ধাপ 5. Value।** ঘণ্টায় $28 loaded cost ধরলে: 1,137 × $28 = মাসে প্রায় $31,800। এটা **capacity**, cash না। Agent দের হাতে সময় ফিরে এসেছে বলে কারো budget কমে না। এটা cash হয় শুধু তখনই, যখন Harbor Freight peak season এ কম temp নেয়।
+**ধাপ 5. Value।** ঘণ্টায় $28 loaded cost ধরলে: 1,137 × $28 = মাসে প্রায় $31,800। এটা **capacity**, cash না। Agent দের হাতে সময় ফিরে এসেছে বলে কারো budget কমে না। এটা cash হয় শুধু তখনই, যখন Tidewell Freight peak season এ কম temp নেয়।
 
 **ধাপ 6. খরচ।**
 
 | খরচ | এককালীন | মাসে | হিসাব |
 |------|---------|-----------|---------|
 | Pilot আর rollout services | $72,000 | | fixed fee: $45,000 pilot, $27,000 rollout |
-| Harbor Freight এর engineering আর IT র সময় | $15,480 | | 258 ঘণ্টা × $60 |
+| Tidewell Freight এর engineering আর IT র সময় | $15,480 | | 258 ঘণ্টা × $60 |
 | Agent দের training এর সময় | $2,520 | | 60 জন agent × 1.5 ঘণ্টা × $28 |
 | Model usage | | $400 | 20,800 × 70% = 14,560 ড্রাফট × $0.0275 |
 | Hosting আর monitoring | | $300 | |
@@ -219,7 +222,9 @@ Saving অর্ধেক আর adoption অর্ধেক, দুটোতে
 
 **COO র লক্ষ্যের জন্য এর মানে কী।** লক্ষ্য ছিল 20 জন temp না নিয়ে peak পার করা। Peak volume এ মাপা saving প্রায় 13 জন full time মানুষের সমান, মানে 20 জনের মধ্যে প্রায় 13 জন ঢাকা পড়ে, মোটামুটি দুই তৃতীয়াংশ, সবটা না। Saving বা adoption অর্ধেকে নেমে এলে ঢাকা পড়ে 6 বা 7 জন। তাই সৎ পরামর্শ হলো: 20 জনের বদলে প্রায় 7 জন temp নেওয়ার প্ল্যান করুন, আর আরও নেওয়ার রাস্তাটা খোলা রাখুন, যতক্ষণ না wave 1 দেখায় যে বাকি টিমগুলোও Team B র মতো এটা নিচ্ছে।
 
-**Cash এর চোখে।** Harbor Freight যদি সত্যিই peak এর দুই মাসে 13 জন কম temp নেয়, temp প্রতি মাসে কাল্পনিক $3,500 ধরে, তাহলে 13 × 2 × $3,500 = বছরে $91,000 খরচ হলো না। প্রথম বছরের খরচ $90,000 + 12 × $1,900 = $112,800। তার মানে cash এর হিসাবে প্রথম বছরে এটা নিজের খরচ তুলতে পারে না: প্রায় $21,800 কম পড়ে। দ্বিতীয় বছর থেকে খরচ শুধু run cost, 12 × $1,900 = $22,800, আর তার উল্টো দিকে $91,000 এর temp নিয়োগ বেঁচে যায়। 3.0 মাসের payback টা capacity র হিসাবে, আর readout এ সেটা পরিষ্কার বলা আছে।
+**Cash এর চোখে।** Tidewell Freight যদি সত্যিই peak এর দুই মাসে 13 জন কম temp নেয়, temp প্রতি মাসে কাল্পনিক $3,500 ধরে, তাহলে 13 × 2 × $3,500 = বছরে $91,000 খরচ হলো না। প্রথম বছরের খরচ $90,000 + 12 × $1,900 = $112,800। তার মানে cash এর হিসাবে প্রথম বছরে এটা নিজের খরচ তুলতে পারে না: প্রায় $21,800 কম পড়ে। দ্বিতীয় বছর থেকে খরচ শুধু run cost, 12 × $1,900 = $22,800, আর তার উল্টো দিকে $91,000 এর temp নিয়োগ বেঁচে যায়। 3.0 মাসের payback টা capacity র হিসাবে, আর readout এ সেটা পরিষ্কার বলা আছে।
+
+**AI ছাড়া অপশন।** Business case এ model একদম বাদ দিয়ে process টা ঠিক করার দামও ধরা হয়েছিল: সাধারণ কোডে একটা order আর tracking panel, ভালো macro, গোছানো policy page। আমার হিসাবে এককালীন $24,000, মাসে $600 আর মাসে প্রায় 473 ঘণ্টা বাঁচে, তাই এটা আরও তাড়াতাড়ি খরচ তোলে (1.9 মাস), কিন্তু peak এ মাত্র প্রায় 5 জন মানুষের কাজ ঢাকে। Peak এর লক্ষ্যে এটা হেরে গেছে, আর এর সবচেয়ে বড় saving, মানে lookup গুলো, ড্রাফট tool এর ভেতরে আগেই আছে। (হিসাবটা আছে [business case](documents.md#7-business-case) এ।)
 
 **Recommendation.** নভেম্বরের আগে দুই wave এ 60 জন agent এর সবার কাছে scale করা: আগে Team A আর C (30 জন agent), তারপর Team D (15 জন)। Phase 2: auto routing (স্কোর 72) আর billing টিকেটেও ড্রাফট চালু করা। (ডকুমেন্ট: [exec readout](documents.md#16-exec-readout), [training plan](documents.md#15-training-plan), [সাপোর্ট model](documents.md#17-support-model), [handoff](documents.md#18-handoff)।)
 
@@ -229,7 +234,7 @@ Saving অর্ধেক আর adoption অর্ধেক, দুটোতে
 
 - **Wave 1 এ adoption Team B র চেয়ে কম।** Team A আর C eligible টিকেটের 58% এ ড্রাফট ব্যবহার করেছে, যেখানে Team B করেছিল 70%। Handle time WISMO তে 7.9 থেকে 5.3 মিনিটে নেমেছে, আর damaged item এ 11.6 থেকে 8.6 এ: volume weighted হিসাবে 2.71 মিনিট বাঁচল, Team B র 3.28 এর 83%। Guardrail ঠিক ছিল, তাই wave 2 এগিয়েছে
 - **60 জন agent ই, peak এর আগের চার সপ্তাহ।** In scope টিকেট প্রতি 2.85 মিনিট বাঁচল, ড্রাফট ব্যবহার 58%। 20,800 × 2.85 ÷ 60 = মাসে 988 ঘণ্টা, 1,137 না। এর দাম 988 × $28 = মাসে $27,664, $1,832 run cost বাদ দিয়ে net $25,832, তাই capacity র হিসাবে payback 3.0 এর বদলে 3.5 মাস
-- **Temp নিয়োগ।** কথামতো Dana wave 1 এর নম্বরের জন্য অপেক্ষা করেছেন, তারপর 20 জনের বদলে 9 জন temp নিয়েছেন। Readout যে 7 বলেছিল তা না, আবার শূন্যও না। খরচ না হওয়া cash: 11 × 2 × $3,500 = $77,000, আর উল্টো দিকে প্রথম বছরের খরচ $112,800। প্রথম বছরে $35,800 কম পড়ে, এরপর থেকে বছরে $54,200 এগিয়ে
+- **Temp নিয়োগ।** কথামতো Dana wave 1 এর নম্বরের জন্য অপেক্ষা করেছেন, তারপর 20 জনের বদলে 9 জন temp নিয়েছেন। Readout যে 7 বলেছিল তা না, আবার শূন্যও না। খরচ না হওয়া cash: 11 × 2 × $3,500 = $77,000। Run cost $1,832 এ নামায় প্রথম বছরের খরচ $90,000 + 12 × $1,832 = $111,984। প্রথম বছরে $34,984 কম পড়ে, এরপর থেকে বছরে $55,016 এগিয়ে
 - **নভেম্বর।** Volume 57% বেশি। Saving নেমে এল in scope টিকেট প্রতি 2.7 মিনিটে, যা প্রায় 10.5 জন full time মানুষের সমান, যেখানে প্ল্যানে ধরা ছিল 11। QA ছিল 85, minimum 84 এর উপরে
 - **যা ফিরে এল।** কেউ একজন seasonal returns এর একটা পেজ current policy space এ কপি করেছিল, পুরনোটা archive না করেই। একজন agent citation এ পুরনো তারিখটা খেয়াল করে, আর সেদিনই ঠিক করা হয়
 

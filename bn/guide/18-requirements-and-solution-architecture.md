@@ -13,7 +13,7 @@ discovery তোমাকে সমস্যাটা বলে দেয়। 
 | ধরন | প্রশ্ন | উদাহরণ |
 |------|----------|---------|
 | **Functional** | এটাকে কী করতেই হবে? | "Draft a reply for WISMO tickets using order + tracking data" |
-| **Non functional** | কতটা ভালোভাবে? | "Draft appears in under 5 seconds for 95% of tickets" |
+| **Non functional** | কতটা ভালোভাবে? | "Draft appears within 8 seconds for 95% of requests" |
 | **Constraints** | কী বদলানো যাবে না? | "Must run inside their AWS account, data stays in eu-west-1" |
 | **Acceptance criteria** | আমরা যাচাই করব কীভাবে? | "On the 150 case eval, ≥ 88% of ড্রাফট pass, and none has a wrong policy or a wrong order fact" |
 
@@ -26,7 +26,7 @@ so that I can answer damaged item tickets without searching Confluence.
 Acceptance:
 - Given a damaged item ticket with an order number
 - When I click "Draft reply"
-- Then I see a draft within 5 seconds that cites the current damage policy
+- Then I see a draft within 8 seconds that cites the current damage policy
 - And nothing is sent until I press Send
 ```
 
@@ -63,12 +63,12 @@ Spec  →  review with customer + their engineers  →  build (agent + you)  →
 
 ### পূরণ করা spec এর একটা অংশ
 
-Harbor Freight Co. (আমাদের কাল্পনিক কাস্টমার) এর spec এর একটা অংশ এটা, slice one এর জন্য। এটা [টেমপ্লেট](../templates/solution-spec.md) মেনে লেখা। সব নাম আর সংখ্যা উদাহরণ।
+Tidewell Freight Co. (আমাদের কাল্পনিক কাস্টমার) এর spec এর একটা অংশ এটা, slice one এর জন্য, সপ্তাহ 4 এ version 1.2 তে যেমন ছিল। এটা [টেমপ্লেট](../templates/solution-spec.md) মেনে লেখা, আর [কেস স্টাডির ডকুমেন্টগুলোতে](../case-study/documents.md#9-solution-spec) থাকা spec এর ছোট করা রূপ। দুটোর মধ্যে কখনো অমিল হলে ওখানকারটাই ঠিক। সব নাম আর সংখ্যা উদাহরণ।
 
 ```markdown
 # Solution spec: reply drafting for WISMO and damaged item tickets
 
-Version: 0.3   Author: Alex Rivera (FDE)   Reviewed by (customer): Marcus Oyelaran (support lead)   Reviewed by (their engineers): Priya Nair (platform engineer)
+Version: 1.2 (week 4)   Author: Alex Rivera (FDE)   Reviewed by (customer): Marcus Oyelaran (support lead)   Reviewed by (their engineers): Priya Nair (platform engineer)
 
 ## 1. Problem and goal
 Team B (15 agents) spends most of each WISMO and damaged item ticket looking up the
@@ -87,14 +87,14 @@ Functional
 - F5 Thumbs up or down on every draft, stored with the draft
 
 Non functional
-- N1 Draft appears in under 5 seconds for 95% of tickets
+- N1 Draft shown within 8 seconds for 95% of requests
 - N2 Handles Team B's peak hour without queueing more than 10 seconds
 - N3 If the model or a tool is down, the sidebar says so and the agent works as before
 
 Constraints
-- C1 Runs in Harbor Freight's own AWS account. The model is called through Amazon Bedrock in the same account
-- C2 Orders DB access is read only, through two views, no payment columns
-- C3 Only pages in the "current policies" Confluence space are used
+- C1 Runs in Tidewell Freight's own AWS account. The model is called through Amazon Bedrock in the same account
+- C2 Orders DB access is read only, from the replica, through one view, no payment or address columns
+- C3 Only pages in the "Support Policies: Current" Confluence space are indexed (added in week 4, decision D7, after a draft quoted a superseded damage policy from an old space. Versions 0.1 to 1.1 indexed every space with policies in it)
 
 ## 4. Acceptance criteria
 | # | Given | When | Then | Test / eval |
@@ -108,7 +108,7 @@ Constraints
 ## 8. Failure modes
 | Failure | Detection | Behaviour the user sees |
 |---------|-----------|-------------------------|
-| Model unavailable or slow | Timeout at 8 seconds, error rate alert | "Drafting unavailable right now" |
+| Model unavailable or slow | Timeout at 15 seconds, error rate alert | "Drafting unavailable right now" |
 | Orders DB down | Tool error | Draft is not produced. Message names the cause |
 | No policy section found | Retrieval returns nothing above threshold | Draft with "AGENT NOTE: no policy found, check manually" |
 ```
@@ -116,10 +116,11 @@ Constraints
 যেগুলো খেয়াল করার মতো:
 
 - **scope এর বাইরে কী, সেটা লেখা আছে।** তিন নম্বর সপ্তাহে কেউ Spanish চাইলে তুমি এই লাইনটা দেখাবে আর একটা change request খুলবে
-- **প্রতিটা non functional requirement এ একটা সংখ্যা আছে।** "দ্রুত" টেস্ট করা যায় না। "95% এর বেলায় 5 সেকেন্ডের কম" করা যায়
+- **প্রতিটা non functional requirement এ একটা সংখ্যা আছে।** "দ্রুত" টেস্ট করা যায় না। "95% এর বেলায় 8 সেকেন্ডের মধ্যে" করা যায়
 - **A2 তে একটা zero tolerance লাইন আছে।** কিছু failure গড় দিয়ে মাপা যায় না। refund এর একটা প্রতিশ্রুতিও অনেক বেশি, তাই এর জন্য আলাদা নিয়ম
 - **acceptance criteria নিজের টেস্টের নাম বলে দেয়।** A1 আর A2 হয়ে যায় eval set (মডিউল 09)। A3 থেকে A5 হয় সাধারণ টেস্ট
-- **কাস্টমারের দিকে দুজন reviewer.** সাপোর্ট lead দেখে এটা ঠিক সমস্যাটার সমাধান করছে কি না। তাদের ইঞ্জিনিয়ার দেখে এটা তাদের stack এ টিকে থাকতে পারবে কি না
+- **কাস্টমারের দিকে দুজন reviewer।** সাপোর্ট lead দেখে এটা ঠিক সমস্যাটার সমাধান করছে কি না। তাদের ইঞ্জিনিয়ার দেখে এটা তাদের stack এ টিকে থাকতে পারবে কি না
+- **C3 বলে দেয় এটা কবে আর কেন এসেছে।** Alex যে spec দেখে বানিয়েছিল তাতে এটা ছিল না। এটা এসেছে সপ্তাহ 4 এর incident থেকে। Pilot এর মাঝপথে কোনো constraint জানতে পারলে সেটা তারিখ আর তার পেছনের সিদ্ধান্তসহ লেখো, যাতে পরে কেউ না ভাবে যে আসল design এটাকে পাত্তা দেয়নি
 
 ### spec রিভিউ মিটিং
 
@@ -186,20 +187,26 @@ MIT NANDA রিপোর্ট দেখেছে, তাদের sample এ �
 4. যে রিস্কগুলো estimate উড়িয়ে দিতে পারে সেগুলোর লিস্ট করো
 5. মানুষ যেগুলো ভুলে যায় সেগুলোর জন্য সময় যোগ করো: security রিভিউ, অ্যাক্সেস, eval, ইউজার training, handover
 
+Tidewell Freight এর spec থেকে build estimate টা এই, হুবহু [কেস স্টাডিতে](../case-study/documents.md#9-solution-spec) যেমন আছে:
+
 ```
-| Piece                        | Best | Likely | Worst | Assumes                  |
-|------------------------------|------|--------|-------|--------------------------|
-| Zendesk sidebar app          | 2d   | 3d     | 5d    | Admin access to sandbox  |
-| Orders + tracking tools      | 2d   | 4d     | 8d    | Read replica available   |
-| Policy retrieval + citations | 2d   | 3d     | 5d    | One "current" space      |
-| Eval set (150 cases)         | 2d   | 3d     | 4d    | QA team lead 4 hrs/week  |
-| Security review support      | 1d   | 2d     | 10d   | Review starts week 0     |
-| Onboarding + handover        | 2d   | 3d     | 4d    |                          |
+| Piece                        | Best | Likely | Worst | Assumes                                   |
+|------------------------------|------|--------|-------|-------------------------------------------|
+| Sidebar app                  | 2d   | 3d     | 5d    | Priya can install private apps            |
+| Tools: orders, tracking      | 1d   | 2d     | 6d    | Replica access on time                    |
+| Policy index and retrieval   | 1d   | 2d     | 3d    | One current version of each policy        |
+| Prompt, schema, eval harness | 2d   | 3d     | 4d    | Elena's graded references by week 1, Thu  |
+| Logging and dashboard        | 1d   | 1d     | 2d    |                                           |
+| Total                        | 7d   | 11d    | 20d   |                                           |
 ```
 
-likely মোট সংখ্যাটা বলো range সহ, আর যে একটা assumption সবচেয়ে বেশি জরুরি সেটার নাম বলো। উপরের টেবিলে সেটা দাঁড়ায় likely 18 দিন, best 11, worst 36, আর মুখে আমি যা বলতাম:
+এগুলো আমার build এর দিন। মানুষ যে অপেক্ষাগুলো ভুলে যায় (security রিভিউ, database অ্যাক্সেস, ট্রেনিং, handover), সেগুলো ক্যালেন্ডারের সময়, build এর দিন না। তাই ওগুলো যায় pilot প্ল্যানের টাইমলাইনে আর [মডিউল 23](23-security-procurement-legal.md) এর tracker এ, প্রতিটা একজন owner আর একটা তারিখসহ। ওগুলোকে build estimate এর ভেতরে চাপা দিও না, যেখানে পিছিয়ে যাচ্ছে কি না কেউ দেখতেই পায় না।
 
-> "বানাতে সাড়ে তিন সপ্তাহের মতো লাগবে, এটাই সবচেয়ে সম্ভাব্য। প্রথম দিনেই অ্যাক্সেস পেয়ে গেলে দুই সপ্তাহেও হতে পারে। বড় রিস্ক হলো security রিভিউ: ওটা দেরিতে শুরু হলে শুধু ওটাই আরও দুই সপ্তাহ যোগ করতে পারে। আমরা কি এই সপ্তাহেই ওটা শুরু করতে পারি?"
+likely মোট সংখ্যাটা বলো range সহ, আর যে একটা assumption সবচেয়ে বেশি জরুরি সেটার নাম বলো। উপরের টেবিলে সেটা দাঁড়ায় likely 11 দিন, best 7, worst 20, আর মুখে আমি যা বলতাম:
+
+> "বানাতে সম্ভবত এগারো কর্মদিবসের মতো লাগবে, মানে দুই সপ্তাহের একটু বেশি। Orders database এর অ্যাক্সেস প্রথম দিনেই পেয়ে গেলে সাত দিন। সবচেয়ে খারাপ হলে বিশ দিন, মোটামুটি চার সপ্তাহ, আর সেখানে নিয়ে যাবে ওই অ্যাক্সেসটাই। আমরা কি আজই ওটার request করে দিতে পারি?"
+
+সবচেয়ে খারাপটা প্রায় ঘটেই গিয়েছিল। Replica অ্যাক্সেস পেতে লেগেছিল 6 কর্মদিবস, কথা ছিল 2, এর মধ্যে build চলেছে একটা sample export দিয়ে, আর আসল build লেগেছিল 12 দিন: likely সংখ্যার একটু বেশি, range এর বেশ ভেতরেই। দ্বিতীয় assumption, মানে প্রতিটা policy এর একটাই চালু ভার্সন, সেটাও ভুল ছিল, আর তাতে সপ্তাহ 4 এ একটা দিন গেছে।
 
 কখনো একটা মাত্র সংখ্যা দিও না। একটা সংখ্যা মানেই একটা প্রতিশ্রুতি হয়ে যায়, আর সৎ উত্তর হলো range টা।
 
@@ -215,7 +222,7 @@ likely মোট সংখ্যাটা বলো range সহ, আর যে 
 ## হাতে কলমে
 
 1. সম্প্রতি বানিয়েছ এমন একটা ফিচার নাও। তার জন্য চার রকমের requirement লেখো, প্রতিটার তিনটা করে। **জমা দেবে:** এক পাতা। যে requirement এ কোনো সংখ্যা নেই বা কোনো টেস্ট নেই, প্রতিটায় দাগ দাও
-2. উপরের অংশে Harbor Freight এর spec এর যে section গুলো বাদ গেছে (2 ইউজার আর story, 6 data flow, 7 interface) সেগুলো [টেমপ্লেট](../templates/solution-spec.md) ধরে লেখো। **জমা দেবে:** সম্পূর্ণ spec
+2. উপরের অংশে Tidewell Freight এর spec এর যে section গুলো বাদ গেছে (2 ইউজার আর story, 6 data flow, 7 interface) সেগুলো [টেমপ্লেট](../templates/solution-spec.md) ধরে লেখো। **জমা দেবে:** সম্পূর্ণ spec
 3. তোমার spec টা plan mode এ একটা coding agent কে দাও আর শুধু একটা plan চাও। **জমা দেবে:** ওর plan এ যত প্রশ্ন বা ভুল assumption আছে তার লিস্ট। প্রতিটাই তোমার spec এর একটা ফাঁক। spec ঠিক করো আর আবার করো, যতক্ষণ না plan টা একঘেয়ে লাগে
 4. ওই একই ফিচারের architecture ডায়াগ্রাম আর data flow টেবিল আঁকো। **জমা দেবে:** একটা ডায়াগ্রাম, একটা টেবিল, আর "যে সিদ্ধান্তগুলো লিখে রাখবে" থেকে সাতটা সিদ্ধান্ত, প্রতিটার এক লাইনের কারণ সহ, [decision log](../templates/decision-log.md) এ তোলা
 5. বানানোর কাজটা estimate করো assumption সহ একটা range টেবিলে। তারপর বানাও (বা দেখো আসলে কত সময় লেগেছিল) আর মিলিয়ে দেখো। **জমা দেবে:** টেবিলটা, একটা "actual" column সহ, আর সবচেয়ে বড় ভুলটা নিয়ে এক বাক্য

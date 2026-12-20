@@ -176,7 +176,7 @@ Readout structure: [exec readout template](exec-readout.md).
 
 Checklist behind this email: [handoff template](handoff.md).
 
-## Filled in examples: Harbor Freight Co.
+## Filled in examples: Tidewell Freight Co.
 
 Fictional, from the [case study](../case-study/README.md). Email 1 is filled in on the [documents page](../case-study/documents.md#2-kickoff-agenda). Here are 2, 4 and 5 as they were sent.
 
@@ -239,7 +239,7 @@ The second chaser went to Marcus on Friday. The account arrived on Monday of wee
 >
 > - Added it to the phase 2 list, with your name on it. It scored 72 in week 0, second of four
 > - Written up a short change request with the effort and impact (attached, CR-001), so Dana can decide properly
-> - Put it on the agenda for the readout in week 6, where we pick what comes next
+> - Put it on the agenda for the readout in week 7, where we pick what comes next
 >
 > If it's more urgent than that, tell me and I'll take it to Dana this week with the trade off spelled out.
 >

@@ -10,7 +10,7 @@ We need at least two photos: one of the damaged item and one of the outer packag
 
 ## Replacement or compensation
 
-Where Harbor Freight supplied the goods, such as packaging materials ordered from us, a damaged item is replaced. Where the goods belong to the customer, we cannot replace them, so damage is settled as a claim against the cover on the shipment, at cost price, on the same terms as a lost shipment.
+Where Tidewell Freight supplied the goods, such as packaging materials ordered from us, a damaged item is replaced. Where the goods belong to the customer, we cannot replace them, so damage is settled as a claim against the cover on the shipment, at cost price, on the same terms as a lost shipment.
 
 ## Water damage
 

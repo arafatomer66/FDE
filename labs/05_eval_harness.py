@@ -52,7 +52,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from common import MODEL, cost_usd
+from common import MODEL, cost_usd, stop_problem
 
 # Reuse the classifier exactly as built, so we test what ships.
 lab02 = importlib.import_module("02_structured_output")
@@ -202,8 +202,12 @@ def run_once(cases: list[dict], effort: str, workers: int = 1) -> dict:
         try:
             response = lab02.triage_full(case["text"], effort=effort)
             cost = cost_usd(response.usage)  # a cut off or refused call still costs money
+            # The same rule triage() enforces: only end_turn is a finished answer. A refusal
+            # can still carry something that parses, and that is not a prediction to grade.
+            if stop_problem(response):
+                return None, None, f"stop_reason:{response.stop_reason}", cost
             if response.parsed_output is None:
-                return None, None, f"no_parsed_output:{response.stop_reason}", cost
+                return None, None, "no_parsed_output", cost
             return response.parsed_output.model_dump(), time.perf_counter() - start, None, cost
         except Exception as exc:  # count failures as misses, never skip them
             # A reply cut off mid JSON lands here too: parse() raises a ValidationError. It was

@@ -44,7 +44,7 @@ Place each person by how much power they have over the pilot and how much they c
 | **High power** | **Keep satisfied.** Short, rare, relevant updates. Don't let them be surprised | **Manage closely.** Weekly contact, involve them in decisions |
 | **Low power** | **Monitor.** Light touch, check in now and then | **Keep informed.** Regular updates, ask for their input, they're your allies and your early warning |
 
-### Worked example: Harbor Freight Co.
+### Worked example: Tidewell Freight Co.
 
 This is a made up map for the fictional pilot. The names are the cast of the [case study](../case-study/documents.md#1-stakeholder-map), where the full version is filled in.
 
@@ -75,13 +75,15 @@ ADKAR is Prosci's model of how one person gets through a change. It names five t
 
 The useful part is the order. Find the first step where a person or group is weak. That's the barrier, and work on later steps is wasted until it's fixed. Training (knowledge) does nothing for someone who has no desire.
 
-| Step | Sign it's missing | What you do at Harbor Freight |
+| Step | Sign it's missing | What you do at Tidewell Freight |
 |------|-------------------|-------------------------------|
-| Awareness | "Why are we doing this?" | Dana (the COO), not you, tells Team B why: peak season volume, and nobody loses their job over it |
+| Awareness | "Why are we doing this?" | Dana (the COO), not you, tells Team B why: peak season volume. The promise she can keep is that no permanent agent loses their job over it. She also says the other half out loud: the plan is to hire fewer agency temps at peak, which is where the cash saving comes from |
 | Desire | "This is for management, not for me" | Show what's in it for agents: no more copying tracking info from two systems. Sceptics in the first wave, their complaints fixed first |
 | Knowledge | "I don't know when to trust the draft" | One hour hands on session on real tickets, a one page tips doc with good and bad examples |
 | Ability | They know how but are slow or avoid it | Office hours, sit with them on Thursday, fix the friction (drafts too long, wrong tone) |
 | Reinforcement | Use fades after week 3 | Usage by agent on the Monday review, the support lead praises good use, "you said, we fixed" posts, champions get credit |
+
+Be honest about that second half. The business case counts 13 fewer temps as the cash saving, so "nobody loses their job" would be half true. Temps are people too, and agents know who sat next to them last November. Say exactly what's promised (no permanent job cuts, the same team size) and what isn't (as many temps), and let the sponsor make the promise, because only they can keep it.
 
 When three agents ignored the tool in week 2 of the pilot, the temptation was more training. The real barrier was desire: the drafts were too formal to be worth editing. Fixing the drafts moved usage. More training wouldn't have.
 
@@ -99,7 +101,7 @@ When three agents ignored the tool in week 2 of the pilot, the temptation was mo
 
 Write it down before the first session ([templates/training-plan.md](../templates/training-plan.md)). One row per audience, because agents, team leads and the technical owner need different things.
 
-Example for Harbor Freight (fictional, and it matches the [training plan in the case study](../case-study/documents.md#15-training-plan)):
+Example for Tidewell Freight (fictional, and it matches the [training plan in the case study](../case-study/documents.md#15-training-plan)):
 
 | Audience | What they need to be able to do | Format | Length | When | Who runs it | How we know it worked |
 |----------|---------------------------------|--------|--------|------|-------------|-----------------------|
@@ -149,7 +151,7 @@ During the pilot, support is you. That doesn't scale and it must not survive you
 
 A scale decision needs a plan, not just a yes. Bring this to the readout:
 
-1. **Waves.** Who goes when, and why in that order. Harbor Freight: Team B (done), then Teams A and C, then Team D, all before peak season. Don't launch the last wave in the busiest week of the year
+1. **Waves.** Who goes when, and why in that order. Tidewell Freight: Team B (done), then Teams A and C, then Team D, all before peak season. Don't launch the last wave in the busiest week of the year
 2. **Gates between waves.** The same guardrails as the pilot. If QA score drops below the minimum in wave 1, wave 2 waits. Each later wave is also the comparison group for the one before it, so measure the teams still waiting ([module 10](10-delivery-methodology.md))
 3. **What changes at scale.** Cost per month at full volume, rate limits, monitoring, on call, the support model above
 4. **People.** Training plan per wave, champions in every team, the leader who announces it
@@ -158,7 +160,7 @@ A scale decision needs a plan, not just a yes. Bring this to the readout:
 
 ## Finding the next workload
 
-The best next use cases come from users. Ask in every check in: "What else do you wish it could do?" Keep a list, score them with the [use case scorecard](../templates/use-case-scorecard.md), and bring the top two to the sponsor with the pilot results. At Harbor Freight the support lead asked for routing in week 5. It went on the list, scored 72, and became the phase 2 proposal.
+The best next use cases come from users. Ask in every check in: "What else do you wish it could do?" Keep a list, score them with the [use case scorecard](../templates/use-case-scorecard.md), and bring the top two to the sponsor with the pilot results. At Tidewell Freight the support lead asked for routing in week 5. It went on the list, scored 72, and became the phase 2 proposal.
 
 ## Practice
 

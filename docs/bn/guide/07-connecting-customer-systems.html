@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -232,8 +233,8 @@
 </ul>
 <p>spec এর <a href="https://modelcontextprotocol.io/specification/latest/basic/security_best_practices">security best practices পেজে</a> জানা attack গুলোর লিস্ট আছে (confused deputy, token passthrough, local server compromise, আরও কিছু)। প্রথম review এর আগে একবার পড়ে নিও।</p>
 <h2 id="security-review-you-will-go-through-one">Security review (এটা তোমাকে পার হতেই হবে)<a class="anchor" aria-label="এই অংশের লিংক" href="#security-review-you-will-go-through-one">#</a></h2>
-<p>শুরু করো সপ্তাহ শূন্যতেই। সাথে নাও দুটো জিনিস: পূরণ করা একটা <a href="../../bn/templates/security-one-pager.html">security one pager</a> আর একটা data flow টেবিল। Harbor Freight এর জন্য এগুলো দেখতে কেমন, নিচে ছোট করে আছে। পুরোটা হলো কেস স্টাডির <a href="../../bn/case-study/documents.html#10-security-one-pager">security one pager</a>, আর দুটো একই কথা বলে। নিচের সবকিছুই একটা কাল্পনিক কাস্টমারের উদাহরণ। আসল engagement এ প্রতিটা লাইন আসতে হবে আসল contract, vendor এর প্রকাশিত terms আর আসল ডিজাইন থেকে।</p>
-<h3 id="example-one-pager-harbor-freight-reply-drafting-pilot">উদাহরণ one pager: Harbor Freight এর reply drafting pilot<a class="anchor" aria-label="এই অংশের লিংক" href="#example-one-pager-harbor-freight-reply-drafting-pilot">#</a></h3>
+<p>শুরু করো সপ্তাহ শূন্যতেই। সাথে নাও দুটো জিনিস: পূরণ করা একটা <a href="../../bn/templates/security-one-pager.html">security one pager</a> আর একটা data flow টেবিল। Tidewell Freight এর জন্য এগুলো দেখতে কেমন, নিচে ছোট করে আছে। পুরোটা হলো কেস স্টাডির <a href="../../bn/case-study/documents.html#10-security-one-pager">security one pager</a>, আর দুটো একই কথা বলে। নিচের সবকিছুই একটা কাল্পনিক কাস্টমারের উদাহরণ। আসল engagement এ প্রতিটা লাইন আসতে হবে আসল contract, vendor এর প্রকাশিত terms আর আসল ডিজাইন থেকে।</p>
+<h3 id="example-one-pager-tidewell-freight-reply-drafting-pilot">উদাহরণ one pager: Tidewell Freight এর reply drafting pilot<a class="anchor" aria-label="এই অংশের লিংক" href="#example-one-pager-tidewell-freight-reply-drafting-pilot">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -250,22 +251,22 @@
 </tr>
 <tr>
 <td>কোন ডেটা আমাদের environment এর বাইরে যায়, আর কোথায় যায়?</td>
-<td>টিকেটের টেক্সট, order এর status আর tracking event, আর মিলে যাওয়া policy র প্যারাগ্রাফগুলো Amazon Bedrock হয়ে Claude এর কাছে যায়, Harbor Freight এর নিজের AWS account এর ভেতরেই। vendor চালায় এমন কোনো সিস্টেমে কিছু যায় না। payment এর তথ্য আর পুরো ঠিকানা কখনো পাঠানো হয় না</td>
+<td>টিকেটের টেক্সট, order এর status আর tracking event, আর মিলে যাওয়া policy র প্যারাগ্রাফগুলো Amazon Bedrock হয়ে Claude এর কাছে যায়, Tidewell Freight এর নিজের AWS account এর ভেতরেই। vendor চালায় এমন কোনো সিস্টেমে কিছু যায় না। payment এর তথ্য আর পুরো ঠিকানা কখনো পাঠানো হয় না</td>
 <td>field গুলোর নাম বলো। "Customer data" কোনো উত্তর না। পাঠানোর আগে কী কী ছেঁটে ফেলো সেটা বলো</td>
 </tr>
 <tr>
 <td>আমাদের ডেটা কি training এ ব্যবহার হয়?</td>
-<td>Harbor Freight এর AWS agreement আর Bedrock এর data handling ডকুমেন্টেশন অনুযায়ী, clause গুলো সংযুক্ত</td>
+<td>Tidewell Freight এর AWS agreement আর Bedrock এর data handling ডকুমেন্টেশন অনুযায়ী, clause গুলো সংযুক্ত</td>
 <td>মুখস্থ থেকে নিজের ভাষায় বলো না। আসলে যে route ব্যবহার করছ তার এখনকার terms জুড়ে দাও আর clause টা দেখিয়ে দাও</td>
 </tr>
 <tr>
 <td>Retention</td>
-<td>model এর দিকে: সংযুক্ত AWS terms অনুযায়ী। আমাদের দিকে: prompt, tool call আর খসড়া Harbor Freight এর AWS account এর সার্ভিস log এ 30 দিন থাকে, ইমেইল আর ফোন mask করা অবস্থায়, তারপর নিজে থেকেই মুছে যায়</td>
+<td>model এর দিকে: সংযুক্ত AWS terms অনুযায়ী। আমাদের দিকে: prompt, tool call আর খসড়া Tidewell Freight এর AWS account এর সার্ভিস log এ 30 দিন থাকে, ইমেইল আর ফোন mask করা অবস্থায়, তারপর নিজে থেকেই মুছে যায়</td>
 <td>সবসময় দুটো উত্তর: model provider এর retention আর তোমারটা</td>
 </tr>
 <tr>
 <td>Data residency</td>
-<td>সার্ভিস চলে Harbor Freight এর নিজের AWS account এ। model এ পৌঁছানো হয় ওই একই account এর Amazon Bedrock দিয়ে, platform decision এ যে region লেখা আছে সেখানে (<a href="../../bn/guide/05-platform-decisions.html">মডিউল 05</a>)</td>
+<td>সার্ভিস চলে Tidewell Freight এর নিজের AWS account এ। model এ পৌঁছানো হয় ওই একই account এর Amazon Bedrock দিয়ে, platform decision এ যে region লেখা আছে সেখানে (<a href="../../bn/guide/05-platform-decisions.html">মডিউল 05</a>)</td>
 <td>region এর নাম বলো। এখনো না জানলে কবে জানবে সেটা বলো</td>
 </tr>
 <tr>
@@ -343,7 +344,7 @@
 <tr>
 <td>Tool call এর log</td>
 <td>Drafting সার্ভিস</td>
-<td>Harbor Freight এর AWS account এর সার্ভিস log</td>
+<td>Tidewell Freight এর AWS account এর সার্ভিস log</td>
 <td>30 দিন</td>
 <td>Agent এর Zendesk id, order নম্বর</td>
 </tr>
@@ -426,7 +427,7 @@
 </li>
 <li><a href="#mcp-servers-are-a-supply-chain">MCP server মানে একটা supply chain</a></li>
 <li><a href="#security-review-you-will-go-through-one">Security review (এটা তোমাকে পার হতেই হবে)</a><ul>
-<li><a href="#example-one-pager-harbor-freight-reply-drafting-pilot">উদাহরণ one pager: Harbor Freight এর reply drafting pilot</a></li>
+<li><a href="#example-one-pager-tidewell-freight-reply-drafting-pilot">উদাহরণ one pager: Tidewell Freight এর reply drafting pilot</a></li>
 <li><a href="#example-data-flow-table">উদাহরণ data flow টেবিল</a></li>
 </ul>
 </li>
@@ -443,7 +444,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>

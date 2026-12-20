@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -203,9 +204,17 @@
 <td><strong>Total due</strong></td>
 <td></td>
 </tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Tax the client will deduct at source, if any</strong></td>
+<td>(পরিমাণ আর হার, অথবা "none"। কিছু কাটা হলে ক্লায়েন্ট সরকারি রসিদ পাঠাবেন, আর সেই অংশটা পরিশোধ হয়েছে বলে ধরা হবে)</td>
+</tr>
 </tbody>
 </table></div>
 <p><strong>Currency:</strong></p>
+<p><strong>Purpose of payment:</strong> (এক লাইনের সোজা একটা বাক্য, যেটা দিয়ে তোমার ব্যাংক আসা টাকাটা মিলিয়ে নিতে পারে, যেমন "Payment for software development and IT consulting services under agreement ___"। তোমার ব্যাংক কোন ভাষা চায় জিজ্ঞেস করে নাও। বিদেশ থেকে পেমেন্ট হলে ক্লায়েন্টকে বলো ইনভয়েস নম্বর আর এই লাইনটা ট্রান্সফারের payment details এ লিখে দিতে)</p>
 <p><strong>কীভাবে টাকা দেবেন।</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -234,6 +243,10 @@
 <tr>
 <td>SWIFT / routing code (বিদেশ থেকে পেমেন্ট এর জন্য)</td>
 <td></td>
+</tr>
+<tr>
+<td>Payment service, ব্যাংক ট্রান্সফারের বদলে ব্যবহার করলে</td>
+<td>(সার্ভিসের নাম আর যে অ্যাকাউন্টে টাকা যায়। শুধু এমন সার্ভিস, যেটা তোমার দেশে চলে বলে তুমি নিশ্চিত হয়েছ)</td>
 </tr>
 <tr>
 <td>Reference to quote</td>
@@ -394,6 +407,151 @@
 </table></div>
 <p><strong>Notes.</strong> Payable within 7 days, as agreed. Thank you, Kamal.</p>
 <p>দ্বিতীয় ইনভয়েস, বাকি 30,000 এর জন্য TA-009, গিয়েছিল 25 এপ্রিল, ফলাফলের সামারির সাথে।</p>
+<h2 id="filled-in-example-a-client-abroad-paid-in-usd">পূরণ করা উদাহরণ: বিদেশি ক্লায়েন্ট, পেমেন্ট USD তে<a class="anchor" aria-label="এই অংশের লিংক" href="#filled-in-example-a-client-abroad-paid-in-usd">#</a></h2>
+<p>কাল্পনিক। "Larchmont Tools Ltd." হলো বাংলাদেশের বাইরের একটা বানানো সফটওয়্যার কোম্পানি, যারা একটা ছোট evaluation প্রজেক্টের জন্য Tania কে নিয়েছিল। পরিমাণটা কোনো প্রস্তাবিত রেট না, আর ব্যাংকের তথ্যগুলো placeholder। এটা দেখায় বিদেশ থেকে পেমেন্ট এলে বাড়তি কোন লাইনগুলো লাগে। কেন লাগে সেটা বুঝিয়েছে <a href="../../bn/guide/25-remote-and-freelance-routes.html#getting-paid-as-a-contractor-the-concepts">মডিউল 25</a>: বিদেশ থেকে যে টাকা আসে, তোমার বাংলাদেশি ব্যাংক ইনভয়েস আর চুক্তিকেই তার প্রমাণ হিসেবে দেখে, তাই এগুলো পেমেন্ট এর সাথে হুবহু মিলতে হবে।</p>
+<p><strong>INVOICE</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Invoice number</strong></td>
+<td>TA-012</td>
+</tr>
+<tr>
+<td><strong>Invoice date</strong></td>
+<td>2 June</td>
+</tr>
+<tr>
+<td><strong>Due date</strong></td>
+<td>16 June</td>
+</tr>
+<tr>
+<td><strong>Agreement reference</strong></td>
+<td>LT-01, dated 12 May</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tania Ahmed</td>
+<td>Larchmont Tools Ltd.</td>
+</tr>
+<tr>
+<td>Dhaka, Bangladesh</td>
+<td>(the client's registered address abroad)</td>
+</tr>
+<tr>
+<td>tania@example.com</td>
+<td>Accounts payable, ap@example.com. Approver: their head of support</td>
+</tr>
+<tr>
+<td>Tax number: (as her accountant advised)</td>
+<td>Purchase order: PO-4471</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Description</th>
+<th>Quantity</th>
+<th>Unit price</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Evaluation set and test harness for the support reply assistant, as in agreement LT-01, section 2. Final instalment, 50% of the fixed fee</td>
+<td>1</td>
+<td>1,200.00</td>
+<td>1,200.00</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Subtotal</strong></td>
+<td>1,200.00</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Tax</strong></td>
+<td>Not charged by Tania. Any tax on her income she handles in Bangladesh, as her accountant advised</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Total due</strong></td>
+<td>1,200.00</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Tax the client will deduct at source</strong></td>
+<td>None. Larchmont's accountant confirmed by email on 20 May that they don't deduct any. If that changes, they send the official receipt and the deducted amount counts as paid</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Currency:</strong> USD. The price is fixed in US dollars, as the agreement says, so the exchange rate is Tania's to manage, not the client's.</p>
+<p><strong>Purpose of payment:</strong> Payment for software and IT services (evaluation set and test harness) under agreement LT-01, invoice TA-012.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td>International bank transfer (SWIFT)</td>
+</tr>
+<tr>
+<td>Account name</td>
+<td>Tania Ahmed</td>
+</tr>
+<tr>
+<td>Bank and branch</td>
+<td>Example Bank, Example Branch, Dhaka, Bangladesh</td>
+</tr>
+<tr>
+<td>Account number</td>
+<td>0000 0000 0000</td>
+</tr>
+<tr>
+<td>SWIFT code</td>
+<td>EXAMPLEXXX (placeholder)</td>
+</tr>
+<tr>
+<td>Reference to quote</td>
+<td>TA-012, and the purpose line above</td>
+</tr>
+<tr>
+<td>Transfer fees</td>
+<td>Sender pays its own bank's fees. Any intermediary bank fees come off the amount received, as agreement LT-01 says</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notes.</strong> Payable within 14 days, as agreed. Please put "TA-012" and the purpose line in the payment details so my bank can match it. Thank you.</p>
+<p>এরপর যা হলো: 13 June 1,186.50 USD এসে পৌঁছাল, ইনভয়েসের চেয়ে 13.50 কম, কারণ মাঝের একটা ব্যাংক ফি কেটে নিয়েছে। টাকাটা অ্যাকাউন্টে তোলার আগে Tania র ব্যাংক ইনভয়েস আর চুক্তি চাইল, আর উনি সেদিনই দুটো পাঠিয়ে দিলেন। উনি রেকর্ডে লিখলেন আসলে যত টাকা হাতে এসেছে সেটা, ইনভয়েসের মোট না। Larchmont যদি ব্যাংকের বদলে কোনো payment service দিয়ে দিতে চাইত, উনি আগে দেখে নিতেন সেই সার্ভিস বাংলাদেশি অ্যাকাউন্টে টাকা পাঠায় কি না (আমি কী নিশ্চিত হতে পেরেছি আর কী পারিনি, সেটা আছে <a href="../../bn/guide/25-remote-and-freelance-routes.html#bangladesh-payment-routes-checked-20-december-2026">মডিউল 25</a> এ), আর "কীভাবে টাকা দেবেন" টেবিলে তার নাম বসিয়ে দিতেন।</p>
       <nav class="prev-next"><a class="pn prev" href="../../bn/templates/index.html"><small>আগের</small><span>টেমপ্লেট</span></a><span></span></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/bn/templates/invoice.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
@@ -409,6 +567,7 @@
 <li><a href="#before-you-send-it">পাঠানোর আগে</a></li>
 <li><a href="#after-its-paid">টাকা পাওয়ার পরে</a></li>
 <li><a href="#filled-in-example-padma-parcel">পূরণ করা উদাহরণ: Padma Parcel</a></li>
+<li><a href="#filled-in-example-a-client-abroad-paid-in-usd">পূরণ করা উদাহরণ: বিদেশি ক্লায়েন্ট, পেমেন্ট USD তে</a></li>
 </ul>
 </div>
 
@@ -417,7 +576,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>

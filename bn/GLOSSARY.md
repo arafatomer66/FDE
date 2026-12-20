@@ -29,11 +29,13 @@
 - **RAG:** retrieval augmented generation, মানে দরকারি docs খুঁজে এনে context এ বসানো (04)
 - **Reciprocal rank fusion (RRF):** দুটো rank করা result এর তালিকা (যেমন keyword আর vector search এর) মিলিয়ে ফেলার একটা উপায়, যা শুধু অবস্থান দেখে। প্রতিটা তালিকা একটা result কে দেয় 1 ভাগ (60 যোগ তার rank), আর যোগফল দিয়ে শেষ ক্রম ঠিক হয় (19)
 - **Reranking:** search এর উপরের result গুলোর উপর দ্বিতীয় একটা ধীর ধাপ, যেখানে একটা model প্রতিটাকে query র সাথে মিলিয়ে score দেয় আর তুমি সেরা কয়েকটা রাখো। ঠিক chunk টা পাওয়া যাচ্ছে কিন্তু অনেক নিচে থাকছে, এমন হলে লাগাও (19)
+- **Server sent events (SSE):** সাধারণ HTTP এর উপরেই stream করার একটা সহজ উপায়। Response টা খোলা থাকে আর লেখা আসতে আসতে server ছোট ছোট `event:` আর `data:` লাইন লিখে দেয়। Browser এর built in `EventSource` শুধু GET পারে, তাই POST পড়তে হয় `fetch` দিয়ে (19)
 - **Skill:** নির্দেশ, script আর resource এর একটা গোছানো ফোল্ডার, যা model দরকার পড়লে load করে (08)
 - **Streaming:** model এর output তৈরি হতে হতেই টুকরো টুকরো করে পাওয়া, পুরো response এর জন্য অপেক্ষা না করে (04)
 - **Structured output:** নির্দিষ্ট schema তে (সাধারণত JSON) model এর output
 - **Subagent:** নিজের context window সহ আলাদা একটা model run, যাকে lead agent একটা কাজ দেয় আর যার কাছ থেকে ছোট একটা ফলাফল ফেরত পায় (04)
 - **Token:** model যে একক ধরে পড়ে আর লেখে, একটা শব্দ বা শব্দের একটা টুকরো। দাম, context window, output limit আর rate limit, সবই token এ গোনা হয় (04)
+- **Tool runner:** SDK এর একটা helper যা তোমার হয়ে agent loop চালায়: model কে call করে, model যে tool চায় সেগুলো চালায় আর result ফেরত পাঠায়, যতক্ষণ না model থামে। তবু stop reason দেখা, খরচের সীমা টানা আর approval এর ধাপগুলো তোমার নিজের loop এ রাখা তোমারই কাজ (04)
 - **Tool use:** model তোমার কোডকে বলে নির্দিষ্ট একটা function চালাতে
 
 ## Evaluation এর term
@@ -42,14 +44,15 @@
 - **Confidence interval:** sample এর আকার অনুযায়ী মাপা score টা আসলে যে সীমার মধ্যে থাকতে পারে। 20 টায় 18 টা ঠিক মানে "মোটামুটি 70% থেকে 97% এর মধ্যে কোথাও" (09)
 - **Confusion matrix:** grader বা classifier কী বলল আর আসলে কী সত্যি ছিল, তার একটা টেবিল। এতে দেখা যায় ও কোন ধরনের ভুল করে (09)
 - **Eval / eval set:** প্রত্যাশিত ফলাফল সহ আসল উদাহরণের একটা set, যা দিয়ে quality মাপা হয় (09)
-- **Groundedness:** উত্তরের প্রতিটা দাবির পেছনে model কে দেওয়া source এর সমর্থন আছে কি না। Correctness থেকে আলাদা: একটা উত্তর ভুল বা পুরোনো হয়ে যাওয়া source এর উপরেও grounded হতে পারে (09)
-- **Held out set:** যে eval কেসগুলোর ওপর তুমি কখনো tune করো না, উন্নতিটা সত্যি কি না দেখার জন্য আলাদা করে রাখা (09)
+- **Groundedness:** উত্তরের প্রতিটা দাবির পেছনে model কে দেওয়া source এর সমর্থন আছে কি না। Correctness থেকে আলাদা: একটা উত্তর ভুল বা পুরোনো হয়ে যাওয়া source এর উপরেও grounded হতে পারে, আবার একটা উত্তর ঠিক হয়েও grounded না হতে পারে (মুখস্থ থেকে ঠিক, অথচ ওকে দেওয়া কিছুতেই তার সমর্থন নেই)। তাই judge শুধু সেটাই দেখে যা model কে দেওয়া হয়েছিল (09)
+- **Held out set:** যে eval কেসগুলোর ওপর তুমি কখনো tune করো না, উন্নতিটা সত্যি কি না দেখার জন্য আলাদা করে রাখা। ল্যাবগুলোতে retrieval প্রশ্নের set এ একটা `split` field আছে: tune করার জন্য `dev`, আলাদা রাখা `test` (09)
 - **Model as judge:** একটা model দিয়ে আরেকটা model এর output grade করানো। ভরসা করার আগে মানুষের label এর সাথে মিলিয়ে calibrate করতে হয় (09)
 - **MRR (mean reciprocal rank):** retrieval এর একটা metric। প্রতিটা প্রশ্নে প্রথম সঠিক ফলাফলের অবস্থান দিয়ে 1 কে ভাগ করো, তারপর গড় নাও। সঠিক ফলাফলটা কত ওপরে আসে সেটা দেখায় (09)
 - **Recall@k:** retrieval এর একটা metric। যে ফলাফলগুলো পাওয়ার কথা ছিল, তার কত ভাগ প্রথম k টার মধ্যে এসেছে (09)
 - **McNemar's test:** একই কেসগুলোর উপর দুটো version তুলনা করার একটা টেস্ট। ও শুধু সেই কেসগুলো দেখে যেখানে দুজনের অমিল, আর জিজ্ঞেস করে এই ভাগাভাগিটা স্রেফ কপালের জোরে হতে পারত কি না (09)
-- **Release gate:** eval এর ওপর আগে থেকে ঠিক করা সীমা, যা পার না করলে কোনো বদল ship হয় না (09)
+- **Release gate:** eval এর ওপর আগে থেকে ঠিক করা সীমা, যা পার না করলে কোনো বদল ship হয় না। ল্যাবগুলো bar এর সাথে মেলায় 95% interval এর নিচের প্রান্ত, score টা নিজে না (09)
 - **Task success rate:** agent এর বেলায়, টেস্ট task গুলোর কত ভাগে tool call আর শেষ অবস্থা সবই প্রত্যাশা মতো ছিল, কোড দিয়ে যাচাই করা (09)
+- **Wilson interval:** pass rate এর জন্য ল্যাবগুলো যে confidence interval ব্যবহার করে। 0% আর 100% এর কাছে আর ছোট set এও এটা ঠিকঠাক আচরণ করে। 100 এ 96 এর নিচের প্রান্ত 90% এর একটু উপরে, 100 এ 95 এর একটু নিচে (09)
 
 ## Production আর security এর term
 
@@ -61,6 +64,7 @@
 - **OWASP Top 10 for LLM Applications:** LLM সিস্টেমের প্রধান security রিস্কগুলোর একটা প্রকাশিত তালিকা। Security টিমের সাথে মিলে ব্যবহার করার মতো checklist হিসেবে কাজে লাগে (12)
 - **Rate limit:** একটা নির্দিষ্ট সময়ে একটা API কতটা call করা যাবে তার সীমা, সাধারণত প্রতি মিনিটে request আর input ও output token দিয়ে গোনা হয় (12)
 - **Rollback:** একটা prompt, model বা release এর আগের জানা ভালো version এ ফিরে যাওয়া (12)
+- **Semantic conventions:** OpenTelemetry র ঠিক করা attribute নাম, যাতে যেকোনো backend তোমার span পড়তে পারে। Generative AI এর গুলো শুরু হয় `gen_ai.` দিয়ে, যেমন `gen_ai.request.model` আর `gen_ai.usage.input_tokens` (12)
 - **Span:** একটা trace এর ভেতরে সময় মাপা একটা ধাপ, যেমন একটা model call বা একটা tool call, সাথে model, token এর সংখ্যা আর stop reason এর মতো attribute। কাস্টমারের কাঁচা লেখা span attribute এর বাইরে রাখো (12)
 - **Trace:** একটা কাজের শুরু থেকে শেষ পর্যন্ত record, যা tree আকারে সাজানো span দিয়ে তৈরি। এটা উত্তর দেয় "এই টিকেটের কী হয়েছিল?" (12)
 - **ZDR (zero data retention):** model provider এর সাথে এমন একটা বন্দোবস্ত, যেখানে response ফেরত দেওয়ার পর prompt আর response জমা রাখা হয় না, আইন আর অপব্যবহার সংক্রান্ত সীমিত কিছু ব্যতিক্রম ছাড়া। এটা প্রতিটা organisation এর সাথে আলাদা করে ঠিক হয় আর শুধু যোগ্য ফিচারগুলোতেই খাটে (12)
@@ -83,4 +87,4 @@
 - **SOW (statement of work):** যে চুক্তির ডকুমেন্টে লেখা থাকে কী দেওয়া হবে, কবের মধ্যে আর কত টাকায়
 - **Sponsor:** যে exec ব্যবসার লক্ষ্যটার মালিক
 - **Stakeholder map:** প্রজেক্টে যাঁরা সাহায্য করতে পারেন বা আটকে দিতে পারেন তাঁদের সবার তালিকা, সাথে কে কী নিয়ে ভাবেন আর কার প্রভাব কতটা
-- **WISMO:** "where is my order", retail আর logistics সাপোর্টে সবচেয়ে বেশি আসা টিকেটের ধরন, আর এই গাইডের Harbor Freight উদাহরণের প্রধান টিকেটের ধরন
+- **WISMO:** "where is my order", retail আর logistics সাপোর্টে সবচেয়ে বেশি আসা টিকেটের ধরন, আর এই গাইডের Tidewell Freight উদাহরণের প্রধান টিকেটের ধরন

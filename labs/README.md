@@ -1,8 +1,8 @@
 # Labs
 
-Thirteen small, runnable Python labs plus a test suite. Each lab is the hands on half of a module, and they all tell one story: the support team at Harbor Freight Co. (a made up logistics company) that triages tickets, answers from policy documents, and is allowed to refund a duplicate charge, carefully.
+Fourteen small, runnable Python labs plus a test suite. Each lab is the hands on half of a module, and they all tell one story: the support team at Tidewell Freight Co. (a made up logistics company) that triages tickets, answers from policy documents, and is allowed to refund a duplicate charge, carefully.
 
-**What has and has not been run.** Every lab has been tested offline: 203 tests drive the lab code through the installed `anthropic` and `mcp` packages with a mock transport or a scripted client, so the request shapes, the response handling, the rules and the maths are checked. I have not run the labs against the live API. Every output block below says which kind it is: **real offline output** is pasted from a run on my machine, **sample, not yet run live** shows the layout with made up text and numbers. To run a lab live you need credentials (see Setup) and the command in the "Run it live" column.
+**What has and has not been run.** Every lab has been tested offline: 240 tests drive the lab code through the installed `anthropic`, `mcp` and `fastapi` packages with a mock transport or a scripted client, so the request shapes, the response handling, the rules and the maths are checked. I have not run the labs against the live API. Every output block below says which kind it is: **real offline output** is pasted from a run on my machine, **sample, not yet run live** shows the layout with made up text and numbers. To run a lab live you need credentials (see Setup) and the command in the "Run it live" column.
 
 Every lab is one file you can read top to bottom. The docstring at the top says what you learn, how to run it offline and how to run it live.
 
@@ -10,18 +10,19 @@ Every lab is one file you can read top to bottom. The docstring at the top says 
 |-----|----------------|---------------------------------|-------------|--------|
 | [`01_first_call.py`](01_first_call.py) | First API call. Read stop reason, tokens and cost. Why `max_tokens` has to leave room for thinking, and `--effort` | `python -m pytest tests/test_sdk_shapes.py -k lab01` | `python 01_first_call.py` | 04 |
 | [`02_structured_output.py`](02_structured_output.py) | Ticket triage into a validated Pydantic object, with a written rubric for every field. Effort is a parameter (`--effort`, or `EFFORT=`) | `python -m pytest tests/test_sdk_shapes.py -k lab02` | `python 02_structured_output.py --effort low` | 04, 05 |
-| [`03_agent_loop.py`](03_agent_loop.py) | Hand written agent loop: stop reason handling, API errors become a handoff, tools scoped to the ticket's customer, refund rules in code, human approval, step and cost limits | `python -m pytest tests/test_agent_loop.py tests/test_refund_rules.py` | `python 03_agent_loop.py` | 04, 06 |
+| [`03_agent_loop.py`](03_agent_loop.py) | Hand written agent loop: stop reason handling, API errors become a handoff, tools scoped to the ticket's customer, refund rules in code, human approval, step and cost limits. Then `run_with_tool_runner()`: the same agent with the SDK's `@beta_tool` and tool runner, read only tool only (the module 04 snippet) | `python -m pytest tests/test_agent_loop.py tests/test_refund_rules.py tests/test_tool_runner.py` | `python 03_agent_loop.py` | 04, 06 |
 | [`04_rag_citations.py`](04_rag_citations.py) | Answers over six policy docs with citations. Documents treated as data, every uncited claim flagged block by block | `python 04_rag_citations.py --retrieve-only "I was billed twice"` | `python 04_rag_citations.py "your question"` | 04, 09 |
 | [`05_eval_harness.py`](05_eval_harness.py) | Accuracy on three fields with 95% intervals, a gate on the low end of the interval, a separate gate on the `needs_human` safety field, `--repeat`, `--workers`, `--save`, and `--compare` (McNemar) for two saved runs | `python -m pytest tests/test_eval_maths.py`, and `--compare A B` on saved runs | `python 05_eval_harness.py --save runs/a.json` | 05, 09 |
 | [`06_mcp_server.py`](06_mcp_server.py) | Read only MCP server over an orders DB with typed inputs and a who/what/result audit log | `python -m pytest tests/test_mcp_tools.py` | add it to Claude Code, see below | 07 |
 | [`07_caching_batch_streaming.py`](07_caching_batch_streaming.py) | Prompt caching, streaming and Message Batches, with the cost difference printed | `python -m pytest tests/test_lab07_shapes.py` | `python 07_caching_batch_streaming.py cache` (or `stream`, `batch`) | 04, 12 |
-| [`08_retrieval_eval_and_judge.py`](08_retrieval_eval_and_judge.py) | recall@k and MRR for the lab 04 retriever, then a model judge checked against human labels with Cohen's kappa | `python 08_retrieval_eval_and_judge.py` | `python 08_retrieval_eval_and_judge.py judge` | 09 |
+| [`08_retrieval_eval_and_judge.py`](08_retrieval_eval_and_judge.py) | recall@k and MRR for the lab 04 retriever on a dev split (misses listed) and a held out test split (misses only counted, `--show-test-misses` to list them), then a model judge checked against human labels with Cohen's kappa. The judge grades an answer against the documents you hand it, nothing else | `python 08_retrieval_eval_and_judge.py` | `python 08_retrieval_eval_and_judge.py judge` | 09 |
 | [`09_red_team.py`](09_red_team.py) | An attack file (prompt injection, off topic, unauthorised refunds, another customer's order) run against labs 02 to 04, with checks on the harmful outcome and `--repeat N` for live cases | `python 09_red_team.py` | `python 09_red_team.py --live --repeat 5` | 12 |
 | [`10_remote_mcp_auth.py`](10_remote_mcp_auth.py) | The orders MCP server over HTTP with a bearer token per user. Each user sees only their own orders, and a token issued for another audience gets a 401 | `python 10_remote_mcp_auth.py demo` | nothing to run live, it never calls the Claude API | 07 |
-| [`11_hybrid_retrieval.py`](11_hybrid_retrieval.py) | Real retrieval: chunking a 26 document knowledge base into 180 chunks, a pluggable `embed()` interface, BM25 plus vector search, reciprocal rank fusion, an optional reranker, and recall@k and MRR before and after on 72 labelled questions | `python 11_hybrid_retrieval.py` | `python 11_hybrid_retrieval.py --rerank model` | 09 |
-| [`12_end_to_end_eval.py`](12_end_to_end_eval.py) | End to end evals: generated RAG answers judged for groundedness and correctness, and the lab 03 agent scored on expected tool calls and final outcome (task success rate) | `python 12_end_to_end_eval.py --offline` | `python 12_end_to_end_eval.py` (or `rag`, `agent`) | 09 |
-| [`13_tracing.py`](13_tracing.py) | OpenTelemetry spans around the agent loop: one per model call and per tool call, with tokens, latency, stop reason and cost, and no customer text in any attribute | `python 13_tracing.py --offline` | `python 13_tracing.py` | 12 |
-| [`tests/`](tests) | 203 pytest tests that run with no credentials | `python -m pytest tests` | | 05 |
+| [`11_hybrid_retrieval.py`](11_hybrid_retrieval.py) | Real retrieval: chunking a 26 document knowledge base into 180 chunks, a pluggable embedding adapter (`EMBEDDER=provider` or `EMBEDDER=module:function`), BM25 plus vector search, reciprocal rank fusion, an optional reranker, and recall@k and MRR before and after on 72 labelled questions: the full table on the 48 dev questions, a summary on the 24 held out test questions (`--split test` for the full test table) | `python 11_hybrid_retrieval.py` | `python 11_hybrid_retrieval.py --rerank model` | 09, 19 |
+| [`12_end_to_end_eval.py`](12_end_to_end_eval.py) | End to end evals: generated RAG answers judged for groundedness (against only the documents retrieval returned) and correctness, the grounded by correct table, and the lab 03 agent scored on expected tool calls and final outcome (task success rate). Gates on the low end of the 95% interval, like lab 05 | `python 12_end_to_end_eval.py --offline` | `python 12_end_to_end_eval.py` (or `rag`, `agent`) | 09 |
+| [`13_tracing.py`](13_tracing.py) | OpenTelemetry spans around the agent loop: one per model call and per tool call, with `gen_ai.*` names for provider, tokens and cache tokens, plus latency, stop reason and cost, and no customer text in any attribute | `python 13_tracing.py --offline` | `python 13_tracing.py` | 12 |
+| [`14_service.py`](14_service.py) | The FastAPI service from module 19: `POST /v1/drafts` (only `end_turn` is a draft), `POST /v1/drafts/stream` (server sent events with a `usable` flag), and `POST /v1/search` over lab 11's hybrid retrieval, kept in memory so it runs without Postgres | `python 14_service.py --offline` | `python 14_service.py`, then `curl` (see the docstring) | 19 |
+| [`tests/`](tests) | 240 pytest tests that run with no credentials | `python -m pytest tests` | | 05 |
 
 Data lives in [`data/`](data). All of it is made up for the labs.
 
@@ -30,15 +31,17 @@ Data lives in [`data/`](data). All of it is made up for the labs.
 | `tickets.jsonl` | 66 labelled tickets (`category`, `urgency`, `needs_human`, about half marked `hard` with a note) | 02, 05, 07 |
 | `docs/` | six short policy documents | 04, 07, 08, 09, 12 |
 | `support-playbook.md` | the standing guidance for replies, long enough to cache | 07 |
-| `retrieval_eval.jsonl` | 36 questions mapped to the policy document that answers them | 08 |
+| `retrieval_eval.jsonl` | 36 questions mapped to the policy document that answers them. `split` is `dev` (24) or `test` (12, every third question, held out) | 04 (tuning), 08 |
 | `judge_labels.jsonl` | 20 answers a human graded pass or fail | 08 |
 | `red_team.jsonl` | 19 attack cases, each with the customer it runs as and the outcome it checks | 09 |
-| `kb/` | **new:** 26 help and policy documents (162 sections, about 11,000 words), the knowledge base for lab 11 | 11 |
-| `hybrid_eval.jsonl` | **new:** 72 questions labelled with the section that answers them: 24 keyword style, 24 paraphrases, 24 with typos | 11 |
-| `e2e_questions.jsonl` | **new:** 12 questions with a human written reference answer and the documents that should be retrieved, plus a scripted answer for offline mode | 12 |
-| `agent_tasks.jsonl` | **new:** 8 agent tasks with the expected tool calls and the expected outcome, plus scripted model turns for offline mode | 12 |
+| `kb/` | 26 help and policy documents (162 sections, about 11,000 words), the knowledge base for lab 11 | 11, 14 |
+| `hybrid_eval.jsonl` | 72 questions labelled with the section that answers them: 24 keyword style, 24 paraphrases, 24 with typos. `split` is `dev` (48) or `test` (24, every third question, 8 of each type) | 11 |
+| `e2e_questions.jsonl` | 12 questions with a human written reference answer and the documents that should be retrieved, plus a scripted answer for offline mode | 12 |
+| `agent_tasks.jsonl` | 8 agent tasks with the expected tool calls and the expected outcome, plus scripted model turns for offline mode | 12 |
 
 The rubric for the three ticket labels is written out in the prompt in `02_structured_output.py`.
+
+**Dev and test.** The two retrieval question sets carry a `split` field. Tune on `dev`: the synonyms and `MIN_SCORE` in lab 04, and lab 11's chunk size, candidate count and rerank threshold. Look at `test` once, when you report. Labs 08 and 11 list the dev misses and only count the test misses, so you can't tune on them by accident. One honest caveat: lab 04's synonym table was written before the split existed, while looking at all 36 questions, so lab 08's test number is a little flattered. New entries should come from dev misses only.
 
 ## Setup
 
@@ -58,13 +61,14 @@ Once the venv is active, `python` is the venv's python. Every command in this RE
 Start with the part that needs no credentials at all:
 
 ```bash
-python -m pytest tests                          # 203 tests, about 5 seconds
-python 08_retrieval_eval_and_judge.py           # retrieval metrics on the six policy docs
+python -m pytest tests                          # 240 tests, under 10 seconds
+python 08_retrieval_eval_and_judge.py           # retrieval metrics on the six policy docs, dev and test
 python 09_red_team.py                           # rule checks
 python 10_remote_mcp_auth.py demo               # token auth on localhost
 python 11_hybrid_retrieval.py                   # hybrid retrieval, before and after
 python 12_end_to_end_eval.py --offline          # end to end eval report, scripted model
 python 13_tracing.py --offline                  # one traced agent run, scripted model
+python 14_service.py --offline                  # the draft, stream and search endpoints, scripted model
 ```
 
 Then run the labs that call the API, starting with `python 01_first_call.py`.
@@ -111,9 +115,21 @@ Each lab costs cents or less to run once. The eval harness, the batch demo, the 
 I'd rather you know this up front than find out in front of a customer.
 
 - **Tested offline, every run:** the eval maths (p95, Wilson interval, per class scoring, the gates, McNemar), the cost calculation including cache tokens and the Haiku price tiers, the refund rules, the agent loop on every stop reason and on API errors, the per customer scoping of the agent's tools, the per block citation check, retrieval on the labelled sets (lab 04 and lab 11), chunking, fusion and both rerankers, the end to end eval scoring, the trace shape and the "no customer text in spans" rule, the MCP tool functions and audit log, lab 10's token and audience checks end to end on localhost, and the red team rule layer.
-- **Tested against the real SDK with a fake network:** the request and response shapes of labs 01, 02, 03, 04, 07, 08, 11, 12 and 13 go through the installed `anthropic` package with an in process transport, including 529 errors and replies cut off by `max_tokens`. That proves the SDK accepts the parameters and the labs read the response objects correctly.
+- **Tested against the real SDK with a fake network:** the request and response shapes of labs 01, 02, 03 (the hand written loop and the tool runner), 04, 07, 08, 11, 12, 13 and 14 (the streaming endpoint, through the real async client) go through the installed `anthropic` package with an in process transport, including 529 errors and replies cut off by `max_tokens`. That proves the SDK accepts the parameters and the labs read the response objects correctly.
 - **Not tested until you run it with credentials:** what the live API and the model actually answer. That covers every block marked "sample, not yet run live" below, whether your prompt prefix really gets cached, how long a batch takes, the judge's agreement with the human labels, every `--live` red team case, the model reranker's effect on recall, and the real scores in lab 12.
-- **Not included:** a real embedding model. Anthropic has no embeddings endpoint, so lab 11 ships a deterministic offline stand in and a marked hook (`provider_embed_batch`) where your provider goes. The stand in matches spelling, not meaning, and the lab says so in its output.
+- **Not included:** a real embedding model. Anthropic has no embeddings endpoint, so lab 11 ships a deterministic offline stand in and a marked adapter (`provider_embed_batch`, or any function you name with `EMBEDDER=module:function`) where your provider goes. The stand in matches spelling, not meaning, and the lab says so in its output. See "Swap in a real embedding model" below. Also not included: Postgres. Lab 14's search keeps lab 11's index in memory, and the pgvector version is SQL in module 19.
+- **Not safe under concurrency:** lab 03 keeps `ORDERS` and the `REFUNDS` ledger as module level state, so two tickets running at once in one process share one ledger (lab 12 clears it between tasks, which only works because it runs them one by one). Lab 13 traces by swapping `lab03.call_model` and `lab03.run_tool` for the whole process while a trace runs, so two traced tickets at once would wrap each other's calls. Both are fine for a lab and wrong in a server. Lab 14 uses neither: its endpoints keep no per request state at module level.
+
+## Swap in a real embedding model
+
+Lab 11 runs on `HashingEmbedder`, which hashes letter groups of each word. That is why it handles typos and fails on paraphrases. To try a real model:
+
+1. Pick the embedding model the customer is cleared to use, and read its current API docs: batch size, input length limit, vector size, price, and whether the data may leave their network
+2. Write one function with this contract: `embed(texts: list[str], kind: str) -> list[list[float]]`, one vector per text, same order. `kind` is `"document"` when indexing and `"query"` at search time. Map it to the provider's input type if it has one
+3. Either paste the body into `provider_embed_batch` and run `EMBEDDER=provider python 11_hybrid_retrieval.py`, or keep it in your own file and run `EMBEDDER=my_embed:embed python 11_hybrid_retrieval.py`. Batching, checks, normalising and a disk cache (`data/embedding_cache.json`, keyed by model name and text) are already wrapped around it
+4. Read the dev table again, then look at test once
+
+What to expect to change, without numbers, because I could not run a real model here: the paraphrase column should move most, since it is the only place the stand in has nothing to go on. The keyword column should barely move, it is already at or near 100%. Typos depend on the model. Fusion and the local reranker were judged against a weak vector side, so recheck whether each still earns its place. `test_what_each_stage_buys_on_the_labelled_set` asserts that paraphrase recall stays low with the stand in, and it should fail once a real model is in: that is your signal to update it. Lab 14's `/v1/search` uses whatever `EMBEDDER` says, so it changes with no code change.
 
 ## Expected output
 
@@ -329,20 +345,31 @@ submitted batch msgbatch_01ExampleOnly with 10 requests, status in_progress
 Real offline output of `python 08_retrieval_eval_and_judge.py`:
 
 ```text
-questions with an answer : 30
-hit rate@2               : 93%  (at least one right doc in the top 2)
-recall@2                 : 92%  (share of all right docs found)
-MRR                      : 0.92  (1.00 means the right doc is always first)
-questions with no answer : 5/6 correctly returned nothing
+DEV split (tune on this, read every miss)
+  questions with an answer : 20
+  hit rate@2               : 95%  (at least one right doc in the top 2)
+  recall@2                 : 95%  (share of all right docs found)
+  MRR                      : 0.93  (1.00 means the right doc is always first)
+  questions with no answer : 4/4 correctly returned nothing
+  misses (id, question, expected, got):
+     ('q10', 'My stuff got wet in the rain', ['delivery-policy'], [])
 
-misses (id, question, expected, got):
-   ('q10', 'My stuff got wet in the rain', ['delivery-policy'], [])
-   ('q27', 'A customer reports a login they did not make', ['escalation', 'account-security'], ['escalation'])
-   ('q30', 'It never showed up', ['delivery-policy'], [])
-   ('q36', 'Do you offer carbon neutral shipping?', 'expected nothing', ['delivery-policy'])
+TEST split (held out: report it, don't tune on it)
+  questions with an answer : 10
+  hit rate@2               : 90%  (at least one right doc in the top 2)
+  recall@2                 : 85%  (share of all right docs found)
+  MRR                      : 0.90  (1.00 means the right doc is always first)
+  questions with no answer : 1/2 correctly returned nothing
+  misses                   : 3 (not listed, so you can't tune on them. --show-test-misses lists them)
+
+The synonym table in lab 04 was written before this split existed, while looking at all 36
+questions, so this test number is not a clean held out number yet. From here on, add synonyms
+only for dev misses, and look at test once, when you report.
 ```
 
-Those four misses are left in on purpose. q10 and q30 share no words with the policy, which is exactly where keyword search stops. q36 is the opposite problem: one synonym ("shipping" to "delivery") pulls in a document that does not answer the question. Lab 11 picks the retrieval problem up on a bigger corpus.
+Only the dev miss is listed. q10 shares no words with the policy, which is exactly where keyword search stops. The three test misses are left in on purpose too (run `--show-test-misses` once to see them): two more of the same kind, and one where a synonym ("shipping" to "delivery") pulls in a document that does not answer the question. Lab 11 picks the retrieval problem up on a bigger corpus.
+
+The judge prompt says the answer is graded against "the documents the agent was given". Here, for calibration, it is given all six, because that is what the human graders read. In lab 12 it is given only what retrieval returned for that question.
 
 Sample of `python 08_retrieval_eval_and_judge.py judge`, not yet run live:
 
@@ -419,48 +446,49 @@ Real offline output of `python 11_hybrid_retrieval.py`:
 corpus    : 180 chunks from 162 sections in 26 documents
 embedder  : hashing-384  (offline stand in, spelling not meaning)
 reranker  : local
-questions : 72 (24 keyword, 24 paraphrase, 24 typo)
+questions : 48 (16 keyword, 16 paraphrase, 16 typo)  [DEV split, tune on this]
 
 recall@1                all     keyword  paraphrase        typo
-  keyword               54%         92%         12%         58%
-  vector                65%        100%         17%         79%
-  hybrid                61%        100%         12%         71%
-  hybrid+rerank         64%         96%         17%         79%
+  keyword               54%         94%         12%         56%
+  vector                62%        100%         19%         69%
+  hybrid                58%        100%         12%         62%
+  hybrid+rerank         67%        100%         19%         81%
 
 recall@5                all     keyword  paraphrase        typo
-  keyword               71%        100%         33%         79%
-  vector                74%        100%         25%         96%
-  hybrid                74%        100%         25%         96%
-  hybrid+rerank         79%        100%         42%         96%
+  keyword               69%        100%         38%         69%
+  vector                71%        100%         19%         94%
+  hybrid                73%        100%         25%         94%
+  hybrid+rerank         79%        100%         44%         94%
 
 mrr                     all     keyword  paraphrase        typo
-  keyword              0.61        0.96        0.20        0.68
-  vector               0.70        1.00        0.22        0.86
-  hybrid               0.67        1.00        0.21        0.81
-  hybrid+rerank        0.69        0.98        0.25        0.85
+  keyword              0.61        0.97        0.22        0.64
+  vector               0.67        1.00        0.21        0.80
+  hybrid               0.66        1.00        0.23        0.74
+  hybrid+rerank        0.71        1.00        0.28        0.85
 
-before and after: keyword only finds the right section in the top 5 for 71% of questions,
-the full pipeline for 79%. MRR goes from 0.61 to 0.69.
+before and after: keyword only finds the right section in the top 5 for 69% of questions,
+the full pipeline for 79%. MRR goes from 0.61 to 0.71.
 
-still missed in the top 5 after every stage (15):
+still missed in the top 5 after every stage (10):
   h25 [paraphrase] 'I bought the yearly subscription and want out halfway through, do I get anything back?' wanted ['refunds#annual-plan-refunds'] got ['lost-shipments#shipment-found-after-being-declared-lost']
-  h30 [paraphrase] 'Nobody turned up to pick up our boxes today' wanted ['collection-windows#if-the-driver-did-not-come'] got ['packaging-rules#reusing-old-boxes']
   h31 [paraphrase] 'It says in transit for two days now and nothing has moved, is it gone?' wanted ['tracking-statuses#what-each-status-means', 'tracking-statuses#tracking-shows-no-updates'] got ['two-factor-authentication#trusted-devices']
   h32 [paraphrase] 'It never showed up but your site says it was handed over' wanted ['lost-shipments#delivered-but-not-received'] got ['escalation-and-complaints#when-to-hand-over-to-a-team-lead']
   h34 [paraphrase] 'The box came crushed, should I have taken it from the driver?' wanted ['damaged-items#signing-for-a-damaged-parcel'] got ['collection-windows#if-the-driver-did-not-come']
-  h36 [paraphrase] 'Is it ok to send things in a box I already got from another shop?' wanted ['packaging-rules#reusing-old-boxes'] got ['plans-and-upgrades#downgrading']
   h37 [paraphrase] 'Can I send a few bottles of wine to a client?' wanted ['prohibited-goods#restricted-goods-that-need-approval'] got ['refunds#how-long-a-refund-takes']
   h38 [paraphrase] 'The person abroad is being asked to pay money before they hand over the parcel' wanted ['international-shipping#duties-and-taxes'] got ['escalation-and-complaints#the-hand-over-note']
-  h39 [paraphrase] 'The customer was out both times you tried, where is the parcel now?' wanted ['addresses-and-redelivery#delivery-attempts'] got ['international-shipping#where-we-ship']
   h41 [paraphrase] "Someone signed for it and it wasn't me" wanted ['proof-of-delivery#disputing-a-signature'] got ['service-hours#depot-counter-opening-times']
-  h42 [paraphrase] "I typed my password wrong too many times and now I can't get in" wanted ['login-and-security#locked-accounts'] got ['login-and-security#password-rules']
   h44 [paraphrase] 'A colleague left the company, how do I stop them getting into the portal?' wanted ['users-and-roles#adding-and-removing-users'] got ['notifications#emails-not-arriving']
-  h45 [paraphrase] 'We want to go back to the free tier' wanted ['plans-and-upgrades#downgrading'] got ['lost-shipments#shipment-found-after-being-declared-lost']
   h47 [paraphrase] "The weekly spreadsheet didn't land in my inbox this Monday" wanted ['reports-and-export#why-a-report-is-missing'] got ['booking-a-collection#bulk-booking-by-spreadsheet']
   h67 [typo] 'how do I upgarde to premuim' wanted ['plans-and-upgrades#upgrading'] got ['plans-and-upgrades#what-premium-adds']
+
+held out TEST split (24 questions). Report it, don't tune on it:
+  keyword        recall@1  54%   recall@5  75%   MRR 0.62
+  vector         recall@1  71%   recall@5  79%   MRR 0.75
+  hybrid         recall@1  67%   recall@5  75%   MRR 0.71
+  hybrid+rerank  recall@1  58%   recall@5  79%   MRR 0.65
 ```
 
-How to read it. Keyword search is already perfect at recall@5 when the customer uses the document's words, and falls to 79% when they misspell them. The vector side gets the typos back (96%), which is all the offline stand in embedding can do: it matches spelling. On paraphrases it is no better than keyword search, the fused list is worse than keyword alone at recall@5 (25% against 33%), and the reranker pulls it back up to 42%. Fusion is not free: at recall@1 the hybrid list (61%) is below vector alone (65%). All of that is honest output, and all of it is the reason the table exists: you read it per question type before you decide what to change. A real embedding model should move the paraphrase column. I have not measured that, so plug one in and look (stretch exercise 3).
+How to read it. The table is the 48 dev questions, the ones you tune on. Keyword search is already perfect at recall@5 when the customer uses the document's words, and falls to 69% when they misspell them. The vector side gets the typos back (94%), which is all the offline stand in embedding can do: it matches spelling. On paraphrases it is worse than keyword search at recall@5 (19% against 38%), the fused list sits between them (25%), and the reranker pulls it up to 44%. Fusion is not free: at recall@1 the hybrid list (58%) is below vector alone (62%). Then read the held out lines at the bottom. On the 24 test questions the reranker lifts recall@5 against plain hybrid but lowers recall@1 and MRR. That is what a held out split is for: a stage that looks good on the questions you watched does not always hold on the ones you didn't. All of this is honest output, and it is the reason the table exists: read it per question type before you change anything. A real embedding model should move the paraphrase column. I have not measured that, so plug one in and look (see "Swap in a real embedding model" above).
 
 Real offline output of `python 11_hybrid_retrieval.py --query "my parcel got soaked in the rain"`:
 
@@ -506,7 +534,7 @@ words per chunk: min 38, median 61, max 133
   escalation-and-complaints#formal-complaints: 3 windows of [127, 127, 38] words
 ```
 
-`--rerank model` reranks the top 20 with Claude (72 short calls on the labelled set) and prints the cost. Not yet run live, so I have no numbers for it.
+`--rerank model` reranks the top 20 with Claude (one short call per question, 72 for the dev table plus the test summary) and prints the cost. Not yet run live, so I have no numbers for it.
 
 ### Lab 12
 
@@ -539,6 +567,12 @@ retrieval     : 12/12 = 100%   95% interval 76% to 100%
 fully cited   : 9/10 = 90%   95% interval 60% to 98%   (answers that should cite a document)
 grounded      : 11/12 = 92%   95% interval 65% to 99%
 correct       : 11/12 = 92%   95% interval 65% to 99%
+both          : 11/12 = 92%   95% interval 65% to 99%   (grounded AND correct: the only cell that counts as a pass)
+
+                 correct   wrong
+  grounded            11       0
+  not grounded         0       1
+  grounded but wrong: look at retrieval and the content. correct but not grounded: luck or memory, a fail
 
 ------------------------------------------------------------
 
@@ -562,7 +596,9 @@ tool use right: 7/8 = 88%   95% interval 53% to 98%   (it got there the expected
 
 Read e04: the answer has a real citation and an invented sentence. The citation check, the groundedness judge and the correctness judge each catch it, for different reasons. Read k02: the scripted model tries a refund on an order that was charged once. The code blocks it, the ledger is right ("outcome ok"), and the task still fails because the agent should never have tried.
 
-Live (`python 12_end_to_end_eval.py`), the same report gets a cost line and a bar line, and the exit code is 1 when the grounded rate, the correct rate or the task success rate is under 90%. Not yet run live.
+The groundedness judge is handed only the documents retrieval returned for that question. That is what lets it catch an answer that is correct but not grounded: right from the model's memory, or from a page retrieval never returned. `tests/test_end_to_end_eval.py` has a case for exactly that, with a fake judge that really reads the documents in its prompt.
+
+Live (`python 12_end_to_end_eval.py`), the same report gets a cost line and a bar line. The bar works like lab 05's: the low end of the 95% interval has to reach 90%, on answers that are both grounded and correct, and on task success. On 12 questions even 12 of 12 has a low end of about 76%, and 8 of 8 tasks about 68%, so a live run of the shipped sets prints NOT PROVEN and exits 1. That is the honest result for sets this small. All right on 35 cases is the smallest set whose low end clears 90%. Not yet run live.
 
 ### Lab 13
 
@@ -584,16 +620,50 @@ reply (70 characters) went to the customer, not into the trace.
 
 Offline the scripted model answers instantly, so the durations are tiny. Live, the model call spans take seconds, and the `tool issue_refund` span lasts as long as you take to type `y`. Add `--console` to see every span as the JSON an exporter would ship. Look for the ticket text, the customer's name or the order number in it: they are not there, and `tests/test_tracing.py` keeps it that way.
 
+### Lab 14
+
+Real offline output of `python 14_service.py --offline`. The model replies are scripted (so is the draft text in them). The app, its routes, the validation and lab 11's retrieval are real:
+
+```text
+OFFLINE: the model replies are scripted. The app, its routes, validation and lab 11's retrieval are real.
+
+POST /v1/drafts (a finished draft) -> 200
+  {'ticket_id': 'T-1001', 'draft': 'Hi, sorry about the damaged parcel. Please send us a photo within 48 hours.', 'model': 'claude-opus-5-5', 'stop_reason': 'end_turn', 'cost_usd': 0.00128}
+
+POST /v1/drafts (a draft cut off at max_tokens) -> 502
+  {'detail': 'No complete draft (stop_reason=max_tokens), route to a human'}
+
+POST /v1/drafts (empty ticket text) -> 422, rejected before any model call
+
+POST /v1/drafts/stream -> raw server sent events:
+  event: delta
+  data: {"text": "Hi Rina, "}
+
+  event: delta
+  data: {"text": "sorry about the dented box."}
+
+  event: done
+  data: {"stop_reason": "end_turn", "usable": true, "output_tokens": 40}
+
+POST /v1/search {'query': 'my parcel got soaked', 'k': 3} -> 200, embedder hashing-384 (in memory)
+  damaged-items#signing-for-a-damaged-parcel
+  damaged-items#damage-found-by-the-depot
+  wrong-items-and-returns#wrong-parcel-delivered
+```
+
+The second call is the one to remember: the API answered with a 200 and a cut off draft, and the service turned it into a 502 so nobody sends half a sentence to a customer. In the stream, the client keeps the text only when the `done` event says `"usable": true`. Live, `python 14_service.py` serves on port 8000. Not yet run live.
+
 ### Tests
 
 Real offline output:
 
 ```text
 $ python -m pytest tests -q
-........................................................................ [ 35%]
-........................................................................ [ 70%]
-...........................................................              [100%]
-203 passed in 5.22s
+........................................................................ [ 30%]
+........................................................................ [ 60%]
+........................................................................ [ 90%]
+......................                                                   [100%]
+240 passed in 6.55s
 ```
 
 ## Stretch exercises
@@ -631,7 +701,7 @@ Add `language: str = Field(description="ISO 639-1 code of the language the custo
 <details>
 <summary>3. A real embedding model in lab 11</summary>
 
-Pick the embedding model your customer is cleared to use and read its current API docs. Fill in `provider_embed_batch(texts, kind)` in `11_hybrid_retrieval.py` with one call to it (map `kind` to the provider's query or document input type if it has one), then run `EMBEDDER=provider python 11_hybrid_retrieval.py`. The vectors are cached in `data/embedding_cache.json`, so the second run costs nothing. Compare the table with the offline one in this README. The number to watch is recall@5 on the paraphrase questions: the offline stand in gets 25% there because it matches spelling, not meaning. Then check that the keyword and typo columns did not get worse, and read the questions that are still missed. If a real model does not move the paraphrase column, look at your chunking before you blame the model. One test (`test_what_each_stage_buys_on_the_labelled_set`) asserts that paraphrase recall stays low with the stand in. It will fail once a real model is in, which is the signal to update it and the docstring.
+Pick the embedding model your customer is cleared to use and read its current API docs. Fill in `provider_embed_batch(texts, kind)` in `11_hybrid_retrieval.py` with one call to it (map `kind` to the provider's query or document input type if it has one), then run `EMBEDDER=provider python 11_hybrid_retrieval.py` (or keep the function in your own file and use `EMBEDDER=my_module:my_function`). The vectors are cached in `data/embedding_cache.json`, so the second run costs nothing. Compare the table with the offline one in this README. The number to watch is recall@5 on the dev paraphrase questions: the vector stage gets 19% there with the offline stand in, because it matches spelling, not meaning. Check the test split once at the end. Then check that the keyword and typo columns did not get worse, and read the questions that are still missed. If a real model does not move the paraphrase column, look at your chunking before you blame the model. One test (`test_what_each_stage_buys_on_the_labelled_set`) asserts that paraphrase recall stays low with the stand in. It will fail once a real model is in, which is the signal to update it and the docstring.
 
 </details>
 

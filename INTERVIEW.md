@@ -95,7 +95,7 @@ Five, model choice per route. Classification and extraction usually pass on a sm
 
 Six, timing. Anything not user facing goes to batch, overnight. Anything user facing gets streaming, which doesn't cut total time but changes how slow it feels.
 
-Seven, reasoning settings. If extended thinking is on everywhere, turn it down where evals say it isn't needed.
+Seven, reasoning settings. On current models thinking can't be switched off, so I'd lower the effort setting on the routes where evals show the answers don't get worse.
 
 Then I'd report it the way the customer thinks about it: cost per completed ticket and time per completed ticket, before and after, not cost per API call. And I'd add a cost alert so it doesn't creep back."
 
@@ -326,7 +326,7 @@ A complete one you can do this weekend. It uses the data in this repo.
 
 ### The brief
 
-> **Harbor Freight Co. support triage (fictional customer).** Harbor Freight's support team handles about 40,000 tickets a month. The support lead wants every new ticket labelled with a category and, where our policy documents cover it, a suggested reply with the source. An agent will always approve before sending.
+> **Tidewell Freight Co. support triage (fictional customer).** Tidewell Freight's support team handles about 40,000 tickets a month. The support lead wants every new ticket labelled with a category and, where our policy documents cover it, a suggested reply with the source. An agent will always approve before sending.
 >
 > Build a small prototype and tell us whether it's good enough to pilot.
 >

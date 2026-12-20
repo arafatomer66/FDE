@@ -50,7 +50,7 @@ Subject: Permission for a small outside project
 Hi [manager],
 
 I'd like to do a small unpaid project in my own time for [a relative's shop / a local nonprofit]:
-a four week trial of an AI tool for their support messages. It's outside our industry, it uses
+a ten week trial of an AI tool for their support messages, a few hours a week. It's outside our industry, it uses
 none of our code, data, tools or customers, and I'll do it on my own equipment outside work hours.
 
 My contract asks me to get approval for outside work. Could you confirm in writing that this is fine?
@@ -74,7 +74,7 @@ What I could confirm from official pages (checked 20 December 2026):
 
 - **UK.** The government's own checker says a Bangladeshi national needs a visa to work or do business in the UK, even for a short visit: [gov.uk/check-uk-visa](https://www.gov.uk/check-uk-visa/y/bangladesh/no/work/six_months_or_less). Bangladesh is on the [visa national list](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list)
 - **Schengen area.** The EU keeps one list of countries whose nationals need a visa to cross the external border, set by Regulation 2018/1806. The [EU visa policy page](https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en) explains it and links the lists. I couldn't open the annex itself when I checked, so confirm Bangladesh's entry there
-- **United States.** I couldn't load the State Department's pages when I checked, so nothing here is confirmed from the source. Dhaka Tribune (UNB) [reported on 7 January 2026](https://www.dhakatribune.com/bangladesh/foreign-affairs/400449/us-adds-more-nations-including-bangladesh-to) that the US had added Bangladesh to a visa bond policy for B1/B2 visitor visas, with bonds of $5,000, $10,000 or $15,000, from 21 January 2026. That may have changed since. Check [travel.state.gov](https://travel.state.gov/) for the current rule before you tell an employer you can travel there. Bangladesh Bank's consolidated circular has a paragraph on releasing foreign currency for a visa bond (Part C, paragraph 16 of [FEPD-1 Circular No. 40](https://www.bb.org.bd/mediaroom/circulars/fepd/sep302026fepd-140e.pdf)), so your bank has a process for it
+- **United States.** The State Department's site blocked my checks on 21 December 2026, so I couldn't see its current country list myself. What I could read: Bangladesh was added to the US visa bond pilot for B1/B2 visitor visas from 21 January 2026 ([Business Today, 20 January 2026](https://www.businesstoday.in/nri/story/us-imposes-5000-15000-visa-bond-on-bangladeshi-b1b2-applicants-from-jan-21-511636-2026-01-20)). A final rule published on 3 August 2026 made the bond programme permanent, with the bond set at $10,000, $15,000 or $20,000 and $15,000 as the default the consular officer is expected to set ([Federal Register document 2026-15726](https://public-inspection.federalregister.gov/2026-15726.pdf), checked 21 December 2026). The rule doesn't name countries: they're listed on travel.state.gov. [Prothom Alo reported on 1 August 2026](https://en.prothomalo.com/international/p5jzu3e6vp) that Bangladesh is among the countries covered. So the $5,000 figure you may see in older posts is gone. Check [travel.state.gov](https://travel.state.gov/) for the current list and amounts before you tell an employer you can travel there. Bangladesh Bank's consolidated circular has a paragraph on releasing foreign currency for a visa bond (Part C, paragraph 16 of [FEPD-1 Circular No. 40](https://www.bb.org.bd/mediaroom/circulars/fepd/sep302026fepd-140e.pdf)), so your bank has a process for it
 
 What this means for you:
 
@@ -183,22 +183,23 @@ That circular can be replaced at any time. Before your first invoice, ask your b
 
 ## Paying for API and cloud services from Bangladesh
 
-You need to pay foreign companies in dollars for model APIs, hosting and tools. Getting access is not the problem: Bangladesh is on [Anthropic's list of supported regions](https://platform.claude.com/docs/en/api/supported-regions) and on [OpenAI's list of supported countries](https://developers.openai.com/api/docs/supported-countries). Paying is the part to plan. Google Cloud, for one, [bills in US dollars](https://docs.cloud.google.com/billing/docs/resources/currency) for Bangladesh.
+You need to pay foreign companies in dollars for model APIs, hosting and tools. Getting access is not the problem: Bangladesh is on [Anthropic's list of supported regions](https://platform.claude.com/docs/en/api/supported-regions) and on [OpenAI's list of supported countries](https://developers.openai.com/api/docs/supported-countries). Paying is the part to plan. Google Cloud's [currency page](https://docs.cloud.google.com/billing/docs/resources/currency) doesn't list Bangladesh. It says only that if your country isn't listed, your billing account might be charged in US dollars, and points to its payment options tool. So expect to pay in dollars, and check that tool for Bangladesh before you count on a payment method.
 
-What the central bank's rules say (checked 20 December 2026). The source is the consolidated [FEPD-1 Circular No. 40](https://www.bb.org.bd/mediaroom/circulars/fepd/sep302026fepd-140e.pdf) of 30 September 2026, plus a clarification, [FEPD-1 Circular Letter No. 26](https://www.bb.org.bd/mediaroom/circulars/fepd/dec072026fepd-1l26e.pdf) of 7 December 2026:
+What the central bank's rules say (checked 21 December 2026, against the circular's own text). The source is the consolidated [FEPD-1 Circular No. 40](https://www.bb.org.bd/mediaroom/circulars/fepd/sep302026fepd-140e.pdf) of 30 September 2026, plus a clarification, [FEPD-1 Circular Letter No. 26](https://www.bb.org.bd/mediaroom/circulars/fepd/dec072026fepd-1l26e.pdf) of 7 December 2026:
 
 | If you are | What the circular allows | The limit |
 |------------|--------------------------|-----------|
-| Anyone with an international (dual currency) card | Online payment for legitimate goods and services from abroad | USD 300 per transaction. Separately, the yearly travel entitlement is up to USD 18,000, and a card issued against it is endorsed in your passport |
-| An individual freelancer or developer of mobile apps and games, with a recognised training certificate | A virtual card for licences, training fees, domains, hosting and cloud | USD 500 a calendar year |
-| A freelancer with an ERQ account | A card issued against your ERQ balance, and business expenses paid from it | Your ERQ balance. The December 2026 letter says the USD 300 cap doesn't restrict these payments |
-| An IT or software firm | Remittance for software, domains, hosting and similar. A card for a nominated person on the recommendation of BASIS | USD 40,000 a calendar year. The card is USD 8,000, refillable |
+| Anyone with an international (dual currency) card | Online purchases from abroad such as software, e-books and subscriptions (Part I, paragraph 2(20)) | USD 300 per transaction, and in a year no more than your unused annual travel quota plus up to USD 1,000. The travel quota itself is up to USD 18,000 a year (Part B, paragraph 1(2)) |
+| An individual freelancer or developer of mobile apps and games, with a recognised training certificate | A virtual card for licences, training fees, domains, hosting and cloud (Part C, paragraph 20(1)) | USD 500 a calendar year |
+| A freelancer or developer with an ERQ account | Paying genuine business expenses out of the ERQ balance through a digital wallet held with an online payment gateway service provider. If you don't have one, the bank may use its own (Part C, paragraphs 20(2) to 20(4)) | Your ERQ balance and the usual account conditions. The December 2026 letter (paragraph 05) says the USD 300 per transaction cap doesn't restrict payments from ERQ balances |
+| An exporting firm with an ERQ account | Cards against the ERQ balance for up to three top level executives, for the firm's business only (Part I, paragraph 2(1)) | The ERQ balance. This is for firms, not individual freelancers |
+| An IT or software firm | Remittance for software, domains, hosting and similar. A card for a nominated official on the recommendation of BASIS (Part E, paragraph 19(1)) | USD 40,000 a calendar year. The card is USD 8,000, refillable |
 
 What I'd do with that:
 
 - **For learning,** an ordinary dual currency card is enough. The whole lab series costs very little ([prerequisites](../PREREQUISITES.md#what-it-costs) has the sums), far under USD 300 a transaction. Ask your bank to enable online international payments on the card, and make one small purchase before you count on it. I can't tell you which cards a given provider will accept. Banks and providers both decline cards for their own reasons, so test early
 - **For a customer's pilot,** the running costs go on the customer's account and the customer's card, not yours. That's already the rule in the pricing section below, and here it also keeps their spending out of your personal limits
-- **Once you're earning in foreign currency,** an ERQ account is the clean route: you pay for tools out of what you earned. Ask your bank about it with your first payment
+- **Once you're earning in foreign currency,** an ERQ account is the clean route: you pay for tools out of what you earned, through the digital wallet route above. Ask your bank how it sets that up with your first payment. Don't expect an ERQ card in your own name as an individual: the circular gives those to firms' executives
 - **Don't** borrow a friend's foreign card or account, or buy "API credit" from a reseller on social media. You can't hand a customer an invoice for that, and it's the same trap as the rented accounts in the scam list below
 
 These limits have changed several times and will again. Check the newest circular before you quote a number to anyone.
@@ -207,15 +208,15 @@ These limits have changed several times and will again. Check the newest circula
 
 This is route 6 in small, and it's portfolio project 5 done for real. It follows the same phases as [module 17](17-completing-a-project.md).
 
-A worked example to make it concrete. "Padma Parcel" is a made up courier company with 8 support staff who answer "where is my parcel" messages all day. It's the Harbor Freight story at one tenth the size.
+A worked example to make it concrete. "Padma Parcel" is a made up courier company with 8 support staff who answer "where is my parcel" messages all day. It's the Tidewell Freight story at one tenth the size.
 
-1. **Pick the business (week 1).** Choose one where you know someone: a relative's shop, a friend's clinic, a local e commerce seller, a courier, a coaching centre. You need an owner who will give you an hour a week and staff you can watch. Offer: "I'll spend four weeks finding one task where AI can save your team time, build it, and measure it. You get the tool and the numbers. I get to write about it."
+1. **Pick the business (week 1).** Choose one where you know someone: a relative's shop, a friend's clinic, a local e commerce seller, a courier, a coaching centre. You need an owner who will give you an hour a week and staff you can watch. Offer: "Over about ten weeks, a few hours a week, I'll find one task where AI can save your team time, build it, and measure it. You get the tool and the numbers. I get to write about it."
 2. **Discovery (week 1).** Use the [discovery questions](../templates/discovery-questions.md). Before you look at any of their data, get the owner to sign a [data permission](../templates/data-permission.md): what you can see, what you can publish, whether you can name them. Sit with the staff for half a day and time the task with your phone. At Padma Parcel you find agents spend about four minutes per tracking question, copying an ID between three screens
 3. **Score and pick (week 2).** List three candidate use cases and score them with the [scorecard](../templates/use-case-scorecard.md). Pick the boring, frequent, low risk one
 4. **Baseline (weeks 2 and 3).** Fill in the [baseline capture](../templates/baseline-capture.md). Count and time the real work for two weeks, and get the owner to agree the number
 5. **Pilot plan (week 2).** One page from the [pilot plan template](../templates/pilot-plan.md): slice one, out of scope list, primary measure, one guardrail, the decision rule, who the first users are. Get the owner to sign it, together with the one page [pilot agreement](../templates/pilot-agreement.md). Yes, even your uncle
 6. **Build (weeks 3 to 5).** The smallest thing that works on their data, with a person approving every output. Thirty real examples as an eval set, the same bar as the [capstone](../projects/README.md#5-a-full-mock-engagement-capstone). Keep customer data safe: least access, nothing personal pasted into tools they haven't approved
-7. **Run it (weeks 5 to 8).** Two or three staff use it for real work. Visit weekly, fix the top complaint, send the [weekly update](../templates/weekly-status.md) every Friday
+7. **Run it (weeks 5 to 8).** Three or more staff use it for real work, the same bar as the capstone (at Padma Parcel, 3 of the 8). Visit weekly, fix the top complaint, send the [weekly update](../templates/weekly-status.md) every Friday
 8. **Readout (week 9).** Results against the baseline, honestly. Recommend scale, adjust or stop. A clean "this didn't work, here's why" is still a valid case study
 9. **Handover (week 9).** Fill in the [handoff](../templates/handoff.md). Someone on their side can run it and knows what it costs each month
 10. **Write it up (week 10).** One page case study with their permission, numbers checked by the owner, plus a short quote from them if they'll give one. Ask if they'll take a reference call
@@ -253,8 +254,10 @@ How to anchor your own number:
 **Three numbers to work out:**
 
 1. **Your floor.** Hours you expect, times 1.5 because you'll underestimate, times the hourly amount you need to live, plus running costs. Never go below it for paid work
-2. **Their value.** From the baseline: hours saved a month times what an hour of that staff costs the business. At Padma Parcel (made up numbers): 8 agents, 2 hours a day each on tracking questions, the tool halves it, so about 8 hours a day saved
+2. **Their value.** From the baseline: hours saved a month times what an hour of that staff costs the business. At Padma Parcel (made up numbers): 8 agents, 2 hours a day each on tracking questions, the tool halves it, so about 8 hours a day saved. Kamal says an agent costs the business about 150 BDT an hour, all in, and they work about 22 days a month. 8 × 22 × 150 = 26,400 BDT a month, about 316,800 BDT in the first year, if all 8 use it as well as the pilot users did. That's capacity, not cash, unless Kamal hires one fewer person as he grows
 3. **Your price.** Somewhere between the floor and a fraction of their first year value. If the price is above their value, the project shouldn't happen. Say so
+
+Finishing the Padma Parcel sums (all made up, not a suggested rate). Tania expects about 60 hours of her time, times 1.5 is 90 hours, and she needs 600 BDT an hour, so her floor is 54,000 BDT. The running costs are paid by Padma Parcel on its own accounts (about 2,500 BDT a month), so they're not in her floor. Their first year value is about 316,800 BDT. She quotes 60,000 BDT fixed: above her floor, and about a fifth of one year's value, so Kamal gets his money back in under three months if the pilot numbers hold at full use (60,000 ÷ 26,400 = 2.3 months). Half the saving would still pay back in under five. That's the fee in the [pilot agreement](../templates/pilot-agreement.md) example, split 30,000 on signing and 30,000 on delivery of the results summary
 
 **Structure that protects both sides:**
 

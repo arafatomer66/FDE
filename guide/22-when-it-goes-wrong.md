@@ -38,7 +38,7 @@ When something goes red, do these five steps the same day, before you fix anythi
 | Sponsor disengaged | What changed for them? | Ask the champion, then ask the sponsor for 15 minutes with one decision to make | The goal is no longer a priority for the business |
 | Data access stuck | Who is the one person who can approve it, and what do they need? | A precise request, a named owner, a date, a sample or synthetic fallback ([module 23](23-security-procurement-legal.md)) | The data can't legally or practically be shared |
 
-### Worked example: Harbor Freight Co., a red week
+### Worked example: Tidewell Freight Co., a red week
 
 This is a "what if", a fictional variation on the [case study](../case-study/README.md) with made up numbers. In the case study itself, one draft quoted the old 24 hour damage window in week 4, the agent caught it in review, nothing wrong reached a customer, and no guardrail broke (QA finished at 88). Now suppose week 4 had gone worse:
 
@@ -230,7 +230,7 @@ Share it with the sponsor and with your own company. Then send the product part 
 
 ## Practice
 
-1. Take the fictional red week above. Write your own version of the triage for a different failure: usage at Harbor Freight is 22% in week 3 and the support lead has stopped coming to the Monday call. Category, three options with dates, and who you tell.
+1. Take the fictional red week above. Write your own version of the triage for a different failure: usage at Tidewell Freight is 22% in week 3 and the support lead has stopped coming to the Monday call. Category, three options with dates, and who you tell.
 2. Write the bad news script and the email for that case. Read the script out loud and time it. It should be under 90 seconds.
 3. Write a one page change request for "add billing tickets in week 3", with the effect on date, measures and risk, and three options.
 4. Find a real SOW or a public sample of one. Go through the table above and mark each section present, missing or vague. Write the three questions you'd ask the account team.

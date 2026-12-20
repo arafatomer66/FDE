@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -159,13 +160,13 @@
 <li>Version prompts like code. Every change gets tested against the eval set (module 09)</li>
 </ul>
 <h3 id="before-and-after">Before and after<a class="anchor" aria-label="Link to this section" href="#before-and-after">#</a></h3>
-<p>Here's a prompt I'd expect from a first draft at Harbor Freight Co. (the example customer used across this course), for drafting replies to "where is my order" tickets.</p>
+<p>Here's a prompt I'd expect from a first draft at Tidewell Freight Co. (the example customer used across this course), for drafting replies to "where is my order" tickets.</p>
 <p>Before:</p>
 <div class="codehilite"><pre><span></span><code>You are a helpful support agent. Answer the customer's question about their order. Be nice and don't make things up.
 </code></pre></div>
 
 <p>After:</p>
-<div class="codehilite"><pre><span></span><code>You draft replies for Harbor Freight Co. support agents. A human agent reads and
+<div class="codehilite"><pre><span></span><code>You draft replies for Tidewell Freight Co. support agents. A human agent reads and
 edits every draft before it is sent, so write for them to approve quickly.
 
 &lt;task&gt;
@@ -227,7 +228,7 @@ Return: reply_draft, cited_policy_ids, needs_human, reason.
 <p>Good:</p>
 <div class="codehilite"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"get_order_status"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Look up one Harbor Freight order by its order number and return status, carrier, tracking number, promised delivery date and the last 5 tracking events. Use this whenever a ticket asks where an order is, or before saying anything about a delivery date. Read only. Returns an error if the order number does not exist; in that case ask the customer to confirm the number, do not guess another one."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Look up one Tidewell Freight order by its order number and return status, carrier, tracking number, promised delivery date and the last 5 tracking events. Use this whenever a ticket asks where an order is, or before saying anything about a delivery date. Read only. Returns an error if the order number does not exist; in that case ask the customer to confirm the number, do not guess another one."</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"input_schema"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -253,47 +254,53 @@ loop:
 </code></pre></div>
 
 <p>Add: a max step limit, a cost budget, logging of every step, and approval gates for risky tools. Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/03_agent_loop.py"><code>03_agent_loop.py</code></a> has all four, including a refund tool that waits for a human yes.</p>
-<p>Build it by hand once so you understand it, then let the SDK run the loop for the simple cases. In the Python SDK that's the <code>@beta_tool</code> decorator plus <code>client.beta.messages.tool_runner(...)</code>. Both are still marked beta, so check the SDK docs for your version. I checked this against version 2.23 of the <code>anthropic</code> package.</p>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">anthropic</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">anthropic</span><span class="w"> </span><span class="kn">import</span> <span class="n">beta_tool</span>
-
-<span class="n">client</span> <span class="o">=</span> <span class="n">anthropic</span><span class="o">.</span><span class="n">Anthropic</span><span class="p">()</span>
+<p>Build it by hand once so you understand it, then let the SDK run the loop for the simple cases. In the Python SDK that's the <code>@beta_tool</code> decorator plus <code>client.beta.messages.tool_runner(...)</code>. Both are still marked beta, so check the SDK docs for your version. The code below is <code>run_with_tool_runner()</code> from lab 03, cut down a little. I ran it against version 2.23 of the <code>anthropic</code> package with a fake network in place of the API (<a href="https://github.com/arafatomer66/FDE/blob/main/labs/tests/test_tool_runner.py"><code>tests/test_tool_runner.py</code></a>): the decorator builds the tool, the runner runs it and sends the result back, and a refusal or the step limit ends in a handoff. I have not run it against the live API.</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">anthropic</span><span class="w"> </span><span class="kn">import</span> <span class="n">beta_tool</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">anthropic.lib.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToolError</span>
 
 
-<span class="nd">@beta_tool</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">get_order_status</span><span class="p">(</span><span class="n">order_number</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Look up one Harbor Freight order and return status, carrier and promised date.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">runner_tools</span><span class="p">(</span><span class="n">customer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">):</span>
+    <span class="nd">@beta_tool</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_order</span><span class="p">(</span><span class="n">order_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Look up one of this customer's own orders by its number. Returns customer, amount, how many times it was charged, and status.</span>
 
-<span class="sd">    Args:</span>
-<span class="sd">        order_number: 5 digit order number, for example 88213. Not the invoice number.</span>
-<span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">lookup_order</span><span class="p">(</span><span class="n">order_number</span><span class="p">))</span>   <span class="c1"># lookup_order is your own code</span>
+<span class="sd">        Args:</span>
+<span class="sd">            order_id: Order number, digits only, for example 88213.</span>
+<span class="sd">        """</span>
+        <span class="n">output</span><span class="p">,</span> <span class="n">is_error</span> <span class="o">=</span> <span class="n">run_tool</span><span class="p">(</span><span class="s2">"get_order"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"order_id"</span><span class="p">:</span> <span class="n">order_id</span><span class="p">},</span> <span class="n">customer</span><span class="o">=</span><span class="n">customer</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">is_error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ToolError</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>   <span class="c1"># the runner sends this back with is_error set</span>
+        <span class="k">return</span> <span class="n">output</span>
+
+    <span class="k">return</span> <span class="p">[</span><span class="n">get_order</span><span class="p">]</span>
 
 
-<span class="n">runner</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">beta</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">tool_runner</span><span class="p">(</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">"claude-opus-5-5"</span><span class="p">,</span>
-    <span class="n">max_tokens</span><span class="o">=</span><span class="mi">16000</span><span class="p">,</span>
-    <span class="n">output_config</span><span class="o">=</span><span class="p">{</span><span class="s2">"effort"</span><span class="p">:</span> <span class="s2">"medium"</span><span class="p">},</span>
-    <span class="n">tools</span><span class="o">=</span><span class="p">[</span><span class="n">get_order_status</span><span class="p">],</span>
-    <span class="n">max_iterations</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>                      <span class="c1"># the step limit</span>
-    <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="s2">"Where is order 88213?"</span><span class="p">}],</span>
-<span class="p">)</span>
-
-<span class="n">output_tokens</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="k">for</span> <span class="n">message</span> <span class="ow">in</span> <span class="n">runner</span><span class="p">:</span>                     <span class="c1"># one message per model turn</span>
-    <span class="n">output_tokens</span> <span class="o">+=</span> <span class="n">message</span><span class="o">.</span><span class="n">usage</span><span class="o">.</span><span class="n">output_tokens</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">stop_reason</span><span class="p">,</span> <span class="p">[</span><span class="n">block</span><span class="o">.</span><span class="n">type</span> <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">message</span><span class="o">.</span><span class="n">content</span><span class="p">])</span>
-
-<span class="k">if</span> <span class="n">message</span><span class="o">.</span><span class="n">stop_reason</span> <span class="o">!=</span> <span class="s2">"end_turn"</span><span class="p">:</span>      <span class="c1"># cut off, refused, or out of steps</span>
-    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"hand off to a human, stop_reason=</span><span class="si">{</span><span class="n">message</span><span class="o">.</span><span class="n">stop_reason</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">text</span> <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">message</span><span class="o">.</span><span class="n">content</span> <span class="k">if</span> <span class="n">block</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"text"</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_with_tool_runner</span><span class="p">(</span><span class="n">task</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">customer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">runner</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">beta</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">tool_runner</span><span class="p">(</span>
+        <span class="n">model</span><span class="o">=</span><span class="n">MODEL</span><span class="p">,</span>
+        <span class="n">max_tokens</span><span class="o">=</span><span class="n">MAX_TOKENS</span><span class="p">,</span>
+        <span class="n">system</span><span class="o">=</span><span class="n">SYSTEM</span><span class="p">,</span>
+        <span class="n">tools</span><span class="o">=</span><span class="n">runner_tools</span><span class="p">(</span><span class="n">customer</span><span class="p">),</span>
+        <span class="n">max_iterations</span><span class="o">=</span><span class="n">MAX_STEPS</span><span class="p">,</span>           <span class="c1"># the step limit</span>
+        <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">task</span><span class="p">}],</span>
+    <span class="p">)</span>
+    <span class="n">spent</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">message</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">message</span> <span class="ow">in</span> <span class="n">runner</span><span class="p">:</span>                  <span class="c1"># one message per model turn</span>
+        <span class="n">steps</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">spent</span> <span class="o">+=</span> <span class="n">cost_usd</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">usage</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">spent</span> <span class="o">&gt;</span> <span class="n">MAX_COST_USD</span><span class="p">:</span>            <span class="c1"># the runner has no budget, so I keep one</span>
+            <span class="n">runner</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">HANDOFF</span><span class="si">}</span><span class="s2">cost budget reached at step </span><span class="si">{</span><span class="n">steps</span><span class="si">}</span><span class="s2">."</span>
+    <span class="k">if</span> <span class="n">message</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">message</span><span class="o">.</span><span class="n">stop_reason</span> <span class="o">!=</span> <span class="s2">"end_turn"</span><span class="p">:</span>   <span class="c1"># cut off, refused, or out of steps</span>
+        <span class="n">reason</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">message</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">message</span><span class="o">.</span><span class="n">stop_reason</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">HANDOFF</span><span class="si">}</span><span class="s2">the tool runner stopped with '</span><span class="si">{</span><span class="n">reason</span><span class="si">}</span><span class="s2">' after </span><span class="si">{</span><span class="n">steps</span><span class="si">}</span><span class="s2"> steps."</span>
+    <span class="k">return</span> <span class="n">text_of</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
 </code></pre></div>
 
-<p>What the decorator does: it builds the tool definition from the function. The first part of the docstring becomes the description, the <code>Args:</code> lines become the parameter descriptions, and the type hints become the JSON schema. So everything in section 4 about writing good descriptions now applies to your docstrings. The tool returns a string, which is why the dict goes through <code>json.dumps</code>.</p>
+<p><code>run_tool</code>, <code>MODEL</code>, <code>SYSTEM</code>, the limits and <code>HANDOFF</code> are the ones the hand written loop in lab 03 already uses, so the tool keeps the same customer scoping: an order that belongs to someone else comes back as an error, with the same words as an order that doesn't exist.</p>
+<p>What the decorator does: it builds the tool definition from the function. The first part of the docstring becomes the description, the <code>Args:</code> lines become the parameter descriptions, and the type hints become the JSON schema. So everything in section 4 about writing good descriptions now applies to your docstrings. The tool returns a string (lab 03's <code>run_tool</code> already returns JSON text). To tell the model a call failed, raise <code>ToolError</code>: the runner sends its text back as a tool result with <code>is_error</code> set.</p>
 <p>What the runner does: it calls the model, runs any tool the model asks for, sends the results back, and repeats until the model stops asking. Iterating over it gives you each assistant message, so you can still log steps and add up usage. If you only want the last message, <code>runner.until_done()</code> returns it.</p>
-<p>What it doesn't do for you: decide what a bad stop reason means, cap the spend, or pause for a human before a risky tool runs. The stop reason check above is yours to write. Keep the hand written loop when you need an approval step or custom logic between a tool request and its execution, like the refund tool in lab 03.</p>
+<p>What it doesn't do for you: decide what a bad stop reason means, cap the spend, or pause for a human before a risky tool runs. The stop reason check and the budget above are yours to write. When <code>max_iterations</code> runs out, the last message still says <code>tool_use</code>, which is why only <code>end_turn</code> counts as an answer. Keep the hand written loop when you need an approval step or custom logic between a tool request and its execution. That's why lab 03 only gives the runner the read only <code>get_order</code>, and the refund tool stays in the hand written loop.</p>
 <h2 id="6-thinking-and-effort">6. Thinking and effort<a class="anchor" aria-label="Link to this section" href="#6-thinking-and-effort">#</a></h2>
 <p>Older guides (and older versions of this one) say "turn extended thinking on for hard tasks and off for easy ones, and set a token budget". On current Claude models that's out of date:</p>
 <ul>
@@ -391,7 +398,7 @@ loop:
 <span class="nb">print</span><span class="p">(</span><span class="n">final</span><span class="o">.</span><span class="n">stop_reason</span><span class="p">,</span> <span class="n">final</span><span class="o">.</span><span class="n">usage</span><span class="o">.</span><span class="n">output_tokens</span><span class="p">)</span>
 </code></pre></div>
 
-<p>If you stream into a UI and then validate the output (schema, policy check), decide what the user sees when validation fails after they've already read half the text. For Harbor Freight drafts I stream into the agent's draft box, never straight to the customer.</p>
+<p>If you stream into a UI and then validate the output (schema, policy check), decide what the user sees when validation fails after they've already read half the text. For Tidewell Freight drafts I stream into the agent's draft box, never straight to the customer.</p>
 <h2 id="9-batch">9. Batch<a class="anchor" aria-label="Link to this section" href="#9-batch">#</a></h2>
 <p>For work nobody is waiting on (tagging last quarter's tickets, nightly quality scoring, backfills), use the Message Batches API. It runs asynchronously at half the normal token price.</p>
 <div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">anthropic.types.message_create_params</span><span class="w"> </span><span class="kn">import</span> <span class="n">MessageCreateParamsNonStreaming</span>
@@ -570,7 +577,7 @@ loop:
 <ol>
 <li>A CLI that answers questions about a small folder of PDFs with citations, using the document block from section 13. If you have no PDFs to hand, print the six policy pages in <code>labs/data/docs/</code> to PDF. Send the files whole, no index. Deliverable: the tool plus 10 questions with the cited passage and page for each, and the input tokens of one call</li>
 <li>An agent with three tools (search, read file, write file) that does a small research task end to end. Deliverable: the transcript with step count and total cost printed at the end</li>
-<li>A ticket classifier that returns strict JSON, validated, with 95%+ accuracy on 100 labelled examples. The labs ship 66 labelled tickets in <code>labs/data/tickets.jsonl</code>. You write and label the other 34 yourself: follow the rubric in the prompt of lab 02, keep roughly the same mix of categories, make about half of them hard on purpose (two labels could fit, or the urgent bit is buried), add a one line note saying why each hard one is hard, and label them before you run the model so its answer can't sway you. Deliverable: the eval output and your 34 cases</li>
+<li>A ticket classifier that returns strict JSON, validated, that clears lab 05's gates on 100 labelled examples. On category that means at least 96 of 100 right: 95 of 100 looks like 95%, but the low end of its 95% interval is about 88.8%, under lab 05's 90% bar. 96 of 100 puts the low end just over 90% (module 09 explains why the gate uses the low end). <code>needs_human</code> has the same bar, and no ticket that needs a human may be missed. The labs ship 66 labelled tickets in <code>labs/data/tickets.jsonl</code>. You write and label the other 34 yourself: follow the rubric in the prompt of lab 02, keep roughly the same mix of categories, make about half of them hard on purpose (two labels could fit, or the urgent bit is buried), add a one line note saying why each hard one is hard, and label them before you run the model so its answer can't sway you. Deliverable: the eval output and your 34 cases</li>
 <li>The same classifier with a cached prefix, then as a batch job. Deliverable: a three row table (plain, cached, batch) of cost per 1,000 tickets from real <code>usage</code> numbers</li>
 <li>Rewrite one tool description from practice task 2 the way section 4 shows. Deliverable: before and after, plus whether the agent's tool choice changed on 10 test tasks</li>
 <li>Run the classifier from practice task 3 at <code>low</code>, <code>medium</code> and <code>high</code> effort (lab 05 takes <code>--effort</code>). Deliverable: accuracy, p50 latency and cost per ticket for each</li>
@@ -580,7 +587,7 @@ loop:
 <ol>
 <li>Your cached prompt shows <code>cache_read_input_tokens: 0</code> on every call, and the bill went up. Name three things you'd check.</li>
 <li>A teammate wraps every API call in a <code>for attempt in range(5)</code> loop with <code>time.sleep</code>. What do you tell them?</li>
-<li>Harbor Freight wants to re-tag 400,000 old tickets by category for a report due next week, and also wants live reply drafts for agents. Which API mode for each, and why?</li>
+<li>Tidewell Freight wants to re-tag 400,000 old tickets by category for a report due next week, and also wants live reply drafts for agents. Which API mode for each, and why?</li>
 <li>An agent keeps calling <code>search_orders</code> when it should call <code>get_order_status</code>. Where do you look first?</li>
 <li>A sponsor asks "can we turn thinking off to save money?" on Opus 5.5. What's your answer?</li>
 </ol>
@@ -655,7 +662,7 @@ loop:
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>

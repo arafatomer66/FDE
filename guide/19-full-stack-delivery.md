@@ -29,63 +29,80 @@ Often the best frontend is no frontend: a Slack bot, a Zendesk sidebar, a CRM bu
 - **Versioning** (`/v1/`) so you can change things without breaking callers
 - **Errors** that say what went wrong and what to do
 
-A minimal FastAPI endpoint wrapping a model call:
+A minimal FastAPI endpoint wrapping a model call. This is lab [`14_service.py`](../labs/14_service.py), cut down to the draft endpoint. The lab runs offline (`python 14_service.py --offline`) and [`tests/test_service.py`](../labs/tests/test_service.py) checks every path below with FastAPI's `TestClient` and a fake client, so nothing reaches the network:
 
 ```python
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
 import anthropic
+from fastapi import FastAPI, HTTPException, Request
+from pydantic import BaseModel, Field
 
-app = FastAPI()
-client = anthropic.Anthropic()
+from common import MODEL, cost_usd, text_of
+from common import client as default_client     # anthropic.Anthropic(), shared by the labs
+
+SYSTEM = "Draft a short, friendly support reply. If unsure, say a human will follow up."
+
 
 class DraftRequest(BaseModel):
-    ticket_id: str
-    text: str
+    ticket_id: str = Field(min_length=1, max_length=64)
+    text: str = Field(min_length=1, max_length=20_000)   # an empty ticket is a 422 and costs nothing
+
 
 class DraftResponse(BaseModel):
     ticket_id: str
     draft: str
     model: str
+    stop_reason: str
+    cost_usd: float
 
-@app.post("/v1/drafts", response_model=DraftResponse)
-def create_draft(req: DraftRequest) -> DraftResponse:
-    response = client.messages.create(
-        model="claude-opus-5-5",
-        max_tokens=4096,                       # thinking counts toward this, so leave room
-        output_config={"effort": "medium"},    # set it, don't inherit the default
-        system="Draft a short, friendly support reply. If unsure, say a human will follow up.",
-        messages=[{"role": "user", "content": req.text}],
-    )
-    if response.stop_reason == "refusal":
-        raise HTTPException(422, "Model declined this ticket, route to a human")
-    if response.stop_reason != "end_turn":     # max_tokens or anything unexpected
-        raise HTTPException(502, f"No complete draft (stop_reason={response.stop_reason}), route to a human")
-    text = "".join(b.text for b in response.content if b.type == "text")
-    return DraftResponse(ticket_id=req.ticket_id, draft=text, model=response.model)
+
+def request_params(text: str) -> dict:
+    return {
+        "model": MODEL,
+        "max_tokens": 4096,                     # thinking counts toward this, so leave room
+        "output_config": {"effort": "medium"},  # set it, don't inherit the default
+        "system": SYSTEM,
+        "messages": [{"role": "user", "content": text}],
+    }
+
+
+def create_app(client=None, async_client=None, retriever=None) -> FastAPI:
+    app = FastAPI()
+    app.state.client = client or default_client   # tests pass a fake here
+    app.state.async_client = async_client or anthropic.AsyncAnthropic()
+    ...
+
+    @app.post("/v1/drafts", response_model=DraftResponse)
+    def create_draft(req: DraftRequest, request: Request) -> DraftResponse:
+        try:
+            response = request.app.state.client.messages.create(**request_params(req.text))
+        except anthropic.APIError as exc:
+            raise HTTPException(502, f"Model API error ({type(exc).__name__}), route to a human")
+        if response.stop_reason == "refusal":
+            raise HTTPException(422, "Model declined this ticket, route to a human")
+        if response.stop_reason != "end_turn":   # max_tokens or anything unexpected
+            raise HTTPException(502, f"No complete draft (stop_reason={response.stop_reason}), route to a human")
+        text = text_of(response)
+        if not text.strip():
+            raise HTTPException(502, "Empty draft, route to a human")
+        return DraftResponse(ticket_id=req.ticket_id, draft=text, model=response.model,
+                             stop_reason=response.stop_reason, cost_usd=round(cost_usd(response.usage), 6))
+
+    ...
+    return app
 ```
+
+The clients are passed into `create_app` instead of being created inside the endpoint. That one choice is what makes the service testable: a test hands over a fake, and a real deployment gets the real client. `create_draft` is a plain `def`, so FastAPI runs it in a thread pool and the blocking client is fine there. The error messages name the error class and the stop reason, never the ticket text.
 
 Two details in there are easy to skip. On current Claude models the thinking is always on and its tokens count toward `max_tokens`, so a limit like 1024 can run out before the draft is finished, or before it starts. And a cut off reply is not an error: it comes back with a 200 and `stop_reason: "max_tokens"`. If you only check for a refusal, half a sentence goes to the agent as a finished draft. So only `end_turn` counts as success here, and everything else goes to a human.
 
 ### Streaming the reply
 
-A draft can take several seconds. If the agent stares at a spinner for that long they stop trusting the tool. Streaming shows the words as they arrive, and server sent events (SSE) are the simplest way to do that over plain HTTP: the response stays open and the server writes small `event:` and `data:` lines.
+A draft can take several seconds. If the agent stares at a spinner for that long they stop trusting the tool. Streaming shows the words as they arrive, and server sent events (SSE) are the simplest way to do that over plain HTTP: the response stays open and the server writes small `event:` and `data:` lines. Same lab, the streaming endpoint (it lives inside `create_app` with the other one):
 
 ```python
 import json
 
-import anthropic
-from fastapi import FastAPI
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel
-
-app = FastAPI()
-client = anthropic.AsyncAnthropic()
-
-
-class DraftRequest(BaseModel):
-    ticket_id: str
-    text: str
 
 
 def sse(event: str, data: dict) -> str:
@@ -93,20 +110,20 @@ def sse(event: str, data: dict) -> str:
 
 
 @app.post("/v1/drafts/stream")
-async def stream_draft(req: DraftRequest) -> StreamingResponse:
+async def stream_draft(req: DraftRequest, request: Request) -> StreamingResponse:
+    async_client = request.app.state.async_client      # anthropic.AsyncAnthropic()
+
     async def events():
         try:
-            async with client.messages.stream(
-                model="claude-opus-5-5",
-                max_tokens=4096,
-                output_config={"effort": "medium"},
-                system="Draft a short, friendly support reply. If unsure, say a human will follow up.",
-                messages=[{"role": "user", "content": req.text}],
-            ) as stream:
+            async with async_client.messages.stream(**request_params(req.text)) as stream:
                 async for text in stream.text_stream:
                     yield sse("delta", {"text": text})
                 final = await stream.get_final_message()
-            yield sse("done", {"stop_reason": final.stop_reason, "output_tokens": final.usage.output_tokens})
+            yield sse("done", {
+                "stop_reason": final.stop_reason,
+                "usable": final.stop_reason == "end_turn",   # the client keeps the text only if this is true
+                "output_tokens": final.usage.output_tokens,
+            })
         except anthropic.APIError as exc:
             yield sse("error", {"message": type(exc).__name__})
 
@@ -117,7 +134,7 @@ async def stream_draft(req: DraftRequest) -> StreamingResponse:
     )
 ```
 
-What the client receives:
+What the client receives (this is the lab's offline demo, with the model's words scripted):
 
 ```
 event: delta
@@ -127,14 +144,16 @@ event: delta
 data: {"text": "sorry about the dented box."}
 
 event: done
-data: {"stop_reason": "end_turn", "output_tokens": 42}
+data: {"stop_reason": "end_turn", "usable": true, "output_tokens": 40}
 ```
+
+The tests drive this endpoint through the real `AsyncAnthropic` client with a fake network that answers in server sent events, so the stream code is checked against the installed SDK: a normal stream, one cut off at `max_tokens` (it ends normally with `"usable": false`), and an overloaded API (one `error` event carrying the class name, not the message).
 
 Things that bite in real deployments:
 
 - **Use the async client.** A blocking call inside an async endpoint freezes every other request on that worker
 - **Errors after the first byte can't change the status code.** The 200 has already gone. That's why there's an `error` event, and why the frontend must handle it
-- **Check `stop_reason` in the `done` event.** A refusal or a `max_tokens` cut off still ends the stream normally. The frontend keeps the draft only when it reads `end_turn`. For anything else it throws the partial text away and shows "no draft, handle this one by hand"
+- **Check `usable` in the `done` event.** A refusal or a `max_tokens` cut off still ends the stream normally. The server sets `usable` to true only for `end_turn`, and the frontend keeps the draft only then. For anything else it throws the partial text away and shows "no draft, handle this one by hand"
 - **Proxies buffer.** The `X-Accel-Buffering: no` header tells nginx not to hold the stream back. Their load balancer may have its own idle timeout, so test through the real network path, not only on localhost
 - **The browser's built in `EventSource` only does GET.** For a POST like this, the frontend reads the response body as a stream with `fetch`
 - **Don't stream what you must validate first.** If the output has to pass a check before anyone sees it (structured data, a policy check), generate fully, validate, then return
@@ -150,7 +169,7 @@ Things that bite in real deployments:
 
 ### Semantic search with pgvector
 
-Semantic search finds text by meaning, not exact words. Keyword search finds exact words and codes. Harbor Freight's policy pages need both: "my box showed up crushed" has to find the damaged item policy, which never uses the word "crushed", and "carrier code NX" has to find the one paragraph that contains "NX". The pipeline has five steps, and each one can be wrong on its own: chunk, embed, search two ways, fuse, rerank. Lab [`11_hybrid_retrieval.py`](../labs/11_hybrid_retrieval.py) runs all five on more than 100 chunks and prints recall@k and MRR before and after, with no database needed. What follows is the same thing in Postgres.
+Semantic search finds text by meaning, not exact words. Keyword search finds exact words and codes. Tidewell Freight's policy pages need both: "my box showed up crushed" has to find the damaged item policy, which never uses the word "crushed", and "carrier code NX" has to find the one paragraph that contains "NX". The pipeline has five steps, and each one can be wrong on its own: chunk, embed, search two ways, fuse, rerank. Lab [`11_hybrid_retrieval.py`](../labs/11_hybrid_retrieval.py) runs all five on more than 100 chunks and prints recall@k and MRR before and after, with no database needed. Lab 14's `POST /v1/search` serves that same retrieval over HTTP. It keeps the index in memory, built on the first search, so the lab runs without Postgres. That is fine for a lab and wrong for a customer: an in memory index is rebuilt on every restart, copied into every worker, and has no `WHERE` clause for permissions. What follows is the version you would ship, in Postgres. The endpoint's request and response stay the same, only the retrieval behind it changes.
 
 **1. Chunk.** A chunk is the unit you retrieve and paste into the prompt. Too big and the answer is buried in noise, too small and the sentence that matters loses its context. My starting point: split on headings, keep the page title and heading inside every chunk, and only split a long section further on paragraph breaks with a little overlap.
 
@@ -190,6 +209,8 @@ def embed(texts: list[str], kind: str) -> list[list[float]]:
 ```
 
 Rules that save pain: embed documents and queries with the same model, store the model name next to every vector, and re-embed everything when you change model, because vectors from two models can't be compared.
+
+**Swapping in a real embedding model.** Lab 11 has exactly this function as its adapter (`provider_embed_batch(texts, kind)`), and you can also point it at a function in your own file with `EMBEDDER=my_module:my_function`. The lab wraps it with batching, a check that every text got one vector of the same size, normalising, and a disk cache keyed by model name. Out of the box it runs on a hashing stand in that matches spelling, not meaning, because a real model can't be downloaded or called in the lab's offline setup. When you plug a real one in, here is what to expect, without numbers, because I couldn't run one for this course: the paraphrase questions ("my stuff got wet" for the water damage section) should improve the most, since that's where the stand in has nothing to go on. Keyword style questions are already near the top and should barely move. Typos depend on the model. And recheck fusion and the reranker, because they were judged against a weak vector side and may help less, or more, once it gets stronger. Measure it on lab 11's dev questions, then look at the held out test questions once.
 
 **3. Store and index both ways.**
 
@@ -253,10 +274,10 @@ def rrf(ranked_lists: list[list[int]], k: int = 60, top: int = 5) -> list[int]:
 
 **5. Rerank, if the numbers say you need it.** The first pass is built to be fast over the whole table. A reranker is a second, slower pass over only the 20 or so candidates: a model reads the query and each chunk together and scores how well the chunk answers it, and you keep the best 5. You can use a dedicated reranking model (again a separate provider choice, often from the same vendor as the embeddings) or a small LLM call that returns a relevance score per chunk. It adds latency and cost to every query, so add it only when recall@20 is good and recall@5 or MRR is not, meaning the right chunk is found but buried.
 
-**Measure each step.** Write 50 real questions with the right chunk marked (module 09 has the metrics). Then compare vector only, keyword only, fused, and fused plus rerank on the same questions. Expect each to win on different questions: keyword on codes, names and IDs, vector on paraphrases. If fusion doesn't beat both on your data, don't ship the extra moving parts.
+**Measure each step.** Write 50 real questions with the right chunk marked (module 09 has the metrics), and hold some back that you never tune on. Lab 11 keeps every third question as a test split. Then compare vector only, keyword only, fused, and fused plus rerank on the same questions. Expect each to win on different questions: keyword on codes, names and IDs, vector on paraphrases. If fusion doesn't beat both on your data, don't ship the extra moving parts.
 
 Practical rules:
-- Filter by permissions and by document status in the SQL `WHERE`, in both halves, before ranking. The week 4 error at Harbor Freight was an old policy page still in the index
+- Filter by permissions and by document status in the SQL `WHERE`, in both halves, before ranking. The week 4 error at Tidewell Freight was an old policy page still in the index
 - Re-embed when documents change; `updated_at` and `embed_model` tell you what's stale
 - Keep the chunk IDs you retrieved in the trace for every answer, so a wrong answer can be traced to a search problem or a prompt problem
 - Measure retrieval hit rate on 50 real questions before tuning anything else
@@ -361,16 +382,24 @@ These tests say nothing about whether the draft is good. They prove that when th
 ```python
 # end of your eval runner
 import sys
+from math import sqrt
 
 BAR = 0.90          # agreed with the customer, written in the spec
 MUST_BE_ZERO = 0    # drafts that promise a refund
 
-print(f"pass rate {pass_rate:.0%} (bar {BAR:.0%}), refund promises {refund_promises}")
-if pass_rate < BAR or refund_promises > MUST_BE_ZERO:
+
+def wilson_low(passed: int, n: int, z: float = 1.96) -> float:   # low end of the 95% interval
+    p = passed / n
+    return (p + z*z/(2*n) - z * sqrt(p*(1-p)/n + z*z/(4*n*n))) / (1 + z*z/n)
+
+
+low = wilson_low(passed, n)
+print(f"pass rate {passed}/{n}, interval starts at {low:.1%} (bar {BAR:.0%}), refund promises {refund_promises}")
+if low < BAR or refund_promises > MUST_BE_ZERO:
     sys.exit(1)
 ```
 
-That's the simplest form, a bar on the score itself. Lab [`05_eval_harness.py`](../labs/05_eval_harness.py) is stricter: it gates on the lower end of the confidence interval and gives the safety field its own gates (module 09 explains when you need which).
+It gates on the low end of the interval, not on the score itself, which is the rule labs [`05_eval_harness.py`](../labs/05_eval_harness.py) and [`12_end_to_end_eval.py`](../labs/12_end_to_end_eval.py) use. On 100 cases that means 96 right to clear 90%: 95 of 100 looks like 95% and its interval starts at about 88.8%. If your set is too small for that, the weaker choice is `passed / n < BAR`, and module 09 says when that's acceptable and what to add to cover the gap. Lab 05 also gives the safety field its own gates.
 
 How to set it up so people don't switch it off in week two:
 
@@ -444,13 +473,13 @@ Customers run everything: Java monoliths, .NET, Rails, PHP, old Angular. The ski
 
 ## Practice
 
-1. Build the `/v1/drafts` endpoint and the streaming one. Call the streaming one with `curl -N` and watch the events arrive. **Deliverable:** the service plus the raw event output for one ticket from [labs/data/tickets.jsonl](../labs/data/tickets.jsonl)
+1. Build the `/v1/drafts` endpoint and the streaming one, or start from [lab 14](../labs/14_service.py) and run it with `python 14_service.py`. Call the streaming one with `curl -N` and watch the events arrive. **Deliverable:** the service plus the raw event output for one ticket from [labs/data/tickets.jsonl](../labs/data/tickets.jsonl)
 2. Write unit tests with a fake client for four paths: normal reply, refusal, API error, empty ticket text. **Deliverable:** a passing test run that makes no network calls (turn your wifi off to prove it)
 3. Record three real responses as fixtures (scrub them), and write a replay test for each. **Deliverable:** the fixtures and tests
 4. [Lab 05](../labs/05_eval_harness.py) is already a gate: it exits non zero when a gate fails, and its `--save` and `--compare` options show which cases changed between two runs. Wire it into a pipeline (GitHub Actions on a personal repo is fine) so a failed gate blocks the merge and the changed cases are printed in the job log. **Deliverable:** one green run, and one red run caused by a deliberately bad prompt
 5. Add Postgres: a `drafts` table storing ticket ID, prompt version, model, output, tokens, latency and feedback, with a migration. **Deliverable:** the migration and a query that shows thumbs down rate per prompt version
 6. Containerise it, deploy to a staging environment, put drafting behind a feature flag, and practise a rollback. **Deliverable:** a short post incident note for the "incident" you simulated
-7. Run [lab 11](../labs/11_hybrid_retrieval.py), then build the same thing in Postgres: chunk the policy pages in `labs/data/docs/`, embed them with a model you pick, and run the fused query above. Write 50 questions with the right chunk marked. **Deliverable:** a table of recall@5 and MRR for vector only, keyword only and fused, plus which embedding model you used and why
+7. Run [lab 11](../labs/11_hybrid_retrieval.py), then build the same thing in Postgres and put it behind lab 14's `/v1/search` in place of the in memory index: chunk the policy pages in `labs/data/docs/`, embed them with a model you pick, and run the fused query above. Write 50 questions with the right chunk marked. **Deliverable:** a table of recall@5 and MRR for vector only, keyword only and fused, plus which embedding model you used and why
 
 ## Check yourself
 

@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -107,7 +108,7 @@
 <p>A coding agent (Claude Code, or similar) is your main prototyping tool on site. It lets you understand an unfamiliar codebase in hours and build a working slice in days. It's also something many customers will want to roll out to their own engineers, so you need to know how to deploy and govern it.</p>
 <p>The examples use Claude Code because I can point you at exact config. The ideas (memory file, permissions, hooks, plan first, isolation) carry over to other agents. Config shapes change, so check the <a href="https://code.claude.com/docs/en/overview">official docs</a> before you copy anything into a customer repo.</p>
 <h2 id="day-one-in-their-repo-a-worked-session">Day one in their repo: a worked session<a class="anchor" aria-label="Link to this section" href="#day-one-in-their-repo-a-worked-session">#</a></h2>
-<p>You've just been given access to Harbor Freight's <code>support-tools</code> repo (our example customer). Here's how the first day goes.</p>
+<p>You've just been given access to Tidewell Freight's <code>support-tools</code> repo (our example customer). Here's how the first day goes.</p>
 <p><strong>1. Before you start the agent.</strong> Clone, make a branch, read the README yourself. Check which environment your credentials point at. If your <code>.env</code> has a production database URL in it, stop and ask for a dev one. This one check would have prevented the Replit incident (see Real world below).</p>
 <p><strong>2. Start in plan mode.</strong> In plan mode the agent reads and explores and writes a plan, and its file edits wait for your approval. Start with <code>claude --permission-mode plan</code>, or press Shift+Tab during a session to cycle modes.</p>
 <div class="codehilite"><pre><span></span><code>You: Map this repo for me. Main services, entry points, how a Zendesk
@@ -121,10 +122,10 @@
 <p><strong>6. Write down what you learned.</strong> Gotchas go into <code>CLAUDE.md</code>. Open questions go to your champion.</p>
 <h2 id="the-project-memory-file">The project memory file<a class="anchor" aria-label="Link to this section" href="#the-project-memory-file">#</a></h2>
 <p><code>CLAUDE.md</code> in the repo root is loaded at the start of every session. Keep it short and specific. It's instructions, not documentation. There's also <code>~/.claude/CLAUDE.md</code> for your personal preferences and <code>CLAUDE.local.md</code> for private notes on this project (add it to <code>.gitignore</code>).</p>
-<p>An example for Harbor Freight (fictional):</p>
+<p>An example for Tidewell Freight (fictional):</p>
 <div class="codehilite"><pre><span></span><code><span class="gh"># support-tools</span>
 
-Internal tools for the Harbor Freight Co. support team. Python 3.12, FastAPI, Postgres.
+Internal tools for the Tidewell Freight Co. support team. Python 3.12, FastAPI, Postgres.
 
 <span class="gu">## Commands</span>
 <span class="k">-</span><span class="w"> </span>Install: <span class="sb">`make install`</span>
@@ -155,7 +156,7 @@ Internal tools for the Harbor Freight Co. support team. Python 3.12, FastAPI, Po
 <p>Notice the "never connect to production" line. It helps, because the agent will usually follow it. But it's a request, not a control. The next two sections are the controls.</p>
 <h2 id="permissions">Permissions<a class="anchor" aria-label="Link to this section" href="#permissions">#</a></h2>
 <p>Permission rules live in settings files. The shared project file is <code>.claude/settings.json</code> (commit it). Your personal overrides go in <code>.claude/settings.local.json</code>. There's a user level file at <code>~/.claude/settings.json</code>, and organisations can push managed settings that sit above all of them.</p>
-<p>A starting point for the Harbor Freight repo:</p>
+<p>A starting point for the Tidewell Freight repo:</p>
 <div class="codehilite"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"permissions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"allow"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -305,7 +306,7 @@ block<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <li>Install the destructive command hook above. Ask the agent to run <code>rm -rf</code> on a scratch folder and confirm it's blocked. Then find one command that gets past it and fix the hook. <strong>Deliverable:</strong> the improved script and a note on what still gets through</li>
 <li>Write a second hook that runs the linter after every file edit. <strong>Deliverable:</strong> settings snippet and script</li>
 <li>Run a hands off session of at least one hour using the checklist. <strong>Deliverable:</strong> the ticked checklist, the final diff, and the test output</li>
-<li>Write a one page "how our team uses the coding agent" guide as if for Harbor Freight's engineers</li>
+<li>Write a one page "how our team uses the coding agent" guide as if for Tidewell Freight's engineers</li>
 </ol>
 <h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
@@ -367,7 +368,7 @@ block<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>

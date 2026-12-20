@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -166,57 +167,73 @@
 <li><strong>Versioning</strong> (<code>/v1/</code>) so you can change things without breaking callers</li>
 <li><strong>Errors</strong> that say what went wrong and what to do</li>
 </ul>
-<p>A minimal FastAPI endpoint wrapping a model call:</p>
-<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span><span class="p">,</span> <span class="n">HTTPException</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">anthropic</span>
+<p>A minimal FastAPI endpoint wrapping a model call. This is lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/14_service.py"><code>14_service.py</code></a>, cut down to the draft endpoint. The lab runs offline (<code>python 14_service.py --offline</code>) and <a href="https://github.com/arafatomer66/FDE/blob/main/labs/tests/test_service.py"><code>tests/test_service.py</code></a> checks every path below with FastAPI's <code>TestClient</code> and a fake client, so nothing reaches the network:</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">anthropic</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span><span class="p">,</span> <span class="n">HTTPException</span><span class="p">,</span> <span class="n">Request</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">Field</span>
 
-<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
-<span class="n">client</span> <span class="o">=</span> <span class="n">anthropic</span><span class="o">.</span><span class="n">Anthropic</span><span class="p">()</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">common</span><span class="w"> </span><span class="kn">import</span> <span class="n">MODEL</span><span class="p">,</span> <span class="n">cost_usd</span><span class="p">,</span> <span class="n">text_of</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">common</span><span class="w"> </span><span class="kn">import</span> <span class="n">client</span> <span class="k">as</span> <span class="n">default_client</span>     <span class="c1"># anthropic.Anthropic(), shared by the labs</span>
+
+<span class="n">SYSTEM</span> <span class="o">=</span> <span class="s2">"Draft a short, friendly support reply. If unsure, say a human will follow up."</span>
+
 
 <span class="k">class</span><span class="w"> </span><span class="nc">DraftRequest</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-    <span class="n">ticket_id</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">text</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">ticket_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">min_length</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">64</span><span class="p">)</span>
+    <span class="n">text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">min_length</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">20_000</span><span class="p">)</span>   <span class="c1"># an empty ticket is a 422 and costs nothing</span>
+
 
 <span class="k">class</span><span class="w"> </span><span class="nc">DraftResponse</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
     <span class="n">ticket_id</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">draft</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">model</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">stop_reason</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">cost_usd</span><span class="p">:</span> <span class="nb">float</span>
 
-<span class="nd">@app</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"/v1/drafts"</span><span class="p">,</span> <span class="n">response_model</span><span class="o">=</span><span class="n">DraftResponse</span><span class="p">)</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">create_draft</span><span class="p">(</span><span class="n">req</span><span class="p">:</span> <span class="n">DraftRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DraftResponse</span><span class="p">:</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
-        <span class="n">model</span><span class="o">=</span><span class="s2">"claude-opus-5-5"</span><span class="p">,</span>
-        <span class="n">max_tokens</span><span class="o">=</span><span class="mi">4096</span><span class="p">,</span>                       <span class="c1"># thinking counts toward this, so leave room</span>
-        <span class="n">output_config</span><span class="o">=</span><span class="p">{</span><span class="s2">"effort"</span><span class="p">:</span> <span class="s2">"medium"</span><span class="p">},</span>    <span class="c1"># set it, don't inherit the default</span>
-        <span class="n">system</span><span class="o">=</span><span class="s2">"Draft a short, friendly support reply. If unsure, say a human will follow up."</span><span class="p">,</span>
-        <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">req</span><span class="o">.</span><span class="n">text</span><span class="p">}],</span>
-    <span class="p">)</span>
-    <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">stop_reason</span> <span class="o">==</span> <span class="s2">"refusal"</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="mi">422</span><span class="p">,</span> <span class="s2">"Model declined this ticket, route to a human"</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">stop_reason</span> <span class="o">!=</span> <span class="s2">"end_turn"</span><span class="p">:</span>     <span class="c1"># max_tokens or anything unexpected</span>
-        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="mi">502</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"No complete draft (stop_reason=</span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">stop_reason</span><span class="si">}</span><span class="s2">), route to a human"</span><span class="p">)</span>
-    <span class="n">text</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">text</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">content</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"text"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">DraftResponse</span><span class="p">(</span><span class="n">ticket_id</span><span class="o">=</span><span class="n">req</span><span class="o">.</span><span class="n">ticket_id</span><span class="p">,</span> <span class="n">draft</span><span class="o">=</span><span class="n">text</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">request_params</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"model"</span><span class="p">:</span> <span class="n">MODEL</span><span class="p">,</span>
+        <span class="s2">"max_tokens"</span><span class="p">:</span> <span class="mi">4096</span><span class="p">,</span>                     <span class="c1"># thinking counts toward this, so leave room</span>
+        <span class="s2">"output_config"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"effort"</span><span class="p">:</span> <span class="s2">"medium"</span><span class="p">},</span>  <span class="c1"># set it, don't inherit the default</span>
+        <span class="s2">"system"</span><span class="p">:</span> <span class="n">SYSTEM</span><span class="p">,</span>
+        <span class="s2">"messages"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">text</span><span class="p">}],</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">create_app</span><span class="p">(</span><span class="n">client</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">async_client</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">retriever</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FastAPI</span><span class="p">:</span>
+    <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
+    <span class="n">app</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span> <span class="ow">or</span> <span class="n">default_client</span>   <span class="c1"># tests pass a fake here</span>
+    <span class="n">app</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">async_client</span> <span class="o">=</span> <span class="n">async_client</span> <span class="ow">or</span> <span class="n">anthropic</span><span class="o">.</span><span class="n">AsyncAnthropic</span><span class="p">()</span>
+    <span class="o">...</span>
+
+    <span class="nd">@app</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"/v1/drafts"</span><span class="p">,</span> <span class="n">response_model</span><span class="o">=</span><span class="n">DraftResponse</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_draft</span><span class="p">(</span><span class="n">req</span><span class="p">:</span> <span class="n">DraftRequest</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">Request</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DraftResponse</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">response</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="o">**</span><span class="n">request_params</span><span class="p">(</span><span class="n">req</span><span class="o">.</span><span class="n">text</span><span class="p">))</span>
+        <span class="k">except</span> <span class="n">anthropic</span><span class="o">.</span><span class="n">APIError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="mi">502</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Model API error (</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">), route to a human"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">stop_reason</span> <span class="o">==</span> <span class="s2">"refusal"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="mi">422</span><span class="p">,</span> <span class="s2">"Model declined this ticket, route to a human"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">stop_reason</span> <span class="o">!=</span> <span class="s2">"end_turn"</span><span class="p">:</span>   <span class="c1"># max_tokens or anything unexpected</span>
+            <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="mi">502</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"No complete draft (stop_reason=</span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">stop_reason</span><span class="si">}</span><span class="s2">), route to a human"</span><span class="p">)</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">text_of</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="mi">502</span><span class="p">,</span> <span class="s2">"Empty draft, route to a human"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">DraftResponse</span><span class="p">(</span><span class="n">ticket_id</span><span class="o">=</span><span class="n">req</span><span class="o">.</span><span class="n">ticket_id</span><span class="p">,</span> <span class="n">draft</span><span class="o">=</span><span class="n">text</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">model</span><span class="p">,</span>
+                             <span class="n">stop_reason</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">stop_reason</span><span class="p">,</span> <span class="n">cost_usd</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">cost_usd</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">usage</span><span class="p">),</span> <span class="mi">6</span><span class="p">))</span>
+
+    <span class="o">...</span>
+    <span class="k">return</span> <span class="n">app</span>
 </code></pre></div>
 
+<p>The clients are passed into <code>create_app</code> instead of being created inside the endpoint. That one choice is what makes the service testable: a test hands over a fake, and a real deployment gets the real client. <code>create_draft</code> is a plain <code>def</code>, so FastAPI runs it in a thread pool and the blocking client is fine there. The error messages name the error class and the stop reason, never the ticket text.</p>
 <p>Two details in there are easy to skip. On current Claude models the thinking is always on and its tokens count toward <code>max_tokens</code>, so a limit like 1024 can run out before the draft is finished, or before it starts. And a cut off reply is not an error: it comes back with a 200 and <code>stop_reason: "max_tokens"</code>. If you only check for a refusal, half a sentence goes to the agent as a finished draft. So only <code>end_turn</code> counts as success here, and everything else goes to a human.</p>
 <h3 id="streaming-the-reply">Streaming the reply<a class="anchor" aria-label="Link to this section" href="#streaming-the-reply">#</a></h3>
-<p>A draft can take several seconds. If the agent stares at a spinner for that long they stop trusting the tool. Streaming shows the words as they arrive, and server sent events (SSE) are the simplest way to do that over plain HTTP: the response stays open and the server writes small <code>event:</code> and <code>data:</code> lines.</p>
+<p>A draft can take several seconds. If the agent stares at a spinner for that long they stop trusting the tool. Streaming shows the words as they arrive, and server sent events (SSE) are the simplest way to do that over plain HTTP: the response stays open and the server writes small <code>event:</code> and <code>data:</code> lines. Same lab, the streaming endpoint (it lives inside <code>create_app</code> with the other one):</p>
 <div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">anthropic</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fastapi.responses</span><span class="w"> </span><span class="kn">import</span> <span class="n">StreamingResponse</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
-
-<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
-<span class="n">client</span> <span class="o">=</span> <span class="n">anthropic</span><span class="o">.</span><span class="n">AsyncAnthropic</span><span class="p">()</span>
-
-
-<span class="k">class</span><span class="w"> </span><span class="nc">DraftRequest</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-    <span class="n">ticket_id</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">text</span><span class="p">:</span> <span class="nb">str</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">sse</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -224,20 +241,20 @@
 
 
 <span class="nd">@app</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"/v1/drafts/stream"</span><span class="p">)</span>
-<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_draft</span><span class="p">(</span><span class="n">req</span><span class="p">:</span> <span class="n">DraftRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StreamingResponse</span><span class="p">:</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_draft</span><span class="p">(</span><span class="n">req</span><span class="p">:</span> <span class="n">DraftRequest</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">Request</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StreamingResponse</span><span class="p">:</span>
+    <span class="n">async_client</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">async_client</span>      <span class="c1"># anthropic.AsyncAnthropic()</span>
+
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">events</span><span class="p">():</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="k">async</span> <span class="k">with</span> <span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span>
-                <span class="n">model</span><span class="o">=</span><span class="s2">"claude-opus-5-5"</span><span class="p">,</span>
-                <span class="n">max_tokens</span><span class="o">=</span><span class="mi">4096</span><span class="p">,</span>
-                <span class="n">output_config</span><span class="o">=</span><span class="p">{</span><span class="s2">"effort"</span><span class="p">:</span> <span class="s2">"medium"</span><span class="p">},</span>
-                <span class="n">system</span><span class="o">=</span><span class="s2">"Draft a short, friendly support reply. If unsure, say a human will follow up."</span><span class="p">,</span>
-                <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">req</span><span class="o">.</span><span class="n">text</span><span class="p">}],</span>
-            <span class="p">)</span> <span class="k">as</span> <span class="n">stream</span><span class="p">:</span>
+            <span class="k">async</span> <span class="k">with</span> <span class="n">async_client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span><span class="o">**</span><span class="n">request_params</span><span class="p">(</span><span class="n">req</span><span class="o">.</span><span class="n">text</span><span class="p">))</span> <span class="k">as</span> <span class="n">stream</span><span class="p">:</span>
                 <span class="k">async</span> <span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">stream</span><span class="o">.</span><span class="n">text_stream</span><span class="p">:</span>
                     <span class="k">yield</span> <span class="n">sse</span><span class="p">(</span><span class="s2">"delta"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="n">text</span><span class="p">})</span>
                 <span class="n">final</span> <span class="o">=</span> <span class="k">await</span> <span class="n">stream</span><span class="o">.</span><span class="n">get_final_message</span><span class="p">()</span>
-            <span class="k">yield</span> <span class="n">sse</span><span class="p">(</span><span class="s2">"done"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"stop_reason"</span><span class="p">:</span> <span class="n">final</span><span class="o">.</span><span class="n">stop_reason</span><span class="p">,</span> <span class="s2">"output_tokens"</span><span class="p">:</span> <span class="n">final</span><span class="o">.</span><span class="n">usage</span><span class="o">.</span><span class="n">output_tokens</span><span class="p">})</span>
+            <span class="k">yield</span> <span class="n">sse</span><span class="p">(</span><span class="s2">"done"</span><span class="p">,</span> <span class="p">{</span>
+                <span class="s2">"stop_reason"</span><span class="p">:</span> <span class="n">final</span><span class="o">.</span><span class="n">stop_reason</span><span class="p">,</span>
+                <span class="s2">"usable"</span><span class="p">:</span> <span class="n">final</span><span class="o">.</span><span class="n">stop_reason</span> <span class="o">==</span> <span class="s2">"end_turn"</span><span class="p">,</span>   <span class="c1"># the client keeps the text only if this is true</span>
+                <span class="s2">"output_tokens"</span><span class="p">:</span> <span class="n">final</span><span class="o">.</span><span class="n">usage</span><span class="o">.</span><span class="n">output_tokens</span><span class="p">,</span>
+            <span class="p">})</span>
         <span class="k">except</span> <span class="n">anthropic</span><span class="o">.</span><span class="n">APIError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
             <span class="k">yield</span> <span class="n">sse</span><span class="p">(</span><span class="s2">"error"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"message"</span><span class="p">:</span> <span class="nb">type</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">})</span>
 
@@ -248,7 +265,7 @@
     <span class="p">)</span>
 </code></pre></div>
 
-<p>What the client receives:</p>
+<p>What the client receives (this is the lab's offline demo, with the model's words scripted):</p>
 <div class="codehilite"><pre><span></span><code>event: delta
 data: {"text": "Hi Rina, "}
 
@@ -256,14 +273,15 @@ event: delta
 data: {"text": "sorry about the dented box."}
 
 event: done
-data: {"stop_reason": "end_turn", "output_tokens": 42}
+data: {"stop_reason": "end_turn", "usable": true, "output_tokens": 40}
 </code></pre></div>
 
+<p>The tests drive this endpoint through the real <code>AsyncAnthropic</code> client with a fake network that answers in server sent events, so the stream code is checked against the installed SDK: a normal stream, one cut off at <code>max_tokens</code> (it ends normally with <code>"usable": false</code>), and an overloaded API (one <code>error</code> event carrying the class name, not the message).</p>
 <p>Things that bite in real deployments:</p>
 <ul>
 <li><strong>Use the async client.</strong> A blocking call inside an async endpoint freezes every other request on that worker</li>
 <li><strong>Errors after the first byte can't change the status code.</strong> The 200 has already gone. That's why there's an <code>error</code> event, and why the frontend must handle it</li>
-<li><strong>Check <code>stop_reason</code> in the <code>done</code> event.</strong> A refusal or a <code>max_tokens</code> cut off still ends the stream normally. The frontend keeps the draft only when it reads <code>end_turn</code>. For anything else it throws the partial text away and shows "no draft, handle this one by hand"</li>
+<li><strong>Check <code>usable</code> in the <code>done</code> event.</strong> A refusal or a <code>max_tokens</code> cut off still ends the stream normally. The server sets <code>usable</code> to true only for <code>end_turn</code>, and the frontend keeps the draft only then. For anything else it throws the partial text away and shows "no draft, handle this one by hand"</li>
 <li><strong>Proxies buffer.</strong> The <code>X-Accel-Buffering: no</code> header tells nginx not to hold the stream back. Their load balancer may have its own idle timeout, so test through the real network path, not only on localhost</li>
 <li><strong>The browser's built in <code>EventSource</code> only does GET.</strong> For a POST like this, the frontend reads the response body as a stream with <code>fetch</code></li>
 <li><strong>Don't stream what you must validate first.</strong> If the output has to pass a check before anyone sees it (structured data, a policy check), generate fully, validate, then return</li>
@@ -278,7 +296,7 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 <li><strong>Never let a model write raw SQL</strong> against production</li>
 </ul>
 <h3 id="semantic-search-with-pgvector">Semantic search with pgvector<a class="anchor" aria-label="Link to this section" href="#semantic-search-with-pgvector">#</a></h3>
-<p>Semantic search finds text by meaning, not exact words. Keyword search finds exact words and codes. Harbor Freight's policy pages need both: "my box showed up crushed" has to find the damaged item policy, which never uses the word "crushed", and "carrier code NX" has to find the one paragraph that contains "NX". The pipeline has five steps, and each one can be wrong on its own: chunk, embed, search two ways, fuse, rerank. Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py"><code>11_hybrid_retrieval.py</code></a> runs all five on more than 100 chunks and prints recall@k and MRR before and after, with no database needed. What follows is the same thing in Postgres.</p>
+<p>Semantic search finds text by meaning, not exact words. Keyword search finds exact words and codes. Tidewell Freight's policy pages need both: "my box showed up crushed" has to find the damaged item policy, which never uses the word "crushed", and "carrier code NX" has to find the one paragraph that contains "NX". The pipeline has five steps, and each one can be wrong on its own: chunk, embed, search two ways, fuse, rerank. Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py"><code>11_hybrid_retrieval.py</code></a> runs all five on more than 100 chunks and prints recall@k and MRR before and after, with no database needed. Lab 14's <code>POST /v1/search</code> serves that same retrieval over HTTP. It keeps the index in memory, built on the first search, so the lab runs without Postgres. That is fine for a lab and wrong for a customer: an in memory index is rebuilt on every restart, copied into every worker, and has no <code>WHERE</code> clause for permissions. What follows is the version you would ship, in Postgres. The endpoint's request and response stay the same, only the retrieval behind it changes.</p>
 <p><strong>1. Chunk.</strong> A chunk is the unit you retrieve and paste into the prompt. Too big and the answer is buried in noise, too small and the sentence that matters loses its context. My starting point: split on headings, keep the page title and heading inside every chunk, and only split a long section further on paragraph breaks with a little overlap.</p>
 <div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 
@@ -312,6 +330,7 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 </code></pre></div>
 
 <p>Rules that save pain: embed documents and queries with the same model, store the model name next to every vector, and re-embed everything when you change model, because vectors from two models can't be compared.</p>
+<p><strong>Swapping in a real embedding model.</strong> Lab 11 has exactly this function as its adapter (<code>provider_embed_batch(texts, kind)</code>), and you can also point it at a function in your own file with <code>EMBEDDER=my_module:my_function</code>. The lab wraps it with batching, a check that every text got one vector of the same size, normalising, and a disk cache keyed by model name. Out of the box it runs on a hashing stand in that matches spelling, not meaning, because a real model can't be downloaded or called in the lab's offline setup. When you plug a real one in, here is what to expect, without numbers, because I couldn't run one for this course: the paraphrase questions ("my stuff got wet" for the water damage section) should improve the most, since that's where the stand in has nothing to go on. Keyword style questions are already near the top and should barely move. Typos depend on the model. And recheck fusion and the reranker, because they were judged against a weak vector side and may help less, or more, once it gets stronger. Measure it on lab 11's dev questions, then look at the held out test questions once.</p>
 <p><strong>3. Store and index both ways.</strong></p>
 <div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">vector</span><span class="p">;</span>
 
@@ -365,10 +384,10 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 </code></pre></div>
 
 <p><strong>5. Rerank, if the numbers say you need it.</strong> The first pass is built to be fast over the whole table. A reranker is a second, slower pass over only the 20 or so candidates: a model reads the query and each chunk together and scores how well the chunk answers it, and you keep the best 5. You can use a dedicated reranking model (again a separate provider choice, often from the same vendor as the embeddings) or a small LLM call that returns a relevance score per chunk. It adds latency and cost to every query, so add it only when recall@20 is good and recall@5 or MRR is not, meaning the right chunk is found but buried.</p>
-<p><strong>Measure each step.</strong> Write 50 real questions with the right chunk marked (module 09 has the metrics). Then compare vector only, keyword only, fused, and fused plus rerank on the same questions. Expect each to win on different questions: keyword on codes, names and IDs, vector on paraphrases. If fusion doesn't beat both on your data, don't ship the extra moving parts.</p>
+<p><strong>Measure each step.</strong> Write 50 real questions with the right chunk marked (module 09 has the metrics), and hold some back that you never tune on. Lab 11 keeps every third question as a test split. Then compare vector only, keyword only, fused, and fused plus rerank on the same questions. Expect each to win on different questions: keyword on codes, names and IDs, vector on paraphrases. If fusion doesn't beat both on your data, don't ship the extra moving parts.</p>
 <p>Practical rules:</p>
 <ul>
-<li>Filter by permissions and by document status in the SQL <code>WHERE</code>, in both halves, before ranking. The week 4 error at Harbor Freight was an old policy page still in the index</li>
+<li>Filter by permissions and by document status in the SQL <code>WHERE</code>, in both halves, before ranking. The week 4 error at Tidewell Freight was an old policy page still in the index</li>
 <li>Re-embed when documents change; <code>updated_at</code> and <code>embed_model</code> tell you what's stale</li>
 <li>Keep the chunk IDs you retrieved in the trace for every answer, so a wrong answer can be traced to a search problem or a prompt problem</li>
 <li>Measure retrieval hit rate on 50 real questions before tuning anything else</li>
@@ -488,16 +507,24 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 <p><strong>3. Evals as a gate.</strong> This is the layer that checks quality (module 09). Make the eval runner exit non zero when the score is under the bar, and the pipeline will stop the merge for you:</p>
 <div class="codehilite"><pre><span></span><code><span class="c1"># end of your eval runner</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sqrt</span>
 
 <span class="n">BAR</span> <span class="o">=</span> <span class="mf">0.90</span>          <span class="c1"># agreed with the customer, written in the spec</span>
 <span class="n">MUST_BE_ZERO</span> <span class="o">=</span> <span class="mi">0</span>    <span class="c1"># drafts that promise a refund</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"pass rate </span><span class="si">{</span><span class="n">pass_rate</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> (bar </span><span class="si">{</span><span class="n">BAR</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">), refund promises </span><span class="si">{</span><span class="n">refund_promises</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="k">if</span> <span class="n">pass_rate</span> <span class="o">&lt;</span> <span class="n">BAR</span> <span class="ow">or</span> <span class="n">refund_promises</span> <span class="o">&gt;</span> <span class="n">MUST_BE_ZERO</span><span class="p">:</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">wilson_low</span><span class="p">(</span><span class="n">passed</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.96</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>   <span class="c1"># low end of the 95% interval</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">passed</span> <span class="o">/</span> <span class="n">n</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">p</span> <span class="o">+</span> <span class="n">z</span><span class="o">*</span><span class="n">z</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">n</span><span class="p">)</span> <span class="o">-</span> <span class="n">z</span> <span class="o">*</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">p</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">p</span><span class="p">)</span><span class="o">/</span><span class="n">n</span> <span class="o">+</span> <span class="n">z</span><span class="o">*</span><span class="n">z</span><span class="o">/</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">n</span><span class="o">*</span><span class="n">n</span><span class="p">)))</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">z</span><span class="o">*</span><span class="n">z</span><span class="o">/</span><span class="n">n</span><span class="p">)</span>
+
+
+<span class="n">low</span> <span class="o">=</span> <span class="n">wilson_low</span><span class="p">(</span><span class="n">passed</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"pass rate </span><span class="si">{</span><span class="n">passed</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">, interval starts at </span><span class="si">{</span><span class="n">low</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2"> (bar </span><span class="si">{</span><span class="n">BAR</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">), refund promises </span><span class="si">{</span><span class="n">refund_promises</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">low</span> <span class="o">&lt;</span> <span class="n">BAR</span> <span class="ow">or</span> <span class="n">refund_promises</span> <span class="o">&gt;</span> <span class="n">MUST_BE_ZERO</span><span class="p">:</span>
     <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 </code></pre></div>
 
-<p>That's the simplest form, a bar on the score itself. Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py"><code>05_eval_harness.py</code></a> is stricter: it gates on the lower end of the confidence interval and gives the safety field its own gates (module 09 explains when you need which).</p>
+<p>It gates on the low end of the interval, not on the score itself, which is the rule labs <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py"><code>05_eval_harness.py</code></a> and <a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py"><code>12_end_to_end_eval.py</code></a> use. On 100 cases that means 96 right to clear 90%: 95 of 100 looks like 95% and its interval starts at about 88.8%. If your set is too small for that, the weaker choice is <code>passed / n &lt; BAR</code>, and module 09 says when that's acceptable and what to add to cover the gap. Lab 05 also gives the safety field its own gates.</p>
 <p>How to set it up so people don't switch it off in week two:</p>
 <ul>
 <li><strong>Two sets.</strong> A smoke set (20 to 30 cases, a couple of minutes) on every change that touches prompts, tools or model config. The full set before each release and on a nightly schedule</li>
@@ -566,13 +593,13 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 </ul>
 <h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
-<li>Build the <code>/v1/drafts</code> endpoint and the streaming one. Call the streaming one with <code>curl -N</code> and watch the events arrive. <strong>Deliverable:</strong> the service plus the raw event output for one ticket from <a href="https://github.com/arafatomer66/FDE/blob/main/labs/data/tickets.jsonl">labs/data/tickets.jsonl</a></li>
+<li>Build the <code>/v1/drafts</code> endpoint and the streaming one, or start from <a href="https://github.com/arafatomer66/FDE/blob/main/labs/14_service.py">lab 14</a> and run it with <code>python 14_service.py</code>. Call the streaming one with <code>curl -N</code> and watch the events arrive. <strong>Deliverable:</strong> the service plus the raw event output for one ticket from <a href="https://github.com/arafatomer66/FDE/blob/main/labs/data/tickets.jsonl">labs/data/tickets.jsonl</a></li>
 <li>Write unit tests with a fake client for four paths: normal reply, refusal, API error, empty ticket text. <strong>Deliverable:</strong> a passing test run that makes no network calls (turn your wifi off to prove it)</li>
 <li>Record three real responses as fixtures (scrub them), and write a replay test for each. <strong>Deliverable:</strong> the fixtures and tests</li>
 <li><a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py">Lab 05</a> is already a gate: it exits non zero when a gate fails, and its <code>--save</code> and <code>--compare</code> options show which cases changed between two runs. Wire it into a pipeline (GitHub Actions on a personal repo is fine) so a failed gate blocks the merge and the changed cases are printed in the job log. <strong>Deliverable:</strong> one green run, and one red run caused by a deliberately bad prompt</li>
 <li>Add Postgres: a <code>drafts</code> table storing ticket ID, prompt version, model, output, tokens, latency and feedback, with a migration. <strong>Deliverable:</strong> the migration and a query that shows thumbs down rate per prompt version</li>
 <li>Containerise it, deploy to a staging environment, put drafting behind a feature flag, and practise a rollback. <strong>Deliverable:</strong> a short post incident note for the "incident" you simulated</li>
-<li>Run <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py">lab 11</a>, then build the same thing in Postgres: chunk the policy pages in <code>labs/data/docs/</code>, embed them with a model you pick, and run the fused query above. Write 50 questions with the right chunk marked. <strong>Deliverable:</strong> a table of recall@5 and MRR for vector only, keyword only and fused, plus which embedding model you used and why</li>
+<li>Run <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py">lab 11</a>, then build the same thing in Postgres and put it behind lab 14's <code>/v1/search</code> in place of the in memory index: chunk the policy pages in <code>labs/data/docs/</code>, embed them with a model you pick, and run the fused query above. Write 50 questions with the right chunk marked. <strong>Deliverable:</strong> a table of recall@5 and MRR for vector only, keyword only and fused, plus which embedding model you used and why</li>
 </ol>
 <h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
@@ -646,7 +673,7 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>

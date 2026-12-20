@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -151,7 +152,7 @@ Exactly what to produce.
 <li>Link reference files with relative paths, one level deep</li>
 </ul>
 <h3 id="worked-example-draft-a-damaged-item-reply">Worked example: draft a damaged item reply<a class="anchor" aria-label="Link to this section" href="#worked-example-draft-a-damaged-item-reply">#</a></h3>
-<p>For Harbor Freight (our fictional customer), agents on Team B answer damaged item tickets all day. The folder:</p>
+<p>For Tidewell Freight (our fictional customer), agents on Team B answer damaged item tickets all day. The folder:</p>
 <div class="codehilite"><pre><span></span><code>.claude/skills/damaged-item-reply/
 ├── SKILL.md
 ├── references/
@@ -164,7 +165,7 @@ Exactly what to produce.
 <p>And <code>SKILL.md</code>:</p>
 <div class="codehilite"><pre><span></span><code>---
 name: damaged-item-reply
-<span class="gu">description: Drafts a reply to a customer whose parcel arrived damaged, following Harbor Freight's damage policy. Use when a support ticket reports a damaged, broken, crushed or wet item and the agent asks for a draft reply.</span>
+<span class="gu">description: Drafts a reply to a customer whose parcel arrived damaged, following Tidewell Freight's damage policy. Use when a support ticket reports a damaged, broken, crushed or wet item and the agent asks for a draft reply.</span>
 <span class="gu">---</span>
 
 <span class="gh"># Damaged item reply</span>
@@ -352,7 +353,7 @@ Not for lost parcels or late deliveries (those are WISMO tickets).
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>

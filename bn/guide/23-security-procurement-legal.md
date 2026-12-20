@@ -31,7 +31,7 @@ Enterprise এ pilot দেরি হয় খুব কমই বানান�
 
 এগুলো আংশিক পাশাপাশি চলে আর প্রতিটার নিজস্ব owner আছে। কাস্টমারের ওখানে কেউই সাতটা একসাথে দেখছে না। এই ফাঁকটাই তুমি ভরাট করো।
 
-ক্রম আর অপেক্ষাগুলো কেমন হয় তার একটা আন্দাজ পেতে দেখো কাল্পনিক Harbor Freight pilot টা কীভাবে গেছে (পুরো টেবিল আছে [কেস স্টাডি](../case-study/README.md#before-week-0-the-paperwork) তে): NDA আর supplier onboarding শুরু হয়েছে সপ্তাহ 0 এর এক মাস আগে, master agreement সই হয়েছে তার আগের শুক্রবারে, security questionnaire এসেছে সপ্তাহ 0 তে, one pager গেছে যেদিন use case বাছা হলো সেদিনই, সীমিত read only pilot এর অনুমোদন এসেছে সপ্তাহ 1 এর শেষে, pilot order form সই হয়েছে pilot প্ল্যানের সাথে, আর production এর অনুমোদন পেতে পেতে সপ্তাহ 6। এটা কিন্তু তাড়াতাড়ি হওয়া একটা উদাহরণ, কারণ model চলেছে কাস্টমারের নিজের cloud account এ আর নতুন কোনো data processing agreement লাগেনি।
+ক্রম আর অপেক্ষাগুলো কেমন হয় তার একটা আন্দাজ পেতে দেখো কাল্পনিক Tidewell Freight pilot টা কীভাবে গেছে (পুরো টেবিল আছে [কেস স্টাডি](../case-study/README.md#before-week-0-the-paperwork) তে): NDA আর supplier onboarding শুরু হয়েছে সপ্তাহ 0 এর এক মাস আগে, master agreement সই হয়েছে তার আগের শুক্রবারে, security questionnaire এসেছে আর তার উত্তরও দেওয়া হয়েছে সপ্তাহ 0 তে, one pager গেছে যেদিন use case বাছা হলো সেদিনই, eval set এর জন্য mask করা পুরনো টিকেট ব্যবহারের একটা অন্তর্বর্তী অনুমোদন এসেছে সপ্তাহ 1 এর সোমবারে, live টিকেট নিয়ে সীমিত read only pilot এর অনুমোদন এসেছে সপ্তাহ 1 এর শেষে, pilot order form সই হয়েছে pilot প্ল্যানের সাথে, আর production এর অনুমোদন পেতে পেতে সপ্তাহ 6। এটা কিন্তু তাড়াতাড়ি হওয়া একটা উদাহরণ, কারণ model চলেছে কাস্টমারের নিজের cloud account এ আর নতুন কোনো data processing agreement লাগেনি।
 
 ## ডকুমেন্টগুলো, ধারণার স্তরে
 
@@ -103,7 +103,7 @@ Security টিমকে তুমি জোরে চালাতে পার�
 6. **সময় বেঁধে দাও আর log করো।** অ্যাক্সেস এর একটা শেষ তারিখ প্রস্তাব করো আর বলো কী কী log হবে। Handover এ অ্যাক্সেস সরিয়ে নেওয়ার প্রস্তাব দাও, তারপর সত্যিই সেটা করো
 7. **লিখে দাও।** একটা অনুরোধ, এক পাতা, যাতে যে অনুমোদন দেবে তার কাছে ফরোয়ার্ড করা যায়
 
-### হাতে ধরে উদাহরণ: Harbor Freight এর অনুরোধ
+### হাতে ধরে উদাহরণ: Tidewell Freight এর অনুরোধ
 
 কাল্পনিক। মানুষগুলো [কেস স্টাডি](../case-study/documents.md) এর চরিত্র: Alex Rivera হলো FDE, Sam Kowalski database administrator, orders DB টা যার দায়িত্বে, Priya Nair platform ইঞ্জিনিয়ার আর Zendesk admin, Tom Becker IT security lead।
 
@@ -132,7 +132,7 @@ Security টিমকে তুমি জোরে চালাতে পার�
 | 1 | Legal | NDA | Legal counsel | Nina Brandt (account lead) | Kickoff এর আগে | সই হয়েছে | নেই | নেই |
 | 2 | Procurement | Vendor onboarding | Procurement | Nina Brandt | সপ্তাহ 0 | হয়ে গেছে | নেই | নেই |
 | 3 | Legal | Master services agreement | Legal counsel | আমাদের legal টিম | সপ্তাহ 0 এর আগে | সই হয়েছে | নেই | নেই |
-| 4 | Security | Questionnaire | Tom Becker (IT security lead) | আমাদের security টিম, deployment এর প্রশ্নে FDE | সপ্তাহ 1, মঙ্গল | চলছে | Deployment এর 12 টা প্রশ্ন FDE এর কাছে, মঙ্গলবারের মধ্যে | নেই |
+| 4 | Security | Questionnaire | Tom Becker (IT security lead) | আমাদের security টিম, deployment এর প্রশ্নে FDE | সপ্তাহ 0, বৃহস্পতি | উত্তর দেওয়া হয়েছে সপ্তাহ 0, বৃহস্পতি। Tom রিভিউ করছে। Mask করা পুরনো টিকেটের অন্তর্বর্তী অনুমোদন সোমবারে দেওয়া হয়েছে | Architecture কলের পরে Tom এর সাইন অফ | নেই |
 | 5 | Security | Architecture আর data flow কল | Tom Becker | FDE | সপ্তাহ 1, বৃহস্পতি | বুক করা | বৃহস্পতিবার | নেই |
 | 6 | Privacy | নতুন DPA কি লাগবে? | Legal counsel | আমাদের legal টিম, Nina Brandt | আসল ডেটার আগে | উত্তর আসার কথা বুধবার | সম্ভবত না: model চলে ওদের নিজেদের AWS account এ, ওদের আগে থেকে থাকা AWS agreement এর আওতায়, আর FDE এর অ্যাক্সেস আমাদের services contract এই পড়ে | কাস্টমারের অপেক্ষায় |
 | 7 | Legal | Pilot order form (মানে SOW) | Dana Whitfield (COO), Li Chen (CFO) | Nina Brandt | সপ্তাহ 1, সোম | Pilot প্ল্যানের সাথে সই হয়েছে | নেই | নেই |
@@ -140,7 +140,7 @@ Security টিমকে তুমি জোরে চালাতে পার�
 | 9 | অ্যাক্সেস | Read only service account, orders replica র উপর একটা view | Sam Kowalski | FDE | সপ্তাহ 1, মঙ্গল | দেরি হচ্ছে। অনুরোধ করা হয়েছে সপ্তাহ 0, শুক্র | জট ছাড়াতে Marcus কে সাহায্য করতে বলা হয়েছে | আসল ডেটায় ব্যবহারের জন্য 4 আর 5 এর ওপর নির্ভর |
 | 10 | অ্যাক্সেস | Zendesk sandbox আর sidebar app install এর অধিকার | Priya Nair (platform ইঞ্জিনিয়ার, Zendesk admin) | FDE | সপ্তাহ 2, মঙ্গল | শুরু হয়নি | Pilot অনুমোদনের পর install | 4 আর 5 এর ওপর নির্ভর |
 
-সারিগুলো Harbor Freight Co. এর জন্য বানানো একটা উদাহরণ, সপ্তাহ 1 এর মাঝামাঝি tracker টা যেমন ছিল। এগুলো [কেস স্টাডি](../case-study/documents.md) র সাথে মেলে: শেষ পর্যন্ত নতুন DPA লাগেনি, orders database টা Sam এর দায়িত্বে, আর Zendesk admin হলো Priya। খেয়াল করো, সারি 9 আর 10 নির্ভর করছে সারি 4 আর 5 এর ওপর। এই নির্ভরতাগুলো আগেভাগে খুঁজে পাওয়াই tracker এর আসল কাজ। এর security এর দিকটা, পূরণ করা অবস্থায়, কেস স্টাডি ডকুমেন্টের [security one pager](../case-study/documents.md#10-security-one-pager) এ আছে।
+সারিগুলো Tidewell Freight Co. এর জন্য বানানো একটা উদাহরণ, সপ্তাহ 1 এর মাঝামাঝি tracker টা যেমন ছিল। এগুলো [কেস স্টাডি](../case-study/documents.md) র সাথে মেলে: শেষ পর্যন্ত নতুন DPA লাগেনি, orders database টা Sam এর দায়িত্বে, আর Zendesk admin হলো Priya। খেয়াল করো, সারি 9 আর 10 নির্ভর করছে সারি 4 আর 5 এর ওপর। এই নির্ভরতাগুলো আগেভাগে খুঁজে পাওয়াই tracker এর আসল কাজ। এর security এর দিকটা, পূরণ করা অবস্থায়, কেস স্টাডি ডকুমেন্টের [security one pager](../case-study/documents.md#10-security-one-pager) এ আছে।
 
 ## হাতে কলমে
 

@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -200,8 +201,8 @@
 <li>চালু করার আগে <strong>আসল পুরনো কেস দিয়ে টেস্ট করো</strong></li>
 <li>এমন <strong>একজন owner এর হাতে তুলে দাও</strong> যে flow টা খুলে বদলাতে পারে</li>
 </ol>
-<h2 id="worked-example-harbor-freight-ticket-triage-in-n8n">হাতে করা উদাহরণ: n8n এ Harbor Freight এর টিকেট triage<a class="anchor" aria-label="এই অংশের লিংক" href="#worked-example-harbor-freight-ticket-triage-in-n8n">#</a></h2>
-<p>Harbor Freight Co. (আমাদের কাল্পনিক কাস্টমার) মাসে প্রায় 40,000 টিকেট পায়। <a href="../../bn/case-study/index.html">কেস স্টাডি</a> তে category ধরে টিকেট routing এর কাজটা phase 2 list এ গিয়েছিল। ওটা বানালে দেখতে কেমন হতে পারত, এটা তাই। কোনো রিপ্লাই ড্রাফট হওয়ার আগে কাউকে প্রতিটা টিকেট পড়তে হয়, ঠিক করতে হয় এটা কী, আর অর্ডারটা খুঁজে বের করতে হয়। এটা একটা বাঁধা process, যেখানে বিচার বিবেচনার step মাত্র একটা। তাই এটা workflow, agent না।</p>
+<h2 id="worked-example-tidewell-freight-ticket-triage-in-n8n">হাতে করা উদাহরণ: n8n এ Tidewell Freight এর টিকেট triage<a class="anchor" aria-label="এই অংশের লিংক" href="#worked-example-tidewell-freight-ticket-triage-in-n8n">#</a></h2>
+<p>Tidewell Freight Co. (আমাদের কাল্পনিক কাস্টমার) মাসে প্রায় 40,000 টিকেট পায়। <a href="../../bn/case-study/index.html">কেস স্টাডি</a> তে category ধরে টিকেট routing এর কাজটা phase 2 list এ গিয়েছিল। ওটা বানালে দেখতে কেমন হতে পারত, এটা তাই। কোনো রিপ্লাই ড্রাফট হওয়ার আগে কাউকে প্রতিটা টিকেট পড়তে হয়, ঠিক করতে হয় এটা কী, আর অর্ডারটা খুঁজে বের করতে হয়। এটা একটা বাঁধা process, যেখানে বিচার বিবেচনার step মাত্র একটা। তাই এটা workflow, agent না।</p>
 <p>দাগ দেওয়া process map ("ঠিকঠাকভাবে একটা বানাবে কীভাবে" এর step 2):</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -247,7 +248,7 @@
 <p>এবার বানানো, node ধরে ধরে। node এর নামগুলো n8n এর নিজের। সেটিংগুলো আমি ইচ্ছে করেই কথায় বলছি: editor এ বসে বানাও আর প্রতিটা node এর docs পেজ দেখে নাও, কারণ version বদলালে অপশনও বদলায়।</p>
 <p><strong>Node 1. Zendesk Trigger।</strong> নতুন টিকেট এলে workflow শুরু করে। বানানোর সময় live টিকেটের জন্য বসে থেকো না: কয়েকটা পুরনো টিকেট দিয়ে একটা manual trigger ব্যবহার করো, আর data pinning দিয়ে একটা নমুনা output আটকে রাখো, যাতে Zendesk কে আবার call না করেই পরের node গুলো আবার চালাতে পারো।</p>
 <p><strong>Node 2. Edit Fields (Set)।</strong> বাকি flow এর যা লাগে শুধু সেটুকু রাখো: টিকেট ID, subject, body, requester ID। বাকি সব ফেলে দিলে পরের প্রতিটা node আর execution log এ ব্যক্তিগত ডেটা কম ঘোরাঘুরি করে।</p>
-<p><strong>Node 3. Basic LLM Chain, সাথে একটা AWS Bedrock Chat Model sub node আর একটা Structured Output Parser sub node।</strong> Harbor Freight নিজের AWS account এ Amazon Bedrock দিয়ে Claude এ পৌঁছায় (<a href="../../bn/guide/05-platform-decisions.html">মডিউল 05</a>), তাই flow টা একটা AWS credential সহ Bedrock sub node ব্যবহার করে। সরাসরি API তে হলে এর জায়গায় Anthropic Chat Model sub node ব্যবহার করতে। prompt টা শুধু একটা classification আর একটা extraction চায়, আর কিছু না:</p>
+<p><strong>Node 3. Basic LLM Chain, সাথে একটা AWS Bedrock Chat Model sub node আর একটা Structured Output Parser sub node।</strong> Tidewell Freight নিজের AWS account এ Amazon Bedrock দিয়ে Claude এ পৌঁছায় (<a href="../../bn/guide/05-platform-decisions.html">মডিউল 05</a>), তাই flow টা একটা AWS credential সহ Bedrock sub node ব্যবহার করে। সরাসরি API তে হলে এর জায়গায় Anthropic Chat Model sub node ব্যবহার করতে। prompt টা শুধু একটা classification আর একটা extraction চায়, আর কিছু না:</p>
 <div class="codehilite"><pre><span></span><code>Classify this support ticket and extract the order number.
 
 category: one of "wismo" (where is my order), "damaged", "other"
@@ -376,8 +377,8 @@ Body: {body}
 <p>বাছার আগে জিজ্ঞেস করো "ছয় মাস পর এটার দায়িত্ব কার হাতে থাকবে?" একজন ops lead একটা n8n flow সামলাতে পারে। তোমার Python সার্ভিস সে সামলাতে পারবে না।</p>
 <h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
 <ol>
-<li>তোমার চেনা একটা আসল process (খরচের অনুমোদন, bug triage, নতুন কর্মীর onboarding) Harbor Freight এরটার মতো একটা টেবিলে ম্যাপ করো: step, কে করে, কী হবে। <a href="../../bn/templates/process-map.html">process map টেমপ্লেট</a> ব্যবহার করো। <strong>জমা দেবে:</strong> টেবিলটা, যেখানে প্রতিটা step এ manual, rule, LLM বা মানুষের অনুমোদন দাগ দেওয়া</li>
-<li>Harbor Freight এর triage flow টা n8n এ (self hosted বা n8n এর hosted version) বা হাতের কাছে যে tool আছে তাতে বানাও। input হিসেবে <a href="https://github.com/arafatomer66/FDE/blob/main/labs/data/tickets.jsonl">labs/data/tickets.jsonl</a> ব্যবহার করো (prompt আর schema এর category গুলো ওই ফাইলেরগুলো দিয়ে বদলে নিও), আর সহজ মনে হলে Postgres এর জায়গায় lab 06 এর orders database। <strong>জমা দেবে:</strong> flow এর একটা screenshot আর 10 টা টিকেটের output</li>
+<li>তোমার চেনা একটা আসল process (খরচের অনুমোদন, bug triage, নতুন কর্মীর onboarding) Tidewell Freight এরটার মতো একটা টেবিলে ম্যাপ করো: step, কে করে, কী হবে। <a href="../../bn/templates/process-map.html">process map টেমপ্লেট</a> ব্যবহার করো। <strong>জমা দেবে:</strong> টেবিলটা, যেখানে প্রতিটা step এ manual, rule, LLM বা মানুষের অনুমোদন দাগ দেওয়া</li>
+<li>Tidewell Freight এর triage flow টা n8n এ (self hosted বা n8n এর hosted version) বা হাতের কাছে যে tool আছে তাতে বানাও। input হিসেবে <a href="https://github.com/arafatomer66/FDE/blob/main/labs/data/tickets.jsonl">labs/data/tickets.jsonl</a> ব্যবহার করো (prompt আর schema এর category গুলো ওই ফাইলেরগুলো দিয়ে বদলে নিও), আর সহজ মনে হলে Postgres এর জায়গায় lab 06 এর orders database। <strong>জমা দেবে:</strong> flow এর একটা screenshot আর 10 টা টিকেটের output</li>
 <li>error path যোগ করো, তারপর ইচ্ছে করে কিছু একটা ভাঙো (ভুল database password)। <strong>জমা দেবে:</strong> প্রমাণ যে টিকেটটা manual queue তে গিয়ে পড়েছে আর কাউকে alert করা হয়েছে</li>
 <li>labelled টিকেটের বিপরীতে টেস্ট করো আর সংখ্যাগুলো রিপোর্ট করো। <strong>জমা দেবে:</strong> category accuracy, low confidence এর ভাগ, আর সবচেয়ে মজার তিনটা ভুল, সাথে তুমি কী বদলাতে</li>
 <li>একই triage সাদামাটা Python এ আবার বানাও (lab 02 এ এর বেশিরভাগটাই আছে)। <strong>জমা দেবে:</strong> আধা পাতায় দুটোর তুলনা: বানাতে কত সময়, কোনটা কে maintain করতে পারত, কোনটায় কী টেস্ট করা সহজ বা কঠিন</li>
@@ -429,7 +430,7 @@ Body: {body}
 </li>
 <li><a href="#tools-youll-meet">যে tool গুলো সামনে পড়বে</a></li>
 <li><a href="#how-to-build-one-properly">ঠিকঠাকভাবে একটা বানাবে কীভাবে</a></li>
-<li><a href="#worked-example-harbor-freight-ticket-triage-in-n8n">হাতে করা উদাহরণ: n8n এ Harbor Freight এর টিকেট triage</a><ul>
+<li><a href="#worked-example-tidewell-freight-ticket-triage-in-n8n">হাতে করা উদাহরণ: n8n এ Tidewell Freight এর টিকেট triage</a><ul>
 <li><a href="#test-it-before-switching-it-on">চালু করার আগে টেস্ট করো</a></li>
 <li><a href="#what-can-go-wrong">কোথায় কোথায় গড়বড় হতে পারে</a></li>
 </ul>
@@ -449,7 +450,7 @@ Body: {body}
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>

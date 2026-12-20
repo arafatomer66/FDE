@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -125,7 +126,7 @@
 <tr>
 <td><strong>Non functional</strong></td>
 <td>কতটা ভালোভাবে?</td>
-<td>"Draft appears in under 5 seconds for 95% of tickets"</td>
+<td>"Draft appears within 8 seconds for 95% of requests"</td>
 </tr>
 <tr>
 <td><strong>Constraints</strong></td>
@@ -146,7 +147,7 @@ so that I can answer damaged item tickets without searching Confluence.
 Acceptance:
 - Given a damaged item ticket with an order number
 - When I click "Draft reply"
-- Then I see a draft within 5 seconds that cites the current damage policy
+- Then I see a draft within 8 seconds that cites the current damage policy
 - And nothing is sent until I press Send
 </code></pre></div>
 
@@ -180,10 +181,10 @@ Acceptance:
 <li>পরে কেউ প্রশ্ন তুলতে পারে এমন প্রতিটা সিদ্ধান্ত যাবে <a href="../../bn/templates/decision-log.html">decision log</a> এ, যে option গুলো বাদ দিয়েছ সেগুলো সহ</li>
 </ol>
 <h3 id="a-filled-in-spec-excerpt">পূরণ করা spec এর একটা অংশ<a class="anchor" aria-label="এই অংশের লিংক" href="#a-filled-in-spec-excerpt">#</a></h3>
-<p>Harbor Freight Co. (আমাদের কাল্পনিক কাস্টমার) এর spec এর একটা অংশ এটা, slice one এর জন্য। এটা <a href="../../bn/templates/solution-spec.html">টেমপ্লেট</a> মেনে লেখা। সব নাম আর সংখ্যা উদাহরণ।</p>
+<p>Tidewell Freight Co. (আমাদের কাল্পনিক কাস্টমার) এর spec এর একটা অংশ এটা, slice one এর জন্য, সপ্তাহ 4 এ version 1.2 তে যেমন ছিল। এটা <a href="../../bn/templates/solution-spec.html">টেমপ্লেট</a> মেনে লেখা, আর <a href="../../bn/case-study/documents.html#9-solution-spec">কেস স্টাডির ডকুমেন্টগুলোতে</a> থাকা spec এর ছোট করা রূপ। দুটোর মধ্যে কখনো অমিল হলে ওখানকারটাই ঠিক। সব নাম আর সংখ্যা উদাহরণ।</p>
 <div class="codehilite"><pre><span></span><code><span class="gh"># Solution spec: reply drafting for WISMO and damaged item tickets</span>
 
-Version: 0.3   Author: Alex Rivera (FDE)   Reviewed by (customer): Marcus Oyelaran (support lead)   Reviewed by (their engineers): Priya Nair (platform engineer)
+Version: 1.2 (week 4)   Author: Alex Rivera (FDE)   Reviewed by (customer): Marcus Oyelaran (support lead)   Reviewed by (their engineers): Priya Nair (platform engineer)
 
 <span class="gu">## 1. Problem and goal</span>
 Team B (15 agents) spends most of each WISMO and damaged item ticket looking up the
@@ -202,14 +203,14 @@ Functional
 <span class="k">-</span><span class="w"> </span>F5 Thumbs up or down on every draft, stored with the draft
 
 Non functional
-<span class="k">-</span><span class="w"> </span>N1 Draft appears in under 5 seconds for 95% of tickets
+<span class="k">-</span><span class="w"> </span>N1 Draft shown within 8 seconds for 95% of requests
 <span class="k">-</span><span class="w"> </span>N2 Handles Team B's peak hour without queueing more than 10 seconds
 <span class="k">-</span><span class="w"> </span>N3 If the model or a tool is down, the sidebar says so and the agent works as before
 
 Constraints
-<span class="k">-</span><span class="w"> </span>C1 Runs in Harbor Freight's own AWS account. The model is called through Amazon Bedrock in the same account
-<span class="k">-</span><span class="w"> </span>C2 Orders DB access is read only, through two views, no payment columns
-<span class="k">-</span><span class="w"> </span>C3 Only pages in the "current policies" Confluence space are used
+<span class="k">-</span><span class="w"> </span>C1 Runs in Tidewell Freight's own AWS account. The model is called through Amazon Bedrock in the same account
+<span class="k">-</span><span class="w"> </span>C2 Orders DB access is read only, from the replica, through one view, no payment or address columns
+<span class="k">-</span><span class="w"> </span>C3 Only pages in the "Support Policies: Current" Confluence space are indexed (added in week 4, decision D7, after a draft quoted a superseded damage policy from an old space. Versions 0.1 to 1.1 indexed every space with policies in it)
 
 <span class="gu">## 4. Acceptance criteria</span>
 | # | Given | When | Then | Test / eval |
@@ -223,7 +224,7 @@ Constraints
 <span class="gu">## 8. Failure modes</span>
 | Failure | Detection | Behaviour the user sees |
 |---------|-----------|-------------------------|
-| Model unavailable or slow | Timeout at 8 seconds, error rate alert | "Drafting unavailable right now" |
+| Model unavailable or slow | Timeout at 15 seconds, error rate alert | "Drafting unavailable right now" |
 | Orders DB down | Tool error | Draft is not produced. Message names the cause |
 | No policy section found | Retrieval returns nothing above threshold | Draft with "AGENT NOTE: no policy found, check manually" |
 </code></pre></div>
@@ -231,10 +232,11 @@ Constraints
 <p>যেগুলো খেয়াল করার মতো:</p>
 <ul>
 <li><strong>scope এর বাইরে কী, সেটা লেখা আছে।</strong> তিন নম্বর সপ্তাহে কেউ Spanish চাইলে তুমি এই লাইনটা দেখাবে আর একটা change request খুলবে</li>
-<li><strong>প্রতিটা non functional requirement এ একটা সংখ্যা আছে।</strong> "দ্রুত" টেস্ট করা যায় না। "95% এর বেলায় 5 সেকেন্ডের কম" করা যায়</li>
+<li><strong>প্রতিটা non functional requirement এ একটা সংখ্যা আছে।</strong> "দ্রুত" টেস্ট করা যায় না। "95% এর বেলায় 8 সেকেন্ডের মধ্যে" করা যায়</li>
 <li><strong>A2 তে একটা zero tolerance লাইন আছে।</strong> কিছু failure গড় দিয়ে মাপা যায় না। refund এর একটা প্রতিশ্রুতিও অনেক বেশি, তাই এর জন্য আলাদা নিয়ম</li>
 <li><strong>acceptance criteria নিজের টেস্টের নাম বলে দেয়।</strong> A1 আর A2 হয়ে যায় eval set (মডিউল 09)। A3 থেকে A5 হয় সাধারণ টেস্ট</li>
-<li><strong>কাস্টমারের দিকে দুজন reviewer.</strong> সাপোর্ট lead দেখে এটা ঠিক সমস্যাটার সমাধান করছে কি না। তাদের ইঞ্জিনিয়ার দেখে এটা তাদের stack এ টিকে থাকতে পারবে কি না</li>
+<li><strong>কাস্টমারের দিকে দুজন reviewer।</strong> সাপোর্ট lead দেখে এটা ঠিক সমস্যাটার সমাধান করছে কি না। তাদের ইঞ্জিনিয়ার দেখে এটা তাদের stack এ টিকে থাকতে পারবে কি না</li>
+<li><strong>C3 বলে দেয় এটা কবে আর কেন এসেছে।</strong> Alex যে spec দেখে বানিয়েছিল তাতে এটা ছিল না। এটা এসেছে সপ্তাহ 4 এর incident থেকে। Pilot এর মাঝপথে কোনো constraint জানতে পারলে সেটা তারিখ আর তার পেছনের সিদ্ধান্তসহ লেখো, যাতে পরে কেউ না ভাবে যে আসল design এটাকে পাত্তা দেয়নি</li>
 </ul>
 <h3 id="the-spec-review-meeting">spec রিভিউ মিটিং<a class="anchor" aria-label="এই অংশের লিংক" href="#the-spec-review-meeting">#</a></h3>
 <p>তিরিশ মিনিট, সাপোর্ট lead আর তাদের একজন ইঞ্জিনিয়ার। আমি আসলে যা বলি:</p>
@@ -292,20 +294,23 @@ Constraints
 <li>যে রিস্কগুলো estimate উড়িয়ে দিতে পারে সেগুলোর লিস্ট করো</li>
 <li>মানুষ যেগুলো ভুলে যায় সেগুলোর জন্য সময় যোগ করো: security রিভিউ, অ্যাক্সেস, eval, ইউজার training, handover</li>
 </ol>
-<div class="codehilite"><pre><span></span><code>| Piece                        | Best | Likely | Worst | Assumes                  |
-|------------------------------|------|--------|-------|--------------------------|
-| Zendesk sidebar app          | 2d   | 3d     | 5d    | Admin access to sandbox  |
-| Orders + tracking tools      | 2d   | 4d     | 8d    | Read replica available   |
-| Policy retrieval + citations | 2d   | 3d     | 5d    | One "current" space      |
-| Eval set (150 cases)         | 2d   | 3d     | 4d    | QA team lead 4 hrs/week  |
-| Security review support      | 1d   | 2d     | 10d   | Review starts week 0     |
-| Onboarding + handover        | 2d   | 3d     | 4d    |                          |
+<p>Tidewell Freight এর spec থেকে build estimate টা এই, হুবহু <a href="../../bn/case-study/documents.html#9-solution-spec">কেস স্টাডিতে</a> যেমন আছে:</p>
+<div class="codehilite"><pre><span></span><code>| Piece                        | Best | Likely | Worst | Assumes                                   |
+|------------------------------|------|--------|-------|-------------------------------------------|
+| Sidebar app                  | 2d   | 3d     | 5d    | Priya can install private apps            |
+| Tools: orders, tracking      | 1d   | 2d     | 6d    | Replica access on time                    |
+| Policy index and retrieval   | 1d   | 2d     | 3d    | One current version of each policy        |
+| Prompt, schema, eval harness | 2d   | 3d     | 4d    | Elena's graded references by week 1, Thu  |
+| Logging and dashboard        | 1d   | 1d     | 2d    |                                           |
+| Total                        | 7d   | 11d    | 20d   |                                           |
 </code></pre></div>
 
-<p>likely মোট সংখ্যাটা বলো range সহ, আর যে একটা assumption সবচেয়ে বেশি জরুরি সেটার নাম বলো। উপরের টেবিলে সেটা দাঁড়ায় likely 18 দিন, best 11, worst 36, আর মুখে আমি যা বলতাম:</p>
+<p>এগুলো আমার build এর দিন। মানুষ যে অপেক্ষাগুলো ভুলে যায় (security রিভিউ, database অ্যাক্সেস, ট্রেনিং, handover), সেগুলো ক্যালেন্ডারের সময়, build এর দিন না। তাই ওগুলো যায় pilot প্ল্যানের টাইমলাইনে আর <a href="../../bn/guide/23-security-procurement-legal.html">মডিউল 23</a> এর tracker এ, প্রতিটা একজন owner আর একটা তারিখসহ। ওগুলোকে build estimate এর ভেতরে চাপা দিও না, যেখানে পিছিয়ে যাচ্ছে কি না কেউ দেখতেই পায় না।</p>
+<p>likely মোট সংখ্যাটা বলো range সহ, আর যে একটা assumption সবচেয়ে বেশি জরুরি সেটার নাম বলো। উপরের টেবিলে সেটা দাঁড়ায় likely 11 দিন, best 7, worst 20, আর মুখে আমি যা বলতাম:</p>
 <blockquote>
-<p>"বানাতে সাড়ে তিন সপ্তাহের মতো লাগবে, এটাই সবচেয়ে সম্ভাব্য। প্রথম দিনেই অ্যাক্সেস পেয়ে গেলে দুই সপ্তাহেও হতে পারে। বড় রিস্ক হলো security রিভিউ: ওটা দেরিতে শুরু হলে শুধু ওটাই আরও দুই সপ্তাহ যোগ করতে পারে। আমরা কি এই সপ্তাহেই ওটা শুরু করতে পারি?"</p>
+<p>"বানাতে সম্ভবত এগারো কর্মদিবসের মতো লাগবে, মানে দুই সপ্তাহের একটু বেশি। Orders database এর অ্যাক্সেস প্রথম দিনেই পেয়ে গেলে সাত দিন। সবচেয়ে খারাপ হলে বিশ দিন, মোটামুটি চার সপ্তাহ, আর সেখানে নিয়ে যাবে ওই অ্যাক্সেসটাই। আমরা কি আজই ওটার request করে দিতে পারি?"</p>
 </blockquote>
+<p>সবচেয়ে খারাপটা প্রায় ঘটেই গিয়েছিল। Replica অ্যাক্সেস পেতে লেগেছিল 6 কর্মদিবস, কথা ছিল 2, এর মধ্যে build চলেছে একটা sample export দিয়ে, আর আসল build লেগেছিল 12 দিন: likely সংখ্যার একটু বেশি, range এর বেশ ভেতরেই। দ্বিতীয় assumption, মানে প্রতিটা policy এর একটাই চালু ভার্সন, সেটাও ভুল ছিল, আর তাতে সপ্তাহ 4 এ একটা দিন গেছে।</p>
 <p>কখনো একটা মাত্র সংখ্যা দিও না। একটা সংখ্যা মানেই একটা প্রতিশ্রুতি হয়ে যায়, আর সৎ উত্তর হলো range টা।</p>
 <h3 id="decision-table-how-much-spec-does-this-need">Decision টেবিল: এটার জন্য কতটুকু spec লাগবে?<a class="anchor" aria-label="এই অংশের লিংক" href="#decision-table-how-much-spec-does-this-need">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
@@ -337,7 +342,7 @@ Constraints
 <h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
 <ol>
 <li>সম্প্রতি বানিয়েছ এমন একটা ফিচার নাও। তার জন্য চার রকমের requirement লেখো, প্রতিটার তিনটা করে। <strong>জমা দেবে:</strong> এক পাতা। যে requirement এ কোনো সংখ্যা নেই বা কোনো টেস্ট নেই, প্রতিটায় দাগ দাও</li>
-<li>উপরের অংশে Harbor Freight এর spec এর যে section গুলো বাদ গেছে (2 ইউজার আর story, 6 data flow, 7 interface) সেগুলো <a href="../../bn/templates/solution-spec.html">টেমপ্লেট</a> ধরে লেখো। <strong>জমা দেবে:</strong> সম্পূর্ণ spec</li>
+<li>উপরের অংশে Tidewell Freight এর spec এর যে section গুলো বাদ গেছে (2 ইউজার আর story, 6 data flow, 7 interface) সেগুলো <a href="../../bn/templates/solution-spec.html">টেমপ্লেট</a> ধরে লেখো। <strong>জমা দেবে:</strong> সম্পূর্ণ spec</li>
 <li>তোমার spec টা plan mode এ একটা coding agent কে দাও আর শুধু একটা plan চাও। <strong>জমা দেবে:</strong> ওর plan এ যত প্রশ্ন বা ভুল assumption আছে তার লিস্ট। প্রতিটাই তোমার spec এর একটা ফাঁক। spec ঠিক করো আর আবার করো, যতক্ষণ না plan টা একঘেয়ে লাগে</li>
 <li>ওই একই ফিচারের architecture ডায়াগ্রাম আর data flow টেবিল আঁকো। <strong>জমা দেবে:</strong> একটা ডায়াগ্রাম, একটা টেবিল, আর "যে সিদ্ধান্তগুলো লিখে রাখবে" থেকে সাতটা সিদ্ধান্ত, প্রতিটার এক লাইনের কারণ সহ, <a href="../../bn/templates/decision-log.html">decision log</a> এ তোলা</li>
 <li>বানানোর কাজটা estimate করো assumption সহ একটা range টেবিলে। তারপর বানাও (বা দেখো আসলে কত সময় লেগেছিল) আর মিলিয়ে দেখো। <strong>জমা দেবে:</strong> টেবিলটা, একটা "actual" column সহ, আর সবচেয়ে বড় ভুলটা নিয়ে এক বাক্য</li>
@@ -413,7 +418,7 @@ Constraints
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>

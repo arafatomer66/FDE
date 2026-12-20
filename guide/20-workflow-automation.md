@@ -47,9 +47,9 @@ All of these can call HTTP APIs, and the workflow tools above offer AI steps of 
 7. **Test with real past cases** before switching it on
 8. **Hand it to an owner** who can open and change the flow
 
-## Worked example: Harbor Freight ticket triage in n8n
+## Worked example: Tidewell Freight ticket triage in n8n
 
-Harbor Freight Co. (our fictional customer) gets about 40,000 tickets a month. In the [case study](../case-study/README.md), routing tickets by category went on the phase 2 list. This is what building it could look like. Before any reply is drafted, someone has to read each ticket, decide what it is, and find the order. That's a fixed process with one judgment step, which makes it a workflow, not an agent.
+Tidewell Freight Co. (our fictional customer) gets about 40,000 tickets a month. In the [case study](../case-study/README.md), routing tickets by category went on the phase 2 list. This is what building it could look like. Before any reply is drafted, someone has to read each ticket, decide what it is, and find the order. That's a fixed process with one judgment step, which makes it a workflow, not an agent.
 
 The process map, marked up (step 2 of "How to build one properly"):
 
@@ -68,7 +68,7 @@ Here's the build, node by node. Node names are n8n's own. I'm describing setting
 
 **Node 2. Edit Fields (Set).** Keep only what the rest of the flow needs: ticket ID, subject, body, requester ID. Dropping everything else means less personal data flowing through every later node and into the execution log.
 
-**Node 3. Basic LLM Chain, with an AWS Bedrock Chat Model sub node and a Structured Output Parser sub node.** Harbor Freight reaches Claude through Amazon Bedrock in its own AWS account ([module 05](05-platform-decisions.md)), so the flow uses the Bedrock sub node with an AWS credential. On the direct API you would use the Anthropic Chat Model sub node instead. The prompt asks for a classification and an extraction, nothing else:
+**Node 3. Basic LLM Chain, with an AWS Bedrock Chat Model sub node and a Structured Output Parser sub node.** Tidewell Freight reaches Claude through Amazon Bedrock in its own AWS account ([module 05](05-platform-decisions.md)), so the flow uses the Bedrock sub node with an AWS credential. On the direct API you would use the Anthropic Chat Model sub node instead. The prompt asks for a classification and an extraction, nothing else:
 
 ```
 Classify this support ticket and extract the order number.
@@ -187,8 +187,8 @@ Ask "who will own this in six months?" before you choose. An ops lead can own an
 
 ## Practice
 
-1. Map a real process you know (expense approval, bug triage, onboarding a new hire) as a table like the Harbor Freight one: step, who, becomes. Use the [process map template](../templates/process-map.md). **Deliverable:** the table, with every step marked manual, rule, LLM or human approval
-2. Build the Harbor Freight triage flow in n8n (self hosted or n8n's hosted version) or any tool you have. Use [labs/data/tickets.jsonl](../labs/data/tickets.jsonl) as input (swap the categories in the prompt and schema for the ones in that file) and the lab 06 orders database in place of Postgres if that's easier. **Deliverable:** a screenshot of the flow and the output for 10 tickets
+1. Map a real process you know (expense approval, bug triage, onboarding a new hire) as a table like the Tidewell Freight one: step, who, becomes. Use the [process map template](../templates/process-map.md). **Deliverable:** the table, with every step marked manual, rule, LLM or human approval
+2. Build the Tidewell Freight triage flow in n8n (self hosted or n8n's hosted version) or any tool you have. Use [labs/data/tickets.jsonl](../labs/data/tickets.jsonl) as input (swap the categories in the prompt and schema for the ones in that file) and the lab 06 orders database in place of Postgres if that's easier. **Deliverable:** a screenshot of the flow and the output for 10 tickets
 3. Add the error path, then break something on purpose (wrong database password). **Deliverable:** proof the ticket ended up in the manual queue and someone was alerted
 4. Test it against labelled tickets and report the numbers. **Deliverable:** category accuracy, low confidence share, and the three most interesting misses with what you'd change
 5. Rebuild the same triage as plain Python (lab 02 is most of it). **Deliverable:** half a page comparing the two: build time, who could maintain each, what each makes easy or hard to test

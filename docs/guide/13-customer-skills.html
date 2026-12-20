@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -171,7 +172,7 @@
 <p>Three mistakes to avoid: pitching the product in the interview, asking "would you use an AI that does X?" (people say yes to be polite), and accepting "it takes about ten minutes" without watching it happen.</p>
 <h3 id="map-the-current-process-step-by-step">Map the current process step by step<a class="anchor" aria-label="Link to this section" href="#map-the-current-process-step-by-step">#</a></h3>
 <p>During the walk through, write every step down: who does it, in which tool, how long it takes, and what goes wrong. Use <a href="../templates/process-map.html">templates/process-map.md</a>. This is where the use case comes from.</p>
-<p>Worked example: one damaged item ticket at Harbor Freight Co. (fictional, with made up timings from sitting next to Team B agents):</p>
+<p>Worked example: one damaged item ticket at Tidewell Freight Co. (fictional, with made up timings from sitting next to Team B agents):</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -257,7 +258,7 @@
 <p>Send it the same day, one page (<a href="../templates/discovery-summary.html">templates/discovery-summary.md</a>). People correct a written summary. They don't correct what they think you understood.</p>
 <p>Worked example (fictional):</p>
 <blockquote>
-<p><strong>Subject: Harbor Freight support discovery, what we heard</strong></p>
+<p><strong>Subject: Tidewell Freight support discovery, what we heard</strong></p>
 <p><strong>Goal.</strong> Get through peak season (November and December, about 60% more tickets) without hiring 20 temporary agents.</p>
 <p><strong>What we saw.</strong> 60 agents, about 40,000 tickets a month. 38% are "where is my order", 14% are damaged or wrong item. On those, agents spend most of their time looking things up in three systems and retyping policy text. New agents take about 6 weeks to reach full speed.</p>
 <p><strong>The number.</strong> Average handle time on those two ticket types. Quality is already measured: QA scores 5% of tickets on a 100 point rubric.</p>
@@ -287,7 +288,7 @@
 <li><strong>Actions:</strong> who does what by when. One name per action, never "the team"</li>
 <li><strong>Open questions:</strong> what's unresolved and who owns finding out</li>
 </ul>
-<p>End the email with: "If I got anything wrong, tell me by tomorrow, otherwise I'll treat this as agreed." Silence then counts as confirmation.</p>
+<p>End the email with a deadline: "If I got anything wrong, tell me by tomorrow noon, otherwise I'll treat this as agreed." The rule: silence after a written recap with a stated deadline is accepted as agreement on what the recap says, and you log it as "no corrections by the deadline". Silence after a recap with no deadline, or after something said only out loud, is not agreement. And for anything that changes scope, measures, money or data, get an explicit yes even when nobody objected</p>
 <p><strong>Decision log.</strong> One running table for the whole engagement (<a href="../templates/decision-log.html">templates/decision-log.md</a>). Every decision that affects scope, measures, data, design or dates gets a row:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -404,7 +405,7 @@
 <li><strong>"The AI got it wrong!"</strong> Thank them, get the example, add it to the eval set, show the fix next week</li>
 <li><strong>"Why is this taking so long?"</strong> Show what's blocking, what you're doing, what you need from them</li>
 <li><strong>"Can't it just do everything?"</strong> Back to the narrow slice and the measured result</li>
-<li><strong>Silence after your summary email.</strong> Don't assume agreement on anything important. Ask the sponsor directly in the next call and log the answer</li>
+<li><strong>Silence after your summary email.</strong> Same rule as for meeting notes. If the email stated a deadline and it passed, the recap stands as agreed: log it and move on. If there was no deadline, don't assume agreement: ask directly in the next call and log the answer. Either way, scope, measures, money and data need an explicit yes, so ask the sponsor for that in words</li>
 </ul>
 <h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
@@ -484,7 +485,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>

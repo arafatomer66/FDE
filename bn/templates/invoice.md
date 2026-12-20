@@ -29,8 +29,11 @@
 | | | | **Subtotal** | |
 | | | | **Tax (ধরন আর হার, অথবা কারণসহ "not applicable")** | |
 | | | | **Total due** | |
+| | | | **Tax the client will deduct at source, if any** | (পরিমাণ আর হার, অথবা "none"। কিছু কাটা হলে ক্লায়েন্ট সরকারি রসিদ পাঠাবেন, আর সেই অংশটা পরিশোধ হয়েছে বলে ধরা হবে) |
 
 **Currency:**
+
+**Purpose of payment:** (এক লাইনের সোজা একটা বাক্য, যেটা দিয়ে তোমার ব্যাংক আসা টাকাটা মিলিয়ে নিতে পারে, যেমন "Payment for software development and IT consulting services under agreement ___"। তোমার ব্যাংক কোন ভাষা চায় জিজ্ঞেস করে নাও। বিদেশ থেকে পেমেন্ট হলে ক্লায়েন্টকে বলো ইনভয়েস নম্বর আর এই লাইনটা ট্রান্সফারের payment details এ লিখে দিতে)
 
 **কীভাবে টাকা দেবেন।**
 
@@ -41,6 +44,7 @@
 | Bank and branch | |
 | Account number / IBAN | |
 | SWIFT / routing code (বিদেশ থেকে পেমেন্ট এর জন্য) | |
+| Payment service, ব্যাংক ট্রান্সফারের বদলে ব্যবহার করলে | (সার্ভিসের নাম আর যে অ্যাকাউন্টে টাকা যায়। শুধু এমন সার্ভিস, যেটা তোমার দেশে চলে বলে তুমি নিশ্চিত হয়েছ) |
 | Reference to quote | (ইনভয়েস নম্বরটা) |
 | Transfer fees | কে দেবেন (যিনি পাঠান / যিনি পান / যে যার নিজেরটা), চুক্তিতে যেমন লেখা |
 
@@ -102,3 +106,49 @@
 **Notes.** Payable within 7 days, as agreed. Thank you, Kamal.
 
 দ্বিতীয় ইনভয়েস, বাকি 30,000 এর জন্য TA-009, গিয়েছিল 25 এপ্রিল, ফলাফলের সামারির সাথে।
+
+## পূরণ করা উদাহরণ: বিদেশি ক্লায়েন্ট, পেমেন্ট USD তে
+
+কাল্পনিক। "Larchmont Tools Ltd." হলো বাংলাদেশের বাইরের একটা বানানো সফটওয়্যার কোম্পানি, যারা একটা ছোট evaluation প্রজেক্টের জন্য Tania কে নিয়েছিল। পরিমাণটা কোনো প্রস্তাবিত রেট না, আর ব্যাংকের তথ্যগুলো placeholder। এটা দেখায় বিদেশ থেকে পেমেন্ট এলে বাড়তি কোন লাইনগুলো লাগে। কেন লাগে সেটা বুঝিয়েছে [মডিউল 25](../guide/25-remote-and-freelance-routes.md#getting-paid-as-a-contractor-the-concepts): বিদেশ থেকে যে টাকা আসে, তোমার বাংলাদেশি ব্যাংক ইনভয়েস আর চুক্তিকেই তার প্রমাণ হিসেবে দেখে, তাই এগুলো পেমেন্ট এর সাথে হুবহু মিলতে হবে।
+
+**INVOICE**
+
+| | |
+|---|---|
+| **Invoice number** | TA-012 |
+| **Invoice date** | 2 June |
+| **Due date** | 16 June |
+| **Agreement reference** | LT-01, dated 12 May |
+
+| From | To |
+|------|----|
+| Tania Ahmed | Larchmont Tools Ltd. |
+| Dhaka, Bangladesh | (the client's registered address abroad) |
+| tania@example.com | Accounts payable, ap@example.com. Approver: their head of support |
+| Tax number: (as her accountant advised) | Purchase order: PO-4471 |
+
+| # | Description | Quantity | Unit price | Amount |
+|---|-------------|----------|------------|--------|
+| 1 | Evaluation set and test harness for the support reply assistant, as in agreement LT-01, section 2. Final instalment, 50% of the fixed fee | 1 | 1,200.00 | 1,200.00 |
+| | | | **Subtotal** | 1,200.00 |
+| | | | **Tax** | Not charged by Tania. Any tax on her income she handles in Bangladesh, as her accountant advised |
+| | | | **Total due** | 1,200.00 |
+| | | | **Tax the client will deduct at source** | None. Larchmont's accountant confirmed by email on 20 May that they don't deduct any. If that changes, they send the official receipt and the deducted amount counts as paid |
+
+**Currency:** USD. The price is fixed in US dollars, as the agreement says, so the exchange rate is Tania's to manage, not the client's.
+
+**Purpose of payment:** Payment for software and IT services (evaluation set and test harness) under agreement LT-01, invoice TA-012.
+
+| | |
+|---|---|
+| Method | International bank transfer (SWIFT) |
+| Account name | Tania Ahmed |
+| Bank and branch | Example Bank, Example Branch, Dhaka, Bangladesh |
+| Account number | 0000 0000 0000 |
+| SWIFT code | EXAMPLEXXX (placeholder) |
+| Reference to quote | TA-012, and the purpose line above |
+| Transfer fees | Sender pays its own bank's fees. Any intermediary bank fees come off the amount received, as agreement LT-01 says |
+
+**Notes.** Payable within 14 days, as agreed. Please put "TA-012" and the purpose line in the payment details so my bank can match it. Thank you.
+
+এরপর যা হলো: 13 June 1,186.50 USD এসে পৌঁছাল, ইনভয়েসের চেয়ে 13.50 কম, কারণ মাঝের একটা ব্যাংক ফি কেটে নিয়েছে। টাকাটা অ্যাকাউন্টে তোলার আগে Tania র ব্যাংক ইনভয়েস আর চুক্তি চাইল, আর উনি সেদিনই দুটো পাঠিয়ে দিলেন। উনি রেকর্ডে লিখলেন আসলে যত টাকা হাতে এসেছে সেটা, ইনভয়েসের মোট না। Larchmont যদি ব্যাংকের বদলে কোনো payment service দিয়ে দিতে চাইত, উনি আগে দেখে নিতেন সেই সার্ভিস বাংলাদেশি অ্যাকাউন্টে টাকা পাঠায় কি না (আমি কী নিশ্চিত হতে পেরেছি আর কী পারিনি, সেটা আছে [মডিউল 25](../guide/25-remote-and-freelance-routes.md#bangladesh-payment-routes-checked-20-december-2026) এ), আর "কীভাবে টাকা দেবেন" টেবিলে তার নাম বসিয়ে দিতেন।

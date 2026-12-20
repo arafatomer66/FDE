@@ -83,9 +83,10 @@ Summary here, detail in the [support model](support-model.md).
 
 | Severity | Meaning | Response target | Fix or workaround target |
 |----------|---------|-----------------|--------------------------|
-| 1 | Wrong output reached a customer, or data exposed, or down for everyone | | |
-| 2 | Degraded for many users, workaround exists | | |
-| 3 | One user, minor, or a question | | |
+| 1 Critical | Wrong output reached a customer or a system of record, or data exposed, or down for everyone | | |
+| 2 High | Degraded for many users, or quality clearly below normal. A workaround exists | | |
+| 3 Normal | One user affected, minor fault | | |
+| 4 Request | Question, idea, change request | | |
 
 **Hypercare:** from ___ to ___ the FDE is still on call via ___. After that date, requests go through ___.
 

@@ -31,7 +31,7 @@ The order differs between companies, but the pieces are much the same:
 
 These run partly in parallel and each has its own owner. Nobody at the customer is watching all seven. That's the gap you fill.
 
-For a feel of the order and the waits, here is how the fictional Harbor Freight pilot went (full table in the [case study](../case-study/README.md#before-week-0-the-paperwork)): NDA and supplier onboarding started a month before week 0, the master agreement was signed the Friday before, the security questionnaire arrived in week 0, the one pager went out the day the use case was chosen, approval for a limited read only pilot came at the end of week 1, the pilot order form was signed with the pilot plan, and approval for production took until week 6. That was a fast one, because the model ran in the customer's own cloud account and no new data processing agreement was needed.
+For a feel of the order and the waits, here is how the fictional Tidewell Freight pilot went (full table in the [case study](../case-study/README.md#before-week-0-the-paperwork)): NDA and supplier onboarding started a month before week 0, the master agreement was signed the Friday before, the security questionnaire arrived and was answered in week 0, the one pager went out the day the use case was chosen, an interim approval to use masked historical tickets for the eval set came on the Monday of week 1, approval for a limited read only pilot with live tickets came at the end of week 1, the pilot order form was signed with the pilot plan, and approval for production took until week 6. That was a fast one, because the model ran in the customer's own cloud account and no new data processing agreement was needed.
 
 ## The documents, at concept level
 
@@ -103,7 +103,7 @@ Data access is a negotiation, and the other side's job is to say no to anything 
 6. **Time box and log.** Offer an end date for the access and say what will be logged. Offer to have access removed at handover, then actually do it
 7. **Put it in writing.** One request, one page, so it can be forwarded to whoever approves
 
-### Worked example: the Harbor Freight request
+### Worked example: the Tidewell Freight request
 
 Fictional. The people are the cast of the [case study](../case-study/documents.md): Alex Rivera is the FDE, Sam Kowalski the database administrator who owns the orders DB, Priya Nair the platform engineer and Zendesk admin, Tom Becker the IT security lead.
 
@@ -132,7 +132,7 @@ One table, updated twice a week, linked from the weekly update. This is the sing
 | 1 | Legal | NDA | Legal counsel | Nina Brandt (account lead) | Before kickoff | Signed | None | None |
 | 2 | Procurement | Vendor onboarding | Procurement | Nina Brandt | Week 0 | Done | None | None |
 | 3 | Legal | Master services agreement | Legal counsel | Our legal team | Before week 0 | Signed | None | None |
-| 4 | Security | Questionnaire | Tom Becker (IT security lead) | Our security team, FDE for deployment questions | Week 1, Tue | In progress | 12 deployment questions with FDE, due Tuesday | None |
+| 4 | Security | Questionnaire | Tom Becker (IT security lead) | Our security team, FDE for deployment questions | Week 0, Thu | Answered week 0, Thu. Tom reviewing. Interim approval for masked historical tickets given Monday | Tom's sign off after the architecture call | None |
 | 5 | Security | Architecture and data flow call | Tom Becker | FDE | Week 1, Thu | Booked | Thursday | None |
 | 6 | Privacy | Is a new DPA needed? | Legal counsel | Our legal team, Nina Brandt | Before real data | Answer expected Wednesday | Likely no: the model runs in their own AWS account under their existing AWS agreement, and our services contract covers the FDE's access | Waiting on customer |
 | 7 | Legal | Pilot order form (the SOW) | Dana Whitfield (COO), Li Chen (CFO) | Nina Brandt | Week 1, Mon | Signed with the pilot plan | None | None |
@@ -140,7 +140,7 @@ One table, updated twice a week, linked from the weekly update. This is the sing
 | 9 | Access | Read only service account, one view on the orders replica | Sam Kowalski | FDE | Week 1, Tue | Late. Requested week 0, Fri | Marcus asked to help unblock | Depends on 4 and 5 for use with real data |
 | 10 | Access | Zendesk sandbox and sidebar app install rights | Priya Nair (platform engineer, Zendesk admin) | FDE | Week 2, Tue | Not started | Install after pilot approval | Depends on 4 and 5 |
 
-The rows are a made up example for Harbor Freight Co., as the tracker stood in the middle of week 1. They agree with the [case study](../case-study/documents.md): no new DPA was needed in the end, Sam owns the orders database, and Priya is the Zendesk admin. Notice rows 9 and 10 depend on rows 4 and 5. Finding those dependencies early is the point of the tracker. The security side of it, filled in, is the [security one pager](../case-study/documents.md#10-security-one-pager) in the case study documents.
+The rows are a made up example for Tidewell Freight Co., as the tracker stood in the middle of week 1. They agree with the [case study](../case-study/documents.md): no new DPA was needed in the end, Sam owns the orders database, and Priya is the Zendesk admin. Notice rows 9 and 10 depend on rows 4 and 5. Finding those dependencies early is the point of the tracker. The security side of it, filled in, is the [security one pager](../case-study/documents.md#10-security-one-pager) in the case study documents.
 
 ## Practice
 

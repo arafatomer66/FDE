@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -171,7 +172,7 @@
 <p>তিনটা ভুল এড়িয়ে চলো: ইন্টারভিউ এর মধ্যে product এর pitch দেওয়া, "X করে এমন একটা AI থাকলে ব্যবহার করতেন?" জিজ্ঞেস করা (মানুষ ভদ্রতা করে হ্যাঁ বলে দেয়), আর নিজের চোখে না দেখে "এই মিনিট দশেক লাগে" মেনে নেওয়া।</p>
 <h3 id="map-the-current-process-step-by-step">এখনকার process টা ধাপে ধাপে ম্যাপ করো<a class="anchor" aria-label="এই অংশের লিংক" href="#map-the-current-process-step-by-step">#</a></h3>
 <p>Walk through চলার সময় প্রতিটা ধাপ লিখে ফেলো: কে করে, কোন tool এ, কতক্ষণ লাগে, আর কী গোলমাল হয়। <a href="../../bn/templates/process-map.html">templates/process-map.md</a> ব্যবহার করো। Use case টা এখান থেকেই বের হয়।</p>
-<p>উদাহরণ ধরে দেখি: Harbor Freight Co. এ একটা damaged item টিকেট (কাল্পনিক, সময়গুলো বানানো, Team B এর agent দের পাশে বসে নেওয়া ধরে):</p>
+<p>উদাহরণ ধরে দেখি: Tidewell Freight Co. এ একটা damaged item টিকেট (কাল্পনিক, সময়গুলো বানানো, Team B এর agent দের পাশে বসে নেওয়া ধরে):</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -257,7 +258,7 @@
 <p>সেদিনই পাঠাও, এক পাতায় (<a href="../../bn/templates/discovery-summary.html">templates/discovery-summary.md</a>)। লিখিত summary তে মানুষ ভুল ধরিয়ে দেয়। তুমি কী বুঝেছ বলে ওরা মনে মনে ধরে নিয়েছে, সেটার ভুল কেউ ধরায় না।</p>
 <p>উদাহরণ (কাল্পনিক):</p>
 <blockquote>
-<p><strong>Subject: Harbor Freight support discovery, আমরা যা শুনলাম</strong></p>
+<p><strong>Subject: Tidewell Freight support discovery, আমরা যা শুনলাম</strong></p>
 <p><strong>লক্ষ্য।</strong> 20 জন temporary agent না নিয়েই peak season পার করা (নভেম্বর আর ডিসেম্বর, প্রায় 60% বেশি টিকেট)।</p>
 <p><strong>আমরা যা দেখলাম।</strong> 60 জন agent, মাসে প্রায় 40,000 টিকেট। 38% হলো "আমার order কোথায়", 14% damaged বা ভুল item। এগুলোতে agent দের বেশিরভাগ সময় যায় তিনটা সিস্টেমে তথ্য খুঁজতে আর policy র লেখা আবার টাইপ করতে। নতুন agent দের পুরো গতিতে আসতে প্রায় 6 সপ্তাহ লাগে।</p>
 <p><strong>সংখ্যাটা।</strong> এই দুই ধরনের টিকেটে গড় handle time। মান আগে থেকেই মাপা হয়: QA টিম 5% টিকেট 100 পয়েন্টের rubric এ স্কোর করে।</p>
@@ -287,7 +288,7 @@
 <li><strong>Actions:</strong> কে কী করবে, কবের মধ্যে। প্রতি action এ একটাই নাম, কখনও "টিম" না</li>
 <li><strong>Open questions:</strong> কী এখনও ঝুলে আছে আর সেটা বের করার দায়িত্ব কার</li>
 </ul>
-<p>ইমেইলটা শেষ করো এভাবে: "আমি কিছু ভুল লিখে থাকলে কালকের মধ্যে জানাবেন, নইলে এটাকেই সবার সম্মতি বলে ধরে নেব।" তখন চুপ থাকাটাই সম্মতি হিসেবে গণ্য হয়।</p>
+<p>ইমেইলটা শেষ করো একটা deadline দিয়ে: "আমি কিছু ভুল লিখে থাকলে কাল দুপুরের মধ্যে জানাবেন, নইলে এটাকেই সবার সম্মতি বলে ধরে নেব।" নিয়মটা হলো: লিখিত recap এ deadline বলা থাকলে, আর সেই deadline পর্যন্ত কেউ কিছু না বললে, recap এ যা লেখা আছে তাতে সম্মতি ধরা হবে, আর তুমি সেটা লগ করবে "deadline এর মধ্যে কোনো সংশোধন আসেনি" বলে। Deadline ছাড়া recap এর পরে চুপ থাকা, বা শুধু মুখে বলা কোনো কথার পরে চুপ থাকা, সম্মতি না। আর scope, মাপকাঠি, টাকা বা ডেটা বদলায় এমন যেকোনো কিছুর জন্য স্পষ্ট "হ্যাঁ" নিয়ে নাও, কেউ আপত্তি না করলেও।</p>
 <p><strong>Decision log।</strong> পুরো engagement এর জন্য একটাই চলমান টেবিল (<a href="../../bn/templates/decision-log.html">templates/decision-log.md</a>)। Scope, মাপকাঠি, ডেটা, design বা তারিখে প্রভাব ফেলে এমন প্রতিটা সিদ্ধান্তের জন্য একটা সারি:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -404,7 +405,7 @@
 <li><strong>"AI তো ভুল করল!"</strong> ধন্যবাদ দাও, উদাহরণটা নাও, eval set এ যোগ করো, পরের সপ্তাহে fix টা দেখাও</li>
 <li><strong>"এত সময় লাগছে কেন?"</strong> দেখাও কী আটকে রেখেছে, তুমি কী করছ, আর ওদের কাছ থেকে তোমার কী দরকার</li>
 <li><strong>"এটা কি সব কিছুই করে দিতে পারে না?"</strong> ফিরে যাও সেই সরু slice আর মাপা ফলাফলে</li>
-<li><strong>Summary ইমেইলের পরে নীরবতা।</strong> গুরুত্বপূর্ণ কোনো কিছুতে ধরে নিও না যে সবাই রাজি। পরের কলে sponsor কে সরাসরি জিজ্ঞেস করো আর উত্তরটা লগ করে রাখো</li>
+<li><strong>Summary ইমেইলের পরে নীরবতা।</strong> মিটিং নোটের মতো একই নিয়ম। ইমেইলে deadline বলা থাকলে আর সেটা পার হয়ে গেলে recap টাই সম্মতি হিসেবে দাঁড়ায়: লগ করো, সামনে এগোও। Deadline না থাকলে ধরে নিও না যে সবাই রাজি: পরের কলে সরাসরি জিজ্ঞেস করো আর উত্তরটা লগ করে রাখো। যেটাই হোক, scope, মাপকাঠি, টাকা আর ডেটার জন্য স্পষ্ট "হ্যাঁ" লাগবে, তাই sponsor এর কাছে সেটা মুখে চেয়ে নাও</li>
 </ul>
 <h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
 <ol>
@@ -484,7 +485,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>

@@ -2,9 +2,12 @@
 
 Lab 04 retrieves whole documents from a folder of six with a keyword scorer. That is fine
 for learning citations and useless at customer scale. This lab is the retrieval half of a
-real RAG system, on a knowledge base big enough to get things wrong: 26 Harbor Freight Co.
+real RAG system, on a knowledge base big enough to get things wrong: 26 Tidewell Freight Co.
 help and policy documents in data/kb, cut into more than 160 chunks, and 72 labelled
 questions in data/hybrid_eval.jsonl (keyword style, paraphrases, and ones with typos).
+Each question has a "split": 48 are "dev", which you tune on, and 24 (every third) are
+"test", held out. The report shows the full table on dev and a summary line per stage on
+test. Tune on dev only, or the test numbers stop meaning anything.
 
 The pipeline, one small function per stage:
 1. chunk    one chunk per section, long sections split into overlapping windows. Every
@@ -42,13 +45,27 @@ for a few thousand chunks), metadata filters and per user access control on chun
 documents change.
 
 Run offline (no credentials, no network):
-  python 11_hybrid_retrieval.py                      the before and after table
+  python 11_hybrid_retrieval.py                      the before and after table on dev, test summarised
+  python 11_hybrid_retrieval.py --split test         the full table on the held out split, for the write up
   python 11_hybrid_retrieval.py --query "my parcel got soaked"    top 5 per stage
   python 11_hybrid_retrieval.py --chunks             how the corpus was chunked
   python -m pytest tests/test_hybrid_retrieval.py
 Run live:
-  python 11_hybrid_retrieval.py --rerank model       rerank with Claude (72 short calls)
+  python 11_hybrid_retrieval.py --rerank model       rerank with Claude (one short call per question)
   EMBEDDER=provider python 11_hybrid_retrieval.py    after you fill in provider_embed_batch
+  EMBEDDER=my_embed:embed python 11_hybrid_retrieval.py    or point it at your own function
+
+Swapping in a real embedding model, and what to expect:
+  The adapter contract is in provider_embed_batch below: a list of texts and a kind
+  ("document" or "query") in, one vector per text out, same order. Write that one
+  function for the provider the customer approved, then run the report again. Expect the
+  paraphrase column to move most, because that is the one place the stand in has nothing
+  to go on. Expect the keyword column to move least, it is already near the top. Typos
+  depend on the model: some tokenise a misspelt word into pieces they still recognise,
+  some don't. Fusion and rerank can help or hurt by a few questions either way once the
+  vector side gets stronger, so read the dev table again before you keep them. I have
+  no numbers to promise you here, because I could not run a real model for this lab.
+  Measure on dev, then check test once.
 """
 
 import argparse
@@ -291,15 +308,34 @@ class CachedEmbedder:
         return [self.store[self._key(t, kind)] for t in texts]
 
 
+def load_embed_function(spec: str) -> Callable[[list[str], str], list[list[float]]]:
+    """"package.module:function" -> that function. The function must follow the contract of provider_embed_batch."""
+    module_name, _, function_name = spec.partition(":")
+    if not module_name or not function_name:
+        raise ValueError(f"expected 'module:function', got {spec!r}")
+    return getattr(importlib.import_module(module_name), function_name)
+
+
 def get_embedder() -> Embedder:
-    """EMBEDDER=local (default) or EMBEDDER=provider once provider_embed_batch is filled in."""
+    """Pick the embedder from the EMBEDDER environment variable.
+
+    local                 the offline HashingEmbedder (default)
+    provider              provider_embed_batch() in this file, once you fill it in
+    some.module:function  any function with provider_embed_batch's contract, imported from
+                          your own code, so you can try a model without editing this file
+
+    The last two are wrapped the same way: CallableEmbedder batches, checks and normalises,
+    CachedEmbedder keeps the vectors on disk keyed by the model name.
+    """
     choice = os.environ.get("EMBEDDER", "local")
     if choice == "local":
         return HashingEmbedder()
     if choice == "provider":
         # Real embeddings cost money, so they are cached on disk. The offline stand in is not worth caching.
         return CachedEmbedder(CallableEmbedder(provider_embed_batch, name="provider"), DATA / "embedding_cache.json")
-    raise ValueError(f"EMBEDDER must be 'local' or 'provider', got {choice!r}")
+    if ":" in choice:
+        return CachedEmbedder(CallableEmbedder(load_embed_function(choice), name=choice), DATA / "embedding_cache.json")
+    raise ValueError(f"EMBEDDER must be 'local', 'provider' or 'module:function', got {choice!r}")
 
 
 class VectorIndex:
@@ -488,23 +524,16 @@ def evaluate(retriever: Retriever, cases: list[dict], stage: str, depth: int = 1
     return out
 
 
-def load_cases() -> list[dict]:
-    return [json.loads(line) for line in EVAL_FILE.read_text().splitlines() if line.strip()]
+def load_cases(split: str = "all") -> list[dict]:
+    """The labelled questions. split is "dev" (tune on these), "test" (held out) or "all"."""
+    cases = [json.loads(line) for line in EVAL_FILE.read_text().splitlines() if line.strip()]
+    return cases if split == "all" else [c for c in cases if c["split"] == split]
 
 
 # ---------- printing ----------
 
 
-def print_report(retriever: Retriever) -> None:
-    cases = load_cases()
-    reports = [evaluate(retriever, cases, stage) for stage in Retriever.STAGES]
-    kinds = [k for k in reports[0] if k not in ("stage", "all", "rows")]
-    n_sections = len({c.section for c in retriever.chunks})
-    print(f"corpus    : {len(retriever.chunks)} chunks from {n_sections} sections in {len({c.id.split('#')[0] for c in retriever.chunks})} documents")
-    print(f"embedder  : {retriever.vectors.embedder.name}" + ("  (offline stand in, spelling not meaning)" if retriever.vectors.embedder.name.startswith("hashing") else ""))
-    print(f"reranker  : {retriever.reranker}")
-    print(f"questions : {len(cases)} (" + ", ".join(f"{reports[0][k]['n']} {k}" for k in kinds) + ")\n")
-
+def print_table(reports: list[dict], kinds: list[str]) -> None:
     for metric in ("recall@1", "recall@5", "mrr"):
         print(f"{metric:<15}" + "".join(f"{name:>12}" for name in ["all"] + kinds))
         for report in reports:
@@ -513,17 +542,45 @@ def print_report(retriever: Retriever) -> None:
             print(f"  {report['stage']:<13}" + "".join(fmt(v) for v in cells))
         print()
 
+
+def print_report(retriever: Retriever, split: str = "dev") -> None:
+    """The before and after table on one split. On dev, the held out test split gets a short summary after it.
+
+    Tune CHUNK_WORDS, SAME_WORD, CANDIDATES and the rest by looking at dev only. The test
+    split is every third question. Its misses are counted, never listed, unless you ask
+    for --split test on purpose when you write up the final numbers.
+    """
+    cases = load_cases(split)
+    reports = [evaluate(retriever, cases, stage) for stage in Retriever.STAGES]
+    kinds = [k for k in reports[0] if k not in ("stage", "all", "rows")]
+    n_sections = len({c.section for c in retriever.chunks})
+    print(f"corpus    : {len(retriever.chunks)} chunks from {n_sections} sections in {len({c.id.split('#')[0] for c in retriever.chunks})} documents")
+    print(f"embedder  : {retriever.vectors.embedder.name}" + ("  (offline stand in, spelling not meaning)" if retriever.vectors.embedder.name.startswith("hashing") else ""))
+    print(f"reranker  : {retriever.reranker}")
+    label = {"dev": "DEV split, tune on this", "test": "TEST split, held out", "all": "ALL questions, dev and test together"}[split]
+    print(f"questions : {len(cases)} (" + ", ".join(f"{reports[0][k]['n']} {k}" for k in kinds) + f")  [{label}]\n")
+    print_table(reports, kinds)
+
     before, after = reports[0], reports[-1]
     print(f"before and after: keyword only finds the right section in the top 5 for {before['all']['recall@5']:.0%} of questions,")
     print(f"the full pipeline for {after['all']['recall@5']:.0%}. MRR goes from {before['all']['mrr']:.2f} to {after['all']['mrr']:.2f}.")
     still = [r for r in after["rows"] if r["r5"] == 0]
-    if still:
+    if still and split == "dev":
         by_id = {c["id"]: c for c in cases}
         print(f"\nstill missed in the top 5 after every stage ({len(still)}):")
         for r in still:
             print(f"  {r['id']} [{r['type']}] {by_id[r['id']]['question']!r} wanted {by_id[r['id']]['relevant']} got {r['top']}")
+    elif still:
+        print(f"\nstill missed in the top 5 after every stage: {len(still)} (not listed, these include held out questions)")
+
+    if split == "dev":
+        held_out = load_cases("test")
+        print(f"\nheld out TEST split ({len(held_out)} questions). Report it, don't tune on it:")
+        for stage in Retriever.STAGES:
+            r = evaluate(retriever, held_out, stage)["all"]
+            print(f"  {stage:<13}  recall@1 {r['recall@1']:>4.0%}   recall@5 {r['recall@5']:>4.0%}   MRR {r['mrr']:.2f}")
     if retriever.reranker == "model":
-        print(f"\nrerank cost: ${retriever.rerank_cost:.4f} for {len(cases)} questions")
+        print(f"\nrerank cost: ${retriever.rerank_cost:.4f}")
 
 
 def print_query(retriever: Retriever, query: str) -> None:
@@ -549,10 +606,11 @@ if __name__ == "__main__":
     parser.add_argument("--query", help="show the top 5 chunks at every stage for one question")
     parser.add_argument("--chunks", action="store_true", help="show how the corpus was chunked")
     parser.add_argument("--rerank", choices=["local", "model"], default="local", help="'model' calls the API")
+    parser.add_argument("--split", choices=["dev", "test", "all"], default="dev", help="which labelled questions get the full table (default dev)")
     args = parser.parse_args()
 
     if args.chunks:
         print_chunks(load_chunks())
     else:
         retriever = Retriever(reranker=args.rerank)
-        print_query(retriever, args.query) if args.query else print_report(retriever)
+        print_query(retriever, args.query) if args.query else print_report(retriever, args.split)

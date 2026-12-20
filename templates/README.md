@@ -2,7 +2,7 @@
 
 27 fill in forms that cover a whole engagement, from the first meeting to the day you leave. 24 are for any pilot. Three more are for when you work for yourself and there's no account team or legal department behind you. Copy the ones you need into the customer's doc tool on day one. You won't need all of them on a small pilot: the six marked ★ are the ones I'd never skip.
 
-Every one of them has a filled in example, so you can see what "good" looks like next to the blank form. Twenty are filled in for the same fictional customer, Harbor Freight Co., in the [worked case study documents](../case-study/documents.md). The other seven carry their example at the bottom of the template itself: discovery questions, demo script, meeting notes and email pack for Harbor Freight, and the three freelance templates for a small fictional client.
+Every one of them has a filled in example, so you can see what "good" looks like next to the blank form. Twenty are filled in for the same fictional customer, Tidewell Freight Co., in the [worked case study documents](../case-study/documents.md). The other seven carry their example at the bottom of the template itself: discovery questions, demo script, meeting notes and email pack for Tidewell Freight, and the three freelance templates for a small fictional client.
 
 ## By phase
 
@@ -23,7 +23,7 @@ Every one of them has a filled in example, so you can see what "good" looks like
 |----------|-------------|--------|
 | [Baseline capture](baseline-capture.md) ★ | Week 0, before anyone touches the new tool. Pilot group and comparison group | 10, 17 |
 | [Business case](business-case.md) | Before the pilot with estimates, again at the readout with measured numbers | 15 |
-| [Pilot plan](pilot-plan.md) ★ | End of week one, signed by the sponsor before you build | 10, 17 |
+| [Pilot plan](pilot-plan.md) ★ | Drafted at the end of week 0, signed by the sponsor on the Monday of week 1, before you build | 10, 17 |
 | [Security one pager](security-one-pager.md) | Week 0, as soon as the use case is chosen, handed to their security team before they ask | 23, 07 |
 
 ### Build
@@ -45,7 +45,7 @@ Every one of them has a filled in example, so you can see what "good" looks like
 
 | Template | Use it when | Module |
 |----------|-------------|--------|
-| [Exec readout](exec-readout.md) ★ | The final week, when the sponsor decides scale, adjust or stop | 15, 17 |
+| [Exec readout](exec-readout.md) ★ | Just after the measurement window closes (week 7 in the case), when the sponsor decides scale, adjust and extend, or stop and review | 15, 17 |
 
 ### Hand over
 
@@ -101,9 +101,9 @@ This is the same sequence as [module 15](../guide/15-engagement-playbook.md) and
 0. **The week before:** kickoff email and pre read sent. Working for yourself: pilot agreement and data permission signed before you touch anything
 1. **Week 0:** kickoff on day one → discovery questions → stakeholder map → process map → scorecard → discovery summary. Security one pager sent the day the use case is chosen. Baseline capture starts, for the pilot group and the comparison group
 2. **Week 1:** business case (estimate), pilot plan signed, solution spec, risk register and decision log opened
-3. **Weeks 2 to 5:** training plan, weekly update every Friday, change requests as they come
-4. **Final week:** business case (measured), exec readout
-5. **Exit:** support model, handoff, product feedback, internal case study
+3. **Weeks 2 to 6:** training plan, weekly update every Friday, change requests as they come
+4. **After the window closes:** data cut-off, business case (measured), exec readout
+5. **Rollout, hypercare and exit:** support model, handoff, product feedback, internal case study
 
 ## How to use them well
 

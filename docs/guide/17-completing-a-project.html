@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -107,12 +108,12 @@
 <p>This is the whole job on one page, and the canonical lifecycle for this guide: six phases. Other modules go deep on parts of it (module 10 covers the method behind phases 1 to 5 as five stages, and you can read it after this one). If you only read one module before your first engagement, read this one.</p>
 <h2 id="what-youre-responsible-for">What you're responsible for<a class="anchor" aria-label="Link to this section" href="#what-youre-responsible-for">#</a></h2>
 <p>An FDE is accountable for one thing: <strong>the customer getting a measured result from the product, and being able to keep it going without you.</strong> Everything below serves that.</p>
-<p>Your responsibilities fall into six areas:</p>
+<p>Your responsibilities fall into six areas. "You drive" means you do the work and chase it to done. For most rows you're also the one accountable. For adoption and handover you aren't: the champion is accountable for the first wave using it, and the technical owner is accountable for accepting the handover, as the <a href="#raci-who-does-what">RACI</a> below shows. You can't make people use a tool or take over a system. You can make it easy, visible and hard to put off.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Area</th>
-<th>You own</th>
+<th>You drive</th>
 <th>You don't own (but must influence)</th>
 </tr>
 </thead>
@@ -134,7 +135,7 @@
 </tr>
 <tr>
 <td><strong>Adoption</strong></td>
-<td>Getting the first wave actually using it, fixing their top pain</td>
+<td>Getting the first wave actually using it, fixing their top pain (the champion is accountable)</td>
 <td>Their managers giving people time</td>
 </tr>
 <tr>
@@ -144,7 +145,7 @@
 </tr>
 <tr>
 <td><strong>Handover</strong></td>
-<td>Docs, runbooks, a trained owner, a clean exit</td>
+<td>Docs, runbooks, rollout and hypercare, a trained owner, a clean exit (the technical owner is accountable for accepting it)</td>
 <td>Who they assign as owner (but insist on one)</td>
 </tr>
 </tbody>
@@ -188,16 +189,16 @@
 <tr>
 <td>The system already records the metric (ticket timestamps, QA scores, volumes)</td>
 <td>Pull the last few weeks of history. Check the period was normal</td>
-<td>Within days, so it can be in the signed plan at the end of week 1</td>
+<td>Within days, so it can be in the plan signed on the Monday of week 1</td>
 </tr>
 <tr>
 <td>Nobody records it (manual steps, rework, user effort)</td>
 <td>Collect for two weeks by time study, self logging or survey, starting in week 0</td>
-<td>End of week 2. The sponsor signs the <strong>method</strong> with the plan in week 1, and the <strong>numbers</strong> when collection closes</td>
+<td>End of week 2. The sponsor signs the <strong>method</strong> with the plan on the Monday of week 1, and the <strong>numbers</strong> when collection closes</td>
 </tr>
 </tbody>
 </table></div>
-<p>One rule covers both: the baseline is closed and signed before the first wave gets the tool. Collection runs in parallel with the build, so it costs no calendar time. Harbor Freight was the first situation: two weeks of Team B's history from Zendesk timestamps and QA scores.</p>
+<p>One rule covers both: the baseline is closed and signed before the first wave gets the tool. Collection runs in parallel with the build, so it costs no calendar time. Tidewell Freight was the first situation: two weeks of Team B's history from Zendesk timestamps and QA scores.</p>
 <h3 id="phase-3-build-weeks-1-to-3">Phase 3. Build (weeks 1 to 3)<a class="anchor" aria-label="Link to this section" href="#phase-3-build-weeks-1-to-3">#</a></h3>
 <p><strong>Goal:</strong> a working slice in their environment, on their data.</p>
 <p>Your responsibilities:</p>
@@ -230,7 +231,7 @@
 <li>Recommendation: scale, adjust, or stop</li>
 <li>The next two workloads, scored</li>
 </ul>
-<p><strong>The exec readout.</strong> Thirty minutes, the sponsor and whoever controls the budget in the room, pre read sent two days before (<a href="../templates/exec-readout.html">template</a>). Lead with the answer:</p>
+<p><strong>The exec readout.</strong> Thirty minutes, the sponsor and whoever controls the budget in the room, after a data cut-off that comes once the measurement window has closed, and with the pre read sent two working days before (<a href="../templates/exec-readout.html">template</a>). At Tidewell Freight the window was weeks 5 and 6, the cut-off Monday of week 7, the pre read Tuesday and the readout Thursday. So "final week" in the heading means the week after the window, not its last days. Lead with the answer:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -295,6 +296,7 @@
 <p><strong>Done when:</strong> the sponsor makes a decision, in writing.</p>
 <h3 id="phase-6-hand-over-and-exit">Phase 6. Hand over and exit<a class="anchor" aria-label="Link to this section" href="#phase-6-hand-over-and-exit">#</a></h3>
 <p><strong>Goal:</strong> they run it without you.</p>
+<p><strong>Rollout and hypercare (the first part of handing over).</strong> If the decision is "scale", the rollout is where the handover happens for real. Roll out in waves, with a gate between them: the same guardrails as the pilot, checked on the first wave before the next one starts. During hypercare you stay on call with a stated response time while the owner takes the tickets, and it ends on exit criteria, not a date alone: for example, no severity 1 or 2 for two weeks, and the owner has resolved a handful of tickets and shipped one change without you. At Tidewell Freight it ran five rollout weeks: wave 1 (30 agents) in rollout week 1, measured for two weeks, wave 2 (15 agents) in rollout week 3, hypercare to two weeks after wave 2, handover signed in rollout week 5 (<a href="../case-study/documents.html#17-support-model">support model</a>). The champion is accountable for each wave being used, the technical owner for accepting the system, and you drive both.</p>
 <p>Your responsibilities:</p>
 <ul>
 <li>Handoff doc walked through with the named owner (<a href="../templates/handoff.html">template</a>)</li>
@@ -423,6 +425,16 @@
 <td>I</td>
 </tr>
 <tr>
+<td>Rollout waves and hypercare</td>
+<td>R</td>
+<td>I</td>
+<td>A</td>
+<td>R</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
 <td>Handover</td>
 <td>R</td>
 <td>I</td>
@@ -454,7 +466,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Three things to notice. The customer's security lead is accountable for the security review, not you: you do the work of answering, they own the yes or no. You never sign or negotiate contract documents: the account team owns that with the customer's legal and procurement people (<a href="../guide/23-security-procurement-legal.html">module 23</a>). And the sponsor, not you, is accountable for the decision. Your job is to make it an easy one.</p>
+<p>Three things to notice. The customer's security lead is accountable for the security review, not you: you do the work of answering, they own the yes or no. You never sign or negotiate contract documents: the account team owns that with the customer's legal and procurement people (<a href="../guide/23-security-procurement-legal.html">module 23</a>). And the sponsor, not you, is accountable for the decision. Your job is to make it an easy one. The same goes for adoption and handover: the champion and the technical owner hold the A, and you hold the R that makes it happen.</p>
 <h2 id="the-10-habits-of-fdes-who-finish-projects">The 10 habits of FDEs who finish projects<a class="anchor" aria-label="Link to this section" href="#the-10-habits-of-fdes-who-finish-projects">#</a></h2>
 <ol>
 <li>Write the success measures down and get them signed before building</li>
@@ -470,16 +482,16 @@
 </ol>
 <h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
-<li>Take the Harbor Freight <a href="../case-study/index.html">case study</a> and mark where each of the six phases starts and ends. For each phase, write the "done when" evidence you'd want to see.</li>
+<li>Take the Tidewell Freight <a href="../case-study/index.html">case study</a> and mark where each of the six phases starts and ends. For each phase, write the "done when" evidence you'd want to see.</li>
 <li>Fill in the RACI for a project you know, with real names or roles. Circle every row where nobody is accountable, or where you'd put yourself as accountable for something only the customer can decide.</li>
-<li>Write a one page exec readout for Harbor Freight using the eight part structure above and the results table in the case study. Keep the recommendation to one sentence.</li>
+<li>Write a one page exec readout for Tidewell Freight using the eight part structure above and the results table in the case study. Keep the recommendation to one sentence.</li>
 <li>A customer has no system data for the task you're piloting. Draw the week 0 to week 2 timeline showing baseline collection, security review, access and build running in parallel.</li>
 </ol>
 <h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
 <li>The pilot numbers are excellent, but the customer hasn't named a technical owner. The sponsor says "just keep running it for us for now." Is the project complete? What do you do?</li>
 <li>Security review is stuck for two weeks. Your sponsor asks you to "just get it approved." Who is accountable, and what can you actually do?</li>
-<li>The primary metric depends on a manual step nobody records. The plan is due at the end of week 1. What gets signed then, and what gets signed later?</li>
+<li>The primary metric depends on a manual step nobody records. The plan is due on the Monday of week 1. What gets signed then, and what gets signed later?</li>
 <li>In the readout, the sponsor wants to drop the slide on the wrong policy draft from week 4. What do you say?</li>
 <li>The champion asks for a new feature that isn't in the SOW, and it's a good idea. Who decides?</li>
 </ol>
@@ -488,7 +500,7 @@
 <ol>
 <li>No. No owner means no handover, and "keep running it" makes you a permanent dependency. Say what's needed (a named engineer, a few hours of pairing), put a date on it, and raise it as a risk to the scale decision. If your company sells a managed service, that's a commercial conversation for the account team, not a favour.</li>
 <li>The customer's security lead is accountable. You're responsible for making it easy: answer the questionnaire fast, send the data flow and the one pager, offer a call, and ask what specifically is blocking. Ask the sponsor to set the priority with the security lead. You never go around security.</li>
-<li>At the end of week 1 the sponsor signs the plan with the baseline <strong>method</strong> and the measures. The baseline <strong>numbers</strong> are signed when the two week collection closes, before the first wave gets the tool.</li>
+<li>On the Monday of week 1 the sponsor signs the plan with the baseline <strong>method</strong> and the measures. The baseline <strong>numbers</strong> are signed when the two week collection closes, before the first wave gets the tool.</li>
 <li>Keep it in. It was told to the sponsor the same day, it was caught by an agent in review, and the fix is in the eval set. A readout with no failures in it is less believable, and the people deciding on scale need to know what the guardrails caught.</li>
 <li>Not you, and not the champion alone. It goes on the phase 2 list. If they want it now, it's a change request: you estimate the effect on date and measures, the sponsor decides on priority, and the account team owns any change to the contract (<a href="../guide/22-when-it-goes-wrong.html">module 22</a>).</li>
 </ol>
@@ -548,7 +560,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>

@@ -89,11 +89,11 @@
 - [ ] নতুন চাওয়াগুলো phase 2 list এ তোলা হয়েছে
 - [ ] পরের ধাপ লিখিতভাবে নিশ্চিত করা হয়েছে
 
-## পূরণ করা উদাহরণ: Harbor Freight Co.
+## পূরণ করা উদাহরণ: Tidewell Freight Co.
 
 কাল্পনিক, [কেস স্টাডি](../case-study/README.md) থেকে নেওয়া। প্রথম prototype এর ডেমো, Team B onboard হওয়ার আগে।
 
-**কাস্টমার:** Harbor Freight Co.  **তারিখ:** সপ্তাহ 1, শুক্রবার সকাল  **কতক্ষণ:** 20 মিনিট (12 মিনিট ডেমো, 8 মিনিট প্রশ্ন)  **উপস্থাপক:** Alex Rivera  **দর্শক (নাম, ভূমিকা):** Dana Whitfield (COO), Marcus Oyelaran (Head of Support), Jo Park (Team B lead), Elena Ruiz (QA team lead), Tom Becker (IT security lead), Priya Nair (platform engineer)
+**কাস্টমার:** Tidewell Freight Co.  **তারিখ:** সপ্তাহ 1, শুক্রবার সকাল  **কতক্ষণ:** 20 মিনিট (12 মিনিট ডেমো, 8 মিনিট প্রশ্ন)  **উপস্থাপক:** Alex Rivera  **দর্শক (নাম, ভূমিকা):** Dana Whitfield (COO), Marcus Oyelaran (Head of Support), Jo Park (Team B lead), Elena Ruiz (QA team lead), Tom Becker (IT security lead), Priya Nair (platform engineer)
 
 **এই ডেমোর পরে দর্শকদের উচিত:** বিশ্বাস করা যে তথ্য আর policy বসানো একটা draft এর জন্য agent এর একটা ক্লিক খরচ করা সার্থক, আর রাজি হওয়া যে Team B শুরু করবে সপ্তাহ 2 এর বুধবার।
 
@@ -111,7 +111,7 @@
 
 | আইটেম | বিস্তারিত | চেক করা |
 |------|--------|---------|
-| Environment | Staging, Harbor Freight এর AWS account এ। অর্ডারগুলো আসছে mask করা sample export থেকে, কারণ replica account এখনো আসেনি। কথাটা আমি বলে দেব | [x] |
+| Environment | Staging, Tidewell Freight এর AWS account এ। অর্ডারগুলো আসছে mask করা sample export থেকে, কারণ replica account এখনো আসেনি। কথাটা আমি বলে দেব | [x] |
 | Account আর permission | আমার নিজের Zendesk sandbox login | [x] |
 | যে case গুলো ব্যবহার হবে | গত সপ্তাহের Team B এর তিনটা আসল টিকেট, নাম আর যোগাযোগের তথ্য mask করা, Jo র সাথে বসে বাছা | [x] |
 | Notification বন্ধ, অন্য tab বন্ধ, zoom এমন যেন পড়া যায় | হয়ে গেছে | [x] |

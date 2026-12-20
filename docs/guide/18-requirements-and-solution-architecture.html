@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -125,7 +126,7 @@
 <tr>
 <td><strong>Non functional</strong></td>
 <td>How well?</td>
-<td>"Draft appears in under 5 seconds for 95% of tickets"</td>
+<td>"Draft appears within 8 seconds for 95% of requests"</td>
 </tr>
 <tr>
 <td><strong>Constraints</strong></td>
@@ -146,7 +147,7 @@ so that I can answer damaged item tickets without searching Confluence.
 Acceptance:
 - Given a damaged item ticket with an order number
 - When I click "Draft reply"
-- Then I see a draft within 5 seconds that cites the current damage policy
+- Then I see a draft within 8 seconds that cites the current damage policy
 - And nothing is sent until I press Send
 </code></pre></div>
 
@@ -180,10 +181,10 @@ Acceptance:
 <li>Every decision someone might question later goes in the <a href="../templates/decision-log.html">decision log</a> with the options you rejected</li>
 </ol>
 <h3 id="a-filled-in-spec-excerpt">A filled in spec excerpt<a class="anchor" aria-label="Link to this section" href="#a-filled-in-spec-excerpt">#</a></h3>
-<p>Here's part of the spec for Harbor Freight Co. (our fictional customer), slice one. It follows the <a href="../templates/solution-spec.html">template</a>. All names and numbers are examples.</p>
+<p>Here's part of the spec for Tidewell Freight Co. (our fictional customer), slice one, as it stood at version 1.2 in week 4. It follows the <a href="../templates/solution-spec.html">template</a> and is a shortened version of the spec in the <a href="../case-study/documents.html#9-solution-spec">case study documents</a>, which wins if the two ever disagree. All names and numbers are examples.</p>
 <div class="codehilite"><pre><span></span><code><span class="gh"># Solution spec: reply drafting for WISMO and damaged item tickets</span>
 
-Version: 0.3   Author: Alex Rivera (FDE)   Reviewed by (customer): Marcus Oyelaran (support lead)   Reviewed by (their engineers): Priya Nair (platform engineer)
+Version: 1.2 (week 4)   Author: Alex Rivera (FDE)   Reviewed by (customer): Marcus Oyelaran (support lead)   Reviewed by (their engineers): Priya Nair (platform engineer)
 
 <span class="gu">## 1. Problem and goal</span>
 Team B (15 agents) spends most of each WISMO and damaged item ticket looking up the
@@ -202,14 +203,14 @@ Functional
 <span class="k">-</span><span class="w"> </span>F5 Thumbs up or down on every draft, stored with the draft
 
 Non functional
-<span class="k">-</span><span class="w"> </span>N1 Draft appears in under 5 seconds for 95% of tickets
+<span class="k">-</span><span class="w"> </span>N1 Draft shown within 8 seconds for 95% of requests
 <span class="k">-</span><span class="w"> </span>N2 Handles Team B's peak hour without queueing more than 10 seconds
 <span class="k">-</span><span class="w"> </span>N3 If the model or a tool is down, the sidebar says so and the agent works as before
 
 Constraints
-<span class="k">-</span><span class="w"> </span>C1 Runs in Harbor Freight's own AWS account. The model is called through Amazon Bedrock in the same account
-<span class="k">-</span><span class="w"> </span>C2 Orders DB access is read only, through two views, no payment columns
-<span class="k">-</span><span class="w"> </span>C3 Only pages in the "current policies" Confluence space are used
+<span class="k">-</span><span class="w"> </span>C1 Runs in Tidewell Freight's own AWS account. The model is called through Amazon Bedrock in the same account
+<span class="k">-</span><span class="w"> </span>C2 Orders DB access is read only, from the replica, through one view, no payment or address columns
+<span class="k">-</span><span class="w"> </span>C3 Only pages in the "Support Policies: Current" Confluence space are indexed (added in week 4, decision D7, after a draft quoted a superseded damage policy from an old space. Versions 0.1 to 1.1 indexed every space with policies in it)
 
 <span class="gu">## 4. Acceptance criteria</span>
 | # | Given | When | Then | Test / eval |
@@ -223,7 +224,7 @@ Constraints
 <span class="gu">## 8. Failure modes</span>
 | Failure | Detection | Behaviour the user sees |
 |---------|-----------|-------------------------|
-| Model unavailable or slow | Timeout at 8 seconds, error rate alert | "Drafting unavailable right now" |
+| Model unavailable or slow | Timeout at 15 seconds, error rate alert | "Drafting unavailable right now" |
 | Orders DB down | Tool error | Draft is not produced. Message names the cause |
 | No policy section found | Retrieval returns nothing above threshold | Draft with "AGENT NOTE: no policy found, check manually" |
 </code></pre></div>
@@ -231,10 +232,11 @@ Constraints
 <p>Things to notice:</p>
 <ul>
 <li><strong>Out of scope is written down.</strong> When someone asks for Spanish in week three, you point at this line and open a change request</li>
-<li><strong>Every non functional requirement has a number.</strong> "Fast" can't be tested. "Under 5 seconds for 95%" can</li>
+<li><strong>Every non functional requirement has a number.</strong> "Fast" can't be tested. "Within 8 seconds for 95%" can</li>
 <li><strong>A2 has a zero tolerance line.</strong> Some failures aren't averages. One promised refund is one too many, so it gets its own rule</li>
 <li><strong>Acceptance criteria name their test.</strong> A1 and A2 become the eval set (module 09). A3 to A5 become ordinary tests</li>
 <li><strong>Two reviewers on the customer side.</strong> The support lead checks it solves the right problem. Their engineer checks it can live in their stack</li>
+<li><strong>C3 says when and why it arrived.</strong> It wasn't in the spec Alex built from. It came out of the week 4 incident. A constraint you learn mid pilot goes in with its date and the decision behind it, so nobody later thinks the original design ignored it</li>
 </ul>
 <h3 id="the-spec-review-meeting">The spec review meeting<a class="anchor" aria-label="Link to this section" href="#the-spec-review-meeting">#</a></h3>
 <p>Thirty minutes, the support lead and one of their engineers. What I actually say:</p>
@@ -292,20 +294,23 @@ Constraints
 <li>List risks that would blow the estimate</li>
 <li>Add time for the stuff people forget: security review, access, evals, user training, handover</li>
 </ol>
-<div class="codehilite"><pre><span></span><code>| Piece                        | Best | Likely | Worst | Assumes                  |
-|------------------------------|------|--------|-------|--------------------------|
-| Zendesk sidebar app          | 2d   | 3d     | 5d    | Admin access to sandbox  |
-| Orders + tracking tools      | 2d   | 4d     | 8d    | Read replica available   |
-| Policy retrieval + citations | 2d   | 3d     | 5d    | One "current" space      |
-| Eval set (150 cases)         | 2d   | 3d     | 4d    | QA team lead 4 hrs/week  |
-| Security review support      | 1d   | 2d     | 10d   | Review starts week 0     |
-| Onboarding + handover        | 2d   | 3d     | 4d    |                          |
+<p>Here is the build estimate from the Tidewell Freight spec, exactly as in the <a href="../case-study/documents.html#9-solution-spec">case study</a>:</p>
+<div class="codehilite"><pre><span></span><code>| Piece                        | Best | Likely | Worst | Assumes                                   |
+|------------------------------|------|--------|-------|-------------------------------------------|
+| Sidebar app                  | 2d   | 3d     | 5d    | Priya can install private apps            |
+| Tools: orders, tracking      | 1d   | 2d     | 6d    | Replica access on time                    |
+| Policy index and retrieval   | 1d   | 2d     | 3d    | One current version of each policy        |
+| Prompt, schema, eval harness | 2d   | 3d     | 4d    | Elena's graded references by week 1, Thu  |
+| Logging and dashboard        | 1d   | 1d     | 2d    |                                           |
+| Total                        | 7d   | 11d    | 20d   |                                           |
 </code></pre></div>
 
-<p>Quote the likely total with the range, and name the one assumption that matters most. For the table above that's 18 days likely, 11 best, 36 worst, and what I'd say out loud is:</p>
+<p>That's my days of build. The waits that people forget (the security review, the database access, training, handover) are calendar time, not build days, so they go on the pilot plan timeline and the tracker in <a href="../guide/23-security-procurement-legal.html">module 23</a>, each with an owner and a date. Don't bury them inside a build estimate where nobody can see them slipping.</p>
+<p>Quote the likely total with the range, and name the one assumption that matters most. For the table above that's 11 days likely, 7 best, 20 worst, and what I'd say out loud is:</p>
 <blockquote>
-<p>"About three and a half weeks of build, likely. It could be two if access lands on day one. The big risk is the security review: if it starts late, it alone can add two weeks. Can we start it this week?"</p>
+<p>"About eleven working days of build, likely, so a bit over two weeks. Seven if the orders database access lands on day one. The worst case is twenty, about four weeks, and the thing that gets us there is that access. Can we request it today?"</p>
 </blockquote>
+<p>The worst case nearly happened. Replica access took 6 working days against a promised 2, the build ran on a sample export meanwhile, and the actual build was 12 days: just over the likely figure, well inside the range. The second assumption, one current version of each policy, was false too, and cost a day in week 4.</p>
 <p>Never give a single number. A single number becomes a promise, and the range is the honest answer.</p>
 <h3 id="decision-table-how-much-spec-does-this-need">Decision table: how much spec does this need?<a class="anchor" aria-label="Link to this section" href="#decision-table-how-much-spec-does-this-need">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
@@ -337,7 +342,7 @@ Constraints
 <h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Take a feature you built recently. Write the four kinds of requirements for it, three of each. <strong>Deliverable:</strong> one page. Mark every requirement that has no number or no test</li>
-<li>Write the Harbor Freight spec sections that the excerpt above skips (2 users and stories, 6 data flow, 7 interfaces) using the <a href="../templates/solution-spec.html">template</a>. <strong>Deliverable:</strong> the completed spec</li>
+<li>Write the Tidewell Freight spec sections that the excerpt above skips (2 users and stories, 6 data flow, 7 interfaces) using the <a href="../templates/solution-spec.html">template</a>. <strong>Deliverable:</strong> the completed spec</li>
 <li>Give your spec to a coding agent in plan mode and ask for a plan only. <strong>Deliverable:</strong> a list of every question or wrong assumption in its plan. Each one is a gap in your spec. Fix the spec and repeat until the plan is boring</li>
 <li>Draw the architecture diagram and the data flow table for the same feature. <strong>Deliverable:</strong> one diagram, one table, and the seven decisions from "Decisions to write down", each with a one line why, entered in the <a href="../templates/decision-log.html">decision log</a></li>
 <li>Estimate the build as a ranged table with assumptions. Then build it (or look at how long it really took) and compare. <strong>Deliverable:</strong> the table with an "actual" column and one sentence on the biggest miss</li>
@@ -413,7 +418,7 @@ Constraints
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>

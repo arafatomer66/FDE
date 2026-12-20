@@ -294,5 +294,20 @@ def test_a_cut_off_call_is_a_failure_with_its_cost_counted(monkeypatch):
     monkeypatch.setattr(lab05.lab02, "triage_full", cut_off)
     run = lab05.run_once(cases, "low")
     assert run["predictions"] == [None, None] and run["latencies"] == []
-    assert run["errors"] == {"no_parsed_output:max_tokens": 2}
+    assert run["errors"] == {"stop_reason:max_tokens": 2}
     assert run["cost"] > 0
+
+
+def test_a_refusal_that_still_parses_is_not_graded(monkeypatch):
+    # run_once applies the same stop reason rule as triage(): only end_turn is an answer,
+    # even when something in the reply happened to parse.
+    cases = lab05.load_cases()[:2]
+
+    def refused(text, effort=None):
+        parsed = SimpleNamespace(model_dump=lambda: {"category": cases[0]["category"], "urgency": "low", "needs_human": True})
+        return SimpleNamespace(parsed_output=parsed, usage=usage(), stop_reason="refusal", stop_details=None)
+
+    monkeypatch.setattr(lab05.lab02, "triage_full", refused)
+    run = lab05.run_once(cases, "low")
+    assert run["predictions"] == [None, None]
+    assert run["errors"] == {"stop_reason:refusal": 2}

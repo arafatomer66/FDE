@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -128,7 +129,7 @@
 <li><strong>Long tasks drift.</strong> Over a long agent run, small early mistakes compound, and the model can lose track of the original goal</li>
 </ul>
 <h3 id="what-each-one-looks-like-in-a-support-pilot">What each one looks like in a support pilot<a class="anchor" aria-label="Link to this section" href="#what-each-one-looks-like-in-a-support-pilot">#</a></h3>
-<p>Abstract lists don't stick. Here's how each limit would show up at Harbor Freight Co., the example customer in this course (a logistics company whose agents answer "where is my order" and damaged item tickets):</p>
+<p>Abstract lists don't stick. Here's how each limit would show up at Tidewell Freight Co., the example customer in this course (a logistics company whose agents answer "where is my order" and damaged item tickets):</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -233,7 +234,7 @@
 <li><strong>Is the knowledge it needs available to hand it?</strong> If the rules live only in three people's heads, the first project is writing them down</li>
 <li><strong>Is there enough volume to matter?</strong> Forty thousand tickets a month, yes. Six board reports a year, probably not</li>
 </ol>
-<p>Harbor Freight reply drafts: language in, agent approves every draft, a wrong draft costs a minute of editing, policies are in Confluence and orders in Postgres, 40,000 tickets a month. Good fit. "Let the AI approve refunds on its own" fails question 3 on day one, so it's not slice one.</p>
+<p>Tidewell Freight reply drafts: language in, agent approves every draft, a wrong draft costs a minute of editing, policies are in Confluence and orders in Postgres, 40,000 tickets a month. Good fit. "Let the AI approve refunds on its own" fails question 3 on day one, so it's not slice one.</p>
 <h2 id="human-in-the-loop">Human in the loop<a class="anchor" aria-label="Link to this section" href="#human-in-the-loop">#</a></h2>
 <p>Decide for every workflow where the human sits:</p>
 <ul>
@@ -359,7 +360,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>

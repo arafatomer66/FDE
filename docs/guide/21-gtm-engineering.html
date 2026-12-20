@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -190,7 +191,7 @@
 <li>One experiment at a time, with a written hypothesis and a stop date</li>
 </ul>
 <h2 id="worked-example-lead-scoring-you-can-defend">Worked example: lead scoring you can defend<a class="anchor" aria-label="Link to this section" href="#worked-example-lead-scoring-you-can-defend">#</a></h2>
-<p>Take a made up vendor, "Relay", that sells the support copilot from this course to logistics companies like Harbor Freight Co. Sales complains that most inbound leads are a waste of time. Here's how I'd build scoring, in the same order as an FDE pilot.</p>
+<p>Take a made up vendor, "Relay", that sells the support copilot from this course to logistics companies like Tidewell Freight Co. Sales complains that most inbound leads are a waste of time. Here's how I'd build scoring, in the same order as an FDE pilot.</p>
 <p><strong>Step 1. Baseline.</strong> Before touching anything, pull last quarter's leads from the CRM. How many, how many became a qualified meeting, how long until first contact. Example numbers: 400 leads, 28 qualified meetings (7%), median 19 hours to first reply.</p>
 <p><strong>Step 2. Rules first.</strong> Sit with the two best reps and ask what they look for. Turn it into code a rep can read:</p>
 <div class="codehilite"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">rule_score</span><span class="p">(</span><span class="n">lead</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
@@ -292,7 +293,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>

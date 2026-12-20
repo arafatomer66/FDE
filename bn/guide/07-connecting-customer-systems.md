@@ -119,17 +119,17 @@ spec এর [security best practices পেজে](https://modelcontextprotocol.
 
 ## Security review (এটা তোমাকে পার হতেই হবে)
 
-শুরু করো সপ্তাহ শূন্যতেই। সাথে নাও দুটো জিনিস: পূরণ করা একটা [security one pager](../templates/security-one-pager.md) আর একটা data flow টেবিল। Harbor Freight এর জন্য এগুলো দেখতে কেমন, নিচে ছোট করে আছে। পুরোটা হলো কেস স্টাডির [security one pager](../case-study/documents.md#10-security-one-pager), আর দুটো একই কথা বলে। নিচের সবকিছুই একটা কাল্পনিক কাস্টমারের উদাহরণ। আসল engagement এ প্রতিটা লাইন আসতে হবে আসল contract, vendor এর প্রকাশিত terms আর আসল ডিজাইন থেকে।
+শুরু করো সপ্তাহ শূন্যতেই। সাথে নাও দুটো জিনিস: পূরণ করা একটা [security one pager](../templates/security-one-pager.md) আর একটা data flow টেবিল। Tidewell Freight এর জন্য এগুলো দেখতে কেমন, নিচে ছোট করে আছে। পুরোটা হলো কেস স্টাডির [security one pager](../case-study/documents.md#10-security-one-pager), আর দুটো একই কথা বলে। নিচের সবকিছুই একটা কাল্পনিক কাস্টমারের উদাহরণ। আসল engagement এ প্রতিটা লাইন আসতে হবে আসল contract, vendor এর প্রকাশিত terms আর আসল ডিজাইন থেকে।
 
-### উদাহরণ one pager: Harbor Freight এর reply drafting pilot
+### উদাহরণ one pager: Tidewell Freight এর reply drafting pilot
 
 | প্রশ্ন | উত্তর (উদাহরণ) | ভালো উত্তর দেওয়ার উপায় |
 |----------|------------------|-----------------------|
 | এটা কী করে? | Team B এর 15 জন agent এর জন্য WISMO আর damaged item টিকেটের reply এর খসড়া লেখে। প্রতিটা reply একজন agent দেখে তারপর পাঠায় | এক বাক্যে বলো, আর এটা কী পারে না সেটাও বলো |
-| কোন ডেটা আমাদের environment এর বাইরে যায়, আর কোথায় যায়? | টিকেটের টেক্সট, order এর status আর tracking event, আর মিলে যাওয়া policy র প্যারাগ্রাফগুলো Amazon Bedrock হয়ে Claude এর কাছে যায়, Harbor Freight এর নিজের AWS account এর ভেতরেই। vendor চালায় এমন কোনো সিস্টেমে কিছু যায় না। payment এর তথ্য আর পুরো ঠিকানা কখনো পাঠানো হয় না | field গুলোর নাম বলো। "Customer data" কোনো উত্তর না। পাঠানোর আগে কী কী ছেঁটে ফেলো সেটা বলো |
-| আমাদের ডেটা কি training এ ব্যবহার হয়? | Harbor Freight এর AWS agreement আর Bedrock এর data handling ডকুমেন্টেশন অনুযায়ী, clause গুলো সংযুক্ত | মুখস্থ থেকে নিজের ভাষায় বলো না। আসলে যে route ব্যবহার করছ তার এখনকার terms জুড়ে দাও আর clause টা দেখিয়ে দাও |
-| Retention | model এর দিকে: সংযুক্ত AWS terms অনুযায়ী। আমাদের দিকে: prompt, tool call আর খসড়া Harbor Freight এর AWS account এর সার্ভিস log এ 30 দিন থাকে, ইমেইল আর ফোন mask করা অবস্থায়, তারপর নিজে থেকেই মুছে যায় | সবসময় দুটো উত্তর: model provider এর retention আর তোমারটা |
-| Data residency | সার্ভিস চলে Harbor Freight এর নিজের AWS account এ। model এ পৌঁছানো হয় ওই একই account এর Amazon Bedrock দিয়ে, platform decision এ যে region লেখা আছে সেখানে ([মডিউল 05](05-platform-decisions.md)) | region এর নাম বলো। এখনো না জানলে কবে জানবে সেটা বলো |
+| কোন ডেটা আমাদের environment এর বাইরে যায়, আর কোথায় যায়? | টিকেটের টেক্সট, order এর status আর tracking event, আর মিলে যাওয়া policy র প্যারাগ্রাফগুলো Amazon Bedrock হয়ে Claude এর কাছে যায়, Tidewell Freight এর নিজের AWS account এর ভেতরেই। vendor চালায় এমন কোনো সিস্টেমে কিছু যায় না। payment এর তথ্য আর পুরো ঠিকানা কখনো পাঠানো হয় না | field গুলোর নাম বলো। "Customer data" কোনো উত্তর না। পাঠানোর আগে কী কী ছেঁটে ফেলো সেটা বলো |
+| আমাদের ডেটা কি training এ ব্যবহার হয়? | Tidewell Freight এর AWS agreement আর Bedrock এর data handling ডকুমেন্টেশন অনুযায়ী, clause গুলো সংযুক্ত | মুখস্থ থেকে নিজের ভাষায় বলো না। আসলে যে route ব্যবহার করছ তার এখনকার terms জুড়ে দাও আর clause টা দেখিয়ে দাও |
+| Retention | model এর দিকে: সংযুক্ত AWS terms অনুযায়ী। আমাদের দিকে: prompt, tool call আর খসড়া Tidewell Freight এর AWS account এর সার্ভিস log এ 30 দিন থাকে, ইমেইল আর ফোন mask করা অবস্থায়, তারপর নিজে থেকেই মুছে যায় | সবসময় দুটো উত্তর: model provider এর retention আর তোমারটা |
+| Data residency | সার্ভিস চলে Tidewell Freight এর নিজের AWS account এ। model এ পৌঁছানো হয় ওই একই account এর Amazon Bedrock দিয়ে, platform decision এ যে region লেখা আছে সেখানে ([মডিউল 05](05-platform-decisions.md)) | region এর নাম বলো। এখনো না জানলে কবে জানবে সেটা বলো |
 | Auth model | agent রা কোম্পানির single sign on দিয়ে Zendesk এ sign in করে। drafting সার্ভিস Zendesk এর session আর group মিলিয়ে দেখে। model কে call করা হয় সার্ভিসের IAM role দিয়ে, তাই model এর কোনো API key ই নেই। সার্ভিস থেকে database এ যায় replica র একটা read only account দিয়ে | বলো কে sign in করে, সার্ভিস কী মিলিয়ে দেখে, আর কোন credential কোন সিস্টেমে পৌঁছায়। tool গুলো remote MCP server দিয়ে খুলে দিলে উপরের ডায়াগ্রামের তিন পক্ষকে এঁকে দেখাও |
 | Access control | তিনটা tool, সবগুলো read only। ইমেইল দিয়ে order খুঁজলে সেটা টিকেটের requester এর সাথে মিলতে হবে, আর সর্বোচ্চ 5 টা order ফেরত আসে। database account orders replica র একটা view পড়তে পারে, আর কিছু না | role এর grant গুলো দেখাও। least privilege এমন জিনিস যা হাতেনাতে দেখানো যায় |
 | Prompt injection | টিকেটের টেক্সটকে untrusted ধরা হয়। কোনো tool কিছু পাঠাতে, refund দিতে বা order বদলাতে পারে না। কোন টিকেট যোগ্য আর lookup এর সীমা কত, সেটা ঠিক করা কোডে, prompt এ না। প্রতিটা reply পাঠায় একজন মানুষ | সমাধান হয়ে গেছে বলে দাবি করো না। সবচেয়ে খারাপ কী হতে পারে আর সেটা কেন ছোট, সেটা বলো |
@@ -145,7 +145,7 @@ spec এর [security best practices পেজে](https://modelcontextprotocol.
 | Order status, items, ship date, tracking event | Orders replica (একটা read only view) | Drafting সার্ভিস, তারপর Amazon Bedrock এর Claude | সার্ভিস log: 30 দিন | শুধু order নম্বর |
 | Policy র প্যারাগ্রাফ | Confluence (current policies space) | Retrieval index, তারপর Amazon Bedrock এর Claude | Index: প্রতি রাতে নতুন করে বানানো হয় | না |
 | Reply এর খসড়া | Amazon Bedrock এর Claude | Zendesk sidebar | সার্ভিস log: 30 দিন। agent পাঠালে Zendesk এ | শুধু কাস্টমারের প্রথম নাম |
-| Tool call এর log | Drafting সার্ভিস | Harbor Freight এর AWS account এর সার্ভিস log | 30 দিন | Agent এর Zendesk id, order নম্বর |
+| Tool call এর log | Drafting সার্ভিস | Tidewell Freight এর AWS account এর সার্ভিস log | 30 দিন | Agent এর Zendesk id, order নম্বর |
 | Payment এর তথ্য | Orders DB | কোথাও না। view তে নেই | প্রযোজ্য না | পাঠানো হয় না |
 
 শেষ row টা কিন্তু জরুরি। তুমি ইচ্ছা করে কী বাদ রেখেছ সেটা দেখালে reviewer রা হাঁফ ছেড়ে বাঁচে।

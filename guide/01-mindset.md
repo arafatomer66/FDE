@@ -2,13 +2,13 @@
 
 > **Time:** about 1 hour · **Before this:** module 00 · **You'll be able to:** name the nine working habits of a good FDE and spot which ones you skip under pressure
 
-Technical skill gets you the interview. These habits keep you on the engagement. Each one comes with an example from the Harbor Freight Co. pilot, the fictional support team this guide follows all the way through ([case study](../case-study/README.md)).
+Technical skill gets you the interview. These habits keep you on the engagement. Each one comes with an example from the Tidewell Freight Co. pilot, the fictional support team this guide follows all the way through ([case study](../case-study/README.md)).
 
 ## 1. Outcome over output
 
 Nobody at the customer cares how elegant the agent loop is. They care that tickets close faster, or contracts get reviewed in half the time. Start every piece of work by asking: which number moves if this works?
 
-**Example.** At Harbor Freight the ask was "we want AI in customer support". The outcome was "handle peak season without hiring 20 temps". That turned into one number: handle time on two ticket types. Every build decision after that got the same test: does it move handle time without hurting the QA score?
+**Example.** At Tidewell Freight the ask was "we want AI in customer support". The outcome was "handle peak season without hiring 20 temps". That turned into one number: handle time on two ticket types. Every build decision after that got the same test: does it move handle time without hurting the QA score?
 
 ## 2. Narrow first, then wide
 

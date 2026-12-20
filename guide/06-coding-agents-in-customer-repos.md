@@ -8,7 +8,7 @@ The examples use Claude Code because I can point you at exact config. The ideas 
 
 ## Day one in their repo: a worked session
 
-You've just been given access to Harbor Freight's `support-tools` repo (our example customer). Here's how the first day goes.
+You've just been given access to Tidewell Freight's `support-tools` repo (our example customer). Here's how the first day goes.
 
 **1. Before you start the agent.** Clone, make a branch, read the README yourself. Check which environment your credentials point at. If your `.env` has a production database URL in it, stop and ask for a dev one. This one check would have prevented the Replit incident (see Real world below).
 
@@ -33,12 +33,12 @@ Read the answer against the code. Open two of the files it names and check it di
 
 `CLAUDE.md` in the repo root is loaded at the start of every session. Keep it short and specific. It's instructions, not documentation. There's also `~/.claude/CLAUDE.md` for your personal preferences and `CLAUDE.local.md` for private notes on this project (add it to `.gitignore`).
 
-An example for Harbor Freight (fictional):
+An example for Tidewell Freight (fictional):
 
 ```markdown
 # support-tools
 
-Internal tools for the Harbor Freight Co. support team. Python 3.12, FastAPI, Postgres.
+Internal tools for the Tidewell Freight Co. support team. Python 3.12, FastAPI, Postgres.
 
 ## Commands
 - Install: `make install`
@@ -72,7 +72,7 @@ Notice the "never connect to production" line. It helps, because the agent will 
 
 Permission rules live in settings files. The shared project file is `.claude/settings.json` (commit it). Your personal overrides go in `.claude/settings.local.json`. There's a user level file at `~/.claude/settings.json`, and organisations can push managed settings that sit above all of them.
 
-A starting point for the Harbor Freight repo:
+A starting point for the Tidewell Freight repo:
 
 ```json
 {
@@ -223,7 +223,7 @@ When their security lead asks "what stops it doing something stupid?", your answ
 3. Install the destructive command hook above. Ask the agent to run `rm -rf` on a scratch folder and confirm it's blocked. Then find one command that gets past it and fix the hook. **Deliverable:** the improved script and a note on what still gets through
 4. Write a second hook that runs the linter after every file edit. **Deliverable:** settings snippet and script
 5. Run a hands off session of at least one hour using the checklist. **Deliverable:** the ticked checklist, the final diff, and the test output
-6. Write a one page "how our team uses the coding agent" guide as if for Harbor Freight's engineers
+6. Write a one page "how our team uses the coding agent" guide as if for Tidewell Freight's engineers
 
 ## Check yourself
 

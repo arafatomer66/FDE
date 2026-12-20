@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -232,8 +233,8 @@
 </ul>
 <p>The spec's <a href="https://modelcontextprotocol.io/specification/latest/basic/security_best_practices">security best practices page</a> lists the known attacks (confused deputy, token passthrough, local server compromise and more). Read it once before your first review.</p>
 <h2 id="security-review-you-will-go-through-one">Security review (you will go through one)<a class="anchor" aria-label="Link to this section" href="#security-review-you-will-go-through-one">#</a></h2>
-<p>Start it in week zero. Bring two things: a filled in <a href="../templates/security-one-pager.html">security one pager</a> and a data flow table. Here is what they look like for Harbor Freight, in short form. The full version is the <a href="../case-study/documents.html#10-security-one-pager">security one pager</a> in the case study, and the two agree. Everything below is an example for a fictional customer. On a real engagement every line must come from the real contract, the vendor's published terms and the real design.</p>
-<h3 id="example-one-pager-harbor-freight-reply-drafting-pilot">Example one pager: Harbor Freight reply drafting pilot<a class="anchor" aria-label="Link to this section" href="#example-one-pager-harbor-freight-reply-drafting-pilot">#</a></h3>
+<p>Start it in week zero. Bring two things: a filled in <a href="../templates/security-one-pager.html">security one pager</a> and a data flow table. Here is what they look like for Tidewell Freight, in short form. The full version is the <a href="../case-study/documents.html#10-security-one-pager">security one pager</a> in the case study, and the two agree. Everything below is an example for a fictional customer. On a real engagement every line must come from the real contract, the vendor's published terms and the real design.</p>
+<h3 id="example-one-pager-tidewell-freight-reply-drafting-pilot">Example one pager: Tidewell Freight reply drafting pilot<a class="anchor" aria-label="Link to this section" href="#example-one-pager-tidewell-freight-reply-drafting-pilot">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -250,22 +251,22 @@
 </tr>
 <tr>
 <td>What data leaves our environment, and where does it go?</td>
-<td>Ticket text, order status and tracking events, and the matching policy paragraphs are sent to Claude through Amazon Bedrock, inside Harbor Freight's own AWS account. Nothing goes to a system run by the vendor. Payment details and full addresses are never sent</td>
+<td>Ticket text, order status and tracking events, and the matching policy paragraphs are sent to Claude through Amazon Bedrock, inside Tidewell Freight's own AWS account. Nothing goes to a system run by the vendor. Payment details and full addresses are never sent</td>
 <td>Name the fields. "Customer data" is not an answer. Say what you strip before sending</td>
 </tr>
 <tr>
 <td>Is our data used for training?</td>
-<td>Per Harbor Freight's AWS agreement and the Bedrock data handling documentation, clauses attached</td>
+<td>Per Tidewell Freight's AWS agreement and the Bedrock data handling documentation, clauses attached</td>
 <td>Don't paraphrase from memory. Attach the current terms for the route you actually use and point at the clause</td>
 </tr>
 <tr>
 <td>Retention</td>
-<td>Model side: per the attached AWS terms. Our side: prompts, tool calls and drafts kept 30 days in the service logs in Harbor Freight's AWS account, with email and phone masked, then deleted automatically</td>
+<td>Model side: per the attached AWS terms. Our side: prompts, tool calls and drafts kept 30 days in the service logs in Tidewell Freight's AWS account, with email and phone masked, then deleted automatically</td>
 <td>Two answers, always: the model provider's retention and yours</td>
 </tr>
 <tr>
 <td>Data residency</td>
-<td>Service runs in Harbor Freight's own AWS account. The model is reached through Amazon Bedrock in the same account, in the region recorded in the platform decision (<a href="../guide/05-platform-decisions.html">module 05</a>)</td>
+<td>Service runs in Tidewell Freight's own AWS account. The model is reached through Amazon Bedrock in the same account, in the region recorded in the platform decision (<a href="../guide/05-platform-decisions.html">module 05</a>)</td>
 <td>Name the region. If you don't know yet, say when you will</td>
 </tr>
 <tr>
@@ -343,7 +344,7 @@
 <tr>
 <td>Tool call log</td>
 <td>Drafting service</td>
-<td>Service logs in Harbor Freight's AWS account</td>
+<td>Service logs in Tidewell Freight's AWS account</td>
 <td>30 days</td>
 <td>Agent's Zendesk id, order numbers</td>
 </tr>
@@ -426,7 +427,7 @@
 </li>
 <li><a href="#mcp-servers-are-a-supply-chain">MCP servers are a supply chain</a></li>
 <li><a href="#security-review-you-will-go-through-one">Security review (you will go through one)</a><ul>
-<li><a href="#example-one-pager-harbor-freight-reply-drafting-pilot">Example one pager: Harbor Freight reply drafting pilot</a></li>
+<li><a href="#example-one-pager-tidewell-freight-reply-drafting-pilot">Example one pager: Tidewell Freight reply drafting pilot</a></li>
 <li><a href="#example-data-flow-table">Example data flow table</a></li>
 </ul>
 </li>
@@ -443,7 +444,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>

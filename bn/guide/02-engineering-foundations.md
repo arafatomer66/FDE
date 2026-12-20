@@ -12,7 +12,7 @@
 - **Java, C#, Go এর যেকোনো একটা:** enterprise backend এগুলোতে ভরা। শুরুতে স্বচ্ছন্দে পড়তে পারলেই চলে।
 - **Bash:** যে server তোমার না, সেখানে এটা ওটা জোড়া লাগাতে।
 
-SQL এর কথা আরেকবার বলা দরকার। বেশিরভাগ baseline (মডিউল 10) বের হয় এরকম একটা query থেকে। Harbor Freight Co. (এই কোর্সের উদাহরণ কাস্টমার) এ প্রথম সপ্তাহে আমি এটাই চালাতাম:
+SQL এর কথা আরেকবার বলা দরকার। বেশিরভাগ baseline (মডিউল 10) বের হয় এরকম একটা query থেকে। Tidewell Freight Co. (এই কোর্সের উদাহরণ কাস্টমার) এ প্রথম সপ্তাহে আমি এটাই চালাতাম:
 
 ```sql
 -- How many tickets per category, and how long do they take? (last 90 days)
@@ -49,7 +49,7 @@ order by tickets desc;
 - Search এর গোড়ার কথা: keyword search, embedding, আর দুটো মেলালে (hybrid search) কেন সাধারণত ভালো কাজ করে। কাস্টমার আগে থেকেই Postgres চালালে pgvector extension দিয়ে নতুন database না বসিয়েই vector search পেয়ে যাবে
 - কখন আসল সমস্যাটা ডেটার মান, সেটা ধরতে পারা (প্রায়ই তাই হয়)
 
-যে data অ্যাক্সেস request তাড়াতাড়ি approve হয়, সেটা নির্দিষ্ট। Harbor Freight এর DBA কে আমি যা পাঠাতাম:
+যে data অ্যাক্সেস request তাড়াতাড়ি approve হয়, সেটা নির্দিষ্ট। Tidewell Freight এর DBA কে আমি যা পাঠাতাম:
 
 ```text
 Request: read only role for the support drafting pilot

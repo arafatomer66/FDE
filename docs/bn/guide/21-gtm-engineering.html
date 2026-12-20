@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -190,7 +191,7 @@
 <li>একবারে একটা experiment, সাথে লিখে রাখা hypothesis আর একটা stop date</li>
 </ul>
 <h2 id="worked-example-lead-scoring-you-can-defend">হাতে করা উদাহরণ: এমন lead scoring যেটার পক্ষে দাঁড়ানো যায়<a class="anchor" aria-label="এই অংশের লিংক" href="#worked-example-lead-scoring-you-can-defend">#</a></h2>
-<p>ধরো একটা বানানো vendor, "Relay", যে এই কোর্সের সাপোর্ট copilot টা Harbor Freight Co. এর মতো logistics কোম্পানির কাছে বিক্রি করে। sales এর অভিযোগ, বেশিরভাগ inbound lead ই সময় নষ্ট। আমি scoring টা কীভাবে বানাতাম সেটা নিচে, FDE pilot এর সেই একই ক্রমে।</p>
+<p>ধরো একটা বানানো vendor, "Relay", যে এই কোর্সের সাপোর্ট copilot টা Tidewell Freight Co. এর মতো logistics কোম্পানির কাছে বিক্রি করে। sales এর অভিযোগ, বেশিরভাগ inbound lead ই সময় নষ্ট। আমি scoring টা কীভাবে বানাতাম সেটা নিচে, FDE pilot এর সেই একই ক্রমে।</p>
 <p><strong>Step 1. Baseline।</strong> কিছু ছোঁয়ার আগে CRM থেকে গত quarter এর lead গুলো টেনে আনো। কয়টা ছিল, কয়টা qualified মিটিং হলো, প্রথম যোগাযোগ পর্যন্ত কত সময় লাগল। উদাহরণের সংখ্যা: 400 টা lead, 28 টা qualified মিটিং (7%), প্রথম রিপ্লাই পর্যন্ত median 19 ঘণ্টা।</p>
 <p><strong>Step 2. আগে rule।</strong> সেরা দুজন rep এর সাথে বসো আর জিজ্ঞেস করো ওরা কী কী দেখে। সেটাকে এমন কোড বানাও যা একজন rep পড়তে পারে:</p>
 <div class="codehilite"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">rule_score</span><span class="p">(</span><span class="n">lead</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
@@ -292,7 +293,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>

@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -113,7 +114,7 @@
 <li><strong>Java, C#, Go এর যেকোনো একটা:</strong> enterprise backend এগুলোতে ভরা। শুরুতে স্বচ্ছন্দে পড়তে পারলেই চলে।</li>
 <li><strong>Bash:</strong> যে server তোমার না, সেখানে এটা ওটা জোড়া লাগাতে।</li>
 </ul>
-<p>SQL এর কথা আরেকবার বলা দরকার। বেশিরভাগ baseline (মডিউল 10) বের হয় এরকম একটা query থেকে। Harbor Freight Co. (এই কোর্সের উদাহরণ কাস্টমার) এ প্রথম সপ্তাহে আমি এটাই চালাতাম:</p>
+<p>SQL এর কথা আরেকবার বলা দরকার। বেশিরভাগ baseline (মডিউল 10) বের হয় এরকম একটা query থেকে। Tidewell Freight Co. (এই কোর্সের উদাহরণ কাস্টমার) এ প্রথম সপ্তাহে আমি এটাই চালাতাম:</p>
 <div class="codehilite"><pre><span></span><code><span class="c1">-- How many tickets per category, and how long do they take? (last 90 days)</span>
 <span class="k">select</span>
 <span class="w">  </span><span class="n">category</span><span class="p">,</span>
@@ -147,7 +148,7 @@
 <li>Search এর গোড়ার কথা: keyword search, embedding, আর দুটো মেলালে (hybrid search) কেন সাধারণত ভালো কাজ করে। কাস্টমার আগে থেকেই Postgres চালালে pgvector extension দিয়ে নতুন database না বসিয়েই vector search পেয়ে যাবে</li>
 <li>কখন আসল সমস্যাটা ডেটার মান, সেটা ধরতে পারা (প্রায়ই তাই হয়)</li>
 </ul>
-<p>যে data অ্যাক্সেস request তাড়াতাড়ি approve হয়, সেটা নির্দিষ্ট। Harbor Freight এর DBA কে আমি যা পাঠাতাম:</p>
+<p>যে data অ্যাক্সেস request তাড়াতাড়ি approve হয়, সেটা নির্দিষ্ট। Tidewell Freight এর DBA কে আমি যা পাঠাতাম:</p>
 <div class="codehilite"><pre><span></span><code>Request: read only role for the support drafting pilot
 Database: orders (Postgres), replica not primary
 Tables:   orders, shipments, tracking_events. No payment tables.
@@ -268,7 +269,7 @@ Owner:    (my name), approved by (support lead)
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>

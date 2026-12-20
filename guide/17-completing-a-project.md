@@ -8,16 +8,16 @@ This is the whole job on one page, and the canonical lifecycle for this guide: s
 
 An FDE is accountable for one thing: **the customer getting a measured result from the product, and being able to keep it going without you.** Everything below serves that.
 
-Your responsibilities fall into six areas:
+Your responsibilities fall into six areas. "You drive" means you do the work and chase it to done. For most rows you're also the one accountable. For adoption and handover you aren't: the champion is accountable for the first wave using it, and the technical owner is accountable for accepting the handover, as the [RACI](#raci-who-does-what) below shows. You can't make people use a tool or take over a system. You can make it easy, visible and hard to put off.
 
-| Area | You own | You don't own (but must influence) |
+| Area | You drive | You don't own (but must influence) |
 |------|---------|-------------------------------------|
 | **Problem** | Turning the ask into one scoped, measurable use case | The customer's business strategy |
 | **Plan** | The pilot plan, baseline method, success measures, timeline | The contract and pricing (account team) |
 | **Build** | Working software in their environment: integrations, prompts, tools, evals | Their infrastructure and security policy |
-| **Adoption** | Getting the first wave actually using it, fixing their top pain | Their managers giving people time |
+| **Adoption** | Getting the first wave actually using it, fixing their top pain (the champion is accountable) | Their managers giving people time |
 | **Truth** | Honest numbers, early bad news, clear limits | Whether they like the numbers |
-| **Handover** | Docs, runbooks, a trained owner, a clean exit | Who they assign as owner (but insist on one) |
+| **Handover** | Docs, runbooks, rollout and hypercare, a trained owner, a clean exit (the technical owner is accountable for accepting it) | Who they assign as owner (but insist on one) |
 
 ## The project, phase by phase
 
@@ -56,10 +56,10 @@ Baseline capture always starts in week 0. When it finishes depends on where the 
 
 | Situation | What you do | When the baseline is ready |
 |-----------|-------------|----------------------------|
-| The system already records the metric (ticket timestamps, QA scores, volumes) | Pull the last few weeks of history. Check the period was normal | Within days, so it can be in the signed plan at the end of week 1 |
-| Nobody records it (manual steps, rework, user effort) | Collect for two weeks by time study, self logging or survey, starting in week 0 | End of week 2. The sponsor signs the **method** with the plan in week 1, and the **numbers** when collection closes |
+| The system already records the metric (ticket timestamps, QA scores, volumes) | Pull the last few weeks of history. Check the period was normal | Within days, so it can be in the plan signed on the Monday of week 1 |
+| Nobody records it (manual steps, rework, user effort) | Collect for two weeks by time study, self logging or survey, starting in week 0 | End of week 2. The sponsor signs the **method** with the plan on the Monday of week 1, and the **numbers** when collection closes |
 
-One rule covers both: the baseline is closed and signed before the first wave gets the tool. Collection runs in parallel with the build, so it costs no calendar time. Harbor Freight was the first situation: two weeks of Team B's history from Zendesk timestamps and QA scores.
+One rule covers both: the baseline is closed and signed before the first wave gets the tool. Collection runs in parallel with the build, so it costs no calendar time. Tidewell Freight was the first situation: two weeks of Team B's history from Zendesk timestamps and QA scores.
 
 ### Phase 3. Build (weeks 1 to 3)
 
@@ -98,7 +98,7 @@ Your responsibilities:
 - Recommendation: scale, adjust, or stop
 - The next two workloads, scored
 
-**The exec readout.** Thirty minutes, the sponsor and whoever controls the budget in the room, pre read sent two days before ([template](../templates/exec-readout.md)). Lead with the answer:
+**The exec readout.** Thirty minutes, the sponsor and whoever controls the budget in the room, after a data cut-off that comes once the measurement window has closed, and with the pre read sent two working days before ([template](../templates/exec-readout.md)). At Tidewell Freight the window was weeks 5 and 6, the cut-off Monday of week 7, the pre read Tuesday and the readout Thursday. So "final week" in the heading means the week after the window, not its last days. Lead with the answer:
 
 | # | Part | Minutes | What goes in it |
 |---|------|---------|-----------------|
@@ -118,6 +118,8 @@ Apply the decision rule as written. Never soften a missed measure, and never let
 ### Phase 6. Hand over and exit
 
 **Goal:** they run it without you.
+
+**Rollout and hypercare (the first part of handing over).** If the decision is "scale", the rollout is where the handover happens for real. Roll out in waves, with a gate between them: the same guardrails as the pilot, checked on the first wave before the next one starts. During hypercare you stay on call with a stated response time while the owner takes the tickets, and it ends on exit criteria, not a date alone: for example, no severity 1 or 2 for two weeks, and the owner has resolved a handful of tickets and shipped one change without you. At Tidewell Freight it ran five rollout weeks: wave 1 (30 agents) in rollout week 1, measured for two weeks, wave 2 (15 agents) in rollout week 3, hypercare to two weeks after wave 2, handover signed in rollout week 5 ([support model](../case-study/documents.md#17-support-model)). The champion is accountable for each wave being used, the technical owner for accepting the system, and you drive both.
 
 Your responsibilities:
 - Handoff doc walked through with the named owner ([template](../templates/handoff.md))
@@ -146,11 +148,12 @@ R = does it · A = accountable (one per row) · C = consulted · I = informed
 | First wave onboarding | R | I | A | I | I | I | I |
 | Weekly update | A/R | I | I | I | I | I | I |
 | Scale / stop decision | R | A | C | C | C | C | I |
+| Rollout waves and hypercare | R | I | A | R | I | I | I |
 | Handover | R | I | C | A | I | I | I |
 | Product feedback | A/R | I | I | I | I | I | C |
 | Contract scope changes | C | C | I | I | C | A/R | I |
 
-Three things to notice. The customer's security lead is accountable for the security review, not you: you do the work of answering, they own the yes or no. You never sign or negotiate contract documents: the account team owns that with the customer's legal and procurement people ([module 23](23-security-procurement-legal.md)). And the sponsor, not you, is accountable for the decision. Your job is to make it an easy one.
+Three things to notice. The customer's security lead is accountable for the security review, not you: you do the work of answering, they own the yes or no. You never sign or negotiate contract documents: the account team owns that with the customer's legal and procurement people ([module 23](23-security-procurement-legal.md)). And the sponsor, not you, is accountable for the decision. Your job is to make it an easy one. The same goes for adoption and handover: the champion and the technical owner hold the A, and you hold the R that makes it happen.
 
 ## The 10 habits of FDEs who finish projects
 
@@ -167,16 +170,16 @@ Three things to notice. The customer's security lead is accountable for the secu
 
 ## Practice
 
-1. Take the Harbor Freight [case study](../case-study/README.md) and mark where each of the six phases starts and ends. For each phase, write the "done when" evidence you'd want to see.
+1. Take the Tidewell Freight [case study](../case-study/README.md) and mark where each of the six phases starts and ends. For each phase, write the "done when" evidence you'd want to see.
 2. Fill in the RACI for a project you know, with real names or roles. Circle every row where nobody is accountable, or where you'd put yourself as accountable for something only the customer can decide.
-3. Write a one page exec readout for Harbor Freight using the eight part structure above and the results table in the case study. Keep the recommendation to one sentence.
+3. Write a one page exec readout for Tidewell Freight using the eight part structure above and the results table in the case study. Keep the recommendation to one sentence.
 4. A customer has no system data for the task you're piloting. Draw the week 0 to week 2 timeline showing baseline collection, security review, access and build running in parallel.
 
 ## Check yourself
 
 1. The pilot numbers are excellent, but the customer hasn't named a technical owner. The sponsor says "just keep running it for us for now." Is the project complete? What do you do?
 2. Security review is stuck for two weeks. Your sponsor asks you to "just get it approved." Who is accountable, and what can you actually do?
-3. The primary metric depends on a manual step nobody records. The plan is due at the end of week 1. What gets signed then, and what gets signed later?
+3. The primary metric depends on a manual step nobody records. The plan is due on the Monday of week 1. What gets signed then, and what gets signed later?
 4. In the readout, the sponsor wants to drop the slide on the wrong policy draft from week 4. What do you say?
 5. The champion asks for a new feature that isn't in the SOW, and it's a good idea. Who decides?
 
@@ -185,7 +188,7 @@ Three things to notice. The customer's security lead is accountable for the secu
 
 1. No. No owner means no handover, and "keep running it" makes you a permanent dependency. Say what's needed (a named engineer, a few hours of pairing), put a date on it, and raise it as a risk to the scale decision. If your company sells a managed service, that's a commercial conversation for the account team, not a favour.
 2. The customer's security lead is accountable. You're responsible for making it easy: answer the questionnaire fast, send the data flow and the one pager, offer a call, and ask what specifically is blocking. Ask the sponsor to set the priority with the security lead. You never go around security.
-3. At the end of week 1 the sponsor signs the plan with the baseline **method** and the measures. The baseline **numbers** are signed when the two week collection closes, before the first wave gets the tool.
+3. On the Monday of week 1 the sponsor signs the plan with the baseline **method** and the measures. The baseline **numbers** are signed when the two week collection closes, before the first wave gets the tool.
 4. Keep it in. It was told to the sponsor the same day, it was caught by an agent in review, and the fix is in the eval set. A readout with no failures in it is less believable, and the people deciding on scale need to know what the guardrails caught.
 5. Not you, and not the champion alone. It goes on the phase 2 list. If they want it now, it's a change request: you estimate the effect on date and measures, the sponsor decides on priority, and the account team owns any change to the contract ([module 22](22-when-it-goes-wrong.md)).
 

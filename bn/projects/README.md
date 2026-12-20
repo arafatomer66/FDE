@@ -17,9 +17,9 @@
 | 2 | [সাপোর্ট টিকেট copilot](#2-support-ticket-copilot) | Structured output, tool, human in the loop, একটা business metric | 2 সপ্তাহ part time (প্রায় 18 ঘণ্টা) | 04, 05, 09, 10 | 02, 03, 05, 07, 12 |
 | 3 | [ভেতরের একটা সিস্টেমের জন্য MCP server](#3-mcp-server-for-an-internal-system) | Integration, auth, security নিয়ে ভাবা | 2 সপ্তাহ part time (প্রায় 18 ঘণ্টা) | 07, 12, 23 | 06, 09, 10 |
 | 4 | [যে agent একটা আসল multi step কাজ করে](#4-agent-that-does-a-real-multi-step-job) | Agent loop, reliability, observability | 3 সপ্তাহ part time (প্রায় 24 ঘণ্টা) | 04, 06, 12, 20 | 03, 05, 07, 09, 12, 13 |
-| 5 | [একটা পুরো mock engagement](#5-a-full-mock-engagement-capstone) | Delivery methodology আর কাস্টমার স্কিল | ক্যালেন্ডারে 10 সপ্তাহ (প্রায় 60 ঘণ্টা) | 10, 11, 13, 15, 17, 18, 22 | 08, 09, 12, সাথে তোমার build এ যেগুলো মানায় |
+| 5 | [একটা পুরো mock engagement](#5-a-full-mock-engagement-capstone) | Delivery methodology আর কাস্টমার স্কিল | ক্যালেন্ডারে 10 সপ্তাহ (প্রায় 70 ঘণ্টা) | 10, 11, 13, 15, 17, 18, 22 | 08, 09, 12, সাথে তোমার build এ যেগুলো মানায় |
 
-"Part time" মানে সপ্তাহে মোটামুটি 8 থেকে 10 ঘণ্টা, আর টেবিলের ঘণ্টাগুলো [roadmap](../ROADMAP.md) এ যা ধরা আছে তাই। capstone এর হিসাব আলাদা: ক্যালেন্ডারে এটা দশ সপ্তাহ নেয়, কারণ baseline আর pilot তাড়াহুড়ো করে হয় না, কিন্তু তোমার নিজের সময় লাগে গড়ে সপ্তাহে মাত্র 6 ঘণ্টার মতো।
+"Part time" মানে সপ্তাহে মোটামুটি 8 থেকে 10 ঘণ্টা, আর টেবিলের ঘণ্টাগুলো [roadmap](../ROADMAP.md) এ যা ধরা আছে তাই। capstone এর হিসাব আলাদা: ক্যালেন্ডারে এটা দশ সপ্তাহ নেয়, কারণ baseline আর pilot তাড়াহুড়ো করে হয় না, কিন্তু তোমার নিজের সময় লাগে গড়ে সপ্তাহে মাত্র 7 ঘণ্টার মতো, তবে বানানোর দুই সপ্তাহ একটু বেশি চাপ যাবে।
 
 তেরোটা ল্যাব আছে [labs/](../labs/README.md) এ। প্রতিটা প্রজেক্ট শুরু হয় এমন ল্যাব কোড থেকে যেটা তুমি আগেই চালিয়েছ, মানে ফাঁকা ফাইল থেকে শুরু না করে চালু একটা জিনিসকে বাড়াচ্ছ। পরের দিকেরগুলো: 07 হলো caching, batch আর streaming, 08 হলো judge সহ retrieval evaluation, 09 হলো red teaming, 10 হলো auth সহ একটা remote MCP server, 11 হলো hybrid retrieval (chunking, embedding, keyword আর vector search মিলিয়ে, reranking), 12 হলো end to end evaluation (groundedness, correctness, agent এর task success), 13 হলো OpenTelemetry দিয়ে tracing।
 
@@ -79,7 +79,7 @@
 
 **কী প্রমাণ করে:** structured output, tool, human in the loop, একটা business metric মাপা।
 
-**Scope.** এক বা দুই ধরনের টিকেটের জন্য একটা copilot। এটা টিকেট classify করে, একটা tool দিয়ে অর্ডারের তথ্য টেনে আনে, আর একটা reply র খসড়া বানায় যেটা একজন মানুষ approve করে। এটা [কেস স্টাডি](../case-study/README.md) র Harbor Freight প্যাটার্ন, ছোট করে বানানো। Scope এর বাইরে: নিজে থেকে পাঠিয়ে দেওয়া, দুইয়ের বেশি টিকেট টাইপ, আসল help desk integration (সাধারণ একটা পেজ হলেই চলবে)।
+**Scope.** এক বা দুই ধরনের টিকেটের জন্য একটা copilot। এটা টিকেট classify করে, একটা tool দিয়ে অর্ডারের তথ্য টেনে আনে, আর একটা reply র খসড়া বানায় যেটা একজন মানুষ approve করে। এটা [কেস স্টাডি](../case-study/README.md) র Tidewell Freight প্যাটার্ন, ছোট করে বানানো। Scope এর বাইরে: নিজে থেকে পাঠিয়ে দেওয়া, দুইয়ের বেশি টিকেট টাইপ, আসল help desk integration (সাধারণ একটা পেজ হলেই চলবে)।
 
 **Deliverables.**
 
@@ -203,7 +203,7 @@
 
 **কী প্রমাণ করে:** delivery methodology আর কাস্টমার স্কিল। মানে তুমি একটা ঝাপসা চাওয়াকে আসল ইউজার সহ মাপা একটা রেজাল্টে নিয়ে যেতে পারো, তারপর সেটা বুঝিয়ে দিয়ে আসতে পারো।
 
-ইন্টারভিউয়াররা সবচেয়ে পছন্দ করে এটাই। এটাকে একটা কেস স্টাডি হিসেবে লেখো। [Harbor Freight কেস স্টাডি](../case-study/README.md) আর তার [ভরা 20টা ডকুমেন্ট](../case-study/documents.md) হলো তোমার model answer। তোমারটা ছোট হবে, তাতে কোনো সমস্যা নেই।
+ইন্টারভিউয়াররা সবচেয়ে পছন্দ করে এটাই। এটাকে একটা কেস স্টাডি হিসেবে লেখো। [Tidewell Freight কেস স্টাডি](../case-study/README.md) আর তার [ভরা 20টা ডকুমেন্ট](../case-study/documents.md) হলো তোমার model answer। তোমারটা ছোট হবে, তাতে কোনো সমস্যা নেই।
 
 **Scope.** একটা আসল প্রতিষ্ঠান: ছোট ব্যবসা, nonprofit, বিশ্ববিদ্যালয়ের একটা ডিপার্টমেন্ট, অফিসের একটা টিম, বা বন্ধুর টিম। একটা use case, তিন বা তার বেশি আসল ইউজার, চার সপ্তাহের আসল ব্যবহার। তুমি FDE র ভূমিকায়। ওখানকার একজন sponsor, আরেকজন champion (খুব ছোট প্রতিষ্ঠানে দুজন একই মানুষ হতে পারে, তবে সেটা লিখে দিও)। Scope এর বাইরে: দ্বিতীয় use case, যাদের সাথে কখনো দেখাই হয়নি এমন ইউজারের জন্য বানানো, মানুষ ছাড়া কিছু পাঠায় বা বদলায় এমন যেকোনো কিছু।
 
@@ -231,14 +231,14 @@
 | Hand over | Handoff doc, আর owner তোমাকে ছাড়াই একটা বদল করে | [Handoff](../templates/handoff.md), [support model](../templates/support-model.md) |
 | Hand over | তোমার নিজের কেস স্টাডি write up | [Internal case study](../templates/internal-case-study.md) |
 
-**Timebox.** ক্যালেন্ডারে 10 সপ্তাহ, তোমার নিজের সময় প্রায় 60 ঘণ্টা। এই কোর্সের সব জায়গায় bar একই ([roadmap](../ROADMAP.md), [মডিউল 25](../guide/25-remote-and-freelance-routes.md)): দুই সপ্তাহের baseline, তিন বা তার বেশি আসল ইউজার নিয়ে চার সপ্তাহের pilot, আর কমপক্ষে 30টা আসল case এর eval set।
+**Timebox.** ক্যালেন্ডারে 10 সপ্তাহ, তোমার নিজের সময় প্রায় 70 ঘণ্টা। এই কোর্সের সব জায়গায় bar একই ([roadmap](../ROADMAP.md), [মডিউল 25](../guide/25-remote-and-freelance-routes.md)): দুই সপ্তাহের baseline, তিন বা তার বেশি আসল ইউজার নিয়ে চার সপ্তাহের pilot, আর কমপক্ষে 30টা আসল case এর eval set।
 
 | সপ্তাহ | কী | তোমার ঘণ্টা |
 |------|------|-----------|
 | 1 | Discovery: তিনটা আলাপ, কাজটা নিজের চোখে দেখো আর সময় মাপো। Process map, stakeholder map | 8 |
 | 2 | তিনটা use case স্কোর করো। Discovery summary পাঠানো আর শুধরে নেওয়া। Baseline শুরু, পদ্ধতিটা দুই পক্ষ মেনে নিয়ে। Pilot প্ল্যান সাইন | 6 |
-| 3 | Baseline সপ্তাহ 2, আর sponsor নম্বরটা মেনে নেন। Security one pager। Solution spec | 6 |
-| 4 | ওদের ডেটায় slice one end to end। 30টা আসল case এর eval set। তোমার release bar পার করার মতো ভালো | 10 |
+| 3 | Baseline সপ্তাহ 2, আর sponsor নম্বরটা মেনে নেন। Security one pager। Solution spec। Build শুরু: অ্যাক্সেস, প্রথম tool, কয়েকটা আসল case এর উপর একটা কাঁচা end to end ড্রাফট। 30টা eval case জোগাড় করো আর grader বুক করে রাখো | 10 |
+| 4 | ওদের ডেটায় slice one end to end। Domain expert 30টা case grade করেন (ওনার এক দুই ঘণ্টা, আর তোমার দু এক ঘণ্টা প্রস্তুতি আর লিখে রাখতে)। Eval চালাও, ঠিক করো, আবার চালাও, যতক্ষণ না তোমার release bar পার হয় | 16 |
 | 5 | প্রথম ইউজারদের onboard করো। Pilot সপ্তাহ 1। প্রথম সাপ্তাহিক আপডেট | 6 |
 | 6 | Pilot সপ্তাহ 2। সবচেয়ে বড় অভিযোগটা ঠিক করো। Risk register আর decision log | 4 |
 | 7 | Pilot সপ্তাহ 3। সবচেয়ে বড় অভিযোগটা ঠিক করো | 4 |

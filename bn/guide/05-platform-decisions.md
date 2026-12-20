@@ -106,15 +106,15 @@ Context:       ___   (sources, how fetched, permissions model)
 Revisit when:  ___
 ```
 
-## হাতে ধরে একটা উদাহরণ: Harbor Freight Co.
+## হাতে ধরে একটা উদাহরণ: Tidewell Freight Co.
 
-Harbor Freight Co. এই কোর্সের উদাহরণ কাস্টমার: একটা logistics কোম্পানি, 60 জন সাপোর্ট agent, Zendesk এ মাসে প্রায় 40,000 টিকেট, order আছে Postgres এ, policy আছে Confluence এ। Slice one হলো "আমার order কোথায়" (WISMO) আর damaged item টিকেটের reply ড্রাফট, Team B এর 15 জন agent এর জন্য। নিচের সব নাম আর সংখ্যা উদাহরণের জন্য বানানো, আর [কেস স্টাডি](../case-study/README.md) এর সাথে মেলে।
+Tidewell Freight Co. এই কোর্সের উদাহরণ কাস্টমার: একটা logistics কোম্পানি, 60 জন সাপোর্ট agent, Zendesk এ মাসে প্রায় 40,000 টিকেট, order আছে Postgres এ, policy আছে Confluence এ। Slice one হলো "আমার order কোথায়" (WISMO) আর damaged item টিকেটের reply ড্রাফট, Team B এর 15 জন agent এর জন্য। নিচের সব নাম আর সংখ্যা উদাহরণের জন্য বানানো, আর [কেস স্টাডি](../case-study/README.md) এর সাথে মেলে।
 
 ```
-DECISION RECORD  ·  Harbor Freight reply drafts  ·  v1, pilot week 1
+DECISION RECORD  ·  Tidewell Freight reply drafts  ·  v1, pilot week 1
 
 Entry point:   Claude through Amazon Bedrock, called from a small draft service
-               in Harbor Freight's own AWS account, behind a Zendesk sidebar app.
+               in Tidewell Freight's own AWS account, behind a Zendesk sidebar app.
                Because: agents live in Zendesk all day, and a separate chat tab
                would not get used. Bedrock, because their security team only
                allows model traffic inside their AWS account, and the service

@@ -44,7 +44,7 @@ Three mistakes to avoid: pitching the product in the interview, asking "would yo
 
 During the walk through, write every step down: who does it, in which tool, how long it takes, and what goes wrong. Use [templates/process-map.md](../templates/process-map.md). This is where the use case comes from.
 
-Worked example: one damaged item ticket at Harbor Freight Co. (fictional, with made up timings from sitting next to Team B agents):
+Worked example: one damaged item ticket at Tidewell Freight Co. (fictional, with made up timings from sitting next to Team B agents):
 
 | # | Step | Who | Tool | Minutes | What goes wrong |
 |---|------|-----|------|---------|-----------------|
@@ -69,7 +69,7 @@ Send it the same day, one page ([templates/discovery-summary.md](../templates/di
 
 Worked example (fictional):
 
-> **Subject: Harbor Freight support discovery, what we heard**
+> **Subject: Tidewell Freight support discovery, what we heard**
 >
 > **Goal.** Get through peak season (November and December, about 60% more tickets) without hiring 20 temporary agents.
 >
@@ -113,7 +113,7 @@ Two habits that save engagements.
 - **Actions:** who does what by when. One name per action, never "the team"
 - **Open questions:** what's unresolved and who owns finding out
 
-End the email with: "If I got anything wrong, tell me by tomorrow, otherwise I'll treat this as agreed." Silence then counts as confirmation.
+End the email with a deadline: "If I got anything wrong, tell me by tomorrow noon, otherwise I'll treat this as agreed." The rule: silence after a written recap with a stated deadline is accepted as agreement on what the recap says, and you log it as "no corrections by the deadline". Silence after a recap with no deadline, or after something said only out loud, is not agreement. And for anything that changes scope, measures, money or data, get an explicit yes even when nobody objected
 
 **Decision log.** One running table for the whole engagement ([templates/decision-log.md](../templates/decision-log.md)). Every decision that affects scope, measures, data, design or dates gets a row:
 
@@ -168,7 +168,7 @@ Before the demo: run it twice on the exact cases, have a recording ready in case
 - **"The AI got it wrong!"** Thank them, get the example, add it to the eval set, show the fix next week
 - **"Why is this taking so long?"** Show what's blocking, what you're doing, what you need from them
 - **"Can't it just do everything?"** Back to the narrow slice and the measured result
-- **Silence after your summary email.** Don't assume agreement on anything important. Ask the sponsor directly in the next call and log the answer
+- **Silence after your summary email.** Same rule as for meeting notes. If the email stated a deadline and it passed, the recap stands as agreed: log it and move on. If there was no deadline, don't assume agreement: ask directly in the next call and log the answer. Either way, scope, measures, money and data need an explicit yes, so ask the sponsor for that in words
 
 ## Practice
 

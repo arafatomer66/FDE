@@ -14,7 +14,7 @@ A booking can be edited or cancelled in Shipments, Upcoming until the driver is 
 
 ## Labels
 
-Every parcel needs a Harbor Freight label. The label is a PDF attached to the booking confirmation and can be reprinted from the shipment page. Customers without a printer can tick Driver brings labels when booking, which adds 0.50 per parcel. A handwritten address without a label is not accepted.
+Every parcel needs a Tidewell Freight label. The label is a PDF attached to the booking confirmation and can be reprinted from the shipment page. Customers without a printer can tick Driver brings labels when booking, which adds 0.50 per parcel. A handwritten address without a label is not accepted.
 
 ## Recurring collections
 

@@ -14,7 +14,15 @@ This lab wraps the lab 03 agent loop without changing it:
 
 What to notice:
 - the attribute names. gen_ai.* follows OpenTelemetry's conventions for generative AI,
-  so the customer's existing dashboards can read them. app.* is ours
+  so the customer's existing dashboards can read them. app.* is ours. I took the gen_ai
+  names from the opentelemetry-semantic-conventions package installed with the SDK
+  (0.67b2): gen_ai.provider.name, gen_ai.usage.input_tokens and output_tokens, and
+  gen_ai.usage.cache_read.input_tokens and cache_creation.input_tokens for the cache.
+  That package marks the GenAI names as moved to OpenTelemetry's separate GenAI
+  conventions repository, so check there before you build a dashboard on them. Things
+  with no gen_ai name (stop reason as one string, cost, latency, step) stay app.*
+- the strings are written out rather than imported, so the lab does not depend on that
+  beta package or trip its deprecation warnings
 - NO customer text goes into a span. Not the ticket, not the reply, not tool arguments,
   not tool results, not the customer's name. Spans get shipped to monitoring tools with
   wide access and long retention. What goes in is metadata: counts, sizes, durations,
@@ -39,6 +47,11 @@ so the trace shape is real and the numbers on it are not:
   python -m pytest tests/test_tracing.py
 Run live (needs credentials, you approve the refund by hand):
   python 13_tracing.py
+
+Not safe for concurrent use: instrumented() swaps lab03.call_model and lab03.run_tool
+for the whole process while the block runs. Two tickets traced at once in one process
+would wrap each other's calls. In a service, put the spans inside the functions
+themselves (module 12 shows that) instead of patching them from outside.
 """
 
 import argparse
@@ -60,6 +73,9 @@ from opentelemetry.trace import Status, StatusCode
 from common import MODEL, cost_usd
 
 lab03 = importlib.import_module("03_agent_loop")
+
+# gen_ai.provider.name's value for Anthropic, as listed in the semantic conventions package.
+PROVIDER = "anthropic"
 
 # In production this salt is a secret from the customer's vault. Without a salt, a hash
 # of a name or an email can be reversed by hashing a list of candidates.
@@ -99,6 +115,7 @@ def instrumented(tracer):
         # message and a stack trace to the span, and an API error message can quote the request.
         with tracer.start_as_current_span("model_call", record_exception=False, set_status_on_exception=False) as span:
             span.set_attribute("gen_ai.operation.name", "chat")
+            span.set_attribute("gen_ai.provider.name", PROVIDER)
             span.set_attribute("gen_ai.request.model", MODEL)
             span.set_attribute("gen_ai.request.max_tokens", lab03.MAX_TOKENS)
             span.set_attribute("app.step", state["step"])
@@ -113,10 +130,12 @@ def instrumented(tracer):
             usage = response.usage
             cost = cost_usd(usage)
             span.set_attribute("app.latency_ms", round((time.perf_counter() - start) * 1000, 3))
+            # Anthropic's input_tokens does NOT include cached tokens. The two cache counts go
+            # on their own attributes, so the full prompt is the sum of all three.
             span.set_attribute("gen_ai.usage.input_tokens", usage.input_tokens)
             span.set_attribute("gen_ai.usage.output_tokens", usage.output_tokens)  # thinking included
-            span.set_attribute("app.cache_read_tokens", getattr(usage, "cache_read_input_tokens", 0) or 0)
-            span.set_attribute("app.cache_write_tokens", getattr(usage, "cache_creation_input_tokens", 0) or 0)
+            span.set_attribute("gen_ai.usage.cache_read.input_tokens", getattr(usage, "cache_read_input_tokens", 0) or 0)
+            span.set_attribute("gen_ai.usage.cache_creation.input_tokens", getattr(usage, "cache_creation_input_tokens", 0) or 0)
             span.set_attribute("app.stop_reason", str(response.stop_reason))
             span.set_attribute("gen_ai.response.finish_reasons", [str(response.stop_reason)])
             span.set_attribute("app.tool_calls_requested", sum(b.type == "tool_use" for b in response.content))

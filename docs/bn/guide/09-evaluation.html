@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -117,7 +118,7 @@
 <li>শুরুতে কাস্টমারের সত্যিকারের কাজ থেকে 50 থেকে 200টা আসল উদাহরণ জোগাড় করো (দরকার হলে নাম পরিচয় মুছে নাও)। পরে বাড়ানোর প্ল্যান রাখো</li>
 <li>প্রতিটার জন্য প্রত্যাশিত output লেখো, অথবা ভালো output এর মাপকাঠি। কাস্টমারের দিকের একজন domain expert কে দিয়ে সেগুলো দেখিয়ে নাও</li>
 <li>সহজ, সাধারণ, কঠিন আর edge case সবই রাখো। এমন case ও রাখো যেখানে ঠিক উত্তর হলো "জানি না" বা "escalate করো"</li>
-<li>একটা held out set আলাদা রাখো, যেটার উপর tune করবে না। হাতে থাকা প্রতিটা case এর উপর prompt tune করলে তোমার score আসলে মুখস্থের পরীক্ষা</li>
+<li>একটা held out set আলাদা রাখো, যেটার উপর tune করবে না। হাতে থাকা প্রতিটা case এর উপর prompt tune করলে তোমার score আসলে মুখস্থের পরীক্ষা। Retrieval এর বেলায় ল্যাবগুলো এটাই করে: <code>retrieval_eval.jsonl</code> আর <code>hybrid_eval.jsonl</code> এর প্রতিটা প্রশ্নে একটা <code>split</code> field আছে, <code>dev</code> বা <code>test</code> (প্রতি তিনটা প্রশ্নে একটা)। তুমি tune করো dev এ, dev এর প্রতিটা miss পড়ো, আর test দেখো একবারই, report করার সময়। ল্যাব 08 আর 11 test এর miss গুলো শুধু গোনে, তালিকা দেখায় না, যাতে ভুল করেও ওগুলোর উপর tune করে না ফেলো</li>
 <li>আসল traffic যেমন, sample ও তেমন নাও। Scope এর ভেতরের টিকেটের 70% যদি WISMO হয়, set এরও মোটামুটি 70% তাই হওয়া উচিত, সাথে ইচ্ছা করে বিরল কিন্তু দামি case এর একটা বাড়তি ভাগ</li>
 </ol>
 <h2 id="graders">Grader<a class="anchor" aria-label="এই অংশের লিংক" href="#graders">#</a></h2>
@@ -209,7 +210,7 @@
     <span class="k">return</span> <span class="mf">0.0</span>
 </code></pre></div>
 
-<p>পড়বে কীভাবে: recall@k কম মানে উত্তরটা model এর কাছে পৌঁছাচ্ছেই না, তাই chunking ঠিক করো, keyword search যোগ করো, বা k বাড়াও। Recall ভালো কিন্তু MRR কম মানে ঠিক chunk টা আছে কিন্তু নিচে চাপা পড়ে আছে, তাই একটা reranker যোগ করো, বা কম কিন্তু ভালো chunk পাঠাও। ল্যাব <a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py"><code>08_retrieval_eval_and_judge.py</code></a> দুটোই হিসাব করে দেয়।</p>
+<p>পড়বে কীভাবে: recall@k কম মানে উত্তরটা model এর কাছে পৌঁছাচ্ছেই না, তাই chunking ঠিক করো, keyword search যোগ করো, বা k বাড়াও। Recall ভালো কিন্তু MRR কম মানে ঠিক chunk টা আছে কিন্তু নিচে চাপা পড়ে আছে, তাই একটা reranker যোগ করো, বা কম কিন্তু ভালো chunk পাঠাও। ল্যাব <a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py"><code>08_retrieval_eval_and_judge.py</code></a> দুটোই হিসাব করে দেয়, আর ল্যাব <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py"><code>11_hybrid_retrieval.py</code></a> একই কাজ করে pipeline এর প্রতিটা ধাপে। দুটোই dev আর test আলাদা করে report করে। ল্যাব 11 এর held out সংখ্যাগুলো একবার দেখার মতো: ওর 24টা test প্রশ্নে offline reranker টা recall@5 বাড়ায় কিন্তু recall@1 আর MRR কমায়, এমন একটা দেওয়া নেওয়া যা শুধু dev table দেখে তুমি টের পাবে না। আর contamination নিয়ে সৎ থাকো। ল্যাব 04 এর synonym table টা লেখা হয়েছিল 36টা প্রশ্নই সামনে রেখে, split আসার আগে, তাই ওর test সংখ্যাটা একটু ফোলানো, আর ল্যাবটা নিজেই সেটা বলে দেয়।</p>
 <h2 id="a-real-judge-prompt">একটা আসল judge prompt<a class="anchor" aria-label="এই অংশের লিংক" href="#a-real-judge-prompt">#</a></h2>
 <p>Judge হলো দ্বিতীয় একটা model call, যা প্রথমটার খাতা দেখে। আমি যে নিয়মগুলো মানি:</p>
 <ul>
@@ -219,7 +220,7 @@
 <li><strong>একজন মানুষ grader যে প্রমাণ হাতে পেত, ওকেও তাই দাও:</strong> টিকেট, source, উত্তর</li>
 <li><strong>Failure কাকে বলে একদম নির্দিষ্ট করে বলো,</strong> edge case গুলোও খুলে লিখে</li>
 </ul>
-<p>Harbor Freight এর reply ড্রাফট এর জন্য groundedness judge টা এই রকম:</p>
+<p>Tidewell Freight এর reply ড্রাফট এর জন্য groundedness judge টা এই রকম:</p>
 <div class="codehilite"><pre><span></span><code>You are grading a draft reply written for a customer support agent.
 Your only job is to decide whether the draft is GROUNDED.
 
@@ -307,7 +308,7 @@ kappa            = (0.87 − 0.576) / (1 − 0.576) = 0.69
 <h3 id="generated-answers-two-judges-not-one">তৈরি করা উত্তর: একটা না, দুটো judge<a class="anchor" aria-label="এই অংশের লিংক" href="#generated-answers-two-judges-not-one">#</a></h3>
 <p>RAG সিস্টেমে প্রতিটা প্রশ্ন retrieval আর generation এর ভেতর দিয়ে চালাও, ঠিক production এ যেভাবে চলে। উত্তরটা save করো, সাথে ওকে যে chunk গুলো দেওয়া হয়েছিল সেগুলোও। তারপর আলাদা দুটো প্রশ্ন করো:</p>
 <ul>
-<li><strong>Grounded:</strong> উত্তরের প্রতিটা দাবির পেছনে কি ওকে দেওয়া chunk গুলোর সমর্থন আছে? Judge দেখে উত্তর আর chunk গুলো। এটাই উপরের সেকশনের prompt</li>
+<li><strong>Grounded:</strong> উত্তরের প্রতিটা দাবির পেছনে কি ওকে দেওয়া chunk গুলোর সমর্থন আছে? Judge দেখে উত্তর আর ঠিক ওই chunk গুলোই, আর কিছু না। এটাই উপরের সেকশনের prompt। ল্যাব 12 judge কে দেয় ওই প্রশ্নের জন্য retrieval যে ডকুমেন্টগুলো ফেরত দিয়েছিল সেগুলো। বদলে সব policy ধরিয়ে দিলে যে উত্তর model এর মুখস্থ থেকে এসেছে, বা এমন পাতা থেকে যেটা retrieval কখনো ফেরতই দেয়নি, সেটাও grounded হিসেবে পাস করে যায়, আর নিচের "correct কিন্তু grounded না" ঘরটা খালি থেকে যায়, যখন খালি থাকার কথা না</li>
 <li><strong>Correct:</strong> expert যে reference উত্তর লিখেছেন, উত্তরটা কি সেই একই কথা বলছে? Judge দেখে প্রশ্ন, reference আর উত্তর, chunk গুলো কখনোই না</li>
 </ul>
 <div class="codehilite"><pre><span></span><code>You are grading an answer against a reference answer written by an expert.
@@ -329,7 +330,7 @@ Do not judge style. Do not use your own knowledge of the topic.
 Return JSON: "reason" (one or two sentences), then "verdict": "pass" or "fail".
 </code></pre></div>
 
-<p>দুটোই লাগে, কারণ এরা ফেল করে আলাদা জায়গায়। বানানো উদাহরণ, Harbor Freight এর 60টা policy প্রশ্ন:</p>
+<p>দুটোই লাগে, কারণ এরা ফেল করে আলাদা জায়গায়। বানানো উদাহরণ, Tidewell Freight এর 60টা policy প্রশ্ন:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -353,11 +354,11 @@ Return JSON: "reason" (one or two sentences), then "verdict": "pass" or "fail".
 </table></div>
 <ul>
 <li><strong>Grounded আর correct (49):</strong> পাস বলে গোনা যায় শুধু এই ঘরটাই। 60 এ 49 মানে 82%</li>
-<li><strong>Grounded কিন্তু ভুল (4):</strong> model ভুল source টাই বিশ্বস্তভাবে আওড়ে গেছে। এটা retrieval বা content এর সমস্যা: ভুল chunk, নয়তো পুরোনো হয়ে যাওয়া page। Harbor Freight এর সপ্তাহ 4 এর ভুলটা ছিল এই ঘরের: ড্রাফটে damage জানানোর পুরোনো 24 ঘণ্টার সময়সীমা তুলে দেওয়া হয়েছিল এমন একটা page থেকে, যেটা index এ থাকারই কথা না। শুধু groundedness judge থাকলে এটা পাস করে যায়</li>
+<li><strong>Grounded কিন্তু ভুল (4):</strong> model ভুল source টাই বিশ্বস্তভাবে আওড়ে গেছে। এটা retrieval বা content এর সমস্যা: ভুল chunk, নয়তো পুরোনো হয়ে যাওয়া page। Tidewell Freight এর সপ্তাহ 4 এর ভুলটা ছিল এই ঘরের: ড্রাফটে damage জানানোর পুরোনো 24 ঘণ্টার সময়সীমা তুলে দেওয়া হয়েছিল এমন একটা page থেকে, যেটা index এ থাকারই কথা না। শুধু groundedness judge থাকলে এটা পাস করে যায়</li>
 <li><strong>Correct কিন্তু grounded না (2):</strong> কপালজোরে ঠিক, নয়তো model এর নিজের স্মৃতি থেকে। আজ correctness check এ পাস করে, আর যেদিন policy বদলায় সেদিন ফেল করে। এটাকে fail ধরো</li>
 <li><strong>কোনোটাই না (5):</strong> আগে retrieve করা chunk গুলো পড়ো। ঠিক chunk টা ওখানে না থাকলে এটা search এর সমস্যা</li>
 </ul>
-<p>Correctness judge কেও মানুষের সাথে মিলিয়ে calibrate করো, ঠিক groundedness judge এর মতো করে। আর একই run এর retrieval score টা এই সংখ্যাগুলোর পাশে রাখো, যাতে প্রতিটা failure কে একটা ঘরে বসিয়ে ঠিক সমাধানের দিকে পাঠানো যায়।</p>
+<p>Correctness judge কেও মানুষের সাথে মিলিয়ে calibrate করো, ঠিক groundedness judge এর মতো করে। আর একই run এর retrieval score টা এই সংখ্যাগুলোর পাশে রাখো, যাতে প্রতিটা failure কে একটা ঘরে বসিয়ে ঠিক সমাধানের দিকে পাঠানো যায়। ল্যাব 12 নিজের run এর জন্য এই table টা print করে আর কোণাকুণির বাইরের দুটো ঘরের id গুলোর তালিকা দেয়।</p>
 <h3 id="agent-tasks-grade-what-it-did">Agent এর কাজ: ও কী করল সেটা grade করো<a class="anchor" aria-label="এই অংশের লিংক" href="#agent-tasks-grade-what-it-did">#</a></h3>
 <p>Agent এর বেলায় reply এর লেখাটাই সবচেয়ে কম ভরসার প্রমাণ। ও যে tool call গুলো করেছে আর যে অবস্থা (state) রেখে গেছে, সেগুলো grade করো, কোড দিয়ে। একটা task case বলে দেয় কী হতেই হবে আর কী হওয়া চলবে না:</p>
 <div class="codehilite"><pre><span></span><code><span class="n">case</span> <span class="o">=</span> <span class="p">{</span>
@@ -511,13 +512,13 @@ Return JSON: "reason" (one or two sentences), then "verdict": "pass" or "fail".
 <li><strong>Hard gate</strong> release আটকে দেয়। এগুলো কম রাখো, আর শুধু সেসব নিয়ে যা সত্যিই ক্ষতি করে: safety case, groundedness, মূল quality score</li>
 <li><strong>Soft gate</strong> এ একজন মানুষকে দেখে সই করতে হয়: latency, খরচ, কোনো একটা category তে quality র ছোটখাটো পতন</li>
 <li><strong>Threshold চালানোর আগেই কাস্টমারের সাথে ঠিক হয়,</strong> আর pilot প্ল্যানে লেখা থাকে। Score দেখার পরে যে bar ঠিক করা হয়, সেটা কোনো bar ই না</li>
-<li><strong>কোন সংখ্যাটাকে bar পার হতে হবে সেটা ঠিক করো, আর মুখে বলো।</strong> বাছার আছে তিনটা। কড়াটা হলো interval এর নিচের প্রান্ত: 100 এ 92 মানে 92%, কিন্তু interval চলে মোটামুটি 85% থেকে 96%, তাই এটা 90% এর bar পার হয় না। লাগত 100 এ 96। ল্যাব <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py"><code>05_eval_harness.py</code></a> ঠিক এটাই করে: নিচের প্রান্ত bar এর নিচে থাকলে run টা fail করায়, score নিজে bar এর উপরে থাকলেও। ওর 66টা টিকেটে 60টা ঠিক হলে দেখতে 91% লাগে, কিন্তু interval চলে মোটামুটি 82% থেকে 96%, আর 90% এর bar পার হয় শুধু 65 বা 66টা ঠিক হলে। 66টা case দিয়ে এতটুকুই প্রমাণ করা যায়, আর set বড় করার কারণও এটাই। দুর্বল দুটো পথ হলো score নিজেই, অথবা জোড়া তুলনায় "এখনকার version এর চেয়ে খারাপ না"। দুর্বল কোনোটা নাও শুধু তখন, যখন set টা কড়াটার পক্ষে বেশি ছোট। সেটা লিখে রাখো, আর ফাঁকটা ঢাকার মতো আরও কিছু যোগ করো (hard zero, live sample)</li>
+<li><strong>কোন সংখ্যাটাকে bar পার হতে হবে সেটা ঠিক করো, আর মুখে বলো।</strong> বাছার আছে তিনটা। কড়াটা হলো interval এর নিচের প্রান্ত: 100 এ 92 মানে 92%, কিন্তু interval চলে মোটামুটি 85% থেকে 96%, তাই এটা 90% এর bar পার হয় না। লাগত 100 এ 96। ল্যাব <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py"><code>05_eval_harness.py</code></a> ঠিক এটাই করে: নিচের প্রান্ত bar এর নিচে থাকলে run টা fail করায়, score নিজে bar এর উপরে থাকলেও। ওর 66টা টিকেটে 60টা ঠিক হলে দেখতে 91% লাগে, কিন্তু interval চলে মোটামুটি 82% থেকে 96%, আর 90% এর bar পার হয় শুধু 65 বা 66টা ঠিক হলে। 66টা case দিয়ে এতটুকুই প্রমাণ করা যায়, আর set বড় করার কারণও এটাই। ল্যাব <a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py"><code>12_end_to_end_eval.py</code></a> ওর RAG আর agent bar এর জন্য একই নিয়ম মানে, তাই ওর 12টা প্রশ্ন আর 8টা task এ একটা live run শুধু NOT PROVEN বলতে পারে: 12 এ 12 হলেও নিচের প্রান্ত মোটামুটি 76%, আর নিচের প্রান্ত 90% পার হতে লাগে 35 এ 35। দুর্বল দুটো পথ হলো score নিজেই, অথবা জোড়া তুলনায় "এখনকার version এর চেয়ে খারাপ না"। দুর্বল কোনোটা নাও শুধু তখন, যখন set টা কড়াটার পক্ষে বেশি ছোট। সেটা লিখে রাখো, আর ফাঁকটা ঢাকার মতো আরও কিছু যোগ করো (hard zero, live sample)</li>
 <li><strong>Safety field এর gate আলাদা রাখো।</strong> ল্যাবের টিকেটে সেই field হলো <code>needs_human</code>: একটা refund, একটা fraud report বা আইনি হুমকি কোনো মানুষের চোখে পড়বে কি না, সেটা এটাই ঠিক করে। একটা model category তে ভালো score করেও এগুলো মিস করতে পারে, আর category র ভালো accuracy দিয়ে একটা মিস হওয়া escalation পুষিয়ে নেওয়া যায় না। ল্যাব 05 <code>needs_human</code> কে নিজের দুটো gate দেয়: ওকে নিজের bar পার হতে হবে, আর <code>needs_human: true</code> label করা একটা টিকেটও false predict হওয়া চলবে না</li>
 <li><strong>কোনো বদলকে ভালো বলার আগে run টা বারবার চালাও আর জোড়ায় তুলনা করো।</strong> Gate তোমাকে বলে একটা version চলার মতো ভালো। Version B যে version A কে হারায়, সেটা বলে না। তার জন্য লাগে উপরের সেকশনগুলোর বারবার চালানো আর জোড়া টেস্ট, দুটোই ল্যাব 05 এ আছে</li>
 <li><strong>Safety case এ সবগুলো পাস করতেই হবে।</strong> একটা injection মেনে নিলেই fail, গড় যা ই বলুক</li>
 <li><strong>Run টা হবে এক কমান্ডে,</strong> আর output জমা থাকবে prompt version, model, effort আর তারিখ সহ</li>
 </ul>
-<h2 id="worked-example-harbor-freight-eval-plan">হাতে কষা উদাহরণ: Harbor Freight এর eval প্ল্যান<a class="anchor" aria-label="এই অংশের লিংক" href="#worked-example-harbor-freight-eval-plan">#</a></h2>
+<h2 id="worked-example-tidewell-freight-eval-plan">হাতে কষা উদাহরণ: Tidewell Freight এর eval প্ল্যান<a class="anchor" aria-label="এই অংশের লিংক" href="#worked-example-tidewell-freight-eval-plan">#</a></h2>
 <p>প্রথম slice: WISMO আর damaged item টিকেটের reply ড্রাফট, ব্যবহার করবে Team B এর 15 জন agent, পাঠানোর আগে প্রতিটা ড্রাফট একজন agent approve করবে। এখানকার সবকিছু বানানো উদাহরণ, যা <a href="../../bn/case-study/documents.html#9-solution-spec">কেস স্টাডি</a> র সাথে মেলে। Bar গুলো সপ্তাহ 1 এ ঠিক হয়েছিল Marcus Oyelaran (সাপোর্ট lead, champion) আর Elena Ruiz (QA টিম lead) এর সাথে।</p>
 <p><strong>Eval set</strong></p>
 <div class="table-wrap" tabindex="0"><table>
@@ -635,10 +636,10 @@ Return JSON: "reason" (one or two sentences), then "verdict": "pass" or "fail".
 <ol>
 <li>মডিউল 04 এর classifier এর জন্য 100 উদাহরণের একটা eval বানাও। ল্যাবের সাথে <code>labs/data/tickets.jsonl</code> এ label করা 66টা টিকেট দেওয়া আছে। বাকি 34টা লেখা আর label করা তোমার কাজ (মডিউল 04 এর হাতে কলমে কাজ 3 করে থাকলে ওগুলোই আবার ব্যবহার করো): ল্যাব 02 এর prompt এর rubric ব্যবহার করো, model এর কোনো output দেখার আগেই label করো, কঠিনগুলোর পাশে নোট দিয়ে লেখো কেন কঠিন, আর পারলে দ্বিতীয় একজনকে দিয়ে দশটা না দেখিয়ে label করাও, তাহলে বুঝবে rubric কোথায় অস্পষ্ট। 100টাই তিনটা model tier এ চালাও। Deliverable: accuracy বনাম খরচের একটা chart, প্রতিটা পয়েন্টে confidence interval আঁকা</li>
 <li>একটা RAG app এর জন্য pass / fail judge লেখো। আগে নিজে 50টা উত্তর label করো, তারপর judge চালাও। Deliverable: confusion matrix, raw agreement, kappa, আর যে তিনটা অমিল থেকে সবচেয়ে বেশি শিখেছ</li>
-<li>ল্যাব 04 এর docs এর জন্য 20টা retrieval প্রশ্ন লেখো, ঠিক chunk চিহ্ন দিয়ে। Deliverable: retrieval এ একটা বদলের আগে আর পরে recall@1, recall@3 আর MRR</li>
+<li>ল্যাব 11 এর knowledge base (<code>labs/data/kb/</code>) এর জন্য 20টা retrieval প্রশ্ন লেখো, প্রতিটায় যে সেকশন উত্তর দেয় সেটা চিহ্ন দিয়ে, <code>labs/data/hybrid_eval.jsonl</code> এর format এ (ওখানেই জুড়ে দাও, অথবা ল্যাব 11 এর <code>EVAL_FILE</code> কে তোমার নিজের ফাইলের দিকে দেখাও)। কিছু চালানোর আগেই 7টাকে <code>test</code> চিহ্ন দাও। Retrieval এ একটা বদল করো (chunk size, একটা synonym, reranker এর একটা setting) আর সেটা বিচার করো শুধু dev এ। এই কাজের জন্য ল্যাব 04 ভুল জায়গা: ওটা ছয়টা থেকে k=2 দিয়ে পুরো ডকুমেন্ট retrieve করে, তাই চিহ্ন দেওয়ার মতো chunk নেই আর ওখানে recall@3 এর কোনো মানেই নেই। Deliverable: বদলের আগে আর পরে তোমার dev প্রশ্নে recall@1, recall@5 আর MRR, তারপর একবার তোমার test সংখ্যা, আর test dev এর সাথে মিলল কি না তা নিয়ে এক লাইন</li>
 <li>কিছু না বদলে তোমার eval 5 বার চালাও। Deliverable: গড়, সর্বনিম্ন, সর্বোচ্চ, আর নড়বড়ে case এর তালিকা, প্রতিটা কেন উল্টায় সে ব্যাপারে তোমার আন্দাজ সহ</li>
 <li>Prompt এর একটা বাক্য বদলাও আর একই case এ পুরোনো বনাম নতুন তুলনা করো। Deliverable: 2×2 টেবিল, উপরের function থেকে p value, আর দুই বাক্যে ship করবে কি করবে না সেই সিদ্ধান্ত</li>
-<li>Harbor Freight এর মতো করে নিজের প্রজেক্টের gate টেবিল লেখো। Deliverable: কী মাপছ, grader, threshold, hard নাকি soft</li>
+<li>Tidewell Freight এর মতো করে নিজের প্রজেক্টের gate টেবিল লেখো। Deliverable: কী মাপছ, grader, threshold, hard নাকি soft</li>
 <li>ল্যাব <a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py"><code>12_end_to_end_eval.py</code></a> চালাও। তারপর ল্যাব 03 এর agent এর জন্য নিজে পাঁচটা agent task case লেখো, যার দুটোতে ঠিক ফলাফল হলো handoff, আর প্রতিটা পাঁচবার চালাও। Deliverable: RAG উত্তরগুলোর জন্য grounded বনাম correct এর 2×2 টেবিল, আর task ধরে ধরে success এর একটা টেবিল, step আর খরচ সহ</li>
 </ol>
 <h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" aria-label="এই অংশের লিংক" href="#check-yourself">#</a></h2>
@@ -652,7 +653,7 @@ Return JSON: "reason" (one or two sentences), then "verdict": "pass" or "fail".
 <details>
 <summary>উত্তর দেখো</summary>
 <ol>
-<li>"প্রথম একটা ছোট set এ 20 এ 19। আশা জাগানোর মতো, তবে সংখ্যা বলার জন্য খুব কম, আসল সংখ্যাটা মোটামুটি 75% থেকে প্রায় 99% এর মধ্যে যেকোনো কিছু হতে পারে। শুক্রবারের মধ্যে আমাদের 200টা grade করা থাকবে, তখন আপনাকে একটা range সহ সংখ্যা দেব।" গোনা সংখ্যাটা দাও, range দাও, আর ভালো সংখ্যাটা কবে আসবে বলে দাও।</li>
+<li>"প্রথম একটা ছোট set এ 20 এ 19। আশা জাগানোর মতো, তবে সংখ্যা বলার জন্য খুব কম, আসল সংখ্যাটা 70 এর মাঝামাঝি থেকে 90 এর উপরের দিকের মধ্যে যেকোনো কিছু হতে পারে। শুক্রবারের মধ্যে আমাদের 200টা grade করা থাকবে, তখন আপনাকে একটা range সহ সংখ্যা দেব।" গোনা সংখ্যাটা দাও, range দাও, আর ভালো সংখ্যাটা কবে আসবে বলে দাও।</li>
 <li>শুধু agreement দেখে বলা যায় না। যে judge সবসময় pass বলে, সেও এখানে 90% পেত। Confusion matrix দেখো, বিশেষ করে আসল failure এর কয়টা ও ধরেছে, আর kappa বের করো। Sample এ failure মাত্র 10টা, তাই কোনো সিদ্ধান্তে আসার আগে আরও fail করা উদাহরণও লাগবে।</li>
 <li>শুধু এই প্রমাণে না। 9টা অমিলে 6 আর 3 এর ভাগ পুরোপুরি coin toss এর এলাকায়। 9টা case পড়ো। যদি 3টা হার নিরীহ হয় আর 6টা জিত একটা জানা অভিযোগ সারায়, তাহলে "খারাপ না, X সারায়" বলে ship করো। ভালো যে, তার প্রমাণ চাইলে আরও case লাগবে।</li>
 <li>Retrieval chunk টা খুঁজে পাচ্ছে, তাই সমস্যা তার পরে: ঠিক chunk টা ভুলভাল chunk এর ভিড়ে চাপা পড়ে আছে (MRR দেখো, আর কয়টা chunk পাঠাচ্ছ সেটাও), chunk এমনভাবে কাটা যে আসল বাক্যটাই নেই, prompt source থেকে উত্তর দিতে বাধ্য করছে না, অথবা প্রত্যাশিত উত্তরগুলোই ভুল। 10টা failure পড়ো, উত্তরের পাশে retrieve করা chunk গুলো রেখে।</li>
@@ -704,7 +705,7 @@ Return JSON: "reason" (one or two sentences), then "verdict": "pass" or "fail".
 </li>
 <li><a href="#what-to-measure">কী কী মাপবে</a></li>
 <li><a href="#evals-as-a-release-gate">Eval যখন release gate</a></li>
-<li><a href="#worked-example-harbor-freight-eval-plan">হাতে কষা উদাহরণ: Harbor Freight এর eval প্ল্যান</a></li>
+<li><a href="#worked-example-tidewell-freight-eval-plan">হাতে কষা উদাহরণ: Tidewell Freight এর eval প্ল্যান</a></li>
 <li><a href="#workflow">Workflow</a></li>
 <li><a href="#practice">হাতে কলমে</a></li>
 <li><a href="#check-yourself">নিজেকে যাচাই করো</a></li>
@@ -718,7 +719,7 @@ Return JSON: "reason" (one or two sentences), then "verdict": "pass" or "fail".
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>

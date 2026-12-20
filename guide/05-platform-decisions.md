@@ -106,15 +106,15 @@ Context:       ___   (sources, how fetched, permissions model)
 Revisit when:  ___
 ```
 
-## Worked example: Harbor Freight Co.
+## Worked example: Tidewell Freight Co.
 
-Harbor Freight Co. is the example customer in this course: a logistics company, 60 support agents, about 40,000 tickets a month in Zendesk, orders in Postgres, policies in Confluence. Slice one is reply drafts for "where is my order" (WISMO) and damaged item tickets, for the 15 agents in Team B. All names and numbers below are made up for the example, and match the [case study](../case-study/README.md).
+Tidewell Freight Co. is the example customer in this course: a logistics company, 60 support agents, about 40,000 tickets a month in Zendesk, orders in Postgres, policies in Confluence. Slice one is reply drafts for "where is my order" (WISMO) and damaged item tickets, for the 15 agents in Team B. All names and numbers below are made up for the example, and match the [case study](../case-study/README.md).
 
 ```
-DECISION RECORD  ·  Harbor Freight reply drafts  ·  v1, pilot week 1
+DECISION RECORD  ·  Tidewell Freight reply drafts  ·  v1, pilot week 1
 
 Entry point:   Claude through Amazon Bedrock, called from a small draft service
-               in Harbor Freight's own AWS account, behind a Zendesk sidebar app.
+               in Tidewell Freight's own AWS account, behind a Zendesk sidebar app.
                Because: agents live in Zendesk all day, and a separate chat tab
                would not get used. Bedrock, because their security team only
                allows model traffic inside their AWS account, and the service

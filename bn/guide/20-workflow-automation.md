@@ -47,9 +47,9 @@ Anthropic এর গাইড [Building effective agents](https://www.anthropic.
 7. চালু করার আগে **আসল পুরনো কেস দিয়ে টেস্ট করো**
 8. এমন **একজন owner এর হাতে তুলে দাও** যে flow টা খুলে বদলাতে পারে
 
-## হাতে করা উদাহরণ: n8n এ Harbor Freight এর টিকেট triage
+## হাতে করা উদাহরণ: n8n এ Tidewell Freight এর টিকেট triage
 
-Harbor Freight Co. (আমাদের কাল্পনিক কাস্টমার) মাসে প্রায় 40,000 টিকেট পায়। [কেস স্টাডি](../case-study/README.md) তে category ধরে টিকেট routing এর কাজটা phase 2 list এ গিয়েছিল। ওটা বানালে দেখতে কেমন হতে পারত, এটা তাই। কোনো রিপ্লাই ড্রাফট হওয়ার আগে কাউকে প্রতিটা টিকেট পড়তে হয়, ঠিক করতে হয় এটা কী, আর অর্ডারটা খুঁজে বের করতে হয়। এটা একটা বাঁধা process, যেখানে বিচার বিবেচনার step মাত্র একটা। তাই এটা workflow, agent না।
+Tidewell Freight Co. (আমাদের কাল্পনিক কাস্টমার) মাসে প্রায় 40,000 টিকেট পায়। [কেস স্টাডি](../case-study/README.md) তে category ধরে টিকেট routing এর কাজটা phase 2 list এ গিয়েছিল। ওটা বানালে দেখতে কেমন হতে পারত, এটা তাই। কোনো রিপ্লাই ড্রাফট হওয়ার আগে কাউকে প্রতিটা টিকেট পড়তে হয়, ঠিক করতে হয় এটা কী, আর অর্ডারটা খুঁজে বের করতে হয়। এটা একটা বাঁধা process, যেখানে বিচার বিবেচনার step মাত্র একটা। তাই এটা workflow, agent না।
 
 দাগ দেওয়া process map ("ঠিকঠাকভাবে একটা বানাবে কীভাবে" এর step 2):
 
@@ -68,7 +68,7 @@ Harbor Freight Co. (আমাদের কাল্পনিক কাস্ট�
 
 **Node 2. Edit Fields (Set)।** বাকি flow এর যা লাগে শুধু সেটুকু রাখো: টিকেট ID, subject, body, requester ID। বাকি সব ফেলে দিলে পরের প্রতিটা node আর execution log এ ব্যক্তিগত ডেটা কম ঘোরাঘুরি করে।
 
-**Node 3. Basic LLM Chain, সাথে একটা AWS Bedrock Chat Model sub node আর একটা Structured Output Parser sub node।** Harbor Freight নিজের AWS account এ Amazon Bedrock দিয়ে Claude এ পৌঁছায় ([মডিউল 05](05-platform-decisions.md)), তাই flow টা একটা AWS credential সহ Bedrock sub node ব্যবহার করে। সরাসরি API তে হলে এর জায়গায় Anthropic Chat Model sub node ব্যবহার করতে। prompt টা শুধু একটা classification আর একটা extraction চায়, আর কিছু না:
+**Node 3. Basic LLM Chain, সাথে একটা AWS Bedrock Chat Model sub node আর একটা Structured Output Parser sub node।** Tidewell Freight নিজের AWS account এ Amazon Bedrock দিয়ে Claude এ পৌঁছায় ([মডিউল 05](05-platform-decisions.md)), তাই flow টা একটা AWS credential সহ Bedrock sub node ব্যবহার করে। সরাসরি API তে হলে এর জায়গায় Anthropic Chat Model sub node ব্যবহার করতে। prompt টা শুধু একটা classification আর একটা extraction চায়, আর কিছু না:
 
 ```
 Classify this support ticket and extract the order number.
@@ -187,8 +187,8 @@ New form submission
 
 ## হাতে কলমে
 
-1. তোমার চেনা একটা আসল process (খরচের অনুমোদন, bug triage, নতুন কর্মীর onboarding) Harbor Freight এরটার মতো একটা টেবিলে ম্যাপ করো: step, কে করে, কী হবে। [process map টেমপ্লেট](../templates/process-map.md) ব্যবহার করো। **জমা দেবে:** টেবিলটা, যেখানে প্রতিটা step এ manual, rule, LLM বা মানুষের অনুমোদন দাগ দেওয়া
-2. Harbor Freight এর triage flow টা n8n এ (self hosted বা n8n এর hosted version) বা হাতের কাছে যে tool আছে তাতে বানাও। input হিসেবে [labs/data/tickets.jsonl](../../labs/data/tickets.jsonl) ব্যবহার করো (prompt আর schema এর category গুলো ওই ফাইলেরগুলো দিয়ে বদলে নিও), আর সহজ মনে হলে Postgres এর জায়গায় lab 06 এর orders database। **জমা দেবে:** flow এর একটা screenshot আর 10 টা টিকেটের output
+1. তোমার চেনা একটা আসল process (খরচের অনুমোদন, bug triage, নতুন কর্মীর onboarding) Tidewell Freight এরটার মতো একটা টেবিলে ম্যাপ করো: step, কে করে, কী হবে। [process map টেমপ্লেট](../templates/process-map.md) ব্যবহার করো। **জমা দেবে:** টেবিলটা, যেখানে প্রতিটা step এ manual, rule, LLM বা মানুষের অনুমোদন দাগ দেওয়া
+2. Tidewell Freight এর triage flow টা n8n এ (self hosted বা n8n এর hosted version) বা হাতের কাছে যে tool আছে তাতে বানাও। input হিসেবে [labs/data/tickets.jsonl](../../labs/data/tickets.jsonl) ব্যবহার করো (prompt আর schema এর category গুলো ওই ফাইলেরগুলো দিয়ে বদলে নিও), আর সহজ মনে হলে Postgres এর জায়গায় lab 06 এর orders database। **জমা দেবে:** flow এর একটা screenshot আর 10 টা টিকেটের output
 3. error path যোগ করো, তারপর ইচ্ছে করে কিছু একটা ভাঙো (ভুল database password)। **জমা দেবে:** প্রমাণ যে টিকেটটা manual queue তে গিয়ে পড়েছে আর কাউকে alert করা হয়েছে
 4. labelled টিকেটের বিপরীতে টেস্ট করো আর সংখ্যাগুলো রিপোর্ট করো। **জমা দেবে:** category accuracy, low confidence এর ভাগ, আর সবচেয়ে মজার তিনটা ভুল, সাথে তুমি কী বদলাতে
 5. একই triage সাদামাটা Python এ আবার বানাও (lab 02 এ এর বেশিরভাগটাই আছে)। **জমা দেবে:** আধা পাতায় দুটোর তুলনা: বানাতে কত সময়, কোনটা কে maintain করতে পারত, কোনটায় কী টেস্ট করা সহজ বা কঠিন

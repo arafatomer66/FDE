@@ -89,11 +89,11 @@ Total: ___ minutes. Leave a third of the slot for questions.
 - [ ] New asks added to the phase 2 list
 - [ ] Next step confirmed in writing
 
-## Filled in example: Harbor Freight Co.
+## Filled in example: Tidewell Freight Co.
 
 Fictional, from the [case study](../case-study/README.md). The first prototype demo, before Team B is onboarded.
 
-**Customer:** Harbor Freight Co.  **Date:** week 1, Friday morning  **Length:** 20 minutes (12 of demo, 8 of questions)  **Presenter:** Alex Rivera  **Audience (names, roles):** Dana Whitfield (COO), Marcus Oyelaran (Head of Support), Jo Park (Team B lead), Elena Ruiz (QA team lead), Tom Becker (IT security lead), Priya Nair (platform engineer)
+**Customer:** Tidewell Freight Co.  **Date:** week 1, Friday morning  **Length:** 20 minutes (12 of demo, 8 of questions)  **Presenter:** Alex Rivera  **Audience (names, roles):** Dana Whitfield (COO), Marcus Oyelaran (Head of Support), Jo Park (Team B lead), Elena Ruiz (QA team lead), Tom Becker (IT security lead), Priya Nair (platform engineer)
 
 **After this demo, the audience should:** believe a draft with the facts and the policy in it is worth an agent's click, and agree that Team B starts on Wednesday of week 2.
 
@@ -111,7 +111,7 @@ Fictional, from the [case study](../case-study/README.md). The first prototype d
 
 | Item | Detail | Checked |
 |------|--------|---------|
-| Environment | Staging, in Harbor Freight's AWS account. Orders come from the masked sample export, because the replica account hasn't arrived yet. I'll say so | [x] |
+| Environment | Staging, in Tidewell Freight's AWS account. Orders come from the masked sample export, because the replica account hasn't arrived yet. I'll say so | [x] |
 | Account and permissions | My own Zendesk sandbox login | [x] |
 | Cases to use | Three real Team B tickets from last week, names and contact details masked, picked with Jo | [x] |
 | Notifications off, other tabs closed, zoom level readable | Done | [x] |

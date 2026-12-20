@@ -14,8 +14,8 @@ Pick the right problem. Prove it with numbers. Leave something the customer can 
 [![Run the labs](https://img.shields.io/badge/run-the%20labs-2B3140?style=for-the-badge)](labs/)
 
 ![modules](https://img.shields.io/badge/modules-26-1f2430?style=flat-square)
-![labs](https://img.shields.io/badge/runnable%20labs-13-1f2430?style=flat-square)
-![tests](https://img.shields.io/badge/lab%20tests-203%20passing-1f2430?style=flat-square)
+![labs](https://img.shields.io/badge/runnable%20labs-14-1f2430?style=flat-square)
+![tests](https://img.shields.io/badge/lab%20tests-240%20passing-1f2430?style=flat-square)
 ![templates](https://img.shields.io/badge/templates-27-1f2430?style=flat-square)
 ![cases](https://img.shields.io/badge/real%20cases-10-1f2430?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-1f2430?style=flat-square)
@@ -66,8 +66,8 @@ Role, building with LLM APIs, evals, MCP, coding agents, full stack delivery, ru
 </td>
 <td width="33%" valign="top">
 
-### 🧪 13 runnable labs
-One support team story from first API call to hybrid retrieval, end to end evals, tracing and a red team suite. 203 tests run without an API key.
+### 🧪 14 runnable labs
+One support team story from first API call to hybrid retrieval, end to end evals, tracing, a red team suite and a small FastAPI service. 240 tests run without an API key.
 
 [Open the labs →](labs/)
 
@@ -173,7 +173,7 @@ Module numbers are names, not the reading order. Follow the tracks below or the 
 ```bash
 git clone https://github.com/arafatomer66/FDE.git && cd FDE/labs
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-python -m pytest -q        # 203 tests, no API key needed
+python -m pytest -q        # 240 tests, no API key needed
 export ANTHROPIC_API_KEY=...   # or sign in with the ant CLI: ant auth login
 python 03_agent_loop.py    # an agent that asks a human before issuing a refund
 ```
@@ -199,7 +199,7 @@ The full checklist lives in the [skills matrix](SKILLS-MATRIX.md). The short ver
 ```
 FDE/
 ├── guide/            26 modules, 00 to 25
-├── labs/             13 runnable Python labs, sample data, 203 offline tests
+├── labs/             14 runnable Python labs, sample data, 240 offline tests
 ├── templates/        27 fill in templates for every phase of an engagement
 ├── case-study/       one full fictional pilot, with 20 documents filled in
 ├── projects/         5 portfolio projects with grading rubrics
@@ -218,7 +218,7 @@ FDE/
 
 ## About
 
-Written and maintained by [Omer Arafat](https://github.com/arafatomer66), a software engineer in Dhaka. Real cases link to their sources, and anything fictional (the Harbor Freight Co. case study) is labelled as fictional. If something here is wrong or out of date, open an issue.
+Written and maintained by [Omer Arafat](https://github.com/arafatomer66), a software engineer in Dhaka. Real cases link to their sources, and anything fictional (the Tidewell Freight Co. case study) is labelled as fictional. If something here is wrong or out of date, open an issue.
 
 ## Contributing
 

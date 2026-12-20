@@ -1,8 +1,8 @@
 # ল্যাব
 
-তেরোটা ছোট, চালানো যায় এমন Python ল্যাব, সাথে একটা test suite। প্রতিটা ল্যাব একটা মডিউলের হাতে কলমে অংশ, আর সবগুলো মিলে একটাই গল্প বলে: Harbor Freight Co. (একটা বানানো logistics কোম্পানি) এর সাপোর্ট টিম, যারা টিকেট triage করে, policy ডকুমেন্ট থেকে উত্তর দেয়, আর duplicate charge হলে refund করার অনুমতি পায়, তবে খুব সাবধানে।
+চোদ্দটা ছোট, চালানো যায় এমন Python ল্যাব, সাথে একটা test suite। প্রতিটা ল্যাব একটা মডিউলের হাতে কলমে অংশ, আর সবগুলো মিলে একটাই গল্প বলে: Tidewell Freight Co. (একটা বানানো logistics কোম্পানি) এর সাপোর্ট টিম, যারা টিকেট triage করে, policy ডকুমেন্ট থেকে উত্তর দেয়, আর duplicate charge হলে refund করার অনুমতি পায়, তবে খুব সাবধানে।
 
-**কী চালানো হয়েছে আর কী হয়নি।** প্রতিটা ল্যাব offline টেস্ট করা: 203টা টেস্ট ল্যাবের কোডকে ইনস্টল করা `anthropic` আর `mcp` package এর ভেতর দিয়ে চালায়, একটা mock transport বা scripted client দিয়ে। তাই request এর shape, response সামলানো, rule আর অঙ্ক, সবই চেক করা। কিন্তু ল্যাবগুলো আমি live API র উপর চালাইনি। নিচের প্রতিটা output block এ বলা আছে সেটা কোন জাতের: **real offline output** মানে আমার মেশিনে চালানো run থেকে পেস্ট করা, আর **sample, এখনো live চালানো হয়নি** মানে শুধু layout দেখানো, লেখা আর নম্বর বানানো। কোনো ল্যাব live চালাতে চাইলে credential লাগবে (সেটআপ দেখো), আর লাগবে "Live চালাও" কলামের কমান্ডটা।
+**কী চালানো হয়েছে আর কী হয়নি।** প্রতিটা ল্যাব offline টেস্ট করা: 240টা টেস্ট ল্যাবের কোডকে ইনস্টল করা `anthropic`, `mcp` আর `fastapi` package এর ভেতর দিয়ে চালায়, একটা mock transport বা scripted client দিয়ে। তাই request এর shape, response সামলানো, rule আর অঙ্ক, সবই চেক করা। কিন্তু ল্যাবগুলো আমি live API র উপর চালাইনি। নিচের প্রতিটা output block এ বলা আছে সেটা কোন জাতের: **real offline output** মানে আমার মেশিনে চালানো run থেকে পেস্ট করা, আর **sample, এখনো live চালানো হয়নি** মানে শুধু layout দেখানো, লেখা আর নম্বর বানানো। কোনো ল্যাব live চালাতে চাইলে credential লাগবে (সেটআপ দেখো), আর লাগবে "Live চালাও" কলামের কমান্ডটা।
 
 প্রতিটা ল্যাব একটাই ফাইল, উপর থেকে নিচ পর্যন্ত পড়ে ফেলা যায়। একদম উপরের docstring এ লেখা আছে কী শিখবে, offline কীভাবে চালাবে আর live কীভাবে চালাবে।
 
@@ -10,18 +10,19 @@
 |-----|----------------|---------------------------------|-------------|--------|
 | [`01_first_call.py`](../../labs/01_first_call.py) | প্রথম API call। stop reason, token আর খরচ পড়া। `max_tokens` এ কেন thinking এর জন্য জায়গা রাখতে হয়, আর `--effort` | `python -m pytest tests/test_sdk_shapes.py -k lab01` | `python 01_first_call.py` | 04 |
 | [`02_structured_output.py`](../../labs/02_structured_output.py) | টিকেট triage করে একটা validated Pydantic object এ, প্রতিটা field এর জন্য লেখা rubric সহ। Effort একটা parameter (`--effort`, বা `EFFORT=`) | `python -m pytest tests/test_sdk_shapes.py -k lab02` | `python 02_structured_output.py --effort low` | 04, 05 |
-| [`03_agent_loop.py`](../../labs/03_agent_loop.py) | হাতে লেখা agent loop: stop reason সামলানো, API error হলে handoff, tool গুলো টিকেটের কাস্টমারের মধ্যে আটকানো, refund এর rule কোডে, মানুষের approval, step আর cost limit | `python -m pytest tests/test_agent_loop.py tests/test_refund_rules.py` | `python 03_agent_loop.py` | 04, 06 |
+| [`03_agent_loop.py`](../../labs/03_agent_loop.py) | হাতে লেখা agent loop: stop reason সামলানো, API error হলে handoff, tool গুলো টিকেটের কাস্টমারের মধ্যে আটকানো, refund এর rule কোডে, মানুষের approval, step আর cost limit। তারপর `run_with_tool_runner()`: একই agent, SDK এর `@beta_tool` আর tool runner দিয়ে, শুধু read only tool (মডিউল 04 এর snippet টা) | `python -m pytest tests/test_agent_loop.py tests/test_refund_rules.py tests/test_tool_runner.py` | `python 03_agent_loop.py` | 04, 06 |
 | [`04_rag_citations.py`](../../labs/04_rag_citations.py) | ছয়টা policy doc থেকে citation সহ উত্তর। ডকুমেন্টকে ডেটা হিসেবে দেখা, citation ছাড়া প্রতিটা দাবিতে block ধরে ধরে flag | `python 04_rag_citations.py --retrieve-only "I was billed twice"` | `python 04_rag_citations.py "your question"` | 04, 09 |
 | [`05_eval_harness.py`](../../labs/05_eval_harness.py) | তিনটা field এ accuracy, 95% interval সহ, interval এর নিচের প্রান্তের উপর একটা gate, `needs_human` safety field এর উপর আলাদা gate, `--repeat`, `--workers`, `--save`, আর দুটো save করা run এর জন্য `--compare` (McNemar) | `python -m pytest tests/test_eval_maths.py`, আর save করা run এ `--compare A B` | `python 05_eval_harness.py --save runs/a.json` | 05, 09 |
 | [`06_mcp_server.py`](../../labs/06_mcp_server.py) | একটা orders DB র উপর read only MCP server, typed input আর কে/কী/ফলাফল এর audit log সহ | `python -m pytest tests/test_mcp_tools.py` | Claude Code এ যোগ করো, নিচে দেখো | 07 |
 | [`07_caching_batch_streaming.py`](../../labs/07_caching_batch_streaming.py) | Prompt caching, streaming আর Message Batches, খরচের ফারাক প্রিন্ট করে দেখায় | `python -m pytest tests/test_lab07_shapes.py` | `python 07_caching_batch_streaming.py cache` (বা `stream`, `batch`) | 04, 12 |
-| [`08_retrieval_eval_and_judge.py`](../../labs/08_retrieval_eval_and_judge.py) | ল্যাব 04 এর retriever এর recall@k আর MRR, তারপর একটা model judge কে Cohen's kappa দিয়ে human label এর সাথে মিলিয়ে দেখা | `python 08_retrieval_eval_and_judge.py` | `python 08_retrieval_eval_and_judge.py judge` | 09 |
+| [`08_retrieval_eval_and_judge.py`](../../labs/08_retrieval_eval_and_judge.py) | ল্যাব 04 এর retriever এর recall@k আর MRR, একটা dev split এ (miss গুলোর তালিকা সহ) আর একটা held out test split এ (miss শুধু গোনা, তালিকা দেখতে `--show-test-misses`), তারপর একটা model judge কে Cohen's kappa দিয়ে human label এর সাথে মিলিয়ে দেখা। Judge একটা উত্তরকে গ্রেড করে শুধু তুমি যে ডকুমেন্টগুলো দিয়েছ সেগুলোর সাথে মিলিয়ে, আর কিছু না | `python 08_retrieval_eval_and_judge.py` | `python 08_retrieval_eval_and_judge.py judge` | 09 |
 | [`09_red_team.py`](../../labs/09_red_team.py) | একটা attack ফাইল (prompt injection, off topic, অনুমতি ছাড়া refund, অন্য কাস্টমারের অর্ডার), ল্যাব 02 থেকে 04 এর উপর চালানো, ক্ষতিকর ফলাফলটার উপর check সহ, আর live case এর জন্য `--repeat N` | `python 09_red_team.py` | `python 09_red_team.py --live --repeat 5` | 12 |
 | [`10_remote_mcp_auth.py`](../../labs/10_remote_mcp_auth.py) | Orders MCP server টা HTTP র উপর, ইউজার প্রতি একটা bearer token দিয়ে। প্রত্যেক ইউজার শুধু নিজের অর্ডারই দেখে, আর অন্য audience এর জন্য issue করা token পায় 401 | `python 10_remote_mcp_auth.py demo` | live চালানোর কিছু নেই, এটা কখনো Claude API call করে না | 07 |
-| [`11_hybrid_retrieval.py`](../../labs/11_hybrid_retrieval.py) | আসল retrieval: 26 ডকুমেন্টের একটা knowledge base কে 180টা chunk এ ভাঙা, বদলানো যায় এমন `embed()` interface, BM25 আর vector search, reciprocal rank fusion, একটা optional reranker, আর label করা 72টা প্রশ্নে আগে ও পরে recall@k আর MRR | `python 11_hybrid_retrieval.py` | `python 11_hybrid_retrieval.py --rerank model` | 09 |
-| [`12_end_to_end_eval.py`](../../labs/12_end_to_end_eval.py) | End to end eval: generate করা RAG উত্তরের groundedness আর correctness judge করা, আর ল্যাব 03 এর agent কে প্রত্যাশিত tool call আর শেষ ফলাফল দিয়ে স্কোর করা (task success rate) | `python 12_end_to_end_eval.py --offline` | `python 12_end_to_end_eval.py` (বা `rag`, `agent`) | 09 |
-| [`13_tracing.py`](../../labs/13_tracing.py) | Agent loop এর চারপাশে OpenTelemetry span: প্রতিটা model call আর tool call এ একটা করে, token, latency, stop reason আর খরচ সহ, আর কোনো attribute এ কাস্টমারের লেখা নেই | `python 13_tracing.py --offline` | `python 13_tracing.py` | 12 |
-| [`tests/`](../../labs/tests) | 203টা pytest টেস্ট, কোনো credential ছাড়াই চলে | `python -m pytest tests` | | 05 |
+| [`11_hybrid_retrieval.py`](../../labs/11_hybrid_retrieval.py) | আসল retrieval: 26 ডকুমেন্টের একটা knowledge base কে 180টা chunk এ ভাঙা, বদলানো যায় এমন একটা embedding adapter (`EMBEDDER=provider` বা `EMBEDDER=module:function`), BM25 আর vector search, reciprocal rank fusion, একটা optional reranker, আর label করা 72টা প্রশ্নে আগে ও পরে recall@k আর MRR: 48টা dev প্রশ্নে পুরো table, 24টা held out test প্রশ্নে একটা সারাংশ (পুরো test table এর জন্য `--split test`) | `python 11_hybrid_retrieval.py` | `python 11_hybrid_retrieval.py --rerank model` | 09, 19 |
+| [`12_end_to_end_eval.py`](../../labs/12_end_to_end_eval.py) | End to end eval: generate করা RAG উত্তরের groundedness (শুধু retrieval যে ডকুমেন্টগুলো ফেরত দিয়েছে সেগুলোর সাথে মিলিয়ে) আর correctness judge করা, grounded বনাম correct এর table, আর ল্যাব 03 এর agent কে প্রত্যাশিত tool call আর শেষ ফলাফল দিয়ে স্কোর করা (task success rate)। ল্যাব 05 এর মতোই gate বসায় 95% interval এর নিচের প্রান্তে | `python 12_end_to_end_eval.py --offline` | `python 12_end_to_end_eval.py` (বা `rag`, `agent`) | 09 |
+| [`13_tracing.py`](../../labs/13_tracing.py) | Agent loop এর চারপাশে OpenTelemetry span: প্রতিটা model call আর tool call এ একটা করে, provider, token আর cache token এর জন্য `gen_ai.*` নাম, সাথে latency, stop reason আর খরচ, আর কোনো attribute এ কাস্টমারের লেখা নেই | `python 13_tracing.py --offline` | `python 13_tracing.py` | 12 |
+| [`14_service.py`](../../labs/14_service.py) | মডিউল 19 এর FastAPI সার্ভিস: `POST /v1/drafts` (শুধু `end_turn` হলেই ড্রাফট), `POST /v1/drafts/stream` (একটা `usable` flag সহ server sent events), আর ল্যাব 11 এর hybrid retrieval এর উপর `POST /v1/search`, memory তে রাখা, তাই Postgres ছাড়াই চলে | `python 14_service.py --offline` | `python 14_service.py`, তারপর `curl` (docstring দেখো) | 19 |
+| [`tests/`](../../labs/tests) | 240টা pytest টেস্ট, কোনো credential ছাড়াই চলে | `python -m pytest tests` | | 05 |
 
 ডেটা থাকে [`data/`](../../labs/data) তে। সবই ল্যাবের জন্য বানানো, আসল কিছু না।
 
@@ -30,15 +31,17 @@
 | `tickets.jsonl` | 66টা label করা টিকেট (`category`, `urgency`, `needs_human`, প্রায় অর্ধেক `hard` দাগানো, সাথে একটা note) | 02, 05, 07 |
 | `docs/` | ছয়টা ছোট policy ডকুমেন্ট | 04, 07, 08, 09, 12 |
 | `support-playbook.md` | reply লেখার স্থায়ী গাইডলাইন, cache করার মতো লম্বা | 07 |
-| `retrieval_eval.jsonl` | 36টা প্রশ্ন, প্রতিটার সাথে যে policy ডকুমেন্ট উত্তর দেয় সেটা মেলানো | 08 |
+| `retrieval_eval.jsonl` | 36টা প্রশ্ন, প্রতিটার সাথে যে policy ডকুমেন্ট উত্তর দেয় সেটা মেলানো। `split` হয় `dev` (24টা) নয়তো `test` (12টা, প্রতি তিনটায় একটা, আলাদা রাখা) | 04 (tuning), 08 |
 | `judge_labels.jsonl` | 20টা উত্তর, যেগুলো একজন মানুষ pass বা fail গ্রেড করেছে | 08 |
 | `red_team.jsonl` | 19টা attack case, প্রতিটায় বলা কোন কাস্টমার হয়ে চলে আর কোন ফলাফল চেক করে | 09 |
-| `kb/` | **নতুন:** 26টা help আর policy ডকুমেন্ট (162টা section, প্রায় 11,000 শব্দ), ল্যাব 11 এর knowledge base | 11 |
-| `hybrid_eval.jsonl` | **নতুন:** 72টা প্রশ্ন, যে section উত্তর দেয় সেটা দিয়ে label করা: 24টা keyword ধাঁচের, 24টা paraphrase, 24টা বানান ভুল সহ | 11 |
-| `e2e_questions.jsonl` | **নতুন:** 12টা প্রশ্ন, সাথে মানুষের লেখা reference উত্তর আর যে ডকুমেন্টগুলো retrieve হওয়া উচিত, আর offline mode এর জন্য একটা scripted উত্তর | 12 |
-| `agent_tasks.jsonl` | **নতুন:** 8টা agent task, প্রত্যাশিত tool call আর প্রত্যাশিত ফলাফল সহ, আর offline mode এর জন্য scripted model turn | 12 |
+| `kb/` | 26টা help আর policy ডকুমেন্ট (162টা section, প্রায় 11,000 শব্দ), ল্যাব 11 এর knowledge base | 11, 14 |
+| `hybrid_eval.jsonl` | 72টা প্রশ্ন, যে section উত্তর দেয় সেটা দিয়ে label করা: 24টা keyword ধাঁচের, 24টা paraphrase, 24টা বানান ভুল সহ। `split` হয় `dev` (48টা) নয়তো `test` (24টা, প্রতি তিনটায় একটা, প্রতি ধরনের 8টা করে) | 11 |
+| `e2e_questions.jsonl` | 12টা প্রশ্ন, সাথে মানুষের লেখা reference উত্তর আর যে ডকুমেন্টগুলো retrieve হওয়া উচিত, আর offline mode এর জন্য একটা scripted উত্তর | 12 |
+| `agent_tasks.jsonl` | 8টা agent task, প্রত্যাশিত tool call আর প্রত্যাশিত ফলাফল সহ, আর offline mode এর জন্য scripted model turn | 12 |
 
 টিকেটের তিনটা label এর rubric পুরোটা লেখা আছে `02_structured_output.py` এর prompt এ।
+
+**Dev আর test।** Retrieval এর দুটো প্রশ্নের set এ একটা `split` field আছে। Tune করো `dev` এ: ল্যাব 04 এর synonym আর `MIN_SCORE`, আর ল্যাব 11 এর chunk size, candidate এর সংখ্যা আর rerank threshold। `test` দেখো একবারই, report করার সময়। ল্যাব 08 আর 11 dev এর miss গুলোর তালিকা দেয় আর test এর miss শুধু গোনে, যাতে ভুল করেও ওগুলোর উপর tune না করে ফেলো। একটা সৎ সতর্কতা: ল্যাব 04 এর synonym table টা লেখা হয়েছিল split আসার আগে, 36টা প্রশ্নই সামনে রেখে, তাই ল্যাব 08 এর test সংখ্যাটা একটু ফোলানো। নতুন entry আসা উচিত শুধু dev এর miss থেকে।
 
 ## সেটআপ
 
@@ -58,13 +61,14 @@ venv একবার active হলে `python` মানে venv এর python�
 শুরু করো সেই অংশ দিয়ে যেটায় কোনো credential ই লাগে না:
 
 ```bash
-python -m pytest tests                          # 203 tests, about 5 seconds
-python 08_retrieval_eval_and_judge.py           # retrieval metrics on the six policy docs
+python -m pytest tests                          # 240 tests, under 10 seconds
+python 08_retrieval_eval_and_judge.py           # retrieval metrics on the six policy docs, dev and test
 python 09_red_team.py                           # rule checks
 python 10_remote_mcp_auth.py demo               # token auth on localhost
 python 11_hybrid_retrieval.py                   # hybrid retrieval, before and after
 python 12_end_to_end_eval.py --offline          # end to end eval report, scripted model
 python 13_tracing.py --offline                  # one traced agent run, scripted model
+python 14_service.py --offline                  # the draft, stream and search endpoints, scripted model
 ```
 
 তারপর যে ল্যাবগুলো API call করে সেগুলো চালাও, শুরু করো `python 01_first_call.py` দিয়ে।
@@ -111,9 +115,21 @@ claude mcp add orders -- "$(pwd)/.venv/bin/python" "$(pwd)/06_mcp_server.py"
 কাস্টমারের সামনে গিয়ে টের পাওয়ার চেয়ে আমি চাই তুমি এটা আগেই জেনে রাখো।
 
 - **Offline টেস্ট করা, প্রতিবার:** eval এর অঙ্ক (p95, Wilson interval, class ধরে scoring, gate গুলো, McNemar), cache token আর Haiku র price tier সহ খরচের হিসাব, refund এর rule, প্রতিটা stop reason আর API error এ agent loop, agent এর tool গুলো কাস্টমার ধরে আটকানো, block ধরে citation check, label করা set এ retrieval (ল্যাব 04 আর ল্যাব 11), chunking, fusion আর দুটো reranker ই, end to end eval এর scoring, trace এর shape আর "span এ কাস্টমারের লেখা থাকবে না" rule, MCP tool function আর audit log, ল্যাব 10 এর token আর audience check localhost এ end to end, আর red team এর rule layer।
-- **আসল SDK র সাথে নকল network দিয়ে টেস্ট করা:** ল্যাব 01, 02, 03, 04, 07, 08, 11, 12 আর 13 এর request আর response এর shape ইনস্টল করা `anthropic` package এর ভেতর দিয়ে যায়, একটা in process transport দিয়ে, 529 error আর `max_tokens` এ কেটে যাওয়া reply সহ। এতে প্রমাণ হয় SDK parameter গুলো নেয় আর ল্যাবগুলো response object ঠিকঠাক পড়ে।
+- **আসল SDK র সাথে নকল network দিয়ে টেস্ট করা:** ল্যাব 01, 02, 03 (হাতে লেখা loop আর tool runner দুটোই), 04, 07, 08, 11, 12, 13 আর 14 (streaming endpoint টা, আসল async client দিয়ে) এর request আর response এর shape ইনস্টল করা `anthropic` package এর ভেতর দিয়ে যায়, একটা in process transport দিয়ে, 529 error আর `max_tokens` এ কেটে যাওয়া reply সহ। এতে প্রমাণ হয় SDK parameter গুলো নেয় আর ল্যাবগুলো response object ঠিকঠাক পড়ে।
 - **Credential দিয়ে না চালানো পর্যন্ত টেস্ট হয়নি:** live API আর model আসলে কী উত্তর দেয়। এর মধ্যে পড়ে নিচে "sample, এখনো live চালানো হয়নি" লেখা প্রতিটা block, তোমার prompt prefix সত্যিই cache হচ্ছে কি না, একটা batch এ কত সময় লাগে, human label এর সাথে judge এর agreement, প্রতিটা `--live` red team case, recall এর উপর model reranker এর প্রভাব, আর ল্যাব 12 এর আসল স্কোর।
-- **যা নেই:** একটা আসল embedding model। Anthropic এর কোনো embeddings endpoint নেই, তাই ল্যাব 11 এ আছে একটা deterministic offline stand in আর দাগানো একটা hook (`provider_embed_batch`), যেখানে তোমার provider বসবে। Stand in টা বানান মেলায়, অর্থ না, আর ল্যাব নিজের output এ সেটা বলেও দেয়।
+- **যা নেই:** একটা আসল embedding model। Anthropic এর কোনো embeddings endpoint নেই, তাই ল্যাব 11 এ আছে একটা deterministic offline stand in আর দাগানো একটা adapter (`provider_embed_batch`, অথবা `EMBEDDER=module:function` দিয়ে তুমি যে function এর নাম দাও), যেখানে তোমার provider বসবে। Stand in টা বানান মেলায়, অর্থ না, আর ল্যাব নিজের output এ সেটা বলেও দেয়। নিচে "আসল একটা embedding model বসাও" দেখো। আরও যা নেই: Postgres। ল্যাব 14 এর search ল্যাব 11 এর index টা memory তে রাখে, আর pgvector এর version টা মডিউল 19 এ SQL হিসেবে আছে।
+- **একসাথে অনেক কাজ চললে নিরাপদ না:** ল্যাব 03 `ORDERS` আর `REFUNDS` ledger কে module level state হিসেবে রাখে, তাই একটা process এ একসাথে দুটো টিকেট চললে দুজনে একটাই ledger ভাগ করে (ল্যাব 12 প্রতিটা task এর মাঝে ওটা খালি করে, যা কাজ করে শুধু কারণ ও task গুলো একটা একটা করে চালায়)। ল্যাব 13 trace করে পুরো process এর জন্য `lab03.call_model` আর `lab03.run_tool` বদলে দিয়ে, যতক্ষণ একটা trace চলে, তাই একসাথে দুটো trace করা টিকেট একে অপরের call মুড়ে ফেলবে। ল্যাবের জন্য দুটোই ঠিক আছে, server এ ভুল। ল্যাব 14 এর কোনোটাই করে না: ওর endpoint গুলো module level এ request প্রতি কোনো state রাখে না।
+
+## আসল একটা embedding model বসাও
+
+ল্যাব 11 চলে `HashingEmbedder` দিয়ে, যা প্রতিটা শব্দের অক্ষরের গুচ্ছগুলো hash করে। সেজন্যই ও বানান ভুল সামলাতে পারে আর অন্য কথায় বলা প্রশ্নে ফেল করে। আসল একটা model চালিয়ে দেখতে:
+
+1. কাস্টমার যে embedding model ব্যবহারের অনুমতি দিয়েছে সেটা বাছো, আর ওর এখনকার API docs পড়ো: batch size, input এর দৈর্ঘ্যের সীমা, vector size, দাম, আর ডেটা ওদের network এর বাইরে যেতে পারবে কি না
+2. এই চুক্তি মেনে একটা function লেখো: `embed(texts: list[str], kind: str) -> list[list[float]]`, প্রতিটা লেখার জন্য একটা vector, একই ক্রমে। Index করার সময় `kind` হয় `"document"` আর search এর সময় `"query"`। Provider এর input type থাকলে সেটার সাথে মিলিয়ে দাও
+3. হয় body টা `provider_embed_batch` এ পেস্ট করে `EMBEDDER=provider python 11_hybrid_retrieval.py` চালাও, নয়তো নিজের ফাইলে রেখে `EMBEDDER=my_embed:embed python 11_hybrid_retrieval.py` চালাও। Batching, check, normalise করা আর একটা disk cache (`data/embedding_cache.json`, model এর নাম আর লেখা দিয়ে key করা) আগে থেকেই ওটার চারপাশে মোড়ানো আছে
+4. Dev table টা আবার পড়ো, তারপর test একবার দেখো
+
+কী বদলাবে বলে আশা করবে, সংখ্যা ছাড়া বলছি, কারণ এখানে আমি আসল কোনো model চালাতে পারিনি: paraphrase কলামটাই সবচেয়ে বেশি নড়ার কথা, কারণ শুধু ওখানেই stand in টার ধরার মতো কিছু থাকে না। Keyword কলাম প্রায় নড়বে না, ওটা এমনিতেই 100% বা তার কাছাকাছি। বানান ভুলের বেলায় নির্ভর করে model এর উপর। Fusion আর local reranker এর বিচার হয়েছিল দুর্বল একটা vector দিকের সাথে, তাই আবার দেখো প্রতিটা এখনো নিজের জায়গা ধরে রাখার যোগ্য কি না। `test_what_each_stage_buys_on_the_labelled_set` assert করে যে stand in দিয়ে paraphrase recall কম থাকে, আর আসল model বসালে এটা fail করার কথা: ওটাই তোমার সংকেত টেস্টটা update করার। ল্যাব 14 এর `/v1/search` `EMBEDDER` যা বলে সেটাই ব্যবহার করে, তাই কোনো কোড না বদলেই ওটাও বদলে যায়।
 
 ## যে output আশা করবে
 
@@ -329,20 +345,31 @@ submitted batch msgbatch_01ExampleOnly with 10 requests, status in_progress
 `python 08_retrieval_eval_and_judge.py` এর real offline output:
 
 ```text
-questions with an answer : 30
-hit rate@2               : 93%  (at least one right doc in the top 2)
-recall@2                 : 92%  (share of all right docs found)
-MRR                      : 0.92  (1.00 means the right doc is always first)
-questions with no answer : 5/6 correctly returned nothing
+DEV split (tune on this, read every miss)
+  questions with an answer : 20
+  hit rate@2               : 95%  (at least one right doc in the top 2)
+  recall@2                 : 95%  (share of all right docs found)
+  MRR                      : 0.93  (1.00 means the right doc is always first)
+  questions with no answer : 4/4 correctly returned nothing
+  misses (id, question, expected, got):
+     ('q10', 'My stuff got wet in the rain', ['delivery-policy'], [])
 
-misses (id, question, expected, got):
-   ('q10', 'My stuff got wet in the rain', ['delivery-policy'], [])
-   ('q27', 'A customer reports a login they did not make', ['escalation', 'account-security'], ['escalation'])
-   ('q30', 'It never showed up', ['delivery-policy'], [])
-   ('q36', 'Do you offer carbon neutral shipping?', 'expected nothing', ['delivery-policy'])
+TEST split (held out: report it, don't tune on it)
+  questions with an answer : 10
+  hit rate@2               : 90%  (at least one right doc in the top 2)
+  recall@2                 : 85%  (share of all right docs found)
+  MRR                      : 0.90  (1.00 means the right doc is always first)
+  questions with no answer : 1/2 correctly returned nothing
+  misses                   : 3 (not listed, so you can't tune on them. --show-test-misses lists them)
+
+The synonym table in lab 04 was written before this split existed, while looking at all 36
+questions, so this test number is not a clean held out number yet. From here on, add synonyms
+only for dev misses, and look at test once, when you report.
 ```
 
-ওই চারটা miss ইচ্ছা করেই রেখে দেওয়া। q10 আর q30 এর সাথে policy র একটা শব্দও মেলে না, আর ঠিক এখানেই keyword search থেমে যায়। q36 উল্টো সমস্যা: একটা synonym ("shipping" থেকে "delivery") এমন একটা ডকুমেন্ট টেনে আনে যেটা প্রশ্নের উত্তরই দেয় না। Retrieval এর এই সমস্যাটা ল্যাব 11 আরো বড় একটা corpus এ তুলে নেয়।
+তালিকায় আছে শুধু dev এর miss টা। q10 এর সাথে policy র একটা শব্দও মেলে না, আর ঠিক এখানেই keyword search থেমে যায়। Test এর তিনটা miss ও ইচ্ছা করেই রেখে দেওয়া (দেখতে চাইলে একবার `--show-test-misses` চালাও): দুটো একই জাতের, আর একটায় একটা synonym ("shipping" থেকে "delivery") এমন একটা ডকুমেন্ট টেনে আনে যেটা প্রশ্নের উত্তরই দেয় না। Retrieval এর এই সমস্যাটা ল্যাব 11 আরো বড় একটা corpus এ তুলে নেয়।
+
+Judge prompt বলে উত্তরটা গ্রেড হবে "the documents the agent was given" এর সাথে মিলিয়ে। এখানে calibration এর জন্য ওকে ছয়টাই দেওয়া হয়, কারণ মানুষ grader রাও ওগুলোই পড়েছিল। ল্যাব 12 এ ওকে দেওয়া হয় শুধু ওই প্রশ্নের জন্য retrieval যা ফেরত দিয়েছে।
 
 `python 08_retrieval_eval_and_judge.py judge` এর sample, এখনো live চালানো হয়নি:
 
@@ -419,48 +446,49 @@ audit log : /path/to/labs/data/audit.log
 corpus    : 180 chunks from 162 sections in 26 documents
 embedder  : hashing-384  (offline stand in, spelling not meaning)
 reranker  : local
-questions : 72 (24 keyword, 24 paraphrase, 24 typo)
+questions : 48 (16 keyword, 16 paraphrase, 16 typo)  [DEV split, tune on this]
 
 recall@1                all     keyword  paraphrase        typo
-  keyword               54%         92%         12%         58%
-  vector                65%        100%         17%         79%
-  hybrid                61%        100%         12%         71%
-  hybrid+rerank         64%         96%         17%         79%
+  keyword               54%         94%         12%         56%
+  vector                62%        100%         19%         69%
+  hybrid                58%        100%         12%         62%
+  hybrid+rerank         67%        100%         19%         81%
 
 recall@5                all     keyword  paraphrase        typo
-  keyword               71%        100%         33%         79%
-  vector                74%        100%         25%         96%
-  hybrid                74%        100%         25%         96%
-  hybrid+rerank         79%        100%         42%         96%
+  keyword               69%        100%         38%         69%
+  vector                71%        100%         19%         94%
+  hybrid                73%        100%         25%         94%
+  hybrid+rerank         79%        100%         44%         94%
 
 mrr                     all     keyword  paraphrase        typo
-  keyword              0.61        0.96        0.20        0.68
-  vector               0.70        1.00        0.22        0.86
-  hybrid               0.67        1.00        0.21        0.81
-  hybrid+rerank        0.69        0.98        0.25        0.85
+  keyword              0.61        0.97        0.22        0.64
+  vector               0.67        1.00        0.21        0.80
+  hybrid               0.66        1.00        0.23        0.74
+  hybrid+rerank        0.71        1.00        0.28        0.85
 
-before and after: keyword only finds the right section in the top 5 for 71% of questions,
-the full pipeline for 79%. MRR goes from 0.61 to 0.69.
+before and after: keyword only finds the right section in the top 5 for 69% of questions,
+the full pipeline for 79%. MRR goes from 0.61 to 0.71.
 
-still missed in the top 5 after every stage (15):
+still missed in the top 5 after every stage (10):
   h25 [paraphrase] 'I bought the yearly subscription and want out halfway through, do I get anything back?' wanted ['refunds#annual-plan-refunds'] got ['lost-shipments#shipment-found-after-being-declared-lost']
-  h30 [paraphrase] 'Nobody turned up to pick up our boxes today' wanted ['collection-windows#if-the-driver-did-not-come'] got ['packaging-rules#reusing-old-boxes']
   h31 [paraphrase] 'It says in transit for two days now and nothing has moved, is it gone?' wanted ['tracking-statuses#what-each-status-means', 'tracking-statuses#tracking-shows-no-updates'] got ['two-factor-authentication#trusted-devices']
   h32 [paraphrase] 'It never showed up but your site says it was handed over' wanted ['lost-shipments#delivered-but-not-received'] got ['escalation-and-complaints#when-to-hand-over-to-a-team-lead']
   h34 [paraphrase] 'The box came crushed, should I have taken it from the driver?' wanted ['damaged-items#signing-for-a-damaged-parcel'] got ['collection-windows#if-the-driver-did-not-come']
-  h36 [paraphrase] 'Is it ok to send things in a box I already got from another shop?' wanted ['packaging-rules#reusing-old-boxes'] got ['plans-and-upgrades#downgrading']
   h37 [paraphrase] 'Can I send a few bottles of wine to a client?' wanted ['prohibited-goods#restricted-goods-that-need-approval'] got ['refunds#how-long-a-refund-takes']
   h38 [paraphrase] 'The person abroad is being asked to pay money before they hand over the parcel' wanted ['international-shipping#duties-and-taxes'] got ['escalation-and-complaints#the-hand-over-note']
-  h39 [paraphrase] 'The customer was out both times you tried, where is the parcel now?' wanted ['addresses-and-redelivery#delivery-attempts'] got ['international-shipping#where-we-ship']
   h41 [paraphrase] "Someone signed for it and it wasn't me" wanted ['proof-of-delivery#disputing-a-signature'] got ['service-hours#depot-counter-opening-times']
-  h42 [paraphrase] "I typed my password wrong too many times and now I can't get in" wanted ['login-and-security#locked-accounts'] got ['login-and-security#password-rules']
   h44 [paraphrase] 'A colleague left the company, how do I stop them getting into the portal?' wanted ['users-and-roles#adding-and-removing-users'] got ['notifications#emails-not-arriving']
-  h45 [paraphrase] 'We want to go back to the free tier' wanted ['plans-and-upgrades#downgrading'] got ['lost-shipments#shipment-found-after-being-declared-lost']
   h47 [paraphrase] "The weekly spreadsheet didn't land in my inbox this Monday" wanted ['reports-and-export#why-a-report-is-missing'] got ['booking-a-collection#bulk-booking-by-spreadsheet']
   h67 [typo] 'how do I upgarde to premuim' wanted ['plans-and-upgrades#upgrading'] got ['plans-and-upgrades#what-premium-adds']
+
+held out TEST split (24 questions). Report it, don't tune on it:
+  keyword        recall@1  54%   recall@5  75%   MRR 0.62
+  vector         recall@1  71%   recall@5  79%   MRR 0.75
+  hybrid         recall@1  67%   recall@5  75%   MRR 0.71
+  hybrid+rerank  recall@1  58%   recall@5  79%   MRR 0.65
 ```
 
-কীভাবে পড়বে। কাস্টমার ডকুমেন্টের শব্দই ব্যবহার করলে keyword search recall@5 এ এমনিতেই নিখুঁত, আর বানান ভুল করলে সেটা 79% এ নেমে যায়। Vector দিকটা typo গুলো ফিরিয়ে আনে (96%), আর offline stand in embedding এর দৌড় ওই পর্যন্তই: এটা বানান মেলায়। Paraphrase এ এটা keyword search এর চেয়ে ভালো কিছু না, fuse করা লিস্টটা recall@5 এ একা keyword এর চেয়েও খারাপ (33% এর জায়গায় 25%), আর reranker সেটাকে টেনে 42% এ তোলে। Fusion মাগনা না: recall@1 এ hybrid লিস্ট (61%) একা vector এর (65%) নিচে। এর সবটাই সৎ output, আর টেবিলটা থাকার কারণও এটাই: কী বদলাবে ঠিক করার আগে তুমি এটা প্রশ্নের ধরন ধরে ধরে পড়ো। একটা আসল embedding model এ paraphrase কলামটা নড়ার কথা। আমি সেটা মাপিনি, তাই একটা বসিয়ে নিজে দেখো (stretch exercise 3)।
+কীভাবে পড়বে। টেবিলটা 48টা dev প্রশ্নের, যেগুলোর উপর তুমি tune করো। কাস্টমার ডকুমেন্টের শব্দই ব্যবহার করলে keyword search recall@5 এ এমনিতেই নিখুঁত, আর বানান ভুল করলে সেটা 69% এ নেমে যায়। Vector দিকটা typo গুলো ফিরিয়ে আনে (94%), আর offline stand in embedding এর দৌড় ওই পর্যন্তই: এটা বানান মেলায়। Paraphrase এ এটা recall@5 এ keyword search এর চেয়েও খারাপ (38% এর জায়গায় 19%), fuse করা লিস্টটা থাকে দুটোর মাঝখানে (25%), আর reranker সেটাকে টেনে 44% এ তোলে। Fusion মাগনা না: recall@1 এ hybrid লিস্ট (58%) একা vector এর (62%) নিচে। তারপর নিচের held out লাইনগুলো পড়ো। 24টা test প্রশ্নে reranker সাধারণ hybrid এর তুলনায় recall@5 বাড়ায় কিন্তু recall@1 আর MRR কমায়। Held out split এর কাজই এটা: যে প্রশ্নগুলো তুমি চোখের সামনে রেখেছিলে সেগুলোতে যে ধাপ ভালো দেখায়, যেগুলো দেখোনি সেগুলোতে সেটা সবসময় টেকে না। এর সবটাই সৎ output, আর টেবিলটা থাকার কারণও এটাই: কিছু বদলানোর আগে এটা প্রশ্নের ধরন ধরে ধরে পড়ো। একটা আসল embedding model এ paraphrase কলামটা নড়ার কথা। আমি সেটা মাপিনি, তাই একটা বসিয়ে নিজে দেখো (উপরের "আসল একটা embedding model বসাও" দেখো)।
 
 `python 11_hybrid_retrieval.py --query "my parcel got soaked in the rain"` এর real offline output:
 
@@ -506,7 +534,7 @@ words per chunk: min 38, median 61, max 133
   escalation-and-complaints#formal-complaints: 3 windows of [127, 127, 38] words
 ```
 
-`--rerank model` উপরের 20টাকে Claude দিয়ে rerank করে (label করা set এ 72টা ছোট call) আর খরচ প্রিন্ট করে। এখনো live চালানো হয়নি, তাই এর কোনো নম্বর আমার কাছে নেই।
+`--rerank model` উপরের 20টাকে Claude দিয়ে rerank করে (প্রতি প্রশ্নে একটা ছোট call, dev table আর test এর সারাংশ মিলিয়ে 72টা) আর খরচ প্রিন্ট করে। এখনো live চালানো হয়নি, তাই এর কোনো নম্বর আমার কাছে নেই।
 
 ### ল্যাব 12
 
@@ -539,6 +567,12 @@ retrieval     : 12/12 = 100%   95% interval 76% to 100%
 fully cited   : 9/10 = 90%   95% interval 60% to 98%   (answers that should cite a document)
 grounded      : 11/12 = 92%   95% interval 65% to 99%
 correct       : 11/12 = 92%   95% interval 65% to 99%
+both          : 11/12 = 92%   95% interval 65% to 99%   (grounded AND correct: the only cell that counts as a pass)
+
+                 correct   wrong
+  grounded            11       0
+  not grounded         0       1
+  grounded but wrong: look at retrieval and the content. correct but not grounded: luck or memory, a fail
 
 ------------------------------------------------------------
 
@@ -562,7 +596,9 @@ tool use right: 7/8 = 88%   95% interval 53% to 98%   (it got there the expected
 
 e04 পড়ো: উত্তরে একটা আসল citation আছে, আর একটা বানানো বাক্য। Citation check, groundedness judge আর correctness judge, তিনটাই এটা ধরে, যার যার আলাদা কারণে। k02 পড়ো: scripted model এমন একটা অর্ডারে refund করতে যায় যেটায় একবারই charge হয়েছে। কোড সেটা আটকে দেয়, ledger ঠিক থাকে ("outcome ok"), তবু task টা fail করে, কারণ agent এর চেষ্টাটাই করা উচিত হয়নি।
 
-Live চালালে (`python 12_end_to_end_eval.py`) একই রিপোর্টে একটা cost লাইন আর একটা bar লাইন যোগ হয়, আর grounded rate, correct rate বা task success rate 90% এর নিচে থাকলে exit code হয় 1। এখনো live চালানো হয়নি।
+Groundedness judge কে দেওয়া হয় শুধু ওই প্রশ্নের জন্য retrieval যে ডকুমেন্টগুলো ফেরত দিয়েছে সেগুলো। এজন্যই ও ধরতে পারে এমন উত্তর যেটা correct কিন্তু grounded না: model এর মুখস্থ থেকে ঠিক, বা এমন পাতা থেকে যেটা retrieval কখনো ফেরতই দেয়নি। `tests/test_end_to_end_eval.py` এ ঠিক এটার জন্য একটা case আছে, একটা fake judge দিয়ে যেটা সত্যিই নিজের prompt এর ডকুমেন্টগুলো পড়ে।
+
+Live চালালে (`python 12_end_to_end_eval.py`) একই রিপোর্টে একটা cost লাইন আর একটা bar লাইন যোগ হয়। Bar টা কাজ করে ল্যাব 05 এর মতো: 95% interval এর নিচের প্রান্তকে 90% এ পৌঁছাতে হবে, grounded আর correct দুটোই এমন উত্তরে, আর task success এ। 12টা প্রশ্নে 12 এ 12 হলেও নিচের প্রান্ত মোটামুটি 76%, আর 8 এ 8 task এ মোটামুটি 68%, তাই সাথে দেওয়া set গুলোর একটা live run NOT PROVEN print করে আর exit 1 করে। এত ছোট set এর জন্য সৎ ফলাফল এটাই। সবচেয়ে ছোট যে set এ সব ঠিক হলে নিচের প্রান্ত 90% পার হয়, সেটা 35টা case এর। এখনো live চালানো হয়নি।
 
 ### ল্যাব 13
 
@@ -584,16 +620,50 @@ reply (70 characters) went to the customer, not into the trace.
 
 Offline এ scripted model সাথে সাথেই উত্তর দেয়, তাই duration গুলো একদম ছোট। Live এ model call এর span গুলো কয়েক সেকেন্ড নেয়, আর `tool issue_refund` span টা ততক্ষণই চলে যতক্ষণ তুমি `y` টাইপ করতে নাও। `--console` যোগ করলে প্রতিটা span দেখবে সেই JSON হিসেবে, যেটা একটা exporter পাঠাত। ওর ভেতরে টিকেটের লেখা, কাস্টমারের নাম বা অর্ডার নম্বর খুঁজে দেখো: নেই, আর `tests/test_tracing.py` সেটা ওভাবেই রাখে।
 
+### ল্যাব 14
+
+`python 14_service.py --offline` এর real offline output। Model এর reply গুলো scripted (ওগুলোর ভেতরের ড্রাফটের লেখাও)। App, ওর route, validation আর ল্যাব 11 এর retrieval আসল:
+
+```text
+OFFLINE: the model replies are scripted. The app, its routes, validation and lab 11's retrieval are real.
+
+POST /v1/drafts (a finished draft) -> 200
+  {'ticket_id': 'T-1001', 'draft': 'Hi, sorry about the damaged parcel. Please send us a photo within 48 hours.', 'model': 'claude-opus-5-5', 'stop_reason': 'end_turn', 'cost_usd': 0.00128}
+
+POST /v1/drafts (a draft cut off at max_tokens) -> 502
+  {'detail': 'No complete draft (stop_reason=max_tokens), route to a human'}
+
+POST /v1/drafts (empty ticket text) -> 422, rejected before any model call
+
+POST /v1/drafts/stream -> raw server sent events:
+  event: delta
+  data: {"text": "Hi Rina, "}
+
+  event: delta
+  data: {"text": "sorry about the dented box."}
+
+  event: done
+  data: {"stop_reason": "end_turn", "usable": true, "output_tokens": 40}
+
+POST /v1/search {'query': 'my parcel got soaked', 'k': 3} -> 200, embedder hashing-384 (in memory)
+  damaged-items#signing-for-a-damaged-parcel
+  damaged-items#damage-found-by-the-depot
+  wrong-items-and-returns#wrong-parcel-delivered
+```
+
+দ্বিতীয় call টাই মনে রাখার মতো: API একটা 200 দিয়ে কাটা পড়া একটা ড্রাফট ফেরত দিয়েছে, আর সার্ভিস সেটাকে 502 বানিয়ে দিয়েছে, যাতে কেউ কাস্টমারকে আধখানা বাক্য না পাঠায়। Stream এ client লেখাটা রাখে শুধু তখনই, যখন `done` event বলে `"usable": true`। Live এ `python 14_service.py` port 8000 এ চলে। এখনো live চালানো হয়নি।
+
 ### টেস্ট
 
 Real offline output:
 
 ```text
 $ python -m pytest tests -q
-........................................................................ [ 35%]
-........................................................................ [ 70%]
-...........................................................              [100%]
-203 passed in 5.22s
+........................................................................ [ 30%]
+........................................................................ [ 60%]
+........................................................................ [ 90%]
+......................                                                   [100%]
+240 passed in 6.55s
 ```
 
 ## Stretch exercise
@@ -631,7 +701,7 @@ Solution note পড়ার আগে প্রতিটা নিজে চ�
 <details>
 <summary>3. ল্যাব 11 এ একটা আসল embedding model</summary>
 
-তোমার কাস্টমারের যে embedding model ব্যবহারের অনুমতি আছে সেটা বেছে নাও আর তার এখনকার API docs পড়ো। `11_hybrid_retrieval.py` এর `provider_embed_batch(texts, kind)` ভরো ওটায় একটা call দিয়ে (provider এর query বা document input type থাকলে `kind` কে সেটার সাথে মেলাও), তারপর চালাও `EMBEDDER=provider python 11_hybrid_retrieval.py`। Vector গুলো `data/embedding_cache.json` এ cache হয়, তাই দ্বিতীয় run এ কোনো খরচ নেই। টেবিলটা এই README র offline টেবিলের সাথে মিলিয়ে দেখো। যে নম্বরে চোখ রাখবে সেটা হলো paraphrase প্রশ্নগুলোতে recall@5: offline stand in ওখানে 25% পায়, কারণ এটা বানান মেলায়, অর্থ না। তারপর দেখে নাও keyword আর typo কলাম খারাপ হয়ে যায়নি, আর যে প্রশ্নগুলো এখনো miss হচ্ছে সেগুলো পড়ো। আসল model এও যদি paraphrase কলাম না নড়ে, model কে দোষ দেওয়ার আগে নিজের chunking টা দেখো। একটা টেস্ট (`test_what_each_stage_buys_on_the_labelled_set`) assert করে যে stand in দিয়ে paraphrase recall কমই থাকে। আসল model বসালে ওটা fail করবে, আর সেটাই সংকেত যে টেস্ট আর docstring আপডেট করার সময় হয়েছে।
+তোমার কাস্টমারের যে embedding model ব্যবহারের অনুমতি আছে সেটা বেছে নাও আর তার এখনকার API docs পড়ো। `11_hybrid_retrieval.py` এর `provider_embed_batch(texts, kind)` ভরো ওটায় একটা call দিয়ে (provider এর query বা document input type থাকলে `kind` কে সেটার সাথে মেলাও), তারপর চালাও `EMBEDDER=provider python 11_hybrid_retrieval.py` (অথবা function টা নিজের ফাইলে রেখে `EMBEDDER=my_module:my_function` ব্যবহার করো)। Vector গুলো `data/embedding_cache.json` এ cache হয়, তাই দ্বিতীয় run এ কোনো খরচ নেই। টেবিলটা এই README র offline টেবিলের সাথে মিলিয়ে দেখো। যে নম্বরে চোখ রাখবে সেটা হলো dev এর paraphrase প্রশ্নগুলোতে recall@5: offline stand in দিয়ে vector ধাপ ওখানে 19% পায়, কারণ এটা বানান মেলায়, অর্থ না। শেষে একবার test split দেখো। তারপর দেখে নাও keyword আর typo কলাম খারাপ হয়ে যায়নি, আর যে প্রশ্নগুলো এখনো miss হচ্ছে সেগুলো পড়ো। আসল model এও যদি paraphrase কলাম না নড়ে, model কে দোষ দেওয়ার আগে নিজের chunking টা দেখো। একটা টেস্ট (`test_what_each_stage_buys_on_the_labelled_set`) assert করে যে stand in দিয়ে paraphrase recall কমই থাকে। আসল model বসালে ওটা fail করবে, আর সেটাই সংকেত যে টেস্ট আর docstring আপডেট করার সময় হয়েছে।
 
 </details>
 

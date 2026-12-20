@@ -8,7 +8,7 @@
 
 ## তাদের repo তে প্রথম দিন: একটা সেশন ধাপে ধাপে
 
-ধরো, এইমাত্র Harbor Freight এর (আমাদের উদাহরণের কাস্টমার) `support-tools` repo তে অ্যাক্সেস পেলে। প্রথম দিনটা এভাবে যায়।
+ধরো, এইমাত্র Tidewell Freight এর (আমাদের উদাহরণের কাস্টমার) `support-tools` repo তে অ্যাক্সেস পেলে। প্রথম দিনটা এভাবে যায়।
 
 **1. agent চালু করার আগে।** clone করো, একটা branch বানাও, README টা নিজে পড়ো। তোমার credentials কোন environment এর দিকে তাক করা, সেটা দেখে নাও। `.env` এ যদি production database এর URL থাকে, ওখানেই থামো আর একটা dev URL চেয়ে নাও। শুধু এই একটা চেক থাকলেই Replit এর ঘটনাটা ঘটত না (নিচে "সত্যি ঘটনা থেকে" দেখো)।
 
@@ -33,12 +33,12 @@ You: Map this repo for me. Main services, entry points, how a Zendesk
 
 repo এর root এ থাকা `CLAUDE.md` প্রতিটা সেশনের শুরুতে লোড হয়। এটা ছোট আর নির্দিষ্ট রাখো। মনে রেখো, এটা নির্দেশনা, ডকুমেন্টেশন না। এর বাইরে আছে `~/.claude/CLAUDE.md`, তোমার নিজের পছন্দ অপছন্দের জন্য, আর `CLAUDE.local.md`, এই প্রজেক্ট নিয়ে তোমার ব্যক্তিগত নোটের জন্য (এটা `.gitignore` এ দিয়ে দিও)।
 
-Harbor Freight এর জন্য একটা উদাহরণ (কাল্পনিক):
+Tidewell Freight এর জন্য একটা উদাহরণ (কাল্পনিক):
 
 ```markdown
 # support-tools
 
-Internal tools for the Harbor Freight Co. support team. Python 3.12, FastAPI, Postgres.
+Internal tools for the Tidewell Freight Co. support team. Python 3.12, FastAPI, Postgres.
 
 ## Commands
 - Install: `make install`
@@ -72,7 +72,7 @@ Internal tools for the Harbor Freight Co. support team. Python 3.12, FastAPI, Po
 
 permission এর নিয়মগুলো থাকে settings ফাইলে। প্রজেক্টের সবার জন্য যে ফাইল সেটা `.claude/settings.json` (এটা commit করো)। তোমার নিজের override যাবে `.claude/settings.local.json` এ। ইউজার লেভেলে একটা ফাইল আছে `~/.claude/settings.json` এ, আর প্রতিষ্ঠান চাইলে managed settings চাপিয়ে দিতে পারে, যেটা সবগুলোর উপরে বসে।
 
-Harbor Freight এর repo র জন্য শুরু করার মতো একটা সেটআপ:
+Tidewell Freight এর repo র জন্য শুরু করার মতো একটা সেটআপ:
 
 ```json
 {
@@ -223,7 +223,7 @@ use case টাই যখন "আমাদের ইঞ্জিনিয়া�
 3. উপরের destructive command hook টা বসাও। agent কে একটা scratch ফোল্ডারে `rm -rf` চালাতে বলো আর দেখো আটকাচ্ছে কি না। তারপর এমন একটা কমান্ড খুঁজে বের করো যেটা ফাঁক গলে বেরিয়ে যায়, আর hook টা ঠিক করো। **জমা দেবে:** উন্নত script টা, আর এখনো কী কী পার হয়ে যায় তার একটা নোট
 4. আরেকটা hook লেখো যেটা প্রতিটা ফাইল এডিটের পর linter চালায়। **জমা দেবে:** settings এর টুকরোটা আর script
 5. checklist ধরে কম করে এক ঘণ্টার একটা hands off সেশন চালাও। **জমা দেবে:** টিক দেওয়া checklist, শেষের diff, আর টেস্টের output
-6. এক পাতার একটা গাইড লেখো, "আমাদের টিম coding agent কীভাবে ব্যবহার করে", যেন Harbor Freight এর ইঞ্জিনিয়ারদের জন্য লিখছ
+6. এক পাতার একটা গাইড লেখো, "আমাদের টিম coding agent কীভাবে ব্যবহার করে", যেন Tidewell Freight এর ইঞ্জিনিয়ারদের জন্য লিখছ
 
 ## নিজেকে যাচাই করো
 

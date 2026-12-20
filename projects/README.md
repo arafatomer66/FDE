@@ -17,11 +17,11 @@ Best case: find a real small business, nonprofit, or team at work and do it for 
 | 2 | [Support ticket copilot](#2-support-ticket-copilot) | Structured output, tools, human in the loop, a business metric | 2 weeks part time (about 18 hours) | 04, 05, 09, 10 | 02, 03, 05, 07, 12 |
 | 3 | [MCP server for an internal system](#3-mcp-server-for-an-internal-system) | Integration, auth, security thinking | 2 weeks part time (about 18 hours) | 07, 12, 23 | 06, 09, 10 |
 | 4 | [Agent that does a real multi step job](#4-agent-that-does-a-real-multi-step-job) | Agent loop, reliability, observability | 3 weeks part time (about 24 hours) | 04, 06, 12, 20 | 03, 05, 07, 09, 12, 13 |
-| 5 | [A full mock engagement](#5-a-full-mock-engagement-capstone) | Delivery methodology and customer skills | 10 weeks on the calendar (about 60 hours) | 10, 11, 13, 15, 17, 18, 22 | 08, 09, 12, plus whichever fit your build |
+| 5 | [A full mock engagement](#5-a-full-mock-engagement-capstone) | Delivery methodology and customer skills | 10 weeks on the calendar (about 70 hours) | 10, 11, 13, 15, 17, 18, 22 | 08, 09, 12, plus whichever fit your build |
 
-"Part time" means about 8 to 10 hours a week, and the hours in the table are what the [roadmap](../ROADMAP.md) budgets. The capstone is different: it takes ten weeks on the calendar because a baseline and a pilot can't be hurried, but only about 6 hours a week of your time on average.
+"Part time" means about 8 to 10 hours a week, and the hours in the table are what the [roadmap](../ROADMAP.md) budgets. The capstone is different: it takes ten weeks on the calendar because a baseline and a pilot can't be hurried, but only about 7 hours a week of your time on average, with a heavier fortnight while you build.
 
-The thirteen labs are in [labs/](../labs/README.md). Each project starts from lab code you've already run, so you're extending something that works instead of starting from a blank file. The later ones: 07 is caching, batch and streaming, 08 is retrieval evaluation with a judge, 09 is red teaming, 10 is a remote MCP server with auth, 11 is hybrid retrieval (chunking, embeddings, keyword plus vector search, reranking), 12 is end to end evaluation (groundedness, correctness, agent task success), 13 is tracing with OpenTelemetry.
+The fourteen labs are in [labs/](../labs/README.md). Each project starts from lab code you've already run, so you're extending something that works instead of starting from a blank file. The later ones: 07 is caching, batch and streaming, 08 is retrieval evaluation with a judge, 09 is red teaming, 10 is a remote MCP server with auth, 11 is hybrid retrieval (chunking, embeddings, keyword plus vector search, reranking), 12 is end to end evaluation (groundedness, correctness, agent task success), 13 is tracing with OpenTelemetry.
 
 ## What every project README must have
 
@@ -79,7 +79,7 @@ The thirteen labs are in [labs/](../labs/README.md). Each project starts from la
 
 **Proves:** structured output, tools, human in the loop, measuring a business metric.
 
-**Scope.** A copilot for one or two ticket types. It classifies the ticket, pulls order information through a tool, and drafts a reply that a human approves. This is the Harbor Freight pattern from the [case study](../case-study/README.md), built small. Out of scope: sending automatically, more than two ticket types, a real help desk integration (a simple page is fine).
+**Scope.** A copilot for one or two ticket types. It classifies the ticket, pulls order information through a tool, and drafts a reply that a human approves. This is the Tidewell Freight pattern from the [case study](../case-study/README.md), built small. Out of scope: sending automatically, more than two ticket types, a real help desk integration (a simple page is fine).
 
 **Deliverables.**
 
@@ -203,7 +203,7 @@ The thirteen labs are in [labs/](../labs/README.md). Each project starts from la
 
 **Proves:** delivery methodology and customer skills. That you can take a vague ask, turn it into a measured result with real users, and hand it over.
 
-This is the one interviewers love most. Write it up as a case study. The [Harbor Freight case study](../case-study/README.md) and its [20 filled in documents](../case-study/documents.md) are your model answer. Your version will be smaller, and that's fine.
+This is the one interviewers love most. Write it up as a case study. The [Tidewell Freight case study](../case-study/README.md) and its [20 filled in documents](../case-study/documents.md) are your model answer. Your version will be smaller, and that's fine.
 
 **Scope.** One real organisation: a small business, a nonprofit, a university department, a team at work, or a friend's team. One use case, three or more real users, four weeks of real use. You play the FDE. Someone there plays the sponsor and someone plays the champion (they can be the same person in a very small organisation, but say so). Out of scope: a second use case, building for users you never meet, anything that sends or changes things without a human.
 
@@ -231,14 +231,14 @@ This is the one interviewers love most. Write it up as a case study. The [Harbor
 | Hand over | Handoff doc, and the owner makes one change without you | [Handoff](../templates/handoff.md), [support model](../templates/support-model.md) |
 | Hand over | Your own case study write up | [Internal case study](../templates/internal-case-study.md) |
 
-**Timebox.** 10 weeks on the calendar, about 60 hours of your time. The bars are the same everywhere in this course ([roadmap](../ROADMAP.md), [module 25](../guide/25-remote-and-freelance-routes.md)): a two week baseline, a four week pilot with three or more real users, and an eval set of at least 30 real cases.
+**Timebox.** 10 weeks on the calendar, about 70 hours of your time. The bars are the same everywhere in this course ([roadmap](../ROADMAP.md), [module 25](../guide/25-remote-and-freelance-routes.md)): a two week baseline, a four week pilot with three or more real users, and an eval set of at least 30 real cases.
 
 | Week | What | Your hours |
 |------|------|-----------|
 | 1 | Discovery: three conversations, watch the work and time it. Process map, stakeholder map | 8 |
 | 2 | Score three use cases. Discovery summary sent and corrected. Baseline starts, with the method agreed. Pilot plan signed | 6 |
-| 3 | Baseline week 2, and the sponsor agrees the number. Security one pager. Solution spec | 6 |
-| 4 | Slice one end to end on their data. Eval set of 30 real cases. Good enough to pass your release bar | 10 |
+| 3 | Baseline week 2, and the sponsor agrees the number. Security one pager. Solution spec. Start the build: access, the first tool, an ugly end to end draft on a few real cases. Collect the 30 eval cases and book the grader | 10 |
+| 4 | Slice one end to end on their data. The domain expert grades the 30 cases (an hour or two of their time, a couple of yours to prepare and record). Run the evals, fix, rerun until it passes your release bar | 16 |
 | 5 | Onboard the first users. Pilot week 1. First weekly update | 6 |
 | 6 | Pilot week 2. Fix the top complaint. Risk register and decision log | 4 |
 | 7 | Pilot week 3. Fix the top complaint | 4 |

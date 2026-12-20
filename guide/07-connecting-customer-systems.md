@@ -119,17 +119,17 @@ The spec's [security best practices page](https://modelcontextprotocol.io/specif
 
 ## Security review (you will go through one)
 
-Start it in week zero. Bring two things: a filled in [security one pager](../templates/security-one-pager.md) and a data flow table. Here is what they look like for Harbor Freight, in short form. The full version is the [security one pager](../case-study/documents.md#10-security-one-pager) in the case study, and the two agree. Everything below is an example for a fictional customer. On a real engagement every line must come from the real contract, the vendor's published terms and the real design.
+Start it in week zero. Bring two things: a filled in [security one pager](../templates/security-one-pager.md) and a data flow table. Here is what they look like for Tidewell Freight, in short form. The full version is the [security one pager](../case-study/documents.md#10-security-one-pager) in the case study, and the two agree. Everything below is an example for a fictional customer. On a real engagement every line must come from the real contract, the vendor's published terms and the real design.
 
-### Example one pager: Harbor Freight reply drafting pilot
+### Example one pager: Tidewell Freight reply drafting pilot
 
 | Question | Answer (example) | How to answer it well |
 |----------|------------------|-----------------------|
 | What does it do? | Drafts replies for WISMO and damaged item tickets for 15 agents on Team B. An agent reviews and sends every reply | One sentence, and say what it can't do |
-| What data leaves our environment, and where does it go? | Ticket text, order status and tracking events, and the matching policy paragraphs are sent to Claude through Amazon Bedrock, inside Harbor Freight's own AWS account. Nothing goes to a system run by the vendor. Payment details and full addresses are never sent | Name the fields. "Customer data" is not an answer. Say what you strip before sending |
-| Is our data used for training? | Per Harbor Freight's AWS agreement and the Bedrock data handling documentation, clauses attached | Don't paraphrase from memory. Attach the current terms for the route you actually use and point at the clause |
-| Retention | Model side: per the attached AWS terms. Our side: prompts, tool calls and drafts kept 30 days in the service logs in Harbor Freight's AWS account, with email and phone masked, then deleted automatically | Two answers, always: the model provider's retention and yours |
-| Data residency | Service runs in Harbor Freight's own AWS account. The model is reached through Amazon Bedrock in the same account, in the region recorded in the platform decision ([module 05](05-platform-decisions.md)) | Name the region. If you don't know yet, say when you will |
+| What data leaves our environment, and where does it go? | Ticket text, order status and tracking events, and the matching policy paragraphs are sent to Claude through Amazon Bedrock, inside Tidewell Freight's own AWS account. Nothing goes to a system run by the vendor. Payment details and full addresses are never sent | Name the fields. "Customer data" is not an answer. Say what you strip before sending |
+| Is our data used for training? | Per Tidewell Freight's AWS agreement and the Bedrock data handling documentation, clauses attached | Don't paraphrase from memory. Attach the current terms for the route you actually use and point at the clause |
+| Retention | Model side: per the attached AWS terms. Our side: prompts, tool calls and drafts kept 30 days in the service logs in Tidewell Freight's AWS account, with email and phone masked, then deleted automatically | Two answers, always: the model provider's retention and yours |
+| Data residency | Service runs in Tidewell Freight's own AWS account. The model is reached through Amazon Bedrock in the same account, in the region recorded in the platform decision ([module 05](05-platform-decisions.md)) | Name the region. If you don't know yet, say when you will |
 | Auth model | Agents sign in to Zendesk with company single sign on. The drafting service checks the Zendesk session and group. The model is called with the service's IAM role, so there is no model API key. Service to database uses a read only account on the replica | Say who signs in, what the service checks, and which credential reaches each system. If you expose tools through a remote MCP server, draw the three parties from the diagram above |
 | Access control | Three tools, all read only. An order lookup by email must match the ticket requester and returns at most 5 orders. The database account can read one view on the orders replica, nothing else | Show the role's grants. Least privilege is something you can demonstrate |
 | Prompt injection | Ticket text is treated as untrusted. No tool can send, refund or change an order. Which tickets are eligible and the lookup limits are set in code, not in the prompt. A human sends every reply | Don't claim it's solved. Say what the worst case is and why it's small |
@@ -145,7 +145,7 @@ Start it in week zero. Bring two things: a filled in [security one pager](../tem
 | Order status, items, ship date, tracking events | Orders replica (one read only view) | Drafting service, then Claude on Amazon Bedrock | Service logs: 30 days | Order number only |
 | Policy paragraphs | Confluence (current policies space) | Retrieval index, then Claude on Amazon Bedrock | Index: rebuilt nightly | No |
 | Draft reply | Claude on Amazon Bedrock | Zendesk sidebar | Service logs: 30 days. In Zendesk if the agent sends it | Customer's first name only |
-| Tool call log | Drafting service | Service logs in Harbor Freight's AWS account | 30 days | Agent's Zendesk id, order numbers |
+| Tool call log | Drafting service | Service logs in Tidewell Freight's AWS account | 30 days | Agent's Zendesk id, order numbers |
 | Payment details | Orders DB | Nowhere. Not in the view | Not applicable | Not sent |
 
 That last row matters. Reviewers relax when you show what you deliberately left out.

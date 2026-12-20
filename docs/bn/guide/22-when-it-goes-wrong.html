@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -196,7 +197,7 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="worked-example-harbor-freight-co-a-red-week">হাতে ধরে উদাহরণ: Harbor Freight Co., একটা লাল সপ্তাহ<a class="anchor" aria-label="এই অংশের লিংক" href="#worked-example-harbor-freight-co-a-red-week">#</a></h3>
+<h3 id="worked-example-tidewell-freight-co-a-red-week">হাতে ধরে উদাহরণ: Tidewell Freight Co., একটা লাল সপ্তাহ<a class="anchor" aria-label="এই অংশের লিংক" href="#worked-example-tidewell-freight-co-a-red-week">#</a></h3>
 <p>এটা একটা "যদি এমন হতো", <a href="../../bn/case-study/index.html">কেস স্টাডি</a> এর ওপর বানানো কাল্পনিক রূপ, নম্বরগুলোও বানানো। আসল কেস স্টাডি তে সপ্তাহ 4 এ একটা ড্রাফট পুরনো 24 ঘণ্টার damage window উল্লেখ করেছিল, agent সেটা রিভিউ তে ধরে ফেলে, কোনো ভুল কিছু কাস্টমারের কাছে যায়নি, আর কোনো guardrail ভাঙেনি (QA শেষ হয়েছিল 88 এ)। এখন ধরো সপ্তাহ 4 আরও খারাপ গেছে:</p>
 <ul>
 <li>ড্রাফট করা উত্তরের QA স্কোর নেমে 83। ঠিক করা minimum হলো 84। কাগজে কলমে একটা guardrail ভেঙেছে</li>
@@ -480,7 +481,7 @@
 <p>Sponsor আর নিজের কোম্পানি, দুই জায়গাতেই শেয়ার করো। তারপর product এর অংশটা তোমার product টিমকে পাঠাও (<a href="../../bn/guide/24-inside-your-own-company.html">মডিউল 24</a>)।</p>
 <h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
 <ol>
-<li>ওপরের কাল্পনিক লাল সপ্তাহটা নাও। অন্য একটা ব্যর্থতার জন্য নিজের মতো triage লেখো: সপ্তাহ 3 এ Harbor Freight এ ব্যবহার 22%, আর সাপোর্ট lead সোমবারের কলে আসা বন্ধ করে দিয়েছে। ক্যাটাগরি, তারিখসহ তিনটা অপশন, আর কাকে জানাবে।</li>
+<li>ওপরের কাল্পনিক লাল সপ্তাহটা নাও। অন্য একটা ব্যর্থতার জন্য নিজের মতো triage লেখো: সপ্তাহ 3 এ Tidewell Freight এ ব্যবহার 22%, আর সাপোর্ট lead সোমবারের কলে আসা বন্ধ করে দিয়েছে। ক্যাটাগরি, তারিখসহ তিনটা অপশন, আর কাকে জানাবে।</li>
 <li>ওই কেসের জন্য খারাপ খবরের স্ক্রিপ্ট আর ইমেইল লেখো। স্ক্রিপ্টটা জোরে পড়ো আর সময় মাপো। 90 সেকেন্ডের কম হওয়া উচিত।</li>
 <li>"সপ্তাহ 3 এ billing টিকেট যোগ করো" এর জন্য এক পাতার change request লেখো, তারিখ, মাপ আর রিস্কে প্রভাব আর তিনটা অপশনসহ।</li>
 <li>একটা সত্যিকারের SOW বা তার কোনো পাবলিক নমুনা খুঁজে বের করো। ওপরের টেবিল ধরে ধরে প্রতিটা অংশে দাগ দাও: আছে, নেই, নাকি অস্পষ্ট। Account টিমকে যে তিনটা প্রশ্ন করতে সেগুলো লেখো।</li>
@@ -534,7 +535,7 @@
 <li><a href="#what-red-looks-like">"লাল" দেখতে কেমন</a></li>
 <li><a href="#triage-in-one-sitting">এক বসায় triage</a><ul>
 <li><a href="#triage-by-signal">সংকেত ধরে triage</a></li>
-<li><a href="#worked-example-harbor-freight-co-a-red-week">হাতে ধরে উদাহরণ: Harbor Freight Co., একটা লাল সপ্তাহ</a></li>
+<li><a href="#worked-example-tidewell-freight-co-a-red-week">হাতে ধরে উদাহরণ: Tidewell Freight Co., একটা লাল সপ্তাহ</a></li>
 </ul>
 </li>
 <li><a href="#the-escalation-ladder">Escalation এর সিঁড়ি</a></li>
@@ -562,7 +563,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>

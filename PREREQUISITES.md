@@ -2,7 +2,7 @@
 
 The main guide assumes you can already build software. If you're switching careers or still learning to code, do this first. Every course linked here is free to study (some sites sell optional certificates, which you don't need). One thing is not free: in weeks 15 and 16 you call a live model API, and that's paid. It's a small amount, and I've put the sums in [what it costs](#what-it-costs) below so you know before you start.
 
-It's about 16 weeks at 10 to 12 hours a week. It will take longer if this is your first time programming, and that's normal. Don't rush it. Every FDE skill later in the guide sits on top of this.
+The plan below is laid out as 16 weeks at 10 to 12 hours a week. That pace assumes you already have some footing: you've written a little code before, or you pick up new tools quickly, and you get those hours every single week. If you're starting from nothing, or your weeks are uneven, plan for it to take longer, even twice as long. That's fine, and a week lost to work or family isn't failure. Use the weeks as an order to do things in, not a deadline. Don't rush it. Every FDE skill later in the guide sits on top of this.
 
 ## What it costs
 

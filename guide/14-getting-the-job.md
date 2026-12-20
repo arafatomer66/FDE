@@ -66,7 +66,7 @@ Three questions that tell you what the job really is:
 
 ## Researching pay
 
-I'm not going to print pay numbers here. They'd be out of date in a month and wrong for your country. Do this instead:
+I don't print pay numbers in this module, because they go stale fast and differ by country. The few published figures I could source, each with its source and the date I checked it, are in one place: [published anchors](25-remote-and-freelance-routes.md#published-anchors-checked-20-december-2026) in module 25, next to a way to work out your own number for a job, a contract or a local pilot. Treat those as anchors, not offers, and do this for the roles you're actually looking at:
 
 1. Many US postings print a pay range in the post itself because several US states require it. Collect ten of them in a sheet
 2. Check a crowd sourced pay site such as [levels.fyi](https://www.levels.fyi/) for the company and level, and treat it as a rough range
@@ -83,7 +83,7 @@ Your portfolio should prove the six asks above. Build the projects in [projects/
 Here's the shape. The numbers below are made up for the example, yours must be real.
 
 ```markdown
-# Support reply copilot (pilot for Harbor Freight Co., a fictional example)
+# Support reply copilot (pilot for Tidewell Freight Co., a fictional example)
 
 Drafts first replies to "where is my order" and damaged item tickets from order
 data and the support policies. An agent approves every reply before it is sent.
@@ -236,7 +236,7 @@ Do the cert after you've built things, not instead.
 ## You're done when
 
 - [ ] You've mapped three live postings to your own evidence and know your gaps
-- [ ] Portfolio has at least three projects with evals and numbers, and one has a real user
+- [ ] Portfolio has at least two projects with evals and numbers (the capstone and one build project, as in the [core plan](../ROADMAP.md#the-core-plan-18-weeks)), and one has a real user
 - [ ] CV and LinkedIn are rewritten around outcomes, with no number you can't explain
 - [ ] Six stories written and practised out loud
 - [ ] You've done at least two mock LLM system design interviews

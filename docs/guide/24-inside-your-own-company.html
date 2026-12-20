@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -239,14 +240,14 @@
 <p>Use <a href="../templates/product-feedback.html">templates/product-feedback.md</a>.</p>
 <h3 id="a-weak-version">A weak version<a class="anchor" aria-label="Link to this section" href="#a-weak-version">#</a></h3>
 <blockquote>
-<p>"Harbor Freight really needs better retrieval. The current one keeps picking up old documents. This is blocking the pilot. Can we prioritise?"</p>
+<p>"Tidewell Freight really needs better retrieval. The current one keeps picking up old documents. This is blocking the pilot. Can we prioritise?"</p>
 </blockquote>
 <p>Nobody can act on that. Which retrieval? How often? Blocking how?</p>
 <h3 id="a-strong-version">A strong version<a class="anchor" aria-label="Link to this section" href="#a-strong-version">#</a></h3>
 <p>Fictional example. The product behaviour described is made up for illustration.</p>
 <blockquote>
 <p><strong>Title.</strong> No way to restrict retrieval by document status, so superseded policy versions get cited</p>
-<p><strong>Customer and context.</strong> Harbor Freight Co., support drafting pilot, 15 agents, week 4 of 6. Policies live in Confluence. The current ones are in a "Support Policies: Current" space. An older space with superseded versions was never archived, and our index was pointed at both.</p>
+<p><strong>Customer and context.</strong> Tidewell Freight Co., support drafting pilot, 15 agents, week 4 of 6. Policies live in Confluence. The current ones are in a "Support Policies: Current" space. An older space with superseded versions was never archived, and our index was pointed at both.</p>
 <p><strong>What they were trying to do.</strong> Draft replies that cite the current damage policy only.</p>
 <p><strong>What happened.</strong> In week 4 a draft cited the superseded 24 hour damage window. The current policy says 48 hours. An agent caught it in review. In discovery we were told there was one current version of each policy, and we didn't check. Reproduction: the attached ticket and the two attached policy pages, with our standard retrieval settings.</p>
 <p><strong>Impact.</strong> A wrong policy sent to a customer is a guardrail in this pilot (target: zero). One near miss so far. The old space holds about 30 superseded pages. The risk blocks the scale decision to 60 agents.</p>
@@ -307,7 +308,7 @@
                 + any tool, search or hosting cost per task
 </code></pre></div>
 
-<p>Then compare it with the value per task from your ROI model (<a href="../guide/15-engagement-playbook.html">module 15</a>). In the fictional Harbor Freight example, about $400 a month of model cost across 14,560 drafts is under 3 cents a draft, against several minutes of agent time saved. That's a comfortable margin. A long agent loop that makes forty calls on a top tier model to save two minutes of work is a different story.</p>
+<p>Then compare it with the value per task from your ROI model (<a href="../guide/15-engagement-playbook.html">module 15</a>). In the fictional Tidewell Freight example, about $400 a month of model cost across 14,560 drafts is under 3 cents a draft, against several minutes of agent time saved. That's a comfortable margin. A long agent loop that makes forty calls on a top tier model to save two minutes of work is a different story.</p>
 <p>What moves cost per task, and it's all in your hands: which model tier you use, how much context you send on every call, how many calls a task takes, whether you cache repeated context, and whether work that isn't urgent can run in batch. <a href="../guide/05-platform-decisions.html">Module 05</a> covers those decisions. Use current prices from the provider's official pricing page, never from memory, because they change.</p>
 <p>Give the account team your measured cost per task and expected volume. That's what lets them size the deal correctly.</p>
 <h3 id="never-quote-prices-yourself">Never quote prices yourself<a class="anchor" aria-label="Link to this section" href="#never-quote-prices-yourself">#</a></h3>
@@ -374,7 +375,7 @@
 </tbody>
 </table></div>
 <p>Internal and external are different documents. The internal one is candid and may contain confidential detail, so it stays internal and respects the NDA. A public case study, a logo on a slide or a quote from the customer needs the customer's written approval, and that goes through marketing and the account team, not through you.</p>
-<p>For Harbor Freight, the "what didn't" section would say: orders database access took six days against two planned, so ask in week 0 and have a sample ready. Two policy versions in Confluence caused the only serious incident, so check for duplicate sources in discovery. First drafts were too formal, so collect real "great reply" examples before writing the prompt.</p>
+<p>For Tidewell Freight, the "what didn't" section would say: orders database access took six days against two planned, so ask in week 0 and have a sample ready. Two policy versions in Confluence caused the only serious incident, so check for duplicate sources in discovery. First drafts were too formal, so collect real "great reply" examples before writing the prompt.</p>
 <h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Draw the ownership table for your own company (or one you'd like to join, from its job adverts): who owns the contract, the roadmap, security answers, support. Mark the two relationships you'd need to build first.</li>
@@ -457,7 +458,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>

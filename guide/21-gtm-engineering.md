@@ -59,7 +59,7 @@ The method is the same in both jobs: pick one narrow thing, write the measure do
 
 ## Worked example: lead scoring you can defend
 
-Take a made up vendor, "Relay", that sells the support copilot from this course to logistics companies like Harbor Freight Co. Sales complains that most inbound leads are a waste of time. Here's how I'd build scoring, in the same order as an FDE pilot.
+Take a made up vendor, "Relay", that sells the support copilot from this course to logistics companies like Tidewell Freight Co. Sales complains that most inbound leads are a waste of time. Here's how I'd build scoring, in the same order as an FDE pilot.
 
 **Step 1. Baseline.** Before touching anything, pull last quarter's leads from the CRM. How many, how many became a qualified meeting, how long until first contact. Example numbers: 400 leads, 28 qualified meetings (7%), median 19 hours to first reply.
 

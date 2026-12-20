@@ -12,7 +12,7 @@ You'll land in codebases you've never seen, in languages you didn't pick. The go
 - **One of Java, C#, Go:** enterprise backends are full of these. Reading fluency is enough to start.
 - **Bash:** gluing things together on servers you don't own.
 
-SQL deserves a second mention. Most baselines (module 10) come out of a query like this one, which I'd run in week one at Harbor Freight Co., the example customer in this course:
+SQL deserves a second mention. Most baselines (module 10) come out of a query like this one, which I'd run in week one at Tidewell Freight Co., the example customer in this course:
 
 ```sql
 -- How many tickets per category, and how long do they take? (last 90 days)
@@ -49,7 +49,7 @@ If you can't write that without looking things up, that's the gap to close first
 - Search basics: keyword search, embeddings, and why combining them (hybrid search) usually works better. If the customer already runs Postgres, the pgvector extension gives you vector search without adding a new database
 - Knowing when data quality is the real problem (often)
 
-A data access request that gets approved fast is specific. What I'd send Harbor Freight's DBA:
+A data access request that gets approved fast is specific. What I'd send Tidewell Freight's DBA:
 
 ```text
 Request: read only role for the support drafting pilot

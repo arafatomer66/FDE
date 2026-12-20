@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -200,8 +201,8 @@
 <li><strong>Test with real past cases</strong> before switching it on</li>
 <li><strong>Hand it to an owner</strong> who can open and change the flow</li>
 </ol>
-<h2 id="worked-example-harbor-freight-ticket-triage-in-n8n">Worked example: Harbor Freight ticket triage in n8n<a class="anchor" aria-label="Link to this section" href="#worked-example-harbor-freight-ticket-triage-in-n8n">#</a></h2>
-<p>Harbor Freight Co. (our fictional customer) gets about 40,000 tickets a month. In the <a href="../case-study/index.html">case study</a>, routing tickets by category went on the phase 2 list. This is what building it could look like. Before any reply is drafted, someone has to read each ticket, decide what it is, and find the order. That's a fixed process with one judgment step, which makes it a workflow, not an agent.</p>
+<h2 id="worked-example-tidewell-freight-ticket-triage-in-n8n">Worked example: Tidewell Freight ticket triage in n8n<a class="anchor" aria-label="Link to this section" href="#worked-example-tidewell-freight-ticket-triage-in-n8n">#</a></h2>
+<p>Tidewell Freight Co. (our fictional customer) gets about 40,000 tickets a month. In the <a href="../case-study/index.html">case study</a>, routing tickets by category went on the phase 2 list. This is what building it could look like. Before any reply is drafted, someone has to read each ticket, decide what it is, and find the order. That's a fixed process with one judgment step, which makes it a workflow, not an agent.</p>
 <p>The process map, marked up (step 2 of "How to build one properly"):</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -247,7 +248,7 @@
 <p>Here's the build, node by node. Node names are n8n's own. I'm describing settings in words on purpose: build it in the editor and check each node's docs page, because options change between versions.</p>
 <p><strong>Node 1. Zendesk Trigger.</strong> Starts the workflow when a new ticket arrives. During the build, don't wait for live tickets: use a manual trigger with a few past tickets, and use data pinning to freeze a sample output so you can re run later nodes without calling Zendesk again.</p>
 <p><strong>Node 2. Edit Fields (Set).</strong> Keep only what the rest of the flow needs: ticket ID, subject, body, requester ID. Dropping everything else means less personal data flowing through every later node and into the execution log.</p>
-<p><strong>Node 3. Basic LLM Chain, with an AWS Bedrock Chat Model sub node and a Structured Output Parser sub node.</strong> Harbor Freight reaches Claude through Amazon Bedrock in its own AWS account (<a href="../guide/05-platform-decisions.html">module 05</a>), so the flow uses the Bedrock sub node with an AWS credential. On the direct API you would use the Anthropic Chat Model sub node instead. The prompt asks for a classification and an extraction, nothing else:</p>
+<p><strong>Node 3. Basic LLM Chain, with an AWS Bedrock Chat Model sub node and a Structured Output Parser sub node.</strong> Tidewell Freight reaches Claude through Amazon Bedrock in its own AWS account (<a href="../guide/05-platform-decisions.html">module 05</a>), so the flow uses the Bedrock sub node with an AWS credential. On the direct API you would use the Anthropic Chat Model sub node instead. The prompt asks for a classification and an extraction, nothing else:</p>
 <div class="codehilite"><pre><span></span><code>Classify this support ticket and extract the order number.
 
 category: one of "wismo" (where is my order), "damaged", "other"
@@ -376,8 +377,8 @@ Body: {body}
 <p>Ask "who will own this in six months?" before you choose. An ops lead can own an n8n flow. They can't own your Python service.</p>
 <h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
-<li>Map a real process you know (expense approval, bug triage, onboarding a new hire) as a table like the Harbor Freight one: step, who, becomes. Use the <a href="../templates/process-map.html">process map template</a>. <strong>Deliverable:</strong> the table, with every step marked manual, rule, LLM or human approval</li>
-<li>Build the Harbor Freight triage flow in n8n (self hosted or n8n's hosted version) or any tool you have. Use <a href="https://github.com/arafatomer66/FDE/blob/main/labs/data/tickets.jsonl">labs/data/tickets.jsonl</a> as input (swap the categories in the prompt and schema for the ones in that file) and the lab 06 orders database in place of Postgres if that's easier. <strong>Deliverable:</strong> a screenshot of the flow and the output for 10 tickets</li>
+<li>Map a real process you know (expense approval, bug triage, onboarding a new hire) as a table like the Tidewell Freight one: step, who, becomes. Use the <a href="../templates/process-map.html">process map template</a>. <strong>Deliverable:</strong> the table, with every step marked manual, rule, LLM or human approval</li>
+<li>Build the Tidewell Freight triage flow in n8n (self hosted or n8n's hosted version) or any tool you have. Use <a href="https://github.com/arafatomer66/FDE/blob/main/labs/data/tickets.jsonl">labs/data/tickets.jsonl</a> as input (swap the categories in the prompt and schema for the ones in that file) and the lab 06 orders database in place of Postgres if that's easier. <strong>Deliverable:</strong> a screenshot of the flow and the output for 10 tickets</li>
 <li>Add the error path, then break something on purpose (wrong database password). <strong>Deliverable:</strong> proof the ticket ended up in the manual queue and someone was alerted</li>
 <li>Test it against labelled tickets and report the numbers. <strong>Deliverable:</strong> category accuracy, low confidence share, and the three most interesting misses with what you'd change</li>
 <li>Rebuild the same triage as plain Python (lab 02 is most of it). <strong>Deliverable:</strong> half a page comparing the two: build time, who could maintain each, what each makes easy or hard to test</li>
@@ -429,7 +430,7 @@ Body: {body}
 </li>
 <li><a href="#tools-youll-meet">Tools you'll meet</a></li>
 <li><a href="#how-to-build-one-properly">How to build one properly</a></li>
-<li><a href="#worked-example-harbor-freight-ticket-triage-in-n8n">Worked example: Harbor Freight ticket triage in n8n</a><ul>
+<li><a href="#worked-example-tidewell-freight-ticket-triage-in-n8n">Worked example: Tidewell Freight ticket triage in n8n</a><ul>
 <li><a href="#test-it-before-switching-it-on">Test it before switching it on</a></li>
 <li><a href="#what-can-go-wrong">What can go wrong</a></li>
 </ul>
@@ -449,7 +450,7 @@ Body: {body}
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>

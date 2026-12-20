@@ -41,6 +41,7 @@
   </div>
 </header>
 <div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -107,12 +108,12 @@
 <p>এক পাতায় পুরো চাকরিটা এখানে, আর এই গাইডের মূল lifecycle ও এটাই: ছয়টা phase। অন্য মডিউলগুলো এর একেকটা অংশে গভীরে যায় (মডিউল 10 এ phase 1 থেকে 5 এর পেছনের পদ্ধতিটা পাঁচটা stage হিসেবে আছে, ওটা এটার পরে পড়লেও চলে)। প্রথম engagement এর আগে যদি মাত্র একটা মডিউল পড়ার সময় থাকে, এটাই পড়ো।</p>
 <h2 id="what-youre-responsible-for">তোমার দায়িত্ব কী কী<a class="anchor" aria-label="এই অংশের লিংক" href="#what-youre-responsible-for">#</a></h2>
 <p>একজন FDE একটা জিনিসের জন্যই accountable: <strong>কাস্টমার যেন product থেকে একটা মাপা ফল পায়, আর তোমাকে ছাড়াই সেটা চালিয়ে যেতে পারে।</strong> নিচের সবকিছু এই একটা কাজের জন্যই।</p>
-<p>তোমার দায়িত্ব ছয়টা জায়গায় ভাগ হয়:</p>
+<p>তোমার দায়িত্ব ছয়টা জায়গায় ভাগ হয়। "তুমি চালাও" মানে কাজটা তুমি করো আর শেষ না হওয়া পর্যন্ত পেছনে লেগে থাকো। বেশিরভাগ সারিতে accountable ও তুমিই। Adoption আর handover এ না: প্রথম wave যেন ব্যবহার করে তার জন্য accountable champion, আর handover বুঝে নেওয়ার জন্য accountable technical owner, নিচের <a href="#raci-who-does-what">RACI</a> তে যেমন দেখবে। কাউকে জোর করে tool ব্যবহার করাতে বা একটা সিস্টেমের দায়িত্ব নেওয়াতে তুমি পারবে না। তুমি পারবে কাজটা সহজ করতে, সবার চোখের সামনে রাখতে, আর ফেলে রাখা কঠিন করে দিতে।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>জায়গা</th>
-<th>তোমার দায়িত্ব</th>
+<th>তুমি চালাও</th>
 <th>তোমার না (কিন্তু প্রভাব খাটাতেই হবে)</th>
 </tr>
 </thead>
@@ -134,7 +135,7 @@
 </tr>
 <tr>
 <td><strong>Adoption</strong></td>
-<td>প্রথম wave কে সত্যি সত্যি ব্যবহার করানো, ওদের সবচেয়ে বড় কষ্টটা ঠিক করা</td>
+<td>প্রথম wave কে সত্যি সত্যি ব্যবহার করানো, ওদের সবচেয়ে বড় কষ্টটা ঠিক করা (accountable champion)</td>
 <td>ওদের ম্যানেজাররা লোকজনকে সময় দিচ্ছে কি না</td>
 </tr>
 <tr>
@@ -144,7 +145,7 @@
 </tr>
 <tr>
 <td><strong>Handover</strong></td>
-<td>ডকুমেন্ট, runbook, ট্রেনিং পাওয়া একজন owner, পরিষ্কার বিদায়</td>
+<td>ডকুমেন্ট, runbook, rollout আর hypercare, ট্রেনিং পাওয়া একজন owner, পরিষ্কার বিদায় (বুঝে নেওয়ার জন্য accountable technical owner)</td>
 <td>ওরা কাকে owner বানাবে (তবে একজন যেন থাকে, সেটায় জোর দাও)</td>
 </tr>
 </tbody>
@@ -188,16 +189,16 @@
 <tr>
 <td>সিস্টেম আগে থেকেই metric টা রেকর্ড করে (টিকেটের timestamp, QA score, volume)</td>
 <td>গত কয়েক সপ্তাহের history টেনে আনো। সময়টা স্বাভাবিক ছিল কি না দেখে নাও</td>
-<td>কয়েক দিনের মধ্যেই, তাই সপ্তাহ 1 এর শেষে সাইন হওয়া প্ল্যানেই এটা থাকতে পারে</td>
+<td>কয়েক দিনের মধ্যেই, তাই সপ্তাহ 1 এর সোমবারে সাইন হওয়া প্ল্যানেই এটা থাকতে পারে</td>
 </tr>
 <tr>
 <td>কেউ রেকর্ড করে না (হাতের কাজ, rework, ইউজারের খাটুনি)</td>
 <td>সপ্তাহ 0 থেকে শুরু করে দুই সপ্তাহ ধরে time study, self logging বা survey দিয়ে জোগাড় করো</td>
-<td>সপ্তাহ 2 এর শেষে। sponsor সপ্তাহ 1 এ প্ল্যানের সাথে <strong>পদ্ধতিটা</strong> সাইন করে, আর জোগাড় শেষ হলে <strong>সংখ্যাগুলো</strong></td>
+<td>সপ্তাহ 2 এর শেষে। sponsor সপ্তাহ 1 এর সোমবারে প্ল্যানের সাথে <strong>পদ্ধতিটা</strong> সাইন করে, আর জোগাড় শেষ হলে <strong>সংখ্যাগুলো</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>একটা নিয়মেই দুটো পরিস্থিতি চলে: প্রথম wave এর হাতে tool যাওয়ার আগে baseline বন্ধ আর সাইন করা থাকবে। জোগাড়ের কাজ build এর পাশাপাশি চলে, তাই ক্যালেন্ডারে বাড়তি সময় লাগে না। Harbor Freight ছিল প্রথম পরিস্থিতি: Zendesk এর timestamp আর QA score থেকে Team B এর দুই সপ্তাহের history।</p>
+<p>একটা নিয়মেই দুটো পরিস্থিতি চলে: প্রথম wave এর হাতে tool যাওয়ার আগে baseline বন্ধ আর সাইন করা থাকবে। জোগাড়ের কাজ build এর পাশাপাশি চলে, তাই ক্যালেন্ডারে বাড়তি সময় লাগে না। Tidewell Freight ছিল প্রথম পরিস্থিতি: Zendesk এর timestamp আর QA score থেকে Team B এর দুই সপ্তাহের history।</p>
 <h3 id="phase-3-build-weeks-1-to-3">Phase 3. Build (সপ্তাহ 1 থেকে 3)<a class="anchor" aria-label="এই অংশের লিংক" href="#phase-3-build-weeks-1-to-3">#</a></h3>
 <p><strong>লক্ষ্য:</strong> ওদের environment এ, ওদের ডেটার ওপর একটা চালু slice।</p>
 <p>তোমার দায়িত্ব:</p>
@@ -230,7 +231,7 @@
 <li>সুপারিশ: scale, adjust, নাকি stop</li>
 <li>পরের দুটো workload, score সহ</li>
 </ul>
-<p><strong>Exec readout।</strong> তিরিশ মিনিট, ঘরে থাকবে sponsor আর বাজেট যার হাতে সে, আর pre read যাবে দুই দিন আগে (<a href="../../bn/templates/exec-readout.html">টেমপ্লেট</a>)। উত্তরটা দিয়েই শুরু করো:</p>
+<p><strong>Exec readout।</strong> তিরিশ মিনিট, ঘরে থাকবে sponsor আর বাজেট যার হাতে সে। এটা হয় measurement window বন্ধ হওয়ার পরের একটা data cut-off এর পরে, আর pre read যায় দুই কর্মদিবস আগে (<a href="../../bn/templates/exec-readout.html">টেমপ্লেট</a>)। Tidewell Freight এ window ছিল সপ্তাহ 5 আর 6, cut-off সপ্তাহ 7 এর সোমবার, pre read মঙ্গলবার আর readout বৃহস্পতিবার। তাই heading এর "শেষ সপ্তাহ" মানে window এর পরের সপ্তাহ, window এর শেষ কয়দিন না। উত্তরটা দিয়েই শুরু করো:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -295,6 +296,7 @@
 <p><strong>শেষ কখন:</strong> sponsor সিদ্ধান্ত দিয়েছে, লিখিতভাবে।</p>
 <h3 id="phase-6-hand-over-and-exit">Phase 6. Hand over and exit<a class="anchor" aria-label="এই অংশের লিংক" href="#phase-6-hand-over-and-exit">#</a></h3>
 <p><strong>লক্ষ্য:</strong> ওরা তোমাকে ছাড়াই চালাবে।</p>
+<p><strong>Rollout আর hypercare (handover এর প্রথম ভাগ)।</strong> সিদ্ধান্ত যদি "scale" হয়, তাহলে আসল handover টা হয় rollout এর সময়েই। Wave ধরে ধরে rollout করো, মাঝে একটা gate রেখে: pilot এর সেই একই guardrail, পরের wave শুরুর আগে প্রথম wave এর ওপর মিলিয়ে দেখা। Hypercare এর সময় তুমি একটা বলে দেওয়া response time নিয়ে on call থাকো, আর টিকেটগুলো নেয় owner। এটা শেষ হয় exit criteria মিললে, শুধু তারিখ দেখে না: যেমন, দুই সপ্তাহ কোনো severity 1 বা 2 নেই, আর owner তোমাকে ছাড়াই কয়েকটা টিকেট সমাধান করেছে আর একটা বদল ship করেছে। Tidewell Freight এ এটা চলেছিল পাঁচ rollout সপ্তাহ: rollout সপ্তাহ 1 এ wave 1 (30 জন agent), দুই সপ্তাহ মাপা হলো, rollout সপ্তাহ 3 এ wave 2 (15 জন agent), wave 2 এর পরে দুই সপ্তাহ পর্যন্ত hypercare, আর rollout সপ্তাহ 5 এ handover সাইন (<a href="../../bn/case-study/documents.html#17-support-model">support model</a>)। প্রতিটা wave যেন ব্যবহার করে তার জন্য accountable champion, সিস্টেম বুঝে নেওয়ার জন্য technical owner, আর দুটোই চালাও তুমি।</p>
 <p>তোমার দায়িত্ব:</p>
 <ul>
 <li>নাম ধরে ঠিক করা owner এর সাথে বসে handoff ডকুমেন্টটা পুরোটা দেখানো (<a href="../../bn/templates/handoff.html">টেমপ্লেট</a>)</li>
@@ -423,6 +425,16 @@
 <td>I</td>
 </tr>
 <tr>
+<td>Rollout wave আর hypercare</td>
+<td>R</td>
+<td>I</td>
+<td>A</td>
+<td>R</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
 <td>Handover</td>
 <td>R</td>
 <td>I</td>
@@ -454,7 +466,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>তিনটা জিনিস খেয়াল করো। Security রিভিউ এর জন্য accountable কাস্টমার এর security lead, তুমি না: উত্তর দেওয়ার খাটুনিটা তোমার, কিন্তু হ্যাঁ বা না ওদের। contract এর ডকুমেন্ট তুমি কখনো সাইন করো না, দরকষাকষিও করো না: ওটা account টিমের কাজ, কাস্টমার এর legal আর procurement এর লোকদের সাথে (<a href="../../bn/guide/23-security-procurement-legal.html">মডিউল 23</a>)। আর সিদ্ধান্তের জন্য accountable sponsor, তুমি না। তোমার কাজ হলো সিদ্ধান্তটা সহজ করে দেওয়া।</p>
+<p>তিনটা জিনিস খেয়াল করো। Security রিভিউ এর জন্য accountable কাস্টমার এর security lead, তুমি না: উত্তর দেওয়ার খাটুনিটা তোমার, কিন্তু হ্যাঁ বা না ওদের। contract এর ডকুমেন্ট তুমি কখনো সাইন করো না, দরকষাকষিও করো না: ওটা account টিমের কাজ, কাস্টমার এর legal আর procurement এর লোকদের সাথে (<a href="../../bn/guide/23-security-procurement-legal.html">মডিউল 23</a>)। আর সিদ্ধান্তের জন্য accountable sponsor, তুমি না। তোমার কাজ হলো সিদ্ধান্তটা সহজ করে দেওয়া। Adoption আর handover এর বেলাতেও একই কথা: A টা champion আর technical owner এর হাতে, আর কাজটা যে R ঘটায় সেটা তোমার হাতে।</p>
 <h2 id="the-10-habits-of-fdes-who-finish-projects">যে FDE রা প্রজেক্ট শেষ করে, তাদের 10 টা অভ্যাস<a class="anchor" aria-label="এই অংশের লিংক" href="#the-10-habits-of-fdes-who-finish-projects">#</a></h2>
 <ol>
 <li>বানানোর আগে সাফল্যের মাপকাঠি লিখে ফেলো আর সাইন করিয়ে নাও</li>
@@ -470,16 +482,16 @@
 </ol>
 <h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
 <ol>
-<li>Harbor Freight এর <a href="../../bn/case-study/index.html">কেস স্টাডি</a> নাও, আর ছয়টা phase এর প্রতিটা কোথায় শুরু আর কোথায় শেষ, দাগ দাও। প্রতিটা phase এর জন্য লেখো "শেষ কখন" এর কোন প্রমাণটা তুমি দেখতে চাইতে।</li>
+<li>Tidewell Freight এর <a href="../../bn/case-study/index.html">কেস স্টাডি</a> নাও, আর ছয়টা phase এর প্রতিটা কোথায় শুরু আর কোথায় শেষ, দাগ দাও। প্রতিটা phase এর জন্য লেখো "শেষ কখন" এর কোন প্রমাণটা তুমি দেখতে চাইতে।</li>
 <li>তোমার চেনা একটা প্রজেক্টের RACI ভরো, আসল নাম বা রোল দিয়ে। যে সারিতে কেউ accountable না, বা যেখানে এমন কিছুর জন্য নিজেকে accountable বসিয়েছ যেটার সিদ্ধান্ত শুধু কাস্টমারই নিতে পারে, সেগুলোতে গোল দাগ দাও।</li>
-<li>ওপরের আট অংশের কাঠামো আর কেস স্টাডির ফলাফলের টেবিল ধরে Harbor Freight এর জন্য এক পাতার exec readout লেখো। সুপারিশটা এক বাক্যে রাখো।</li>
+<li>ওপরের আট অংশের কাঠামো আর কেস স্টাডির ফলাফলের টেবিল ধরে Tidewell Freight এর জন্য এক পাতার exec readout লেখো। সুপারিশটা এক বাক্যে রাখো।</li>
 <li>তুমি যে কাজের pilot করছ, কাস্টমার এর কাছে তার কোনো সিস্টেম ডেটা নেই। সপ্তাহ 0 থেকে সপ্তাহ 2 এর টাইমলাইন আঁকো, যেখানে baseline জোগাড়, security রিভিউ, অ্যাক্সেস আর build পাশাপাশি চলছে।</li>
 </ol>
 <h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" aria-label="এই অংশের লিংক" href="#check-yourself">#</a></h2>
 <ol>
 <li>pilot এর সংখ্যা দারুণ, কিন্তু কাস্টমার কোনো technical owner ঠিক করেনি। sponsor বলছে "আপাতত তুমিই আমাদের হয়ে চালিয়ে যাও।" প্রজেক্ট কি শেষ? তুমি কী করবে?</li>
 <li>Security রিভিউ দুই সপ্তাহ ধরে আটকে আছে। তোমার sponsor বলল "যেভাবে হোক অনুমোদনটা করিয়ে আনো।" accountable কে, আর তুমি আসলে কী করতে পারো?</li>
-<li>মূল metric টা এমন একটা হাতের কাজের ওপর নির্ভর করে যেটা কেউ রেকর্ড করে না। প্ল্যান দিতে হবে সপ্তাহ 1 এর শেষে। তখন কী সাইন হবে, আর পরে কী?</li>
+<li>মূল metric টা এমন একটা হাতের কাজের ওপর নির্ভর করে যেটা কেউ রেকর্ড করে না। প্ল্যান দিতে হবে সপ্তাহ 1 এর সোমবারে। তখন কী সাইন হবে, আর পরে কী?</li>
 <li>readout এ sponsor সপ্তাহ 4 এর ভুল policy ড্রাফটের slide টা বাদ দিতে চায়। তুমি কী বলবে?</li>
 <li>champion এমন একটা নতুন ফিচার চাইল যেটা SOW তে নেই, আর আইডিয়াটা ভালো। সিদ্ধান্ত কে নেবে?</li>
 </ol>
@@ -488,7 +500,7 @@
 <ol>
 <li>না। owner নেই মানে handover নেই, আর "চালিয়ে যাও" মানে তুমি স্থায়ী একটা dependency হয়ে গেলে। কী লাগবে বলো (নাম ধরে একজন ইঞ্জিনিয়ার, কয়েক ঘণ্টার pairing), একটা তারিখ বসাও, আর এটাকে scale সিদ্ধান্তের একটা রিস্ক হিসেবে তোলো। তোমার কোম্পানি যদি managed service বিক্রি করে, সেটা account টিমের একটা ব্যবসায়িক আলাপ, কোনো উপকার করে দেওয়া না।</li>
 <li>accountable কাস্টমার এর security lead। তোমার দায়িত্ব কাজটা ওদের জন্য সহজ করা: questionnaire এর উত্তর তাড়াতাড়ি দাও, data flow আর one pager পাঠাও, একটা কলের প্রস্তাব দাও, আর জিজ্ঞেস করো ঠিক কোন জিনিসটা আটকে রেখেছে। sponsor কে বলো security lead এর সাথে priority টা ঠিক করে দিতে। security কে পাশ কাটিয়ে তুমি কখনো যাবে না।</li>
-<li>সপ্তাহ 1 এর শেষে sponsor প্ল্যানটা সাইন করে, সাথে baseline এর <strong>পদ্ধতি</strong> আর মাপগুলো। baseline এর <strong>সংখ্যাগুলো</strong> সাইন হয় দুই সপ্তাহের জোগাড় শেষ হলে, প্রথম wave এর হাতে tool যাওয়ার আগে।</li>
+<li>সপ্তাহ 1 এর সোমবারে sponsor প্ল্যানটা সাইন করে, সাথে baseline এর <strong>পদ্ধতি</strong> আর মাপগুলো। baseline এর <strong>সংখ্যাগুলো</strong> সাইন হয় দুই সপ্তাহের জোগাড় শেষ হলে, প্রথম wave এর হাতে tool যাওয়ার আগে।</li>
 <li>রেখে দাও। ঘটনাটা sponsor কে সেদিনই জানানো হয়েছিল, রিভিউতে একজন agent ধরে ফেলেছিল, আর এর ঠিক করাটা eval set এ ঢুকে গেছে। যে readout এ কোনো ব্যর্থতা নেই সেটা কম বিশ্বাসযোগ্য লাগে, আর যারা scale এর সিদ্ধান্ত নিচ্ছে তাদের জানা দরকার guardrail গুলো কী কী ধরেছে।</li>
 <li>তুমি না, আর champion একাও না। এটা phase 2 list এ যাবে। ওরা এখনই চাইলে সেটা একটা change request: তারিখ আর মাপগুলোর ওপর কী প্রভাব পড়বে তুমি হিসাব করে দেবে, priority ঠিক করবে sponsor, আর contract এ কোনো বদল লাগলে সেটা account টিমের কাজ (<a href="../../bn/guide/22-when-it-goes-wrong.html">মডিউল 22</a>)।</li>
 </ol>
@@ -548,7 +560,7 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
     <ul id="searchResults" role="listbox"></ul>
     <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>

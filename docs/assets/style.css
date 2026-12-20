@@ -227,7 +227,7 @@ body.landing .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
 .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px; border: 1px solid var(--border-2); background: var(--surface); font-size: 13px; color: var(--text-2); }
 .pill b { font: 600 10px var(--font-mono); letter-spacing: .1em; padding: 3px 7px; border-radius: 999px; color: #0B0D12; background: linear-gradient(135deg, var(--amber), var(--accent)); }
 .hero h1 { font: 600 clamp(46px, 7.4vw, 92px)/.98 var(--font-display); letter-spacing: -.035em; margin: 26px 0 24px; max-width: 14ch; text-wrap: balance; }
-.hero h1 em { font-style: italic; background: linear-gradient(100deg, var(--amber), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+.hero h1 em { font-style: italic; background: linear-gradient(100deg, var(--amber-text, var(--amber)), var(--accent-text, var(--accent))); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
 .hero .lede { font-size: clamp(18px, 2vw, 21px); line-height: 1.6; color: var(--text-2); max-width: 60ch; margin: 0 0 36px; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .2s, box-shadow .2s, border-color .2s; }
@@ -339,7 +339,7 @@ html[lang="bn"] .prose code, html[lang="bn"] pre { font-family: var(--font-mono)
 .step::before, .case .lesson b { color: var(--accent-text); }
 .prose li.task input { border-color: var(--check-border); }
 [data-theme="light"] .prose li.task input:checked { background: #A83F22; border-color: #A83F22; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; border-radius: 6px; }
 .search-box input:focus-visible { outline-offset: -2px; }
 .skip-link { position: absolute; left: 12px; top: -60px; z-index: 200; padding: 10px 14px; border-radius: 10px; background: var(--surface); color: var(--text); border: 1px solid var(--accent); text-decoration: none; }
 .skip-link:focus { top: 10px; }

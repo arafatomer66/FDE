@@ -10,7 +10,7 @@ Receivers get an email, and a text if a mobile number was given, when the parcel
 
 ## Branding receiver emails
 
-Premium customers can add their own logo and a reply to address to receiver emails in Settings, Notifications, Branding. The logo must be a PNG file under 200 KB. The wording of the email cannot be edited. The email still says the delivery is made by Harbor Freight Co.
+Premium customers can add their own logo and a reply to address to receiver emails in Settings, Notifications, Branding. The logo must be a PNG file under 200 KB. The wording of the email cannot be edited. The email still says the delivery is made by Tidewell Freight Co.
 
 ## Emails not arriving
 
@@ -22,4 +22,4 @@ Text messages go to receivers only, never to users of the account. They are sent
 
 ## Unsubscribing
 
-A receiver can stop messages from all Harbor Freight deliveries with the unsubscribe link in any email, or by replying STOP to a text. That choice stays on their address or number for every sender. A sender cannot override it, and support cannot switch it back on without a request from the receiver.
+A receiver can stop messages from all Tidewell Freight deliveries with the unsubscribe link in any email, or by replying STOP to a text. That choice stays on their address or number for every sender. A sender cannot override it, and support cannot switch it back on without a request from the receiver.

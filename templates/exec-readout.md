@@ -1,8 +1,8 @@
 # Pilot results readout: [Use case]
 
-The meeting where the sponsor decides. Thirty minutes, eight slides or a four page doc. Lead with the answer. Send it the day before and walk the sponsor through it privately first, so nothing in the room is a surprise. Filled in example: [case study documents](../case-study/documents.md#16-exec-readout).
+The meeting where the sponsor decides. Thirty minutes, eight slides or a four page doc. Lead with the answer. Set a data cut-off after the measurement window closes, send the pre read two working days before the meeting, and walk the sponsor through it privately first, so nothing in the room is a surprise. If a measure needs time after the window to settle (a 7 day reopen rate, say), the cut-off goes after that, or the readout says which numbers are still provisional. Filled in example: [case study documents](../case-study/documents.md#16-exec-readout).
 
-**Customer:**  **Date:**  **Presenter:**  **Decision maker:**  **Pre read sent:**
+**Customer:**  **Date:**  **Presenter:**  **Decision maker:**  **Data cut-off:**  **Pre read sent:**
 
 ## 1. The answer (one slide)
 
@@ -10,7 +10,7 @@ The meeting where the sponsor decides. Thirty minutes, eight slides or a four pa
 |---|---|
 | **We set out to** | (the goal sentence from the pilot plan) |
 | **Result** | (one line, with the main number) |
-| **Recommendation** | Scale / Adjust and extend / Stop |
+| **Recommendation** | Scale / Adjust and extend / Stop and review |
 | **We need from you today** | (the decision, the budget, the names) |
 
 ## 2. What we agreed to measure
