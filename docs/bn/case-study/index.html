@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Worked case study: একটা পুরো pilot, শুরু থেকে শেষ · FDE ফিল্ড গাইড</title>
+<title>হাতে কলমে কেস স্টাডি: একটা পুরো pilot, শুরু থেকে শেষ · FDE ফিল্ড গাইড</title>
 <meta name="description" content="Harbor Freight Co. মাঝারি সাইজের একটা logistics কোম্পানি। 60 জন সাপোর্ট agent মাসে প্রায় 40,000 ইমেইল আর chat টিকেট সামলায়। COO account টিমকে বলেন: &quot;আমরা…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
-<meta property="og:title" content="Worked case study: একটা পুরো pilot, শুরু থেকে শেষ">
+<meta property="og:title" content="হাতে কলমে কেস স্টাডি: একটা পুরো pilot, শুরু থেকে শেষ">
 <meta property="og:description" content="Harbor Freight Co. মাঝারি সাইজের একটা logistics কোম্পানি। 60 জন সাপোর্ট agent মাসে প্রায় 40,000 ইমেইল আর chat টিকেট সামলায়। COO account টিমকে বলেন: &quot;আমরা…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/case-study/index.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../case-study/index.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,16 +100,71 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">প্র্যাকটিস</div>
-      <h1 id="worked-case-study-a-full-pilot-start-to-finish">Worked case study: একটা পুরো pilot, শুরু থেকে শেষ<a class="anchor" href="#worked-case-study-a-full-pilot-start-to-finish" title="Permanent link">#</a></h1>
+      <h1 id="worked-case-study-a-full-pilot-start-to-finish">হাতে কলমে কেস স্টাডি: একটা পুরো pilot, শুরু থেকে শেষ<a class="anchor" aria-label="এই অংশের লিংক" href="#worked-case-study-a-full-pilot-start-to-finish">#</a></h1>
 <blockquote>
 <p><strong>কাল্পনিক উদাহরণ।</strong> "Harbor Freight Co." আর নিচের প্রতিটা নম্বর শেখানোর জন্য বানানো। তবে গড়নটা (stage, ডকুমেন্ট, সিদ্ধান্ত) একটা আসল engagement এ যেমন হয় তেমনই। ফাঁকা <a href="../../bn/templates/index.html">টেমপ্লেট</a> গুলোর পাশে এটাকে model answer হিসেবে রাখো।</p>
 <p>এই পেজটা হলো গল্পটা। পথে FDE যত ডকুমেন্ট লিখেছে (20টা, stakeholder map থেকে handoff পর্যন্ত) সব ভরা অবস্থায় আছে <a href="../../bn/case-study/documents.html">documents পেজে</a>।</p>
 </blockquote>
-<h2 id="the-ask">চাওয়াটা কী ছিল<a class="anchor" href="#the-ask" title="Permanent link">#</a></h2>
-<p>Harbor Freight Co. মাঝারি সাইজের একটা logistics কোম্পানি। 60 জন সাপোর্ট agent মাসে প্রায় 40,000 ইমেইল আর chat টিকেট সামলায়। COO account টিমকে বলেন: "আমরা customer support এ AI চাই।"</p>
+<h2 id="the-ask">চাওয়াটা কী ছিল<a class="anchor" aria-label="এই অংশের লিংক" href="#the-ask">#</a></h2>
+<p>Harbor Freight Co. মাঝারি সাইজের একটা logistics কোম্পানি। 60 জন সাপোর্ট agent মাসে প্রায় 40,000 ইমেইল আর chat টিকেট সামলায়। COO account টিমকে বলেন: "আমরা কাস্টমার সাপোর্টে AI চাই।"</p>
 <p>এটা এখনো কোনো use case না। এটা শুধু একটা দিক।</p>
-<h2 id="week-0-discovery">সপ্তাহ 0: discovery<a class="anchor" href="#week-0-discovery" title="Permanent link">#</a></h2>
-<p>FDE তিনটা session করে: একটা COO র সাথে, একটা support lead এর সাথে, আর দুই ঘণ্টা agent দের পাশে বসে। (ডকুমেন্ট: <a href="../../bn/case-study/documents.html#1-stakeholder-map">stakeholder map</a>, <a href="../../bn/case-study/documents.html#3-discovery-summary">discovery summary</a>, <a href="../../bn/case-study/documents.html#4-process-map">process map</a>।)</p>
+<h2 id="before-week-0-the-paperwork">সপ্তাহ 0 এর আগে: কাগজপত্র<a class="anchor" aria-label="এই অংশের লিংক" href="#before-week-0-the-paperwork">#</a></h2>
+<p>COO বলার পরদিনই FDE গিয়ে হাজির হয় না। Account lead এক মাস আগেই কাগজপত্রের কাজ শুরু করেছিলেন, আর সে কারণেই সপ্তাহ 0 সময়মতো শুরু হতে পেরেছে।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Track</th>
+<th>কত সময় লাগল</th>
+<th>কবে শেষ হলো</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mutual NDA</td>
+<td>1 সপ্তাহ</td>
+<td>সপ্তাহ 0 এর 4 সপ্তাহ আগে</td>
+</tr>
+<tr>
+<td>Vendor onboarding (supplier form, tax আর ব্যাংকের তথ্য, risk tier)</td>
+<td>4 সপ্তাহ</td>
+<td>সপ্তাহ 0, মঙ্গলবার</td>
+</tr>
+<tr>
+<td>Master services agreement</td>
+<td>4 সপ্তাহ, দুই দফা comment</td>
+<td>সপ্তাহ 0 এর আগের শুক্রবার</td>
+</tr>
+<tr>
+<td>Pilot order form ($45,000 fixed, pilot প্ল্যানটাই এর scope)</td>
+<td>4 কর্মদিবস</td>
+<td>সপ্তাহ 1, সোমবার, প্ল্যানের সাথেই সাইন</td>
+</tr>
+<tr>
+<td>Pilot এর security রিভিউ (15 জন agent, read only)</td>
+<td>প্রথম ইমেইল থেকে প্রায় 2 সপ্তাহ</td>
+<td>সপ্তাহ 1, শুক্রবার, দুটো শর্ত সহ</td>
+</tr>
+<tr>
+<td>নতুন data processing agreement লাগবে কি না, সেই যাচাই</td>
+<td>1 সপ্তাহ</td>
+<td>সপ্তাহ 1, বুধবার। উত্তর: না</td>
+</tr>
+<tr>
+<td>Orders DB র অ্যাক্সেস</td>
+<td>6 কর্মদিবস, কথা ছিল 2</td>
+<td>সপ্তাহ 2, সোমবার</td>
+</tr>
+<tr>
+<td>Production এর security রিভিউ (60 জন agent)</td>
+<td>3 সপ্তাহ</td>
+<td>সপ্তাহ 6, বৃহস্পতিবার</td>
+</tr>
+</tbody>
+</table></div>
+<p>সপ্তাহ 0 চলেছে NDA আর master agreement এর আওতায়, আর এর জন্য কোনো চার্জ ধরা হয়নি। Pilot fee তে পড়ে সপ্তাহ 1 থেকে 6। Use case ঠিক হওয়ার আগে security one pager লেখা সম্ভব ছিল না, তাই kickoff এর আগে FDE এক পাতায় লিখে পাঠায় model টা কোথায় চলবে, আর security lead কে জিজ্ঞেস করে তাঁর রিভিউ কীভাবে চলে। আসল one pager টা গেছে সপ্তাহ 0 এর শুক্রবারে, যেদিন use case বাছা হলো।</p>
+<p><strong>সাধারণত যেখানে বেশি সময় লাগে।</strong> এখানে কাজটা তাড়াতাড়ি হয়েছে এমন কিছু কারণে, যেগুলো তুমি আগে থেকেই design করে নিতে পারো। Model চলেছে Harbor Freight এর নিজের AWS account এর ভেতরে, তাদের আগে থেকেই থাকা একটা agreement এর আওতায়, তাই নতুন কোনো কোম্পানি তাদের ডেটা process করছিল না, আর নতুন data processing agreement ও লাগেনি। Pilot টা ছিল read only, প্রতিটা reply পাঠাত একজন মানুষ। Harbor Freight মাঝারি সাইজের, security reviewer একজনই, কোনো AI governance board নেই। এর যেকোনো একটা বদলালেই সপ্তাহ যোগ হবে: vendor এর host করা model যেটা personal data দেখে, regulated industry, বা বড় কোম্পানির supplier onboarding এর লম্বা লাইন, এর যেকোনোটা এই পুরো pilot এর চেয়েও বেশি সময় নিতে পারে। Tracker টা, আর track গুলো কীভাবে সচল রাখতে হয়, সেটা আছে <a href="../../bn/guide/23-security-procurement-legal.html">মডিউল 23</a> এ। (ডকুমেন্ট: <a href="../../bn/case-study/documents.html#2-kickoff-agenda">পুরো tracker</a>, kickoff এর নিচে।)</p>
+<h2 id="week-0-discovery">সপ্তাহ 0: discovery<a class="anchor" aria-label="এই অংশের লিংক" href="#week-0-discovery">#</a></h2>
+<p>সপ্তাহটা শুরু হয় সোমবারের <a href="../../bn/case-study/documents.html#2-kickoff-agenda">kickoff</a> দিয়ে, কোনো use case বাছার আগেই: এর কাজ হলো ঠিক করা কোথায় কোথায় দেখা হবে, একটা workflow কীভাবে বাছা হবে, আর অ্যাক্সেস ও security র দায়িত্ব কার। এরপর FDE তিনটা session করে: একটা COO র সাথে, একটা সাপোর্ট lead এর সাথে, আর দুই ঘণ্টা agent দের পাশে বসে। (ডকুমেন্ট: <a href="../../bn/case-study/documents.html#1-stakeholder-map">stakeholder map</a>, <a href="../../bn/case-study/documents.html#3-discovery-summary">discovery summary</a>, <a href="../../bn/case-study/documents.html#4-process-map">process map</a>।)</p>
 <p>যা জানা গেল:</p>
 <ul>
 <li>COO র আসল লক্ষ্য: 20 জন temp না নিয়েই peak season (নভেম্বর থেকে ডিসেম্বর, volume +60%) পার করা</li>
@@ -118,8 +173,9 @@
 <li>Quality চেক করে একটা QA টিম, যারা 5% টিকেট 100 পয়েন্টের rubric এ স্কোর করে</li>
 <li>নতুন agent দের পুরো গতিতে আসতে 6 সপ্তাহ লাগে</li>
 <li>ডেটা: টিকেট Zendesk এ, অর্ডার একটা Postgres DB তে, carrier tracking একটা API দিয়ে, policy Confluence এ</li>
+<li>একটা উত্তর FDE লিখে রেখেছিল কিন্তু যাচাই করেনি: "প্রতিটা policy র কি একটাই current ভার্সন আছে?" সাপোর্ট lead বলেছিলেন হ্যাঁ, তাঁর জানামতে। সপ্তাহ 4 এর জন্য কথাটা মনে রেখো</li>
 </ul>
-<h2 id="use-case-scoring">Use case স্কোর করা<a class="anchor" href="#use-case-scoring" title="Permanent link">#</a></h2>
+<h2 id="use-case-scoring">Use case স্কোর করা<a class="anchor" aria-label="এই অংশের লিংক" href="#use-case-scoring">#</a></h2>
 <p>প্রতিটা candidate নয়টা criteria তে 1 থেকে 5 এর মধ্যে স্কোর পায়। প্রতিটা স্কোর দ্বিতীয় সারির weight দিয়ে গুণ হয়, যেটা <a href="../../bn/templates/use-case-scorecard.html">scorecard টেমপ্লেট</a> থেকে নেওয়া। সর্বোচ্চ 90।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -131,7 +187,7 @@
 <th>Measure</th>
 <th>Risk</th>
 <th>Sponsor</th>
-<th>Users</th>
+<th>ইউজার</th>
 <th>Speed</th>
 <th>Expand</th>
 <th>Total /90</th>
@@ -152,7 +208,7 @@
 <td><strong>max 90</strong></td>
 </tr>
 <tr>
-<td>WISMO + damaged টিকেটের reply draft করা</td>
+<td>WISMO + damaged টিকেটের reply ড্রাফট করা</td>
 <td>5</td>
 <td>5</td>
 <td>4</td>
@@ -207,15 +263,15 @@
 </table></div>
 <p>প্রথম সারিটা নিজে মিলিয়ে দেখো: 5×3 + 5×3 + 4×2 + 5×2 + 4×2 + 5×2 + 4×2 + 4×1 + 5×1 = 15 + 15 + 8 + 10 + 8 + 10 + 8 + 4 + 5 = 83।</p>
 <p>পুরোপুরি automatic reply পেয়েছে 59, কিন্তু Risk এ ওই 1 টা একটা red flag, মোট যাই হোক: ভুল একটা reply সোজা কাস্টমারের কাছে চলে যেত, মাঝখানে ধরার কেউ নেই।</p>
-<p>সিদ্ধান্ত: <strong>WISMO আর damaged item টিকেটের reply draft হবে, agent রিভিউ করে পাঠাবে।</strong> Routing গেল phase 2 এর লিস্টে। (ডকুমেন্ট: <a href="../../bn/case-study/documents.html#5-use-case-scorecard">প্রমাণ সহ scorecard</a>।)</p>
-<h2 id="the-pilot-plan-summary">Pilot প্ল্যান (সংক্ষেপে)<a class="anchor" href="#the-pilot-plan-summary" title="Permanent link">#</a></h2>
-<p><strong>লক্ষ্য.</strong> Team B র 15 জন agent এর জন্য, 6 সপ্তাহে, WISMO আর damaged item টিকেটের গড় handle time কমপক্ষে 30% কমানো, QA স্কোর একটুও না নামিয়ে।</p>
-<p><strong>Slice one.</strong> Zendesk এ একটা "Draft reply" বাটন। এটা অর্ডার আর live tracking টেনে আনে, দরকারি policy পড়ে, আর policy cite করে একটা reply draft করে। Agent সেটা edit করে পাঠায়। কিছুই নিজে থেকে পাঠানো হয় না।</p>
-<p><strong>Scope এর বাইরে.</strong> অন্য ধরনের টিকেট, automatic পাঠানো, refund, ফোন চ্যানেল, routing।</p>
-<p><strong>সিদ্ধান্তগুলো (মডিউল 05).</strong></p>
+<p>সিদ্ধান্ত: <strong>WISMO আর damaged item টিকেটের reply ড্রাফট হবে, agent রিভিউ করে পাঠাবে।</strong> Routing গেল phase 2 এর লিস্টে। (ডকুমেন্ট: <a href="../../bn/case-study/documents.html#5-use-case-scorecard">প্রমাণ সহ scorecard</a>।)</p>
+<h2 id="the-pilot-plan-summary">Pilot প্ল্যান (সংক্ষেপে)<a class="anchor" aria-label="এই অংশের লিংক" href="#the-pilot-plan-summary">#</a></h2>
+<p><strong>লক্ষ্য।</strong> Team B র 15 জন agent এর জন্য, 6 সপ্তাহে, WISMO আর damaged item টিকেটের গড় handle time কমপক্ষে 30% কমানো, QA স্কোর একটুও না নামিয়ে।</p>
+<p><strong>Slice one.</strong> Zendesk এ একটা "Draft reply" বাটন। এটা অর্ডার আর live tracking টেনে আনে, দরকারি policy পড়ে, আর policy cite করে একটা reply ড্রাফট করে। Agent সেটা edit করে পাঠায়। কিছুই নিজে থেকে পাঠানো হয় না।</p>
+<p><strong>Scope এর বাইরে।</strong> অন্য ধরনের টিকেট, automatic পাঠানো, refund, ফোন চ্যানেল, routing।</p>
+<p><strong>সিদ্ধান্তগুলো (মডিউল 05)।</strong></p>
 <ul>
 <li>Entry point: Harbor Freight এর নিজের AWS account এর ভেতরে Amazon Bedrock দিয়ে Claude, Zendesk এ sidebar app হিসেবে বসানো (agent রা সারাদিন Zendesk এই থাকে, তাই বাড়তি ক্লিক নেই, আর ডেটা থাকে সেই cloud account এর ভেতরেই যেটা security আগেই approve করেছে)</li>
-<li>Features: tool use (orders DB, tracking API), citation সহ policy র উপর retrieval, draft আর তার confidence এর জন্য structured output</li>
+<li>Features: tool use (orders DB, tracking API), citation সহ policy র উপর retrieval, ড্রাফট আর তার confidence এর জন্য structured output</li>
 <li>Model: prototype হয়েছে top tier এ। 150 case এর eval এ mid tier এর স্কোর 1 পয়েন্টের মধ্যে ছিল আর খরচ প্রায় অর্ধেক, তাই ship হচ্ছে mid tier দিয়ে। Readout এ আবার দেখা হবে</li>
 <li>Context: টিকেট ধরে policy retrieve করা, অর্ডারের ডেটা আসে scoped service account দিয়ে read only tool এর মাধ্যমে</li>
 </ul>
@@ -224,33 +280,40 @@
 <thead>
 <tr>
 <th>Metric</th>
-<th>Baseline</th>
+<th>Team B র baseline</th>
+<th>Comparison group এর baseline (Team A, C, D)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>গড় handle time, WISMO</td>
 <td>7.8 min</td>
+<td>7.9 min</td>
 </tr>
 <tr>
 <td>গড় handle time, damaged item</td>
 <td>11.4 min</td>
+<td>11.6 min</td>
 </tr>
 <tr>
 <td>QA স্কোর (sample করা)</td>
+<td>86 / 100</td>
 <td>86 / 100</td>
 </tr>
 <tr>
 <td>7 দিনের মধ্যে reopen rate</td>
 <td>9%</td>
+<td>9%</td>
 </tr>
 <tr>
 <td>Agent effort survey (1 থেকে 5, 5 = কষ্টকর)</td>
 <td>3.9</td>
+<td>survey করা হয়নি</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Success measure (বানানোর আগেই COO আর support lead এর সাইন করা).</strong></p>
+<p><strong>Comparison group।</strong> শুধু এক টিমের আগে আর পরে মেপে বোঝা যায় না কোনটা tool এর কাজ আর কোনটা ক্যালেন্ডারের: দুই সপ্তাহ এমনিই চুপচাপ গেলে সেটাকেও জয় মনে হবে। তাই বাকি তিন টিমকেও (45 জন agent) একই Zendesk রিপোর্ট দিয়ে একই দুই window তে মাপা হয়, আর rollout এর আগে তারা বাটনটা পায় না। রেজাল্ট রিপোর্ট করা হয় এভাবে: Team B র পরিবর্তন বিয়োগ তাদের পরিবর্তন। এটা <a href="../../bn/real-world.html#3-a-real-baseline-5000-support-agents">সাপোর্ট agent দের নিয়ে সেই study</a> র staggered design, ছোট আকারে।</p>
+<p><strong>Success measure (বানানোর আগেই COO আর সাপোর্ট lead এর সাইন করা)।</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -287,31 +350,32 @@
 </tr>
 <tr>
 <td>Adoption</td>
-<td>সপ্তাহ 4 এর মধ্যে agent রা eligible টিকেটের ≥ 60% এ draft ব্যবহার করছে</td>
+<td>সপ্তাহ 4 এর মধ্যে agent রা eligible টিকেটের ≥ 60% এ ড্রাফট ব্যবহার করছে</td>
 <td>80% agent</td>
 <td>60%</td>
 </tr>
 </tbody>
 </table></div>
 <p>Guardrail এর বেলায় minimum টাই সীমা। ওটা পার হলেই guardrail ভাঙল।</p>
+<p><strong>Guardrail এর noise।</strong> QA guardrail টা দাঁড়িয়ে আছে প্রতি window তে প্রায় 120টা স্কোর করা টিকেটের sample এর উপর, আর একটা টিকেটের স্কোরের standard deviation 12 পয়েন্ট। তাই এক window র গড়ের উপর ভরসা করা যায় মোটামুটি 12 ÷ √120 = 1.1 পয়েন্ট পর্যন্ত, আর দুই window র ফারাকের উপর প্রায় 1.1 × √2 = 1.5 পয়েন্ট পর্যন্ত। 2 পয়েন্ট নামা মানে তার মাত্র 1.3 গুণ, যা শুধু কপালের ফেরেই দশবারে একবারের মতো ঘটে। প্ল্যান এটা সামলায় এভাবে: QA 84 এর নিচে এলে সাথে সাথে stop না, আগে বড় sample এ আবার মাপা হয় (প্রতি window তে 290টা স্কোর করা টিকেট, যেখানে 2 পয়েন্ট নামা মানে ওই দোলাচলের 2 গুণ, আর শুধু কপালের ফেরে সেটা ঘটে চল্লিশবারে একবারের মতো), তারপর stop। "ভুল তথ্য পাঠানো" guardrail টা confirmed case এর গোনা, তাই এর recheck লাগে না: একটা মানে একটাই। তোমার নিজের pilot এর জন্য এটা কীভাবে size করবে, সেটা দেখায় <a href="../../bn/guide/10-delivery-methodology.html">মডিউল 10</a>।</p>
 <p><strong>Decision rule.</strong></p>
 <ul>
 <li>Target পূরণ আর guardrail ঠিক আছে → scale (peak এর আগে 60 জন agent এর সবার কাছে)</li>
 <li>Minimum আর target এর মাঝে → adjust আর extend (fix সহ আরও 3 সপ্তাহ)</li>
-<li>Minimum এর নিচে বা কোনো guardrail ভাঙলে → stop আর review</li>
+<li>Minimum এর নিচে বা কোনো guardrail ভাঙলে → stop আর রিভিউ</li>
 </ul>
-<p>ফাইনাল নম্বর আসে সপ্তাহ 5 আর 6 থেকে, baseline এর সেই একই Zendesk রিপোর্ট আর একই QA rubric থেকে, Team B র সামলানো প্রতিটা in scope টিকেট ধরে, agent draft ব্যবহার করুক বা না করুক। (ডকুমেন্ট: <a href="../../bn/case-study/documents.html#8-pilot-plan">পুরো pilot প্ল্যান</a>।)</p>
-<h2 id="weeks-1-to-6-what-actually-happened">সপ্তাহ 1 থেকে 6: আসলে যা ঘটল<a class="anchor" href="#weeks-1-to-6-what-actually-happened" title="Permanent link">#</a></h2>
+<p>ফাইনাল নম্বর আসে সপ্তাহ 5 আর 6 থেকে, baseline এর সেই একই Zendesk রিপোর্ট আর একই QA rubric থেকে, Team B র সামলানো প্রতিটা in scope টিকেট ধরে, agent ড্রাফট ব্যবহার করুক বা না করুক। (ডকুমেন্ট: <a href="../../bn/case-study/documents.html#8-pilot-plan">পুরো pilot প্ল্যান</a>।)</p>
+<h2 id="weeks-1-to-6-what-actually-happened">সপ্তাহ 1 থেকে 6: আসলে যা ঘটল<a class="anchor" aria-label="এই অংশের লিংক" href="#weeks-1-to-6-what-actually-happened">#</a></h2>
 <ul>
-<li><strong>সপ্তাহ 1.</strong> Orders DB র access পেতে লাগল 6 দিন (আশা ছিল 2)। FDE ততদিন একটা sample export এর উপর বানিয়ে গেছে, তাই সময় নষ্ট হয়নি। Eval set v1: 150টা আসল টিকেট, QA র গ্রেড করা reference reply সহ</li>
-<li><strong>সপ্তাহ 2.</strong> প্রথম wave এর 15 জন agent কে এক ঘণ্টার হাতে কলমে session এ onboard করা হলো। দুজন agent এর দারুণ লাগল, তিনজন পাত্তাই দিল না</li>
-<li><strong>সপ্তাহ 3.</strong> সবচেয়ে বড় অভিযোগ: draft বেশি লম্বা আর বেশি formal। সেরা agent দের তিনটা আসল "great reply" উদাহরণ দিয়ে prompt ঠিক করা হলো। Draft এর ব্যবহার 41% থেকে লাফ দিয়ে 67% হলো</li>
-<li><strong>সপ্তাহ 4.</strong> একটা draft নতুন 48 ঘণ্টার বদলে পুরনো 24 ঘণ্টার damage window লিখে দিল। কারণ: Confluence এ policy র দুটো ভার্সন। Fix: retrieval শুধু "current" policy space এ সীমিত করা, আর case টা eval set এ যোগ করা। Risk register এ লেখা হলো আর সেদিনই sponsor কে জানানো হলো</li>
-<li><strong>সপ্তাহ 5.</strong> সবচেয়ে বেশি লাভ হলো নতুন agent দের, যা support copilot নিয়ে প্রকাশিত research এর সাথে মেলে। Support lead routing চাইলেন, সেটা গেল phase 2 এর লিস্টে</li>
-<li><strong>সপ্তাহ 6.</strong> Readout</li>
+<li><strong>সপ্তাহ 1।</strong> Orders DB র অ্যাক্সেস পেতে লাগল 6 দিন (আশা ছিল 2)। FDE ততদিন একটা sample export এর উপর বানিয়ে গেছে, তাই সময় নষ্ট হয়নি। Eval set v1: 150টা আসল টিকেট, QA র গ্রেড করা reference reply সহ</li>
+<li><strong>সপ্তাহ 2।</strong> প্রথম wave এর 15 জন agent কে এক ঘণ্টার হাতে কলমে session এ onboard করা হলো। দুজন agent এর দারুণ লাগল, তিনজন পাত্তাই দিল না</li>
+<li><strong>সপ্তাহ 3।</strong> সবচেয়ে বড় অভিযোগ: ড্রাফট বেশি লম্বা আর বেশি formal। সেরা agent দের তিনটা আসল "great reply" উদাহরণ দিয়ে prompt ঠিক করা হলো। ড্রাফট এর ব্যবহার 41% থেকে লাফ দিয়ে 67% হলো</li>
+<li><strong>সপ্তাহ 4।</strong> একটা ড্রাফট নতুন 48 ঘণ্টার বদলে পুরনো 24 ঘণ্টার damage window লিখে দিল। কারণ: Confluence এ damage policy র দুটো ভার্সন ছিল, একটা current আর একটা বাতিল হয়ে যাওয়া, যেটা পুরনো এক space এ পড়ে ছিল আর কেউ archive করেনি, আর index এ দুটোই ঢুকেছিল। Discovery তে FDE কে বলা হয়েছিল current ভার্সন একটাই, আর সে যাচাই করেনি। Fix: retrieval শুধু "Support Policies: Current" space এ সীমিত করা, আর case টা eval set এ যোগ করা। Risk register এ লেখা হলো আর সেদিনই sponsor কে জানানো হলো</li>
+<li><strong>সপ্তাহ 5।</strong> সবচেয়ে বেশি লাভ হলো নতুন agent দের, যা সাপোর্ট copilot নিয়ে প্রকাশিত research এর সাথে মেলে। সাপোর্ট lead routing চাইলেন, সেটা গেল phase 2 এর লিস্টে</li>
+<li><strong>সপ্তাহ 6।</strong> Readout</li>
 </ul>
 <p>(ডকুমেন্ট: <a href="../../bn/case-study/documents.html#11-risk-register">risk register</a>, <a href="../../bn/case-study/documents.html#12-decision-log">decision log</a>, <a href="../../bn/case-study/documents.html#13-weekly-update-week-4">সপ্তাহ 4 এর আপডেট</a>, <a href="../../bn/case-study/documents.html#14-change-request">routing এর change request</a>।)</p>
-<h2 id="results">রেজাল্ট<a class="anchor" href="#results" title="Permanent link">#</a></h2>
+<h2 id="results">রেজাল্ট<a class="anchor" aria-label="এই অংশের লিংক" href="#results">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -366,7 +430,7 @@
 <td>✅ (87%)</td>
 </tr>
 <tr>
-<td>Draft ব্যবহার, eligible টিকেটের কত ভাগ</td>
+<td>ড্রাফট ব্যবহার, eligible টিকেটের কত ভাগ</td>
 <td>n/a</td>
 <td>70%</td>
 <td>(target নেই)</td>
@@ -383,10 +447,59 @@
 </table></div>
 <p>"সপ্তাহ 6" মানে মাপার window, সপ্তাহ 5 আর 6: প্রায় 2,400টা in scope টিকেট, baseline এর সমান সাইজ।</p>
 <p>শতাংশগুলো: WISMO (7.8 − 4.6) ÷ 7.8 = 41%। Damaged item (11.4 − 7.9) ÷ 11.4 = 31%।</p>
+<p><strong>Tool এর কাজ, নাকি ওই দুই সপ্তাহের?</strong> Comparison group, একই সপ্তাহ, একই রিপোর্ট, tool ছাড়া:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Team B র পরিবর্তন</th>
+<th>Team A, C, D আগে</th>
+<th>Team A, C, D সপ্তাহ 5 আর 6</th>
+<th>তাদের পরিবর্তন</th>
+<th>পার্থক্য</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Handle time, WISMO</td>
+<td>−3.2 min</td>
+<td>7.9 min</td>
+<td>7.8 min</td>
+<td>−0.1</td>
+<td>−3.1 min</td>
+</tr>
+<tr>
+<td>Handle time, damaged</td>
+<td>−3.5 min</td>
+<td>11.6 min</td>
+<td>11.8 min</td>
+<td>+0.2</td>
+<td>−3.7 min</td>
+</tr>
+<tr>
+<td>QA স্কোর</td>
+<td>+2</td>
+<td>86</td>
+<td>86</td>
+<td>0</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>Reopen rate</td>
+<td>−1 পয়েন্ট</td>
+<td>9%</td>
+<td>9%</td>
+<td>0</td>
+<td>−1 পয়েন্ট</td>
+</tr>
+</tbody>
+</table></div>
+<p>বাকি টিমগুলো প্রায় নড়েইনি, তাই baseline সরে যায়নি, আর পরিবর্তনটা tool এরই। তাদের নড়াচড়া বাদ দিলে দাঁড়ায় 3.1 আর 3.7 মিনিট, 3.2 আর 3.5 এর বদলে। সব টিম মিলিয়ে সেটা 3.1 × 15,200 + 3.7 × 5,600 = মাসে 67,840 মিনিট, নিচে ব্যবহার করা 68,240 এর চেয়ে 0.6% কম। এই ফারাকটা noise, তাই ROI তে Team B র সোজাসাপ্টা আগে আর পরের হিসাবটাই রাখা হয়েছে, আর সেটা বলেও দেওয়া আছে।</p>
+<p>টেবিল দেখে একটা কথা বলা যায় না: quality বেড়েছে। প্রায় 120টা QA স্কোরের উপর প্লাস 2 উপরে হিসাব করা sampling noise এর ভেতরেই পড়ে। সৎভাবে বললে কথাটা হলো "quality ঠিক ছিল", আর guardrail এর চাওয়াও ছিল ওটুকুই।</p>
 <p>Target পূরণ আর guardrail ঠিক আছে, তাই decision rule বলছে <strong>scale</strong>।</p>
-<h2 id="roi-with-the-working">ROI, হিসাব সহ<a class="anchor" href="#roi-with-the-working" title="Permanent link">#</a></h2>
+<h2 id="roi-with-the-working">ROI, হিসাব সহ<a class="anchor" aria-label="এই অংশের লিংক" href="#roi-with-the-working">#</a></h2>
 <p>পদ্ধতিটা মডিউল 15 থেকে। এখানকার প্রতিটা rate আর খরচ কাল্পনিক, বাকি case টার মতোই। (ডকুমেন্ট: <a href="../../bn/case-study/documents.html#7-business-case">business case</a>।)</p>
-<p><strong>ধাপ 1. Scope এর ভেতরের টিকেট, 60 জন agent ই ধরে.</strong></p>
+<p><strong>ধাপ 1. Scope এর ভেতরের টিকেট, 60 জন agent ই ধরে।</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -413,7 +526,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>ধাপ 2. কত মিনিট বাঁচল.</strong></p>
+<p><strong>ধাপ 2. কত মিনিট বাঁচল।</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -453,20 +566,20 @@
 </tbody>
 </table></div>
 <p>Volume weighted গড় হলো 68,240 ÷ 20,800 = 3.28 মিনিট, মোটামুটি 3.3। এটা WISMO র সংখ্যার দিকে বেশি ঘেঁষা, কারণ WISMO টিকেট প্রায় তিন গুণ বেশি।</p>
-<p><strong>ধাপ 3. ধরে নিও না যে প্রতিটা টিকেটে draft ব্যবহার হয়.</strong> সপ্তাহ 5 আর 6 এ agent রা eligible টিকেটের 70% এ draft ব্যবহার করেছে। উপরের handle time মাপা হয়েছে সব in scope টিকেট ধরে, draft ব্যবহার হোক বা না হোক, তাই ওই 70% আগে থেকেই 3.28 মিনিটের ভেতরে ঢুকে আছে। আলাদা করে ভাঙলে চোখে পড়ে:</p>
+<p><strong>ধাপ 3. ধরে নিও না যে প্রতিটা টিকেটে ড্রাফট ব্যবহার হয়।</strong> সপ্তাহ 5 আর 6 এ agent রা eligible টিকেটের 70% এ ড্রাফট ব্যবহার করেছে। উপরের handle time মাপা হয়েছে সব in scope টিকেট ধরে, ড্রাফট ব্যবহার হোক বা না হোক, তাই ওই 70% আগে থেকেই 3.28 মিনিটের ভেতরে ঢুকে আছে। আলাদা করে ভাঙলে চোখে পড়ে:</p>
 <ul>
-<li>যে টিকেটে draft ব্যবহার হয়েছে সেখানে saving: 3.28 ÷ 0.70 = প্রায় 4.69 মিনিট (এখানে ধরা হয়েছে draft ছাড়া টিকেটগুলোতে baseline এর সময়ই লেগেছে)</li>
-<li>20,800 টিকেট × 70% draft ব্যবহার × 4.69 মিনিট = 68,240 মিনিট (rounding এ একটু এদিক ওদিক)</li>
+<li>যে টিকেটে ড্রাফট ব্যবহার হয়েছে সেখানে saving: 3.28 ÷ 0.70 = প্রায় 4.69 মিনিট (এখানে ধরা হয়েছে ড্রাফট ছাড়া টিকেটগুলোতে baseline এর সময়ই লেগেছে)</li>
+<li>20,800 টিকেট × 70% ড্রাফট ব্যবহার × 4.69 মিনিট = 68,240 মিনিট (rounding এ একটু এদিক ওদিক)</li>
 </ul>
-<p>নম্বর একই, কিন্তু এবার ধরে নেওয়া কথাটা চোখের সামনে: <strong>বাকি 45 জন agent Team B র মতোই draft ব্যবহার করলে তবেই এই projection টেকে।</strong> Team B কে বাছার একটা কারণ ছিল ওরা আগ্রহী ছিল, তাই sensitivity টেবিলে সবার আগে টেস্ট করার জিনিস এটাই।</p>
-<p><strong>ধাপ 4. ঘণ্টা আর মানুষ.</strong></p>
+<p>নম্বর একই, কিন্তু এবার ধরে নেওয়া কথাটা চোখের সামনে: <strong>বাকি 45 জন agent Team B র মতোই ড্রাফট ব্যবহার করলে তবেই এই projection টেকে।</strong> Team B কে বাছার একটা কারণ ছিল ওরা আগ্রহী ছিল, তাই sensitivity টেবিলে সবার আগে টেস্ট করার জিনিস এটাই।</p>
+<p><strong>ধাপ 4. ঘণ্টা আর মানুষ।</strong></p>
 <ul>
 <li>68,240 ÷ 60 = মাসে প্রায় 1,137 ঘণ্টা</li>
 <li>Agent প্রতি মাসে 140 productive ঘণ্টা ধরলে (এটা আমার ধরে নেওয়া: পুরো এক মাসের full time থেকে বিরতি, মিটিং আর training বাদ), দাঁড়ায় 1,137 ÷ 140 = প্রায় 8.1 full time equivalent</li>
 <li>Peak এ volume 60% বেশি: 1,137 × 1.6 = প্রায় 1,820 ঘণ্টা, বা 13.0 full time equivalent</li>
 </ul>
-<p><strong>ধাপ 5. Value.</strong> ঘণ্টায় $28 loaded cost ধরলে: 1,137 × $28 = মাসে প্রায় $31,800। এটা <strong>capacity</strong>, cash না। Agent দের হাতে সময় ফিরে এসেছে বলে কারো budget কমে না। এটা cash হয় শুধু তখনই, যখন Harbor Freight peak season এ কম temp নেয়।</p>
-<p><strong>ধাপ 6. খরচ.</strong></p>
+<p><strong>ধাপ 5. Value।</strong> ঘণ্টায় $28 loaded cost ধরলে: 1,137 × $28 = মাসে প্রায় $31,800। এটা <strong>capacity</strong>, cash না। Agent দের হাতে সময় ফিরে এসেছে বলে কারো budget কমে না। এটা cash হয় শুধু তখনই, যখন Harbor Freight peak season এ কম temp নেয়।</p>
+<p><strong>ধাপ 6. খরচ।</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -499,7 +612,7 @@
 <td>Model usage</td>
 <td></td>
 <td>$400</td>
-<td>20,800 × 70% = 14,560 draft × $0.0275</td>
+<td>20,800 × 70% = 14,560 ড্রাফট × $0.0275</td>
 </tr>
 <tr>
 <td>Hosting আর monitoring</td>
@@ -521,12 +634,12 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>ধাপ 7. Payback.</strong></p>
+<p><strong>ধাপ 7. Payback।</strong></p>
 <ul>
 <li>মাসে net value: $31,845 − $1,900 = প্রায় $29,900</li>
 <li>Payback: $90,000 ÷ $29,945 = প্রায় 3.0 মাস</li>
 </ul>
-<p><strong>ধাপ 8. Sensitivity.</strong></p>
+<p><strong>ধাপ 8. Sensitivity।</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -541,7 +654,7 @@
 </thead>
 <tbody>
 <tr>
-<td>যেমন মাপা হয়েছে (3.28 min, 70% draft ব্যবহার)</td>
+<td>যেমন মাপা হয়েছে (3.28 min, 70% ড্রাফট ব্যবহার)</td>
 <td>1,137</td>
 <td>$31,845</td>
 <td>$1,900</td>
@@ -554,16 +667,16 @@
 <td>569</td>
 <td>$15,923</td>
 <td>$1,900</td>
-<td>$14,022</td>
+<td>$14,023</td>
 <td>6.4 মাস</td>
 <td>4.1 / 6.5</td>
 </tr>
 <tr>
-<td>Adoption অর্ধেক (35% draft ব্যবহার)</td>
+<td>Adoption অর্ধেক (35% ড্রাফট ব্যবহার)</td>
 <td>569</td>
 <td>$15,923</td>
 <td>$1,700</td>
-<td>$14,222</td>
+<td>$14,223</td>
 <td>6.3 মাস</td>
 <td>4.1 / 6.5</td>
 </tr>
@@ -578,21 +691,32 @@
 </tr>
 </tbody>
 </table></div>
-<p>Saving অর্ধেক আর adoption অর্ধেক, দুটোতেই ঘণ্টা একই আসে, কারণ ঘণ্টা মানে শুধু টিকেট × ব্যবহার × মিনিট। Adoption অর্ধেক হলে খরচের দিকে সামান্য ভালো, কারণ draft কম তৈরি হয়।</p>
-<p><strong>COO র লক্ষ্যের জন্য এর মানে কী.</strong> লক্ষ্য ছিল 20 জন temp না নিয়ে peak পার করা। Peak volume এ মাপা saving প্রায় 13 জন full time মানুষের সমান, মানে 20 জনের মধ্যে প্রায় 13 জন ঢাকা পড়ে, মোটামুটি দুই তৃতীয়াংশ, সবটা না। Saving বা adoption অর্ধেকে নেমে এলে ঢাকা পড়ে 6 বা 7 জন। তাই সৎ পরামর্শ হলো: 20 জনের বদলে প্রায় 7 জন temp নেওয়ার প্ল্যান করুন, আর আরও নেওয়ার রাস্তাটা খোলা রাখুন, যতক্ষণ না wave 1 দেখায় যে বাকি টিমগুলোও Team B র মতো এটা নিচ্ছে।</p>
-<p><strong>Cash এর চোখে.</strong> Harbor Freight যদি সত্যিই peak এর দুই মাসে 13 জন কম temp নেয়, temp প্রতি মাসে কাল্পনিক $3,500 ধরে, তাহলে 13 × 2 × $3,500 = বছরে $91,000 খরচ হলো না। প্রথম বছরের খরচ $90,000 + 12 × $1,900 = $112,800। তার মানে cash এর হিসাবে প্রথম বছরে এটা নিজের খরচ তুলতে পারে না: প্রায় $21,800 কম পড়ে। দ্বিতীয় বছর থেকে খরচ শুধু run cost, 12 × $1,900 = $22,800, আর তার উল্টো দিকে $91,000 এর temp নিয়োগ বেঁচে যায়। 3.0 মাসের payback টা capacity র হিসাবে, আর readout এ সেটা পরিষ্কার বলা আছে।</p>
-<p><strong>Recommendation.</strong> নভেম্বরের আগে দুই wave এ 60 জন agent এর সবার কাছে scale করা: আগে Team A আর C (30 জন agent), তারপর Team D (15 জন)। Phase 2: auto routing (স্কোর 72) আর billing টিকেটেও draft চালু করা। (ডকুমেন্ট: <a href="../../bn/case-study/documents.html#16-exec-readout">exec readout</a>, <a href="../../bn/case-study/documents.html#15-training-plan">training plan</a>, <a href="../../bn/case-study/documents.html#17-support-model">support model</a>, <a href="../../bn/case-study/documents.html#18-handoff">handoff</a>।)</p>
-<h2 id="what-made-it-work">কেন এটা কাজ করল<a class="anchor" href="#what-made-it-work" title="Permanent link">#</a></h2>
+<p>Saving অর্ধেক আর adoption অর্ধেক, দুটোতেই ঘণ্টা একই আসে, কারণ ঘণ্টা মানে শুধু টিকেট × ব্যবহার × মিনিট। Adoption অর্ধেক হলে খরচের দিকে সামান্য ভালো, কারণ ড্রাফট কম তৈরি হয়।</p>
+<p><strong>COO র লক্ষ্যের জন্য এর মানে কী।</strong> লক্ষ্য ছিল 20 জন temp না নিয়ে peak পার করা। Peak volume এ মাপা saving প্রায় 13 জন full time মানুষের সমান, মানে 20 জনের মধ্যে প্রায় 13 জন ঢাকা পড়ে, মোটামুটি দুই তৃতীয়াংশ, সবটা না। Saving বা adoption অর্ধেকে নেমে এলে ঢাকা পড়ে 6 বা 7 জন। তাই সৎ পরামর্শ হলো: 20 জনের বদলে প্রায় 7 জন temp নেওয়ার প্ল্যান করুন, আর আরও নেওয়ার রাস্তাটা খোলা রাখুন, যতক্ষণ না wave 1 দেখায় যে বাকি টিমগুলোও Team B র মতো এটা নিচ্ছে।</p>
+<p><strong>Cash এর চোখে।</strong> Harbor Freight যদি সত্যিই peak এর দুই মাসে 13 জন কম temp নেয়, temp প্রতি মাসে কাল্পনিক $3,500 ধরে, তাহলে 13 × 2 × $3,500 = বছরে $91,000 খরচ হলো না। প্রথম বছরের খরচ $90,000 + 12 × $1,900 = $112,800। তার মানে cash এর হিসাবে প্রথম বছরে এটা নিজের খরচ তুলতে পারে না: প্রায় $21,800 কম পড়ে। দ্বিতীয় বছর থেকে খরচ শুধু run cost, 12 × $1,900 = $22,800, আর তার উল্টো দিকে $91,000 এর temp নিয়োগ বেঁচে যায়। 3.0 মাসের payback টা capacity র হিসাবে, আর readout এ সেটা পরিষ্কার বলা আছে।</p>
+<p><strong>Recommendation.</strong> নভেম্বরের আগে দুই wave এ 60 জন agent এর সবার কাছে scale করা: আগে Team A আর C (30 জন agent), তারপর Team D (15 জন)। Phase 2: auto routing (স্কোর 72) আর billing টিকেটেও ড্রাফট চালু করা। (ডকুমেন্ট: <a href="../../bn/case-study/documents.html#16-exec-readout">exec readout</a>, <a href="../../bn/case-study/documents.html#15-training-plan">training plan</a>, <a href="../../bn/case-study/documents.html#17-support-model">সাপোর্ট model</a>, <a href="../../bn/case-study/documents.html#18-handoff">handoff</a>।)</p>
+<h2 id="three-months-later">তিন মাস পরে<a class="anchor" aria-label="এই অংশের লিংক" href="#three-months-later">#</a></h2>
+<p>গল্প সাধারণত সিদ্ধান্তে এসেই থেমে যায়। Rollout আর peak এর বেশিরভাগটা পার হওয়ার পর, ডিসেম্বরে কাল্পনিক নম্বরগুলো কেমন দাঁড়াল, এই যে। (ডকুমেন্ট: <a href="../../bn/case-study/documents.html#20-internal-case-study">পুরো টেবিল</a>, internal কেস স্টাডি র শেষে।)</p>
+<ul>
+<li><strong>Wave 1 এ adoption Team B র চেয়ে কম।</strong> Team A আর C eligible টিকেটের 58% এ ড্রাফট ব্যবহার করেছে, যেখানে Team B করেছিল 70%। Handle time WISMO তে 7.9 থেকে 5.3 মিনিটে নেমেছে, আর damaged item এ 11.6 থেকে 8.6 এ: volume weighted হিসাবে 2.71 মিনিট বাঁচল, Team B র 3.28 এর 83%। Guardrail ঠিক ছিল, তাই wave 2 এগিয়েছে</li>
+<li><strong>60 জন agent ই, peak এর আগের চার সপ্তাহ।</strong> In scope টিকেট প্রতি 2.85 মিনিট বাঁচল, ড্রাফট ব্যবহার 58%। 20,800 × 2.85 ÷ 60 = মাসে 988 ঘণ্টা, 1,137 না। এর দাম 988 × $28 = মাসে $27,664, $1,832 run cost বাদ দিয়ে net $25,832, তাই capacity র হিসাবে payback 3.0 এর বদলে 3.5 মাস</li>
+<li><strong>Temp নিয়োগ।</strong> কথামতো Dana wave 1 এর নম্বরের জন্য অপেক্ষা করেছেন, তারপর 20 জনের বদলে 9 জন temp নিয়েছেন। Readout যে 7 বলেছিল তা না, আবার শূন্যও না। খরচ না হওয়া cash: 11 × 2 × $3,500 = $77,000, আর উল্টো দিকে প্রথম বছরের খরচ $112,800। প্রথম বছরে $35,800 কম পড়ে, এরপর থেকে বছরে $54,200 এগিয়ে</li>
+<li><strong>নভেম্বর।</strong> Volume 57% বেশি। Saving নেমে এল in scope টিকেট প্রতি 2.7 মিনিটে, যা প্রায় 10.5 জন full time মানুষের সমান, যেখানে প্ল্যানে ধরা ছিল 11। QA ছিল 85, minimum 84 এর উপরে</li>
+<li><strong>যা ফিরে এল।</strong> কেউ একজন seasonal returns এর একটা পেজ current policy space এ কপি করেছিল, পুরনোটা archive না করেই। একজন agent citation এ পুরনো তারিখটা খেয়াল করে, আর সেদিনই ঠিক করা হয়</li>
+</ul>
+<p>রেজাল্ট পড়েছে sensitivity টেবিলের প্রথম দুই সারির মাঝখানে, উপরেরটার অনেক কাছে। পরের এই নম্বরগুলো নিয়ে একটা সতর্কতা: সবার হাতে tool চলে গেলে আর কোনো comparison group থাকে না, তাই এগুলো শুধু আগে আর পরের হিসাব, pilot এর প্রমাণের চেয়ে দুর্বল।</p>
+<h2 id="what-made-it-work">কেন এটা কাজ করল<a class="anchor" aria-label="এই অংশের লিংক" href="#what-made-it-work">#</a></h2>
 <ol>
 <li>ঝাপসা চাওয়াটা হয়ে গেল একটা সরু, মাপা যায় এমন workflow</li>
 <li>এক লাইন কোড লেখার আগেই baseline আর success measure সাইন হয়েছে</li>
-<li>একজন মানুষ loop এর ভেতরে ছিল, তাই ভুল policy র একটা draft হলো একটা শিক্ষা, incident না</li>
+<li>একজন মানুষ loop এর ভেতরে ছিল, তাই ভুল policy র একটা ড্রাফট হলো একটা শিক্ষা, incident না</li>
 <li>Tool টা বসানো হয়েছিল সেখানেই, যেখানে agent রা আগে থেকেই কাজ করত</li>
 <li>ইউজারদের সবচেয়ে বড় অভিযোগ যে সপ্তাহে উঠেছে সেই সপ্তাহেই ঠিক হয়েছে</li>
 <li>খারাপ খবর (policy র ভুলটা) সেদিনই sponsor এর কাছে গেছে</li>
+<li>একটা comparison group, যাকে একই সপ্তাহগুলোতে মাপা হয়েছে, তাই রেজাল্টটাকে "ওই দুই সপ্তাহ এমনিই চুপচাপ ছিল" বলে উড়িয়ে দেওয়া যায়নি</li>
 </ol>
 <p>এই প্যাটার্নগুলোর পেছনের আসল ঘটনাগুলো দেখো <a href="../../bn/real-world.html">REAL-WORLD.md</a> তে।</p>
-<h2 id="every-document">সব ডকুমেন্ট<a class="anchor" href="#every-document" title="Permanent link">#</a></h2>
+<h2 id="every-document">সব ডকুমেন্ট<a class="anchor" aria-label="এই অংশের লিংক" href="#every-document">#</a></h2>
 <p>20টাই, ভরা অবস্থায়, যে সিরিয়ালে লেখা হয়েছিল সেভাবে: <a href="../../bn/case-study/documents.html">documents.md</a>।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -620,7 +744,7 @@
 </tr>
 <tr>
 <td>Hand over</td>
-<td><a href="../../bn/case-study/documents.html#17-support-model">Support model</a>, <a href="../../bn/case-study/documents.html#18-handoff">handoff</a>, <a href="../../bn/case-study/documents.html#19-product-feedback">product feedback</a>, <a href="../../bn/case-study/documents.html#20-internal-case-study">internal case study</a></td>
+<td><a href="../../bn/case-study/documents.html#17-support-model">সাপোর্ট model</a>, <a href="../../bn/case-study/documents.html#18-handoff">handoff</a>, <a href="../../bn/case-study/documents.html#19-product-feedback">product feedback</a>, <a href="../../bn/case-study/documents.html#20-internal-case-study">internal কেস স্টাডি</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -636,12 +760,14 @@
     <div class="toc">
 <ul>
 <li><a href="#the-ask">চাওয়াটা কী ছিল</a></li>
+<li><a href="#before-week-0-the-paperwork">সপ্তাহ 0 এর আগে: কাগজপত্র</a></li>
 <li><a href="#week-0-discovery">সপ্তাহ 0: discovery</a></li>
 <li><a href="#use-case-scoring">Use case স্কোর করা</a></li>
 <li><a href="#the-pilot-plan-summary">Pilot প্ল্যান (সংক্ষেপে)</a></li>
 <li><a href="#weeks-1-to-6-what-actually-happened">সপ্তাহ 1 থেকে 6: আসলে যা ঘটল</a></li>
 <li><a href="#results">রেজাল্ট</a></li>
 <li><a href="#roi-with-the-working">ROI, হিসাব সহ</a></li>
+<li><a href="#three-months-later">তিন মাস পরে</a></li>
 <li><a href="#what-made-it-work">কেন এটা কাজ করল</a></li>
 <li><a href="#every-document">সব ডকুমেন্ট</a></li>
 </ul>
@@ -652,12 +778,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

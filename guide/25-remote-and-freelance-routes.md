@@ -1,8 +1,10 @@
 # 25. Remote, international and freelance routes
 
-> **Time:** about 3 hours to read and plan, then 90 days to do · **Before this:** modules 10, 13, 14 and 17 · **You'll be able to:** pick a realistic route into FDE work from outside the US, run a first local pilot as proof, and avoid the common traps
+> **Time:** about 4 hours to read and plan, then 90 days to do · **Before this:** modules 10, 13 and 17 (module 14 helps for the last two weeks of the 90 day plan) · **You'll be able to:** pick a realistic route into FDE work from outside the US, run a first local pilot as proof, and avoid the common traps
 
-Most FDE adverts are for San Francisco, New York or London, with travel to customer sites. If you live in Dhaka, Lagos, Karachi or Bogotá, that can look like a closed door. It isn't closed, but it's harder, and the routes are different. I wrote this with Bangladeshi engineers in mind. It applies anywhere outside the main hubs.
+Most FDE adverts are for San Francisco, New York or London, with travel to customer sites. If you live in Dhaka, Lagos, Karachi or Bogotá, that can look like a closed door. It isn't closed, but it's harder, and the routes are different. I wrote this with Bangladeshi engineers in mind, and the parts on payment, cards and visas name Bangladesh's rules directly. The rest applies anywhere outside the main hubs.
+
+Rules and services change. Every Bangladesh specific fact below has a link and was checked on 20 December 2026. Where I couldn't confirm something from the source itself, I say so and tell you where to look. Treat this as a map of what to check, not as legal, tax or banking advice.
 
 ## The honest picture
 
@@ -26,12 +28,61 @@ So the plan in this module is: do the job locally first, in small, then use that
 
 My recommendation if you're starting from zero contacts: do route 6 once as a pilot (paid or free) while employed, then use that case study to apply for routes 1, 4 and 5.
 
+### Piloting while you're employed: read your contract first
+
+"While employed" has a catch. Before you offer anyone a pilot, read your employment contract and staff handbook for these five things:
+
+| Look for | Why it matters |
+|----------|----------------|
+| An outside work or exclusivity clause ("shall not engage in any other business or employment") | It may forbid side work outright, paid or not, or require written permission |
+| An intellectual property clause | Some say the employer owns anything you create while employed, even at home on your own laptop. That would make your pilot theirs |
+| Confidentiality | You can't reuse your employer's code, prompts, data or customer knowledge in the pilot |
+| Conflict of interest, non compete, non solicit | Your pilot customer can't be your employer's customer, supplier or competitor |
+| A notice or approval process | Many companies allow side work if you ask first |
+
+Then four rules, whatever the contract says: your own laptop, your own accounts, your own time, and nobody your employer does business with.
+
+If the contract needs permission, ask in writing. Something like:
+
+```
+Subject: Permission for a small outside project
+
+Hi [manager],
+
+I'd like to do a small unpaid project in my own time for [a relative's shop / a local nonprofit]:
+a four week trial of an AI tool for their support messages. It's outside our industry, it uses
+none of our code, data, tools or customers, and I'll do it on my own equipment outside work hours.
+
+My contract asks me to get approval for outside work. Could you confirm in writing that this is fine?
+Happy to share the one page plan.
+```
+
+If the answer is no, or the IP clause is too broad to be safe, you still have two honest options: run the pilot inside your own company as an internal project ([module 24](24-inside-your-own-company.md)), or do it for a nonprofit with your employer's written yes. I can't tell you what your contract means or what the labour law in your country says about these clauses. For anything unclear, ask a lawyer before you start, not after.
+
 ### How to find route 1 to 4 openings
 
 - Search the titles from module 14 plus "remote", and read the location line carefully. "Remote (US)" means US residents only
 - Check whether the company already has staff in your region. If they do, they have a way to hire or contract there
 - Look at who implements the platforms you know. Vendor partner directories list consulting firms by region
 - Ask directly and early: "I'm based in Bangladesh. Do you hire or contract there, and how?" A clear no in week one saves a month
+
+## Travel and visas: the part job posts skip
+
+A role that says "25 to 50% travel" assumes you can get on a plane next week. With a Bangladeshi passport you usually can't, and you should raise it before the employer does.
+
+What I could confirm from official pages (checked 20 December 2026):
+
+- **UK.** The government's own checker says a Bangladeshi national needs a visa to work or do business in the UK, even for a short visit: [gov.uk/check-uk-visa](https://www.gov.uk/check-uk-visa/y/bangladesh/no/work/six_months_or_less). Bangladesh is on the [visa national list](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list)
+- **Schengen area.** The EU keeps one list of countries whose nationals need a visa to cross the external border, set by Regulation 2018/1806. The [EU visa policy page](https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en) explains it and links the lists. I couldn't open the annex itself when I checked, so confirm Bangladesh's entry there
+- **United States.** I couldn't load the State Department's pages when I checked, so nothing here is confirmed from the source. Dhaka Tribune (UNB) [reported on 7 January 2026](https://www.dhakatribune.com/bangladesh/foreign-affairs/400449/us-adds-more-nations-including-bangladesh-to) that the US had added Bangladesh to a visa bond policy for B1/B2 visitor visas, with bonds of $5,000, $10,000 or $15,000, from 21 January 2026. That may have changed since. Check [travel.state.gov](https://travel.state.gov/) for the current rule before you tell an employer you can travel there. Bangladesh Bank's consolidated circular has a paragraph on releasing foreign currency for a visa bond (Part C, paragraph 16 of [FEPD-1 Circular No. 40](https://www.bb.org.bd/mediaroom/circulars/fepd/sep302026fepd-140e.pdf)), so your bank has a process for it
+
+What this means for you:
+
+- A visitor visa takes weeks, costs money, can be refused, and covers meetings, not paid work on site. What counts as "business" on a visitor visa is defined by each country. The employer's immigration adviser decides that, not you
+- Classic travelling FDE roles are the hardest of the six routes from Bangladesh. Routes where travel is rare or regional are much more realistic: remote delivery with one or two planned trips a year, customers in your own region, or a local employer
+- Say it in the first call, with a plan. "I hold a Bangladeshi passport, so I need a visa in advance for the US, UK and Schengen countries, and that takes weeks. I can do all delivery remotely with fixed overlap hours, and travel for planned trips if you support the visa application. How have you handled this with other people on the team?"
+- If they've never hired someone who needs visas, expect them to underestimate it. Ask who pays for the application, who writes the invitation letter, and what happens to the role if a visa is refused
+- A passport with travel history helps future applications. If you get the chance to travel for a conference or a customer visit somewhere easier first, take it
 
 ## Working across time zones
 
@@ -88,12 +139,12 @@ Practise by recording yourself running a ten minute mock discovery call (use the
 
 ## Getting paid as a contractor: the concepts
 
-I'm not going to tell you which payment service to use. Which ones work depends on your country and changes over time, so check the provider's own site for your country before you promise a customer anything.
+The concepts first, because they apply everywhere. Then what I could confirm for Bangladesh.
 
 What you need to understand:
 
-- **A written agreement.** Scope, deliverables, dates, price, payment terms, who owns the work, confidentiality, how either side ends it. Even one page. Never work on a verbal promise
-- **An invoice.** Your name or business name, their name, what was delivered, amount, currency, due date, how to pay
+- **A written agreement.** Scope, deliverables, dates, price, payment terms, who owns the work, confidentiality, how either side ends it. Even one page. Never work on a verbal promise. Use the [pilot agreement template](../templates/pilot-agreement.md)
+- **An invoice.** Your name or business name, their name, what was delivered, amount, currency, due date, how to pay. Use the [invoice template](../templates/invoice.md). In Bangladesh the invoice and the contract are also the evidence your bank asks for when foreign money arrives, so keep them tidy
 - **Payment terms.** For small fixed jobs, part upfront and part on delivery is common. For ongoing work, monthly invoices
 - **A payment route.** Usually an international bank transfer or a payment platform that supports your country. Ask what fees and delays apply, and who pays the fees
 - **Currency.** Agree which currency the price is in, so exchange rate swings aren't a surprise
@@ -102,6 +153,56 @@ What you need to understand:
 
 Rules about receiving foreign income, registering a business, tax and visas are different in every country and they change. Check the current rules where you live and ask a qualified accountant or lawyer. I can't advise on those and neither can a forum post.
 
+### Bangladesh: payment routes, checked 20 December 2026
+
+| Route | What I could confirm | Source |
+|-------|---------------------|--------|
+| Bank transfer (SWIFT) into your own Bangladeshi bank account | This is the route the central bank's rules are written around. See the circular below | [FEPD-1 Circular No. 22, 22 July 2026](https://www.bb.org.bd/mediaroom/circulars/fepd/jul222026fepd-122e.pdf) |
+| Stripe | Not available. Bangladesh is not in Stripe's list of supported countries, so you can't open your own Stripe account to charge a customer's card | [stripe.com/global](https://stripe.com/global) |
+| Wise | A customer can send taka to your Bangladeshi bank account through Wise. You can't hold a Wise balance as a Bangladesh resident: Bangladesh is not in the list of countries where you can | [Where you can hold a balance](https://wise.com/help/articles/2813542/what-countries-can-i-hold-a-balance-in), [where Wise sends to](https://wise.com/help/articles/2571907/what-countriesregions-can-i-send-to) |
+| PayPal | Not confirmed either way. I couldn't load PayPal's country list when I checked. Dhaka Tribune [reported on 29 July 2026](https://www.dhakatribune.com/business/banks/416263/bb-paves-way-for-paypal-international-payment) that Bangladesh Bank now lets local banks partner with foreign digital payment providers. That's a framework, not a launch. Don't promise a customer PayPal until Bangladesh is on PayPal's own list | [PayPal's country list](https://www.paypal.com/webapps/mpp/country-worldwide) |
+| Payoneer, and withdrawals from freelance marketplaces | Not confirmed. Their pages didn't load when I checked, so I'm not stating what they support or what they charge. Check Payoneer's own site for Bangladesh, bKash's Payoneer page, and the marketplace's withdrawal page for your country | [bKash: Payoneer](https://www.bkash.com/en/products-services/payoneer) |
+| Employer of record or contractor platform | Deel has a page for hiring contractors in Bangladesh. It doesn't list the payout methods, so ask the company which methods their platform offers you, and what each costs, before you sign | [Deel: contractors in Bangladesh](https://www.deel.com/en-gb/hiring/contractors/bangladesh/) |
+
+**What Bangladesh Bank's freelancer circular says.** [FEPD-1 Circular No. 22](https://www.bb.org.bd/mediaroom/circulars/fepd/jul222026fepd-122e.pdf) (22 July 2026) is addressed to banks, but it's short and it's about you. Read it. The parts that matter most:
+
+- Banks can accept emails, contracts, invoices, platform statements or other digital communications as evidence of the work
+- Inward remittances up to USD 20,000 can be credited without Form C. Above that, more paperwork
+- Payments through approved online payment gateways are capped at USD 10,000 per transaction
+- You can keep up to 50% of net earnings from software and other ICT services in foreign currency, in an Exporters' Retention Quota (ERQ) account. For other services it's 30%. The rest is converted to taka
+- Banks may issue a dual currency "Freelancer Card" to eligible freelancers
+- Paragraph 9 says that keeping export proceeds outside Bangladesh, in foreign accounts or assets, is a violation of the Foreign Exchange Regulation Act, apart from arrangements the circular permits. So don't plan on parking your earnings in an account or wallet abroad. Read that paragraph yourself and ask your bank what it means for the service you want to use
+
+That circular can be replaced at any time. Before your first invoice, ask your bank's foreign exchange desk: "I'm an individual exporting IT services. Which circular applies now, what documents do you need for each payment, and can I open an ERQ account?" Check [Bangladesh Bank's circular page](https://www.bb.org.bd/) for anything newer.
+
+**Three more things to look into, with what I know and don't:**
+
+- **Freelancer ID.** The government's [freelancers.gov.bd](https://freelancers.gov.bd/) issues an ID that, in its own words, "provides official proof of identity, income, and professional engagement". It's run by the ICT Division. Ask your bank whether it helps with the card and account facilities above
+- **Cash incentive.** Dhaka Tribune [reported on 6 July 2026](https://www.dhakatribune.com/business/banks/414458/fy27-bb-retains-cash-incentive-for-exports-of-43) that for July 2026 to June 2027 Bangladesh Bank kept a 2.5% cash assistance for individual freelancers and 6% for software and ITES exports. I haven't read the circular behind it, so ask your bank whether you qualify and how to claim
+- **Income tax.** The Daily Star [reported on 2 July 2026](https://www.thedailystar.net/business/economy/news/it-sector-experts-call-extended-tax-holiday-4213486) that the tax exemption for IT and ITES income is scheduled to end on 30 June 2027. I couldn't confirm the current conditions from the National Board of Revenue's own text. Exempt or not, assume you must file a return, and ask a tax professional which conditions apply to you this year
+
+## Paying for API and cloud services from Bangladesh
+
+You need to pay foreign companies in dollars for model APIs, hosting and tools. Getting access is not the problem: Bangladesh is on [Anthropic's list of supported regions](https://platform.claude.com/docs/en/api/supported-regions) and on [OpenAI's list of supported countries](https://developers.openai.com/api/docs/supported-countries). Paying is the part to plan. Google Cloud, for one, [bills in US dollars](https://docs.cloud.google.com/billing/docs/resources/currency) for Bangladesh.
+
+What the central bank's rules say (checked 20 December 2026). The source is the consolidated [FEPD-1 Circular No. 40](https://www.bb.org.bd/mediaroom/circulars/fepd/sep302026fepd-140e.pdf) of 30 September 2026, plus a clarification, [FEPD-1 Circular Letter No. 26](https://www.bb.org.bd/mediaroom/circulars/fepd/dec072026fepd-1l26e.pdf) of 7 December 2026:
+
+| If you are | What the circular allows | The limit |
+|------------|--------------------------|-----------|
+| Anyone with an international (dual currency) card | Online payment for legitimate goods and services from abroad | USD 300 per transaction. Separately, the yearly travel entitlement is up to USD 18,000, and a card issued against it is endorsed in your passport |
+| An individual freelancer or developer of mobile apps and games, with a recognised training certificate | A virtual card for licences, training fees, domains, hosting and cloud | USD 500 a calendar year |
+| A freelancer with an ERQ account | A card issued against your ERQ balance, and business expenses paid from it | Your ERQ balance. The December 2026 letter says the USD 300 cap doesn't restrict these payments |
+| An IT or software firm | Remittance for software, domains, hosting and similar. A card for a nominated person on the recommendation of BASIS | USD 40,000 a calendar year. The card is USD 8,000, refillable |
+
+What I'd do with that:
+
+- **For learning,** an ordinary dual currency card is enough. The whole lab series costs very little ([prerequisites](../PREREQUISITES.md#what-it-costs) has the sums), far under USD 300 a transaction. Ask your bank to enable online international payments on the card, and make one small purchase before you count on it. I can't tell you which cards a given provider will accept. Banks and providers both decline cards for their own reasons, so test early
+- **For a customer's pilot,** the running costs go on the customer's account and the customer's card, not yours. That's already the rule in the pricing section below, and here it also keeps their spending out of your personal limits
+- **Once you're earning in foreign currency,** an ERQ account is the clean route: you pay for tools out of what you earned. Ask your bank about it with your first payment
+- **Don't** borrow a friend's foreign card or account, or buy "API credit" from a reseller on social media. You can't hand a customer an invoice for that, and it's the same trap as the rented accounts in the scam list below
+
+These limits have changed several times and will again. Check the newest circular before you quote a number to anyone.
+
 ## Build proof with a local pilot, step by step
 
 This is route 6 in small, and it's portfolio project 5 done for real. It follows the same phases as [module 17](17-completing-a-project.md).
@@ -109,11 +210,11 @@ This is route 6 in small, and it's portfolio project 5 done for real. It follows
 A worked example to make it concrete. "Padma Parcel" is a made up courier company with 8 support staff who answer "where is my parcel" messages all day. It's the Harbor Freight story at one tenth the size.
 
 1. **Pick the business (week 1).** Choose one where you know someone: a relative's shop, a friend's clinic, a local e commerce seller, a courier, a coaching centre. You need an owner who will give you an hour a week and staff you can watch. Offer: "I'll spend four weeks finding one task where AI can save your team time, build it, and measure it. You get the tool and the numbers. I get to write about it."
-2. **Discovery (week 1).** Use the [discovery questions](../templates/discovery-questions.md). Sit with the staff for half a day and time the task with your phone. At Padma Parcel you find agents spend about four minutes per tracking question, copying an ID between three screens
+2. **Discovery (week 1).** Use the [discovery questions](../templates/discovery-questions.md). Before you look at any of their data, get the owner to sign a [data permission](../templates/data-permission.md): what you can see, what you can publish, whether you can name them. Sit with the staff for half a day and time the task with your phone. At Padma Parcel you find agents spend about four minutes per tracking question, copying an ID between three screens
 3. **Score and pick (week 2).** List three candidate use cases and score them with the [scorecard](../templates/use-case-scorecard.md). Pick the boring, frequent, low risk one
 4. **Baseline (weeks 2 and 3).** Fill in the [baseline capture](../templates/baseline-capture.md). Count and time the real work for two weeks, and get the owner to agree the number
-5. **Pilot plan (week 2).** One page from the [pilot plan template](../templates/pilot-plan.md): slice one, out of scope list, primary measure, one guardrail, the decision rule, who the first users are. Get the owner to sign it. Yes, even your uncle
-6. **Build (weeks 3 to 5).** The smallest thing that works on their data, with a person approving every output. Twenty real examples as an eval set. Keep customer data safe: least access, nothing personal pasted into tools they haven't approved
+5. **Pilot plan (week 2).** One page from the [pilot plan template](../templates/pilot-plan.md): slice one, out of scope list, primary measure, one guardrail, the decision rule, who the first users are. Get the owner to sign it, together with the one page [pilot agreement](../templates/pilot-agreement.md). Yes, even your uncle
+6. **Build (weeks 3 to 5).** The smallest thing that works on their data, with a person approving every output. Thirty real examples as an eval set, the same bar as the [capstone](../projects/README.md#5-a-full-mock-engagement-capstone). Keep customer data safe: least access, nothing personal pasted into tools they haven't approved
 7. **Run it (weeks 5 to 8).** Two or three staff use it for real work. Visit weekly, fix the top complaint, send the [weekly update](../templates/weekly-status.md) every Friday
 8. **Readout (week 9).** Results against the baseline, honestly. Recommend scale, adjust or stop. A clean "this didn't work, here's why" is still a valid case study
 9. **Handover (week 9).** Fill in the [handoff](../templates/handoff.md). Someone on their side can run it and knows what it costs each month
@@ -123,7 +224,29 @@ If the owner won't sign a one page plan or won't let you measure, pick another b
 
 ## Pricing your first small engagement
 
-No rates here. I don't know your market, and any number I gave would be invented. Here is how to work it out.
+I'm not going to give you a rate for your market. I don't know it, and a number I made up would be worse than none. What I can give you is a few published figures to anchor against, and a way to work out your own.
+
+### Published anchors, checked 20 December 2026
+
+| What | Figure | Covers | Source |
+|------|--------|--------|--------|
+| Forward Deployed Engineer, median total compensation | $227,910 a year | United States, self reported by employees | [levels.fyi](https://www.levels.fyi/t/software-engineer/title/forward-deployed-engineer) |
+| OpenAI, Forward Deployed Engineer, San Francisco | $185K to $300K, plus equity | The range stated in the job post | [Job post](https://openai.com/careers/forward-deployed-engineer-(fde)-sf/) |
+| OpenAI, Forward Deployed Software Engineer, New York | $153K to $325K, plus equity | The range stated in the job post | [Job post](https://openai.com/careers/forward-deployed-software-engineer-nyc/) |
+| Palantir, Forward Deployed AI Engineer, New York | $135,000 to $200,000 a year | The range stated in the job post | [Job post](https://jobs.lever.co/palantir/636fc05c-d348-4a06-be51-597cb9e07488) |
+| Software engineer in Bangladesh, median total compensation | BDT 97,310 a month (BDT 1.17 million a year) | Bangladesh, self reported, all software engineers, not FDEs | [levels.fyi](https://www.levels.fyi/t/software-engineer/locations/bangladesh) |
+
+Read these carefully. The first four are what US based employees are offered in two of the most expensive cities in the world. They are not what a company pays a contractor in Dhaka, and I found no published source I trust for that number. Job posts also close, so those links will die; search the same titles to get current ones. Self reported data is skewed towards people who choose to report.
+
+What the table is good for: it shows the gap between local engineering pay and what the role is worth to the companies that hire for it. Your first remote rate will sit somewhere inside that gap, and where depends on your proof.
+
+How to anchor your own number:
+
+1. **For a job (routes 1, 3, 4).** Find three posts for the same title that state a range and say they hire in your region. Ask the recruiter in the first call: "What's the band for this role for someone based in Bangladesh?" Companies that hire internationally have an answer. Compare it with what you earn now, after tax and after the cost of benefits you'd lose as a contractor
+2. **For contracting (route 2).** Start from an annual figure you'd accept as an employee, add what you now pay yourself (tax handling, leave, equipment, gaps between contracts), and divide by the days you'll really bill. Then check it against the day rates on a few live contract posts
+3. **For a local pilot (route 6).** Use the floor and value method below. The customer's saving sets the ceiling, not anyone's salary table
+
+### Free or paid, and the three numbers
 
 **Free or paid?** A free first pilot is fine if you treat it as a real engagement. Set conditions: a signed plan, access to staff, permission to publish the result, a reference if it works, and their agreement to pay running costs (API usage, hosting) from day one. Free without conditions teaches the customer your work is worth nothing.
 
@@ -176,9 +299,10 @@ If it slips, cut scope, not the measurement. A tiny pilot with a clean baseline 
 
 1. Write your route decision. Deliverable: half a page naming your first and second choice route, why, and the first three actions with dates
 2. Build your overlap plan for a customer in London and one in New York. Deliverable: the hours you'd offer each, written as you'd send it to them
-3. Record a ten minute mock discovery call in English with a friend playing a shop owner. Deliverable: the recording and the written summary you'd send within two hours
-4. Write the one paragraph offer you'd send to a local business owner for a free or paid pilot, with your conditions. Deliverable: the message, sent to at least three real owners
-5. Work out your floor and their value for one real candidate business. Deliverable: the three numbers and how you got each one
+3. Read your employment contract for the five clauses in this module, and call your bank's foreign exchange desk with the question from the payment section. Deliverable: half a page on what your contract allows, how you'd receive a foreign payment, and which card you'd pay for API credit with
+4. Record a ten minute mock discovery call in English with a friend playing a shop owner. Deliverable: the recording and the written summary you'd send within two hours
+5. Write the one paragraph offer you'd send to a local business owner for a free or paid pilot, with your conditions. Deliverable: the message, sent to at least three real owners
+6. Work out your floor and their value for one real candidate business. Deliverable: the three numbers and how you got each one
 
 ## Check yourself
 
@@ -191,7 +315,7 @@ If it slips, cut scope, not the measurement. A tiny pilot with a clean baseline 
 <details markdown="1">
 <summary>Answers</summary>
 
-1. Don't start without a written agreement. Send a one page version yourself if they're slow: scope, price, payment terms, who owns the work, how it ends. A real company will sign something. Also ask how and in what currency you'll be paid, and check your own country's rules with a professional.
+1. Don't start without a written agreement. Send a one page version yourself if they're slow (the [pilot agreement template](../templates/pilot-agreement.md) is made for this): scope, price, payment terms, who owns the work, how it ends. A real company will sign something. Also ask how and in what currency you'll be paid, check that route really works for your country, and check your own country's rules with a professional.
 2. Only what you measured: usage, eval scores, what users said, and time per task with the tool. You can't claim a saving without a before number. You can say what you'd measure next time, and you can still time the old way on a sample now if some of the work is still done manually.
 3. Honestly. Offer a fixed overlap you can keep for months (for example their morning, your late evening, four days a week), plus a daily written handover. If they need full day coverage, this isn't the role for you, and it's better that both sides know it now.
 4. Thank them, add both to the phase two list, and keep slice one. Free doesn't mean unlimited. The signed one page plan is what lets you say this without a fight.
@@ -211,5 +335,6 @@ If it slips, cut scope, not the measurement. A tiny pilot with a clean baseline 
 - [ ] You have a real local business with a signed one page pilot plan
 - [ ] You've sent written overlap hours and a daily handover note format to at least one person
 - [ ] You know your floor price and how you'd calculate their value
+- [ ] You know what your employment contract says about outside work, how a foreign payment would reach your bank account, and what your passport means for a role with travel
 - [ ] You can list five scam signs from memory
 - [ ] Your 90 day plan has dates in it

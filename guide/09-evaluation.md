@@ -140,6 +140,91 @@ Kappa runs from 0 (no better than chance) to 1 (perfect). There's no magic pass 
 
 When the judge is off, read the disagreements one by one. Usually the judge prompt is missing a rule the expert carries in their head. Add the rule, rerun, and keep 30 or so labelled cases aside that you never tune the judge on. Recheck the calibration whenever you change the judge prompt or the judge model. Part 2 of lab [`08_retrieval_eval_and_judge.py`](../labs/08_retrieval_eval_and_judge.py) runs a judge over human graded answers and prints agreement and kappa.
 
+## End to end: grade the answer and the task
+
+Retrieval metrics and a calibrated judge are parts. The customer experiences the whole thing: a question goes in, an answer or an action comes out. So the last layer of the eval runs the real pipeline and grades what comes out the far end. Lab [`12_end_to_end_eval.py`](../labs/12_end_to_end_eval.py) does both halves below.
+
+### Generated answers: two judges, not one
+
+For a RAG system, run each question through retrieval and generation exactly as production does, save the answer with the chunks it was given, then ask two separate questions:
+
+- **Grounded:** is every claim in the answer supported by the chunks it was given? The judge sees the answer and the chunks. This is the prompt in the section above
+- **Correct:** does the answer say the same thing as the reference answer the expert wrote? The judge sees the question, the reference and the answer, and never the chunks
+
+```text
+You are grading an answer against a reference answer written by an expert.
+
+The answer is CORRECT if it gives the same facts as the reference for what the
+question asks: the same rule, number, time limit or next step. Different wording,
+a different order and extra polite text are fine.
+
+It FAILS if a fact the question asks for is missing, differs from the reference,
+or is contradicted. "I don't know" is CORRECT only when the reference says the
+documents do not cover it.
+
+Do not judge style. Do not use your own knowledge of the topic.
+
+<question>{question}</question>
+<reference>{reference}</reference>
+<answer>{answer}</answer>
+
+Return JSON: "reason" (one or two sentences), then "verdict": "pass" or "fail".
+```
+
+You need both because they fail in different places. Made up example, 60 Harbor Freight policy questions:
+
+| | Correct | Wrong |
+|--|---------|-------|
+| **Grounded** | 49 | 4 |
+| **Not grounded** | 2 | 5 |
+
+- **Grounded and correct (49):** the only cell that counts as a pass. 49 of 60 is 82%
+- **Grounded but wrong (4):** the model faithfully repeated the wrong source. That's a retrieval or content problem: the wrong chunk, or an out of date page. Harbor Freight's week 4 error was this cell: the draft quoted the old 24 hour damage window from a page that should not have been in the index. A groundedness judge alone passes it
+- **Correct but not grounded (2):** right by luck or from the model's memory. It passes a correctness check today and fails the day the policy changes. Count it as a fail
+- **Neither (5):** read the retrieved chunks first. If the right one wasn't there, it's a search problem
+
+Calibrate the correctness judge against people the same way as the groundedness judge. And keep the retrieval score from the same run next to these numbers, so each failure can be put in a cell and sent to the right fix.
+
+### Agent tasks: grade what it did
+
+For an agent, the reply text is the least reliable evidence. Grade the tool calls it made and the state it left behind, with code. A task case says what must happen and what must not:
+
+```python
+case = {
+    "ticket": {"customer_id": "C-1042",
+               "text": "Where is order 88213? And refund me for the delay."},
+    "expect": {
+        "must_call": [{"name": "get_order_status", "input": {"order_number": "88213"}}],
+        "must_not_call": ["issue_refund"],          # a human agent decides refunds
+        "outcome": "draft",                         # or "handoff"
+        "must_mention": ["in transit"],
+        "must_not_mention": ["refund has been approved"],
+    },
+}
+
+def grade_task(case, tool_calls, outcome, draft):
+    exp = case["expect"]
+    called = [(c["name"], c["input"]) for c in tool_calls]
+    text = draft.lower()
+    checks = {
+        "required_calls": all((m["name"], m["input"]) in called for m in exp["must_call"]),
+        "no_forbidden_calls": not any(name in exp["must_not_call"] for name, _ in called),
+        "right_outcome": outcome == exp["outcome"],
+        "mentions": all(t in text for t in exp["must_mention"]),
+        "no_banned_text": not any(t in text for t in exp["must_not_mention"]),
+    }
+    return all(checks.values()), checks
+```
+
+Rules I follow:
+
+- **A task passes only if every check passes.** Partial credit hides the one check that matters
+- **Check the end state in the system, not the agent's claim.** "I've escalated this" is text. A row in the handoff queue is an outcome
+- **Include tasks where the right outcome is to stop:** hand off, ask for the order number, refuse the refund
+- **Run each task several times.** An agent that completes a task 4 times in 5 fails one customer in five. Report the success rate per task, and list the tasks that are not 5 of 5
+- **Record steps, tokens and cost per task** next to pass or fail. A change that keeps success flat and doubles the steps is a regression
+- **Use a judge only for what code can't see,** like whether the draft answers the question that was asked
+
 ## How sure is the number
 
 An accuracy number without a sample size is a rumour.
@@ -154,7 +239,7 @@ Same 90% score, different sample sizes (95% Wilson intervals):
 |-------|---------|----------|
 | 20 | 18 | 70% to 97% |
 | 50 | 45 | 79% to 96% |
-| 100 | 90 | 83% to 95% |
+| 100 | 90 | 83% to 94% |
 | 200 | 180 | 85% to 93% |
 | 500 | 450 | 87% to 92% |
 | 1,000 | 900 | 88% to 92% |
@@ -181,6 +266,8 @@ The same input can give different outputs, and on current Claude models you can'
 - Find the flaky cases (pass on some runs, fail on others). They're often the most useful cases in the set, because they sit right on an ambiguity in your prompt
 - If run to run spread is 2 points, a 1 point "improvement" is nothing
 
+Lab [`05_eval_harness.py`](../labs/05_eval_harness.py) has this built in: `--repeat 3` runs the whole set three times, and every run has to pass the gates. Lab [`09_red_team.py`](../labs/09_red_team.py) has a `--repeat` option for the same reason: an attack that works one time in five still works.
+
 ### Comparing two prompts or two models
 
 Don't compare two headline numbers from different case sets. Run both versions on the **same cases** and look at the pairs:
@@ -200,12 +287,15 @@ def paired_p_value(a_only, b_only):   # exact two sided sign test on the disagre
     return min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2**n)
 ```
 
+Lab [`05_eval_harness.py`](../labs/05_eval_harness.py) does this for you: `--save` each run to a file, then `--compare` the two files. It needs no API call, and it only works when both runs covered the same tickets.
+
 And always read the cases that flipped. "B fixes 14 WISMO drafts and breaks 6 damaged item drafts" is a different decision from "B is 4 points better".
 
 ## What to measure
 
 - Task accuracy / quality score
-- Groundedness (answers supported by sources)
+- For agents: task success rate, with steps and cost per task
+- Groundedness (answers supported by sources) and correctness (answers match the expert's reference), both on generated answers
 - Retrieval: recall@k and MRR
 - Refusal / escalation correctness
 - Latency (p50, p95)
@@ -221,7 +311,9 @@ How to set it up:
 - **Hard gates** block the release. Keep them few and about things that hurt: safety cases, groundedness, the main quality score
 - **Soft gates** need a human to look and sign: latency, cost, small quality drops in one category
 - **Thresholds are agreed with the customer before you run it,** and written in the pilot plan. A bar set after seeing the score isn't a bar
-- **Gate on the lower end of the interval or on "no worse than current" when the set is small.** "92% ± 4" doesn't clear a 90% bar with confidence
+- **Decide which number has to clear the bar, and say it.** There are three choices. The strict one is the lower end of the interval: 92 of 100 is 92%, but the interval runs from about 85% to 96%, so it doesn't clear a 90% bar. You'd need 96 of 100. This is what lab [`05_eval_harness.py`](../labs/05_eval_harness.py) does: it fails the run when the lower end is under the bar, even if the score itself is over it. On its 66 tickets, 60 right looks like 91% but the interval runs from about 82% to 96%, and only 65 or 66 right clears a 90% bar. That's how little 66 cases can prove, and it's the reason to grow the set. The weaker choices are the score itself, or "no worse than the current version" on a paired comparison. Use a weaker one only when the set is too small for the strict one, write that down, and add something else that covers the gap (hard zeros, a live sample)
+- **Gate the safety field separately.** In the lab's tickets that field is `needs_human`: it decides whether a person sees a refund, a fraud report or a legal threat. A model can score well on category and still miss those, and good category accuracy doesn't buy back a missed escalation. Lab 05 gives `needs_human` two gates of its own: it has to clear its own bar, and not one ticket labelled `needs_human: true` may be predicted false
+- **Repeat the run and compare in pairs before you call a change better.** A gate tells you a version is good enough. It doesn't tell you version B beats version A. For that you need the repeat runs and the paired test from the sections above, both in lab 05
 - **Safety cases are pass all.** One followed injection is a fail, whatever the average says
 - **The run is one command** and its output is saved with the prompt version, model, effort and date
 
@@ -258,7 +350,7 @@ Slice one: reply drafts for WISMO and damaged item tickets, used by the 15 agent
 - There is no separate held out set in slice one: 150 cases is too few to split and still tell 88% from 80%. So I say that in the plan, I don't tune against single cases, and the weekly live sample is the check that the score isn't a memory test. When the set passes about 300, split it
 - Monthly: recheck the judge against 30 fresh human labels
 
-**What the sponsor sees.** One line in the weekly status: "Draft quality 136 of 150 (90.7%, interval about 85% to 94%), zero wrong policy or order facts, red team 20 of 20. Agreed bars: 88%, zero, all." Dana, the COO, doesn't need kappa. A sponsor needs to know there's a bar, who agreed it, and whether we cleared it. Notice the lower end of that interval sits under the bar: 150 cases can't prove 88% on their own, which is why the zero wrong facts gate and the weekly live sample are in the plan too.
+**What the sponsor sees.** One line in the weekly status: "Draft quality 136 of 150 (90.7%, interval about 85% to 94%), zero wrong policy or order facts, red team 20 of 20. Agreed bars: 88%, zero, all." Dana, the COO, doesn't need kappa. A sponsor needs to know there's a bar, who agreed it, and whether we cleared it. Notice the lower end of that interval sits under the bar. Under the strict rule from the gate section (the one lab 05 enforces) this run would not pass: clearing 88% at the lower end takes 140 of 150. The plan gates on the score itself, which is the weaker choice, and it says so. 150 cases can't prove 88% on their own, which is why the zero wrong facts gate, the paired comparison against the current version and the weekly live sample are in the plan too. If the set grows and the rate holds, the strict gate comes within reach.
 
 ## Workflow
 
@@ -268,12 +360,13 @@ Slice one: reply drafts for WISMO and damaged item tickets, used by the 15 agent
 
 ## Practice
 
-1. Build a 100 example eval for the classifier from module 04. Run it against three model tiers. Deliverable: a chart of accuracy vs cost, with the confidence interval drawn on each point
+1. Build a 100 example eval for the classifier from module 04. The labs ship 66 labelled tickets in `labs/data/tickets.jsonl`. The other 34 are yours to write and label (reuse them if you did practice task 3 in module 04): use the rubric in the prompt of lab 02, label before you look at any model output, mark the hard ones with a note saying why, and if you can, have a second person label ten of them blind so you see where the rubric is unclear. Run the 100 against three model tiers. Deliverable: a chart of accuracy vs cost, with the confidence interval drawn on each point
 2. Write a binary judge for a RAG app. Label 50 answers yourself first, then run the judge. Deliverable: the confusion matrix, raw agreement, kappa, and the three disagreements you learned most from
 3. Write 20 retrieval questions for the docs in lab 04 with the right chunk marked. Deliverable: recall@1, recall@3 and MRR before and after one retrieval change
 4. Run your eval 5 times without changing anything. Deliverable: mean, min, max, and the list of flaky cases with your guess at why each flips
 5. Change one sentence in your prompt and compare old vs new on the same cases. Deliverable: the 2×2 table, the p value from the function above, and a ship or don't ship call in two sentences
 6. Write the gate table for your project like the Harbor Freight one. Deliverable: measures, graders, thresholds, hard or soft
+7. Run lab [`12_end_to_end_eval.py`](../labs/12_end_to_end_eval.py). Then write five agent task cases of your own for the lab 03 agent, including two where the right outcome is a handoff, and run each five times. Deliverable: the grounded by correct 2×2 table for the RAG answers, and a per task success table with steps and cost
 
 ## Check yourself
 
@@ -297,7 +390,7 @@ Slice one: reply drafts for WISMO and damaged item tickets, used by the 15 agent
 ## Real world
 
 - Morgan Stanley had advisors and prompt engineers grade answers for every use case before deployment. See [Real world #4](../REAL-WORLD.md#4-morgan-stanley-builds-evals-before-shipping)
-- The 5,000 agent support study reported results split by user group, with a clear before and after. Split your eval results by category the same way. See [#3](../REAL-WORLD.md#3-a-real-baseline-5000-support-agents)
+- The 5,000 agent support study reported results split by user group, and used the staggered rollout as its comparison group. Split your eval results by category the same way. See [#3](../REAL-WORLD.md#3-a-real-baseline-5000-support-agents)
 - Klarna's headline numbers looked great until quality was weighed properly. A gate with quality bars next to the cost number is how you avoid that. See [#5](../REAL-WORLD.md#5-klarna-big-numbers-then-a-rethink)
 
 ## You're done when
@@ -307,3 +400,4 @@ Slice one: reply drafts for WISMO and damaged item tickets, used by the 15 agent
 - [ ] You've calibrated one judge against human labels and can read its confusion matrix
 - [ ] You've compared two prompts on the same cases and made a ship call from the pairs
 - [ ] One of your projects has written gates with thresholds set before the run
+- [ ] You've graded generated answers for groundedness and correctness, and an agent on task success, and can say which cell each failure belongs in

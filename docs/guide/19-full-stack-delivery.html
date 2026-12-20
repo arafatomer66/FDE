@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/guide/19-full-stack-delivery.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,13 +100,13 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Build</div>
-      <h1 id="19-full-stack-delivery-from-code-to-production">19. Full stack delivery: from code to production<a class="anchor" href="#19-full-stack-delivery-from-code-to-production" title="Permanent link">#</a></h1>
+      <h1 id="19-full-stack-delivery-from-code-to-production">19. Full stack delivery: from code to production<a class="anchor" aria-label="Link to this section" href="#19-full-stack-delivery-from-code-to-production">#</a></h1>
 <blockquote>
 <p><strong>Time:</strong> about 10 hours · <strong>Before this:</strong> modules 02, 04, 09, 18 · <strong>You'll be able to:</strong> ship a small AI service into a customer's environment with an API, a database, tests, an eval gate and a rollback plan</p>
 </blockquote>
 <p>Pilots die in the last mile: the prototype works on your laptop, then never makes it into the customer's environment. This module is the practical stack and process to ship something real: API, database, frontend, tests, code review, CI/CD, deployment.</p>
 <p>You don't need to master one framework. You need one reliable path you can repeat, and the ability to read whatever the customer already uses.</p>
-<h2 id="a-reference-stack-that-works-for-most-pilots">A reference stack that works for most pilots<a class="anchor" href="#a-reference-stack-that-works-for-most-pilots" title="Permanent link">#</a></h2>
+<h2 id="a-reference-stack-that-works-for-most-pilots">A reference stack that works for most pilots<a class="anchor" aria-label="Link to this section" href="#a-reference-stack-that-works-for-most-pilots">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -156,7 +156,7 @@
 </tbody>
 </table></div>
 <p>Often the best frontend is no frontend: a Slack bot, a Zendesk sidebar, a CRM button. Put it where users already work.</p>
-<h2 id="api-engineering">API engineering<a class="anchor" href="#api-engineering" title="Permanent link">#</a></h2>
+<h2 id="api-engineering">API engineering<a class="anchor" aria-label="Link to this section" href="#api-engineering">#</a></h2>
 <ul>
 <li><strong>Design the contract first.</strong> Write the request and response shapes (OpenAPI) before the code. Share them with the customer's engineers</li>
 <li><strong>Validate everything</strong> that comes in (Pydantic / Zod). Never trust model output either: validate it like user input</li>
@@ -187,17 +187,21 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">create_draft</span><span class="p">(</span><span class="n">req</span><span class="p">:</span> <span class="n">DraftRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DraftResponse</span><span class="p">:</span>
     <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
         <span class="n">model</span><span class="o">=</span><span class="s2">"claude-opus-5-5"</span><span class="p">,</span>
-        <span class="n">max_tokens</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span>
+        <span class="n">max_tokens</span><span class="o">=</span><span class="mi">4096</span><span class="p">,</span>                       <span class="c1"># thinking counts toward this, so leave room</span>
+        <span class="n">output_config</span><span class="o">=</span><span class="p">{</span><span class="s2">"effort"</span><span class="p">:</span> <span class="s2">"medium"</span><span class="p">},</span>    <span class="c1"># set it, don't inherit the default</span>
         <span class="n">system</span><span class="o">=</span><span class="s2">"Draft a short, friendly support reply. If unsure, say a human will follow up."</span><span class="p">,</span>
         <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">req</span><span class="o">.</span><span class="n">text</span><span class="p">}],</span>
     <span class="p">)</span>
     <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">stop_reason</span> <span class="o">==</span> <span class="s2">"refusal"</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="mi">422</span><span class="p">,</span> <span class="s2">"Model declined this ticket, route to a human"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">stop_reason</span> <span class="o">!=</span> <span class="s2">"end_turn"</span><span class="p">:</span>     <span class="c1"># max_tokens or anything unexpected</span>
+        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="mi">502</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"No complete draft (stop_reason=</span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">stop_reason</span><span class="si">}</span><span class="s2">), route to a human"</span><span class="p">)</span>
     <span class="n">text</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">text</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">content</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"text"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">DraftResponse</span><span class="p">(</span><span class="n">ticket_id</span><span class="o">=</span><span class="n">req</span><span class="o">.</span><span class="n">ticket_id</span><span class="p">,</span> <span class="n">draft</span><span class="o">=</span><span class="n">text</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
 </code></pre></div>
 
-<h3 id="streaming-the-reply">Streaming the reply<a class="anchor" href="#streaming-the-reply" title="Permanent link">#</a></h3>
+<p>Two details in there are easy to skip. On current Claude models the thinking is always on and its tokens count toward <code>max_tokens</code>, so a limit like 1024 can run out before the draft is finished, or before it starts. And a cut off reply is not an error: it comes back with a 200 and <code>stop_reason: "max_tokens"</code>. If you only check for a refusal, half a sentence goes to the agent as a finished draft. So only <code>end_turn</code> counts as success here, and everything else goes to a human.</p>
+<h3 id="streaming-the-reply">Streaming the reply<a class="anchor" aria-label="Link to this section" href="#streaming-the-reply">#</a></h3>
 <p>A draft can take several seconds. If the agent stares at a spinner for that long they stop trusting the tool. Streaming shows the words as they arrive, and server sent events (SSE) are the simplest way to do that over plain HTTP: the response stays open and the server writes small <code>event:</code> and <code>data:</code> lines.</p>
 <div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 
@@ -225,7 +229,8 @@
         <span class="k">try</span><span class="p">:</span>
             <span class="k">async</span> <span class="k">with</span> <span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span>
                 <span class="n">model</span><span class="o">=</span><span class="s2">"claude-opus-5-5"</span><span class="p">,</span>
-                <span class="n">max_tokens</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span>
+                <span class="n">max_tokens</span><span class="o">=</span><span class="mi">4096</span><span class="p">,</span>
+                <span class="n">output_config</span><span class="o">=</span><span class="p">{</span><span class="s2">"effort"</span><span class="p">:</span> <span class="s2">"medium"</span><span class="p">},</span>
                 <span class="n">system</span><span class="o">=</span><span class="s2">"Draft a short, friendly support reply. If unsure, say a human will follow up."</span><span class="p">,</span>
                 <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">req</span><span class="o">.</span><span class="n">text</span><span class="p">}],</span>
             <span class="p">)</span> <span class="k">as</span> <span class="n">stream</span><span class="p">:</span>
@@ -258,12 +263,12 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 <ul>
 <li><strong>Use the async client.</strong> A blocking call inside an async endpoint freezes every other request on that worker</li>
 <li><strong>Errors after the first byte can't change the status code.</strong> The 200 has already gone. That's why there's an <code>error</code> event, and why the frontend must handle it</li>
-<li><strong>Check <code>stop_reason</code> in the <code>done</code> event.</strong> A refusal or a <code>max_tokens</code> cut off still ends the stream normally</li>
+<li><strong>Check <code>stop_reason</code> in the <code>done</code> event.</strong> A refusal or a <code>max_tokens</code> cut off still ends the stream normally. The frontend keeps the draft only when it reads <code>end_turn</code>. For anything else it throws the partial text away and shows "no draft, handle this one by hand"</li>
 <li><strong>Proxies buffer.</strong> The <code>X-Accel-Buffering: no</code> header tells nginx not to hold the stream back. Their load balancer may have its own idle timeout, so test through the real network path, not only on localhost</li>
 <li><strong>The browser's built in <code>EventSource</code> only does GET.</strong> For a POST like this, the frontend reads the response body as a stream with <code>fetch</code></li>
 <li><strong>Don't stream what you must validate first.</strong> If the output has to pass a check before anyone sees it (structured data, a policy check), generate fully, validate, then return</li>
 </ul>
-<h2 id="database-engineering">Database engineering<a class="anchor" href="#database-engineering" title="Permanent link">#</a></h2>
+<h2 id="database-engineering">Database engineering<a class="anchor" aria-label="Link to this section" href="#database-engineering">#</a></h2>
 <ul>
 <li><strong>Model the domain first:</strong> tables for the real things (tickets, orders, drafts, feedback), not one big JSON blob</li>
 <li><strong>Store every AI interaction:</strong> input reference, prompt version, model, output, tokens, latency, user feedback. This is your eval goldmine and audit trail</li>
@@ -272,36 +277,103 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 <li><strong>Least privilege:</strong> the app's DB user can only do what the app needs. Read replicas for AI reads</li>
 <li><strong>Never let a model write raw SQL</strong> against production</li>
 </ul>
-<h3 id="semantic-search-with-pgvector">Semantic search with pgvector<a class="anchor" href="#semantic-search-with-pgvector" title="Permanent link">#</a></h3>
-<p>Semantic search finds text by meaning, not exact words. You turn text into vectors (embeddings) and search by similarity.</p>
+<h3 id="semantic-search-with-pgvector">Semantic search with pgvector<a class="anchor" aria-label="Link to this section" href="#semantic-search-with-pgvector">#</a></h3>
+<p>Semantic search finds text by meaning, not exact words. Keyword search finds exact words and codes. Harbor Freight's policy pages need both: "my box showed up crushed" has to find the damaged item policy, which never uses the word "crushed", and "carrier code NX" has to find the one paragraph that contains "NX". The pipeline has five steps, and each one can be wrong on its own: chunk, embed, search two ways, fuse, rerank. Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py"><code>11_hybrid_retrieval.py</code></a> runs all five on more than 100 chunks and prints recall@k and MRR before and after, with no database needed. What follows is the same thing in Postgres.</p>
+<p><strong>1. Chunk.</strong> A chunk is the unit you retrieve and paste into the prompt. Too big and the answer is buried in noise, too small and the sentence that matters loses its context. My starting point: split on headings, keep the page title and heading inside every chunk, and only split a long section further on paragraph breaks with a little overlap.</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">chunk_markdown</span><span class="p">(</span><span class="n">doc_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">max_chars</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1500</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="n">heading</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">paragraphs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s2"> &gt; </span><span class="si">{</span><span class="n">heading</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"doc_id"</span><span class="p">:</span> <span class="n">doc_id</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="n">label</span><span class="p">,</span>
+                       <span class="s2">"body"</span><span class="p">:</span> <span class="n">label</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">paragraphs</span><span class="p">)})</span>
+
+    <span class="k">for</span> <span class="n">section</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\n(?=#{1,3} )"</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>          <span class="c1"># split before each heading</span>
+        <span class="n">heading</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">body</span> <span class="o">=</span> <span class="n">section</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">heading</span> <span class="o">=</span> <span class="n">heading</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s2">"# "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="n">piece</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">body</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="p">)</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">strip</span><span class="p">()):</span>
+            <span class="k">if</span> <span class="n">piece</span> <span class="ow">and</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">piece</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">max_chars</span><span class="p">:</span>
+                <span class="n">add</span><span class="p">(</span><span class="n">heading</span><span class="p">,</span> <span class="n">piece</span><span class="p">)</span>
+                <span class="n">piece</span> <span class="o">=</span> <span class="n">piece</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">:]</span>                             <span class="c1"># one paragraph of overlap</span>
+            <span class="n">piece</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">piece</span><span class="p">:</span>
+            <span class="n">add</span><span class="p">(</span><span class="n">heading</span><span class="p">,</span> <span class="n">piece</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">chunks</span>
+</code></pre></div>
+
+<p>The title goes into the body on purpose. A chunk that says "Report it within 48 hours" is useless to search unless it also says it's from "Delivery policy &gt; Damaged items".</p>
+<p><strong>2. Embed.</strong> An embedding model turns a text into a list of numbers so that texts with similar meaning land close together. This is a separate provider choice from the chat model. Claude doesn't make embeddings; Anthropic's docs point to providers such as Voyage AI, and every cloud has one. It means one more vendor or service for the customer's security review, one more price, and one more thing that must run inside their boundary if the data can't leave it. Hide it behind one function so you can swap it, which is also how lab 11 runs offline with a stand in:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">embed</span><span class="p">(</span><span class="n">texts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""kind is "document" or "query". Some embedding models treat the two differently."""</span>
+    <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"call the embedding provider the customer approved"</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Rules that save pain: embed documents and queries with the same model, store the model name next to every vector, and re-embed everything when you change model, because vectors from two models can't be compared.</p>
+<p><strong>3. Store and index both ways.</strong></p>
 <div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">vector</span><span class="p">;</span>
 
 <span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">doc_chunks</span><span class="w"> </span><span class="p">(</span>
-<span class="w">  </span><span class="n">id</span><span class="w">          </span><span class="n">bigserial</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
-<span class="w">  </span><span class="n">doc_id</span><span class="w">      </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
-<span class="w">  </span><span class="n">title</span><span class="w">       </span><span class="nb">text</span><span class="p">,</span>
-<span class="w">  </span><span class="n">body</span><span class="w">        </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
-<span class="w">  </span><span class="n">embedding</span><span class="w">   </span><span class="n">vector</span><span class="p">(</span><span class="mi">1024</span><span class="p">),</span><span class="w">          </span><span class="c1">-- size depends on your embedding model</span>
-<span class="w">  </span><span class="n">updated_at</span><span class="w">  </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">now</span><span class="p">()</span>
+<span class="w">  </span><span class="n">id</span><span class="w">           </span><span class="n">bigserial</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">  </span><span class="n">doc_id</span><span class="w">       </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="n">title</span><span class="w">        </span><span class="nb">text</span><span class="p">,</span>
+<span class="w">  </span><span class="n">body</span><span class="w">         </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="n">embedding</span><span class="w">    </span><span class="n">vector</span><span class="p">(</span><span class="mi">1024</span><span class="p">),</span><span class="w">          </span><span class="c1">-- size depends on your embedding model</span>
+<span class="w">  </span><span class="n">embed_model</span><span class="w">  </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="n">tsv</span><span class="w">          </span><span class="n">tsvector</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span><span class="n">to_tsvector</span><span class="p">(</span><span class="s1">'english'</span><span class="p">,</span><span class="w"> </span><span class="n">body</span><span class="p">))</span><span class="w"> </span><span class="n">STORED</span><span class="p">,</span>
+<span class="w">  </span><span class="n">updated_at</span><span class="w">   </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">now</span><span class="p">()</span>
 <span class="p">);</span>
-<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">doc_chunks</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">hnsw</span><span class="w"> </span><span class="p">(</span><span class="n">embedding</span><span class="w"> </span><span class="n">vector_cosine_ops</span><span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">doc_chunks</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">hnsw</span><span class="w"> </span><span class="p">(</span><span class="n">embedding</span><span class="w"> </span><span class="n">vector_cosine_ops</span><span class="p">);</span><span class="w">   </span><span class="c1">-- meaning</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">doc_chunks</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">gin</span><span class="w"> </span><span class="p">(</span><span class="n">tsv</span><span class="p">);</span><span class="w">                            </span><span class="c1">-- words</span>
+</code></pre></div>
 
-<span class="c1">-- nearest chunks to a query embedding</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="n">doc_id</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">body</span>
-<span class="k">FROM</span><span class="w"> </span><span class="n">doc_chunks</span>
-<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">embedding</span><span class="w"> </span><span class="o">&lt;=&gt;</span><span class="w"> </span><span class="err">$</span><span class="mi">1</span>
+<p><strong>4. Search two ways and fuse.</strong> Run the vector search and the keyword search separately, take the top 20 from each, and merge the two lists. The scores from the two searches aren't on the same scale, so don't add them. Reciprocal rank fusion (RRF) only uses positions: each list gives a chunk <code>1 / (60 + its rank)</code>, and you add those up. The 60 is the usual constant. It stops first place in one list from outweighing everything else.</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">-- $1 = query embedding, $2 = the key terms of the query as text</span>
+<span class="k">WITH</span><span class="w"> </span><span class="n">vec</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">row_number</span><span class="p">()</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">embedding</span><span class="w"> </span><span class="o">&lt;=&gt;</span><span class="w"> </span><span class="err">$</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">rank</span>
+<span class="w">  </span><span class="k">FROM</span><span class="w"> </span><span class="n">doc_chunks</span>
+<span class="w">  </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">embedding</span><span class="w"> </span><span class="o">&lt;=&gt;</span><span class="w"> </span><span class="err">$</span><span class="mi">1</span>
+<span class="w">  </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span>
+<span class="p">),</span>
+<span class="n">kw</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">row_number</span><span class="p">()</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">ts_rank_cd</span><span class="p">(</span><span class="n">tsv</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="p">)</span><span class="w"> </span><span class="k">DESC</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">rank</span>
+<span class="w">  </span><span class="k">FROM</span><span class="w"> </span><span class="n">doc_chunks</span><span class="p">,</span><span class="w"> </span><span class="n">websearch_to_tsquery</span><span class="p">(</span><span class="s1">'english'</span><span class="p">,</span><span class="w"> </span><span class="err">$</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">q</span>
+<span class="w">  </span><span class="k">WHERE</span><span class="w"> </span><span class="n">tsv</span><span class="w"> </span><span class="o">@@</span><span class="w"> </span><span class="n">q</span>
+<span class="w">  </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">ts_rank_cd</span><span class="p">(</span><span class="n">tsv</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="p">)</span><span class="w"> </span><span class="k">DESC</span>
+<span class="w">  </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span>
+<span class="p">)</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">doc_id</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">body</span><span class="p">,</span>
+<span class="w">       </span><span class="k">coalesce</span><span class="p">(</span><span class="mi">1</span><span class="p">.</span><span class="mi">0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">60</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">vec</span><span class="p">.</span><span class="n">rank</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">coalesce</span><span class="p">(</span><span class="mi">1</span><span class="p">.</span><span class="mi">0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">60</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">kw</span><span class="p">.</span><span class="n">rank</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">rrf_score</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">vec</span>
+<span class="k">FULL</span><span class="w"> </span><span class="k">OUTER</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">kw</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">doc_chunks</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">rrf_score</span><span class="w"> </span><span class="k">DESC</span>
 <span class="k">LIMIT</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
 </code></pre></div>
 
+<p>Worked numbers: a chunk ranked 1st by both lists scores 1/61 + 1/61 = 0.0328. A chunk ranked 3rd and 2nd scores 1/63 + 1/62 = 0.0320. A chunk ranked 1st by one list and missing from the other scores 0.0164. So agreement between the two searches beats a single first place, which is what you want.</p>
+<p>Two honest notes on the keyword half. Postgres full text ranking is not BM25, the ranking function most search engines use and the one lab 11 implements. It's good enough to start, and if keyword quality becomes the limit you move that half to a search engine or a BM25 extension. And <code>websearch_to_tsquery</code> wants every word to match, so pass it the key terms (order numbers, product codes, policy names), not the customer's whole sentence.</p>
+<p>The same fusion in Python, for when the two lists come from different systems:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">rrf</span><span class="p">(</span><span class="n">ranked_lists</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">60</span><span class="p">,</span> <span class="n">top</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+    <span class="n">scores</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">ranked</span> <span class="ow">in</span> <span class="n">ranked_lists</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">rank</span><span class="p">,</span> <span class="n">chunk_id</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ranked</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+            <span class="n">scores</span><span class="p">[</span><span class="n">chunk_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">scores</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">chunk_id</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="n">rank</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">scores</span><span class="o">.</span><span class="n">get</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)[:</span><span class="n">top</span><span class="p">]</span>
+</code></pre></div>
+
+<p><strong>5. Rerank, if the numbers say you need it.</strong> The first pass is built to be fast over the whole table. A reranker is a second, slower pass over only the 20 or so candidates: a model reads the query and each chunk together and scores how well the chunk answers it, and you keep the best 5. You can use a dedicated reranking model (again a separate provider choice, often from the same vendor as the embeddings) or a small LLM call that returns a relevance score per chunk. It adds latency and cost to every query, so add it only when recall@20 is good and recall@5 or MRR is not, meaning the right chunk is found but buried.</p>
+<p><strong>Measure each step.</strong> Write 50 real questions with the right chunk marked (module 09 has the metrics). Then compare vector only, keyword only, fused, and fused plus rerank on the same questions. Expect each to win on different questions: keyword on codes, names and IDs, vector on paraphrases. If fusion doesn't beat both on your data, don't ship the extra moving parts.</p>
 <p>Practical rules:</p>
 <ul>
-<li>Use a dedicated embeddings model (Claude doesn't make embeddings; Anthropic's docs point to providers such as Voyage AI, and every cloud has one)</li>
-<li><strong>Hybrid search</strong> (vector + keyword, e.g. Postgres full text) usually beats either alone, especially for product codes, names, IDs</li>
-<li>Chunk by meaning (sections, headings), keep the title with each chunk</li>
-<li>Re-embed when documents change; store <code>updated_at</code> and the embedding model name</li>
+<li>Filter by permissions and by document status in the SQL <code>WHERE</code>, in both halves, before ranking. The week 4 error at Harbor Freight was an old policy page still in the index</li>
+<li>Re-embed when documents change; <code>updated_at</code> and <code>embed_model</code> tell you what's stale</li>
+<li>Keep the chunk IDs you retrieved in the trace for every answer, so a wrong answer can be traced to a search problem or a prompt problem</li>
 <li>Measure retrieval hit rate on 50 real questions before tuning anything else</li>
 </ul>
-<h2 id="software-quality-engineering">Software quality engineering<a class="anchor" href="#software-quality-engineering" title="Permanent link">#</a></h2>
+<h2 id="software-quality-engineering">Software quality engineering<a class="anchor" aria-label="Link to this section" href="#software-quality-engineering">#</a></h2>
 <ul>
 <li><strong>Unit tests</strong> for deterministic code: parsing, rules, tools</li>
 <li><strong>Integration tests</strong> for each tool against a test DB or sandbox</li>
@@ -310,7 +382,7 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 <li><strong>Run the suite before every merge.</strong> Locally if there's no CI; in their pipeline if there is</li>
 <li><strong>Test the failure paths:</strong> model timeout, tool error, empty retrieval, refusal</li>
 </ul>
-<h3 id="testing-code-that-calls-a-model">Testing code that calls a model<a class="anchor" href="#testing-code-that-calls-a-model" title="Permanent link">#</a></h3>
+<h3 id="testing-code-that-calls-a-model">Testing code that calls a model<a class="anchor" aria-label="Link to this section" href="#testing-code-that-calls-a-model">#</a></h3>
 <p>The model's output changes between runs, costs money and needs the network. So split the problem into three layers and test each differently.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -347,13 +419,16 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 <span class="k">def</span><span class="w"> </span><span class="nf">draft_reply</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">ticket_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"claude-opus-5-5"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
     <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
         <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
-        <span class="n">max_tokens</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span>
+        <span class="n">max_tokens</span><span class="o">=</span><span class="mi">4096</span><span class="p">,</span>
+        <span class="n">output_config</span><span class="o">=</span><span class="p">{</span><span class="s2">"effort"</span><span class="p">:</span> <span class="s2">"medium"</span><span class="p">},</span>
         <span class="n">system</span><span class="o">=</span><span class="s2">"Draft a short, friendly support reply. If unsure, say a human will follow up."</span><span class="p">,</span>
         <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">ticket_text</span><span class="p">}],</span>
     <span class="p">)</span>
-    <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">stop_reason</span> <span class="o">==</span> <span class="s2">"refusal"</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"needs_human"</span><span class="p">,</span> <span class="s2">"draft"</span><span class="p">:</span> <span class="s2">""</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">stop_reason</span> <span class="o">!=</span> <span class="s2">"end_turn"</span><span class="p">:</span>   <span class="c1"># refusal, max_tokens, anything unexpected</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"needs_human"</span><span class="p">,</span> <span class="s2">"draft"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"reason"</span><span class="p">:</span> <span class="n">response</span><span class="o">.</span><span class="n">stop_reason</span><span class="p">}</span>
     <span class="n">text</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">text</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">content</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"text"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"needs_human"</span><span class="p">,</span> <span class="s2">"draft"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"reason"</span><span class="p">:</span> <span class="s2">"empty"</span><span class="p">}</span>
     <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"draft"</span><span class="p">:</span> <span class="n">text</span><span class="p">}</span>
 </code></pre></div>
 
@@ -390,6 +465,22 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 <span class="k">def</span><span class="w"> </span><span class="nf">test_refusal_goes_to_a_human</span><span class="p">():</span>
     <span class="n">client</span> <span class="o">=</span> <span class="n">FakeClient</span><span class="p">(</span><span class="n">stop_reason</span><span class="o">=</span><span class="s2">"refusal"</span><span class="p">)</span>
     <span class="k">assert</span> <span class="n">draft_reply</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="s2">"anything"</span><span class="p">)[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"needs_human"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_cut_off_draft_is_not_a_draft</span><span class="p">():</span>
+    <span class="n">client</span> <span class="o">=</span> <span class="n">FakeClient</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"Hi Rina, sorry about the"</span><span class="p">,</span> <span class="n">stop_reason</span><span class="o">=</span><span class="s2">"max_tokens"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">draft_reply</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="s2">"anything"</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"needs_human"</span><span class="p">,</span> <span class="s2">"draft"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"reason"</span><span class="p">:</span> <span class="s2">"max_tokens"</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_empty_reply_goes_to_a_human</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">draft_reply</span><span class="p">(</span><span class="n">FakeClient</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"  "</span><span class="p">),</span> <span class="s2">"anything"</span><span class="p">)[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"needs_human"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_limit_and_effort_are_set</span><span class="p">():</span>
+    <span class="n">client</span> <span class="o">=</span> <span class="n">FakeClient</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"ok"</span><span class="p">)</span>
+    <span class="n">draft_reply</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="s2">"anything"</span><span class="p">)</span>
+    <span class="n">call</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">calls</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="n">call</span><span class="p">[</span><span class="s2">"max_tokens"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">4096</span> <span class="ow">and</span> <span class="n">call</span><span class="p">[</span><span class="s2">"output_config"</span><span class="p">]</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"effort"</span><span class="p">:</span> <span class="s2">"medium"</span><span class="p">}</span>
 </code></pre></div>
 
 <p>These tests say nothing about whether the draft is good. They prove that when the model refuses, times out or returns something odd, your code does the right thing. Write one per failure path.</p>
@@ -406,6 +497,7 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
     <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 </code></pre></div>
 
+<p>That's the simplest form, a bar on the score itself. Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py"><code>05_eval_harness.py</code></a> is stricter: it gates on the lower end of the confidence interval and gives the safety field its own gates (module 09 explains when you need which).</p>
 <p>How to set it up so people don't switch it off in week two:</p>
 <ul>
 <li><strong>Two sets.</strong> A smoke set (20 to 30 cases, a couple of minutes) on every change that touches prompts, tools or model config. The full set before each release and on a nightly schedule</li>
@@ -415,7 +507,7 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 <li><strong>Cap the spend.</strong> A step limit and a token budget in the runner, so a bug can't burn a month's budget in CI</li>
 <li><strong>Keep the key out of forks.</strong> The eval job needs an API key. Run it only on trusted branches, from the pipeline's secret store</li>
 </ul>
-<h2 id="code-review-and-recovery">Code review and recovery<a class="anchor" href="#code-review-and-recovery" title="Permanent link">#</a></h2>
+<h2 id="code-review-and-recovery">Code review and recovery<a class="anchor" aria-label="Link to this section" href="#code-review-and-recovery">#</a></h2>
 <p>When AI writes a lot of the code, review becomes the core engineering skill.</p>
 <p>Reviewing (yours or the agent's):</p>
 <ul>
@@ -433,7 +525,7 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 <li><strong>Fix + add a test or eval case</strong> so it can't silently return</li>
 <li><strong>Write a short post incident note:</strong> what happened, impact, cause, fix, prevention</li>
 </ol>
-<h2 id="cicd-basics">CI/CD basics<a class="anchor" href="#cicd-basics" title="Permanent link">#</a></h2>
+<h2 id="cicd-basics">CI/CD basics<a class="anchor" aria-label="Link to this section" href="#cicd-basics">#</a></h2>
 <p>A minimal pipeline:</p>
 <div class="codehilite"><pre><span></span><code>push → lint + type check → unit tests → evals (on a small fast set) → build image → deploy to staging → smoke test → manual approve → deploy to production
 </code></pre></div>
@@ -444,7 +536,7 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 <li>Prompts and model choice are deployable config: version them and roll them out like code</li>
 <li>Keep secrets in the platform's secret store, never in the repo</li>
 </ul>
-<h2 id="production-deployment">Production deployment<a class="anchor" href="#production-deployment" title="Permanent link">#</a></h2>
+<h2 id="production-deployment">Production deployment<a class="anchor" aria-label="Link to this section" href="#production-deployment">#</a></h2>
 <ul>
 <li><strong>Containerise</strong> the service with Docker; one image runs everywhere</li>
 <li><strong>Environments:</strong> dev, staging, production. Separate data and credentials. (See the Replit case below)</li>
@@ -464,7 +556,7 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 <span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"uvicorn"</span><span class="p">,</span><span class="w"> </span><span class="s2">"main:app"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--host"</span><span class="p">,</span><span class="w"> </span><span class="s2">"0.0.0.0"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--port"</span><span class="p">,</span><span class="w"> </span><span class="s2">"8000"</span><span class="p">]</span>
 </code></pre></div>
 
-<h2 id="framework-agnostic-thinking">Framework agnostic thinking<a class="anchor" href="#framework-agnostic-thinking" title="Permanent link">#</a></h2>
+<h2 id="framework-agnostic-thinking">Framework agnostic thinking<a class="anchor" aria-label="Link to this section" href="#framework-agnostic-thinking">#</a></h2>
 <p>Customers run everything: Java monoliths, .NET, Rails, PHP, old Angular. The skills that transfer:</p>
 <ul>
 <li>Read the code and tests before writing anything</li>
@@ -472,16 +564,17 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 <li>Prefer a separate small service plus an integration over rewriting their app</li>
 <li>Match their conventions, even if you'd choose differently</li>
 </ul>
-<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Build the <code>/v1/drafts</code> endpoint and the streaming one. Call the streaming one with <code>curl -N</code> and watch the events arrive. <strong>Deliverable:</strong> the service plus the raw event output for one ticket from <a href="https://github.com/arafatomer66/FDE/blob/main/labs/data/tickets.jsonl">labs/data/tickets.jsonl</a></li>
 <li>Write unit tests with a fake client for four paths: normal reply, refusal, API error, empty ticket text. <strong>Deliverable:</strong> a passing test run that makes no network calls (turn your wifi off to prove it)</li>
 <li>Record three real responses as fixtures (scrub them), and write a replay test for each. <strong>Deliverable:</strong> the fixtures and tests</li>
-<li>Turn <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py">lab 05</a> into a gate: exit non zero under the bar, and print cases that changed since the last run. Wire it into a pipeline (GitHub Actions on a personal repo is fine). <strong>Deliverable:</strong> one green run, and one red run caused by a deliberately bad prompt</li>
+<li><a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py">Lab 05</a> is already a gate: it exits non zero when a gate fails, and its <code>--save</code> and <code>--compare</code> options show which cases changed between two runs. Wire it into a pipeline (GitHub Actions on a personal repo is fine) so a failed gate blocks the merge and the changed cases are printed in the job log. <strong>Deliverable:</strong> one green run, and one red run caused by a deliberately bad prompt</li>
 <li>Add Postgres: a <code>drafts</code> table storing ticket ID, prompt version, model, output, tokens, latency and feedback, with a migration. <strong>Deliverable:</strong> the migration and a query that shows thumbs down rate per prompt version</li>
 <li>Containerise it, deploy to a staging environment, put drafting behind a feature flag, and practise a rollback. <strong>Deliverable:</strong> a short post incident note for the "incident" you simulated</li>
+<li>Run <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py">lab 11</a>, then build the same thing in Postgres: chunk the policy pages in <code>labs/data/docs/</code>, embed them with a model you pick, and run the fused query above. Write 50 questions with the right chunk marked. <strong>Deliverable:</strong> a table of recall@5 and MRR for vector only, keyword only and fused, plus which embedding model you used and why</li>
 </ol>
-<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
 <li>Your unit tests with a fake client all pass. A colleague says "great, the AI works". What's wrong with that sentence?</li>
 <li>The eval gate fails on a PR that only changed a CSS file. What does that tell you, and what do you fix?</li>
@@ -499,12 +592,12 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 <li>Split them. A small smoke set on changes that touch prompts or model config, the full set nightly and before every release, with hard zero rules in both. Removing the gate entirely means the first person to find a regression is a customer.</li>
 </ol>
 </details>
-<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">Real world<a class="anchor" aria-label="Link to this section" href="#real-world">#</a></h2>
 <ul>
 <li>The Replit incident shows why development and production must be separated, with real permissions and backups. See <a href="../real-world.html#9-a-coding-agent-deletes-production">Real world #9</a></li>
 <li>Morgan Stanley tuned retrieval as their document library grew. Plan for re-indexing and retrieval evals from day one, and note they had an eval framework in place before any use case shipped, which is the gate described above. See <a href="../real-world.html#4-morgan-stanley-builds-evals-before-shipping">#4</a></li>
 </ul>
-<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">You're done when<a class="anchor" aria-label="Link to this section" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/19-full-stack-delivery.html#1abd989e" ><span>You've shipped a FastAPI (or similar) service with Postgres, tests, a Dockerfile and a deployed staging environment</li>
 <li class="task"><label><input type="checkbox" data-key="guide/19-full-stack-delivery.html#6322d29b" ><span>You've built hybrid search with pgvector and measured hit rate on 50 questions</li>
@@ -553,12 +646,13 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

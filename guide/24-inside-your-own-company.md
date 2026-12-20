@@ -69,17 +69,17 @@ Nobody can act on that. Which retrieval? How often? Blocking how?
 
 Fictional example. The product behaviour described is made up for illustration.
 
-> **Title.** No way to restrict retrieval by document status, so archived policy versions get cited
+> **Title.** No way to restrict retrieval by document status, so superseded policy versions get cited
 >
-> **Customer and context.** Harbor Freight Co., support drafting pilot, 15 agents, week 4 of 6. Policies live in Confluence, where old versions stay in the same space with "(old)" in the title.
+> **Customer and context.** Harbor Freight Co., support drafting pilot, 15 agents, week 4 of 6. Policies live in Confluence. The current ones are in a "Support Policies: Current" space. An older space with superseded versions was never archived, and our index was pointed at both.
 >
 > **What they were trying to do.** Draft replies that cite the current damage policy only.
 >
-> **What happened.** In week 4 a draft cited the superseded 24 hour damage window. The current policy says 48 hours. An agent caught it in review. Reproduction: the attached ticket and the two attached policy pages, with our standard retrieval settings.
+> **What happened.** In week 4 a draft cited the superseded 24 hour damage window. The current policy says 48 hours. An agent caught it in review. In discovery we were told there was one current version of each policy, and we didn't check. Reproduction: the attached ticket and the two attached policy pages, with our standard retrieval settings.
 >
-> **Impact.** A wrong policy sent to a customer is a guardrail in this pilot (target: zero). One near miss so far. The same pattern exists in about 30 of their policy pages. The risk blocks the scale decision to 60 agents.
+> **Impact.** A wrong policy sent to a customer is a guardrail in this pilot (target: zero). One near miss so far. The old space holds about 30 superseded pages. The risk blocks the scale decision to 60 agents.
 >
-> **Workaround.** We moved current policies into a separate space and pointed retrieval only at that. It took the customer's support lead about half a day and depends on them keeping the two spaces tidy by hand.
+> **Workaround.** We limited the index to the current space. It took a day including a new eval case, and it depends on the customer's support team keeping old versions out of that space by hand.
 >
 > **How common.** Likely any customer whose knowledge base keeps old versions next to new ones. I've seen the same thing at one other customer.
 >

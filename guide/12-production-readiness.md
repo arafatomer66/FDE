@@ -60,11 +60,71 @@ A span schema that has worked for me. The `gen_ai.*` names follow OpenTelemetry'
 }
 ```
 
+**Making it real with OpenTelemetry.** The schema is the what. This is the how, in Python, using the `opentelemetry-api` and `opentelemetry-sdk` packages. Lab [`13_tracing.py`](../labs/13_tracing.py) is the full version wrapped around the lab 03 agent loop.
+
+Set it up once when the service starts:
+
+```python
+from opentelemetry import trace
+from opentelemetry.sdk.resources import Resource
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import BatchSpanProcessor, ConsoleSpanExporter
+from opentelemetry.trace import Status, StatusCode
+
+provider = TracerProvider(resource=Resource.create({"service.name": "draft-service"}))
+provider.add_span_processor(BatchSpanProcessor(ConsoleSpanExporter()))   # swap the exporter in production
+trace.set_tracer_provider(provider)
+tracer = trace.get_tracer("draft_reply")
+```
+
+Then one span around the task, and one around every model call and tool call inside it. Spans opened inside another span become its children, which is what builds the tree:
+
+```python
+def traced_model_call(client, step: int, **request):
+    with tracer.start_as_current_span("model_call") as span:
+        span.set_attribute("gen_ai.request.model", request["model"])
+        span.set_attribute("app.step", step)
+        response = client.messages.create(**request)
+        span.set_attribute("gen_ai.usage.input_tokens", response.usage.input_tokens)
+        span.set_attribute("gen_ai.usage.output_tokens", response.usage.output_tokens)
+        span.set_attribute("app.cache_read_tokens", response.usage.cache_read_input_tokens or 0)
+        span.set_attribute("app.stop_reason", response.stop_reason)
+        return response
+
+
+def traced_tool(name: str, args: dict, run):
+    # record_exception=False: by default the span stores the exception message, which can quote the input
+    with tracer.start_as_current_span(f"tool {name}", record_exception=False) as span:
+        span.set_attribute("app.tool.name", name)
+        span.set_attribute("app.tool.arg_names", sorted(args))        # names, not values
+        try:
+            result = run(**args)
+            span.set_attribute("app.tool.result_chars", len(str(result)))
+            return result
+        except Exception as exc:
+            span.set_status(Status(StatusCode.ERROR, type(exc).__name__))   # the type, not the message
+            raise
+
+
+def draft_reply(client, ticket_id: str, agent_id: str, prompt_version: str, ticket_text: str):
+    with tracer.start_as_current_span("draft_reply", record_exception=False) as task:
+        task.set_attribute("app.task", "draft_reply")
+        task.set_attribute("app.ticket_id", ticket_id)
+        task.set_attribute("app.user_id", agent_id)
+        task.set_attribute("app.prompt_version", prompt_version)
+        task.set_attribute("app.ticket_chars", len(ticket_text))
+        ...   # the agent loop: call traced_model_call and traced_tool from here
+```
+
+For production you replace `ConsoleSpanExporter` with an OTLP exporter pointed at the customer's collector. The rest of the code doesn't change, which is the point of using the standard.
+
+**The rule: no raw customer text in span attributes.** Ticket text, the customer's name, email, phone and address, the prompt, the model's reply and tool results all stay out. Span attributes get copied into the tracing backend, its indexes, its exports and often a vendor's cloud, with a wide audience and a retention period that nobody set with customer data in mind. And you can't delete one customer's data from a trace store when they ask. Put in IDs, counts, sizes, versions, durations and outcomes: `app.ticket_id`, `app.ticket_chars`, `app.stop_reason`. If you need the content to debug or to build evals, write it to the restricted store keyed by the trace ID, and look it up from there. Watch the side doors too. An exception message can quote the input that caused it, and OpenTelemetry's Python SDK records the message and stack trace on the span by default when an exception escapes it. That's why `traced_tool` switches that off and records only the exception type, and why the task span switches it off too, since the same exception passes through it on the way up. And don't put whole tool arguments in a span name or attribute. An order number is an internal ID and usually fine. The delivery address that came back with it is not.
+
 Notes:
 
 - **Prompt version and flag on every span.** When quality drops you'll want to split by them
 - **Record usage per model call, sum per task.** Cost per ticket is the sum over the trace
-- **Decide what content to record.** Full prompts and outputs are the most useful thing for debugging and for building evals, and the most sensitive. Common setup: metadata always, content only in a restricted store with short retention, PII masked
+- **Decide where content is recorded.** Full prompts and outputs are the most useful thing for debugging and for building evals, and the most sensitive. Following the rule above: metadata in spans always, content only in a restricted store with short retention, PII masked, linked by trace ID
 - **Use what they already run.** If the customer has Datadog, Honeycomb, Grafana or similar, send spans there instead of adding a new tool. The Anthropic SDKs can emit OpenTelemetry spans themselves (a beta feature as I write this), and you wrap them in your own task span
 
 Dashboards: volume, latency (p50/p95/p99), error rate, cost per day and per task, cache read share, quality score from sampled evals, user feedback rate (thumbs, edit distance on drafts).
@@ -188,7 +248,7 @@ How that looks at Harbor Freight:
 
 | Leg | What we did |
 |-----|-------------|
-| Private data | Order lookup is scoped in code to the customer on the ticket. The model can't ask for another customer's order, whatever it's told |
+| Private data | Order lookup is scoped in code to the customer on the ticket. The customer ID comes from the ticket record, never from the model, so a lookup for anyone else's order comes back as not found, whatever the ticket text says. Lab [`03_agent_loop.py`](../labs/03_agent_loop.py) does it this way |
 | Untrusted content | Ticket text and attachments go in a labelled data block. Tool results from outside systems are treated the same way |
 | Way out | The agent has no send tool. It writes a draft into the ticket, and a human agent sends it. No web fetch, no outbound HTTP from the service except to the model endpoint, Zendesk and the orders DB (enforced at the network, not in the prompt) |
 
@@ -321,7 +381,7 @@ If the customer asks something the docs don't answer, say "I'll get that in writ
 
 ## Practice
 
-1. Add tracing to the agent from module 04, lab 03: one trace per task, a span per model call and per tool call, with the attributes from the schema above. Deliverable: a screenshot or JSON dump of one full trace, and the cost of that task computed from its spans
+1. Run lab [`13_tracing.py`](../labs/13_tracing.py) and read one trace of the lab 03 agent: one trace per task, a span per model call and per tool call. Then extend it: add the attributes from the schema above that it doesn't have yet (prompt version, flag, cost), and check every attribute against the no raw customer text rule. Deliverable: a JSON dump of one full trace, the cost of that task computed from its spans, and a one line note per attribute you removed or replaced with an ID or a count
 2. Build the cost model for your own project in a spreadsheet: no caching, with caching (measure your real cache read share), with batch for one background job. Deliverable: the sheet and a two sentence summary for a sponsor
 3. Do the rate limit sum for a made up peak of 50 tasks a minute with 4 model calls each. Deliverable: the three peak numbers, and what you'd change if input tokens per minute were the one that doesn't fit
 4. Draw your agent's data flow and do the three leg check. Deliverable: the diagram with each leg marked present or removed, and how it's enforced (code, network or human)

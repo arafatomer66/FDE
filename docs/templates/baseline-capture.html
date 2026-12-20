@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/templates/baseline-capture.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,10 +100,10 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Reference</div>
-      <h1 id="baseline-capture">Baseline capture<a class="anchor" href="#baseline-capture" title="Permanent link">#</a></h1>
+      <h1 id="baseline-capture">Baseline capture<a class="anchor" aria-label="Link to this section" href="#baseline-capture">#</a></h1>
 <p>Measure how the work is done today, before anyone touches the new tool. Start in week 0. If you can pull history from their systems you can have a baseline in days. If you have to observe or log, allow two weeks. Get the method agreed in writing, because a disputed baseline kills a good result. Filled in example: <a href="../case-study/documents.html#6-baseline-capture">case study documents</a>.</p>
-<p><strong>Use case:</strong>  <strong>Group measured:</strong>  <strong>Period:</strong> from ___ to ___ (aim for 2 weeks)  <strong>Captured by:</strong>  <strong>Method agreed by:</strong></p>
-<h2 id="1-method">1. Method<a class="anchor" href="#1-method" title="Permanent link">#</a></h2>
+<p><strong>Use case:</strong>  <strong>Pilot group:</strong>  <strong>Comparison group (same work, no tool during the pilot):</strong>  <strong>Period:</strong> from ___ to ___ (aim for 2 weeks)  <strong>Captured by:</strong>  <strong>Method agreed by:</strong></p>
+<h2 id="1-method">1. Method<a class="anchor" aria-label="Link to this section" href="#1-method">#</a></h2>
 <p>Pick what fits. More than one is better.</p>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="templates/baseline-capture.html#0880f222" ><span>System data (timestamps, volumes from their tools). Historical data counts and is the fastest</li>
@@ -114,7 +114,7 @@
 </ul>
 <p><strong>Why this method:</strong></p>
 <p><strong>Who pulled the data, with what query or report:</strong> (keep it, you'll run the same one at the end)</p>
-<h2 id="2-definitions">2. Definitions<a class="anchor" href="#2-definitions" title="Permanent link">#</a></h2>
+<h2 id="2-definitions">2. Definitions<a class="anchor" aria-label="Link to this section" href="#2-definitions">#</a></h2>
 <p>Agree these before you measure. Most baseline arguments are really definition arguments.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -157,21 +157,26 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="3-metrics">3. Metrics<a class="anchor" href="#3-metrics" title="Permanent link">#</a></h2>
+<h2 id="3-metrics">3. Metrics<a class="anchor" aria-label="Link to this section" href="#3-metrics">#</a></h2>
+<p>Measure the comparison group with the same report over the same period. Leave its columns empty only if there really is no second group, and say so in section 4.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Metric</th>
 <th>Source</th>
-<th>Sample size</th>
-<th>Value</th>
-<th>Spread (range or median)</th>
+<th>Pilot group: sample size</th>
+<th>Pilot group: value</th>
+<th>Comparison group: sample size</th>
+<th>Comparison group: value</th>
+<th>Spread (range, median or standard deviation)</th>
 <th>Notes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Time per task</td>
+<td></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -185,9 +190,13 @@
 <td></td>
 <td></td>
 <td></td>
+<td></td>
+<td></td>
 </tr>
 <tr>
 <td>Volume per month</td>
+<td></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -201,9 +210,13 @@
 <td></td>
 <td></td>
 <td></td>
+<td></td>
+<td></td>
 </tr>
 <tr>
 <td>Quality score</td>
+<td></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -217,6 +230,8 @@
 <td></td>
 <td></td>
 <td></td>
+<td></td>
+<td></td>
 </tr>
 <tr>
 <td>User effort (survey)</td>
@@ -225,16 +240,53 @@
 <td></td>
 <td></td>
 <td></td>
+<td></td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="4-comparison-plan">4. Comparison plan<a class="anchor" href="#4-comparison-plan" title="Permanent link">#</a></h2>
-<ul>
-<li><strong>Same people before and after, or a comparison group?</strong></li>
-<li><strong>Measurement window at the end of the pilot:</strong> which weeks</li>
-<li><strong>Same query, same definitions:</strong> yes / no (if no, why)</li>
-</ul>
-<h2 id="5-caveats">5. Caveats<a class="anchor" href="#5-caveats" title="Permanent link">#</a></h2>
+<p>For any metric that comes from a sample (a QA score on 5% of tickets, a survey), write the sample size and the spread of one item. You need both to set a guardrail margin that chance won't trip (<a href="../guide/10-delivery-methodology.html">module 10</a> has the sum).</p>
+<h2 id="4-comparison-plan">4. Comparison plan<a class="anchor" aria-label="Link to this section" href="#4-comparison-plan">#</a></h2>
+<p>A before and after on one group can't tell the tool from the calendar. Use both comparisons when you can.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pilot group: who, how many, how picked</td>
+<td></td>
+</tr>
+<tr>
+<td>Comparison group: who, how many, why they're comparable</td>
+<td></td>
+</tr>
+<tr>
+<td>How the comparison group is kept off the tool, and when they get it</td>
+<td></td>
+</tr>
+<tr>
+<td>Measurement window at the end of the pilot (same weeks for both groups)</td>
+<td></td>
+</tr>
+<tr>
+<td>Same query, same definitions for both groups and both windows?</td>
+<td>yes / no (if no, why)</td>
+</tr>
+<tr>
+<td>What gets reported</td>
+<td>Pilot group's change minus the comparison group's change</td>
+</tr>
+<tr>
+<td>If there is no comparison group: why not, and what you'll do instead (a longer baseline, to see how much the number moves on its own)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-caveats">5. Caveats<a class="anchor" aria-label="Link to this section" href="#5-caveats">#</a></h2>
 <p>What might make this baseline unfair?</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -266,7 +318,12 @@
 <td></td>
 </tr>
 <tr>
-<td>Small sample</td>
+<td>Small sample (a guardrail margin narrower than about twice its own noise)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>The comparison group differs from the pilot group (mix of work, experience, shift)</td>
 <td></td>
 <td></td>
 </tr>
@@ -277,7 +334,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="6-sign-off">6. Sign off<a class="anchor" href="#6-sign-off" title="Permanent link">#</a></h2>
+<h2 id="6-sign-off">6. Sign off<a class="anchor" aria-label="Link to this section" href="#6-sign-off">#</a></h2>
 <p>"We agree this is a fair baseline and the method above will be used for the final results."</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -330,12 +387,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

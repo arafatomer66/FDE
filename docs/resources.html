@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="bn/resources.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="roadmap.html">Roadmap</a>
 <a class="nav-link" href="skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,9 +100,9 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Reference</div>
-      <h1 id="resources">Resources<a class="anchor" href="#resources" title="Permanent link">#</a></h1>
+      <h1 id="resources">Resources<a class="anchor" aria-label="Link to this section" href="#resources">#</a></h1>
 <p>Hand picked. Every link was opened and checked on 20 December 2026. Links rot, so if one is dead, search for the title.</p>
-<h2 id="courses-and-learning-paths">Courses and learning paths<a class="anchor" href="#courses-and-learning-paths" title="Permanent link">#</a></h2>
+<h2 id="courses-and-learning-paths">Courses and learning paths<a class="anchor" aria-label="Link to this section" href="#courses-and-learning-paths">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -134,7 +134,7 @@
 </tbody>
 </table></div>
 <p>Starting from zero? The free beginner resources (CS50, The Odin Project, FastAPI tutorial, SQLBolt and more) are in <a href="prerequisites.html">PREREQUISITES.md</a>, week by week.</p>
-<h2 id="docs-youll-live-in">Docs you'll live in<a class="anchor" href="#docs-youll-live-in" title="Permanent link">#</a></h2>
+<h2 id="docs-youll-live-in">Docs you'll live in<a class="anchor" aria-label="Link to this section" href="#docs-youll-live-in">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -181,7 +181,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="security-risk-and-compliance">Security, risk and compliance<a class="anchor" href="#security-risk-and-compliance" title="Permanent link">#</a></h2>
+<h2 id="security-risk-and-compliance">Security, risk and compliance<a class="anchor" aria-label="Link to this section" href="#security-risk-and-compliance">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -200,7 +200,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="essential-reading">Essential reading<a class="anchor" href="#essential-reading" title="Permanent link">#</a></h2>
+<h2 id="essential-reading">Essential reading<a class="anchor" aria-label="Link to this section" href="#essential-reading">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -251,7 +251,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="adoption-and-change">Adoption and change<a class="anchor" href="#adoption-and-change" title="Permanent link">#</a></h2>
+<h2 id="adoption-and-change">Adoption and change<a class="anchor" aria-label="Link to this section" href="#adoption-and-change">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -266,13 +266,13 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="books">Books<a class="anchor" href="#books" title="Permanent link">#</a></h2>
+<h2 id="books">Books<a class="anchor" aria-label="Link to this section" href="#books">#</a></h2>
 <ul>
 <li><a href="https://www.momtestbook.com"><em>The Mom Test</em></a> by Rob Fitzpatrick: how to ask questions that get honest answers (discovery)</li>
 <li><em>Crossing the Chasm</em> by Geoffrey Moore: early adopters vs everyone else (adoption)</li>
 <li><em>The Pyramid Principle</em> by Barbara Minto: lead with the point (writing for execs)</li>
 </ul>
-<h2 id="job-hunting">Job hunting<a class="anchor" href="#job-hunting" title="Permanent link">#</a></h2>
+<h2 id="job-hunting">Job hunting<a class="anchor" aria-label="Link to this section" href="#job-hunting">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -291,7 +291,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="tools-to-be-fluent-in">Tools to be fluent in<a class="anchor" href="#tools-to-be-fluent-in" title="Permanent link">#</a></h2>
+<h2 id="tools-to-be-fluent-in">Tools to be fluent in<a class="anchor" aria-label="Link to this section" href="#tools-to-be-fluent-in">#</a></h2>
 <ul>
 <li>One LLM SDK in Python and TypeScript</li>
 <li>One coding agent</li>
@@ -300,7 +300,7 @@
 <li>OpenTelemetry plus a dashboard</li>
 <li>Docker, Terraform, one cloud</li>
 </ul>
-<h2 id="real-world-cases">Real world cases<a class="anchor" href="#real-world-cases" title="Permanent link">#</a></h2>
+<h2 id="real-world-cases">Real world cases<a class="anchor" aria-label="Link to this section" href="#real-world-cases">#</a></h2>
 <p>See <a href="real-world.html">REAL-WORLD.md</a> for ten sourced stories and what each one teaches.</p>
       <nav class="prev-next"><a class="pn prev" href="templates/index.html"><small>Previous</small><span>Templates</span></a><a class="pn next" href="glossary.html"><small>Next</small><span>Glossary</span></a></nav>
       <footer class="doc-foot">
@@ -330,12 +330,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="assets/app.js" defer></script>
 </body>
 </html>

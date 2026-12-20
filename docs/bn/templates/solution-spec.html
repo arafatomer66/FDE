@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../templates/solution-spec.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,16 +100,16 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রেফারেন্স</div>
-      <h1 id="solution-spec-feature-slice">Solution spec: [ফিচার / slice]<a class="anchor" href="#solution-spec-feature-slice" title="Permanent link">#</a></h1>
+      <h1 id="solution-spec-feature-slice">Solution spec: [ফিচার / slice]<a class="anchor" aria-label="এই অংশের লিংক" href="#solution-spec-feature-slice">#</a></h1>
 <p>প্রতিটা slice এর জন্য একটা করে লেখো, বানানোর আগে। দুই থেকে চার পাতা। ওদের engineer রা এটা রিভিউ করে, আবার coding agent কে যে brief দাও সেটার কাজও এটা দিয়েই চলে। Acceptance criteria পূরণ করতে না পারলে বুঝবে slice টা তুমি এখনো বোঝোনি। পূরণ করা উদাহরণ: <a href="../../bn/case-study/documents.html#9-solution-spec">কেস স্টাডি ডকুমেন্ট</a>।</p>
 <p><strong>ভার্সন:</strong>  <strong>লেখক:</strong>  <strong>তারিখ:</strong>  <strong>রিভিউ করেছেন (কাস্টমার এর business owner):</strong>  <strong>রিভিউ করেছেন (ওঁদের engineer রা):</strong>  <strong>রিভিউ করেছেন (সিকিউরিটি):</strong></p>
-<h2 id="1-problem-and-goal">1. সমস্যা আর লক্ষ্য<a class="anchor" href="#1-problem-and-goal" title="Permanent link">#</a></h2>
+<h2 id="1-problem-and-goal">1. সমস্যা আর লক্ষ্য<a class="anchor" aria-label="এই অংশের লিংক" href="#1-problem-and-goal">#</a></h2>
 <p>এক প্যারাগ্রাফ। <a href="../../bn/templates/pilot-plan.html">pilot প্ল্যান</a> আর <a href="../../bn/templates/process-map.html">প্রসেস ম্যাপ</a> এর লিংক দাও।</p>
-<h2 id="2-users-and-stories">2. ইউজার আর story<a class="anchor" href="#2-users-and-stories" title="Permanent link">#</a></h2>
+<h2 id="2-users-and-stories">2. ইউজার আর story<a class="anchor" aria-label="এই অংশের লিংক" href="#2-users-and-stories">#</a></h2>
 <ul>
 <li>একজন [ইউজার] হিসেবে আমি [capability] চাই, যাতে [outcome] হয়</li>
 </ul>
-<h2 id="3-requirements">3. Requirements<a class="anchor" href="#3-requirements" title="Permanent link">#</a></h2>
+<h2 id="3-requirements">3. Requirements<a class="anchor" aria-label="এই অংশের লিংক" href="#3-requirements">#</a></h2>
 <p><strong>Functional</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -166,7 +166,7 @@
 </table></div>
 <p><strong>সীমাবদ্ধতা</strong> (কোথায় চলবে, data residency, অনুমোদিত service, ওঁদের coding standard)</p>
 <p>-</p>
-<h2 id="4-acceptance-criteria">4. Acceptance criteria<a class="anchor" href="#4-acceptance-criteria" title="Permanent link">#</a></h2>
+<h2 id="4-acceptance-criteria">4. Acceptance criteria<a class="anchor" aria-label="এই অংশের লিংক" href="#4-acceptance-criteria">#</a></h2>
 <p>প্রতিটা থেকে একটা টেস্ট বা একটা eval case হয়।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -188,7 +188,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="5-architecture">5. Architecture<a class="anchor" href="#5-architecture" title="Permanent link">#</a></h2>
+<h2 id="5-architecture">5. Architecture<a class="anchor" aria-label="এই অংশের লিংক" href="#5-architecture">#</a></h2>
 <ul>
 <li>Diagram এর লিংক</li>
 <li>Component গুলো আর কোনটা কোথায় চলে</li>
@@ -214,7 +214,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="6-data-flow">6. Data flow<a class="anchor" href="#6-data-flow" title="Permanent link">#</a></h2>
+<h2 id="6-data-flow">6. Data flow<a class="anchor" aria-label="এই অংশের লিংক" href="#6-data-flow">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -238,7 +238,7 @@
 </tbody>
 </table></div>
 <p>এই টেবিলের কাস্টমার কে দেখানোর ভার্সনটা যায় <a href="../../bn/templates/security-one-pager.html">সিকিউরিটি one pager</a> এ।</p>
-<h2 id="7-interfaces">7. Interface<a class="anchor" href="#7-interfaces" title="Permanent link">#</a></h2>
+<h2 id="7-interfaces">7. Interface<a class="anchor" aria-label="এই অংশের লিংক" href="#7-interfaces">#</a></h2>
 <p>API contract, tool definition, event। OpenAPI বা schema ফাইলের লিংক দাও।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -260,7 +260,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="8-failure-modes">8. Failure mode<a class="anchor" href="#8-failure-modes" title="Permanent link">#</a></h2>
+<h2 id="8-failure-modes">8. Failure mode<a class="anchor" aria-label="এই অংশের লিংক" href="#8-failure-modes">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -297,19 +297,19 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="9-security-and-access">9. সিকিউরিটি আর access<a class="anchor" href="#9-security-and-access" title="Permanent link">#</a></h2>
+<h2 id="9-security-and-access">9. সিকিউরিটি আর access<a class="anchor" aria-label="এই অংশের লিংক" href="#9-security-and-access">#</a></h2>
 <p>Auth, permission, secret, logging, prompt injection ঠেকানোর ব্যবস্থা। <a href="../../bn/templates/security-one-pager.html">সিকিউরিটি one pager</a> এর লিংক দাও।</p>
-<h2 id="10-evaluation">10. Evaluation<a class="anchor" href="#10-evaluation" title="Permanent link">#</a></h2>
+<h2 id="10-evaluation">10. Evaluation<a class="anchor" aria-label="এই অংশের লিংক" href="#10-evaluation">#</a></h2>
 <ul>
 <li>Eval set: কত বড়, case গুলো কোথা থেকে এল, reference গুলো কে grade করেছেন</li>
 <li>Release bar: ship হওয়ার আগে একটা change কে যে স্কোরে পৌঁছাতে হবে</li>
 <li>কীভাবে চালাবে: <code>command here</code></li>
 </ul>
-<h2 id="11-observability">11. Observability<a class="anchor" href="#11-observability" title="Permanent link">#</a></h2>
+<h2 id="11-observability">11. Observability<a class="anchor" aria-label="এই অংশের লিংক" href="#11-observability">#</a></h2>
 <p>কী কী log হয়, কোন dashboard, কোন alert কার কাছে যায়।</p>
-<h2 id="12-rollout-and-rollback">12. Rollout আর rollback<a class="anchor" href="#12-rollout-and-rollback" title="Permanent link">#</a></h2>
+<h2 id="12-rollout-and-rollback">12. Rollout আর rollback<a class="anchor" aria-label="এই অংশের লিংক" href="#12-rollout-and-rollback">#</a></h2>
 <p>কে আগে পাবেন, feature flag, কীভাবে বন্ধ করা যায়।</p>
-<h2 id="13-estimate">13. Estimate<a class="anchor" href="#13-estimate" title="Permanent link">#</a></h2>
+<h2 id="13-estimate">13. Estimate<a class="anchor" aria-label="এই অংশের লিংক" href="#13-estimate">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -330,9 +330,9 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="14-out-of-scope">14. Scope এর বাইরে<a class="anchor" href="#14-out-of-scope" title="Permanent link">#</a></h2>
+<h2 id="14-out-of-scope">14. Scope এর বাইরে<a class="anchor" aria-label="এই অংশের লিংক" href="#14-out-of-scope">#</a></h2>
 <p>-</p>
-<h2 id="15-open-questions">15. খোলা প্রশ্ন<a class="anchor" href="#15-open-questions" title="Permanent link">#</a></h2>
+<h2 id="15-open-questions">15. খোলা প্রশ্ন<a class="anchor" aria-label="এই অংশের লিংক" href="#15-open-questions">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -385,12 +385,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

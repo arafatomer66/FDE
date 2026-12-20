@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../templates/risk-register.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,11 +100,11 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রেফারেন্স</div>
-      <h1 id="risk-register">রিস্ক রেজিস্টার<a class="anchor" href="#risk-register" title="Permanent link">#</a></h1>
+      <h1 id="risk-register">রিস্ক রেজিস্টার<a class="anchor" aria-label="এই অংশের লিংক" href="#risk-register">#</a></h1>
 <p>প্রথম সপ্তাহেই এটা খোলো। প্রতি সপ্তাহে champion এর সাথে বসে, মুখে বলে বলে রিভিউ করো। রিস্ক মানে যা ঘটতে পারে। একবার ঘটে গেলে সেটা issue: issue এর টেবিলে সরিয়ে নাও আর কাজে নামো। পূরণ করা উদাহরণ: <a href="../../bn/case-study/documents.html#11-risk-register">কেস স্টাডি ডকুমেন্ট</a>।</p>
 <p><strong>প্রজেক্ট:</strong>  <strong>Owner (FDE):</strong>  <strong>শেষ পুরো রিভিউ:</strong></p>
 <p>Likelihood আর Impact: L / M / H। Status: Open / Watching / Mitigated / Happened / Closed।</p>
-<h2 id="risks">রিস্ক<a class="anchor" href="#risks" title="Permanent link">#</a></h2>
+<h2 id="risks">রিস্ক<a class="anchor" aria-label="এই অংশের লিংক" href="#risks">#</a></h2>
 <p>প্রথম নয়টা সারি আমি প্রায় প্রতিটা AI pilot এ দেখি। যেগুলো খাটে রেখে দাও, সামলানোর উপায়গুলো নিজের মতো বদলে নাও, নিজেরগুলো যোগ করো।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -188,7 +188,7 @@
 <td></td>
 <td>L</td>
 <td>H</td>
-<td>পরপর দুইটা কাজের সেশন বাদ</td>
+<td>পরপর দুটো কাজের সেশন বাদ</td>
 <td>দুইজন champion, sponsor কে সাপ্তাহিক নোট</td>
 <td></td>
 <td>Open</td>
@@ -244,7 +244,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="issues-risks-that-happened">Issue (যে রিস্কগুলো ঘটে গেছে)<a class="anchor" href="#issues-risks-that-happened" title="Permanent link">#</a></h2>
+<h2 id="issues-risks-that-happened">Issue (যে রিস্কগুলো ঘটে গেছে)<a class="anchor" aria-label="এই অংশের লিংক" href="#issues-risks-that-happened">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -271,7 +271,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="how-to-score">স্কোর দেবে কীভাবে<a class="anchor" href="#how-to-score" title="Permanent link">#</a></h2>
+<h2 id="how-to-score">স্কোর দেবে কীভাবে<a class="anchor" aria-label="এই অংশের লিংক" href="#how-to-score">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -319,12 +319,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="bn/glossary.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="roadmap.html">Roadmap</a>
 <a class="nav-link" href="skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,18 +100,20 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Reference</div>
-      <h1 id="glossary">Glossary<a class="anchor" href="#glossary" title="Permanent link">#</a></h1>
+      <h1 id="glossary">Glossary<a class="anchor" aria-label="Link to this section" href="#glossary">#</a></h1>
 <p>Plain definitions for the terms used across the guide. Where a term has a home module, it's in brackets.</p>
-<h2 id="ai-and-api-terms">AI and API terms<a class="anchor" href="#ai-and-api-terms" title="Permanent link">#</a></h2>
+<h2 id="ai-and-api-terms">AI and API terms<a class="anchor" aria-label="Link to this section" href="#ai-and-api-terms">#</a></h2>
 <ul>
 <li><strong>Adaptive thinking:</strong> how current Claude models reason before answering. The model decides when and how much to think. You steer the depth with effort, not with an on/off switch (04)</li>
 <li><strong>Agent:</strong> a model running in a loop, calling tools until a task is done (04)</li>
 <li><strong>Batch API:</strong> sending many requests to be processed asynchronously at a lower price, with results matched back by your own ID. For work nobody is waiting on (04)</li>
+<li><strong>Chunking:</strong> splitting documents into pieces small enough to retrieve and paste into a prompt. Split by section or heading, and keep the title with each piece (04, 19)</li>
 <li><strong>Compaction:</strong> replacing the older part of a long conversation with a summary so it fits in the context window. Lossy, so important state should also live outside the model (04)</li>
 <li><strong>Computer use:</strong> the model operating a screen with mouse and keyboard through screenshots. For systems with no API (04)</li>
 <li><strong>Context engineering:</strong> deciding what goes into the model's context for each step, in what order, and what stays out (04)</li>
 <li><strong>Context window:</strong> how much text the model can consider at once</li>
 <li><strong>Effort:</strong> the setting that controls how much reasoning and how many tokens a model spends on a request (<code>low</code> to <code>max</code> on Claude). Higher means more thorough, slower and more expensive. Defaults differ by model, so set it explicitly (04, 05)</li>
+<li><strong>Embedding:</strong> a list of numbers that an embedding model produces for a piece of text, so that texts with similar meaning sit close together. It's what vector search compares. The embedding model is a separate choice from the chat model (19)</li>
 <li><strong>Extended thinking:</strong> the older name for letting a model reason before it answers, with a fixed token budget you turned on or off. On current Claude models this is replaced by adaptive thinking plus effort. On Claude Opus 5.5 thinking can't be turned off and a fixed budget is rejected</li>
 <li><strong>Grounding:</strong> making the model answer from provided sources</li>
 <li><strong>Hallucination:</strong> confident output that isn't true or supported</li>
@@ -125,25 +127,31 @@
 <li><strong>Prompt caching:</strong> reusing a processed prompt prefix to save cost and latency. Works only while the prefix stays byte for byte identical (04)</li>
 <li><strong>Prompt injection:</strong> instructions hidden in data that try to steer the model. Defended with architecture (limited tools, no way to send data out), not with prompt wording alone (12)</li>
 <li><strong>RAG:</strong> retrieval augmented generation, fetching relevant docs and putting them in context (04)</li>
+<li><strong>Reciprocal rank fusion (RRF):</strong> a way to merge two ranked result lists, such as keyword and vector search, using positions only. Each list gives a result 1 divided by (60 plus its rank), and the sums decide the final order (19)</li>
+<li><strong>Reranking:</strong> a second, slower pass over the top results of a search, where a model scores each one against the query and you keep the best few. Use it when the right chunk is found but ranked too low (19)</li>
 <li><strong>Skill:</strong> a packaged folder of instructions, scripts and resources a model loads when relevant (08)</li>
 <li><strong>Streaming:</strong> receiving the model's output piece by piece as it's generated, instead of waiting for the whole response (04)</li>
 <li><strong>Structured output:</strong> model output in a fixed schema (usually JSON)</li>
 <li><strong>Subagent:</strong> a separate model run with its own context window that a lead agent hands a task to and gets a short result back from (04)</li>
+<li><strong>Token:</strong> the unit a model reads and writes, a word or a piece of a word. Prices, context windows, output limits and rate limits are all counted in tokens (04)</li>
 <li><strong>Tool use:</strong> the model requesting your code run a defined function</li>
 </ul>
-<h2 id="evaluation-terms">Evaluation terms<a class="anchor" href="#evaluation-terms" title="Permanent link">#</a></h2>
+<h2 id="evaluation-terms">Evaluation terms<a class="anchor" aria-label="Link to this section" href="#evaluation-terms">#</a></h2>
 <ul>
 <li><strong>Cohen's kappa:</strong> a measure of agreement between two graders (for example a model judge and a human) that corrects for the agreement you'd get by chance. 0 is chance level, 1 is perfect (09)</li>
 <li><strong>Confidence interval:</strong> the range a measured score could plausibly fall in given the sample size. 18 of 20 correct is "somewhere between about 70% and 97%" (09)</li>
 <li><strong>Confusion matrix:</strong> a table of what the grader or classifier said against what was true, so you can see which kind of mistake it makes (09)</li>
 <li><strong>Eval / eval set:</strong> a set of real examples with expected outcomes used to measure quality (09)</li>
+<li><strong>Groundedness:</strong> whether every claim in an answer is supported by the sources the model was given. Different from correctness: an answer can be grounded in the wrong or an out of date source (09)</li>
 <li><strong>Held out set:</strong> eval cases you never tune on, kept to check that improvements are real (09)</li>
 <li><strong>Model as judge:</strong> using a model to grade another model's output. Needs calibrating against human labels before you trust it (09)</li>
 <li><strong>MRR (mean reciprocal rank):</strong> a retrieval metric. For each question take 1 divided by the position of the first correct result, then average. Shows how high the right result lands (09)</li>
 <li><strong>Recall@k:</strong> a retrieval metric. Of the results that should have been found, the share that appear in the top k (09)</li>
+<li><strong>McNemar's test:</strong> a test for comparing two versions on the same cases. It looks only at the cases where they disagree and asks whether the split could be luck (09)</li>
 <li><strong>Release gate:</strong> thresholds on the eval, agreed in advance, that a change must clear before it ships (09)</li>
+<li><strong>Task success rate:</strong> for an agent, the share of test tasks where the tool calls and the end state were all as expected, checked by code (09)</li>
 </ul>
-<h2 id="production-and-security-terms">Production and security terms<a class="anchor" href="#production-and-security-terms" title="Permanent link">#</a></h2>
+<h2 id="production-and-security-terms">Production and security terms<a class="anchor" aria-label="Link to this section" href="#production-and-security-terms">#</a></h2>
 <ul>
 <li><strong>Egress control:</strong> limiting where a system can send data (which hosts, which channels), enforced at the network or in code (12)</li>
 <li><strong>Feature flag:</strong> a runtime switch that decides which version of something (a prompt, a model) each user gets, so you can roll out gradually and roll back without a deploy (12)</li>
@@ -153,9 +161,11 @@
 <li><strong>OWASP Top 10 for LLM Applications:</strong> a published list of the main security risks for LLM systems, useful as a shared checklist with security teams (12)</li>
 <li><strong>Rate limit:</strong> a cap on how much you can call an API in a period, usually counted in requests and in input and output tokens per minute (12)</li>
 <li><strong>Rollback:</strong> returning to the previous known good version of a prompt, model or release (12)</li>
+<li><strong>Span:</strong> one timed step inside a trace, such as a model call or a tool call, with attributes like model, token counts and stop reason. Keep raw customer text out of span attributes (12)</li>
+<li><strong>Trace:</strong> the record of one task from start to finish, made of spans arranged as a tree. It answers "what happened to this ticket?" (12)</li>
 <li><strong>ZDR (zero data retention):</strong> an arrangement with a model provider under which prompts and responses are not stored after the response is returned, apart from limited legal and misuse exceptions. Agreed per organisation and limited to eligible features (12)</li>
 </ul>
-<h2 id="delivery-and-customer-terms">Delivery and customer terms<a class="anchor" href="#delivery-and-customer-terms" title="Permanent link">#</a></h2>
+<h2 id="delivery-and-customer-terms">Delivery and customer terms<a class="anchor" aria-label="Link to this section" href="#delivery-and-customer-terms">#</a></h2>
 <ul>
 <li><strong>ADKAR:</strong> a change management model: Awareness, Desire, Knowledge, Ability, Reinforcement. A way to check what each group of users still needs before they'll adopt something</li>
 <li><strong>Baseline:</strong> how the work performs today, measured before the pilot</li>
@@ -198,12 +208,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="assets/app.js" defer></script>
 </body>
 </html>

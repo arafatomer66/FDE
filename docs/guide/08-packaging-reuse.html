@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/guide/08-packaging-reuse.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,12 +100,12 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Build</div>
-      <h1 id="08-packaging-what-works">08. Packaging what works<a class="anchor" href="#08-packaging-what-works" title="Permanent link">#</a></h1>
+      <h1 id="08-packaging-what-works">08. Packaging what works<a class="anchor" aria-label="Link to this section" href="#08-packaging-what-works">#</a></h1>
 <blockquote>
 <p><strong>Time:</strong> about 5 hours · <strong>Before this:</strong> modules 04, 06, 07 · <strong>You'll be able to:</strong> package prompts, skills, tools and runbooks so the customer's team can run and change them without you</p>
 </blockquote>
 <p>You will leave. What you built has to keep working, and the customer's team has to be able to change it. Packaging is how you make that happen. The test is simple: could their engineer fix a bad reply on a Tuesday when you're unreachable?</p>
-<h2 id="what-to-package">What to package<a class="anchor" href="#what-to-package" title="Permanent link">#</a></h2>
+<h2 id="what-to-package">What to package<a class="anchor" aria-label="Link to this section" href="#what-to-package">#</a></h2>
 <ul>
 <li><strong>Prompts:</strong> versioned, in the repo, with notes on why each part exists</li>
 <li><strong>Skills:</strong> a folder with instructions (<code>SKILL.md</code>), scripts and reference files that a model loads when the task matches. Great for repeatable workflows like "write a weekly sales summary in our format" or "review a contract against our playbook"</li>
@@ -114,10 +114,10 @@
 <li><strong>Runbooks:</strong> what to do when it breaks, how to update prompts, how to add a new data source</li>
 <li><strong>Config:</strong> model, limits, feature flags, all in one place and documented</li>
 </ul>
-<h2 id="skills">Skills<a class="anchor" href="#skills" title="Permanent link">#</a></h2>
+<h2 id="skills">Skills<a class="anchor" aria-label="Link to this section" href="#skills">#</a></h2>
 <p>A skill is a folder. The only required file is <code>SKILL.md</code>: a short block of YAML frontmatter, then instructions in markdown. The model sees just the name and description of every installed skill up front, and loads the full instructions only when a task matches. That's why the description matters so much, and why detail belongs in separate files that load on demand.</p>
 <p>The format is an open one (<a href="https://agentskills.io/specification">Agent Skills specification</a>), and Anthropic publishes examples at <a href="https://github.com/anthropics/skills">github.com/anthropics/skills</a>. In Claude Code a project skill lives at <code>.claude/skills/&lt;skill-name&gt;/SKILL.md</code> and can also be run by hand as <code>/skill-name</code> (<a href="https://code.claude.com/docs/en/skills">docs</a>).</p>
-<h3 id="skeleton">Skeleton<a class="anchor" href="#skeleton" title="Permanent link">#</a></h3>
+<h3 id="skeleton">Skeleton<a class="anchor" aria-label="Link to this section" href="#skeleton">#</a></h3>
 <div class="codehilite"><pre><span></span><code>---
 name: skill-name
 <span class="gu">description: What it does and when to use it. Write the words a user would actually say.</span>
@@ -150,7 +150,7 @@ Exactly what to produce.
 <li>Keep <code>SKILL.md</code> under about 500 lines. Move detail into <code>references/</code>, deterministic work into <code>scripts/</code>, templates into <code>assets/</code></li>
 <li>Link reference files with relative paths, one level deep</li>
 </ul>
-<h3 id="worked-example-draft-a-damaged-item-reply">Worked example: draft a damaged item reply<a class="anchor" href="#worked-example-draft-a-damaged-item-reply" title="Permanent link">#</a></h3>
+<h3 id="worked-example-draft-a-damaged-item-reply">Worked example: draft a damaged item reply<a class="anchor" aria-label="Link to this section" href="#worked-example-draft-a-damaged-item-reply">#</a></h3>
 <p>For Harbor Freight (our fictional customer), agents on Team B answer damaged item tickets all day. The folder:</p>
 <div class="codehilite"><pre><span></span><code>.claude/skills/damaged-item-reply/
 ├── SKILL.md
@@ -204,7 +204,7 @@ Not for lost parcels or late deliveries (those are WISMO tickets).
 <li><strong>An honest escape hatch.</strong> The AGENT NOTE line tells the human where the model wasn't sure</li>
 <li><strong>Tested.</strong> Run it on 10 real past tickets with the support lead before handing over. Those 10 become eval cases</li>
 </ul>
-<h2 id="prompt-versioning">Prompt versioning<a class="anchor" href="#prompt-versioning" title="Permanent link">#</a></h2>
+<h2 id="prompt-versioning">Prompt versioning<a class="anchor" aria-label="Link to this section" href="#prompt-versioning">#</a></h2>
 <p>A prompt is code. It lives in the repo, changes through review, and every output records which version made it.</p>
 <div class="codehilite"><pre><span></span><code>prompts/
 ├── damaged_item_reply/
@@ -231,7 +231,7 @@ Not for lost parcels or late deliveries (those are WISMO tickets).
 <li><strong>Log the version with every output.</strong> <code>prompt_version: damaged_item_reply/v3</code> and the model ID go in the same log row as the draft. When someone reports a bad reply you can tell which prompt wrote it</li>
 <li><strong>Roll out like code.</strong> New version to a few agents behind a flag, watch, then everyone. Rollback is changing one config value</li>
 </ol>
-<h2 id="runbooks">Runbooks<a class="anchor" href="#runbooks" title="Permanent link">#</a></h2>
+<h2 id="runbooks">Runbooks<a class="anchor" aria-label="Link to this section" href="#runbooks">#</a></h2>
 <p>A runbook is for someone stressed, at a bad time, who didn't build the thing. Short, numbered, copy and paste. One entry (example):</p>
 <div class="codehilite"><pre><span></span><code><span class="gu">## Agents report drafts citing an old policy</span>
 
@@ -248,7 +248,7 @@ Not for lost parcels or late deliveries (those are WISMO tickets).
 </code></pre></div>
 
 <p>Write one entry per failure you actually saw during the pilot, plus the standard ones: errors spike, slow responses, quality drop, cost spike, a source system changed. The <a href="../templates/handoff.html">handoff template</a> has the table.</p>
-<h2 id="what-a-good-handover-package-looks-like">What a good handover package looks like<a class="anchor" href="#what-a-good-handover-package-looks-like" title="Permanent link">#</a></h2>
+<h2 id="what-a-good-handover-package-looks-like">What a good handover package looks like<a class="anchor" aria-label="Link to this section" href="#what-a-good-handover-package-looks-like">#</a></h2>
 <p>Everything in their repo, nothing only on your laptop:</p>
 <div class="codehilite"><pre><span></span><code>support-drafting/
 ├── README.md              what it does, what it doesn't, how to run it locally
@@ -270,7 +270,7 @@ Not for lost parcels or late deliveries (those are WISMO tickets).
 </code></pre></div>
 
 <p>Then prove it works without you. In the last two weeks their engineer makes a real change alone: edits a prompt, runs the evals, opens the PR, deploys, and rolls it back once for practice. You watch and say nothing. Whatever they had to ask you goes into the docs.</p>
-<h2 id="handoff-checklist">Handoff checklist<a class="anchor" href="#handoff-checklist" title="Permanent link">#</a></h2>
+<h2 id="handoff-checklist">Handoff checklist<a class="anchor" aria-label="Link to this section" href="#handoff-checklist">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/08-packaging-reuse.html#7048b185" ><span>Code in their repo, through their review process</li>
 <li class="task"><label><input type="checkbox" data-key="guide/08-packaging-reuse.html#8818de5a" ><span>Their engineers have made at least one change themselves while you watched</li>
@@ -281,7 +281,7 @@ Not for lost parcels or late deliveries (those are WISMO tickets).
 <li class="task"><label><input type="checkbox" data-key="guide/08-packaging-reuse.html#2cfb0e44" ><span>Your own access removed or reduced on an agreed date</li>
 </ul>
 <p>See <a href="../templates/handoff.html">templates/handoff.md</a>.</p>
-<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Write a skill for one of your own repeat tasks (a weekly status note, a PR description in your team's format). Use the skeleton. <strong>Deliverable:</strong> the skill folder, used for real for a week</li>
 <li>Build the <code>damaged-item-reply</code> skill above with a real <code>claim_window.py</code> and three made up policy outcomes. Write 10 sample damaged item tickets yourself (some outside the claim window, some with no order number) and run it on them. <strong>Deliverable:</strong> the 10 drafts with your pass or fail mark and the reason for each fail</li>
@@ -289,7 +289,7 @@ Not for lost parcels or late deliveries (those are WISMO tickets).
 <li>Write three runbook entries for a project of yours in the format above. Hand them to someone who didn't build it and watch them follow one. <strong>Deliverable:</strong> the entries plus what they got stuck on</li>
 <li>Fill in the <a href="../templates/handoff.html">handoff template</a> for the same project</li>
 </ol>
-<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
 <li>Your skill works when you type its name, but the model never picks it up on its own. Where do you look first?</li>
 <li>Your <code>SKILL.md</code> has grown to 900 lines because the whole damage policy is pasted in. What's the problem and the fix?</li>
@@ -307,12 +307,12 @@ Not for lost parcels or late deliveries (those are WISMO tickets).
 <li>No. It lowers the odds. The control is that no tool can issue a refund, eligibility is computed in code, and a human sends the reply. Instructions shape behaviour and code limits it.</li>
 </ol>
 </details>
-<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">Real world<a class="anchor" aria-label="Link to this section" href="#real-world">#</a></h2>
 <ul>
 <li>Morgan Stanley's rollout leaned on an eval framework that experts kept using as the system changed. An eval set the customer can run themselves is the most valuable thing in your handover package. See <a href="../real-world.html#4-morgan-stanley-builds-evals-before-shipping">Real world #4</a></li>
 <li>MIT NANDA found most pilots stall before they become part of how the business works. A pilot that only its builder can change is one of those. See <a href="../real-world.html#2-most-ai-pilots-go-nowhere">Real world #2</a></li>
 </ul>
-<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">You're done when<a class="anchor" aria-label="Link to this section" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/08-packaging-reuse.html#0c5dac86" ><span>You've written a skill for one of your own repeat tasks and used it for a week</li>
 <li class="task"><label><input type="checkbox" data-key="guide/08-packaging-reuse.html#57bcb971" ><span>You've versioned a prompt with a changelog that records the eval score for each change</li>
@@ -352,12 +352,13 @@ Not for lost parcels or late deliveries (those are WISMO tickets).
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

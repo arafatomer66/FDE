@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>24. নিজের কোম্পানির ভেতরে · FDE ফিল্ড গাইড</title>
-<meta name="description" content="একজন FDE এর অর্ধেক stakeholder তার নিজের কোম্পানির ভেতরেই। এই অর্ধেকটার জন্য কেউ তোমাকে ট্রেনিং দেয় না। খারাপভাবে সামলালে তুমি হয়ে যাও সেই engineer, যে…">
+<meta name="description" content="একজন FDE এর অর্ধেক stakeholder তার নিজের কোম্পানির ভেতরেই। এই অর্ধেকটার জন্য কেউ তোমাকে ট্রেনিং দেয় না। খারাপভাবে সামলালে তুমি হয়ে যাও সেই ইঞ্জিনিয়ার, যে…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
 <meta property="og:title" content="24. নিজের কোম্পানির ভেতরে">
-<meta property="og:description" content="একজন FDE এর অর্ধেক stakeholder তার নিজের কোম্পানির ভেতরেই। এই অর্ধেকটার জন্য কেউ তোমাকে ট্রেনিং দেয় না। খারাপভাবে সামলালে তুমি হয়ে যাও সেই engineer, যে…">
+<meta property="og:description" content="একজন FDE এর অর্ধেক stakeholder তার নিজের কোম্পানির ভেতরেই। এই অর্ধেকটার জন্য কেউ তোমাকে ট্রেনিং দেয় না। খারাপভাবে সামলালে তুমি হয়ে যাও সেই ইঞ্জিনিয়ার, যে…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/guide/24-inside-your-own-company.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../guide/24-inside-your-own-company.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link active" aria-current="page" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link active" aria-current="page" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -99,18 +99,18 @@
   </aside>
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
-      <div class="eyebrow">রোল</div>
-      <h1 id="24-inside-your-own-company">24. নিজের কোম্পানির ভেতরে<a class="anchor" href="#24-inside-your-own-company" title="Permanent link">#</a></h1>
+      <div class="eyebrow">ডেলিভারি</div>
+      <h1 id="24-inside-your-own-company">24. নিজের কোম্পানির ভেতরে<a class="anchor" aria-label="এই অংশের লিংক" href="#24-inside-your-own-company">#</a></h1>
 <blockquote>
-<p><strong>সময়:</strong> প্রায় 2 ঘণ্টা · <strong>আগে পড়ো:</strong> মডিউল 00, 15, 17 · <strong>শেষে পারবে:</strong> নিজের account আর product টিমের সাথে ভালোভাবে কাজ করতে, এমন product feedback লিখতে যেটা নিয়ে সত্যিই কাজ হয়, সময়ের হিসাব ঠিকঠাক রাখতে, on site এ ভদ্রভাবে চলতে, pricing এর ঝামেলা থেকে দূরে থাকতে, আর পেছনে একটা case study রেখে যেতে</p>
+<p><strong>সময়:</strong> প্রায় 2 ঘণ্টা · <strong>আগে পড়ো:</strong> মডিউল 00, 15, 17 · <strong>শেষে পারবে:</strong> নিজের account আর product টিমের সাথে ভালোভাবে কাজ করতে, এমন product feedback লিখতে যেটা নিয়ে সত্যিই কাজ হয়, সময়ের হিসাব ঠিকঠাক রাখতে, on site এ ভদ্রভাবে চলতে, pricing এর ঝামেলা থেকে দূরে থাকতে, আর পেছনে একটা কেস স্টাডি রেখে যেতে</p>
 </blockquote>
-<p>একজন FDE এর অর্ধেক stakeholder তার নিজের কোম্পানির ভেতরেই। এই অর্ধেকটার জন্য কেউ তোমাকে ট্রেনিং দেয় না। খারাপভাবে সামলালে তুমি হয়ে যাও সেই engineer, যে কাস্টমারের ওখানে গিয়ে "ওদের লোক হয়ে গেছে", অথবা যার feedback কেউ পড়ে না। ভালোভাবে সামলালে product ভালো হয়, আর তোমার পরের engagement শুরু হয় এগিয়ে থেকে।</p>
-<h2 id="who-owns-what">কোনটা কার<a class="anchor" href="#who-owns-what" title="Permanent link">#</a></h2>
-<p>এই role গুলোর নাম কোম্পানি ভেদে আলাদা। তবে কে কীসের মালিক, সেই ভাগটা মোটামুটি একই থাকে।</p>
+<p>একজন FDE এর অর্ধেক stakeholder তার নিজের কোম্পানির ভেতরেই। এই অর্ধেকটার জন্য কেউ তোমাকে ট্রেনিং দেয় না। খারাপভাবে সামলালে তুমি হয়ে যাও সেই ইঞ্জিনিয়ার, যে কাস্টমারের ওখানে গিয়ে "ওদের লোক হয়ে গেছে", অথবা যার feedback কেউ পড়ে না। ভালোভাবে সামলালে product ভালো হয়, আর তোমার পরের engagement শুরু হয় এগিয়ে থেকে।</p>
+<h2 id="who-owns-what">কোনটা কার<a class="anchor" aria-label="এই অংশের লিংক" href="#who-owns-what">#</a></h2>
+<p>এই রোল গুলোর নাম কোম্পানি ভেদে আলাদা। তবে কে কীসের মালিক, সেই ভাগটা মোটামুটি একই থাকে।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Role</th>
+<th>রোল</th>
 <th>কীসের মালিক</th>
 <th>তোমার কাছে কী চায়</th>
 <th>তুমি ওদের কাছে কী চাও</th>
@@ -124,13 +124,13 @@
 <td>কী কথা দেওয়া হয়েছিল, SOW, কাস্টমারের ওখানে আসলে কে সিদ্ধান্ত নেয়</td>
 </tr>
 <tr>
-<td><strong>Solutions engineer</strong> (pre sales)</td>
+<td><strong>Solutions ইঞ্জিনিয়ার</strong> (pre sales)</td>
 <td>Deal এর আগের technical জয়</td>
 <td>ওরা যা শুরু করেছিল তার পরিষ্কার হাতবদল</td>
 <td>ওদের নোট, ডেমো environment, জানা আপত্তিগুলো</td>
 </tr>
 <tr>
-<td><strong>Customer success manager</strong></td>
+<td><strong>কাস্টমার success manager</strong></td>
 <td>তুমি চলে যাওয়ার পর দীর্ঘমেয়াদি adoption আর account এর স্বাস্থ্য</td>
 <td>ঠিকঠাক একটা handover, ব্যবহারের ডেটা, নাম ধরে owner</td>
 <td>Account এর ইতিহাস, কে কী, লম্বা সময়ের প্ল্যান</td>
@@ -180,8 +180,8 @@
 <li><strong>Roadmap product এর।</strong> ওদের হয়ে তুমি কখনো কোনো ফিচার বা তারিখের কথা দাও না</li>
 </ul>
 <p>কোনো কিছু কার সিদ্ধান্ত, বুঝতে না পারলে জিজ্ঞেস করো "এতে কি যা বিক্রি হয়েছিল, যা খরচ হয়, বা product যা করে, তার কোনোটা বদলায়?" উত্তর হ্যাঁ হলে, এটা একা তোমার না।</p>
-<h2 id="the-weekly-internal-sync">সাপ্তাহিক internal sync<a class="anchor" href="#the-weekly-internal-sync" title="Permanent link">#</a></h2>
-<p>তিরিশ মিনিট, প্রতি সপ্তাহে একই সময়ে, তুমি আর account টিম, দরকার মতো customer success আর product এর একজন যোগ দেয়। আগেই তিন লাইন পাঠিয়ে দাও, যাতে মিটিংটা সিদ্ধান্তের জন্য থাকে।</p>
+<h2 id="the-weekly-internal-sync">সাপ্তাহিক internal sync<a class="anchor" aria-label="এই অংশের লিংক" href="#the-weekly-internal-sync">#</a></h2>
+<p>তিরিশ মিনিট, প্রতি সপ্তাহে একই সময়ে, তুমি আর account টিম, দরকার মতো কাস্টমার success আর product এর একজন যোগ দেয়। আগেই তিন লাইন পাঠিয়ে দাও, যাতে মিটিংটা সিদ্ধান্তের জন্য থাকে।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -224,7 +224,7 @@
 </tbody>
 </table></div>
 <p>এই মিটিং এর নিয়ম: খারাপ খবর account টিম এখানেই শোনে, কাস্টমার ওদের বলার আগে। ব্যবসার দিকে কী হচ্ছে (renewal এর তারিখ, ওই account এ অন্য deal) সেটা তুমি শোনো, যাতে চোখ বেঁধে গিয়ে না পড়ো। আর কাস্টমার দাম বা contract নিয়ে যা জিজ্ঞেস করে, তা যায় এই agenda তে, তোমার উত্তরে না।</p>
-<h2 id="product-feedback-that-gets-acted-on">যে product feedback নিয়ে সত্যিই কাজ হয়<a class="anchor" href="#product-feedback-that-gets-acted-on" title="Permanent link">#</a></h2>
+<h2 id="product-feedback-that-gets-acted-on">যে product feedback নিয়ে সত্যিই কাজ হয়<a class="anchor" aria-label="এই অংশের লিংক" href="#product-feedback-that-gets-acted-on">#</a></h2>
 <p>তুমি এমন সব জিনিস দেখো যা হেড অফিসের কেউ দেখে না। তবু মাঠ থেকে আসা বেশিরভাগ feedback কেউ গায়ে মাখে না, কারণ সেটা আসে "কাস্টমার X চায়" হয়ে, প্রমাণ নেই, কতটা জরুরি তারও কোনো আন্দাজ নেই। Product manager রা সপ্তাহে এ রকম কয়েক ডজন পায়।</p>
 <p>Feedback কাজে লাগার মতো হয় যখন:</p>
 <ul>
@@ -237,26 +237,26 @@
 <li><strong>কতটা জরুরি, সৎভাবে।</strong> সবই জরুরি হলে কোনোটাই জরুরি না</li>
 </ul>
 <p>ব্যবহার করো <a href="../../bn/templates/product-feedback.html">templates/product-feedback.md</a>।</p>
-<h3 id="a-weak-version">দুর্বল একটা ভার্সন<a class="anchor" href="#a-weak-version" title="Permanent link">#</a></h3>
+<h3 id="a-weak-version">দুর্বল একটা ভার্সন<a class="anchor" aria-label="এই অংশের লিংক" href="#a-weak-version">#</a></h3>
 <blockquote>
 <p>"Harbor Freight এর সত্যিই আরও ভালো retrieval দরকার। এখনকারটা বারবার পুরনো ডকুমেন্ট তুলে আনছে। এটা pilot আটকে রাখছে। আমরা কি এটাকে অগ্রাধিকার দিতে পারি?"</p>
 </blockquote>
 <p>এটা নিয়ে কেউ কিছু করতে পারবে না। কোন retrieval? কত ঘন ঘন? আটকাচ্ছে কীভাবে?</p>
-<h3 id="a-strong-version">জোরালো একটা ভার্সন<a class="anchor" href="#a-strong-version" title="Permanent link">#</a></h3>
+<h3 id="a-strong-version">জোরালো একটা ভার্সন<a class="anchor" aria-label="এই অংশের লিংক" href="#a-strong-version">#</a></h3>
 <p>কাল্পনিক উদাহরণ। Product এর যে আচরণের কথা বলা হয়েছে তা বোঝানোর জন্য বানানো।</p>
 <blockquote>
-<p><strong>শিরোনাম।</strong> ডকুমেন্টের status ধরে retrieval সীমিত করার উপায় নেই, তাই archive হওয়া policy ভার্সন উদ্ধৃত হচ্ছে</p>
-<p><strong>কাস্টমার আর প্রেক্ষাপট।</strong> Harbor Freight Co., support drafting pilot, 15 জন agent, 6 সপ্তাহের মধ্যে সপ্তাহ 4। Policy গুলো থাকে Confluence এ, যেখানে পুরনো ভার্সনগুলো শিরোনামে "(old)" নিয়ে একই space এ থেকে যায়।</p>
-<p><strong>ওরা কী করার চেষ্টা করছিল।</strong> এমন উত্তর draft করা যা শুধু বর্তমান damage policy উদ্ধৃত করে।</p>
-<p><strong>কী হলো।</strong> সপ্তাহ 4 এ একটা draft বাতিল হয়ে যাওয়া 24 ঘণ্টার damage window উদ্ধৃত করেছে। বর্তমান policy তে আছে 48 ঘণ্টা। একজন agent review তে সেটা ধরেছে। Reproduction: সংযুক্ত টিকেট আর সংযুক্ত দুইটা policy পেজ, আমাদের standard retrieval settings দিয়ে।</p>
-<p><strong>প্রভাব।</strong> কাস্টমারের কাছে ভুল policy যাওয়া এই pilot এর একটা guardrail (target: শূন্য)। এ পর্যন্ত একটা near miss। একই প্যাটার্ন আছে ওদের প্রায় 30 টা policy পেজে। এই রিস্কটা 60 জন agent এ scale করার সিদ্ধান্ত আটকে রাখছে।</p>
-<p><strong>Workaround।</strong> আমরা বর্তমান policy গুলো আলাদা একটা space এ সরিয়েছি আর retrieval শুধু সেদিকে তাক করেছি। কাস্টমারের support lead এর প্রায় আধা দিন লেগেছে, আর এটা টিকে থাকবে ততদিনই যতদিন ওরা হাতে হাতে দুইটা space গুছিয়ে রাখে।</p>
+<p><strong>শিরোনাম।</strong> ডকুমেন্টের status ধরে retrieval সীমিত করার উপায় নেই, তাই বাতিল হয়ে যাওয়া policy ভার্সন উদ্ধৃত হচ্ছে</p>
+<p><strong>কাস্টমার আর প্রেক্ষাপট।</strong> Harbor Freight Co., সাপোর্ট ড্রাফটিং pilot, 15 জন agent, 6 সপ্তাহের মধ্যে সপ্তাহ 4। Policy গুলো থাকে Confluence এ। বর্তমানগুলো আছে "Support Policies: Current" নামের একটা space এ। বাতিল হয়ে যাওয়া ভার্সন নিয়ে পুরনো একটা space কখনো archive করা হয়নি, আর আমাদের index দুটোর দিকেই তাক করা ছিল।</p>
+<p><strong>ওরা কী করার চেষ্টা করছিল।</strong> এমন উত্তর ড্রাফট করা যা শুধু বর্তমান damage policy উদ্ধৃত করে।</p>
+<p><strong>কী হলো।</strong> সপ্তাহ 4 এ একটা ড্রাফট বাতিল হয়ে যাওয়া 24 ঘণ্টার damage window উদ্ধৃত করেছে। বর্তমান policy তে আছে 48 ঘণ্টা। একজন agent রিভিউ তে সেটা ধরেছে। Discovery তে আমাদের বলা হয়েছিল প্রতিটা policy র বর্তমান ভার্সন একটাই, আর আমরা সেটা যাচাই করিনি। Reproduction: সংযুক্ত টিকেট আর সংযুক্ত দুটো policy পেজ, আমাদের standard retrieval settings দিয়ে।</p>
+<p><strong>প্রভাব।</strong> কাস্টমারের কাছে ভুল policy যাওয়া এই pilot এর একটা guardrail (target: শূন্য)। এ পর্যন্ত একটা near miss। পুরনো space টায় বাতিল হয়ে যাওয়া প্রায় 30 টা পেজ আছে। এই রিস্কটা 60 জন agent এ scale করার সিদ্ধান্ত আটকে রাখছে।</p>
+<p><strong>Workaround।</strong> আমরা index টা শুধু বর্তমান space এ সীমিত করেছি। নতুন একটা eval কেস সহ এতে এক দিন লেগেছে, আর এটা টিকে থাকবে ততদিনই, যতদিন কাস্টমারের সাপোর্ট টিম হাতে হাতে পুরনো ভার্সনগুলো ওই space এর বাইরে রাখে।</p>
 <p><strong>কতটা সাধারণ।</strong> সম্ভবত যেকোনো কাস্টমার, যার knowledge base এ পুরনো ভার্সন নতুনের পাশেই থাকে। একই জিনিস আমি আরও একটা কাস্টমারের ওখানে দেখেছি।</p>
 <p><strong>প্রস্তাব।</strong> Retrieval এর সময় ডকুমেন্ট metadata র ওপর একটা filter (status, label বা শেষ আপডেটের তারিখ)।</p>
 <p><strong>কতটা জরুরি।</strong> Workaround থাকায় আজ কিছু আটকাচ্ছে না। তবে প্রতিটা knowledge base deployment থেকে হাতে করা একটা ধাপ কমে যেত।</p>
 </blockquote>
 <p>জমা দেওয়ার পর: বলো এটা কোথায় গেছে আর তুমি কী আশা করছ, একবার follow up করো, আর এরপর কী হবে সেটা নিয়ে কাস্টমারকে সত্যি কথা বলো। "আমি এটা আমাদের product টিমের কাছে তুলেছি। তারিখের কথা দিতে পারছি না। এর মধ্যে workaround টা চলবে।" কখনো বোলো না "এটা roadmap এ আছে", যদি না product তোমাকে লিখিতভাবে তা বলে থাকে।</p>
-<h2 id="time-tracking-and-utilisation-in-plain-terms">সময়ের হিসাব আর utilisation, সোজা কথায়<a class="anchor" href="#time-tracking-and-utilisation-in-plain-terms" title="Permanent link">#</a></h2>
+<h2 id="time-tracking-and-utilisation-in-plain-terms">সময়ের হিসাব আর utilisation, সোজা কথায়<a class="anchor" aria-label="এই অংশের লিংক" href="#time-tracking-and-utilisation-in-plain-terms">#</a></h2>
 <p>অনেক FDE আর services টিম তোমাকে প্রজেক্ট ধরে ধরে ঘণ্টার হিসাব লিখতে বলে। আমলাতন্ত্র মনে হয়। কিন্তু এভাবেই কোম্পানি জানে একটা engagement এ আসলে কত খরচ হয়, contract সময়ভিত্তিক হলে কীভাবে bill করবে, আর পরেরটার জন্য কে ফাঁকা আছে।</p>
 <p>যে শব্দগুলো শুনবে:</p>
 <ul>
@@ -270,13 +270,13 @@
 <ul>
 <li>রোজ লেখো। দুই মিনিট লাগে। শুক্রবারে বসে পুরো সপ্তাহ মনে করে লিখলে যা বের হয় তা গল্প</li>
 <li>সৎভাবে লেখো। ঘণ্টা ফুলিয়ে লেখা অসততা, আর বাড়তি ঘণ্টা লুকালে পরের FDE এর জন্য পরের estimate ভুল হয়</li>
-<li>প্রতিটা entry তে ছোট একটা নোট দাও ("orders DB integration", "user sessions on site")। এটাই তোমার case study আর ভবিষ্যতের estimate এর কাঁচামাল</li>
+<li>প্রতিটা entry তে ছোট একটা নোট দাও ("orders DB integration", "ইউজার sessions on site")। এটাই তোমার কেস স্টাডি আর ভবিষ্যতের estimate এর কাঁচামাল</li>
 <li>প্ল্যানের চেয়ে দ্রুত ঘণ্টা পুড়লে, তোমার lead আর account টিমকে এখনই জানাও, কারণসহ</li>
-<li>ম্যানেজারকে জিজ্ঞেস করো আবার ব্যবহার করা যায় এমন tooling, product feedback আর case study কীভাবে গোনা হয়। উত্তর যদি হয় "গোনা হয় না", তাহলে সেটা নিয়ে একটা আলাপ হওয়া দরকার, কারণ এই জিনিসগুলোই পরের engagement কে দ্রুত করে</li>
+<li>ম্যানেজারকে জিজ্ঞেস করো আবার ব্যবহার করা যায় এমন tooling, product feedback আর কেস স্টাডি কীভাবে গোনা হয়। উত্তর যদি হয় "গোনা হয় না", তাহলে সেটা নিয়ে একটা আলাপ হওয়া দরকার, কারণ এই জিনিসগুলোই পরের engagement কে দ্রুত করে</li>
 </ul>
-<h2 id="on-site-and-travel">On site আর যাতায়াত<a class="anchor" href="#on-site-and-travel" title="Permanent link">#</a></h2>
+<h2 id="on-site-and-travel">On site আর যাতায়াত<a class="anchor" aria-label="এই অংশের লিংক" href="#on-site-and-travel">#</a></h2>
 <p>তুমি অন্যের অফিসে অতিথি, আর পুরো সময়টা তুমি তোমার কোম্পানির প্রতিনিধি, দুপুরের খাওয়ার সময়ও।</p>
-<p><strong>যাওয়ার আগে।</strong> Champion এর সাথে নিশ্চিত করে নাও: বিল্ডিং এ ঢোকা, একটা ডেস্ক, তোমার ল্যাপটপের জন্য network access, কার সাথে কখন দেখা হচ্ছে। কাস্টমারের visitor আর security নিয়ম পড়ে নাও। কিছু বুক করার আগে নিজের কোম্পানির travel আর expense policy দেখে নাও, আর SOW তে দেখো কাস্টমার কী কী খরচ দিতে রাজি হয়েছে।</p>
+<p><strong>যাওয়ার আগে।</strong> Champion এর সাথে নিশ্চিত করে নাও: বিল্ডিং এ ঢোকা, একটা ডেস্ক, তোমার ল্যাপটপের জন্য network অ্যাক্সেস, কার সাথে কখন দেখা হচ্ছে। কাস্টমারের visitor আর security নিয়ম পড়ে নাও। কিছু বুক করার আগে নিজের কোম্পানির travel আর expense policy দেখে নাও, আর SOW তে দেখো কাস্টমার কী কী খরচ দিতে রাজি হয়েছে।</p>
 <p><strong>ওখানে থাকার সময়।</strong></p>
 <ul>
 <li>ওদের নিয়ম মানো, ওদের নিজেদের লোক না মানলেও: badge, escort, clean desk, না জিজ্ঞেস করে স্ক্রিন বা হোয়াইটবোর্ডের ছবি তোলা না</li>
@@ -290,9 +290,9 @@
 <li>উপহার আর আপ্যায়ন: কিছু নেওয়ার বা দেওয়ার আগে তোমার কোম্পানির আর ওদের policy জেনে নাও। Regulated আর সরকারি খাতের কাস্টমাররা কড়া হতে পারে</li>
 </ul>
 <p><strong>পরে।</strong> সেদিনই তোমার নোট আর action গুলো পাঠিয়ে দাও। Expense তাড়াতাড়ি আর সৎভাবে জমা দাও। যে তোমার visit এর ব্যবস্থা করেছে তাকে ধন্যবাদ দাও।</p>
-<h2 id="pricing-awareness">Pricing নিয়ে সচেতনতা<a class="anchor" href="#pricing-awareness" title="Permanent link">#</a></h2>
+<h2 id="pricing-awareness">Pricing নিয়ে সচেতনতা<a class="anchor" aria-label="এই অংশের লিংক" href="#pricing-awareness">#</a></h2>
 <p>দাম তুমি ঠিক করো না, বলোও না। কিন্তু কাস্টমার শেষ পর্যন্ত কত দেবে তা অনেকটাই ঠিক হয় তোমার ডিজাইনের সিদ্ধান্তে, তাই pricing কীভাবে কাজ করে সেটা তোমার জানা দরকার।</p>
-<h3 id="how-ai-products-are-usually-priced">AI product এর দাম সাধারণত যেভাবে ধরা হয়<a class="anchor" href="#how-ai-products-are-usually-priced" title="Permanent link">#</a></h3>
+<h3 id="how-ai-products-are-usually-priced">AI product এর দাম সাধারণত যেভাবে ধরা হয়<a class="anchor" aria-label="এই অংশের লিংক" href="#how-ai-products-are-usually-priced">#</a></h3>
 <ul>
 <li><strong>ব্যবহার অনুযায়ী।</strong> Model API এর bill সাধারণত token হিসাবে হয়, input আর output token এর দাম আলাদা, আর model tier ভেদে দামে অনেক ফারাক। যত বেশি টেক্সট পাঠাবে আর তৈরি করবে, খরচ তত বেশি</li>
 <li><strong>প্রতি seat।</strong> কর্মীদের জন্য assistant ধরনের product প্রায়ই ইউজার প্রতি, মাস প্রতি subscription</li>
@@ -301,23 +301,23 @@
 <li><strong>Services।</strong> তোমার নিজের সময় আলাদা বিক্রি হতে পারে (fixed price বা time and materials), অথবা deal এর ভেতরেই ধরা থাকতে পারে</li>
 </ul>
 <p>আসল contract এ প্রায়ই এগুলো মিশিয়ে থাকে। কিছু ডিজাইন করার আগে account টিমকে জিজ্ঞেস করে নাও এই কাস্টমার কোন মডেলে আছে।</p>
-<h3 id="why-cost-per-task-matters">Cost per task কেন জরুরি<a class="anchor" href="#why-cost-per-task-matters" title="Permanent link">#</a></h3>
+<h3 id="why-cost-per-task-matters">Cost per task কেন জরুরি<a class="anchor" aria-label="এই অংশের লিংক" href="#why-cost-per-task-matters">#</a></h3>
 <p>একটা pilot সব target ছুঁয়েও scale এ গিয়ে ফেল করতে পারে, যদি প্রতিটা কাজে যা বাঁচে তার চেয়ে খরচ বেশি হয়। Cost per task শুরুতেই বের করো আর প্রতি সপ্তাহে নজর রাখো:</p>
 <div class="codehilite"><pre><span></span><code>Cost per task = (input tokens × input price + output tokens × output price) × model calls per task
                 + any tool, search or hosting cost per task
 </code></pre></div>
 
-<p>তারপর তোমার ROI মডেলের (<a href="../../bn/guide/15-engagement-playbook.html">মডিউল 15</a>) value per task এর সাথে মিলিয়ে দেখো। কাল্পনিক Harbor Freight উদাহরণে, 14,560 টা draft এ মাসে প্রায় $400 model খরচ মানে প্রতি draft এ 3 সেন্টের কম, বিপরীতে agent এর কয়েক মিনিট সময় বাঁচছে। এটা আরামদায়ক margin। কিন্তু দুই মিনিটের কাজ বাঁচাতে যে লম্বা agent loop একটা top tier model এ চল্লিশটা call করে, সেটা আলাদা গল্প।</p>
+<p>তারপর তোমার ROI মডেলের (<a href="../../bn/guide/15-engagement-playbook.html">মডিউল 15</a>) value per task এর সাথে মিলিয়ে দেখো। কাল্পনিক Harbor Freight উদাহরণে, 14,560 টা ড্রাফট এ মাসে প্রায় $400 model খরচ মানে প্রতি ড্রাফট এ 3 সেন্টের কম, বিপরীতে agent এর কয়েক মিনিট সময় বাঁচছে। এটা আরামদায়ক margin। কিন্তু দুই মিনিটের কাজ বাঁচাতে যে লম্বা agent loop একটা top tier model এ চল্লিশটা call করে, সেটা আলাদা গল্প।</p>
 <p>Cost per task যা যা দিয়ে নড়ে, তার সবই তোমার হাতে: কোন model tier ব্যবহার করছ, প্রতি call এ কতটা context পাঠাচ্ছ, একটা কাজে কয়টা call লাগছে, বারবার আসা context তুমি cache করছ কি না, আর যে কাজ জরুরি না সেটা batch এ চালানো যায় কি না। এই সিদ্ধান্তগুলো আছে <a href="../../bn/guide/05-platform-decisions.html">মডিউল 05</a> এ। দাম নাও provider এর official pricing পেজ থেকে, এখনকারটা, কখনো স্মৃতি থেকে না, কারণ দাম বদলায়।</p>
 <p>তোমার মাপা cost per task আর আনুমানিক volume account টিমকে দাও। এটা দিয়েই ওরা deal এর সাইজ ঠিকঠাক করতে পারে।</p>
-<h3 id="never-quote-prices-yourself">নিজে কখনো দাম বোলো না<a class="anchor" href="#never-quote-prices-yourself" title="Permanent link">#</a></h3>
-<p>কাস্টমার তোমাকেই জিজ্ঞেস করবে, কারণ ওরা তোমাকেই বিশ্বাস করে। "60 জন agent এর সবার জন্য মোটামুটি কত পড়বে?" উত্তর দিলে উপকার হচ্ছে মনে হয়। দিও না। Discount, commitment আর contract এর এমন শর্ত আছে যা তুমি জানো না, তাই তোমার নম্বরটা ভুল হবে, আর বিশ্বস্ত engineer এর মুখের একটা ভুল নম্বর পুরো দরকষাকষির anchor হয়ে যায়।</p>
+<h3 id="never-quote-prices-yourself">নিজে কখনো দাম বোলো না<a class="anchor" aria-label="এই অংশের লিংক" href="#never-quote-prices-yourself">#</a></h3>
+<p>কাস্টমার তোমাকেই জিজ্ঞেস করবে, কারণ ওরা তোমাকেই বিশ্বাস করে। "60 জন agent এর সবার জন্য মোটামুটি কত পড়বে?" উত্তর দিলে উপকার হচ্ছে মনে হয়। দিও না। Discount, commitment আর contract এর এমন শর্ত আছে যা তুমি জানো না, তাই তোমার নম্বরটা ভুল হবে, আর বিশ্বস্ত ইঞ্জিনিয়ার এর মুখের একটা ভুল নম্বর পুরো দরকষাকষির anchor হয়ে যায়।</p>
 <p>যা বলবে:</p>
 <blockquote>
 <p>"Pricing এর ব্যাপারটা [account executive এর নাম] দেখেন, আর আমি আপনাকে ভুল কোনো নম্বর দিতে চাই না। আমি যা দিতে পারি তা হলো pilot এ আমরা যে ব্যবহার মেপেছি: মোটামুটি কতগুলো টিকেট, আর প্রতিটায় কতটা model ব্যবহার লাগে। আমি আজই সেটা [নাম] কে পাঠিয়ে দিচ্ছি, যাতে quote টা আসল ডেটার ওপর দাঁড়ায়।"</p>
 </blockquote>
 <p>তারপর ঠিক সেটাই করো। একই নিয়ম খাটে discount, contract এর শর্ত, ফ্রি extension আর "ওটা আমরা এমনিই দিয়ে দেব" এর বেলায়। এগুলো দেওয়ার মালিক তুমি না।</p>
-<h2 id="internal-case-studies">Internal case study<a class="anchor" href="#internal-case-studies" title="Permanent link">#</a></h2>
+<h2 id="internal-case-studies">Internal কেস স্টাডি<a class="anchor" aria-label="এই অংশের লিংক" href="#internal-case-studies">#</a></h2>
 <p>Engagement শেষ হলে তুমি এমন সব জিনিস জানো যা পরের FDE এর কয়েক সপ্তাহ বাঁচিয়ে দিত। দুই সপ্তাহের মধ্যে না লিখলে ওগুলো হারিয়ে যায়। এক বা দুই পাতা, সহকর্মীদের জন্য, সৎভাবে (<a href="../../bn/templates/internal-case-study.html">templates/internal-case-study.md</a>)।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -353,7 +353,7 @@
 </tr>
 <tr>
 <td><strong>প্ল্যানের তুলনায় timeline</strong></td>
-<td>সময়টা আসলে কোথায় গেল। Access? Review? Build?</td>
+<td>সময়টা আসলে কোথায় গেল। অ্যাক্সেস? রিভিউ? Build?</td>
 </tr>
 <tr>
 <td><strong>আবার ব্যবহার করার মতো জিনিস</strong></td>
@@ -373,22 +373,22 @@
 </tr>
 </tbody>
 </table></div>
-<p>Internal আর external আলাদা ডকুমেন্ট। Internal টা খোলামেলা, আর তাতে গোপনীয় তথ্য থাকতে পারে, তাই ওটা ভেতরেই থাকে আর NDA মেনে চলে। পাবলিক case study, স্লাইডে একটা লোগো বা কাস্টমারের একটা উক্তি, এসবের জন্য কাস্টমারের লিখিত অনুমোদন লাগে, আর সেটা যায় marketing আর account টিমের মাধ্যমে, তোমার মাধ্যমে না।</p>
-<p>Harbor Freight এর বেলায় "কী কাজ করেনি" অংশে লেখা থাকত: orders database এর access এ প্ল্যানের দুই দিনের জায়গায় ছয় দিন লেগেছে, তাই সপ্তাহ 0 তেই চাও আর একটা sample তৈরি রাখো। Confluence এ policy এর দুইটা ভার্সনই একমাত্র গুরুতর incident এর কারণ, তাই discovery তেই duplicate সোর্স আছে কি না দেখে নাও। প্রথম draft গুলো বেশি formal ছিল, তাই prompt লেখার আগে সত্যিকারের "দারুণ উত্তর" এর উদাহরণ জোগাড় করো।</p>
-<h2 id="practice">হাতে কলমে<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<p>Internal আর external আলাদা ডকুমেন্ট। Internal টা খোলামেলা, আর তাতে গোপনীয় তথ্য থাকতে পারে, তাই ওটা ভেতরেই থাকে আর NDA মেনে চলে। পাবলিক কেস স্টাডি, স্লাইডে একটা লোগো বা কাস্টমারের একটা উক্তি, এসবের জন্য কাস্টমারের লিখিত অনুমোদন লাগে, আর সেটা যায় marketing আর account টিমের মাধ্যমে, তোমার মাধ্যমে না।</p>
+<p>Harbor Freight এর বেলায় "কী কাজ করেনি" অংশে লেখা থাকত: orders database এর অ্যাক্সেস এ প্ল্যানের দুই দিনের জায়গায় ছয় দিন লেগেছে, তাই সপ্তাহ 0 তেই চাও আর একটা sample তৈরি রাখো। Confluence এ policy এর দুটো ভার্সনই একমাত্র গুরুতর incident এর কারণ, তাই discovery তেই duplicate সোর্স আছে কি না দেখে নাও। প্রথম ড্রাফট গুলো বেশি formal ছিল, তাই prompt লেখার আগে সত্যিকারের "দারুণ উত্তর" এর উদাহরণ জোগাড় করো।</p>
+<h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
 <ol>
-<li>নিজের কোম্পানির জন্য মালিকানার টেবিলটা আঁকো (অথবা যে কোম্পানিতে যোগ দিতে চাও তার, চাকরির বিজ্ঞাপন দেখে): contract, roadmap, security এর উত্তর, সাপোর্ট কার। যে দুইটা সম্পর্ক তোমাকে সবার আগে গড়তে হতো, দাগ দাও।</li>
+<li>নিজের কোম্পানির জন্য মালিকানার টেবিলটা আঁকো (অথবা যে কোম্পানিতে যোগ দিতে চাও তার, চাকরির বিজ্ঞাপন দেখে): contract, roadmap, security এর উত্তর, সাপোর্ট কার। যে দুটো সম্পর্ক তোমাকে সবার আগে গড়তে হতো, দাগ দাও।</li>
 <li>একটা সত্যিকারের বা বাস্তবসম্মত engagement এর সাপ্তাহিক internal sync এর জন্য তিন লাইনের pre read আর agenda লেখো, সাথে একটা ব্যবসায়িক সংকেত যা তুমি জানাতে।</li>
 <li>তুমি ব্যবহার করো এমন যেকোনো tool এ যে product এর ফাঁকে পড়েছ, তার একটা নাও। আগে দুর্বল এক লাইনে লেখো, তারপর ওপরের নয়টা অংশ দিয়ে পুরোটা লেখো। একজন সহকর্মীকে জিজ্ঞেস করো কোনটা নিয়ে সে কাজ করত আর কেন।</li>
 <li>এক সপ্তাহ নিজের সময়ের হিসাব রাখো 30 মিনিটের ব্লকে, প্রতিটায় একটা নোট দিয়ে। বের করো কত ভাগ গেল মূল প্রজেক্টে, কত ভেতরের কাজে আর কত এমন কিছুতে যা তুমি ব্যাখ্যা করতে পারো না।</li>
 <li>তোমার একটা LLM প্রজেক্টে প্রতি কাজে ঢোকা আর বের হওয়া token মাপো, আর provider এর এখনকার official pricing পেজ থেকে cost per task বের করো। তারপর এমন একটা বদল খুঁজে বের করো যা এটাকে অর্ধেক করে দিত।</li>
-<li>তোমার শেষ করা একটা প্রজেক্টের জন্য দুই পাতার internal case study লেখো, সাথে একটা সৎ "কী কাজ করেনি" অংশ।</li>
+<li>তোমার শেষ করা একটা প্রজেক্টের জন্য দুই পাতার internal কেস স্টাডি লেখো, সাথে একটা সৎ "কী কাজ করেনি" অংশ।</li>
 </ol>
-<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" aria-label="এই অংশের লিংক" href="#check-yourself">#</a></h2>
 <ol>
 <li>On site এ কাস্টমারের VP কফি খেতে খেতে জিজ্ঞেস করল, "আমাদের মধ্যেই থাকবে, সবার জন্য এটা চালু করতে কত পড়বে?" তুমি কী বলবে?</li>
 <li>একজন ইউজার জানতে চাইল, তার দরকারি একটা ফিচার আসছে কি না। গত মাসে তুমি ওটার কথা একটা internal planning doc এ দেখেছ। ওকে কী বলবে?</li>
-<li>Fixed price একটা engagement এর মাঝপথে তুমি প্ল্যানের চেয়ে 30% বেশি ঘণ্টা খরচ করে ফেলেছ, মূলত ডেটা access দেরিতে এসেছে বলে। তুমি কী করবে?</li>
+<li>Fixed price একটা engagement এর মাঝপথে তুমি প্ল্যানের চেয়ে 30% বেশি ঘণ্টা খরচ করে ফেলেছ, মূলত ডেটা অ্যাক্সেস দেরিতে এসেছে বলে। তুমি কী করবে?</li>
 <li>তোমার product manager তোমার feedback এর উত্তরে লিখল "ধন্যবাদ, নোট করলাম"। কিছুই হলো না। ফাঁকটা এখনো pilot এর ক্ষতি করছে। তোমার পরের চাল কী?</li>
 <li>Marketing একটা পাবলিক ব্লগ পোস্টের জন্য তোমার কাছে কাস্টমারের ফলাফল চাইল। কাস্টমারের champion এমনি কথায় কথায় বলেছিল, নাম এলে ওরা খুশিই হবে। এটুকুই কি যথেষ্ট?</li>
 </ol>
@@ -397,18 +397,18 @@
 <ol>
 <li>বলবে যে pricing দেওয়াটা account executive এর কাজ আর তুমি ভুল নম্বর ধরিয়ে দিতে চাও না, তারপর যা পারো তা দেবে: pilot এ মাপা ব্যবহার, আজই account টিমকে পাঠানো, যাতে quote টার একটা ভিত্তি থাকে। "আমাদের মধ্যেই থাকবে" বললে কিছু বদলায় না। Account টিমকে জানাও VP জিজ্ঞেস করেছে, কারণ ওটা একটা কেনার সংকেত।</li>
 <li>"এটা roadmap এ আছে" বলবে না। Internal planning doc কোনো commitment না, আর সেটা গোপনীয়ও হতে পারে। বলো তুমি ওদের দরকারটা product টিমের কাছে তুলেছ, তারিখের কথা দিতে পারছ না, আর এই হলো workaround। ওদের পাকা উত্তর লাগলে product এর কাছে এমন একটা বক্তব্য চাও যা তুমি শেয়ার করতে পারবে।</li>
-<li>তোমার lead আর account টিমকে এখনই জানাও, ঘণ্টা, কারণ আর সামনের হিসাবসহ। SOW এর assumption এ যদি লেখা থাকে একটা নির্দিষ্ট তারিখের মধ্যে access, আর সেটা মিস হয়ে থাকে, তাহলে সেটাই change নিয়ে আলাপের ভিত্তি, যেটা চালাবে account টিম। চুপচাপ গিলে ফেলো না, চুপচাপ quality ও কমিও না।</li>
+<li>তোমার lead আর account টিমকে এখনই জানাও, ঘণ্টা, কারণ আর সামনের হিসাবসহ। SOW এর assumption এ যদি লেখা থাকে একটা নির্দিষ্ট তারিখের মধ্যে অ্যাক্সেস, আর সেটা মিস হয়ে থাকে, তাহলে সেটাই change নিয়ে আলাপের ভিত্তি, যেটা চালাবে account টিম। চুপচাপ গিলে ফেলো না, চুপচাপ quality ও কমিও না।</li>
 <li>আগে এটা নিয়ে কাজ করা সহজ করে দাও, তারপর একবার ঠিকঠাকভাবে তোলো। নম্বরে প্রভাব যোগ করো (কতজন ইউজার ভুগছে, scale এর সিদ্ধান্তে রিস্ক, account টিমের মাধ্যমে কত revenue ঝুঁকিতে), দেখো অন্য FDE রাও এটায় পড়েছে কি না আর প্রমাণগুলো এক করো, তারপর পরিষ্কার একটা চাওয়া নিয়ে সাপ্তাহিক internal sync এ তোলো। তবুও উত্তর না হলে মেনে নাও, workaround চালু রাখো, আর কাস্টমারকে সোজাসুজি বলে দাও।</li>
 <li>না। কাস্টমারের নাম, নম্বর বা উক্তি প্রকাশ্যে ব্যবহার করতে হলে কাস্টমারের এমন কারও লিখিত অনুমোদন লাগে যার সেটা দেওয়ার ক্ষমতা আছে, সাধারণত ওদের communications বা legal টিমের মাধ্যমে, আর ব্যবস্থাটা করে তোমাদের marketing আর account টিম। অনুরোধটা ওদের কাছে পাঠিয়ে দাও, আর champion কে জানাও আনুষ্ঠানিক অনুরোধটা আসছে।</li>
 </ol>
 </details>
-<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" aria-label="এই অংশের লিংক" href="#real-world">#</a></h2>
 <ul>
-<li>Palantir এর মডেলে একদল engineer এক কাস্টমারের জন্য বানায়, আর আলাদা একটা দল সবার জন্য মূল product বানায়। এই দুইয়ের মাঝের feedback loop টাই এই role এর আসল কথা। দেখো <a href="../../bn/real-world.html#1-palantir-invents-the-role">Real world #1</a></li>
+<li>Palantir এর মডেলে একদল ইঞ্জিনিয়ার এক কাস্টমারের জন্য বানায়, আর আলাদা একটা দল সবার জন্য মূল product বানায়। এই দুইয়ের মাঝের feedback loop টাই এই রোল এর আসল কথা। দেখো <a href="../../bn/real-world.html#1-palantir-invents-the-role">Real world #1</a></li>
 <li>Klarna এর প্রথম প্রকাশ্য নম্বরগুলো ছিল volume আর খরচ নিয়ে, আর পরের সংশোধনটা ছিল quality নিয়ে। Cost per task জরুরি, তবে এটা কয়েকটা মাপের একটা মাত্র। দেখো <a href="../../bn/real-world.html#5-klarna-big-numbers-then-a-rethink">#5</a></li>
-<li>এই গাইডে Morgan Stanley এর adoption এর যে সংখ্যা আছে, সেটা vendor এর নিজের case study থেকে নেওয়া। নিজেরটা লেখার সময় এটা মনে রেখো: নম্বরগুলো কার সেটা লিখে দাও, আর internal ভার্সনটা সৎ রাখো। দেখো <a href="../../bn/real-world.html#4-morgan-stanley-builds-evals-before-shipping">#4</a></li>
+<li>এই গাইডে Morgan Stanley এর adoption এর যে সংখ্যা আছে, সেটা vendor এর নিজের কেস স্টাডি থেকে নেওয়া। নিজেরটা লেখার সময় এটা মনে রেখো: নম্বরগুলো কার সেটা লিখে দাও, আর internal ভার্সনটা সৎ রাখো। দেখো <a href="../../bn/real-world.html#4-morgan-stanley-builds-evals-before-shipping">#4</a></li>
 </ul>
-<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" aria-label="এই অংশের লিংক" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/24-inside-your-own-company.html#7bebd11c" ><span>বলতে পারো তোমার কোম্পানিতে contract, দাম, roadmap আর security এর উত্তর কার</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/24-inside-your-own-company.html#2ec09037" ><span>একটা সাপ্তাহিক internal sync এর agenda লিখেছ</li>
@@ -416,9 +416,9 @@
 <li class="task"><label><input type="checkbox" data-key="bn/guide/24-inside-your-own-company.html#3182e445" ><span>Utilisation আর billable time দুই বাক্যে বোঝাতে পারো</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/24-inside-your-own-company.html#d1ce197a" ><span>Official দাম থেকে একটা প্রজেক্টের cost per task বের করেছ</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/24-inside-your-own-company.html#f61dde85" ><span>জানো কাস্টমার তোমার কাছে দাম জানতে চাইলে কী বলতে হবে</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/24-inside-your-own-company.html#8fce32cb" ><span>একটা সৎ "কী কাজ করেনি" অংশসহ একটা internal case study লিখেছ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/24-inside-your-own-company.html#ef57ad4f" ><span>একটা সৎ "কী কাজ করেনি" অংশসহ একটা internal কেস স্টাডি লিখেছ</li>
 </ul>
-      <nav class="prev-next"><a class="pn prev" href="../../bn/guide/13-customer-skills.html"><small>আগের</small><span>13 · কাস্টমার স্কিল</span></a><a class="pn next" href="../../bn/guide/02-engineering-foundations.html"><small>পরের</small><span>02 · ইঞ্জিনিয়ারিং ভিত্তি</span></a></nav>
+      <nav class="prev-next"><a class="pn prev" href="../../bn/guide/23-security-procurement-legal.html"><small>আগের</small><span>23 · Security, procurement, legal</span></a><a class="pn next" href="../../bn/guide/16-regulated-industries.html"><small>পরের</small><span>16 · Regulated ইন্ডাস্ট্রি</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/bn/guide/24-inside-your-own-company.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
         <span>MIT · FDE ফিল্ড গাইড</span>
@@ -444,7 +444,7 @@
 <li><a href="#never-quote-prices-yourself">নিজে কখনো দাম বোলো না</a></li>
 </ul>
 </li>
-<li><a href="#internal-case-studies">Internal case study</a></li>
+<li><a href="#internal-case-studies">Internal কেস স্টাডি</a></li>
 <li><a href="#practice">হাতে কলমে</a></li>
 <li><a href="#check-yourself">নিজেকে যাচাই করো</a></li>
 <li><a href="#real-world">সত্যি ঘটনা থেকে</a></li>
@@ -457,12 +457,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

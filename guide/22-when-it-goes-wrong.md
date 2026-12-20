@@ -11,7 +11,7 @@ A pilot is red when it will miss its agreed outcome unless something changes. Th
 | Red signal | How you notice | Usual real causes |
 |------------|----------------|-------------------|
 | **Primary metric below minimum** | Weekly numbers, two weeks running | Slice too wide, tool not used on enough tasks, saving eaten by review time, baseline wasn't comparable |
-| **A guardrail broken** | QA score, error reports, an incident | Stale or conflicting source data, missing eval cases, users trusting drafts without reading |
+| **A guardrail broken** | QA score, error reports, an incident | Stale or conflicting source data, missing eval cases, users trusting drafts without reading. For a sampled guardrail, also chance: check the sample size first |
 | **Users not adopting** | Usage data, empty feedback channel, people "forgetting" | Output not worth editing, extra clicks, no time given by managers, fear about jobs |
 | **Sponsor disengaged** | Missed calls, no replies, a delegate appears | Priorities moved, a reorg, they heard something bad second hand, your updates stopped being useful |
 | **Data access stuck** | A date slips twice | No owner on their side, security question unanswered, the request was vague |
@@ -42,14 +42,16 @@ When something goes red, do these five steps the same day, before you fix anythi
 
 This is a "what if", a fictional variation on the [case study](../case-study/README.md) with made up numbers. In the case study itself, one draft quoted the old 24 hour damage window in week 4, the agent caught it in review, nothing wrong reached a customer, and no guardrail broke (QA finished at 88). Now suppose week 4 had gone worse:
 
-- QA score on drafted replies falls to 83. The agreed minimum is 84. A guardrail is broken
+- QA score on drafted replies falls to 83. The agreed minimum is 84. On paper, a guardrail is broken
 - Three drafts quoting the old 24 hour damage window reached customers because agents sent them without reading
+
+Which of those two makes the week red? The second. A week of QA scoring on drafted replies is about 60 tickets, and on a sample that small a reading of 83 against a baseline of 86 is inside the noise ([module 10](10-delivery-methodology.md) has the sum). On its own it would call for a recheck on a bigger sample, not a stop. The three wrong replies are different: "zero wrong policy sent" is a count of confirmed cases, not a sample, so it's broken beyond argument. Lead with the guardrail nobody can dispute.
 
 Triage:
 
 1. **Contain.** Turn off drafting for damaged item tickets that afternoon. WISMO drafts stay on, they aren't affected
-2. **Facts.** 3 confirmed wrong replies in 212 damaged item tickets that week. All three cite an old policy page. All three were sent in under 20 seconds, so they weren't read
-3. **Category.** Data (two policy versions in Confluence) and people (review being skipped)
+2. **Facts.** 3 confirmed wrong replies in about 325 damaged item tickets that week (Team B handles about 650 a fortnight). All three cite an old policy page. All three were sent in under 20 seconds, so they weren't read
+3. **Category.** Data (two policy versions in the index, one from an old Confluence space nobody had archived) and people (review being skipped)
 4. **Options.** (a) Limit retrieval to the current policy space, add the cases to the eval, re-brief agents, turn back on Monday. (b) Drop damaged item tickets from the slice and finish the pilot on WISMO only. (c) Stop
 5. **Tell.** Call Dana Whitfield (the COO, your sponsor) and Marcus Oyelaran (the support lead, your champion) before the end of the day, then send the email below
 
@@ -86,11 +88,11 @@ Same day, by voice first, then in writing. The structure never changes: what hap
 
 > "I have bad news about the pilot and I want you to hear it from me today.
 >
-> This week three replies went to customers quoting the old damage policy, and the QA score on drafted replies dropped to 83, which is under the minimum of 84 that we agreed.
+> This week three replies went to customers quoting the old damage policy. We agreed zero, so that guardrail is broken. The QA score on drafted replies also read 83 against the minimum of 84. That one is a small sample, and I'm having more tickets scored to confirm it.
 >
 > I've already turned off drafting for damaged item tickets, so it can't happen again while we fix it. WISMO drafts are unaffected and still running.
 >
-> The cause is two versions of the policy in Confluence, plus three replies that were sent without being read.
+> The cause is an old version of the policy in a Confluence space nobody had archived, which our index picked up, plus three replies that were sent without being read. I was told in discovery there was one current version, and I didn't check.
 >
 > I see three options: fix and restart damaged item drafts on Monday, finish the pilot on WISMO only, or stop. I recommend the first, and I can show you why.
 >
@@ -106,13 +108,13 @@ Send it within the hour, so there's a written record that matches what you said.
 
 > **Subject: Support drafts pilot: guardrail breach on damaged item tickets, action taken, decision needed by Friday**
 >
-> **What happened.** This week 3 of 212 damaged item replies quoted the old 24 hour damage window. QA score on drafted replies was 83 against an agreed minimum of 84.
+> **What happened.** This week 3 of about 325 damaged item replies quoted the old 24 hour damage window. The agreed limit is zero. QA score on drafted replies also read 83 against an agreed minimum of 84, on about 60 scored tickets. More are being scored to confirm it.
 >
 > **What it means.** Under our decision rule a broken guardrail means stop and review. That's what we're doing for damaged item tickets.
 >
 > **Already done.** Drafting for damaged item tickets is off as of 3pm today. WISMO drafts are unaffected. The support lead is contacting the three customers.
 >
-> **Cause.** Two versions of the damage policy in Confluence. The three replies were sent in under 20 seconds, so the drafts weren't reviewed.
+> **Cause.** Two versions of the damage policy were in the index: the current one, and an old one from a Confluence space that was never archived. The three replies were sent in under 20 seconds, so the drafts weren't reviewed.
 >
 > **Options.**
 > 1. Fix and restart Monday: retrieval limited to the current policy space, these cases added to the eval, agents re-briefed. Pilot end date holds.
@@ -220,9 +222,9 @@ After any serious incident or a stopped pilot, write one page within a week. No 
 Example, for the fictional "what if" red week above (not the case study's real week 4):
 
 - **Summary.** Three customers received replies quoting an out of date damage policy. Drafting for that ticket type was off for two working days
-- **Causes.** Direct: retrieval returned an old policy page. Conditions: two policy versions in the same Confluence space, no eval case for policy versions, review skipped under time pressure
+- **Causes.** Direct: retrieval returned an old policy page. Conditions: an old policy space that was never archived and was still in the index, an answer in discovery ("one current version") that nobody checked, no eval case for policy versions, review skipped under time pressure
 - **What went well.** The QA sample caught it within the week. Containment took one afternoon
-- **Changes.** Retrieval limited to the current policy space (FDE, done). Five policy version cases added to the eval (FDE with Elena Ruiz, the QA team lead, this week). Old policy pages archived (support lead, by month end). Review reminder in the Monday team meeting (support lead)
+- **Changes.** Retrieval limited to the current policy space (FDE, done). Five policy version cases added to the eval (FDE with Elena Ruiz, the QA team lead, this week). Old policy space archived (support lead, by month end). Review reminder in the Monday team meeting (support lead)
 
 Share it with the sponsor and with your own company. Then send the product part to your product team ([module 24](24-inside-your-own-company.md)).
 

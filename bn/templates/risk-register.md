@@ -17,7 +17,7 @@ Likelihood আর Impact: L / M / H। Status: Open / Watching / Mitigated / Hap
 | 3 | ইউজাররা কম ব্যবহার করছেন | | M | H | সপ্তাহ 2 এ প্রথম দলের অর্ধেকেরও কম সক্রিয় | আগ্রহী ইউজার, ওঁদের tool এর ভেতরেই বসানো, সবচেয়ে বড় অভিযোগটা তাড়াতাড়ি ঠিক করা | | Open | |
 | 4 | Accuracy target এর নিচে | | M | M | Eval স্কোর release bar এর নিচে | সপ্তাহ 1 থেকেই eval, ছোট slice, মানুষের রিভিউ | | Open | |
 | 5 | Scope creep | | H | M | এক সপ্তাহে দ্বিতীয়বার "এটাও কি পারবে" | লিখিত scope এর বাইরে তালিকা, phase 2 তালিকা, change request | | Open | |
-| 6 | Champion চলে যান বা অন্য কাজে টেনে নেওয়া হয় | | L | H | পরপর দুইটা কাজের সেশন বাদ | দুইজন champion, sponsor কে সাপ্তাহিক নোট | | Open | |
+| 6 | Champion চলে যান বা অন্য কাজে টেনে নেওয়া হয় | | L | H | পরপর দুটো কাজের সেশন বাদ | দুইজন champion, sponsor কে সাপ্তাহিক নোট | | Open | |
 | 7 | Readout এ baseline নিয়ে আপত্তি | | L | H | Pilot এর মাঝপথে কেউ পদ্ধতি নিয়ে প্রশ্ন তোলেন | Pilot এর আগেই পদ্ধতিতে sign off | | Open | |
 | 8 | ডকুমেন্ট বা টিকেট দিয়ে prompt injection | | L | H | Red team case পার হয়ে যায়, log এ অদ্ভুত tool call | Content কে ডেটা হিসেবে ধরা, read only tool, approval gate | | Open | |
 | 9 | খরচ forecast এর চেয়ে বেশি | | L | M | টানা দুই সপ্তাহ প্রতি কাজে খরচ forecast এর ওপরে | প্রতি সপ্তাহে প্রতি কাজের খরচ দেখা, cache, মাপমতো model বাছা | | Open | |

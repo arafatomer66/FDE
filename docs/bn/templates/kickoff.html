@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kickoff · FDE ফিল্ড গাইড</title>
-<meta name="description" content="তিনটা অংশ: যে ইমেইল দিয়ে মিটিংটা সেট করো, যে pre read সবাই দুই দিন আগে পায়, আর সময় ধরে সাজানো agenda। এক ঘণ্টাই যথেষ্ট। এখানে আসল কাজ প্রেজেন্ট করা না।…">
+<meta name="description" content="তিনটা অংশ: যে ইমেইল দিয়ে মিটিংটা সেট করো, যে pre read সবাই দুই দিন আগে পায়, আর সময় ধরে সাজানো agenda। Kickoff হলো সপ্তাহ 0 এর প্রথম মিটিং। অনেক সময় use…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
 <meta property="og:title" content="Kickoff">
-<meta property="og:description" content="তিনটা অংশ: যে ইমেইল দিয়ে মিটিংটা সেট করো, যে pre read সবাই দুই দিন আগে পায়, আর সময় ধরে সাজানো agenda। এক ঘণ্টাই যথেষ্ট। এখানে আসল কাজ প্রেজেন্ট করা না।…">
+<meta property="og:description" content="তিনটা অংশ: যে ইমেইল দিয়ে মিটিংটা সেট করো, যে pre read সবাই দুই দিন আগে পায়, আর সময় ধরে সাজানো agenda। Kickoff হলো সপ্তাহ 0 এর প্রথম মিটিং। অনেক সময় use…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/templates/kickoff.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../templates/kickoff.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,10 +100,10 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রেফারেন্স</div>
-      <h1 id="kickoff">Kickoff<a class="anchor" href="#kickoff" title="Permanent link">#</a></h1>
-<p>তিনটা অংশ: যে ইমেইল দিয়ে মিটিংটা সেট করো, যে pre read সবাই দুই দিন আগে পায়, আর সময় ধরে সাজানো agenda। এক ঘণ্টাই যথেষ্ট। এখানে আসল কাজ প্রেজেন্ট করা না। আসল কাজ হলো এমন নাম, তারিখ আর অ্যাক্সেস রিকোয়েস্ট নিয়ে বের হওয়া, যেগুলোতে সবাই মুখে "হ্যাঁ" বলেছে। পূরণ করা উদাহরণ: <a href="../../bn/case-study/documents.html#2-kickoff-agenda">case study এর ডকুমেন্ট</a>।</p>
+      <h1 id="kickoff">Kickoff<a class="anchor" aria-label="এই অংশের লিংক" href="#kickoff">#</a></h1>
+<p>তিনটা অংশ: যে ইমেইল দিয়ে মিটিংটা সেট করো, যে pre read সবাই দুই দিন আগে পায়, আর সময় ধরে সাজানো agenda। Kickoff হলো সপ্তাহ 0 এর প্রথম মিটিং। অনেক সময় use case তখনো বাছাই হয়নি, তখন এই মিটিং এ ঠিক হয় কোথায় কোথায় খুঁজবে আর কীভাবে বাছবে। এক ঘণ্টাই যথেষ্ট। এখানে আসল কাজ প্রেজেন্ট করা না। আসল কাজ হলো এমন নাম, তারিখ আর অ্যাক্সেস রিকোয়েস্ট নিয়ে বের হওয়া, যেগুলোতে সবাই মুখে "হ্যাঁ" বলেছে। পূরণ করা উদাহরণ: <a href="../../bn/case-study/documents.html#2-kickoff-agenda">case study এর ডকুমেন্ট</a>।</p>
 <p><strong>কাস্টমার:</strong>  <strong>তারিখ ও সময়:</strong>  <strong>কতক্ষণ:</strong> 60 মিনিট  <strong>কোথায় / লিংক:</strong>  <strong>পরিচালনায়:</strong>  <strong>নোট নেবেন:</strong></p>
-<h2 id="1-who-must-be-there">1. কাদের থাকতেই হবে<a class="anchor" href="#1-who-must-be-there" title="Permanent link">#</a></h2>
+<h2 id="1-who-must-be-there">1. কাদের থাকতেই হবে<a class="anchor" aria-label="এই অংশের লিংক" href="#1-who-must-be-there">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -153,29 +153,29 @@
 </tbody>
 </table></div>
 <p>Sponsor আসতে না পারলে মিটিং সরিয়ে দাও। ওনাকে ছাড়া kickoff কোরো না।</p>
-<h2 id="2-kickoff-email">2. Kickoff ইমেইল<a class="anchor" href="#2-kickoff-email" title="Permanent link">#</a></h2>
+<h2 id="2-kickoff-email">2. Kickoff ইমেইল<a class="anchor" aria-label="এই অংশের লিংক" href="#2-kickoff-email">#</a></h2>
 <p>এক সপ্তাহ আগে পাঠাও। ব্র্যাকেটের ভেতরের অংশগুলো বদলে নাও।</p>
 <blockquote>
 <p><strong>Subject:</strong> [কাস্টমার] × [আমাদের কোম্পানি]: [use case] এর kickoff, [তারিখ]</p>
 <p>হ্যালো সবাই,</p>
 <p>আমি [নাম], আগামী [N] সপ্তাহ [use case] নিয়ে আপনাদের সাথে যে ইঞ্জিনিয়ার কাজ করবে, সে আমি। [Sponsor] আমাদের বলেছেন [এক লাইনে লক্ষ্য, ওনার নিজের কথায়]।</p>
-<p>Kickoff এর জন্য আমি [তারিখ, সময়] এ এক ঘণ্টা বুক করেছি। মিটিং শেষে আমি চাই আমরা এই কয়টা বিষয়ে একমত হয়ে উঠি:</p>
+<p>Kickoff এর জন্য আমি [তারিখ, সময়] এ এক ঘণ্টা বুক করেছি। মিটিং শেষে আমি চাই আমরা এই কয়টা বিষয় ঠিক করে ফেলি:</p>
 <ol>
-<li>কোন একটা workflow দিয়ে আমরা শুরু করব</li>
+<li>কোন একটা workflow দিয়ে আমরা শুরু করব [অথবা, এখনো বাছা না হলে: এই সপ্তাহে কাজের কোন কোন অংশ আমরা দেখব, আর কীভাবে একটা বেছে নেব]</li>
 <li>এটা কীভাবে মাপব, আর কোনটাকে সফল বলব</li>
 <li>কে কী করবেন, আর আপনাদের প্রত্যেকের কতটা সময় লাগবে</li>
 <li>অ্যাক্সেস আর সিকিউরিটির ধাপগুলো, প্রতিটার পাশে একটা নাম আর তারিখ</li>
 </ol>
 <p>দুই পাতার একটা pre read সাথে দিলাম। পড়তে দশ মিনিটের মতো লাগবে। এতে কিছু ভুল থাকলে মিটিং এর আগেই আমাকে জানাবেন। আপনাদের দিক থেকে সবচেয়ে কাজের সাহায্য এটাই।</p>
-<p>মিটিং এর আগে আমার দুইটা জিনিস দরকার:</p>
+<p>মিটিং এর আগে আমার দুটো জিনিস দরকার:</p>
 <ul>
 <li>[Technical owner]: [সিস্টেমগুলো] র অ্যাক্সেস রিকোয়েস্টটা কি শুরু করে দিতে পারবেন? বিস্তারিত 2 নম্বর পাতায় আছে</li>
-<li>[সিকিউরিটি কন্টাক্ট]: data flow এর এক পাতার একটা সারাংশ সাথে দিয়েছি। এটা কে রিভিউ করবেন?</li>
+<li>[সিকিউরিটি কন্টাক্ট]: data flow এর [অথবা, use case বাছার আগে: model টা কোথায় চলবে তার] এক পাতার একটা সারাংশ সাথে দিয়েছি। এটা কে রিভিউ করবেন, আর রিভিউটা কোন কোন ধাপ পার হয়?</li>
 </ul>
 <p>ধন্যবাদ,
 [নাম]</p>
 </blockquote>
-<h2 id="3-pre-read-send-2-working-days-before">3. Pre read (2 কর্মদিবস আগে পাঠাও)<a class="anchor" href="#3-pre-read-send-2-working-days-before" title="Permanent link">#</a></h2>
+<h2 id="3-pre-read-send-2-working-days-before">3. Pre read (2 কর্মদিবস আগে পাঠাও)<a class="anchor" aria-label="এই অংশের লিংক" href="#3-pre-read-send-2-working-days-before">#</a></h2>
 <p>দুই পাতা, এর বেশি না।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -199,7 +199,7 @@
 </tr>
 <tr>
 <td>কাজ হয়েছে কি না কীভাবে বুঝব</td>
-<td>খসড়া মাপকাঠি: একটা primary, দুইটা guardrail, একটা adoption</td>
+<td>খসড়া মাপকাঠি: একটা primary, দুটো guardrail, একটা adoption</td>
 </tr>
 <tr>
 <td>আমরা কীভাবে কাজ করব</td>
@@ -220,7 +220,7 @@
 </tbody>
 </table></div>
 <p>সাথে দাও: খসড়া <a href="../../bn/templates/pilot-plan.html">pilot plan</a> (যদি থাকে), আর <a href="../../bn/templates/security-one-pager.html">security one pager</a>।</p>
-<h2 id="4-timed-agenda-60-minutes">4. সময় ধরে agenda (60 মিনিট)<a class="anchor" href="#4-timed-agenda-60-minutes" title="Permanent link">#</a></h2>
+<h2 id="4-timed-agenda-60-minutes">4. সময় ধরে agenda (60 মিনিট)<a class="anchor" aria-label="এই অংশের লিংক" href="#4-timed-agenda-60-minutes">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -249,14 +249,14 @@
 <tr>
 <td>0:15</td>
 <td>10</td>
-<td>প্রথম workflow: কী আছে, কী নেই</td>
+<td>প্রথম workflow: কী আছে, কী নেই। এখনো বাছা না হলে: এই সপ্তাহে কোথায় খুঁজব আর কীভাবে বাছব</td>
 <td>FDE, champion</td>
-<td>Scope ঠিক হলো, অথবা একটা খোলা পয়েন্ট নাম ধরে লেখা হলো</td>
+<td>Scope ঠিক হলো, অথবা একটা discovery প্ল্যান, সাথে সিদ্ধান্তের দিন</td>
 </tr>
 <tr>
 <td>0:25</td>
 <td>10</td>
-<td>কীভাবে মাপব: baseline, target, guardrail</td>
+<td>কীভাবে মাপব: baseline, তুলনার দল, target, guardrail</td>
 <td>FDE</td>
 <td>খসড়া মাপকাঠি, আর কে সই করবেন</td>
 </tr>
@@ -265,7 +265,7 @@
 <td>10</td>
 <td>অ্যাক্সেস, ডেটা আর সিকিউরিটি: কী, কে, কবের মধ্যে</td>
 <td>Technical owner, সিকিউরিটি</td>
-<td>প্রতিটা আইটেমে একটা নাম আর একটা তারিখ</td>
+<td>প্রতিটা আইটেমে একটা নাম আর একটা তারিখ। সিকিউরিটি রিভিউ এর ধাপগুলো জানা হলো</td>
 </tr>
 <tr>
 <td>0:45</td>
@@ -290,11 +290,11 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="5-what-to-say-at-the-start">5. শুরুতে কী বলবে<a class="anchor" href="#5-what-to-say-at-the-start" title="Permanent link">#</a></h2>
+<h2 id="5-what-to-say-at-the-start">5. শুরুতে কী বলবে<a class="anchor" aria-label="এই অংশের লিংক" href="#5-what-to-say-at-the-start">#</a></h2>
 <blockquote>
 <p>"সময় দেওয়ার জন্য ধন্যবাদ। আগামী [N] সপ্তাহে আমার কাজ হলো এখানকার আসল ইউজারদের জন্য একটা workflow সত্যি সত্যি চালু করা, সেটা আসলেই উপকার করছে কি না মেপে দেখা, আর এমন অবস্থায় রেখে যাওয়া যেন আমাকে ছাড়াই আপনারা এটা চালাতে পারেন। দশটা জিনিস ডেমো করার চেয়ে একটা জিনিস ঠিকঠাক প্রমাণ করাই আমার পছন্দ। আজ আমি চাই scope, মাপকাঠি আর অ্যাক্সেসের ধাপগুলো ঠিক করে উঠতে। এক ঘণ্টার মধ্যে নোট আর action গুলো আপনাদের পাঠিয়ে দেব।"</p>
 </blockquote>
-<h2 id="6-decisions-and-actions">6. সিদ্ধান্ত আর action<a class="anchor" href="#6-decisions-and-actions" title="Permanent link">#</a></h2>
+<h2 id="6-decisions-and-actions">6. সিদ্ধান্ত আর action<a class="anchor" aria-label="এই অংশের লিংক" href="#6-decisions-and-actions">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -329,7 +329,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="7-within-an-hour-of-the-meeting">7. মিটিং এর এক ঘণ্টার মধ্যে<a class="anchor" href="#7-within-an-hour-of-the-meeting" title="Permanent link">#</a></h2>
+<h2 id="7-within-an-hour-of-the-meeting">7. মিটিং এর এক ঘণ্টার মধ্যে<a class="anchor" aria-label="এই অংশের লিংক" href="#7-within-an-hour-of-the-meeting">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="bn/templates/kickoff.html#d9efc9bd" ><span>নোট আর action সবাইকে পাঠানো হয়েছে (<a href="../../bn/templates/meeting-notes.html">meeting notes</a> ব্যবহার করো)</li>
 <li class="task"><label><input type="checkbox" data-key="bn/templates/kickoff.html#c96fe12e" ><span>সিদ্ধান্তগুলো <a href="../../bn/templates/decision-log.html">decision log</a> এ তোলা হয়েছে</li>
@@ -363,12 +363,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

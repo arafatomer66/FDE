@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/templates/stakeholder-map.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,10 +100,10 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Reference</div>
-      <h1 id="stakeholder-map">Stakeholder map<a class="anchor" href="#stakeholder-map" title="Permanent link">#</a></h1>
+      <h1 id="stakeholder-map">Stakeholder map<a class="anchor" aria-label="Link to this section" href="#stakeholder-map">#</a></h1>
 <p>Start it after the first meeting and update it every week. It's a private working doc: keep it in your own notes, not in the customer's shared folder, because you'll write honest things about people. Filled in example: <a href="../case-study/documents.html#1-stakeholder-map">case study documents</a>.</p>
 <p><strong>Customer:</strong>  <strong>Use case:</strong>  <strong>Owner (FDE):</strong>  <strong>Last updated:</strong></p>
-<h2 id="the-people">The people<a class="anchor" href="#the-people" title="Permanent link">#</a></h2>
+<h2 id="the-people">The people<a class="anchor" aria-label="Link to this section" href="#the-people">#</a></h2>
 <p>Stance: Champion / Supporter / Neutral / Sceptic / Blocker. Influence: L / M / H (over whether this pilot succeeds and scales).</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -211,7 +211,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="the-roles-i-must-have-filled">The roles I must have filled<a class="anchor" href="#the-roles-i-must-have-filled" title="Permanent link">#</a></h2>
+<h2 id="the-roles-i-must-have-filled">The roles I must have filled<a class="anchor" aria-label="Link to this section" href="#the-roles-i-must-have-filled">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -248,7 +248,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="who-decides-what">Who decides what<a class="anchor" href="#who-decides-what" title="Permanent link">#</a></h2>
+<h2 id="who-decides-what">Who decides what<a class="anchor" aria-label="Link to this section" href="#who-decides-what">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -297,7 +297,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="sceptics-and-blockers">Sceptics and blockers<a class="anchor" href="#sceptics-and-blockers" title="Permanent link">#</a></h2>
+<h2 id="sceptics-and-blockers">Sceptics and blockers<a class="anchor" aria-label="Link to this section" href="#sceptics-and-blockers">#</a></h2>
 <p>For each one, write the real reason, not the stated one. Most pushback is a fair worry about their job, their workload or their risk.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -321,7 +321,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="gaps">Gaps<a class="anchor" href="#gaps" title="Permanent link">#</a></h2>
+<h2 id="gaps">Gaps<a class="anchor" aria-label="Link to this section" href="#gaps">#</a></h2>
 <ul>
 <li>People I haven't met yet but should:</li>
 <li>Relationships that depend on one person:</li>
@@ -351,12 +351,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

@@ -21,6 +21,10 @@ SHARED = {
 DEVANAGARI = re.compile(r"[\u0900-\u0963\u0966-\u097F\u0A00-\u0DFF]")  # Hindi letters that slip into Bangla text (the danda । is fine)
 
 
+BN_DIGIT = re.compile(r"[\u09E6-\u09EF]")            # house rule: Western digits everywhere
+LATIN_STOP = re.compile(r"[\u0980-\u09FF]\.\*\*")    # a Latin full stop closing a Bangla bold label
+
+
 def headings(text: str) -> list[tuple[int, str]]:
     out, in_code = [], False
     for i, line in enumerate(text.splitlines()):
@@ -47,6 +51,12 @@ def main(fix: bool) -> int:
         for n, line in enumerate(bn_text.splitlines(), 1):
             if DEVANAGARI.search(line):
                 print(f"{rel}:{n}: letters from another Indic script: {line.strip()[:70]}")
+                problems += 1
+            if BN_DIGIT.search(line):
+                print(f"{rel}:{n}: Bangla digit, use Western digits: {line.strip()[:70]}")
+                problems += 1
+            if LATIN_STOP.search(line):
+                print(f"{rel}:{n}: Latin full stop after a Bangla label: {line.strip()[:70]}")
                 problems += 1
         formal = len(re.findall("\u0995\u09b0\u09c1\u09a8|\u0986\u09aa\u09a8\u09bf |\u0986\u09aa\u09a8\u09be\u09b0 ", bn_text))
         casual = len(re.findall("\u09a4\u09c1\u09ae\u09bf|\u09a4\u09cb\u09ae\u09be\u09b0|\u09a4\u09cb\u09ae\u09be\u0995\u09c7", bn_text))
@@ -81,6 +91,11 @@ def main(fix: bool) -> int:
                             problems += 1
         if changed:
             bn_file.write_text("\n".join(lines) + "\n")
+    for extra in (ROOT / "site" / "index.bn.html", ROOT / "site" / "build.py"):
+        for n, line in enumerate(extra.read_text().splitlines(), 1):
+            if BN_DIGIT.search(line):
+                print(f"{extra.relative_to(ROOT)}:{n}: Bangla digit, use Western digits")
+                problems += 1
     missing = [p.relative_to(ROOT) for p in ROOT.rglob("*.md")
                if not any(part in p.parts for part in ("bn", "docs", "site", ".venv", "node_modules", ".pytest_cache", "data"))
                and not (BN / p.relative_to(ROOT)).exists()]

@@ -4,3 +4,7 @@ __pycache__/
 # created when lab 06 or lab 10 runs
 data/orders.db
 data/audit.log
+# saved eval runs from lab 05 --save
+runs/
+# written by lab 11 when a real embedding provider is plugged in
+data/embedding_cache.json

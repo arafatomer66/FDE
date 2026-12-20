@@ -42,6 +42,7 @@
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/baseline-capture.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/business-case.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/change-request.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/templates/data-permission.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/decision-log.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/demo-script.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/discovery-questions.html</loc></url>
@@ -51,8 +52,10 @@
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/handoff.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/index.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/internal-case-study.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/templates/invoice.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/kickoff.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/meeting-notes.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/bn/templates/pilot-agreement.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/pilot-plan.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/process-map.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/bn/templates/product-feedback.html</loc></url>
@@ -104,6 +107,7 @@
   <url><loc>https://arafatomer66.github.io/FDE/templates/baseline-capture.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/templates/business-case.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/templates/change-request.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/templates/data-permission.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/templates/decision-log.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/templates/demo-script.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/templates/discovery-questions.html</loc></url>
@@ -113,8 +117,10 @@
   <url><loc>https://arafatomer66.github.io/FDE/templates/handoff.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/templates/index.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/templates/internal-case-study.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/templates/invoice.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/templates/kickoff.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/templates/meeting-notes.html</loc></url>
+  <url><loc>https://arafatomer66.github.io/FDE/templates/pilot-agreement.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/templates/pilot-plan.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/templates/process-map.html</loc></url>
   <url><loc>https://arafatomer66.github.io/FDE/templates/product-feedback.html</loc></url>

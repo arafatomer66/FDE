@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prerequisites: if you&#x27;re starting from zero · FDE Field Guide</title>
-<meta name="description" content="The main guide assumes you can already build software. If you&#x27;re switching careers or still learning to code, do this first. Everything linked here is free…">
+<meta name="description" content="The main guide assumes you can already build software. If you&#x27;re switching careers or still learning to code, do this first. Every course linked here is…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE Field Guide">
 <meta property="og:title" content="Prerequisites: if you&#x27;re starting from zero">
-<meta property="og:description" content="The main guide assumes you can already build software. If you&#x27;re switching careers or still learning to code, do this first. Everything linked here is free…">
+<meta property="og:description" content="The main guide assumes you can already build software. If you&#x27;re switching careers or still learning to code, do this first. Every course linked here is…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/prerequisites.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="bn/prerequisites.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="roadmap.html">Roadmap</a>
 <a class="nav-link" href="skills-matrix.html">Skills matrix</a>
 <a class="nav-link active" aria-current="page" href="prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,10 +100,28 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Start</div>
-      <h1 id="prerequisites-if-youre-starting-from-zero">Prerequisites: if you're starting from zero<a class="anchor" href="#prerequisites-if-youre-starting-from-zero" title="Permanent link">#</a></h1>
-<p>The main guide assumes you can already build software. If you're switching careers or still learning to code, do this first. Everything linked here is free to study (some sites sell optional certificates, which you don't need).</p>
+      <h1 id="prerequisites-if-youre-starting-from-zero">Prerequisites: if you're starting from zero<a class="anchor" aria-label="Link to this section" href="#prerequisites-if-youre-starting-from-zero">#</a></h1>
+<p>The main guide assumes you can already build software. If you're switching careers or still learning to code, do this first. Every course linked here is free to study (some sites sell optional certificates, which you don't need). One thing is not free: in weeks 15 and 16 you call a live model API, and that's paid. It's a small amount, and I've put the sums in <a href="#what-it-costs">what it costs</a> below so you know before you start.</p>
 <p>It's about 16 weeks at 10 to 12 hours a week. It will take longer if this is your first time programming, and that's normal. Don't rush it. Every FDE skill later in the guide sits on top of this.</p>
-<h2 id="am-i-ready-to-skip-this-page">Am I ready to skip this page?<a class="anchor" href="#am-i-ready-to-skip-this-page" title="Permanent link">#</a></h2>
+<h2 id="what-it-costs">What it costs<a class="anchor" aria-label="Link to this section" href="#what-it-costs">#</a></h2>
+<ul>
+<li><strong>The courses, the tools and hosting:</strong> free. Use any host with a free tier in week 14</li>
+<li><strong>The labs' offline parts:</strong> free. The test suite and the retrieval, red team rule checks and MCP labs run with no API key</li>
+<li><strong>Live API calls (weeks 15 and 16, and every lab marked "needs the API"):</strong> paid, by the token. You buy API credit with a card and each call takes a little from it</li>
+</ul>
+<p>How to work out what a run will cost, from the prices in the labs' own price table (per million tokens: Claude Opus 5.5 is $4 for input and $20 for output, Claude Haiku 5.5 is $0.10 and $0.50):</p>
+<div class="codehilite"><pre><span></span><code>one call with 1,000 input tokens and 500 output tokens
+  Haiku 5.5: (1,000 × 0.10 + 500 × 0.50) ÷ 1,000,000 = $0.00035
+  Opus 5.5:  (1,000 × 4    + 500 × 20  ) ÷ 1,000,000 = $0.014
+
+100 calls like that
+  Haiku 5.5: about $0.04
+  Opus 5.5:  about $1.40
+</code></pre></div>
+
+<p>That's arithmetic, not a promise. Your prompts will be a different size, prices change, and the provider may set a minimum credit purchase, so check the provider's current pricing page before you pay. Every lab prints its own token count and cost, so after the first run you'll know your real number. To keep it small, run with <code>MODEL=claude-haiku-5-5</code> while you're learning, and move up a tier only when you want to compare.</p>
+<p>If you're in Bangladesh and wondering whether your card will work for this, read the "paying for API and cloud services" part of <a href="guide/25-remote-and-freelance-routes.html">module 25</a> first.</p>
+<h2 id="am-i-ready-to-skip-this-page">Am I ready to skip this page?<a class="anchor" aria-label="Link to this section" href="#am-i-ready-to-skip-this-page">#</a></h2>
 <p>If you can tick all of these today, go straight to the <a href="roadmap.html">roadmap</a>:</p>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="prerequisites.html#9e9153b1" ><span>I can build a small web app with a database and put it online</li>
@@ -112,7 +130,7 @@
 <li class="task"><label><input type="checkbox" data-key="prerequisites.html#89d0124b" ><span>I've called an external API from my own code and handled the errors</li>
 <li class="task"><label><input type="checkbox" data-key="prerequisites.html#bb84b7f1" ><span>I can write a SQL query with a join and a group by</li>
 </ul>
-<h2 id="the-rules">The rules<a class="anchor" href="#the-rules" title="Permanent link">#</a></h2>
+<h2 id="the-rules">The rules<a class="anchor" aria-label="Link to this section" href="#the-rules">#</a></h2>
 <ol>
 <li><strong>Build, don't watch.</strong> For every hour of video, spend two hours typing code</li>
 <li><strong>One language first.</strong> Python. The labs in this guide use it and it's the most common language in AI work</li>
@@ -120,8 +138,8 @@
 <li><strong>Use an AI assistant as a tutor, not a ghostwriter.</strong> Ask it to explain, to review your code, to give you hints. If you can't explain a line, you don't keep it</li>
 <li><strong>Finish small things.</strong> Six finished small projects beat one unfinished big one</li>
 </ol>
-<h2 id="week-by-week">Week by week<a class="anchor" href="#week-by-week" title="Permanent link">#</a></h2>
-<h3 id="weeks-1-to-4-python-the-command-line-and-git">Weeks 1 to 4: Python, the command line and Git<a class="anchor" href="#weeks-1-to-4-python-the-command-line-and-git" title="Permanent link">#</a></h3>
+<h2 id="week-by-week">Week by week<a class="anchor" aria-label="Link to this section" href="#week-by-week">#</a></h2>
+<h3 id="weeks-1-to-4-python-the-command-line-and-git">Weeks 1 to 4: Python, the command line and Git<a class="anchor" aria-label="Link to this section" href="#weeks-1-to-4-python-the-command-line-and-git">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -159,7 +177,7 @@
 </tbody>
 </table></div>
 <p>If you want the wider computer science picture (memory, algorithms, how the web works), <a href="https://cs50.harvard.edu/x/">Harvard CS50x</a> is excellent. It's longer, so take it alongside or after this plan, not instead of building.</p>
-<h3 id="weeks-5-to-6-how-the-web-works-and-other-peoples-apis">Weeks 5 to 6: how the web works, and other people's APIs<a class="anchor" href="#weeks-5-to-6-how-the-web-works-and-other-peoples-apis" title="Permanent link">#</a></h3>
+<h3 id="weeks-5-to-6-how-the-web-works-and-other-peoples-apis">Weeks 5 to 6: how the web works, and other people's APIs<a class="anchor" aria-label="Link to this section" href="#weeks-5-to-6-how-the-web-works-and-other-peoples-apis">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -184,7 +202,7 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="weeks-7-to-8-data-and-sql">Weeks 7 to 8: data and SQL<a class="anchor" href="#weeks-7-to-8-data-and-sql" title="Permanent link">#</a></h3>
+<h3 id="weeks-7-to-8-data-and-sql">Weeks 7 to 8: data and SQL<a class="anchor" aria-label="Link to this section" href="#weeks-7-to-8-data-and-sql">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -210,7 +228,7 @@
 </tbody>
 </table></div>
 <p>FDEs spend a lot of time in other people's messy data. Project 3 is closer to the real job than it looks.</p>
-<h3 id="weeks-9-to-11-a-backend-of-your-own">Weeks 9 to 11: a backend of your own<a class="anchor" href="#weeks-9-to-11-a-backend-of-your-own" title="Permanent link">#</a></h3>
+<h3 id="weeks-9-to-11-a-backend-of-your-own">Weeks 9 to 11: a backend of your own<a class="anchor" aria-label="Link to this section" href="#weeks-9-to-11-a-backend-of-your-own">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -241,7 +259,7 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="weeks-12-to-13-enough-frontend-to-demo">Weeks 12 to 13: enough frontend to demo<a class="anchor" href="#weeks-12-to-13-enough-frontend-to-demo" title="Permanent link">#</a></h3>
+<h3 id="weeks-12-to-13-enough-frontend-to-demo">Weeks 12 to 13: enough frontend to demo<a class="anchor" aria-label="Link to this section" href="#weeks-12-to-13-enough-frontend-to-demo">#</a></h3>
 <p>You don't need to be a frontend expert. You need to put a usable screen in front of a customer.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -268,7 +286,7 @@
 </tbody>
 </table></div>
 <p>Want a full structured web curriculum instead? <a href="https://www.theodinproject.com/">The Odin Project</a>, <a href="https://www.freecodecamp.org/">freeCodeCamp</a> and <a href="https://fullstackopen.com/en/">Full Stack Open</a> are all free and good. Pick one and stick to it. Hopping between courses is the most common way people stall.</p>
-<h3 id="week-14-put-it-online">Week 14: put it online<a class="anchor" href="#week-14-put-it-online" title="Permanent link">#</a></h3>
+<h3 id="week-14-put-it-online">Week 14: put it online<a class="anchor" aria-label="Link to this section" href="#week-14-put-it-online">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -285,7 +303,7 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="weeks-15-to-16-ai-native-engineering">Weeks 15 to 16: AI native engineering<a class="anchor" href="#weeks-15-to-16-ai-native-engineering" title="Permanent link">#</a></h3>
+<h3 id="weeks-15-to-16-ai-native-engineering">Weeks 15 to 16: AI native engineering<a class="anchor" aria-label="Link to this section" href="#weeks-15-to-16-ai-native-engineering">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -311,7 +329,7 @@
 </tbody>
 </table></div>
 <p>Rule for these two weeks and forever after: if you can't explain the code, you don't ship it.</p>
-<h2 id="the-six-projects-in-one-list">The six projects, in one list<a class="anchor" href="#the-six-projects-in-one-list" title="Permanent link">#</a></h2>
+<h2 id="the-six-projects-in-one-list">The six projects, in one list<a class="anchor" aria-label="Link to this section" href="#the-six-projects-in-one-list">#</a></h2>
 <ol>
 <li>Command line to do list with tests</li>
 <li>Command line tool on a real API with error handling</li>
@@ -321,8 +339,8 @@
 <li>One AI feature with ten test examples and a score</li>
 </ol>
 <p>All six on GitHub, each with a README that says what it does, how to run it and what you'd improve.</p>
-<h2 id="readiness-checklist">Readiness checklist<a class="anchor" href="#readiness-checklist" title="Permanent link">#</a></h2>
-<p>Start the <a href="roadmap.html">12 week roadmap</a> at week 1 when all of these are true:</p>
+<h2 id="readiness-checklist">Readiness checklist<a class="anchor" aria-label="Link to this section" href="#readiness-checklist">#</a></h2>
+<p>Start the <a href="roadmap.html">roadmap</a> at week 1 when all of these are true:</p>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="prerequisites.html#58350c89" ><span>All six projects are finished and on GitHub</li>
 <li class="task"><label><input type="checkbox" data-key="prerequisites.html#f3f064af" ><span>Projects 4 and 5 are online at a public URL</li>
@@ -334,7 +352,7 @@
 <li class="task"><label><input type="checkbox" data-key="prerequisites.html#5af47dfd" ><span>I can explain to a friend what an API, a database and a token are</li>
 </ul>
 <p>Missing one or two? Fix those first. They come back in every later module.</p>
-<h2 id="if-you-get-stuck">If you get stuck<a class="anchor" href="#if-you-get-stuck" title="Permanent link">#</a></h2>
+<h2 id="if-you-get-stuck">If you get stuck<a class="anchor" aria-label="Link to this section" href="#if-you-get-stuck">#</a></h2>
 <ul>
 <li>Stuck for more than 30 minutes: write down what you expected, what happened, and what you tried. Half the time writing it fixes it. Then ask someone, or an AI assistant, with that note</li>
 <li>Bored: you're probably watching instead of building. Skip ahead to the week's project and come back to the lessons when you hit a wall</li>
@@ -351,6 +369,7 @@
     <div class="toc-title">On this page</div>
     <div class="toc">
 <ul>
+<li><a href="#what-it-costs">What it costs</a></li>
 <li><a href="#am-i-ready-to-skip-this-page">Am I ready to skip this page?</a></li>
 <li><a href="#the-rules">The rules</a></li>
 <li><a href="#week-by-week">Week by week</a><ul>
@@ -374,12 +393,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="assets/app.js" defer></script>
 </body>
 </html>

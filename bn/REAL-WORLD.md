@@ -4,14 +4,14 @@
 
 ---
 
-## 1. Palantir role টা বানাল
+## 1. Palantir রোল টা বানাল
 
-**কী হয়েছিল।** Palantir তাদের ইঞ্জিনিয়ারদের দুই ভাগ করেছিল। "Dev" ইঞ্জিনিয়াররা মূল প্রোডাক্টটা একবার বানায়, সবার জন্য। "Delta" ইঞ্জিনিয়াররা (forward deployed) পুরো প্ল্যাটফর্মটা একজন কাস্টমারের ভেতরে নিয়ে যায় আর তার মাপে বাঁকিয়ে নেয়। ওদের জোড়া বাঁধা হয় "Echo" স্টাফের সাথে, যাদের হাতে থাকে কাস্টমারের মিশন, stakeholder আর adoption। The Pragmatic Engineer বলছে Palantir এ role টার শুরু 2010 এর দশকের গোড়ায়, আর মোটামুটি 2016 পর্যন্ত কোম্পানিতে সাধারণ সফটওয়্যার ইঞ্জিনিয়ারের চেয়ে forward deployed engineer বেশি ছিল। পরে AI ল্যাব আর স্টার্টআপগুলো মডেলটা কপি করে। (Delta আর Dev নাম দুটো Pragmatic Engineer এর লেখায় আছে। Echo নামটা এসেছে Palantir এর নিজের ব্লগ থেকে।)
+**কী হয়েছিল।** Palantir তাদের ইঞ্জিনিয়ারদের দুই ভাগ করেছিল। "Dev" ইঞ্জিনিয়াররা মূল প্রোডাক্টটা একবার বানায়, সবার জন্য। "Delta" ইঞ্জিনিয়াররা (forward deployed) পুরো প্ল্যাটফর্মটা একজন কাস্টমারের ভেতরে নিয়ে যায় আর তার মাপে বাঁকিয়ে নেয়। ওদের জোড়া বাঁধা হয় "Echo" স্টাফের সাথে, যাদের হাতে থাকে কাস্টমারের মিশন, stakeholder আর adoption। The Pragmatic Engineer বলছে Palantir এ রোল টার শুরু 2010 এর দশকের গোড়ায়, আর মোটামুটি 2016 পর্যন্ত কোম্পানিতে সাধারণ সফটওয়্যার ইঞ্জিনিয়ারের চেয়ে forward deployed ইঞ্জিনিয়ার বেশি ছিল। পরে AI ল্যাব আর স্টার্টআপগুলো মডেলটা কপি করে। (Delta আর Dev নাম দুটো Pragmatic Engineer এর লেখায় আছে। Echo নামটা এসেছে Palantir এর নিজের ব্লগ থেকে।)
 
 **শিক্ষা।** FDE র কাজ অর্ধেক বানানো, আর অর্ধেক এটা দেখা যে যা বানালে সেটা ব্যবহার হচ্ছে। Echo অর্ধেকটা না থাকলে এমন সফটওয়্যার ship করো যা কেউ চায়নি। Delta অর্ধেকটা না থাকলে হাতে থাকে শুধু মিটিং, বানানো কিছু না।
 
 **কোথায় এসেছে:** [00 FDE আসলে কী](guide/00-what-is-an-fde.md), [17 একটা প্রজেক্ট শেষ করা](guide/17-completing-a-project.md)
-**সূত্র:** [The Pragmatic Engineer, "Forward deployed engineers"](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers), [Palantir blog, "A day in the life of a Palantir Deployment Strategist"](https://blog.palantir.com/a-day-in-the-life-of-a-palantir-deployment-strategist-951cb59a5a96)
+**সূত্র:** [The Pragmatic Engineer, "Forward deployed ইঞ্জিনিয়ার"](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers), [Palantir blog, "A day in the life of a Palantir Deployment Strategist"](https://blog.palantir.com/a-day-in-the-life-of-a-palantir-deployment-strategist-951cb59a5a96)
 
 ---
 
@@ -41,7 +41,7 @@
 
 **কী হয়েছিল।** Morgan Stanley Wealth Management তাদের রিসার্চ লাইব্রেরির ওপর একটা অ্যাসিস্ট্যান্ট বানিয়েছিল। কোনো use case deploy করার আগে ওরা একটা eval ফ্রেমওয়ার্ক দাঁড় করায়: অ্যাডভাইজর আর prompt ইঞ্জিনিয়াররা উত্তরগুলো গ্রেড করেছে কতটা ঠিক আর কতটা গোছানো তা দেখে, আর ডকুমেন্ট লাইব্রেরি বড় হওয়ার সাথে সাথে ওরা retrieval টিউন করেছে। OpenAI বলছে অ্যাডভাইজর টিমগুলোর মধ্যে adoption 98% এর বেশি।
 
-**শিক্ষা।** লঞ্চের আগে এক্সপার্টরা আসল উত্তর গ্রেড করছে, একটা regulated প্রতিষ্ঠানে ভরসা আসে এভাবেই। খেয়াল রাখো, সূত্রটা vendor এর নিজের case study।
+**শিক্ষা।** লঞ্চের আগে এক্সপার্টরা আসল উত্তর গ্রেড করছে, একটা regulated প্রতিষ্ঠানে ভরসা আসে এভাবেই। খেয়াল রাখো, সূত্রটা vendor এর নিজের কেস স্টাডি।
 
 **কোথায় এসেছে:** [09 Evaluation](guide/09-evaluation.md), [16 Regulated industry](guide/16-regulated-industries.md)
 **সূত্র:** [OpenAI customer story](https://openai.com/index/morgan-stanley/)

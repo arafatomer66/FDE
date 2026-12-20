@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/guide/10-delivery-methodology.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,12 +100,12 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Deliver</div>
-      <h1 id="10-delivery-methodology">10. Delivery methodology<a class="anchor" href="#10-delivery-methodology" title="Permanent link">#</a></h1>
+      <h1 id="10-delivery-methodology">10. Delivery methodology<a class="anchor" aria-label="Link to this section" href="#10-delivery-methodology">#</a></h1>
 <blockquote>
-<p><strong>Time:</strong> about 3 hours · <strong>Before this:</strong> modules 00, 01, 09 · <strong>You'll be able to:</strong> qualify a use case, write a pilot plan with agreed success measures, and run it to a clear decision</p>
+<p><strong>Time:</strong> about 3 hours · <strong>Before this:</strong> modules 00, 01. It helps to have read 09, but the roadmap puts 09 after this one and you can follow this without it · <strong>You'll be able to:</strong> qualify a use case, write a pilot plan with agreed success measures, and run it to a clear decision</p>
 </blockquote>
 <p>This is the module that makes you an FDE and not just an engineer who's on site. It covers the path from "we want AI" to a pilot with a result.</p>
-<h2 id="the-five-stages">The five stages<a class="anchor" href="#the-five-stages" title="Permanent link">#</a></h2>
+<h2 id="the-five-stages">The five stages<a class="anchor" aria-label="Link to this section" href="#the-five-stages">#</a></h2>
 <div class="codehilite"><pre><span></span><code>Qualify  →  Design the pilot  →  Capture baseline  →  Build and run  →  Decide (scale / adjust / stop)
 </code></pre></div>
 
@@ -145,7 +145,7 @@
 </tbody>
 </table></div>
 <p>The stages overlap in time. Baseline capture starts in week 0 and runs while you design and build.</p>
-<h2 id="1-qualify-the-use-case">1. Qualify the use case<a class="anchor" href="#1-qualify-the-use-case" title="Permanent link">#</a></h2>
+<h2 id="1-qualify-the-use-case">1. Qualify the use case<a class="anchor" aria-label="Link to this section" href="#1-qualify-the-use-case">#</a></h2>
 <p>Not every use case deserves a pilot. Score each candidate (see <a href="../templates/use-case-scorecard.html">templates/use-case-scorecard.md</a>):</p>
 <p>The scorecard has nine criteria. Score each 1 to 5 and multiply by its weight:</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -207,7 +207,7 @@
 <p>The maximum is 90. A score of 1 on Data access, Sponsor or Risk of errors is a red flag whatever the total. At Harbor Freight, "fully automatic replies on all tickets" scored 59 with a 1 on risk, so it lost to "draft replies, agent reviews and sends" at 83.</p>
 <p>Good first pilots: high volume, text heavy, a human already reviews the output, clear metric, willing team.</p>
 <p>Bad first pilots: fully autonomous high stakes decisions, no data access, "transform the whole company," no named users.</p>
-<h2 id="2-design-the-pilot">2. Design the pilot<a class="anchor" href="#2-design-the-pilot" title="Permanent link">#</a></h2>
+<h2 id="2-design-the-pilot">2. Design the pilot<a class="anchor" aria-label="Link to this section" href="#2-design-the-pilot">#</a></h2>
 <p>Write the pilot plan (<a href="../templates/pilot-plan.html">templates/pilot-plan.md</a>). It answers:</p>
 <ul>
 <li><strong>Problem:</strong> what task, for whom, how it's done today</li>
@@ -220,7 +220,7 @@
 <li><strong>Risks and mitigations</strong></li>
 <li><strong>Roles:</strong> sponsor, champion, users, their engineers, you</li>
 </ul>
-<h3 id="good-success-measures">Good success measures<a class="anchor" href="#good-success-measures" title="Permanent link">#</a></h3>
+<h3 id="good-success-measures">Good success measures<a class="anchor" aria-label="Link to this section" href="#good-success-measures">#</a></h3>
 <ul>
 <li>Tied to the business, not the model ("average handle time" not "BLEU score")</li>
 <li>Have a baseline</li>
@@ -228,7 +228,26 @@
 <li>Include guardrails ("quality score doesn't drop", "zero PII leaks")</li>
 <li>Include adoption ("70% of pilot users use it weekly by week 4")</li>
 </ul>
-<h3 id="the-decision-rule">The decision rule<a class="anchor" href="#the-decision-rule" title="Permanent link">#</a></h3>
+<h3 id="guardrail-noise">Guardrail noise<a class="anchor" aria-label="Link to this section" href="#guardrail-noise">#</a></h3>
+<p>A guardrail that rests on a sample can break by chance. If you don't allow for that, you'll stop a good pilot over a number that never really moved, or worse, you'll learn to ignore the guardrail.</p>
+<p>The working, with Harbor Freight's fictional numbers. QA scores 5% of tickets, so each two week window has about 120 scored in scope tickets for Team B. One ticket's score has a standard deviation of 12 points (ask the QA team, or work it out from their export).</p>
+<div class="codehilite"><pre><span></span><code>Wobble of one window's average   = 12 ÷ √120          = about 1.1 points
+Wobble of the gap between two    = 1.1 × √2            = about 1.5 points
+The signed margin                = 86 − 84             = 2 points
+Margin in units of wobble        = 2 ÷ 1.5             = about 1.3
+Chance of a false alarm          = about 1 in 10, with no real change in quality
+</code></pre></div>
+
+<p>"Wobble" here is the standard error. The gap between two windows wobbles more than either one because both are samples. And if you check the guardrail every week on about 60 scores, the wobble per check is bigger (about 1.9 points against the baseline) and you get five or six chances to trip it: over the pilot the odds of at least one false alarm are better than even.</p>
+<p>Three ways to set a guardrail that noise won't trip. Pick before you sign:</p>
+<ol>
+<li><strong>Widen the margin to about twice the wobble.</strong> 2 × 1.5 = 3 points, so the minimum would be 83, not 84. Then chance alone breaks it about 1 time in 40. Only do this if a real 3 point drop is something the sponsor could live with for a few weeks</li>
+<li><strong>Score more tickets.</strong> To keep a 2 point margin at twice the wobble, the gap has to be good to 1 point: n = 2 × (12 ÷ 1)² = 288 scored tickets per window, which is 12% of Team B's 2,400 instead of 5%. That's a real cost in QA hours, so ask for it at the kickoff, not in week 5</li>
+<li><strong>Recheck before you stop.</strong> Keep the 2 point margin and the normal sample, and write into the plan that a reading under the minimum triggers a bigger sample (290 per window here) within two working days. Under the minimum again means broken. This is what Harbor Freight signed</li>
+</ol>
+<p>The general sum, for an average: margin ≥ 2 × SD × √(2 ÷ n), where SD is the spread of one item and n is the sample in each window. For a rate such as reopens, the wobble of one window is √(p × (1 − p) ÷ n): at 9% on 2,400 tickets that's 0.6 points, 0.8 for the gap, so a 1 point margin is also thin.</p>
+<p>Two limits on all this. A guardrail that counts confirmed cases ("zero wrong policy sent") isn't a sample, so one case breaks it and there's nothing to recheck. And noise cuts both ways: Team B's QA went from 86 to 88, and plus 2 on 120 scores is no more proof of improvement than minus 2 would be proof of harm. Report it as "held".</p>
+<h3 id="the-decision-rule">The decision rule<a class="anchor" aria-label="Link to this section" href="#the-decision-rule">#</a></h3>
 <p>Write it into the plan in these exact terms, so the readout is a lookup and not a debate:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -253,7 +272,7 @@
 </tbody>
 </table></div>
 <p>"Stop and review" doesn't always mean the end. It means the pilot stops running as designed until you and the sponsor have looked at why. A broken guardrail stops the pilot even when the primary metric looks wonderful. That's the whole point of a guardrail.</p>
-<h2 id="3-capture-the-baseline">3. Capture the baseline<a class="anchor" href="#3-capture-the-baseline" title="Permanent link">#</a></h2>
+<h2 id="3-capture-the-baseline">3. Capture the baseline<a class="anchor" aria-label="Link to this section" href="#3-capture-the-baseline">#</a></h2>
 <p>Before anyone touches the new tool, measure how the work is done now. See <a href="../templates/baseline-capture.html">templates/baseline-capture.md</a>. Baseline capture starts in week 0, the same week you ask for access.</p>
 <ul>
 <li>Time per task (time studies, system timestamps, or self reported logs)</li>
@@ -268,7 +287,49 @@
 <li><strong>Nobody records it</strong> (time on a manual step, rework, user effort). You have to collect it by time study, self logging or survey. Plan two weeks of collection, starting in week 0, running while you design and build</li>
 </ul>
 <p>Either way the baseline closes before the first wave gets the tool, and the sponsor signs that it's fair. Harbor Freight used two weeks of Team B's Zendesk timestamps and QA scores, plus a short effort survey.</p>
-<h2 id="4-build-and-run">4. Build and run<a class="anchor" href="#4-build-and-run" title="Permanent link">#</a></h2>
+<h3 id="a-comparison-group">A comparison group<a class="anchor" aria-label="Link to this section" href="#a-comparison-group">#</a></h3>
+<p>Before and after on the same people is the weakest design that still counts. If handle time drops, was it the tool, a quiet fortnight, a new macro, or the carrier having a good month? You can't tell.</p>
+<p>The fix is cheap when the customer has more than one team doing the same work: measure a group that doesn't get the tool, over the same weeks, with the same report. Then report the difference between the two changes.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Before</th>
+<th>Weeks 5 and 6</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Team B (has the tool), WISMO handle time</td>
+<td>7.8 min</td>
+<td>4.6 min</td>
+<td>−3.2</td>
+</tr>
+<tr>
+<td>Teams A, C and D (no tool yet), WISMO handle time</td>
+<td>7.9 min</td>
+<td>7.8 min</td>
+<td>−0.1</td>
+</tr>
+<tr>
+<td><strong>Effect of the tool</strong></td>
+<td></td>
+<td></td>
+<td><strong>−3.2 − (−0.1) = −3.1 min</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Those are the fictional Harbor Freight numbers from the <a href="../case-study/index.html">case study</a>. How to set one up:</p>
+<ul>
+<li><strong>Pick it before the pilot starts</strong> and write it in the baseline. A comparison group chosen after the results are in is an excuse, not a control</li>
+<li><strong>Same work, same weeks, same report.</strong> Different levels are fine (7.9 against 7.8). You compare changes, not levels</li>
+<li><strong>They must not get the tool.</strong> Control it with a permission group, and say when they'll get it, so nobody feels left out. A staggered rollout gives you this for free: wave 2 is wave 1's comparison group</li>
+<li><strong>Small movements in the comparison group are noise.</strong> If it moves by less than about a tenth of your effect, report both numbers and use the simpler one. If it moves by more, the difference is your result</li>
+<li><strong>Say what it can't fix.</strong> Team B volunteered, so they may adopt better than the rest will. A comparison group tells you the baseline didn't drift. It doesn't tell you the next team will behave like the first</li>
+</ul>
+<p>No second team? Then say so in the plan, use a longer baseline so you can see how much the number moves on its own from one fortnight to the next, and call the result what it is: before and after.</p>
+<h2 id="4-build-and-run">4. Build and run<a class="anchor" aria-label="Link to this section" href="#4-build-and-run">#</a></h2>
 <ul>
 <li>Ship slice one to the first wave fast, even rough</li>
 <li>Weekly rhythm: measure, watch users, fix top issues, update evals, send update (<a href="../templates/weekly-status.html">templates/weekly-status.md</a>)</li>
@@ -276,7 +337,7 @@
 <li>Collect stories and quotes, not just numbers. Execs remember stories</li>
 <li>Protect scope. New ideas go to a "phase 2" list</li>
 </ul>
-<h2 id="5-decide">5. Decide<a class="anchor" href="#5-decide" title="Permanent link">#</a></h2>
+<h2 id="5-decide">5. Decide<a class="anchor" aria-label="Link to this section" href="#5-decide">#</a></h2>
 <p>At the end, present results against the agreed measures:</p>
 <ul>
 <li>Did we hit the target? Guardrails held?</li>
@@ -287,7 +348,7 @@
 </ul>
 <p>The structure of the readout itself is in <a href="../guide/17-completing-a-project.html">module 17, phase 5</a> and <a href="../templates/exec-readout.html">templates/exec-readout.md</a>.</p>
 <p>A clean "stop" with lessons is still a successful pilot. A fuzzy "it went well I think" is not.</p>
-<h2 id="managing-risk">Managing risk<a class="anchor" href="#managing-risk" title="Permanent link">#</a></h2>
+<h2 id="managing-risk">Managing risk<a class="anchor" aria-label="Link to this section" href="#managing-risk">#</a></h2>
 <p>Common pilot risks and what to do:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -328,14 +389,15 @@
 </tbody>
 </table></div>
 <p>When one of these actually happens, go to <a href="../guide/22-when-it-goes-wrong.html">module 22</a>.</p>
-<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Pick three candidate use cases from a company you know (your employer, a past client, or Harbor Freight's phase 2 list). Score all three on the nine criteria with the <a href="../templates/use-case-scorecard.html">scorecard</a>. Write one line on each red flag.</li>
 <li>For the winner, fill in the <a href="../templates/pilot-plan.html">pilot plan</a>: slice one, out of scope, one primary metric, two guardrails, one adoption measure, each with a target and a minimum.</li>
 <li>Write the decision rule for that plan in the three line form above. Then test it: invent three sets of results (one for each line) and check the rule gives an answer without any argument.</li>
-<li>Write the baseline method: which metrics come from system history, which need two weeks of collection, and who signs.</li>
+<li>Write the baseline method: which metrics come from system history, which need two weeks of collection, who the comparison group is, and who signs.</li>
+<li>For one sampled guardrail in your plan, do the noise sum: sample size per window, spread of one item, wobble of the gap, and the margin you'd sign. If you don't know the spread, write down who you'd ask.</li>
 </ol>
-<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
 <li>A use case scores 78 out of 90 but has a 1 on Data access. Do you pilot it first?</li>
 <li>At the readout, handle time is down 35% against a 30% target, but the QA score fell from 86 to 82 with a minimum of 84. The sponsor is delighted. What's your recommendation?</li>
@@ -347,25 +409,27 @@
 <summary>Answers</summary>
 <ol>
 <li>No. A 1 on Data access is a red flag whatever the total. Without data in the pilot window there's nothing to build on. Either fix access first (a named owner and a date) or pick the next candidate.</li>
-<li>Stop and review. A guardrail is broken, so the rule says stop, even with the primary above target. Say it plainly, show the QA examples, and propose what you'd change before any rerun. Scaling a tool that lowers quality is how you get the Klarna story.</li>
+<li>Stop and review. A guardrail is broken, so the rule says stop, even with the primary above target. A 4 point drop on about 120 scores a window is well outside the noise (the gap wobbles by about 1.5 points), so this isn't one to wave away as chance. Say it plainly, show the QA examples, and propose what you'd change before any rerun. Scaling a tool that lowers quality is how you get the Klarna story.</li>
 <li>Targets set after the results are always "whatever we got", and nobody outside the room will trust them. Say: "If we agree the target now, a good result is a result nobody can argue with. It takes one meeting." Offer a draft with a target and a minimum to react to.</li>
 <li>Don't skip it. Start a two week collection in week 0 (time study on a sample, or self logging) and run it in parallel with access and build, so it costs no calendar time. The first wave doesn't get the tool until the baseline is closed and signed.</li>
 <li>Adjust and extend. You're between minimum and target with guardrails intact. Agree a short extension with specific fixes and the same measures, then decide again.</li>
 </ol>
 </details>
-<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">Real world<a class="anchor" aria-label="Link to this section" href="#real-world">#</a></h2>
 <ul>
-<li>A study of about 5,000 support agents measured resolutions per hour before and after, split by experience: +14% on average, +34% for newer agents. That's a model baseline. See <a href="../real-world.html#3-a-real-baseline-5000-support-agents">Real world #3</a></li>
+<li>Brynjolfsson, Li and Raymond studied about 5,000 support agents as an AI assistant was rolled out in stages, so agents who had the tool could be compared with similar agents who didn't have it yet. Issues resolved per hour rose 14% on average in the 2023 working paper (about 15% in the later journal version), with much larger gains for newer and lower skilled agents (34% in the working paper). That's the comparison group design above, at scale. See <a href="../real-world.html#3-a-real-baseline-5000-support-agents">Real world #3</a></li>
 <li>Most integrated AI pilots in MIT NANDA's 2025 study showed no measurable business impact, and the authors pointed at workflow and integration, not the models. Qualifying the use case is the defence. See <a href="../real-world.html#2-most-ai-pilots-go-nowhere">#2</a></li>
 <li>Klarna's headline numbers looked great, then the CEO said cost focus had hurt quality. Always pair the primary metric with guardrails. See <a href="../real-world.html#5-klarna-big-numbers-then-a-rethink">#5</a></li>
 <li>McDonald's ran its AI drive thru test at real restaurants, then ended it on a set date and kept its options open. "Stop and review" in the decision rule is a legitimate result, and it only works if the rule is written before the pilot starts. See <a href="../real-world.html#10-mcdonalds-ends-its-ai-drive-thru-test">#10</a></li>
 <li>Full worked pilot with every document filled in: <a href="../case-study/index.html">case study</a></li>
 </ul>
-<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">You're done when<a class="anchor" aria-label="Link to this section" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/10-delivery-methodology.html#e689ebc9" ><span>You've written a full pilot plan for a real or realistic use case, including baseline method and agreed success measures</li>
 <li class="task"><label><input type="checkbox" data-key="guide/10-delivery-methodology.html#2fcb8a7b" ><span>You can explain why the success measures are agreed before building</li>
 <li class="task"><label><input type="checkbox" data-key="guide/10-delivery-methodology.html#507e76e8" ><span>Your plan has a three line decision rule that would give an answer for any result</li>
+<li class="task"><label><input type="checkbox" data-key="guide/10-delivery-methodology.html#c6ec69d1" ><span>Your plan names a comparison group, or says plainly why there isn't one</li>
+<li class="task"><label><input type="checkbox" data-key="guide/10-delivery-methodology.html#44319755" ><span>You can work out whether a sampled guardrail's margin is wider than its own noise</li>
 <li class="task"><label><input type="checkbox" data-key="guide/10-delivery-methodology.html#da51bcff" ><span>You can say how the five stages here map onto the six phases of module 17</li>
 </ul>
       <nav class="prev-next"><a class="pn prev" href="../guide/20-workflow-automation.html"><small>Previous</small><span>20 · Workflow automation</span></a><a class="pn next" href="../guide/15-engagement-playbook.html"><small>Next</small><span>15 · Engagement playbook</span></a></nav>
@@ -383,10 +447,14 @@
 <li><a href="#1-qualify-the-use-case">1. Qualify the use case</a></li>
 <li><a href="#2-design-the-pilot">2. Design the pilot</a><ul>
 <li><a href="#good-success-measures">Good success measures</a></li>
+<li><a href="#guardrail-noise">Guardrail noise</a></li>
 <li><a href="#the-decision-rule">The decision rule</a></li>
 </ul>
 </li>
-<li><a href="#3-capture-the-baseline">3. Capture the baseline</a></li>
+<li><a href="#3-capture-the-baseline">3. Capture the baseline</a><ul>
+<li><a href="#a-comparison-group">A comparison group</a></li>
+</ul>
+</li>
 <li><a href="#4-build-and-run">4. Build and run</a></li>
 <li><a href="#5-decide">5. Decide</a></li>
 <li><a href="#managing-risk">Managing risk</a></li>
@@ -402,12 +470,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

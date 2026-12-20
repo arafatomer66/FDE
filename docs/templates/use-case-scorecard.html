@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/templates/use-case-scorecard.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,10 +100,10 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Reference</div>
-      <h1 id="use-case-qualification-scorecard">Use case qualification scorecard<a class="anchor" href="#use-case-qualification-scorecard" title="Permanent link">#</a></h1>
+      <h1 id="use-case-qualification-scorecard">Use case qualification scorecard<a class="anchor" aria-label="Link to this section" href="#use-case-qualification-scorecard">#</a></h1>
 <p>Score every candidate with the champion in the room, not alone. Score each criterion 1 (poor) to 5 (great) and multiply by the weight. The top total goes first, but any 1 on Data access, Risk of errors or Sponsor is a red flag regardless of the total. Filled in example: <a href="../case-study/documents.html#5-use-case-scorecard">case study documents</a>.</p>
 <p><strong>Customer:</strong>  <strong>Date:</strong>  <strong>Scored by:</strong>  <strong>Agreed with:</strong></p>
-<h2 id="score-one-candidate">Score one candidate<a class="anchor" href="#score-one-candidate" title="Permanent link">#</a></h2>
+<h2 id="score-one-candidate">Score one candidate<a class="anchor" aria-label="Link to this section" href="#score-one-candidate">#</a></h2>
 <p><strong>Candidate:</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -200,7 +200,7 @@
 </tbody>
 </table></div>
 <p>Maximum is 90 (every score 5, weights sum to 18).</p>
-<h2 id="what-the-scores-mean">What the scores mean<a class="anchor" href="#what-the-scores-mean" title="Permanent link">#</a></h2>
+<h2 id="what-the-scores-mean">What the scores mean<a class="anchor" aria-label="Link to this section" href="#what-the-scores-mean">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -235,7 +235,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="compare-candidates">Compare candidates<a class="anchor" href="#compare-candidates" title="Permanent link">#</a></h2>
+<h2 id="compare-candidates">Compare candidates<a class="anchor" aria-label="Link to this section" href="#compare-candidates">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -303,14 +303,14 @@
 </tbody>
 </table></div>
 <p>Write the raw 1 to 5 scores in the cells. The total is the sum of score × weight.</p>
-<h2 id="how-to-read-the-total">How to read the total<a class="anchor" href="#how-to-read-the-total" title="Permanent link">#</a></h2>
+<h2 id="how-to-read-the-total">How to read the total<a class="anchor" aria-label="Link to this section" href="#how-to-read-the-total">#</a></h2>
 <ul>
 <li><strong>70 or more, no red flags:</strong> good pilot candidate</li>
 <li><strong>50 to 69:</strong> workable if you narrow it. Ask what one change would lift the weakest score</li>
 <li><strong>Under 50, or any red flag:</strong> not now. Put it on the later list with the reason</li>
 </ul>
 <p>These bands are my rule of thumb, not a standard. Agree your own with the customer if they prefer.</p>
-<h2 id="example">Example<a class="anchor" href="#example" title="Permanent link">#</a></h2>
+<h2 id="example">Example<a class="anchor" aria-label="Link to this section" href="#example">#</a></h2>
 <p>Made up numbers, to show the shape.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -342,7 +342,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="decision">Decision<a class="anchor" href="#decision" title="Permanent link">#</a></h2>
+<h2 id="decision">Decision<a class="anchor" aria-label="Link to this section" href="#decision">#</a></h2>
 <p><strong>Chosen use case:</strong>  <strong>Why this one:</strong>  <strong>Runner up (phase 2 list):</strong>  <strong>Agreed by (sponsor):</strong>  <strong>Date:</strong></p>
       <nav class="prev-next"><a class="pn prev" href="../templates/index.html"><small>Previous</small><span>Templates</span></a><span></span></nav>
       <footer class="doc-foot">
@@ -369,12 +369,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

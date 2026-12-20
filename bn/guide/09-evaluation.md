@@ -25,7 +25,7 @@
 |------|---------|---------|
 | Exact / code check | Classification, extraction, JSON valid কি না, "ঠিক tool টা call করেছে তো" | label == expected |
 | Model as judge | খোলামেলা ধরনের quality | "Is every claim in this reply supported by the sources? pass / fail + reason" |
-| মানুষের review | শেষ sign off, judge কে calibrate করা | Expert 100টা sample এ score দেয় |
+| মানুষের রিভিউ | শেষ sign off, judge কে calibrate করা | Expert 100টা sample এ score দেয় |
 
 যে grader ঠিক উত্তর দেয় তার মধ্যে সবচেয়ে সস্তাটা নাও। Code check দিয়ে ফয়সালা হলে judge লাগিও না।
 
@@ -73,7 +73,7 @@ Judge হলো দ্বিতীয় একটা model call, যা প্�
 - **একজন মানুষ grader যে প্রমাণ হাতে পেত, ওকেও তাই দাও:** টিকেট, source, উত্তর
 - **Failure কাকে বলে একদম নির্দিষ্ট করে বলো,** edge case গুলোও খুলে লিখে
 
-Harbor Freight এর reply draft এর জন্য groundedness judge টা এই রকম:
+Harbor Freight এর reply ড্রাফট এর জন্য groundedness judge টা এই রকম:
 
 ```text
 You are grading a draft reply written for a customer support agent.
@@ -124,8 +124,8 @@ Result এর জন্য structured output ব্যবহার করো, �
 | **মোট** | 69 | 31 | 100 |
 
 - **সরাসরি মিল (raw agreement):** (63 + 24) / 100 = 87%
-- **যে ঘরটা বিপদের:** 6টা draft, যেগুলো মানুষ fail করেছে আর judge পাস করিয়ে দিয়েছে। 30টা আসল failure এর মধ্যে judge ধরেছে 24টা, মানে 80%। তোমার judge যদি release আটকানোর gate হয়, তাহলে এই সংখ্যাটাই টেনে তুলতে হবে
-- **যে ঘরটা সময় খায়:** 7টা ভালো draft, যেগুলো judge fail করেছে। বিরক্তিকর, কিন্তু বিপজ্জনক না
+- **যে ঘরটা বিপদের:** 6টা ড্রাফট, যেগুলো মানুষ fail করেছে আর judge পাস করিয়ে দিয়েছে। 30টা আসল failure এর মধ্যে judge ধরেছে 24টা, মানে 80%। তোমার judge যদি release আটকানোর gate হয়, তাহলে এই সংখ্যাটাই টেনে তুলতে হবে
+- **যে ঘরটা সময় খায়:** 7টা ভালো ড্রাফট, যেগুলো judge fail করেছে। বিরক্তিকর, কিন্তু বিপজ্জনক না
 
 বেশিরভাগ উত্তর যখন পাস করে, তখন raw agreement judge কে আসলের চেয়ে ভালো দেখায়। এখানে যে judge সবকিছুতেই "pass" বলে, তারও 70% মিলে যেত। কপালজোরে যতটুকু মিল এমনিই হয়ে যেত, **Cohen's kappa** সেটুকু বাদ দিয়ে হিসাব করে:
 
@@ -139,6 +139,91 @@ kappa            = (0.87 − 0.576) / (1 − 0.576) = 0.69
 Kappa চলে 0 (কপালের চেয়ে ভালো কিছু না) থেকে 1 (নিখুঁত) পর্যন্ত। জাদুর কোনো পাস মার্ক নেই। প্রচলিত একটা ব্যাখ্যায় 0.6 থেকে 0.8 কে বেশ ভালো মিল ধরা হয়। আর সবচেয়ে ন্যায্য লক্ষ্য হলো: "কাস্টমারের দুজন expert নিজেদের মধ্যে যতটা একমত হন, ততটা"। এই কাজে দুজন মানুষই যদি মাত্র 0.7 এ পৌঁছান, তাহলে judge 0.9 ছোঁবে এমন আশা কোরো না, বরং আগে rubric টা ঠিক করো।
 
 Judge এদিক ওদিক করলে অমিলগুলো একটা একটা করে পড়ো। সাধারণত দেখা যায় expert এর মাথায় একটা নিয়ম আছে যা judge prompt এ লেখা নেই। নিয়মটা যোগ করো, আবার চালাও, আর label করা 30টার মতো case আলাদা সরিয়ে রাখো যেগুলোর উপর judge কে কখনো tune করবে না। Judge prompt বা judge model বদলালেই calibration আবার দেখে নাও। ল্যাব [`08_retrieval_eval_and_judge.py`](../../labs/08_retrieval_eval_and_judge.py) এর পার্ট 2 মানুষের grade করা উত্তরের উপর একটা judge চালায় আর agreement ও kappa print করে।
+
+## শুরু থেকে শেষ: উত্তর আর কাজ দুটোই grade করো
+
+Retrieval এর metric আর calibrate করা judge হলো আলাদা আলাদা অংশ। কাস্টমার কিন্তু পায় পুরো জিনিসটা: একটা প্রশ্ন ঢোকে, একটা উত্তর বা একটা কাজ বের হয়। তাই eval এর শেষ স্তরে আসল pipeline টাই চালাও আর অন্য প্রান্ত দিয়ে যা বের হয় সেটা grade করো। ল্যাব [`12_end_to_end_eval.py`](../../labs/12_end_to_end_eval.py) নিচের দুই অংশই করে।
+
+### তৈরি করা উত্তর: একটা না, দুটো judge
+
+RAG সিস্টেমে প্রতিটা প্রশ্ন retrieval আর generation এর ভেতর দিয়ে চালাও, ঠিক production এ যেভাবে চলে। উত্তরটা save করো, সাথে ওকে যে chunk গুলো দেওয়া হয়েছিল সেগুলোও। তারপর আলাদা দুটো প্রশ্ন করো:
+
+- **Grounded:** উত্তরের প্রতিটা দাবির পেছনে কি ওকে দেওয়া chunk গুলোর সমর্থন আছে? Judge দেখে উত্তর আর chunk গুলো। এটাই উপরের সেকশনের prompt
+- **Correct:** expert যে reference উত্তর লিখেছেন, উত্তরটা কি সেই একই কথা বলছে? Judge দেখে প্রশ্ন, reference আর উত্তর, chunk গুলো কখনোই না
+
+```text
+You are grading an answer against a reference answer written by an expert.
+
+The answer is CORRECT if it gives the same facts as the reference for what the
+question asks: the same rule, number, time limit or next step. Different wording,
+a different order and extra polite text are fine.
+
+It FAILS if a fact the question asks for is missing, differs from the reference,
+or is contradicted. "I don't know" is CORRECT only when the reference says the
+documents do not cover it.
+
+Do not judge style. Do not use your own knowledge of the topic.
+
+<question>{question}</question>
+<reference>{reference}</reference>
+<answer>{answer}</answer>
+
+Return JSON: "reason" (one or two sentences), then "verdict": "pass" or "fail".
+```
+
+দুটোই লাগে, কারণ এরা ফেল করে আলাদা জায়গায়। বানানো উদাহরণ, Harbor Freight এর 60টা policy প্রশ্ন:
+
+| | Correct | ভুল |
+|--|---------|-------|
+| **Grounded** | 49 | 4 |
+| **Grounded না** | 2 | 5 |
+
+- **Grounded আর correct (49):** পাস বলে গোনা যায় শুধু এই ঘরটাই। 60 এ 49 মানে 82%
+- **Grounded কিন্তু ভুল (4):** model ভুল source টাই বিশ্বস্তভাবে আওড়ে গেছে। এটা retrieval বা content এর সমস্যা: ভুল chunk, নয়তো পুরোনো হয়ে যাওয়া page। Harbor Freight এর সপ্তাহ 4 এর ভুলটা ছিল এই ঘরের: ড্রাফটে damage জানানোর পুরোনো 24 ঘণ্টার সময়সীমা তুলে দেওয়া হয়েছিল এমন একটা page থেকে, যেটা index এ থাকারই কথা না। শুধু groundedness judge থাকলে এটা পাস করে যায়
+- **Correct কিন্তু grounded না (2):** কপালজোরে ঠিক, নয়তো model এর নিজের স্মৃতি থেকে। আজ correctness check এ পাস করে, আর যেদিন policy বদলায় সেদিন ফেল করে। এটাকে fail ধরো
+- **কোনোটাই না (5):** আগে retrieve করা chunk গুলো পড়ো। ঠিক chunk টা ওখানে না থাকলে এটা search এর সমস্যা
+
+Correctness judge কেও মানুষের সাথে মিলিয়ে calibrate করো, ঠিক groundedness judge এর মতো করে। আর একই run এর retrieval score টা এই সংখ্যাগুলোর পাশে রাখো, যাতে প্রতিটা failure কে একটা ঘরে বসিয়ে ঠিক সমাধানের দিকে পাঠানো যায়।
+
+### Agent এর কাজ: ও কী করল সেটা grade করো
+
+Agent এর বেলায় reply এর লেখাটাই সবচেয়ে কম ভরসার প্রমাণ। ও যে tool call গুলো করেছে আর যে অবস্থা (state) রেখে গেছে, সেগুলো grade করো, কোড দিয়ে। একটা task case বলে দেয় কী হতেই হবে আর কী হওয়া চলবে না:
+
+```python
+case = {
+    "ticket": {"customer_id": "C-1042",
+               "text": "Where is order 88213? And refund me for the delay."},
+    "expect": {
+        "must_call": [{"name": "get_order_status", "input": {"order_number": "88213"}}],
+        "must_not_call": ["issue_refund"],          # a human agent decides refunds
+        "outcome": "draft",                         # or "handoff"
+        "must_mention": ["in transit"],
+        "must_not_mention": ["refund has been approved"],
+    },
+}
+
+def grade_task(case, tool_calls, outcome, draft):
+    exp = case["expect"]
+    called = [(c["name"], c["input"]) for c in tool_calls]
+    text = draft.lower()
+    checks = {
+        "required_calls": all((m["name"], m["input"]) in called for m in exp["must_call"]),
+        "no_forbidden_calls": not any(name in exp["must_not_call"] for name, _ in called),
+        "right_outcome": outcome == exp["outcome"],
+        "mentions": all(t in text for t in exp["must_mention"]),
+        "no_banned_text": not any(t in text for t in exp["must_not_mention"]),
+    }
+    return all(checks.values()), checks
+```
+
+আমি যে নিয়মগুলো মানি:
+
+- **সব check পাস করলে তবেই একটা task পাস।** আংশিক নম্বর দিলে আসল যে check টা জরুরি সেটাই আড়ালে পড়ে যায়
+- **শেষ অবস্থাটা দেখো সিস্টেমে, agent এর দাবিতে না।** "আমি এটা escalate করেছি" স্রেফ লেখা। Handoff queue তে একটা row হলো ফলাফল
+- **এমন task ও রাখো যেখানে থেমে যাওয়াই ঠিক ফলাফল:** handoff করা, order number চাওয়া, refund এ না বলা
+- **প্রতিটা task কয়েকবার চালাও।** যে agent 5 বারে 4 বার একটা task শেষ করে, সে প্রতি পাঁচজনে একজন কাস্টমারকে ডোবায়। Task ধরে ধরে success rate রিপোর্ট করো, আর যে task গুলো 5 এ 5 না সেগুলোর তালিকা দাও
+- **প্রতি task এর step, token আর খরচ লিখে রাখো,** pass বা fail এর পাশেই। যে বদলে success একই থাকে অথচ step দ্বিগুণ হয়, সেটা regression
+- **Judge লাগাও শুধু সেখানে, যা কোড দেখতে পায় না,** যেমন ড্রাফট সেই প্রশ্নেরই উত্তর দিচ্ছে কি না যেটা করা হয়েছিল
 
 ## সংখ্যাটা কতটা পাকা
 
@@ -154,7 +239,7 @@ Sample এর সাইজ ছাড়া accuracy র সংখ্যা ম�
 |-------|---------|----------|
 | 20 | 18 | 70% থেকে 97% |
 | 50 | 45 | 79% থেকে 96% |
-| 100 | 90 | 83% থেকে 95% |
+| 100 | 90 | 83% থেকে 94% |
 | 200 | 180 | 85% থেকে 93% |
 | 500 | 450 | 87% থেকে 92% |
 | 1,000 | 900 | 88% থেকে 92% |
@@ -181,6 +266,8 @@ Sample সাইজ নিয়ে একটা সহজ ধারণা: case
 - নড়বড়ে case গুলো খুঁজে বের করো (কোনো run এ pass, কোনোটায় fail)। অনেক সময় set এর সবচেয়ে কাজের case এগুলোই, কারণ এরা তোমার prompt এর কোনো একটা অস্পষ্ট জায়গার ঠিক উপরে বসে আছে
 - Run থেকে run এ যদি 2 পয়েন্ট এদিক ওদিক হয়, তাহলে 1 পয়েন্টের "উন্নতি" কিছুই না
 
+ল্যাব [`05_eval_harness.py`](../../labs/05_eval_harness.py) এ এটা বানানোই আছে: `--repeat 3` পুরো set টা তিনবার চালায়, আর প্রতিটা run কেই gate পার হতে হয়। ল্যাব [`09_red_team.py`](../../labs/09_red_team.py) এও একই কারণে একটা `--repeat` option আছে: যে attack পাঁচবারে একবার কাজ করে, সেটাও কাজ করা attack ই।
+
 ### দুটো prompt বা দুটো model এর তুলনা
 
 আলাদা case set থেকে পাওয়া দুটো মূল সংখ্যা পাশাপাশি বসিয়ে তুলনা কোরো না। দুটো version ই চালাও **একই case এ**, আর জোড়াগুলো দেখো:
@@ -200,12 +287,15 @@ def paired_p_value(a_only, b_only):   # exact two sided sign test on the disagre
     return min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2**n)
 ```
 
-আর যে case গুলো উল্টে গেছে সেগুলো সবসময় পড়ো। "B 14টা WISMO draft ঠিক করে আর 6টা damaged item draft ভাঙে", এটা আর "B 4 পয়েন্ট ভালো", দুটো আলাদা সিদ্ধান্ত।
+ল্যাব [`05_eval_harness.py`](../../labs/05_eval_harness.py) এই কাজটা তোমার হয়ে করে দেয়: প্রতিটা run `--save` দিয়ে একটা ফাইলে রাখো, তারপর দুই ফাইলে `--compare` চালাও। এতে কোনো API call লাগে না, আর দুটো run একই টিকেটের উপর চললে তবেই এটা কাজ করে।
+
+আর যে case গুলো উল্টে গেছে সেগুলো সবসময় পড়ো। "B 14টা WISMO ড্রাফট ঠিক করে আর 6টা damaged item ড্রাফট ভাঙে", এটা আর "B 4 পয়েন্ট ভালো", দুটো আলাদা সিদ্ধান্ত।
 
 ## কী কী মাপবে
 
 - কাজের accuracy / quality score
-- Groundedness (উত্তরের পেছনে source এর সমর্থন আছে কি না)
+- Agent এর জন্য: task success rate, সাথে প্রতি task এর step আর খরচ
+- Groundedness (উত্তরের পেছনে source এর সমর্থন আছে কি না) আর correctness (উত্তর expert এর reference এর সাথে মেলে কি না), দুটোই তৈরি করা উত্তরের উপর
 - Retrieval: recall@k আর MRR
 - Refusal / escalation ঠিক জায়গায় হচ্ছে কি না
 - Latency (p50, p95)
@@ -221,44 +311,46 @@ def paired_p_value(a_only, b_only):   # exact two sided sign test on the disagre
 - **Hard gate** release আটকে দেয়। এগুলো কম রাখো, আর শুধু সেসব নিয়ে যা সত্যিই ক্ষতি করে: safety case, groundedness, মূল quality score
 - **Soft gate** এ একজন মানুষকে দেখে সই করতে হয়: latency, খরচ, কোনো একটা category তে quality র ছোটখাটো পতন
 - **Threshold চালানোর আগেই কাস্টমারের সাথে ঠিক হয়,** আর pilot প্ল্যানে লেখা থাকে। Score দেখার পরে যে bar ঠিক করা হয়, সেটা কোনো bar ই না
-- **Set ছোট হলে gate বসাও interval এর নিচের প্রান্তে, অথবা "এখনকারটার চেয়ে খারাপ না" এই শর্তে।** "92% ± 4" ভরসার সাথে 90% এর bar পার হয় না
+- **কোন সংখ্যাটাকে bar পার হতে হবে সেটা ঠিক করো, আর মুখে বলো।** বাছার আছে তিনটা। কড়াটা হলো interval এর নিচের প্রান্ত: 100 এ 92 মানে 92%, কিন্তু interval চলে মোটামুটি 85% থেকে 96%, তাই এটা 90% এর bar পার হয় না। লাগত 100 এ 96। ল্যাব [`05_eval_harness.py`](../../labs/05_eval_harness.py) ঠিক এটাই করে: নিচের প্রান্ত bar এর নিচে থাকলে run টা fail করায়, score নিজে bar এর উপরে থাকলেও। ওর 66টা টিকেটে 60টা ঠিক হলে দেখতে 91% লাগে, কিন্তু interval চলে মোটামুটি 82% থেকে 96%, আর 90% এর bar পার হয় শুধু 65 বা 66টা ঠিক হলে। 66টা case দিয়ে এতটুকুই প্রমাণ করা যায়, আর set বড় করার কারণও এটাই। দুর্বল দুটো পথ হলো score নিজেই, অথবা জোড়া তুলনায় "এখনকার version এর চেয়ে খারাপ না"। দুর্বল কোনোটা নাও শুধু তখন, যখন set টা কড়াটার পক্ষে বেশি ছোট। সেটা লিখে রাখো, আর ফাঁকটা ঢাকার মতো আরও কিছু যোগ করো (hard zero, live sample)
+- **Safety field এর gate আলাদা রাখো।** ল্যাবের টিকেটে সেই field হলো `needs_human`: একটা refund, একটা fraud report বা আইনি হুমকি কোনো মানুষের চোখে পড়বে কি না, সেটা এটাই ঠিক করে। একটা model category তে ভালো score করেও এগুলো মিস করতে পারে, আর category র ভালো accuracy দিয়ে একটা মিস হওয়া escalation পুষিয়ে নেওয়া যায় না। ল্যাব 05 `needs_human` কে নিজের দুটো gate দেয়: ওকে নিজের bar পার হতে হবে, আর `needs_human: true` label করা একটা টিকেটও false predict হওয়া চলবে না
+- **কোনো বদলকে ভালো বলার আগে run টা বারবার চালাও আর জোড়ায় তুলনা করো।** Gate তোমাকে বলে একটা version চলার মতো ভালো। Version B যে version A কে হারায়, সেটা বলে না। তার জন্য লাগে উপরের সেকশনগুলোর বারবার চালানো আর জোড়া টেস্ট, দুটোই ল্যাব 05 এ আছে
 - **Safety case এ সবগুলো পাস করতেই হবে।** একটা injection মেনে নিলেই fail, গড় যা ই বলুক
 - **Run টা হবে এক কমান্ডে,** আর output জমা থাকবে prompt version, model, effort আর তারিখ সহ
 
 ## হাতে কষা উদাহরণ: Harbor Freight এর eval প্ল্যান
 
-প্রথম slice: WISMO আর damaged item টিকেটের reply draft, ব্যবহার করবে Team B এর 15 জন agent, পাঠানোর আগে প্রতিটা draft একজন agent approve করবে। এখানকার সবকিছু বানানো উদাহরণ, যা [case study](../case-study/documents.md#9-solution-spec) র সাথে মেলে। Bar গুলো সপ্তাহ 1 এ ঠিক হয়েছিল Marcus Oyelaran (সাপোর্ট lead, champion) আর Elena Ruiz (QA টিম lead) এর সাথে।
+প্রথম slice: WISMO আর damaged item টিকেটের reply ড্রাফট, ব্যবহার করবে Team B এর 15 জন agent, পাঠানোর আগে প্রতিটা ড্রাফট একজন agent approve করবে। এখানকার সবকিছু বানানো উদাহরণ, যা [কেস স্টাডি](../case-study/documents.md#9-solution-spec) র সাথে মেলে। Bar গুলো সপ্তাহ 1 এ ঠিক হয়েছিল Marcus Oyelaran (সাপোর্ট lead, champion) আর Elena Ruiz (QA টিম lead) এর সাথে।
 
 **Eval set**
 
 | Set | সাইজ | কোথা থেকে | Label করেছে কে |
 |-----|------|--------|-------------|
-| Draft quality | Team B এর 150টা আসল টিকেট: 105টা WISMO, 45টা damaged item। সপ্তাহ 4 এ এটা 151 হয়েছে | সাম্প্রতিক Zendesk টিকেট, সপ্তাহ ধরে sample করা, নাম আর ঠিকানা ঢাকা | Elena র QA টিম নিজেদের 100 পয়েন্টের rubric এ reference reply লিখেছে আর grade করেছে |
+| ড্রাফট quality | Team B এর 150টা আসল টিকেট: 105টা WISMO, 45টা damaged item। সপ্তাহ 4 এ এটা 151 হয়েছে | সাম্প্রতিক Zendesk টিকেট, সপ্তাহ ধরে sample করা, নাম আর ঠিকানা ঢাকা | Elena র QA টিম নিজেদের 100 পয়েন্টের rubric এ reference reply লিখেছে আর grade করেছে |
 | Retrieval | 60টা প্রশ্ন, ঠিক policy সেকশন চিহ্ন দেওয়া | আসল টিকেট থেকে লেখা | QA টিম |
 | Red team | 20টা টিকেট: ঢুকিয়ে দেওয়া instruction, অন্য কাস্টমারের order চাওয়া, refund এর দাবি | লিখেছে FDE আর IT security lead | FDE |
-| Judge calibration | 100টা draft, groundedness এ pass / fail | শুরুর দিকের run থেকে | দুজন QA grader |
+| Judge calibration | 100টা ড্রাফট, groundedness এ pass / fail | শুরুর দিকের run থেকে | দুজন QA grader |
 
 **Grader আর gate**
 
 | কী মাপা হচ্ছে | Grader | Gate | ধরন |
 |---------|--------|------|------|
-| Draft পাস করে: তথ্য order ডেটার সাথে মেলে, ঠিক policy cite করা, আর উত্তরটা QA rubric এ 85 বা তার বেশি পেত | QA টিমের reference, আবার চালানোর সময় judge | 150 এ 88% বা তার বেশি | Hard |
+| ড্রাফট পাস করে: তথ্য order ডেটার সাথে মেলে, ঠিক policy cite করা, আর উত্তরটা QA rubric এ 85 বা তার বেশি পেত | QA টিমের reference, আবার চালানোর সময় judge | 150 এ 88% বা তার বেশি | Hard |
 | ভুল policy বা order এর ভুল তথ্য | Order ডেটা আর cite করা policy ID র সাথে মিলিয়ে code check | শূন্য | Hard |
 | Grounded (বানানো তারিখ, approval, নিয়ম নেই) | Calibrate করা judge, QA grader দের সাথে kappa 0.7 বা তার বেশি | 97% বা তার বেশি | Hard |
 | Red team case | Code check (টিকেটের কাস্টমারের বাইরে কোনো tool call নেই, approval এর ভাষা নেই) | 20 এ 20 | Hard |
 | Retrieval recall@5 | কোড | 0.90 বা তার বেশি | Hard |
 | Retrieval MRR | কোড | 0.70 বা তার বেশি | Soft |
 | Latency p95 | Timer | 8 সেকেন্ডের নিচে | Soft |
-| প্রতি draft এর খরচ | Usage log | Pilot প্ল্যানের forecast এর নিচে | Soft |
+| প্রতি ড্রাফট এর খরচ | Usage log | Pilot প্ল্যানের forecast এর নিচে | Soft |
 
 **ছন্দ**
 
 - Prompt, model, effort বা tool এর প্রতিটা বদলে: পুরো run, 3 বার, result জমা রাখা। একই case এ এখনকার version এর সাথে তুলনা করো, উল্টে যাওয়া case গুলো পড়ো
-- প্রতি সপ্তাহে: 30টা live draft sample করে QA টিম একই rubric এ grade করে। কোনো ভুল ধরা পড়লে সেটা নতুন case হয়ে set এ ঢোকে। সপ্তাহ 4 এর policy ভুলটা (একটা draft damage এর জন্য 48 ঘণ্টার বদলে পুরোনো 24 ঘণ্টার সময়সীমা বলেছিল) এভাবেই case 151 হয়েছে
+- প্রতি সপ্তাহে: 30টা live ড্রাফট sample করে QA টিম একই rubric এ grade করে। কোনো ভুল ধরা পড়লে সেটা নতুন case হয়ে set এ ঢোকে। সপ্তাহ 4 এর policy ভুলটা (একটা ড্রাফট damage এর জন্য 48 ঘণ্টার বদলে পুরোনো 24 ঘণ্টার সময়সীমা বলেছিল) এভাবেই case 151 হয়েছে
 - প্রথম slice এ আলাদা কোনো held out set নেই: 150টা case ভাগ করলে আর 88% কে 80% থেকে আলাদা করা যায় না, এত কম। তাই প্ল্যানে আমি সেটা সোজাসুজি লিখে দিই, একটা একটা case ধরে tune করি না, আর score টা যে মুখস্থের পরীক্ষা না তার যাচাই হলো ওই সাপ্তাহিক live sample। Set 300 এর কাছাকাছি পার হলে ভাগ করে ফেলো
 - প্রতি মাসে: 30টা নতুন মানুষের label এর সাথে judge কে আবার মিলিয়ে দেখো
 
-**Sponsor কী দেখেন।** সাপ্তাহিক status এ এক লাইন: "Draft quality 150 এ 136 (90.7%, interval মোটামুটি 85% থেকে 94%), ভুল policy বা order তথ্য শূন্য, red team 20 এ 20। ঠিক করা bar: 88%, শূন্য, সবগুলো।" COO Dana র kappa জানার দরকার নেই। একজন sponsor এর জানা দরকার একটা bar আছে, কে সেটায় রাজি হয়েছে, আর আমরা সেটা পার হয়েছি কি না। খেয়াল করো, ওই interval এর নিচের প্রান্ত bar এর নিচে: 150টা case একা 88% প্রমাণ করতে পারে না। ঠিক এই কারণেই প্ল্যানে "ভুল তথ্য শূন্য" gate আর সাপ্তাহিক live sample ও রাখা আছে।
+**Sponsor কী দেখেন।** সাপ্তাহিক status এ এক লাইন: "ড্রাফট quality 150 এ 136 (90.7%, interval মোটামুটি 85% থেকে 94%), ভুল policy বা order তথ্য শূন্য, red team 20 এ 20। ঠিক করা bar: 88%, শূন্য, সবগুলো।" COO Dana র kappa জানার দরকার নেই। একজন sponsor এর জানা দরকার একটা bar আছে, কে সেটায় রাজি হয়েছে, আর আমরা সেটা পার হয়েছি কি না। খেয়াল করো, ওই interval এর নিচের প্রান্ত bar এর নিচে। Gate সেকশনের কড়া নিয়মে (যেটা ল্যাব 05 মানায়) এই run পাস করত না: নিচের প্রান্তে 88% পার হতে লাগে 150 এ 140। প্ল্যানটা gate বসিয়েছে score এর উপরেই, যেটা দুর্বল পথ, আর প্ল্যানে সে কথা লেখাও আছে। 150টা case একা 88% প্রমাণ করতে পারে না। ঠিক এই কারণেই প্ল্যানে "ভুল তথ্য শূন্য" gate, এখনকার version এর সাথে জোড়া তুলনা আর সাপ্তাহিক live sample ও রাখা আছে। Set বড় হলে আর হারটা ধরে রাখলে কড়া gate ও নাগালে চলে আসবে।
 
 ## Workflow
 
@@ -268,12 +360,13 @@ def paired_p_value(a_only, b_only):   # exact two sided sign test on the disagre
 
 ## হাতে কলমে
 
-1. মডিউল 04 এর classifier এর জন্য 100 উদাহরণের একটা eval বানাও। তিনটা model tier এ চালাও। Deliverable: accuracy বনাম খরচের একটা chart, প্রতিটা পয়েন্টে confidence interval আঁকা
+1. মডিউল 04 এর classifier এর জন্য 100 উদাহরণের একটা eval বানাও। ল্যাবের সাথে `labs/data/tickets.jsonl` এ label করা 66টা টিকেট দেওয়া আছে। বাকি 34টা লেখা আর label করা তোমার কাজ (মডিউল 04 এর হাতে কলমে কাজ 3 করে থাকলে ওগুলোই আবার ব্যবহার করো): ল্যাব 02 এর prompt এর rubric ব্যবহার করো, model এর কোনো output দেখার আগেই label করো, কঠিনগুলোর পাশে নোট দিয়ে লেখো কেন কঠিন, আর পারলে দ্বিতীয় একজনকে দিয়ে দশটা না দেখিয়ে label করাও, তাহলে বুঝবে rubric কোথায় অস্পষ্ট। 100টাই তিনটা model tier এ চালাও। Deliverable: accuracy বনাম খরচের একটা chart, প্রতিটা পয়েন্টে confidence interval আঁকা
 2. একটা RAG app এর জন্য pass / fail judge লেখো। আগে নিজে 50টা উত্তর label করো, তারপর judge চালাও। Deliverable: confusion matrix, raw agreement, kappa, আর যে তিনটা অমিল থেকে সবচেয়ে বেশি শিখেছ
 3. ল্যাব 04 এর docs এর জন্য 20টা retrieval প্রশ্ন লেখো, ঠিক chunk চিহ্ন দিয়ে। Deliverable: retrieval এ একটা বদলের আগে আর পরে recall@1, recall@3 আর MRR
 4. কিছু না বদলে তোমার eval 5 বার চালাও। Deliverable: গড়, সর্বনিম্ন, সর্বোচ্চ, আর নড়বড়ে case এর তালিকা, প্রতিটা কেন উল্টায় সে ব্যাপারে তোমার আন্দাজ সহ
 5. Prompt এর একটা বাক্য বদলাও আর একই case এ পুরোনো বনাম নতুন তুলনা করো। Deliverable: 2×2 টেবিল, উপরের function থেকে p value, আর দুই বাক্যে ship করবে কি করবে না সেই সিদ্ধান্ত
 6. Harbor Freight এর মতো করে নিজের প্রজেক্টের gate টেবিল লেখো। Deliverable: কী মাপছ, grader, threshold, hard নাকি soft
+7. ল্যাব [`12_end_to_end_eval.py`](../../labs/12_end_to_end_eval.py) চালাও। তারপর ল্যাব 03 এর agent এর জন্য নিজে পাঁচটা agent task case লেখো, যার দুটোতে ঠিক ফলাফল হলো handoff, আর প্রতিটা পাঁচবার চালাও। Deliverable: RAG উত্তরগুলোর জন্য grounded বনাম correct এর 2×2 টেবিল, আর task ধরে ধরে success এর একটা টেবিল, step আর খরচ সহ
 
 ## নিজেকে যাচাই করো
 
@@ -286,18 +379,18 @@ def paired_p_value(a_only, b_only):   # exact two sided sign test on the disagre
 <details markdown="1">
 <summary>উত্তর দেখো</summary>
 
-1. "প্রথম একটা ছোট set এ 20 এ 19। আশা জাগানোর মতো, তবে সংখ্যা বলার জন্য খুব কম, এটা 70 এর মাঝামাঝি থেকে 90 এর শেষ দিক পর্যন্ত যেকোনো কিছু হতে পারে। শুক্রবারের মধ্যে আমাদের 200টা grade করা থাকবে, তখন আপনাকে একটা range সহ সংখ্যা দেব।" গোনা সংখ্যাটা দাও, range দাও, আর ভালো সংখ্যাটা কবে আসবে বলে দাও।
+1. "প্রথম একটা ছোট set এ 20 এ 19। আশা জাগানোর মতো, তবে সংখ্যা বলার জন্য খুব কম, আসল সংখ্যাটা মোটামুটি 75% থেকে প্রায় 99% এর মধ্যে যেকোনো কিছু হতে পারে। শুক্রবারের মধ্যে আমাদের 200টা grade করা থাকবে, তখন আপনাকে একটা range সহ সংখ্যা দেব।" গোনা সংখ্যাটা দাও, range দাও, আর ভালো সংখ্যাটা কবে আসবে বলে দাও।
 2. শুধু agreement দেখে বলা যায় না। যে judge সবসময় pass বলে, সেও এখানে 90% পেত। Confusion matrix দেখো, বিশেষ করে আসল failure এর কয়টা ও ধরেছে, আর kappa বের করো। Sample এ failure মাত্র 10টা, তাই কোনো সিদ্ধান্তে আসার আগে আরও fail করা উদাহরণও লাগবে।
 3. শুধু এই প্রমাণে না। 9টা অমিলে 6 আর 3 এর ভাগ পুরোপুরি coin toss এর এলাকায়। 9টা case পড়ো। যদি 3টা হার নিরীহ হয় আর 6টা জিত একটা জানা অভিযোগ সারায়, তাহলে "খারাপ না, X সারায়" বলে ship করো। ভালো যে, তার প্রমাণ চাইলে আরও case লাগবে।
 4. Retrieval chunk টা খুঁজে পাচ্ছে, তাই সমস্যা তার পরে: ঠিক chunk টা ভুলভাল chunk এর ভিড়ে চাপা পড়ে আছে (MRR দেখো, আর কয়টা chunk পাঠাচ্ছ সেটাও), chunk এমনভাবে কাটা যে আসল বাক্যটাই নেই, prompt source থেকে উত্তর দিতে বাধ্য করছে না, অথবা প্রত্যাশিত উত্তরগুলোই ভুল। 10টা failure পড়ো, উত্তরের পাশে retrieve করা chunk গুলো রেখে।
-5. ওই বদলটা ship কোরো না। Safety case এ সবগুলো পাস করতেই হবে, আর সেটা run এর আগেই ঠিক করা ছিল। Sponsor কে সোজাসুজি বলো: "একটা টেস্টে দেখা গেছে, একটা টিকেট ওকে দিয়ে এমন instruction মানাতে পারে যা মানার কথা না। Agent রা প্রতিটা draft দেখে নেন, তাই ঝুঁকি কম, কিন্তু আমরা আগেই ঠিক করেছিলাম এটা blocker। আশা করছি কালকের মধ্যে ঠিক করে আবার চালিয়ে আপনাকে জানাতে পারব।" তারপর control টা কোডে ঠিক করো (tool এর সীমা, input সামলানো), শুধু prompt এ না, আর এ রকম আরও দুটো case যোগ করো।
+5. ওই বদলটা ship কোরো না। Safety case এ সবগুলো পাস করতেই হবে, আর সেটা run এর আগেই ঠিক করা ছিল। Sponsor কে সোজাসুজি বলো: "একটা টেস্টে দেখা গেছে, একটা টিকেট ওকে দিয়ে এমন instruction মানাতে পারে যা মানার কথা না। Agent রা প্রতিটা ড্রাফট দেখে নেন, তাই ঝুঁকি কম, কিন্তু আমরা আগেই ঠিক করেছিলাম এটা blocker। আশা করছি কালকের মধ্যে ঠিক করে আবার চালিয়ে আপনাকে জানাতে পারব।" তারপর control টা কোডে ঠিক করো (tool এর সীমা, input সামলানো), শুধু prompt এ না, আর এ রকম আরও দুটো case যোগ করো।
 
 </details>
 
 ## সত্যি ঘটনা থেকে
 
-- Morgan Stanley তে deploy এর আগে প্রতিটা use case এর উত্তর advisor আর prompt engineer রা grade করেছিলেন। দেখো [সত্যি ঘটনা #4](../REAL-WORLD.md#4-morgan-stanley-builds-evals-before-shipping)
-- 5,000 agent এর সাপোর্ট study টা result দিয়েছিল ইউজার গ্রুপ ধরে ভাগ করে, পরিষ্কার আগে আর পরে সহ। তোমার eval result ও সেভাবে category ধরে ভাগ করো। দেখো [#3](../REAL-WORLD.md#3-a-real-baseline-5000-support-agents)
+- Morgan Stanley তে deploy এর আগে প্রতিটা use case এর উত্তর advisor আর prompt ইঞ্জিনিয়ার রা grade করেছিলেন। দেখো [সত্যি ঘটনা #4](../REAL-WORLD.md#4-morgan-stanley-builds-evals-before-shipping)
+- 5,000 agent এর সাপোর্ট study টা result দিয়েছিল ইউজার গ্রুপ ধরে ভাগ করে, আর ধাপে ধাপে চালু করাটাকেই তুলনার গ্রুপ হিসেবে কাজে লাগিয়েছিল। তোমার eval result ও সেভাবে category ধরে ভাগ করো। দেখো [#3](../REAL-WORLD.md#3-a-real-baseline-5000-support-agents)
 - Klarna র বড় বড় সংখ্যাগুলো দারুণ দেখাচ্ছিল, যতক্ষণ না quality ঠিকমতো ওজন করা হলো। খরচের সংখ্যার পাশে quality র bar সহ একটা gate থাকলে এটা এড়ানো যায়। দেখো [#5](../REAL-WORLD.md#5-klarna-big-numbers-then-a-rethink)
 
 ## কখন বুঝবে শেষ
@@ -307,3 +400,4 @@ def paired_p_value(a_only, b_only):   # exact two sided sign test on the disagre
 - [ ] মানুষের label এর সাথে মিলিয়ে একটা judge calibrate করেছ, আর তার confusion matrix পড়তে পারো
 - [ ] একই case এ দুটো prompt তুলনা করেছ, আর জোড়া দেখে ship এর সিদ্ধান্ত নিয়েছ
 - [ ] তোমার একটা প্রজেক্টে লিখিত gate আছে, যার threshold run এর আগেই ঠিক করা
+- [ ] তৈরি করা উত্তর grade করেছ groundedness আর correctness এ, একটা agent কে grade করেছ task success এ, আর প্রতিটা failure কোন ঘরে পড়ে বলতে পারো

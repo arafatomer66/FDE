@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../guide/18-requirements-and-solution-architecture.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,12 +100,12 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">বিল্ড</div>
-      <h1 id="18-requirements-specs-and-solution-architecture">18. Requirements, spec আর solution architecture<a class="anchor" href="#18-requirements-specs-and-solution-architecture" title="Permanent link">#</a></h1>
+      <h1 id="18-requirements-specs-and-solution-architecture">18. Requirements, spec আর solution architecture<a class="anchor" aria-label="এই অংশের লিংক" href="#18-requirements-specs-and-solution-architecture">#</a></h1>
 <blockquote>
-<p><strong>সময়:</strong> প্রায় 6 ঘণ্টা · <strong>আগে পড়ো:</strong> মডিউল 05, 10 · <strong>শেষে পারবে:</strong> একটা discovery কে review করা spec, একটা architecture আর range সহ একটা estimate এ দাঁড় করাতে, যেটা ধরে একটা টিম (আর একটা coding agent) বানাতে পারে</p>
+<p><strong>সময়:</strong> প্রায় 6 ঘণ্টা · <strong>আগে পড়ো:</strong> মডিউল 05 (মডিউল 10 পড়া থাকলে সুবিধা, তবে লাগবেই এমন না) · <strong>শেষে পারবে:</strong> একটা discovery কে রিভিউ করা spec, একটা architecture আর range সহ একটা estimate এ দাঁড় করাতে, যেটা ধরে একটা টিম (আর একটা coding agent) বানাতে পারে</p>
 </blockquote>
 <p>discovery তোমাকে সমস্যাটা বলে দেয়। এই মডিউলে শিখবে সেটাকে কীভাবে বানানোর মতো কিছুতে বদলাতে হয়: requirements, একটা লেখা spec, একটা architecture, আর scope বাঁধা একটা estimate। coding agent কে কাজের জিনিস বানানোর উপায়ও এটাই। কারণ ভালো spec হাতে পেলে agent ঠিক জিনিসটা বানায়, আর ঝাপসা prompt পেলে বানায় আত্মবিশ্বাসে ভরা একটা আন্দাজ।</p>
-<h2 id="requirements-engineering-the-fde-version">Requirements engineering, FDE এর ধাঁচে<a class="anchor" href="#requirements-engineering-the-fde-version" title="Permanent link">#</a></h2>
+<h2 id="requirements-engineering-the-fde-version">Requirements engineering, FDE এর ধাঁচে<a class="anchor" aria-label="এই অংশের লিংক" href="#requirements-engineering-the-fde-version">#</a></h2>
 <p>তুমি 60 পাতার ডকুমেন্ট লিখছ না। তুমি ততটুকুই লিখছ, যতটুকু হলে কাস্টমার, তাদের ইঞ্জিনিয়াররা আর তুমি একমত হও যে "done" মানে কী।</p>
 <p>চার রকমের requirement ধরে রাখো:</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -135,7 +135,7 @@
 <tr>
 <td><strong>Acceptance criteria</strong></td>
 <td>আমরা যাচাই করব কীভাবে?</td>
-<td>"On the 150 case eval, ≥ 88% of drafts pass, and none has a wrong policy or a wrong order fact"</td>
+<td>"On the 150 case eval, ≥ 88% of ড্রাফট pass, and none has a wrong policy or a wrong order fact"</td>
 </tr>
 </tbody>
 </table></div>
@@ -150,7 +150,7 @@ Acceptance:
 - And nothing is sent until I press Send
 </code></pre></div>
 
-<h3 id="questions-that-catch-missing-requirements">যে প্রশ্নগুলো বাদ পড়া requirement ধরে ফেলে<a class="anchor" href="#questions-that-catch-missing-requirements" title="Permanent link">#</a></h3>
+<h3 id="questions-that-catch-missing-requirements">যে প্রশ্নগুলো বাদ পড়া requirement ধরে ফেলে<a class="anchor" aria-label="এই অংশের লিংক" href="#questions-that-catch-missing-requirements">#</a></h3>
 <ul>
 <li>ডেটা না থাকলে বা ভুল থাকলে কী হবে?</li>
 <li>এটা কে দেখতে পারবে? কে পারবে না?</li>
@@ -160,8 +160,8 @@ Acceptance:
 <li>"যথেষ্ট দ্রুত" মানে কত সেকেন্ড?</li>
 <li>উল্টাপাল্টা আচরণ করলে rollback কী?</li>
 </ul>
-<h2 id="spec-driven-development">Spec driven development<a class="anchor" href="#spec-driven-development" title="Permanent link">#</a></h2>
-<p>spec driven development মানে তুমি আগে spec লেখো, মানুষদের সাথে বসে সেটা review করো, তারপর সেটা ধরে বানাও (প্রায়ই coding agent দিয়ে), আর শেষে যা বানালে সেটা spec এর সাথে মিলিয়ে দেখো।</p>
+<h2 id="spec-driven-development">Spec driven development<a class="anchor" aria-label="এই অংশের লিংক" href="#spec-driven-development">#</a></h2>
+<p>spec driven development মানে তুমি আগে spec লেখো, মানুষদের সাথে বসে সেটা রিভিউ করো, তারপর সেটা ধরে বানাও (প্রায়ই coding agent দিয়ে), আর শেষে যা বানালে সেটা spec এর সাথে মিলিয়ে দেখো।</p>
 <div class="codehilite"><pre><span></span><code>Spec  →  review with customer + their engineers  →  build (agent + you)  →  verify against acceptance criteria
 </code></pre></div>
 
@@ -179,7 +179,7 @@ Acceptance:
 <li>প্রতিটা acceptance criterion এর বিপরীতে একটা টেস্ট বা একটা eval case থাকবে</li>
 <li>পরে কেউ প্রশ্ন তুলতে পারে এমন প্রতিটা সিদ্ধান্ত যাবে <a href="../../bn/templates/decision-log.html">decision log</a> এ, যে option গুলো বাদ দিয়েছ সেগুলো সহ</li>
 </ol>
-<h3 id="a-filled-in-spec-excerpt">পূরণ করা spec এর একটা অংশ<a class="anchor" href="#a-filled-in-spec-excerpt" title="Permanent link">#</a></h3>
+<h3 id="a-filled-in-spec-excerpt">পূরণ করা spec এর একটা অংশ<a class="anchor" aria-label="এই অংশের লিংক" href="#a-filled-in-spec-excerpt">#</a></h3>
 <p>Harbor Freight Co. (আমাদের কাল্পনিক কাস্টমার) এর spec এর একটা অংশ এটা, slice one এর জন্য। এটা <a href="../../bn/templates/solution-spec.html">টেমপ্লেট</a> মেনে লেখা। সব নাম আর সংখ্যা উদাহরণ।</p>
 <div class="codehilite"><pre><span></span><code><span class="gh"># Solution spec: reply drafting for WISMO and damaged item tickets</span>
 
@@ -234,10 +234,10 @@ Constraints
 <li><strong>প্রতিটা non functional requirement এ একটা সংখ্যা আছে।</strong> "দ্রুত" টেস্ট করা যায় না। "95% এর বেলায় 5 সেকেন্ডের কম" করা যায়</li>
 <li><strong>A2 তে একটা zero tolerance লাইন আছে।</strong> কিছু failure গড় দিয়ে মাপা যায় না। refund এর একটা প্রতিশ্রুতিও অনেক বেশি, তাই এর জন্য আলাদা নিয়ম</li>
 <li><strong>acceptance criteria নিজের টেস্টের নাম বলে দেয়।</strong> A1 আর A2 হয়ে যায় eval set (মডিউল 09)। A3 থেকে A5 হয় সাধারণ টেস্ট</li>
-<li><strong>কাস্টমারের দিকে দুজন reviewer.</strong> support lead দেখে এটা ঠিক সমস্যাটার সমাধান করছে কি না। তাদের ইঞ্জিনিয়ার দেখে এটা তাদের stack এ টিকে থাকতে পারবে কি না</li>
+<li><strong>কাস্টমারের দিকে দুজন reviewer.</strong> সাপোর্ট lead দেখে এটা ঠিক সমস্যাটার সমাধান করছে কি না। তাদের ইঞ্জিনিয়ার দেখে এটা তাদের stack এ টিকে থাকতে পারবে কি না</li>
 </ul>
-<h3 id="the-spec-review-meeting">spec review মিটিং<a class="anchor" href="#the-spec-review-meeting" title="Permanent link">#</a></h3>
-<p>তিরিশ মিনিট, support lead আর তাদের একজন ইঞ্জিনিয়ার। আমি আসলে যা বলি:</p>
+<h3 id="the-spec-review-meeting">spec রিভিউ মিটিং<a class="anchor" aria-label="এই অংশের লিংক" href="#the-spec-review-meeting">#</a></h3>
+<p>তিরিশ মিনিট, সাপোর্ট lead আর তাদের একজন ইঞ্জিনিয়ার। আমি আসলে যা বলি:</p>
 <ul>
 <li>"আগে আমি scope এর বাইরের লিস্টটা পড়ছি। এর কোনোটা শুনে অবাক লাগলে আমাকে থামাবেন।"</li>
 <li>"প্রতিটা acceptance criterion ধরে বলুন: এটা পাস করলে আপনি কি মানবেন যে জিনিসটা কাজ করছে? কী বাদ পড়ছে?"</li>
@@ -245,9 +245,9 @@ Constraints
 <li>"এই সংখ্যাগুলোর কোনটা আপনারা বদলাতে চাইবেন?"</li>
 </ul>
 <p>তারপর সেই দিনই spec আপডেট করো, version বাড়াও, আর কী বদলাল সেটা decision log এ লিখে রাখো।</p>
-<h2 id="solution-architecture">Solution architecture<a class="anchor" href="#solution-architecture" title="Permanent link">#</a></h2>
+<h2 id="solution-architecture">Solution architecture<a class="anchor" aria-label="এই অংশের লিংক" href="#solution-architecture">#</a></h2>
 <p>তোমার architecture ডকুমেন্ট এই প্রশ্নগুলোর উত্তর দেয়: অংশগুলো কী কী, ডেটা কীভাবে চলাচল করে, এটা কোথায় চলে, আর কিছু fail করলে কী হয়।</p>
-<h3 id="the-parts-of-a-typical-llm-solution">সাধারণ একটা LLM solution এর অংশগুলো<a class="anchor" href="#the-parts-of-a-typical-llm-solution" title="Permanent link">#</a></h3>
+<h3 id="the-parts-of-a-typical-llm-solution">সাধারণ একটা LLM solution এর অংশগুলো<a class="anchor" aria-label="এই অংশের লিংক" href="#the-parts-of-a-typical-llm-solution">#</a></h3>
 <div class="codehilite"><pre><span></span><code> User / trigger ──► App or integration (UI, Slack, Zendesk, API)
                          │
                          ▼
@@ -263,7 +263,7 @@ Constraints
           Logging, evals, metrics, audit trail
 </code></pre></div>
 
-<h3 id="decisions-to-write-down-with-the-why">যে সিদ্ধান্তগুলো লিখে রাখবে (কারণ সহ)<a class="anchor" href="#decisions-to-write-down-with-the-why" title="Permanent link">#</a></h3>
+<h3 id="decisions-to-write-down-with-the-why">যে সিদ্ধান্তগুলো লিখে রাখবে (কারণ সহ)<a class="anchor" aria-label="এই অংশের লিংক" href="#decisions-to-write-down-with-the-why">#</a></h3>
 <ul>
 <li><strong>কোথায় চলবে:</strong> তাদের cloud এ নাকি তোমাদের, কোন region এ</li>
 <li><strong>model এ পৌঁছাবে কীভাবে:</strong> সরাসরি API, তাদের cloud এর model সার্ভিস, নাকি একটা gateway</li>
@@ -273,8 +273,8 @@ Constraints
 <li><strong>Failure modes:</strong> model বন্ধ, tool বন্ধ, খারাপ ডেটা, confidence কম। প্রতিটায় কী হয়</li>
 <li><strong>Human in the loop:</strong> ঠিক কোন জায়গায় একজন মানুষ অনুমোদন দেয়</li>
 </ul>
-<p>একটা ডায়াগ্রাম আঁকো আর একটা data flow টেবিল বানাও (কোন ডেটা, কোথা থেকে, কোথায়, জমা থাকে কি না)। এই দুটো জিনিস প্রতিটা security review এর গতি বাড়িয়ে দেয়।</p>
-<h3 id="build-vs-buy-vs-configure">Build নাকি buy নাকি configure<a class="anchor" href="#build-vs-buy-vs-configure" title="Permanent link">#</a></h3>
+<p>একটা ডায়াগ্রাম আঁকো আর একটা data flow টেবিল বানাও (কোন ডেটা, কোথা থেকে, কোথায়, জমা থাকে কি না)। এই দুটো জিনিস প্রতিটা security রিভিউ এর গতি বাড়িয়ে দেয়।</p>
+<h3 id="build-vs-buy-vs-configure">Build নাকি buy নাকি configure<a class="anchor" aria-label="এই অংশের লিংক" href="#build-vs-buy-vs-configure">#</a></h3>
 <p>বানাতে বসার আগে এই ক্রমে দেখে নাও:</p>
 <ol>
 <li>vendor এর product কি configuration দিয়েই এটা করতে পারে (একটা connector, একটা skill, একটা setting)?</li>
@@ -283,14 +283,14 @@ Constraints
 <li>তারপরেই কেবল: custom কোড</li>
 </ol>
 <p>MIT NANDA রিপোর্ট দেখেছে, তাদের sample এ বাইরের partner নিয়ে করা কাজ deployment পর্যন্ত পৌঁছেছে ভেতরে নিজেরা বানানো কাজের প্রায় দ্বিগুণ হারে (সংখ্যাগুলো নিজেদের জানানো, দেখো <a href="../../bn/real-world.html#2-most-ai-pilots-go-nowhere">Real world #2</a>)। তুমি পেছনে যা যা রেখে যেতে পারো, তার মধ্যে সবচেয়ে খরচের জিনিস হলো custom কোড।</p>
-<h2 id="technical-scoping-and-estimates">Technical scoping আর estimate<a class="anchor" href="#technical-scoping-and-estimates" title="Permanent link">#</a></h2>
+<h2 id="technical-scoping-and-estimates">Technical scoping আর estimate<a class="anchor" aria-label="এই অংশের লিংক" href="#technical-scoping-and-estimates">#</a></h2>
 <p>কাস্টমার বা তোমার account টিম যখন জিজ্ঞেস করে "কত দিন লাগবে?":</p>
 <ol>
 <li>কাজটাকে এমন টুকরোয় ভাগ করো, যার প্রতিটা তুমি দিনে estimate করতে পারো</li>
 <li>প্রতিটার estimate দাও range হিসেবে (best / likely / worst)</li>
-<li>assumption গুলোর লিস্ট করো ("সোমবারের মধ্যে orders DB তে read access")</li>
+<li>assumption গুলোর লিস্ট করো ("সোমবারের মধ্যে orders DB তে read অ্যাক্সেস")</li>
 <li>যে রিস্কগুলো estimate উড়িয়ে দিতে পারে সেগুলোর লিস্ট করো</li>
-<li>মানুষ যেগুলো ভুলে যায় সেগুলোর জন্য সময় যোগ করো: security review, access, eval, ইউজার training, handover</li>
+<li>মানুষ যেগুলো ভুলে যায় সেগুলোর জন্য সময় যোগ করো: security রিভিউ, অ্যাক্সেস, eval, ইউজার training, handover</li>
 </ol>
 <div class="codehilite"><pre><span></span><code>| Piece                        | Best | Likely | Worst | Assumes                  |
 |------------------------------|------|--------|-------|--------------------------|
@@ -304,10 +304,10 @@ Constraints
 
 <p>likely মোট সংখ্যাটা বলো range সহ, আর যে একটা assumption সবচেয়ে বেশি জরুরি সেটার নাম বলো। উপরের টেবিলে সেটা দাঁড়ায় likely 18 দিন, best 11, worst 36, আর মুখে আমি যা বলতাম:</p>
 <blockquote>
-<p>"বানাতে সাড়ে তিন সপ্তাহের মতো লাগবে, এটাই সবচেয়ে সম্ভাব্য। প্রথম দিনেই access পেয়ে গেলে দুই সপ্তাহেও হতে পারে। বড় রিস্ক হলো security review: ওটা দেরিতে শুরু হলে শুধু ওটাই আরও দুই সপ্তাহ যোগ করতে পারে। আমরা কি এই সপ্তাহেই ওটা শুরু করতে পারি?"</p>
+<p>"বানাতে সাড়ে তিন সপ্তাহের মতো লাগবে, এটাই সবচেয়ে সম্ভাব্য। প্রথম দিনেই অ্যাক্সেস পেয়ে গেলে দুই সপ্তাহেও হতে পারে। বড় রিস্ক হলো security রিভিউ: ওটা দেরিতে শুরু হলে শুধু ওটাই আরও দুই সপ্তাহ যোগ করতে পারে। আমরা কি এই সপ্তাহেই ওটা শুরু করতে পারি?"</p>
 </blockquote>
 <p>কখনো একটা মাত্র সংখ্যা দিও না। একটা সংখ্যা মানেই একটা প্রতিশ্রুতি হয়ে যায়, আর সৎ উত্তর হলো range টা।</p>
-<h3 id="decision-table-how-much-spec-does-this-need">Decision টেবিল: এটার জন্য কতটুকু spec লাগবে?<a class="anchor" href="#decision-table-how-much-spec-does-this-need" title="Permanent link">#</a></h3>
+<h3 id="decision-table-how-much-spec-does-this-need">Decision টেবিল: এটার জন্য কতটুকু spec লাগবে?<a class="anchor" aria-label="এই অংশের লিংক" href="#decision-table-how-much-spec-does-this-need">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -322,7 +322,7 @@ Constraints
 </tr>
 <tr>
 <td>একটা pilot slice (FDE এর বেশিরভাগ কাজ)</td>
-<td>spec টেমপ্লেট, দুই থেকে চার পাতা, champion আর একজন ইঞ্জিনিয়ারের review করা</td>
+<td>spec টেমপ্লেট, দুই থেকে চার পাতা, champion আর একজন ইঞ্জিনিয়ারের রিভিউ করা</td>
 </tr>
 <tr>
 <td>টাকা, ব্যক্তিগত ডেটা বা regulated কোনো process ছোঁয় এমন যেকোনো কিছু</td>
@@ -334,7 +334,7 @@ Constraints
 </tr>
 </tbody>
 </table></div>
-<h2 id="practice">হাতে কলমে<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
 <ol>
 <li>সম্প্রতি বানিয়েছ এমন একটা ফিচার নাও। তার জন্য চার রকমের requirement লেখো, প্রতিটার তিনটা করে। <strong>জমা দেবে:</strong> এক পাতা। যে requirement এ কোনো সংখ্যা নেই বা কোনো টেস্ট নেই, প্রতিটায় দাগ দাও</li>
 <li>উপরের অংশে Harbor Freight এর spec এর যে section গুলো বাদ গেছে (2 ইউজার আর story, 6 data flow, 7 interface) সেগুলো <a href="../../bn/templates/solution-spec.html">টেমপ্লেট</a> ধরে লেখো। <strong>জমা দেবে:</strong> সম্পূর্ণ spec</li>
@@ -342,10 +342,10 @@ Constraints
 <li>ওই একই ফিচারের architecture ডায়াগ্রাম আর data flow টেবিল আঁকো। <strong>জমা দেবে:</strong> একটা ডায়াগ্রাম, একটা টেবিল, আর "যে সিদ্ধান্তগুলো লিখে রাখবে" থেকে সাতটা সিদ্ধান্ত, প্রতিটার এক লাইনের কারণ সহ, <a href="../../bn/templates/decision-log.html">decision log</a> এ তোলা</li>
 <li>বানানোর কাজটা estimate করো assumption সহ একটা range টেবিলে। তারপর বানাও (বা দেখো আসলে কত সময় লেগেছিল) আর মিলিয়ে দেখো। <strong>জমা দেবে:</strong> টেবিলটা, একটা "actual" column সহ, আর সবচেয়ে বড় ভুলটা নিয়ে এক বাক্য</li>
 </ol>
-<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" aria-label="এই অংশের লিংক" href="#check-yourself">#</a></h2>
 <ol>
 <li>sponsor বলছে "এটা accurate হতে হবে"। এটাকে requirement এ বদলাবে কীভাবে?</li>
-<li>বানানোর মাঝপথে support lead চাইল tool টা return ও সামলাক। তুমি কী করবে?</li>
+<li>বানানোর মাঝপথে সাপোর্ট lead চাইল tool টা return ও সামলাক। তুমি কী করবে?</li>
 <li>তোমার coding agent হুবহু spec এ যা লেখা তাই বানিয়েছে, আর ফলাফলটা ভুল। bug টা কার?</li>
 <li>মিটিং এ জিজ্ঞেস করা হলো "কত দিন লাগবে?", আর তুমি এখনো কাজটা ভেঙে দেখোনি। কী বলবে?</li>
 <li>একটা requirement বলছে "সীমার উপরের refund এ ম্যানেজারের অনুমোদন লাগবে"। তোমার architecture এ এই নিয়মটা কোথায় থাকে?</li>
@@ -360,12 +360,12 @@ Constraints
 <li>কোডে, যে tool বা সার্ভিস refund request তৈরি করত তার ভেতরে, একটা টেস্ট সহ। শুধু prompt এ না। খসড়াটা যাতে ঠিকঠাক পড়ায় সেজন্য prompt এ কথাটা থাকতে পারে, কিন্তু prompt control না। Tahoe র শিক্ষা এটাই।</li>
 </ol>
 </details>
-<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" aria-label="এই অংশের লিংক" href="#real-world">#</a></h2>
 <ul>
 <li>$1 এর Tahoe ঘটেছিল কারণ একটা business rule কোডে না থেকে ছিল prompt এ। ওটা একটা architecture এর সিদ্ধান্ত। দেখো <a href="../../bn/real-world.html#8-a-1-chevy-tahoe">Real world #8</a></li>
 <li>Replit এর database মুছে যাওয়াটা ছিল architecture এর একটা ফাঁক: development আর production এর মধ্যে কোনো আলাদা ভাগ ছিল না। দেখো <a href="../../bn/real-world.html#9-a-coding-agent-deletes-production">#9</a></li>
 </ul>
-<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" aria-label="এই অংশের লিংক" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/18-requirements-and-solution-architecture.html#9f066de8" ><span>একটা আসল ফিচারের জন্য acceptance criteria সহ এক পাতার spec লিখেছ, তারপর সেই spec ধরে coding agent দিয়ে বানিয়েছ</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/18-requirements-and-solution-architecture.html#0da9f21b" ><span>তোমার একটা প্রজেক্টের architecture ডায়াগ্রাম আর data flow টেবিল এঁকেছ</li>
@@ -388,7 +388,7 @@ Constraints
 </li>
 <li><a href="#spec-driven-development">Spec driven development</a><ul>
 <li><a href="#a-filled-in-spec-excerpt">পূরণ করা spec এর একটা অংশ</a></li>
-<li><a href="#the-spec-review-meeting">spec review মিটিং</a></li>
+<li><a href="#the-spec-review-meeting">spec রিভিউ মিটিং</a></li>
 </ul>
 </li>
 <li><a href="#solution-architecture">Solution architecture</a><ul>
@@ -413,12 +413,13 @@ Constraints
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../templates/discovery-questions.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,10 +100,10 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রেফারেন্স</div>
-      <h1 id="discovery-question-bank">Discovery প্রশ্নের ভাণ্ডার<a class="anchor" href="#discovery-question-bank" title="Permanent link">#</a></h1>
+      <h1 id="discovery-question-bank">Discovery প্রশ্নের ভাণ্ডার<a class="anchor" aria-label="এই অংশের লিংক" href="#discovery-question-bank">#</a></h1>
 <p>সবগুলো জিজ্ঞেস কোরো না। প্রতি মিটিং এর জন্য দশটা বেছে নাও, নিজে যত বলো তার চেয়ে বেশি শোনো, আর কাজটা নিজের চোখে দেখতে চাও। উত্তর লেখো মানুষটার নিজের ভাষায়। শেষ হলে যা জানলে সেটা <a href="../../bn/templates/discovery-summary.html">discovery সামারি</a> তে তুলে সেদিনই পাঠিয়ে দাও।</p>
-<p><strong>কাস্টমার:</strong>  <strong>তারিখ:</strong>  <strong>কার সাথে দেখা হলো (নাম, role):</strong>  <strong>এই মিটিং এ আমার লক্ষ্য:</strong></p>
-<h2 id="which-questions-for-whom">কাকে কোন প্রশ্ন<a class="anchor" href="#which-questions-for-whom" title="Permanent link">#</a></h2>
+<p><strong>কাস্টমার:</strong>  <strong>তারিখ:</strong>  <strong>কার সাথে দেখা হলো (নাম, রোল):</strong>  <strong>এই মিটিং এ আমার লক্ষ্য:</strong></p>
+<h2 id="which-questions-for-whom">কাকে কোন প্রশ্ন<a class="anchor" aria-label="এই অংশের লিংক" href="#which-questions-for-whom">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -135,7 +135,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="business-goal">ব্যবসার লক্ষ্য<a class="anchor" href="#business-goal" title="Permanent link">#</a></h2>
+<h2 id="business-goal">ব্যবসার লক্ষ্য<a class="anchor" aria-label="এই অংশের লিংক" href="#business-goal">#</a></h2>
 <ul>
 <li>ঠিক এই সময়ে AI নিয়ে ভাবার পেছনে লক্ষ্যটা কী?</li>
 <li>এটা যদি দারুণভাবে কাজ করে, এক বছর পরে কী বদলে যাবে?</li>
@@ -143,7 +143,7 @@
 <li>কিছুই না করলে কী হবে?</li>
 <li>এর আগে কী কী চেষ্টা করেছেন? তাতে কী হয়েছিল?</li>
 </ul>
-<h2 id="the-task">কাজটা<a class="anchor" href="#the-task" title="Permanent link">#</a></h2>
+<h2 id="the-task">কাজটা<a class="anchor" aria-label="এই অংশের লিংক" href="#the-task">#</a></h2>
 <ul>
 <li>এই কাজ এখন কে করেন? কয়জন?</li>
 <li>শুরু থেকে শেষ পর্যন্ত কীভাবে করেন, আমাকে একটু দেখাবেন?</li>
@@ -154,7 +154,7 @@
 <li>কোন case গুলো সহজ আর কোনগুলো কঠিন? মোটামুটি কোনটার ভাগ কত?</li>
 <li>আপনাদের সেরা লোকেরা আলাদা কী করেন?</li>
 </ul>
-<h2 id="data">ডেটা<a class="anchor" href="#data" title="Permanent link">#</a></h2>
+<h2 id="data">ডেটা<a class="anchor" aria-label="এই অংশের লিংক" href="#data">#</a></h2>
 <ul>
 <li>Input আসে কোথা থেকে? Output যায় কোথায়?</li>
 <li>কোন কোন সিস্টেম জড়িত? কোনটার owner কে?</li>
@@ -163,27 +163,27 @@
 <li>এই সপ্তাহেই কি একটা নমুনা পাওয়া যাবে?</li>
 <li>ব্যক্তিগত, regulated বা গোপনীয় কোনো ডেটা আছে?</li>
 </ul>
-<h2 id="measurement">মাপজোখ<a class="anchor" href="#measurement" title="Permanent link">#</a></h2>
+<h2 id="measurement">মাপজোখ<a class="anchor" aria-label="এই অংশের লিংক" href="#measurement">#</a></h2>
 <ul>
 <li>এই কাজ এখন আপনারা কীভাবে মাপেন?</li>
 <li>Baseline এর জন্য টেনে আনা যায় এমন ডেটা আছে (timestamp, volume, QA স্কোর)?</li>
 <li>কোনটাকে পরিষ্কার জয় বলবেন? কোনটা হলে হতাশ হবেন?</li>
 <li>কোন জিনিসটা কিছুতেই খারাপ হওয়া চলবে না?</li>
 </ul>
-<h2 id="constraints">সীমাবদ্ধতা<a class="anchor" href="#constraints" title="Permanent link">#</a></h2>
+<h2 id="constraints">সীমাবদ্ধতা<a class="anchor" aria-label="এই অংশের লিংক" href="#constraints">#</a></h2>
 <ul>
 <li>সিকিউরিটি, আইনি বা compliance এর এমন কোনো নিয়ম আছে যা আমাদের এখনই জানা দরকার?</li>
 <li>কোন cloud আর কোন vendor অনুমোদিত?</li>
 <li>একটা pilot এ কার sign off লাগে? সাধারণত কতদিন লাগে?</li>
 <li>সময়ের চাপ আছে? কোনো freeze period?</li>
 </ul>
-<h2 id="money-and-timing">টাকা আর সময়<a class="anchor" href="#money-and-timing" title="Permanent link">#</a></h2>
+<h2 id="money-and-timing">টাকা আর সময়<a class="anchor" aria-label="এই অংশের লিংক" href="#money-and-timing">#</a></h2>
 <ul>
 <li>এর জন্য কি বাজেট আছে, আর সেটা কার?</li>
 <li>বড় rollout এ টাকা দিতে হলে আপনি কী দেখতে চাইবেন?</li>
 <li>সিদ্ধান্ত কবের মধ্যে নিতে হবে?</li>
 </ul>
-<h2 id="people">মানুষ<a class="anchor" href="#people" title="Permanent link">#</a></h2>
+<h2 id="people">মানুষ<a class="anchor" aria-label="এই অংশের লিংক" href="#people">#</a></h2>
 <ul>
 <li>Sponsor কে? রোজকার কাজে এটা কে চালাবেন?</li>
 <li>প্রথমে কোন ইউজাররা চেষ্টা করে দেখবেন? ওঁরা আগ্রহী নাকি সন্দিহান?</li>
@@ -191,13 +191,13 @@
 <li>Pilot এর পরে এটার owner কে হবেন?</li>
 </ul>
 <p>নামগুলো <a href="../../bn/templates/stakeholder-map.html">stakeholder ম্যাপ</a> এ তুলে রাখো।</p>
-<h2 id="close">শেষ করার আগে<a class="anchor" href="#close" title="Permanent link">#</a></h2>
+<h2 id="close">শেষ করার আগে<a class="anchor" aria-label="এই অংশের লিংক" href="#close">#</a></h2>
 <ul>
 <li>আমি কী বাদ দিয়ে গেলাম?</li>
 <li>আর কার সাথে আমার কথা বলা উচিত?</li>
 <li>আজই একটা সামারি পাঠিয়ে মিলিয়ে নিতে পারি, ঠিক বুঝলাম কি না?</li>
 </ul>
-<h2 id="notes">নোট<a class="anchor" href="#notes" title="Permanent link">#</a></h2>
+<h2 id="notes">নোট<a class="anchor" aria-label="এই অংশের লিংক" href="#notes">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -214,13 +214,86 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="straight-after-the-meeting">মিটিং শেষ হওয়ার সাথে সাথে<a class="anchor" href="#straight-after-the-meeting" title="Permanent link">#</a></h2>
+<h2 id="straight-after-the-meeting">মিটিং শেষ হওয়ার সাথে সাথে<a class="anchor" aria-label="এই অংশের লিংক" href="#straight-after-the-meeting">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="bn/templates/discovery-questions.html#7089e238" ><span>তিনটা জিনিস যা জানলাম</li>
 <li class="task"><label><input type="checkbox" data-key="bn/templates/discovery-questions.html#28c705e4" ><span>একটা জিনিস যা আমাকে অবাক করল</li>
 <li class="task"><label><input type="checkbox" data-key="bn/templates/discovery-questions.html#3af23e67" ><span>যে সংখ্যাগুলো আমাকে দেওয়া হলো, আর যেগুলো এখনো যাচাই করা বাকি</li>
 <li class="task"><label><input type="checkbox" data-key="bn/templates/discovery-questions.html#289fb364" ><span>Stakeholder ম্যাপ এ নাম তোলা হয়েছে</li>
-<li class="task"><label><input type="checkbox" data-key="bn/templates/discovery-questions.html#8b6d4049" ><span>সামারি সেদিনই পাঠানো হয়েছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/discovery-questions.html#47f0c261" ><span>সামারি সেদিনই পাঠানো হয়েছে</li>
+</ul>
+<h2 id="filled-in-example-harbor-freight-co">পূরণ করা উদাহরণ: Harbor Freight Co.<a class="anchor" aria-label="এই অংশের লিংক" href="#filled-in-example-harbor-freight-co">#</a></h2>
+<p>কাল্পনিক, <a href="../../bn/case-study/index.html">কেস স্টাডি</a> থেকে নেওয়া। এটা সপ্তাহ 0 এর দ্বিতীয় discovery মিটিং।</p>
+<p><strong>কাস্টমার:</strong> Harbor Freight Co.  <strong>তারিখ:</strong> সপ্তাহ 0, মঙ্গলবার  <strong>কার সাথে দেখা হলো (নাম, রোল):</strong> Marcus Oyelaran, Head of Support, 60 মিনিট, তারপর ফ্লোর ঘুরে দেখা  <strong>এই মিটিং এ আমার লক্ষ্য:</strong> কোন কাজটা agent দের সবচেয়ে বেশি সময় খায় সেটা বের করা, আর কোন সংখ্যাটা আমরা নাড়াতে পারি</p>
+<p>যে দশটা বেছেছিলাম, আর যা পেলাম। উনি champion, তাই বাজেটের প্রশ্নগুলো বাদ দিয়েছি।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>প্রশ্ন</th>
+<th>ওঁরা যা বললেন (ওঁদের ভাষায়)</th>
+<th>Follow up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>এই কাজ এখন কে করেন? কয়জন?</td>
+<td>"60 জন agent, 15 জনের চারটা টিম। Team B যেকোনো কিছু চেষ্টা করে দেখতে রাজি"</td>
+<td>Jo Park (Team B lead) এর কাছে বুধবার ওঁর agent দের পাশে বসার জন্য দুই ঘণ্টা চাওয়া</td>
+</tr>
+<tr>
+<td>শুরু থেকে শেষ পর্যন্ত কীভাবে করেন, আমাকে একটু দেখাবেন?</td>
+<td>উনি একটা "আমার অর্ডার কোথায়" টিকেট খুলে চারটা স্ক্রিন ঘুরে দেখালেন: Zendesk, orders admin, carrier এর সাইট, Confluence</td>
+<td>বুধবার ঠিকমতো সময় মেপে নেওয়া। "মোটামুটি পাঁচ মিনিট" কথাটায় ভরসা না করা</td>
+</tr>
+<tr>
+<td>কোন case গুলো সহজ আর কোনগুলো কঠিন? মোটামুটি কোনটার ভাগ কত?</td>
+<td>"বেশিরভাগই আমার অর্ডার কোথায়। ভাঙা জিনিসের টিকেটে সময় বেশি লাগে, আর মানুষ রেগে যায়"</td>
+<td>Zendesk এর category field থেকে ভাগগুলো টেনে নেওয়া (এসেছিল 38% আর 14%)</td>
+</tr>
+<tr>
+<td>সবচেয়ে কঠিন বা সবচেয়ে বিরক্তিকর অংশ কোনটা?</td>
+<td>"এক window থেকে আরেক window তে tracking number কপি করা, আর প্রতিবার policy র কথাগুলো নতুন করে লেখা"</td>
+<td>লাইভ টিকেটে এটা খেয়াল করে দেখা</td>
+</tr>
+<tr>
+<td>একটা ভুলের দাম কত? এখন ভুল ধরা পড়ে কীভাবে?</td>
+<td>"Policy নিয়ে ভুল কথা দিয়ে ফেলা, এটাতেই আমি সবচেয়ে লজ্জায় পড়ি। QA 5% টিকেটকে 100 পয়েন্টের একটা rubric এ স্কোর করে"</td>
+<td>Elena Ruiz (QA team lead) এর সাথে দেখা করা। দুই সপ্তাহের স্কোর চাওয়া</td>
+</tr>
+<tr>
+<td>আসল তথ্যের উৎস কি একটাই, নাকি কয়েকটা ভার্সন আছে?</td>
+<td>"আমি যতদূর জানি, Confluence এ প্রতিটা policy র একটাই চলতি ভার্সন আছে"</td>
+<td><strong>শোনা কথা, যাচাই করা না।</strong> নিজে Confluence খুলে পুরোনো ভার্সন খুঁজে দেখা। (আমি দেখিনি। কেস স্টাডির সপ্তাহ 4 দেখো)</td>
+</tr>
+<tr>
+<td>Baseline এর জন্য টেনে আনা যায় এমন ডেটা আছে?</td>
+<td>"Zendesk এ handle time ধরা থাকে। Priya আপনাকে একটা রিপোর্ট বানিয়ে দিতে পারবে"</td>
+<td>Priya কে রিপোর্টটা সেভ করে রাখতে বলা, যাতে শেষে ওই একই রিপোর্ট চলে। তুলনার দল হিসেবে বাকি তিন টিমের জন্যও চাওয়া</td>
+</tr>
+<tr>
+<td>কোন জিনিসটা কিছুতেই খারাপ হওয়া চলবে না?</td>
+<td>"QA স্কোর। আর reopen। এমন গতি আমি চাই না যেটা দ্বিতীয় একটা টিকেট হয়ে ফিরে আসে"</td>
+<td>দুটো guardrail। Reopen এরটা উনি নিজেই চেয়েছেন</td>
+</tr>
+<tr>
+<td>কে আপত্তি করতে পারেন, আর কেন?</td>
+<td>"Elena। ও বলবে AI এর উত্তরে মান কমে যায়। সিকিউরিটির Tom জানতে চাইবে ডেটা কোথায় যায়"</td>
+<td>Elena কে eval এর reference গুলো grade করতে বলা। Tom কে জিজ্ঞেস করা ওঁর রিভিউ কীভাবে চলে</td>
+</tr>
+<tr>
+<td>Pilot এর পরে এটার owner কে হবেন?</td>
+<td>"Priya। Dana গতকাল kickoff এ ওর নাম বলেছে। আমাদের Zendesk ও ই চালায়"</td>
+<td>সপ্তাহ 1 থেকেই ওঁর সাথে জোড় বেঁধে কাজ করা, যাতে সপ্তাহ 6 এ হুট করে ওঁর ঘাড়ে না পড়ে</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>মিটিং শেষ হওয়ার সাথে সাথে।</strong></p>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/discovery-questions.html#91a9c02f" checked><span>তিনটা জিনিস যা জানলাম: দুই ধরনের টিকেটই মোট পরিমাণের প্রায় অর্ধেক। ধীর অংশটা হলো খুঁজে বের করা আর নতুন করে লেখা, বিচার বিবেচনা না। মান আগে থেকেই মাপা হয়, তাই guardrail সস্তায় হয়ে যাবে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/discovery-questions.html#cf5b3e9e" checked><span>একটা জিনিস যা আমাকে অবাক করল: নতুন agent দের পুরো গতিতে পৌঁছাতে ছয় সপ্তাহ লাগে, আর উনি এটাকে handle time এর চেয়েও বড় খরচ মনে করেন</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/discovery-questions.html#3af23e67-2" checked><span>যে সংখ্যাগুলো আমাকে দেওয়া হলো, আর যেগুলো এখনো যাচাই করা বাকি: 60 জন agent (শোনা), পুরো গতিতে পৌঁছাতে 6 সপ্তাহ (শোনা), QA নমুনা নেয় 5% (শোনা, Elena র কাছে নিশ্চিত হওয়া), "প্রতিটা policy র একটাই চলতি ভার্সন" (শোনা, <strong>যাচাই করতেই হবে</strong>)</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/discovery-questions.html#240cc1e8" checked><span>Stakeholder ম্যাপ এ তোলা নাম: Jo Park, Elena Ruiz, Priya Nair</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/discovery-questions.html#83fbfd7b" checked><span>সামারি সেদিনই পাঠানো হয়েছে: হ্যাঁ, বৃহস্পতিবারের <a href="../../bn/case-study/documents.html#3-discovery-summary">discovery সামারি</a> র অংশ হিসেবে, আর মঙ্গলবার সন্ধ্যায় Marcus কে একটা ছোট নোট</li>
 </ul>
       <nav class="prev-next"><a class="pn prev" href="../../bn/templates/index.html"><small>আগের</small><span>টেমপ্লেট</span></a><span></span></nav>
       <footer class="doc-foot">
@@ -244,6 +317,7 @@
 <li><a href="#close">শেষ করার আগে</a></li>
 <li><a href="#notes">নোট</a></li>
 <li><a href="#straight-after-the-meeting">মিটিং শেষ হওয়ার সাথে সাথে</a></li>
+<li><a href="#filled-in-example-harbor-freight-co">পূরণ করা উদাহরণ: Harbor Freight Co.</a></li>
 </ul>
 </div>
 
@@ -252,12 +326,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

@@ -99,14 +99,14 @@ When three agents ignored the tool in week 2 of the pilot, the temptation was mo
 
 Write it down before the first session ([templates/training-plan.md](../templates/training-plan.md)). One row per audience, because agents, team leads and the technical owner need different things.
 
-Example for Harbor Freight (illustrative):
+Example for Harbor Freight (fictional, and it matches the [training plan in the case study](../case-study/documents.md#15-training-plan)):
 
 | Audience | What they need to be able to do | Format | Length | When | Who runs it | How we know it worked |
 |----------|---------------------------------|--------|--------|------|-------------|-----------------------|
-| Team B agents | Use the draft button, check the cited policy, edit, report a bad draft | Hands on session on live tickets | 1 hour | Start of week 2 | FDE and support lead | Each agent sends 5 tickets using a draft during the session |
-| Team leads | Read the usage dashboard, coach low users, handle "the AI was wrong" | Walkthrough | 30 minutes | Week 2 | FDE | Leads run the Monday usage review alone by week 4 |
-| QA team | Score drafted replies on the same rubric, flag patterns | Working session | 45 minutes | Week 2 | FDE and QA lead | QA sample includes drafted replies from week 2 |
-| Technical owner | Change a prompt, run the eval, deploy, roll back | Pairing | 3 sessions | Weeks 3 to 6 | FDE | Makes a change alone while you watch |
+| Team B agents | Use the draft button, check the cited policy, edit, report a bad draft | Hands on session on live tickets | 1 hour | Week 2, Wednesday | FDE, support lead and Team B lead | Each agent sends 5 tickets using a draft during the session |
+| Team leads | Read the usage dashboard, coach low users, handle "the AI was wrong" | Walkthrough | 30 minutes | Before each wave | FDE | Leads run the Monday usage review alone by week 4 |
+| QA team | Score drafted replies on the same rubric, flag patterns | Walkthrough | 30 minutes | Week 2, Tuesday | FDE and QA lead | QA sample includes drafted replies from week 2 |
+| Technical owner | Change a prompt, run the eval, deploy, roll back | Pairing | Twice a week | Weeks 1 to 6 | FDE | Makes a change alone while you watch |
 | New joiners later | Same as agents | 5 minute recording and tips doc | Self serve | Ongoing | Support lead | Usage within their first week |
 
 Rules that hold everywhere: train on their real work, keep it short, record it, and always teach what the tool gets wrong and what to do about it.
@@ -149,8 +149,8 @@ During the pilot, support is you. That doesn't scale and it must not survive you
 
 A scale decision needs a plan, not just a yes. Bring this to the readout:
 
-1. **Waves.** Who goes when, and why in that order. Harbor Freight: Team B (done), then two more teams, then the rest, all before peak season. Don't launch the last wave in the busiest week of the year
-2. **Gates between waves.** The same guardrails as the pilot. If QA score drops below the minimum in wave 2, wave 3 waits
+1. **Waves.** Who goes when, and why in that order. Harbor Freight: Team B (done), then Teams A and C, then Team D, all before peak season. Don't launch the last wave in the busiest week of the year
+2. **Gates between waves.** The same guardrails as the pilot. If QA score drops below the minimum in wave 1, wave 2 waits. Each later wave is also the comparison group for the one before it, so measure the teams still waiting ([module 10](10-delivery-methodology.md))
 3. **What changes at scale.** Cost per month at full volume, rate limits, monitoring, on call, the support model above
 4. **People.** Training plan per wave, champions in every team, the leader who announces it
 5. **Ownership.** The technical owner and the champion are named for the long run, and your exit date is in the plan

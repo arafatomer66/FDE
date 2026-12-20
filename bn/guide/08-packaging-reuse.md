@@ -7,8 +7,8 @@
 ## কী কী প্যাকেজ করবে
 
 - **Prompts:** version করা, repo তে রাখা, আর প্রতিটা অংশ কেন আছে তার নোট সহ
-- **Skills:** একটা ফোল্ডার, যাতে নির্দেশনা (`SKILL.md`), script আর reference ফাইল থাকে। কাজ মিলে গেলে model এটা লোড করে। বারবার করা workflow এর জন্য দারুণ, যেমন "আমাদের ফরম্যাটে সাপ্তাহিক sales summary লেখো" বা "আমাদের playbook এর সাথে মিলিয়ে একটা contract review করো"
-- **MCP servers:** সিস্টেমে access এর জন্য (মডিউল 07)
+- **Skills:** একটা ফোল্ডার, যাতে নির্দেশনা (`SKILL.md`), script আর reference ফাইল থাকে। কাজ মিলে গেলে model এটা লোড করে। বারবার করা workflow এর জন্য দারুণ, যেমন "আমাদের ফরম্যাটে সাপ্তাহিক sales summary লেখো" বা "আমাদের playbook এর সাথে মিলিয়ে একটা contract রিভিউ করো"
+- **MCP servers:** সিস্টেমে অ্যাক্সেস এর জন্য (মডিউল 07)
 - **Eval sets:** যাতে ওরা যেকোনো পরিবর্তন টেস্ট করতে পারে (মডিউল 09)
 - **Runbooks:** ভেঙে গেলে কী করতে হবে, prompt কীভাবে আপডেট করতে হয়, নতুন data source কীভাবে যোগ করতে হয়
 - **Config:** model, সীমা, feature flag, সব এক জায়গায় আর লিখে রাখা
@@ -111,11 +111,11 @@ Not for lost parcels or late deliveries (those are WISMO tickets).
 - **deterministic অংশের জন্য একটা script.** তারিখের হিসাব করে কোড, model না
 - **skill এর নিয়ম আর কোডের নিয়ম মেলে।** "Never promise a refund" কথাটা tool দিয়েও বলবৎ করা: refund এর কোনো tool ই নেই (মডিউল 07)
 - **একটা সৎ escape hatch.** AGENT NOTE লাইনটা মানুষকে জানিয়ে দেয়, model কোথায় নিশ্চিত ছিল না
-- **টেস্ট করা।** handover এর আগে support lead কে সাথে নিয়ে আগের 10 টা আসল টিকেটে চালিয়ে দেখো। ওই 10 টাই পরে eval case হয়ে যায়
+- **টেস্ট করা।** handover এর আগে সাপোর্ট lead কে সাথে নিয়ে আগের 10 টা আসল টিকেটে চালিয়ে দেখো। ওই 10 টাই পরে eval case হয়ে যায়
 
 ## Prompt versioning
 
-prompt মানে কোড। এটা repo তে থাকে, review এর মধ্য দিয়ে বদলায়, আর প্রতিটা output এ লেখা থাকে কোন version সেটা বানিয়েছে।
+prompt মানে কোড। এটা repo তে থাকে, রিভিউ এর মধ্য দিয়ে বদলায়, আর প্রতিটা output এ লেখা থাকে কোন version সেটা বানিয়েছে।
 
 ```
 prompts/
@@ -194,13 +194,13 @@ support-drafting/
 
 ## Handoff checklist
 
-- [ ] কোড তাদের repo তে, তাদের review process পার হয়ে
+- [ ] কোড তাদের repo তে, তাদের রিভিউ process পার হয়ে
 - [ ] তুমি দেখছ, এমন অবস্থায় তাদের ইঞ্জিনিয়াররা নিজেরা অন্তত একটা পরিবর্তন করেছে
 - [ ] runbook লেখা আর ধরে ধরে বুঝিয়ে দেওয়া হয়েছে, kill switch টেস্ট করা
 - [ ] eval set আর সেটা চালানোর নিয়ম লেখা আছে, release bar সহ
 - [ ] তাদের দিকে একজন owner এর নাম ঠিক করা, সাথে একজন backup
 - [ ] তোমার কোম্পানির কাছে escalation এর রাস্তা লেখা আছে
-- [ ] ঠিক করা একটা তারিখে তোমার নিজের access সরানো বা কমানো হয়েছে
+- [ ] ঠিক করা একটা তারিখে তোমার নিজের অ্যাক্সেস সরানো বা কমানো হয়েছে
 
 দেখো [templates/handoff.md](../templates/handoff.md)।
 

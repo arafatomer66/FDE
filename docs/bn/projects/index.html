@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../projects/index.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,12 +100,12 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">প্র্যাকটিস</div>
-      <h1 id="portfolio-projects">পোর্টফোলিও প্রজেক্ট<a class="anchor" href="#portfolio-projects" title="Permanent link">#</a></h1>
+      <h1 id="portfolio-projects">পোর্টফোলিও প্রজেক্ট<a class="anchor" aria-label="এই অংশের লিংক" href="#portfolio-projects">#</a></h1>
 <p>পাঁচটা প্রজেক্ট, সব মিলিয়ে প্রমাণ করে যে FDE র কাজটা তুমি পারো। প্রথম চারটা দেখায় তুমি বানাতে পারো। পাঁচ নম্বরটা দেখায় তুমি deliver করতে পারো, আর ইন্টারভিউতে সবচেয়ে বেশি প্রশ্ন আসে এটা নিয়েই।</p>
 <p>সবচেয়ে ভালো হয় যদি একটা আসল ছোট ব্যবসা, nonprofit, বা অফিসের কোনো টিম খুঁজে তাদের জন্য করো। ঝকঝকে একটা খেলনার চেয়ে আসল ইউজার আর আসল নম্বরের দাম অনেক বেশি।</p>
-<h2 id="how-to-use-this-page">এই পেজটা কীভাবে কাজে লাগাবে<a class="anchor" href="#how-to-use-this-page" title="Permanent link">#</a></h2>
+<h2 id="how-to-use-this-page">এই পেজটা কীভাবে কাজে লাগাবে<a class="anchor" aria-label="এই অংশের লিংক" href="#how-to-use-this-page">#</a></h2>
 <ul>
-<li>পরপর করো। প্রতিটা প্রজেক্ট আগেরটায় বানানো জিনিস আবার কাজে লাগায়</li>
+<li>প্রজেক্ট 1 থেকে 4 পরপর করো। প্রতিটা প্রজেক্ট আগেরটায় বানানো জিনিস আবার কাজে লাগায়। capstone চলে এগুলোর পাশাপাশি: <a href="../../bn/roadmap.html">roadmap</a> এ ওটা শুরু হয় প্রজেক্ট 1 এর ঠিক পরেই, কারণ ওটার জন্য ক্যালেন্ডারে দশ সপ্তাহ লাগে</li>
 <li>timebox মেনে চলো। যে FDE সময়মতো ছোট একটা জিনিস ship করে, সে দেরিতে বড় জিনিস ship করা FDE র চেয়ে এগিয়ে। আর timebox মানাটাও তোমার প্র্যাকটিসের অংশ</li>
 <li>কাউকে দেখানোর আগে rubric দিয়ে নিজেই নিজেকে গ্রেড করো। "Pass" মানে আমি বিশ্বাস করব যে তুমি পারো। "Excellent" মানে আমি তোমাকে কাস্টমারের সামনে বসিয়ে দেব</li>
 <li>প্রতিটা প্রজেক্টের একটা README থাকবে। ইন্টারভিউয়ার আসলে ওই README টাই পড়ে, ওটাই তোমার deliverable</li>
@@ -126,23 +126,23 @@
 <td>1</td>
 <td><a href="#1-document-qa-with-citations">Citation সহ ডকুমেন্ট Q&amp;A</a></td>
 <td>RAG, eval, সীমাবদ্ধতা নিয়ে সৎ থাকা</td>
-<td>2 সপ্তাহ part time</td>
+<td>2 সপ্তাহ part time (প্রায় 18 ঘণ্টা)</td>
 <td>03, 04, 09</td>
-<td>04, 05, 08</td>
+<td>04, 05, 08, 11, 12</td>
 </tr>
 <tr>
 <td>2</td>
 <td><a href="#2-support-ticket-copilot">সাপোর্ট টিকেট copilot</a></td>
 <td>Structured output, tool, human in the loop, একটা business metric</td>
-<td>2 সপ্তাহ part time</td>
+<td>2 সপ্তাহ part time (প্রায় 18 ঘণ্টা)</td>
 <td>04, 05, 09, 10</td>
-<td>02, 03, 05, 07</td>
+<td>02, 03, 05, 07, 12</td>
 </tr>
 <tr>
 <td>3</td>
 <td><a href="#3-mcp-server-for-an-internal-system">ভেতরের একটা সিস্টেমের জন্য MCP server</a></td>
 <td>Integration, auth, security নিয়ে ভাবা</td>
-<td>2 সপ্তাহ part time</td>
+<td>2 সপ্তাহ part time (প্রায় 18 ঘণ্টা)</td>
 <td>07, 12, 23</td>
 <td>06, 09, 10</td>
 </tr>
@@ -150,22 +150,23 @@
 <td>4</td>
 <td><a href="#4-agent-that-does-a-real-multi-step-job">যে agent একটা আসল multi step কাজ করে</a></td>
 <td>Agent loop, reliability, observability</td>
-<td>2 থেকে 3 সপ্তাহ part time</td>
+<td>3 সপ্তাহ part time (প্রায় 24 ঘণ্টা)</td>
 <td>04, 06, 12, 20</td>
-<td>03, 05, 07, 09</td>
+<td>03, 05, 07, 09, 12, 13</td>
 </tr>
 <tr>
 <td>5</td>
 <td><a href="#5-a-full-mock-engagement-capstone">একটা পুরো mock engagement</a></td>
 <td>Delivery methodology আর কাস্টমার স্কিল</td>
-<td>6 থেকে 8 সপ্তাহ part time</td>
+<td>ক্যালেন্ডারে 10 সপ্তাহ (প্রায় 60 ঘণ্টা)</td>
 <td>10, 11, 13, 15, 17, 18, 22</td>
-<td>সব</td>
+<td>08, 09, 12, সাথে তোমার build এ যেগুলো মানায়</td>
 </tr>
 </tbody>
 </table></div>
-<p>"Part time" মানে সপ্তাহে মোটামুটি 8 থেকে 10 ঘণ্টা। ল্যাবগুলো আছে <a href="../../bn/labs/index.html">labs/</a> এ: 07 হলো caching, batch আর streaming, 08 হলো judge সহ retrieval evaluation, 09 হলো red teaming, 10 হলো auth সহ একটা remote MCP server।</p>
-<h2 id="what-every-project-readme-must-have">প্রতিটা প্রজেক্টের README তে যা থাকতেই হবে<a class="anchor" href="#what-every-project-readme-must-have" title="Permanent link">#</a></h2>
+<p>"Part time" মানে সপ্তাহে মোটামুটি 8 থেকে 10 ঘণ্টা, আর টেবিলের ঘণ্টাগুলো <a href="../../bn/roadmap.html">roadmap</a> এ যা ধরা আছে তাই। capstone এর হিসাব আলাদা: ক্যালেন্ডারে এটা দশ সপ্তাহ নেয়, কারণ baseline আর pilot তাড়াহুড়ো করে হয় না, কিন্তু তোমার নিজের সময় লাগে গড়ে সপ্তাহে মাত্র 6 ঘণ্টার মতো।</p>
+<p>তেরোটা ল্যাব আছে <a href="../../bn/labs/index.html">labs/</a> এ। প্রতিটা প্রজেক্ট শুরু হয় এমন ল্যাব কোড থেকে যেটা তুমি আগেই চালিয়েছ, মানে ফাঁকা ফাইল থেকে শুরু না করে চালু একটা জিনিসকে বাড়াচ্ছ। পরের দিকেরগুলো: 07 হলো caching, batch আর streaming, 08 হলো judge সহ retrieval evaluation, 09 হলো red teaming, 10 হলো auth সহ একটা remote MCP server, 11 হলো hybrid retrieval (chunking, embedding, keyword আর vector search মিলিয়ে, reranking), 12 হলো end to end evaluation (groundedness, correctness, agent এর task success), 13 হলো OpenTelemetry দিয়ে tracing।</p>
+<h2 id="what-every-project-readme-must-have">প্রতিটা প্রজেক্টের README তে যা থাকতেই হবে<a class="anchor" aria-label="এই অংশের লিংক" href="#what-every-project-readme-must-have">#</a></h2>
 <ol>
 <li><strong>সমস্যাটা</strong>, দুই লাইনে, নির্দিষ্ট এক ধরনের ইউজারের জন্য</li>
 <li><strong>একটা ডেমো</strong>: দুই মিনিটের রেকর্ডিং, বা এমন একটা লিংক যেটায় কেউ ক্লিক করতে পারে</li>
@@ -176,19 +177,19 @@
 <li><strong>এরপর কী</strong>: আরও এক সপ্তাহ পেলে যে তিনটা কাজ করতে</li>
 </ol>
 <hr />
-<h2 id="1-document-qa-with-citations">1. Citation সহ ডকুমেন্ট Q&amp;A<a class="anchor" href="#1-document-qa-with-citations" title="Permanent link">#</a></h2>
+<h2 id="1-document-qa-with-citations">1. Citation সহ ডকুমেন্ট Q&amp;A<a class="anchor" aria-label="এই অংশের লিংক" href="#1-document-qa-with-citations">#</a></h2>
 <p><strong>কী প্রমাণ করে:</strong> RAG, eval, সীমাবদ্ধতা নিয়ে সৎ থাকা।</p>
 <p><strong>Scope.</strong> 50 থেকে 500 পাতার একটা আসল ডকুমেন্ট সেটের উপর প্রশ্নোত্তর (policy, manual, কোম্পানির handbook, পাবলিক regulation)। উত্তরের সাথে থাকবে কোন অংশ থেকে এসেছে তার citation। ডকুমেন্টে উত্তরের ভিত্তি না থাকলে সেটা সোজাসুজি বলে দেবে। Scope এর বাইরে: chat history, চোখ ধাঁধানো interface, একটার বেশি ডকুমেন্ট সেট।</p>
 <p><strong>Deliverables.</strong></p>
 <ul>
 <li>একটা ingestion script আর একটা query script (বা ছোট একটা ওয়েব পেজ)</li>
-<li>Hybrid search (keyword আর vector মিলিয়ে), যেখানে retrieval ধাপ আর answer ধাপ আলাদা রাখা, যাতে দুটো আলাদা করে টেস্ট করা যায়</li>
+<li>Hybrid search (keyword আর vector মিলিয়ে), যেখানে retrieval ধাপ আর answer ধাপ আলাদা রাখা, যাতে দুটো আলাদা করে টেস্ট করা যায়। শুরু করো <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py">ল্যাব 11</a> থেকে, ওখানে chunking, বদলে নেওয়া যায় এমন একটা <code>embed()</code> function, BM25 আর vector এর fusion আর একটা rerank ধাপ আছে। আসল একটা embedding model আর নিজের ডকুমেন্ট বসিয়ে নাও। এই সাইজে vector গুলো memory তে বা একটা ফাইলে রাখলেই চলে। pgvector দিয়ে Postgres এ রাখা (<a href="../../bn/guide/19-full-stack-delivery.html">মডিউল 19</a>) ভালো একটা বাড়তি কাজ, কিন্তু বাধ্যতামূলক না</li>
 <li>100 প্রশ্নের একটা eval set, expected answer আর expected source passage সহ। এর মধ্যে কমপক্ষে 15টা এমন রাখো যার উত্তর ডকুমেন্ট থেকে দেওয়া সম্ভব না</li>
-<li>একটা eval রিপোর্ট: retrieval hit rate, groundedness, answer accuracy, "I don't know" accuracy</li>
+<li>একটা eval রিপোর্ট: retrieval hit rate (recall@k আর MRR, ল্যাব <a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py">08</a> আর 11 এর মতো), groundedness আর answer accuracy (<a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py">ল্যাব 12</a> যেভাবে judge করে সেভাবে), আর "I don't know" accuracy</li>
 <li>উপরে বলা README</li>
 </ul>
 <p><strong>Timebox.</strong> 2 সপ্তাহ part time। সপ্তাহ 1: ingestion, retrieval, প্রথম 30টা eval প্রশ্ন। সপ্তাহ 2: বাকি 70টা প্রশ্ন, tuning, write up।</p>
-<p><strong>যা থেকে নেবে.</strong> মডিউল 03 (কী পারে আর কী পারে না), 04 (LLM API দিয়ে বানানো), 09 (evaluation)। ল্যাব 04 (citation সহ RAG), 05 (eval harness), 08 (retrieval eval আর judge)।</p>
+<p><strong>যা থেকে নেবে।</strong> মডিউল 03 (কী পারে আর কী পারে না), 04 (LLM API দিয়ে বানানো), 09 (evaluation)। ল্যাব 04 (citation সহ RAG), 05 (eval harness), 08 (retrieval eval আর judge), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py">11</a> (hybrid retrieval: তোমার search ধাপের শুরুটা এখান থেকে), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py">12</a> (end to end eval: তোমার groundedness আর accuracy র নম্বরের শুরুটা এখান থেকে)।</p>
 <p><strong>Stretch.</strong> ডকুমেন্টে ইউজার ভেদে permission, যাতে একই প্রশ্ন করা দুজন ইউজার আলাদা source পায়।</p>
 <p><strong>Rubric.</strong></p>
 <div class="table-wrap" tabindex="0"><table>
@@ -227,7 +228,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>যে ভুলগুলো সবাই করে.</strong></p>
+<p><strong>যে ভুলগুলো সবাই করে।</strong></p>
 <ul>
 <li>যে passage গুলো ভালো retrieve হয় বলে তুমি আগে থেকেই জানো, সেখান থেকে নিজেই eval প্রশ্ন লেখা</li>
 <li>একটাই "accuracy" নম্বর দেওয়া, যেটা থেকে বোঝা যায় না retrieval ফেল করল নাকি generation</li>
@@ -236,9 +237,9 @@
 <li>এমন LLM judge কে বিশ্বাস করা যাকে কখনো মানুষের সাথে মিলিয়ে দেখোনি</li>
 </ul>
 <hr />
-<h2 id="2-support-ticket-copilot">2. সাপোর্ট টিকেট copilot<a class="anchor" href="#2-support-ticket-copilot" title="Permanent link">#</a></h2>
+<h2 id="2-support-ticket-copilot">2. সাপোর্ট টিকেট copilot<a class="anchor" aria-label="এই অংশের লিংক" href="#2-support-ticket-copilot">#</a></h2>
 <p><strong>কী প্রমাণ করে:</strong> structured output, tool, human in the loop, একটা business metric মাপা।</p>
-<p><strong>Scope.</strong> এক বা দুই ধরনের টিকেটের জন্য একটা copilot। এটা টিকেট classify করে, একটা tool দিয়ে অর্ডারের তথ্য টেনে আনে, আর একটা reply র খসড়া বানায় যেটা একজন মানুষ approve করে। এটা <a href="../../bn/case-study/index.html">case study</a> র Harbor Freight প্যাটার্ন, ছোট করে বানানো। Scope এর বাইরে: নিজে থেকে পাঠিয়ে দেওয়া, দুইয়ের বেশি টিকেট টাইপ, আসল help desk integration (সাধারণ একটা পেজ হলেই চলবে)।</p>
+<p><strong>Scope.</strong> এক বা দুই ধরনের টিকেটের জন্য একটা copilot। এটা টিকেট classify করে, একটা tool দিয়ে অর্ডারের তথ্য টেনে আনে, আর একটা reply র খসড়া বানায় যেটা একজন মানুষ approve করে। এটা <a href="../../bn/case-study/index.html">কেস স্টাডি</a> র Harbor Freight প্যাটার্ন, ছোট করে বানানো। Scope এর বাইরে: নিজে থেকে পাঠিয়ে দেওয়া, দুইয়ের বেশি টিকেট টাইপ, আসল help desk integration (সাধারণ একটা পেজ হলেই চলবে)।</p>
 <p><strong>Deliverables.</strong></p>
 <ul>
 <li>একটা validated schema তে টিকেট classification</li>
@@ -249,9 +250,9 @@
 <li>দুটো model tier এ টিকেট প্রতি খরচ, prompt caching সহ আর ছাড়া</li>
 <li>কমপক্ষে 50টা টিকেটের eval set, reference reply সহ</li>
 </ul>
-<p><strong>Timebox.</strong> 2 সপ্তাহ part time। সপ্তাহ 1: classification, tool, draft, eval। সপ্তাহ 2: timing study, খরচের তুলনা, write up।</p>
-<p><strong>যা থেকে নেবে.</strong> মডিউল 04, 05 (platform decision), 09, 10 (delivery methodology, baseline এর জন্য)। ল্যাব 02 (structured output), 03 (agent loop আর approval gate), 05 (eval harness), 07 (caching, batch আর streaming: policy র লেখা আর instruction গুলো cache করো, draft টা stream করো যাতে দ্রুত মনে হয়)।</p>
-<p><strong>যে টেমপ্লেটগুলো ভরবে.</strong> <a href="../../bn/templates/baseline-capture.html">Baseline capture</a>, <a href="../../bn/templates/process-map.html">process map</a>।</p>
+<p><strong>Timebox.</strong> 2 সপ্তাহ part time। সপ্তাহ 1: classification, tool, ড্রাফট, eval। সপ্তাহ 2: timing study, খরচের তুলনা, write up।</p>
+<p><strong>যা থেকে নেবে।</strong> মডিউল 04, 05 (platform decision), 09, 10 (delivery methodology, baseline এর জন্য)। ল্যাব 02 (structured output), 03 (agent loop আর approval gate), 05 (eval harness), 07 (caching, batch আর streaming: policy র লেখা আর instruction গুলো cache করো, ড্রাফট টা stream করো যাতে দ্রুত মনে হয়), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py">12</a> (end to end eval: প্রতিটা ড্রাফট reply কে judge করো, tool এর result এর সাথে মিলিয়ে groundedness আর reference reply এর সাথে মিলিয়ে correctness)।</p>
+<p><strong>যে টেমপ্লেটগুলো ভরবে।</strong> <a href="../../bn/templates/baseline-capture.html">Baseline capture</a>, <a href="../../bn/templates/process-map.html">process map</a>।</p>
 <p><strong>Rubric.</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -270,12 +271,12 @@
 <tr>
 <td>Tools</td>
 <td>একটা চালু read only tool</td>
-<td>Tool এর input validate করা। অর্ডার না পেলে কাজের একটা draft দেয়, বানানো কিছু না</td>
+<td>Tool এর input validate করা। অর্ডার না পেলে কাজের একটা ড্রাফট দেয়, বানানো কিছু না</td>
 </tr>
 <tr>
 <td>Human in the loop</td>
 <td>একটা approve ধাপ আছে</td>
-<td>Reviewer draft এর পাশেই তথ্য আর source দেখে। Edit গুলো log হয়, আর মানুষ কী বদলেছে সেটা তুমি দেখেছ</td>
+<td>Reviewer ড্রাফট এর পাশেই তথ্য আর source দেখে। Edit গুলো log হয়, আর মানুষ কী বদলেছে সেটা তুমি দেখেছ</td>
 </tr>
 <tr>
 <td>Business metric</td>
@@ -294,7 +295,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>যে ভুলগুলো সবাই করে.</strong></p>
+<p><strong>যে ভুলগুলো সবাই করে।</strong></p>
 <ul>
 <li>নিজেই নিজের সময় মাপা। Tool টা তুমি চেনো, তাই তোমার নম্বরের কোনো মানে নেই</li>
 <li>Speed মাপা, কিন্তু quality কখনো না</li>
@@ -303,9 +304,9 @@
 <li>Eval set এ না মেপে আন্দাজে model tier তুলনা করা</li>
 </ul>
 <hr />
-<h2 id="3-mcp-server-for-an-internal-system">3. ভেতরের একটা সিস্টেমের জন্য MCP server<a class="anchor" href="#3-mcp-server-for-an-internal-system" title="Permanent link">#</a></h2>
+<h2 id="3-mcp-server-for-an-internal-system">3. ভেতরের একটা সিস্টেমের জন্য MCP server<a class="anchor" aria-label="এই অংশের লিংক" href="#3-mcp-server-for-an-internal-system">#</a></h2>
 <p><strong>কী প্রমাণ করে:</strong> integration, auth, security নিয়ে ভাবা।</p>
-<p><strong>Scope.</strong> একটা সিস্টেমের সামনে একটা MCP server: তোমার access আছে এমন একটা database বা SaaS API। আগে read only tool, তারপর ঠিক একটা write action, সেটাও approval ধাপের পেছনে। Scope এর বাইরে: প্রতিটা endpoint wrap করা, custom client।</p>
+<p><strong>Scope.</strong> একটা সিস্টেমের সামনে একটা MCP server: তোমার অ্যাক্সেস আছে এমন একটা database বা SaaS API। আগে read only tool, তারপর ঠিক একটা write action, সেটাও approval ধাপের পেছনে। Scope এর বাইরে: প্রতিটা endpoint wrap করা, custom client।</p>
 <p><strong>Deliverables.</strong></p>
 <ul>
 <li>তিন থেকে ছয়টা ভালো করে বর্ণনা লেখা tool সহ একটা server</li>
@@ -317,7 +318,7 @@
 <li>দুটো client থেকে ব্যবহারের রেকর্ডিং: একটা chat client আর একটা coding agent</li>
 </ul>
 <p><strong>Timebox.</strong> 2 সপ্তাহ part time। সপ্তাহ 1: read only tool, auth, audit log। সপ্তাহ 2: write action, red team, one pager।</p>
-<p><strong>যা থেকে নেবে.</strong> মডিউল 07 (কাস্টমারের সিস্টেমে যুক্ত হওয়া), 12 (production readiness), <a href="../../bn/guide/23-security-procurement-legal.html">23</a> (security, procurement আর legal)। ল্যাব 06 (MCP server), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">09</a> (red team), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/10_remote_mcp_auth.py">10</a> (auth সহ remote MCP)।</p>
+<p><strong>যা থেকে নেবে।</strong> মডিউল 07 (কাস্টমারের সিস্টেমে যুক্ত হওয়া), 12 (production readiness), <a href="../../bn/guide/23-security-procurement-legal.html">23</a> (security, procurement আর legal)। ল্যাব 06 (MCP server), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">09</a> (red team), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/10_remote_mcp_auth.py">10</a> (auth সহ remote MCP)।</p>
 <p><strong>Rubric.</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -360,7 +361,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>যে ভুলগুলো সবাই করে.</strong></p>
+<p><strong>যে ভুলগুলো সবাই করে।</strong></p>
 <ul>
 <li>প্রতিটা API endpoint এর জন্য একটা করে tool, ফলে model এর হাতে তিরিশটা tool আর সে ভুলটা বেছে নেয়</li>
 <li>এমন tool যেগুলো পুরো টেবিল ফেরত দেয়</li>
@@ -370,7 +371,7 @@
 <li>শুধু নিজের account দিয়ে টেস্ট করা</li>
 </ul>
 <hr />
-<h2 id="4-agent-that-does-a-real-multi-step-job">4. যে agent একটা আসল multi step কাজ করে<a class="anchor" href="#4-agent-that-does-a-real-multi-step-job" title="Permanent link">#</a></h2>
+<h2 id="4-agent-that-does-a-real-multi-step-job">4. যে agent একটা আসল multi step কাজ করে<a class="anchor" aria-label="এই অংশের লিংক" href="#4-agent-that-does-a-real-multi-step-job">#</a></h2>
 <p><strong>কী প্রমাণ করে:</strong> agent loop, reliability, observability।</p>
 <p><strong>Scope.</strong> বারবার করতে হয় এমন একটা কাজ, যার পাঁচ বা তার বেশি ধাপ আর শেষ হওয়ার একটা পরিষ্কার অবস্থা আছে। উদাহরণ: সাপ্তাহিক competitor রিপোর্ট, invoice reconciliation, onboarding checklist runner। কেউ পাহারা না দিয়ে এটাকে কমপক্ষে দশবার চলতে হবে। Scope এর বাইরে: সব কাজের assistant, একাধিক agent এর নিজেদের মধ্যে কথা বলা (যদি না দেখাতে পারো যে একটা agent এ হচ্ছিল না)।</p>
 <p><strong>Deliverables.</strong></p>
@@ -381,8 +382,8 @@
 <li>একটা eval: কমপক্ষে 20টা task, যার "ঠিকমতো হয়েছে" এর সংজ্ঞা চেক করা যায়</li>
 <li>ছোট একটা failure analysis: যে তিনভাবে সবচেয়ে বেশি ফেল করে, আর তুমি কী বদলেছ</li>
 </ul>
-<p><strong>Timebox.</strong> 2 থেকে 3 সপ্তাহ part time। সপ্তাহ 1: কাজটা end to end, দেখতে যত বিশ্রীই হোক। সপ্তাহ 2: limit, logging, eval। সপ্তাহ 3: 20 বার চালাও, সবচেয়ে বড় ফেলগুলো ঠিক করো, write up।</p>
-<p><strong>যা থেকে নেবে.</strong> মডিউল 04, 06 (কাস্টমারের repo তে coding agent), 12, 20 (workflow automation)। ল্যাব 03 (agent loop), 05 (eval harness), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/07_caching_batch_streaming.py">07</a> (যে ধাপে তাড়া নেই সেখানে batch, বারবার আসা context এ caching), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">09</a> (agent এর input গুলো red team করো)।</p>
+<p><strong>Timebox.</strong> 3 সপ্তাহ part time। সপ্তাহ 1: কাজটা end to end, দেখতে যত বিশ্রীই হোক। সপ্তাহ 2: limit, logging, eval। সপ্তাহ 3: 20 বার চালাও, সবচেয়ে বড় ফেলগুলো ঠিক করো, write up।</p>
+<p><strong>যা থেকে নেবে।</strong> মডিউল 04, 06 (কাস্টমারের repo তে coding agent), 12, 20 (workflow automation)। ল্যাব 03 (agent loop), 05 (eval harness), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/07_caching_batch_streaming.py">07</a> (যে ধাপে তাড়া নেই সেখানে batch, বারবার আসা context এ caching), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">09</a> (agent এর input গুলো red team করো), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py">12</a> (ওর agent task success check টাই তোমার "done right" eval এর নমুনা), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/13_tracing.py">13</a> (tracing: প্রতি ধাপে একটা span রাখলে step log আর dashboard এর বেশিরভাগটা হয়ে যায়)।</p>
 <p><strong>Rubric.</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -425,7 +426,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>যে ভুলগুলো সবাই করে.</strong></p>
+<p><strong>যে ভুলগুলো সবাই করে।</strong></p>
 <ul>
 <li>এমন কাজে agent লাগানো যেটা একটা model call সহ fixed script আরও ভালো করত</li>
 <li>Budget নেই, আর একটা run loop এ পড়ে এক মাসের বরাদ্দ খরচ করে ফেলে</li>
@@ -434,12 +435,12 @@
 <li>তিনবার চালিয়ে বলা যে এটা reliable</li>
 </ul>
 <hr />
-<h2 id="5-a-full-mock-engagement-capstone">5. একটা পুরো mock engagement (capstone)<a class="anchor" href="#5-a-full-mock-engagement-capstone" title="Permanent link">#</a></h2>
+<h2 id="5-a-full-mock-engagement-capstone">5. একটা পুরো mock engagement (capstone)<a class="anchor" aria-label="এই অংশের লিংক" href="#5-a-full-mock-engagement-capstone">#</a></h2>
 <p><strong>কী প্রমাণ করে:</strong> delivery methodology আর কাস্টমার স্কিল। মানে তুমি একটা ঝাপসা চাওয়াকে আসল ইউজার সহ মাপা একটা রেজাল্টে নিয়ে যেতে পারো, তারপর সেটা বুঝিয়ে দিয়ে আসতে পারো।</p>
-<p>ইন্টারভিউয়াররা সবচেয়ে পছন্দ করে এটাই। এটাকে একটা case study হিসেবে লেখো। <a href="../../bn/case-study/index.html">Harbor Freight case study</a> আর তার <a href="../../bn/case-study/documents.html">ভরা 20টা ডকুমেন্ট</a> হলো তোমার model answer। তোমারটা ছোট হবে, তাতে কোনো সমস্যা নেই।</p>
-<p><strong>Scope.</strong> একটা আসল প্রতিষ্ঠান: ছোট ব্যবসা, nonprofit, বিশ্ববিদ্যালয়ের একটা ডিপার্টমেন্ট, অফিসের একটা টিম, বা বন্ধুর টিম। একটা use case, তিন বা তার বেশি আসল ইউজার, কমপক্ষে দুই সপ্তাহের আসল ব্যবহার। তুমি FDE র ভূমিকায়। ওখানকার একজন sponsor, আরেকজন champion (খুব ছোট প্রতিষ্ঠানে দুজন একই মানুষ হতে পারে, তবে সেটা লিখে দিও)। Scope এর বাইরে: দ্বিতীয় use case, যাদের সাথে কখনো দেখাই হয়নি এমন ইউজারের জন্য বানানো, মানুষ ছাড়া কিছু পাঠায় বা বদলায় এমন যেকোনো কিছু।</p>
-<p><strong>আগে অনুমতি নাও.</strong> কোন ডেটা তুমি দেখতে পারবে, কী publish করতে পারবে, আর ওদের নাম বলতে পারবে কি না, লিখিতভাবে ঠিক করে নাও। নাম বলা না গেলে anonymise করো। ওদের গোপন বা ব্যক্তিগত ডেটা কখনোই তোমার পাবলিক write up এ দিও না।</p>
-<p><strong>Deliverables, phase ধরে.</strong></p>
+<p>ইন্টারভিউয়াররা সবচেয়ে পছন্দ করে এটাই। এটাকে একটা কেস স্টাডি হিসেবে লেখো। <a href="../../bn/case-study/index.html">Harbor Freight কেস স্টাডি</a> আর তার <a href="../../bn/case-study/documents.html">ভরা 20টা ডকুমেন্ট</a> হলো তোমার model answer। তোমারটা ছোট হবে, তাতে কোনো সমস্যা নেই।</p>
+<p><strong>Scope.</strong> একটা আসল প্রতিষ্ঠান: ছোট ব্যবসা, nonprofit, বিশ্ববিদ্যালয়ের একটা ডিপার্টমেন্ট, অফিসের একটা টিম, বা বন্ধুর টিম। একটা use case, তিন বা তার বেশি আসল ইউজার, চার সপ্তাহের আসল ব্যবহার। তুমি FDE র ভূমিকায়। ওখানকার একজন sponsor, আরেকজন champion (খুব ছোট প্রতিষ্ঠানে দুজন একই মানুষ হতে পারে, তবে সেটা লিখে দিও)। Scope এর বাইরে: দ্বিতীয় use case, যাদের সাথে কখনো দেখাই হয়নি এমন ইউজারের জন্য বানানো, মানুষ ছাড়া কিছু পাঠায় বা বদলায় এমন যেকোনো কিছু।</p>
+<p><strong>আগে অনুমতি নাও।</strong> কোন ডেটা তুমি দেখতে পারবে, কী publish করতে পারবে, আর ওদের নাম বলতে পারবে কি না, লিখিতভাবে ঠিক করে নাও। নাম বলা না গেলে anonymise করো। ওদের গোপন বা ব্যক্তিগত ডেটা কখনোই তোমার পাবলিক write up এ দিও না।</p>
+<p><strong>Deliverables, phase ধরে।</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -496,7 +497,7 @@
 </tr>
 <tr>
 <td>Build</td>
-<td>কমপক্ষে 50টা আসল case এর eval set, কাজটা জানে এমন কারো গ্রেড করা। Pass rate রিপোর্ট করো তার interval সহ (<a href="../../bn/guide/09-evaluation.html">মডিউল 09</a>)</td>
+<td>কমপক্ষে 30টা আসল case এর eval set, কাজটা জানে এমন কারো গ্রেড করা। Pass rate রিপোর্ট করো তার interval সহ (<a href="../../bn/guide/09-evaluation.html">মডিউল 09</a>)</td>
 <td></td>
 </tr>
 <tr>
@@ -531,51 +532,75 @@
 </tr>
 <tr>
 <td>Hand over</td>
-<td>তোমার নিজের case study write up</td>
+<td>তোমার নিজের কেস স্টাডি write up</td>
 <td><a href="../../bn/templates/internal-case-study.html">Internal case study</a></td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Timebox.</strong> 6 থেকে 8 সপ্তাহ part time।</p>
+<p><strong>Timebox.</strong> ক্যালেন্ডারে 10 সপ্তাহ, তোমার নিজের সময় প্রায় 60 ঘণ্টা। এই কোর্সের সব জায়গায় bar একই (<a href="../../bn/roadmap.html">roadmap</a>, <a href="../../bn/guide/25-remote-and-freelance-routes.html">মডিউল 25</a>): দুই সপ্তাহের baseline, তিন বা তার বেশি আসল ইউজার নিয়ে চার সপ্তাহের pilot, আর কমপক্ষে 30টা আসল case এর eval set।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>সপ্তাহ</th>
 <th>কী</th>
+<th>তোমার ঘণ্টা</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>Discovery, process map, scorecard, discovery summary। Baseline capture শুরু</td>
+<td>Discovery: তিনটা আলাপ, কাজটা নিজের চোখে দেখো আর সময় মাপো। Process map, stakeholder map</td>
+<td>8</td>
 </tr>
 <tr>
 <td>2</td>
-<td>Pilot প্ল্যান সাইন। Security one pager। Spec। Slice one end to end, দেখতে যত বিশ্রীই হোক</td>
+<td>তিনটা use case স্কোর করো। Discovery summary পাঠানো আর শুধরে নেওয়া। Baseline শুরু, পদ্ধতিটা দুই পক্ষ মেনে নিয়ে। Pilot প্ল্যান সাইন</td>
+<td>6</td>
 </tr>
 <tr>
 <td>3</td>
-<td>Eval set। Slice one চলনসই। ইউজারদের onboard করা</td>
+<td>Baseline সপ্তাহ 2, আর sponsor নম্বরটা মেনে নেন। Security one pager। Solution spec</td>
+<td>6</td>
 </tr>
 <tr>
-<td>4 থেকে 5</td>
-<td>আসল ব্যবহার। সাপ্তাহিক আপডেট। প্রতি সপ্তাহে সবচেয়ে বড় অভিযোগটা ঠিক করা</td>
+<td>4</td>
+<td>ওদের ডেটায় slice one end to end। 30টা আসল case এর eval set। তোমার release bar পার করার মতো ভালো</td>
+<td>10</td>
+</tr>
+<tr>
+<td>5</td>
+<td>প্রথম ইউজারদের onboard করো। Pilot সপ্তাহ 1। প্রথম সাপ্তাহিক আপডেট</td>
+<td>6</td>
 </tr>
 <tr>
 <td>6</td>
-<td>মাপো। Business case। Readout আর সিদ্ধান্ত</td>
+<td>Pilot সপ্তাহ 2। সবচেয়ে বড় অভিযোগটা ঠিক করো। Risk register আর decision log</td>
+<td>4</td>
 </tr>
 <tr>
 <td>7</td>
-<td>Handoff। Case study write up</td>
+<td>Pilot সপ্তাহ 3। সবচেয়ে বড় অভিযোগটা ঠিক করো</td>
+<td>4</td>
 </tr>
 <tr>
 <td>8</td>
-<td>হাতে রাখা সময়, কারণ কিছু একটা পিছাবেই</td>
+<td>Pilot সপ্তাহ 4। ফাইনাল নম্বর জোগাড় করো</td>
+<td>4</td>
+</tr>
+<tr>
+<td>9</td>
+<td>মাপা ভ্যালু দিয়ে business case। Readout আর sponsor এর লিখিত সিদ্ধান্ত। Handover শুরু</td>
+<td>6</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Handoff, owner তোমাকে ছাড়াই একটা বদল করে, কেস স্টাডি write up</td>
+<td>6</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>যা থেকে নেবে.</strong> সবকিছু, তবে মূলত মডিউল 10 (delivery methodology), 11 (adoption আর scale), 13 (কাস্টমার স্কিল), 15 (engagement playbook), 17 (প্রজেক্ট শেষ করা), 18 (requirements আর solution architecture) আর <a href="../../bn/guide/22-when-it-goes-wrong.html">22</a> (যখন গড়বড় হয়)। তোমার build এ যে ল্যাব মানায় সেটাই নাও। তোমার eval এ <a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py">ল্যাব 08</a> এর judge check চালাও, আর ইউজারের নিজের লেখা না এমন text যা কিছু পড়ে তার উপর <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">ল্যাব 09</a> এর red team চালাও।</p>
+<p>কিছু একটা পিছালে, আর পিছাবেই, হাতে রাখা সময়টা আছে pilot এর সপ্তাহগুলোতে। সেটা পুষিয়ে নিতে baseline ছোট কোরো না।</p>
+<p><strong>যা থেকে নেবে।</strong> সবকিছু, তবে মূলত মডিউল 10 (delivery methodology), 11 (adoption আর scale), 13 (কাস্টমার স্কিল), 15 (engagement playbook), 17 (প্রজেক্ট শেষ করা), 18 (requirements আর solution architecture) আর <a href="../../bn/guide/22-when-it-goes-wrong.html">22</a> (যখন গড়বড় হয়)। তোমার build এ যে ল্যাব মানায় সেটাই নাও: retrieve করলে <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py">ল্যাব 11</a>, পুরো উত্তর বা agent run স্কোর করতে <a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py">ল্যাব 12</a>, আর যেকোনো খারাপ output owner কে বুঝিয়ে বলতে পারার জন্য <a href="https://github.com/arafatomer66/FDE/blob/main/labs/13_tracing.py">ল্যাব 13</a>। তোমার eval এ <a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py">ল্যাব 08</a> এর judge check চালাও, আর ইউজারের নিজের লেখা না এমন text যা কিছু পড়ে তার উপর <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">ল্যাব 09</a> এর red team চালাও।</p>
 <p><strong>Rubric.</strong> ছয়টা ক্ষেত্র। প্রতিটায় 0 (নেই), 1 (pass) বা 2 (excellent) দাও। 12 তে 8 বা তার বেশি, আর কোনো শূন্য নেই, মানে এই capstone দেখানো যায়। 11 বা 12 মানে এটা তোমাকে চাকরি এনে দেবে।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -594,16 +619,16 @@
 <tr>
 <td><strong>2. প্ল্যান আর measure</strong></td>
 <td>একটা baseline আছে। প্ল্যানে একটা primary measure, একটা target আর একটা sign off আছে</td>
-<td>Baseline এর পদ্ধতি pilot এর আগেই ঠিক করা, সংজ্ঞা আর sample size সহ। Primary measure এর target আর minimum, কমপক্ষে দুটো guardrail, একটা adoption measure। Decision rule হুবহু লেখা: target পূরণ আর guardrail ঠিক আছে → scale। Minimum আর target এর মাঝে → adjust আর extend। Minimum এর নিচে বা কোনো guardrail ভাঙলে → stop আর review। বানানোর আগেই সাইন করা</td>
+<td>Baseline এর পদ্ধতি pilot এর আগেই ঠিক করা, সংজ্ঞা আর sample size সহ। Primary measure এর target আর minimum, কমপক্ষে দুটো guardrail, একটা adoption measure। Decision rule হুবহু লেখা: target পূরণ আর guardrail ঠিক আছে → scale। Minimum আর target এর মাঝে → adjust আর extend। Minimum এর নিচে বা কোনো guardrail ভাঙলে → stop আর রিভিউ। বানানোর আগেই সাইন করা</td>
 </tr>
 <tr>
 <td><strong>3. Build আর quality</strong></td>
-<td>Slice one ওদের আসল ডেটায় কাজ করে। একজন মানুষ output রিভিউ করে। একটা eval set আছে</td>
-<td>30 বা তার বেশি আসল case এর eval set, একজন domain expert এর গ্রেড করা, সাথে একটা release bar যেটা তুমি নিজে মেনে চলেছ। Model tier বাছা হয়েছে eval আর খরচ দেখে। Failure mode গুলো সামলানো। এমন security one pager যেটা দেখে reviewer approve করে দিতে পারে। Red team case রাখা আছে</td>
+<td>Slice one ওদের আসল ডেটায় কাজ করে। একজন মানুষ output রিভিউ করে। কমপক্ষে 30টা আসল case এর একটা eval set আছে আর তুমি pass rate রিপোর্ট করেছ</td>
+<td>30 বা তার বেশি case একজন domain expert এর গ্রেড করা, pass rate তার interval সহ রিপোর্ট করা, আর চালানোর আগেই ঠিক করা একটা release bar তুমি নিজে মেনে চলেছ। Model tier বাছা হয়েছে eval আর খরচ দেখে। Failure mode গুলো সামলানো। এমন security one pager যেটা দেখে reviewer approve করে দিতে পারে। Red team case রাখা আছে</td>
 </tr>
 <tr>
 <td><strong>4. Adoption</strong></td>
-<td>তিন বা তার বেশি আসল ইউজার দুই সপ্তাহ আসল কাজে এটা ব্যবহার করেছে</td>
+<td>তিন বা তার বেশি আসল ইউজার চার সপ্তাহের pilot জুড়ে আসল কাজে এটা ব্যবহার করেছে</td>
 <td>ব্যবহার ইউজার ধরে সপ্তাহ ধরে track করা। তুমি ইউজারদের পাশে বসেছ, সবচেয়ে বড় অভিযোগটা খুঁজে বের করে ওই সপ্তাহেই ঠিক করেছ, আর ব্যবহার বেড়েছে। কে ব্যবহার করেনি আর কেন, বলতে পারো</td>
 </tr>
 <tr>
@@ -614,12 +639,12 @@
 <tr>
 <td><strong>6. রেজাল্ট, সিদ্ধান্ত আর handover</strong></td>
 <td>Baseline আর target এর পাশে রেজাল্ট টেবিল। একটা recommendation। একটা handoff doc</td>
-<td>হিসাব দেখানো business case, capacity আর cash আলাদা করা, payback আর একটা sensitivity টেবিল। একটা "কী ভালো যায়নি" সেকশন। Sponsor এর সিদ্ধান্ত লিখিত আকারে। নাম ধরে ঠিক করা একজন owner তোমাকে ছাড়াই একটা বদল করেছে, আর তোমার access বন্ধ</td>
+<td>হিসাব দেখানো business case, capacity আর cash আলাদা করা, payback আর একটা sensitivity টেবিল। একটা "কী ভালো যায়নি" সেকশন। Sponsor এর সিদ্ধান্ত লিখিত আকারে। নাম ধরে ঠিক করা একজন owner তোমাকে ছাড়াই একটা বদল করেছে, আর তোমার অ্যাক্সেস বন্ধ</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>সব মিলিয়ে "excellent" দেখতে কেমন.</strong> একজন অচেনা মানুষ দশ মিনিটে তোমার case study পড়ে বলে দিতে পারবে: চাওয়াটা কী ছিল, তুমি কী বেছেছ আর কেন, কী মাপা হয়েছে আর কীভাবে, কী গড়বড় হয়েছিল, কী সিদ্ধান্ত হলো, আর এখন এটার মালিক কে। রেজাল্ট যদি হয় "stop", আর তুমি নম্বর দিয়ে দেখাতে পারো কেন, সেটাও একটা excellent capstone। পরিষ্কারভাবে থামাটাও একটা আসল ফলাফল।</p>
-<p><strong>যে ভুলগুলো সবাই করে.</strong></p>
+<p><strong>সব মিলিয়ে "excellent" দেখতে কেমন।</strong> একজন অচেনা মানুষ দশ মিনিটে তোমার কেস স্টাডি পড়ে বলে দিতে পারবে: চাওয়াটা কী ছিল, তুমি কী বেছেছ আর কেন, কী মাপা হয়েছে আর কীভাবে, কী গড়বড় হয়েছিল, কী সিদ্ধান্ত হলো, আর এখন এটার মালিক কে। রেজাল্ট যদি হয় "stop", আর তুমি নম্বর দিয়ে দেখাতে পারো কেন, সেটাও একটা excellent capstone। পরিষ্কারভাবে থামাটাও একটা আসল ফলাফল।</p>
+<p><strong>যে ভুলগুলো সবাই করে।</strong></p>
 <ul>
 <li>আগে বানিয়ে ফেলা, তারপর ইউজার খুঁজতে বের হওয়া</li>
 <li>এমন "কাস্টমার" যে আসলে তুমি নিজেই। Sponsor নেই, sign off নেই, সিদ্ধান্ত নেই</li>
@@ -631,7 +656,7 @@
 <li>Handover নেই। এখনো যদি একমাত্র তুমিই এটা চালাতে পারো, তাহলে প্রজেক্ট শেষ হয়নি</li>
 <li>না জিজ্ঞেস করে কাস্টমারের ডেটা বা নাম publish করা</li>
 </ul>
-<h2 id="after-the-five">পাঁচটার পরে<a class="anchor" href="#after-the-five" title="Permanent link">#</a></h2>
+<h2 id="after-the-five">পাঁচটার পরে<a class="anchor" aria-label="এই অংশের লিংক" href="#after-the-five">#</a></h2>
 <p>পাঁচটাই একটা repository বা একটা পেজে রাখো, capstone সবার আগে। ইন্টারভিউতে capstone এর গল্প দিয়ে শুরু করো: চাওয়াটা, নম্বরটা, যেটা গড়বড় হয়েছিল, আর সিদ্ধান্তটা। তারপর প্রজেক্ট 1 থেকে 4 দেখাও প্রমাণ হিসেবে যে পরের কাস্টমারের যা লাগবে তুমি সেটাই বানাতে পারো। এগুলো কীভাবে তুলে ধরবে সেটা মডিউল 14 তে আছে।</p>
       <nav class="prev-next"><a class="pn prev" href="../../bn/case-study/documents.html"><small>আগের</small><span>কেস স্টাডির সব ডকুমেন্ট</span></a><a class="pn next" href="../../bn/real-world.html"><small>পরের</small><span>সত্যি ঘটনা থেকে শিক্ষা</span></a></nav>
       <footer class="doc-foot">
@@ -660,12 +685,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

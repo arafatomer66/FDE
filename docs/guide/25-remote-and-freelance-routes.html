@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/guide/25-remote-and-freelance-routes.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,12 +100,13 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Career</div>
-      <h1 id="25-remote-international-and-freelance-routes">25. Remote, international and freelance routes<a class="anchor" href="#25-remote-international-and-freelance-routes" title="Permanent link">#</a></h1>
+      <h1 id="25-remote-international-and-freelance-routes">25. Remote, international and freelance routes<a class="anchor" aria-label="Link to this section" href="#25-remote-international-and-freelance-routes">#</a></h1>
 <blockquote>
-<p><strong>Time:</strong> about 3 hours to read and plan, then 90 days to do · <strong>Before this:</strong> modules 10, 13, 14 and 17 · <strong>You'll be able to:</strong> pick a realistic route into FDE work from outside the US, run a first local pilot as proof, and avoid the common traps</p>
+<p><strong>Time:</strong> about 4 hours to read and plan, then 90 days to do · <strong>Before this:</strong> modules 10, 13 and 17 (module 14 helps for the last two weeks of the 90 day plan) · <strong>You'll be able to:</strong> pick a realistic route into FDE work from outside the US, run a first local pilot as proof, and avoid the common traps</p>
 </blockquote>
-<p>Most FDE adverts are for San Francisco, New York or London, with travel to customer sites. If you live in Dhaka, Lagos, Karachi or Bogotá, that can look like a closed door. It isn't closed, but it's harder, and the routes are different. I wrote this with Bangladeshi engineers in mind. It applies anywhere outside the main hubs.</p>
-<h2 id="the-honest-picture">The honest picture<a class="anchor" href="#the-honest-picture" title="Permanent link">#</a></h2>
+<p>Most FDE adverts are for San Francisco, New York or London, with travel to customer sites. If you live in Dhaka, Lagos, Karachi or Bogotá, that can look like a closed door. It isn't closed, but it's harder, and the routes are different. I wrote this with Bangladeshi engineers in mind, and the parts on payment, cards and visas name Bangladesh's rules directly. The rest applies anywhere outside the main hubs.</p>
+<p>Rules and services change. Every Bangladesh specific fact below has a link and was checked on 20 December 2026. Where I couldn't confirm something from the source itself, I say so and tell you where to look. Treat this as a map of what to check, not as legal, tax or banking advice.</p>
+<h2 id="the-honest-picture">The honest picture<a class="anchor" aria-label="Link to this section" href="#the-honest-picture">#</a></h2>
 <ul>
 <li>Classic FDE roles want you near the customer. Every posting I read for <a href="../guide/14-getting-the-job.html">module 14</a> listed travel, some up to half your time. Fully remote FDE roles exist but they're the minority</li>
 <li>Trust is the product. A stranger on another continent gets trusted through proof: a real engagement, with numbers, that someone can check</li>
@@ -113,7 +114,7 @@
 <li>The fastest proof you can build is local. Businesses near you have the same problems as anyone's customers, and you can sit next to their staff, which a remote engineer can't</li>
 </ul>
 <p>So the plan in this module is: do the job locally first, in small, then use that proof to reach further.</p>
-<h2 id="six-routes-compared">Six routes, compared<a class="anchor" href="#six-routes-compared" title="Permanent link">#</a></h2>
+<h2 id="six-routes-compared">Six routes, compared<a class="anchor" aria-label="Link to this section" href="#six-routes-compared">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -163,14 +164,77 @@
 </tbody>
 </table></div>
 <p>My recommendation if you're starting from zero contacts: do route 6 once as a pilot (paid or free) while employed, then use that case study to apply for routes 1, 4 and 5.</p>
-<h3 id="how-to-find-route-1-to-4-openings">How to find route 1 to 4 openings<a class="anchor" href="#how-to-find-route-1-to-4-openings" title="Permanent link">#</a></h3>
+<h3 id="piloting-while-youre-employed-read-your-contract-first">Piloting while you're employed: read your contract first<a class="anchor" aria-label="Link to this section" href="#piloting-while-youre-employed-read-your-contract-first">#</a></h3>
+<p>"While employed" has a catch. Before you offer anyone a pilot, read your employment contract and staff handbook for these five things:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Look for</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An outside work or exclusivity clause ("shall not engage in any other business or employment")</td>
+<td>It may forbid side work outright, paid or not, or require written permission</td>
+</tr>
+<tr>
+<td>An intellectual property clause</td>
+<td>Some say the employer owns anything you create while employed, even at home on your own laptop. That would make your pilot theirs</td>
+</tr>
+<tr>
+<td>Confidentiality</td>
+<td>You can't reuse your employer's code, prompts, data or customer knowledge in the pilot</td>
+</tr>
+<tr>
+<td>Conflict of interest, non compete, non solicit</td>
+<td>Your pilot customer can't be your employer's customer, supplier or competitor</td>
+</tr>
+<tr>
+<td>A notice or approval process</td>
+<td>Many companies allow side work if you ask first</td>
+</tr>
+</tbody>
+</table></div>
+<p>Then four rules, whatever the contract says: your own laptop, your own accounts, your own time, and nobody your employer does business with.</p>
+<p>If the contract needs permission, ask in writing. Something like:</p>
+<div class="codehilite"><pre><span></span><code>Subject: Permission for a small outside project
+
+Hi [manager],
+
+I'd like to do a small unpaid project in my own time for [a relative's shop / a local nonprofit]:
+a four week trial of an AI tool for their support messages. It's outside our industry, it uses
+none of our code, data, tools or customers, and I'll do it on my own equipment outside work hours.
+
+My contract asks me to get approval for outside work. Could you confirm in writing that this is fine?
+Happy to share the one page plan.
+</code></pre></div>
+
+<p>If the answer is no, or the IP clause is too broad to be safe, you still have two honest options: run the pilot inside your own company as an internal project (<a href="../guide/24-inside-your-own-company.html">module 24</a>), or do it for a nonprofit with your employer's written yes. I can't tell you what your contract means or what the labour law in your country says about these clauses. For anything unclear, ask a lawyer before you start, not after.</p>
+<h3 id="how-to-find-route-1-to-4-openings">How to find route 1 to 4 openings<a class="anchor" aria-label="Link to this section" href="#how-to-find-route-1-to-4-openings">#</a></h3>
 <ul>
 <li>Search the titles from module 14 plus "remote", and read the location line carefully. "Remote (US)" means US residents only</li>
 <li>Check whether the company already has staff in your region. If they do, they have a way to hire or contract there</li>
 <li>Look at who implements the platforms you know. Vendor partner directories list consulting firms by region</li>
 <li>Ask directly and early: "I'm based in Bangladesh. Do you hire or contract there, and how?" A clear no in week one saves a month</li>
 </ul>
-<h2 id="working-across-time-zones">Working across time zones<a class="anchor" href="#working-across-time-zones" title="Permanent link">#</a></h2>
+<h2 id="travel-and-visas-the-part-job-posts-skip">Travel and visas: the part job posts skip<a class="anchor" aria-label="Link to this section" href="#travel-and-visas-the-part-job-posts-skip">#</a></h2>
+<p>A role that says "25 to 50% travel" assumes you can get on a plane next week. With a Bangladeshi passport you usually can't, and you should raise it before the employer does.</p>
+<p>What I could confirm from official pages (checked 20 December 2026):</p>
+<ul>
+<li><strong>UK.</strong> The government's own checker says a Bangladeshi national needs a visa to work or do business in the UK, even for a short visit: <a href="https://www.gov.uk/check-uk-visa/y/bangladesh/no/work/six_months_or_less">gov.uk/check-uk-visa</a>. Bangladesh is on the <a href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list">visa national list</a></li>
+<li><strong>Schengen area.</strong> The EU keeps one list of countries whose nationals need a visa to cross the external border, set by Regulation 2018/1806. The <a href="https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en">EU visa policy page</a> explains it and links the lists. I couldn't open the annex itself when I checked, so confirm Bangladesh's entry there</li>
+<li><strong>United States.</strong> I couldn't load the State Department's pages when I checked, so nothing here is confirmed from the source. Dhaka Tribune (UNB) <a href="https://www.dhakatribune.com/bangladesh/foreign-affairs/400449/us-adds-more-nations-including-bangladesh-to">reported on 7 January 2026</a> that the US had added Bangladesh to a visa bond policy for B1/B2 visitor visas, with bonds of $5,000, $10,000 or $15,000, from 21 January 2026. That may have changed since. Check <a href="https://travel.state.gov/">travel.state.gov</a> for the current rule before you tell an employer you can travel there. Bangladesh Bank's consolidated circular has a paragraph on releasing foreign currency for a visa bond (Part C, paragraph 16 of <a href="https://www.bb.org.bd/mediaroom/circulars/fepd/sep302026fepd-140e.pdf">FEPD-1 Circular No. 40</a>), so your bank has a process for it</li>
+</ul>
+<p>What this means for you:</p>
+<ul>
+<li>A visitor visa takes weeks, costs money, can be refused, and covers meetings, not paid work on site. What counts as "business" on a visitor visa is defined by each country. The employer's immigration adviser decides that, not you</li>
+<li>Classic travelling FDE roles are the hardest of the six routes from Bangladesh. Routes where travel is rare or regional are much more realistic: remote delivery with one or two planned trips a year, customers in your own region, or a local employer</li>
+<li>Say it in the first call, with a plan. "I hold a Bangladeshi passport, so I need a visa in advance for the US, UK and Schengen countries, and that takes weeks. I can do all delivery remotely with fixed overlap hours, and travel for planned trips if you support the visa application. How have you handled this with other people on the team?"</li>
+<li>If they've never hired someone who needs visas, expect them to underestimate it. Ask who pays for the application, who writes the invitation letter, and what happens to the role if a visa is refused</li>
+<li>A passport with travel history helps future applications. If you get the chance to travel for a conference or a customer visit somewhere easier first, take it</li>
+</ul>
+<h2 id="working-across-time-zones">Working across time zones<a class="anchor" aria-label="Link to this section" href="#working-across-time-zones">#</a></h2>
 <p>You can't hide the clock, so make it a plan. Dhaka is UTC+6.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -214,7 +278,7 @@ Need from you: pick A or B for damaged item tickets (details below). Default is 
 Tomorrow: fix the two failing cases, start the baseline timing sheet.
 </code></pre></div>
 
-<h2 id="running-customer-calls-in-english">Running customer calls in English<a class="anchor" href="#running-customer-calls-in-english" title="Permanent link">#</a></h2>
+<h2 id="running-customer-calls-in-english">Running customer calls in English<a class="anchor" aria-label="Link to this section" href="#running-customer-calls-in-english">#</a></h2>
 <p>You don't need perfect English. You need to be clear, and to check understanding. Customers forgive an accent. They don't forgive confusion about what was agreed.</p>
 <ul>
 <li>Send an agenda the day before, three lines</li>
@@ -258,12 +322,12 @@ Tomorrow: fix the two failing cases, start the baseline timing sheet.
 </tbody>
 </table></div>
 <p>Practise by recording yourself running a ten minute mock discovery call (use the <a href="../templates/discovery-questions.html">question bank</a>) and listening back once a week. It's uncomfortable and it works.</p>
-<h2 id="getting-paid-as-a-contractor-the-concepts">Getting paid as a contractor: the concepts<a class="anchor" href="#getting-paid-as-a-contractor-the-concepts" title="Permanent link">#</a></h2>
-<p>I'm not going to tell you which payment service to use. Which ones work depends on your country and changes over time, so check the provider's own site for your country before you promise a customer anything.</p>
+<h2 id="getting-paid-as-a-contractor-the-concepts">Getting paid as a contractor: the concepts<a class="anchor" aria-label="Link to this section" href="#getting-paid-as-a-contractor-the-concepts">#</a></h2>
+<p>The concepts first, because they apply everywhere. Then what I could confirm for Bangladesh.</p>
 <p>What you need to understand:</p>
 <ul>
-<li><strong>A written agreement.</strong> Scope, deliverables, dates, price, payment terms, who owns the work, confidentiality, how either side ends it. Even one page. Never work on a verbal promise</li>
-<li><strong>An invoice.</strong> Your name or business name, their name, what was delivered, amount, currency, due date, how to pay</li>
+<li><strong>A written agreement.</strong> Scope, deliverables, dates, price, payment terms, who owns the work, confidentiality, how either side ends it. Even one page. Never work on a verbal promise. Use the <a href="../templates/pilot-agreement.html">pilot agreement template</a></li>
+<li><strong>An invoice.</strong> Your name or business name, their name, what was delivered, amount, currency, due date, how to pay. Use the <a href="../templates/invoice.html">invoice template</a>. In Bangladesh the invoice and the contract are also the evidence your bank asks for when foreign money arrives, so keep them tidy</li>
 <li><strong>Payment terms.</strong> For small fixed jobs, part upfront and part on delivery is common. For ongoing work, monthly invoices</li>
 <li><strong>A payment route.</strong> Usually an international bank transfer or a payment platform that supports your country. Ask what fees and delays apply, and who pays the fees</li>
 <li><strong>Currency.</strong> Agree which currency the price is in, so exchange rate swings aren't a surprise</li>
@@ -271,24 +335,176 @@ Tomorrow: fix the two failing cases, start the baseline timing sheet.
 <li><strong>Records.</strong> Keep every contract, invoice and payment record</li>
 </ul>
 <p>Rules about receiving foreign income, registering a business, tax and visas are different in every country and they change. Check the current rules where you live and ask a qualified accountant or lawyer. I can't advise on those and neither can a forum post.</p>
-<h2 id="build-proof-with-a-local-pilot-step-by-step">Build proof with a local pilot, step by step<a class="anchor" href="#build-proof-with-a-local-pilot-step-by-step" title="Permanent link">#</a></h2>
+<h3 id="bangladesh-payment-routes-checked-20-december-2026">Bangladesh: payment routes, checked 20 December 2026<a class="anchor" aria-label="Link to this section" href="#bangladesh-payment-routes-checked-20-december-2026">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>What I could confirm</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bank transfer (SWIFT) into your own Bangladeshi bank account</td>
+<td>This is the route the central bank's rules are written around. See the circular below</td>
+<td><a href="https://www.bb.org.bd/mediaroom/circulars/fepd/jul222026fepd-122e.pdf">FEPD-1 Circular No. 22, 22 July 2026</a></td>
+</tr>
+<tr>
+<td>Stripe</td>
+<td>Not available. Bangladesh is not in Stripe's list of supported countries, so you can't open your own Stripe account to charge a customer's card</td>
+<td><a href="https://stripe.com/global">stripe.com/global</a></td>
+</tr>
+<tr>
+<td>Wise</td>
+<td>A customer can send taka to your Bangladeshi bank account through Wise. You can't hold a Wise balance as a Bangladesh resident: Bangladesh is not in the list of countries where you can</td>
+<td><a href="https://wise.com/help/articles/2813542/what-countries-can-i-hold-a-balance-in">Where you can hold a balance</a>, <a href="https://wise.com/help/articles/2571907/what-countriesregions-can-i-send-to">where Wise sends to</a></td>
+</tr>
+<tr>
+<td>PayPal</td>
+<td>Not confirmed either way. I couldn't load PayPal's country list when I checked. Dhaka Tribune <a href="https://www.dhakatribune.com/business/banks/416263/bb-paves-way-for-paypal-international-payment">reported on 29 July 2026</a> that Bangladesh Bank now lets local banks partner with foreign digital payment providers. That's a framework, not a launch. Don't promise a customer PayPal until Bangladesh is on PayPal's own list</td>
+<td><a href="https://www.paypal.com/webapps/mpp/country-worldwide">PayPal's country list</a></td>
+</tr>
+<tr>
+<td>Payoneer, and withdrawals from freelance marketplaces</td>
+<td>Not confirmed. Their pages didn't load when I checked, so I'm not stating what they support or what they charge. Check Payoneer's own site for Bangladesh, bKash's Payoneer page, and the marketplace's withdrawal page for your country</td>
+<td><a href="https://www.bkash.com/en/products-services/payoneer">bKash: Payoneer</a></td>
+</tr>
+<tr>
+<td>Employer of record or contractor platform</td>
+<td>Deel has a page for hiring contractors in Bangladesh. It doesn't list the payout methods, so ask the company which methods their platform offers you, and what each costs, before you sign</td>
+<td><a href="https://www.deel.com/en-gb/hiring/contractors/bangladesh/">Deel: contractors in Bangladesh</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What Bangladesh Bank's freelancer circular says.</strong> <a href="https://www.bb.org.bd/mediaroom/circulars/fepd/jul222026fepd-122e.pdf">FEPD-1 Circular No. 22</a> (22 July 2026) is addressed to banks, but it's short and it's about you. Read it. The parts that matter most:</p>
+<ul>
+<li>Banks can accept emails, contracts, invoices, platform statements or other digital communications as evidence of the work</li>
+<li>Inward remittances up to USD 20,000 can be credited without Form C. Above that, more paperwork</li>
+<li>Payments through approved online payment gateways are capped at USD 10,000 per transaction</li>
+<li>You can keep up to 50% of net earnings from software and other ICT services in foreign currency, in an Exporters' Retention Quota (ERQ) account. For other services it's 30%. The rest is converted to taka</li>
+<li>Banks may issue a dual currency "Freelancer Card" to eligible freelancers</li>
+<li>Paragraph 9 says that keeping export proceeds outside Bangladesh, in foreign accounts or assets, is a violation of the Foreign Exchange Regulation Act, apart from arrangements the circular permits. So don't plan on parking your earnings in an account or wallet abroad. Read that paragraph yourself and ask your bank what it means for the service you want to use</li>
+</ul>
+<p>That circular can be replaced at any time. Before your first invoice, ask your bank's foreign exchange desk: "I'm an individual exporting IT services. Which circular applies now, what documents do you need for each payment, and can I open an ERQ account?" Check <a href="https://www.bb.org.bd/">Bangladesh Bank's circular page</a> for anything newer.</p>
+<p><strong>Three more things to look into, with what I know and don't:</strong></p>
+<ul>
+<li><strong>Freelancer ID.</strong> The government's <a href="https://freelancers.gov.bd/">freelancers.gov.bd</a> issues an ID that, in its own words, "provides official proof of identity, income, and professional engagement". It's run by the ICT Division. Ask your bank whether it helps with the card and account facilities above</li>
+<li><strong>Cash incentive.</strong> Dhaka Tribune <a href="https://www.dhakatribune.com/business/banks/414458/fy27-bb-retains-cash-incentive-for-exports-of-43">reported on 6 July 2026</a> that for July 2026 to June 2027 Bangladesh Bank kept a 2.5% cash assistance for individual freelancers and 6% for software and ITES exports. I haven't read the circular behind it, so ask your bank whether you qualify and how to claim</li>
+<li><strong>Income tax.</strong> The Daily Star <a href="https://www.thedailystar.net/business/economy/news/it-sector-experts-call-extended-tax-holiday-4213486">reported on 2 July 2026</a> that the tax exemption for IT and ITES income is scheduled to end on 30 June 2027. I couldn't confirm the current conditions from the National Board of Revenue's own text. Exempt or not, assume you must file a return, and ask a tax professional which conditions apply to you this year</li>
+</ul>
+<h2 id="paying-for-api-and-cloud-services-from-bangladesh">Paying for API and cloud services from Bangladesh<a class="anchor" aria-label="Link to this section" href="#paying-for-api-and-cloud-services-from-bangladesh">#</a></h2>
+<p>You need to pay foreign companies in dollars for model APIs, hosting and tools. Getting access is not the problem: Bangladesh is on <a href="https://platform.claude.com/docs/en/api/supported-regions">Anthropic's list of supported regions</a> and on <a href="https://developers.openai.com/api/docs/supported-countries">OpenAI's list of supported countries</a>. Paying is the part to plan. Google Cloud, for one, <a href="https://docs.cloud.google.com/billing/docs/resources/currency">bills in US dollars</a> for Bangladesh.</p>
+<p>What the central bank's rules say (checked 20 December 2026). The source is the consolidated <a href="https://www.bb.org.bd/mediaroom/circulars/fepd/sep302026fepd-140e.pdf">FEPD-1 Circular No. 40</a> of 30 September 2026, plus a clarification, <a href="https://www.bb.org.bd/mediaroom/circulars/fepd/dec072026fepd-1l26e.pdf">FEPD-1 Circular Letter No. 26</a> of 7 December 2026:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>If you are</th>
+<th>What the circular allows</th>
+<th>The limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anyone with an international (dual currency) card</td>
+<td>Online payment for legitimate goods and services from abroad</td>
+<td>USD 300 per transaction. Separately, the yearly travel entitlement is up to USD 18,000, and a card issued against it is endorsed in your passport</td>
+</tr>
+<tr>
+<td>An individual freelancer or developer of mobile apps and games, with a recognised training certificate</td>
+<td>A virtual card for licences, training fees, domains, hosting and cloud</td>
+<td>USD 500 a calendar year</td>
+</tr>
+<tr>
+<td>A freelancer with an ERQ account</td>
+<td>A card issued against your ERQ balance, and business expenses paid from it</td>
+<td>Your ERQ balance. The December 2026 letter says the USD 300 cap doesn't restrict these payments</td>
+</tr>
+<tr>
+<td>An IT or software firm</td>
+<td>Remittance for software, domains, hosting and similar. A card for a nominated person on the recommendation of BASIS</td>
+<td>USD 40,000 a calendar year. The card is USD 8,000, refillable</td>
+</tr>
+</tbody>
+</table></div>
+<p>What I'd do with that:</p>
+<ul>
+<li><strong>For learning,</strong> an ordinary dual currency card is enough. The whole lab series costs very little (<a href="../prerequisites.html#what-it-costs">prerequisites</a> has the sums), far under USD 300 a transaction. Ask your bank to enable online international payments on the card, and make one small purchase before you count on it. I can't tell you which cards a given provider will accept. Banks and providers both decline cards for their own reasons, so test early</li>
+<li><strong>For a customer's pilot,</strong> the running costs go on the customer's account and the customer's card, not yours. That's already the rule in the pricing section below, and here it also keeps their spending out of your personal limits</li>
+<li><strong>Once you're earning in foreign currency,</strong> an ERQ account is the clean route: you pay for tools out of what you earned. Ask your bank about it with your first payment</li>
+<li><strong>Don't</strong> borrow a friend's foreign card or account, or buy "API credit" from a reseller on social media. You can't hand a customer an invoice for that, and it's the same trap as the rented accounts in the scam list below</li>
+</ul>
+<p>These limits have changed several times and will again. Check the newest circular before you quote a number to anyone.</p>
+<h2 id="build-proof-with-a-local-pilot-step-by-step">Build proof with a local pilot, step by step<a class="anchor" aria-label="Link to this section" href="#build-proof-with-a-local-pilot-step-by-step">#</a></h2>
 <p>This is route 6 in small, and it's portfolio project 5 done for real. It follows the same phases as <a href="../guide/17-completing-a-project.html">module 17</a>.</p>
 <p>A worked example to make it concrete. "Padma Parcel" is a made up courier company with 8 support staff who answer "where is my parcel" messages all day. It's the Harbor Freight story at one tenth the size.</p>
 <ol>
 <li><strong>Pick the business (week 1).</strong> Choose one where you know someone: a relative's shop, a friend's clinic, a local e commerce seller, a courier, a coaching centre. You need an owner who will give you an hour a week and staff you can watch. Offer: "I'll spend four weeks finding one task where AI can save your team time, build it, and measure it. You get the tool and the numbers. I get to write about it."</li>
-<li><strong>Discovery (week 1).</strong> Use the <a href="../templates/discovery-questions.html">discovery questions</a>. Sit with the staff for half a day and time the task with your phone. At Padma Parcel you find agents spend about four minutes per tracking question, copying an ID between three screens</li>
+<li><strong>Discovery (week 1).</strong> Use the <a href="../templates/discovery-questions.html">discovery questions</a>. Before you look at any of their data, get the owner to sign a <a href="../templates/data-permission.html">data permission</a>: what you can see, what you can publish, whether you can name them. Sit with the staff for half a day and time the task with your phone. At Padma Parcel you find agents spend about four minutes per tracking question, copying an ID between three screens</li>
 <li><strong>Score and pick (week 2).</strong> List three candidate use cases and score them with the <a href="../templates/use-case-scorecard.html">scorecard</a>. Pick the boring, frequent, low risk one</li>
 <li><strong>Baseline (weeks 2 and 3).</strong> Fill in the <a href="../templates/baseline-capture.html">baseline capture</a>. Count and time the real work for two weeks, and get the owner to agree the number</li>
-<li><strong>Pilot plan (week 2).</strong> One page from the <a href="../templates/pilot-plan.html">pilot plan template</a>: slice one, out of scope list, primary measure, one guardrail, the decision rule, who the first users are. Get the owner to sign it. Yes, even your uncle</li>
-<li><strong>Build (weeks 3 to 5).</strong> The smallest thing that works on their data, with a person approving every output. Twenty real examples as an eval set. Keep customer data safe: least access, nothing personal pasted into tools they haven't approved</li>
+<li><strong>Pilot plan (week 2).</strong> One page from the <a href="../templates/pilot-plan.html">pilot plan template</a>: slice one, out of scope list, primary measure, one guardrail, the decision rule, who the first users are. Get the owner to sign it, together with the one page <a href="../templates/pilot-agreement.html">pilot agreement</a>. Yes, even your uncle</li>
+<li><strong>Build (weeks 3 to 5).</strong> The smallest thing that works on their data, with a person approving every output. Thirty real examples as an eval set, the same bar as the <a href="../projects/index.html#5-a-full-mock-engagement-capstone">capstone</a>. Keep customer data safe: least access, nothing personal pasted into tools they haven't approved</li>
 <li><strong>Run it (weeks 5 to 8).</strong> Two or three staff use it for real work. Visit weekly, fix the top complaint, send the <a href="../templates/weekly-status.html">weekly update</a> every Friday</li>
 <li><strong>Readout (week 9).</strong> Results against the baseline, honestly. Recommend scale, adjust or stop. A clean "this didn't work, here's why" is still a valid case study</li>
 <li><strong>Handover (week 9).</strong> Fill in the <a href="../templates/handoff.html">handoff</a>. Someone on their side can run it and knows what it costs each month</li>
 <li><strong>Write it up (week 10).</strong> One page case study with their permission, numbers checked by the owner, plus a short quote from them if they'll give one. Ask if they'll take a reference call</li>
 </ol>
 <p>If the owner won't sign a one page plan or won't let you measure, pick another business. That reaction tells you how the rest would go.</p>
-<h2 id="pricing-your-first-small-engagement">Pricing your first small engagement<a class="anchor" href="#pricing-your-first-small-engagement" title="Permanent link">#</a></h2>
-<p>No rates here. I don't know your market, and any number I gave would be invented. Here is how to work it out.</p>
+<h2 id="pricing-your-first-small-engagement">Pricing your first small engagement<a class="anchor" aria-label="Link to this section" href="#pricing-your-first-small-engagement">#</a></h2>
+<p>I'm not going to give you a rate for your market. I don't know it, and a number I made up would be worse than none. What I can give you is a few published figures to anchor against, and a way to work out your own.</p>
+<h3 id="published-anchors-checked-20-december-2026">Published anchors, checked 20 December 2026<a class="anchor" aria-label="Link to this section" href="#published-anchors-checked-20-december-2026">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Figure</th>
+<th>Covers</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward Deployed Engineer, median total compensation</td>
+<td>$227,910 a year</td>
+<td>United States, self reported by employees</td>
+<td><a href="https://www.levels.fyi/t/software-engineer/title/forward-deployed-engineer">levels.fyi</a></td>
+</tr>
+<tr>
+<td>OpenAI, Forward Deployed Engineer, San Francisco</td>
+<td>$185K to $300K, plus equity</td>
+<td>The range stated in the job post</td>
+<td><a href="https://openai.com/careers/forward-deployed-engineer-(fde)-sf/">Job post</a></td>
+</tr>
+<tr>
+<td>OpenAI, Forward Deployed Software Engineer, New York</td>
+<td>$153K to $325K, plus equity</td>
+<td>The range stated in the job post</td>
+<td><a href="https://openai.com/careers/forward-deployed-software-engineer-nyc/">Job post</a></td>
+</tr>
+<tr>
+<td>Palantir, Forward Deployed AI Engineer, New York</td>
+<td>$135,000 to $200,000 a year</td>
+<td>The range stated in the job post</td>
+<td><a href="https://jobs.lever.co/palantir/636fc05c-d348-4a06-be51-597cb9e07488">Job post</a></td>
+</tr>
+<tr>
+<td>Software engineer in Bangladesh, median total compensation</td>
+<td>BDT 97,310 a month (BDT 1.17 million a year)</td>
+<td>Bangladesh, self reported, all software engineers, not FDEs</td>
+<td><a href="https://www.levels.fyi/t/software-engineer/locations/bangladesh">levels.fyi</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Read these carefully. The first four are what US based employees are offered in two of the most expensive cities in the world. They are not what a company pays a contractor in Dhaka, and I found no published source I trust for that number. Job posts also close, so those links will die; search the same titles to get current ones. Self reported data is skewed towards people who choose to report.</p>
+<p>What the table is good for: it shows the gap between local engineering pay and what the role is worth to the companies that hire for it. Your first remote rate will sit somewhere inside that gap, and where depends on your proof.</p>
+<p>How to anchor your own number:</p>
+<ol>
+<li><strong>For a job (routes 1, 3, 4).</strong> Find three posts for the same title that state a range and say they hire in your region. Ask the recruiter in the first call: "What's the band for this role for someone based in Bangladesh?" Companies that hire internationally have an answer. Compare it with what you earn now, after tax and after the cost of benefits you'd lose as a contractor</li>
+<li><strong>For contracting (route 2).</strong> Start from an annual figure you'd accept as an employee, add what you now pay yourself (tax handling, leave, equipment, gaps between contracts), and divide by the days you'll really bill. Then check it against the day rates on a few live contract posts</li>
+<li><strong>For a local pilot (route 6).</strong> Use the floor and value method below. The customer's saving sets the ceiling, not anyone's salary table</li>
+</ol>
+<h3 id="free-or-paid-and-the-three-numbers">Free or paid, and the three numbers<a class="anchor" aria-label="Link to this section" href="#free-or-paid-and-the-three-numbers">#</a></h3>
 <p><strong>Free or paid?</strong> A free first pilot is fine if you treat it as a real engagement. Set conditions: a signed plan, access to staff, permission to publish the result, a reference if it works, and their agreement to pay running costs (API usage, hosting) from day one. Free without conditions teaches the customer your work is worth nothing.</p>
 <p><strong>Three numbers to work out:</strong></p>
 <ol>
@@ -304,7 +520,7 @@ Tomorrow: fix the two failing cases, start the baseline timing sheet.
 <li>A support period after handover with an end date, then a small monthly fee if they want you on call</li>
 <li>Everything outside slice one goes on the phase two list with its own price later</li>
 </ul>
-<h2 id="red-flags-and-scams">Red flags and scams<a class="anchor" href="#red-flags-and-scams" title="Permanent link">#</a></h2>
+<h2 id="red-flags-and-scams">Red flags and scams<a class="anchor" aria-label="Link to this section" href="#red-flags-and-scams">#</a></h2>
 <p>Remote job seekers are a target. Walk away when you see any of these:</p>
 <ul>
 <li>You're asked to pay anything to get the job: a training fee, a registration fee, equipment you must buy from their supplier</li>
@@ -319,7 +535,7 @@ Tomorrow: fix the two failing cases, start the baseline timing sheet.
 <li>A real client who keeps adding scope and delaying payment. Not a scam, but stop work until the last invoice is paid</li>
 </ul>
 <p>Checks that take ten minutes: find the company's own careers page and confirm the role is listed there, look up the interviewer, ask for a video call, and ask for the contract before doing any work.</p>
-<h2 id="a-90-day-plan">A 90 day plan<a class="anchor" href="#a-90-day-plan" title="Permanent link">#</a></h2>
+<h2 id="a-90-day-plan">A 90 day plan<a class="anchor" aria-label="Link to this section" href="#a-90-day-plan">#</a></h2>
 <p>Assumes you're employed or studying and have 10 to 12 hours a week.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -358,15 +574,16 @@ Tomorrow: fix the two failing cases, start the baseline timing sheet.
 </tbody>
 </table></div>
 <p>If it slips, cut scope, not the measurement. A tiny pilot with a clean baseline and a decision is worth more than a big one without.</p>
-<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Write your route decision. Deliverable: half a page naming your first and second choice route, why, and the first three actions with dates</li>
 <li>Build your overlap plan for a customer in London and one in New York. Deliverable: the hours you'd offer each, written as you'd send it to them</li>
+<li>Read your employment contract for the five clauses in this module, and call your bank's foreign exchange desk with the question from the payment section. Deliverable: half a page on what your contract allows, how you'd receive a foreign payment, and which card you'd pay for API credit with</li>
 <li>Record a ten minute mock discovery call in English with a friend playing a shop owner. Deliverable: the recording and the written summary you'd send within two hours</li>
 <li>Write the one paragraph offer you'd send to a local business owner for a free or paid pilot, with your conditions. Deliverable: the message, sent to at least three real owners</li>
 <li>Work out your floor and their value for one real candidate business. Deliverable: the three numbers and how you got each one</li>
 </ol>
-<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
 <li>A US startup offers you a contractor role, says "we'll sort out the paperwork later", and asks you to start Monday. What do you do?</li>
 <li>Your local pilot customer loves the tool but never let you measure a baseline. What can you honestly claim in the case study?</li>
@@ -377,25 +594,26 @@ Tomorrow: fix the two failing cases, start the baseline timing sheet.
 <details>
 <summary>Answers</summary>
 <ol>
-<li>Don't start without a written agreement. Send a one page version yourself if they're slow: scope, price, payment terms, who owns the work, how it ends. A real company will sign something. Also ask how and in what currency you'll be paid, and check your own country's rules with a professional.</li>
+<li>Don't start without a written agreement. Send a one page version yourself if they're slow (the <a href="../templates/pilot-agreement.html">pilot agreement template</a> is made for this): scope, price, payment terms, who owns the work, how it ends. A real company will sign something. Also ask how and in what currency you'll be paid, check that route really works for your country, and check your own country's rules with a professional.</li>
 <li>Only what you measured: usage, eval scores, what users said, and time per task with the tool. You can't claim a saving without a before number. You can say what you'd measure next time, and you can still time the old way on a sample now if some of the work is still done manually.</li>
 <li>Honestly. Offer a fixed overlap you can keep for months (for example their morning, your late evening, four days a week), plus a daily written handover. If they need full day coverage, this isn't the role for you, and it's better that both sides know it now.</li>
 <li>Thank them, add both to the phase two list, and keep slice one. Free doesn't mean unlimited. The signed one page plan is what lets you say this without a fight.</li>
 <li>A scam. Real employers don't charge you to start and don't need your ID before a contract exists. Stop replying, and don't send documents.</li>
 </ol>
 </details>
-<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">Real world<a class="anchor" aria-label="Link to this section" href="#real-world">#</a></h2>
 <ul>
 <li>A pilot that ends in a clear stop decision is a legitimate result, and it's still worth writing up. See <a href="../real-world.html#10-mcdonalds-ends-its-ai-drive-thru-test">Real world #10</a></li>
 <li>Most AI pilots stall on workflow and integration, not on the model. That's true of businesses near you too, and it's why sitting with their staff is your edge. See <a href="../real-world.html#2-most-ai-pilots-go-nowhere">Real world #2</a></li>
 <li>A small business owns what its chatbot tells customers, same as an airline does. Keep a person approving outputs in your first pilot. See <a href="../real-world.html#6-air-canada-pays-for-its-chatbot">Real world #6</a></li>
 </ul>
-<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">You're done when<a class="anchor" aria-label="Link to this section" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/25-remote-and-freelance-routes.html#132fe9ec" ><span>You've picked a route and written down why</li>
 <li class="task"><label><input type="checkbox" data-key="guide/25-remote-and-freelance-routes.html#82659b48" ><span>You have a real local business with a signed one page pilot plan</li>
 <li class="task"><label><input type="checkbox" data-key="guide/25-remote-and-freelance-routes.html#8afa2fc1" ><span>You've sent written overlap hours and a daily handover note format to at least one person</li>
 <li class="task"><label><input type="checkbox" data-key="guide/25-remote-and-freelance-routes.html#702b63ac" ><span>You know your floor price and how you'd calculate their value</li>
+<li class="task"><label><input type="checkbox" data-key="guide/25-remote-and-freelance-routes.html#e80d3665" ><span>You know what your employment contract says about outside work, how a foreign payment would reach your bank account, and what your passport means for a role with travel</li>
 <li class="task"><label><input type="checkbox" data-key="guide/25-remote-and-freelance-routes.html#132bc7c2" ><span>You can list five scam signs from memory</li>
 <li class="task"><label><input type="checkbox" data-key="guide/25-remote-and-freelance-routes.html#c4be68c5" ><span>Your 90 day plan has dates in it</li>
 </ul>
@@ -412,14 +630,24 @@ Tomorrow: fix the two failing cases, start the baseline timing sheet.
 <ul>
 <li><a href="#the-honest-picture">The honest picture</a></li>
 <li><a href="#six-routes-compared">Six routes, compared</a><ul>
+<li><a href="#piloting-while-youre-employed-read-your-contract-first">Piloting while you're employed: read your contract first</a></li>
 <li><a href="#how-to-find-route-1-to-4-openings">How to find route 1 to 4 openings</a></li>
 </ul>
 </li>
+<li><a href="#travel-and-visas-the-part-job-posts-skip">Travel and visas: the part job posts skip</a></li>
 <li><a href="#working-across-time-zones">Working across time zones</a></li>
 <li><a href="#running-customer-calls-in-english">Running customer calls in English</a></li>
-<li><a href="#getting-paid-as-a-contractor-the-concepts">Getting paid as a contractor: the concepts</a></li>
+<li><a href="#getting-paid-as-a-contractor-the-concepts">Getting paid as a contractor: the concepts</a><ul>
+<li><a href="#bangladesh-payment-routes-checked-20-december-2026">Bangladesh: payment routes, checked 20 December 2026</a></li>
+</ul>
+</li>
+<li><a href="#paying-for-api-and-cloud-services-from-bangladesh">Paying for API and cloud services from Bangladesh</a></li>
 <li><a href="#build-proof-with-a-local-pilot-step-by-step">Build proof with a local pilot, step by step</a></li>
-<li><a href="#pricing-your-first-small-engagement">Pricing your first small engagement</a></li>
+<li><a href="#pricing-your-first-small-engagement">Pricing your first small engagement</a><ul>
+<li><a href="#published-anchors-checked-20-december-2026">Published anchors, checked 20 December 2026</a></li>
+<li><a href="#free-or-paid-and-the-three-numbers">Free or paid, and the three numbers</a></li>
+</ul>
+</li>
 <li><a href="#red-flags-and-scams">Red flags and scams</a></li>
 <li><a href="#a-90-day-plan">A 90 day plan</a></li>
 <li><a href="#practice">Practice</a></li>
@@ -434,12 +662,13 @@ Tomorrow: fix the two failing cases, start the baseline timing sheet.
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

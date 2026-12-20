@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../templates/use-case-scorecard.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,10 +100,10 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রেফারেন্স</div>
-      <h1 id="use-case-qualification-scorecard">Use case বাছাইয়ের স্কোরকার্ড<a class="anchor" href="#use-case-qualification-scorecard" title="Permanent link">#</a></h1>
+      <h1 id="use-case-qualification-scorecard">Use case বাছাইয়ের স্কোরকার্ড<a class="anchor" aria-label="এই অংশের লিংক" href="#use-case-qualification-scorecard">#</a></h1>
 <p>প্রতিটা candidate এর স্কোর দাও champion কে পাশে বসিয়ে, একা একা না। প্রতিটা criterion এ 1 (খারাপ) থেকে 5 (দারুণ) দাও, তারপর weight দিয়ে গুণ করো। যার মোট সবচেয়ে বেশি সে আগে যাবে, কিন্তু Data access, ভুলের রিস্ক বা Sponsor এ কোথাও 1 পড়লে মোট যা-ই হোক সেটা red flag। পূরণ করা উদাহরণ: <a href="../../bn/case-study/documents.html#5-use-case-scorecard">কেস স্টাডি ডকুমেন্ট</a>।</p>
 <p><strong>কাস্টমার:</strong>  <strong>তারিখ:</strong>  <strong>স্কোর দিয়েছেন:</strong>  <strong>যাঁর সাথে মিলিয়ে নেওয়া:</strong></p>
-<h2 id="score-one-candidate">একটা candidate এর স্কোর<a class="anchor" href="#score-one-candidate" title="Permanent link">#</a></h2>
+<h2 id="score-one-candidate">একটা candidate এর স্কোর<a class="anchor" aria-label="এই অংশের লিংক" href="#score-one-candidate">#</a></h2>
 <p><strong>Candidate:</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -200,7 +200,7 @@
 </tbody>
 </table></div>
 <p>সর্বোচ্চ 90 (সব স্কোর 5, weight গুলোর যোগফল 18)।</p>
-<h2 id="what-the-scores-mean">স্কোরের মানে কী<a class="anchor" href="#what-the-scores-mean" title="Permanent link">#</a></h2>
+<h2 id="what-the-scores-mean">স্কোরের মানে কী<a class="anchor" aria-label="এই অংশের লিংক" href="#what-the-scores-mean">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -235,7 +235,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="compare-candidates">Candidate গুলোর তুলনা<a class="anchor" href="#compare-candidates" title="Permanent link">#</a></h2>
+<h2 id="compare-candidates">Candidate গুলোর তুলনা<a class="anchor" aria-label="এই অংশের লিংক" href="#compare-candidates">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -303,14 +303,14 @@
 </tbody>
 </table></div>
 <p>ঘরগুলোতে 1 থেকে 5 এর কাঁচা স্কোর লেখো। মোট হলো স্কোর × weight এর যোগফল।</p>
-<h2 id="how-to-read-the-total">মোট দেখে কী বুঝবে<a class="anchor" href="#how-to-read-the-total" title="Permanent link">#</a></h2>
+<h2 id="how-to-read-the-total">মোট দেখে কী বুঝবে<a class="anchor" aria-label="এই অংশের লিংক" href="#how-to-read-the-total">#</a></h2>
 <ul>
 <li><strong>70 বা বেশি, কোনো red flag নেই:</strong> pilot এর জন্য ভালো candidate</li>
 <li><strong>50 থেকে 69:</strong> ছোট করে আনলে চলবে। জিজ্ঞেস করো, কোন একটা বদল সবচেয়ে দুর্বল স্কোরটা তুলে দেবে</li>
 <li><strong>50 এর নিচে, অথবা কোনো red flag:</strong> এখন না। কারণসহ পরের তালিকায় রেখে দাও</li>
 </ul>
 <p>এই ভাগগুলো আমার নিজের মোটা দাগের নিয়ম, কোনো standard না। কাস্টমার চাইলে ওদের সাথে বসে নিজেদের মতো ঠিক করে নাও।</p>
-<h2 id="example">উদাহরণ<a class="anchor" href="#example" title="Permanent link">#</a></h2>
+<h2 id="example">উদাহরণ<a class="anchor" aria-label="এই অংশের লিংক" href="#example">#</a></h2>
 <p>বানানো সংখ্যা, শুধু চেহারাটা দেখানোর জন্য।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -342,7 +342,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="decision">সিদ্ধান্ত<a class="anchor" href="#decision" title="Permanent link">#</a></h2>
+<h2 id="decision">সিদ্ধান্ত<a class="anchor" aria-label="এই অংশের লিংক" href="#decision">#</a></h2>
 <p><strong>যে use case বাছা হলো:</strong>  <strong>কেন এটাই:</strong>  <strong>দ্বিতীয় পছন্দ (phase 2 তালিকা):</strong>  <strong>সম্মতি দিয়েছেন (sponsor):</strong>  <strong>তারিখ:</strong></p>
       <nav class="prev-next"><a class="pn prev" href="../../bn/templates/index.html"><small>আগের</small><span>টেমপ্লেট</span></a><span></span></nav>
       <footer class="doc-foot">
@@ -369,12 +369,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

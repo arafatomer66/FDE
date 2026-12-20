@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../guide/00-what-is-an-fde.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,15 +100,15 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রোল</div>
-      <h1 id="00-what-an-fde-is">00. FDE আসলে কী<a class="anchor" href="#00-what-an-fde-is" title="Permanent link">#</a></h1>
+      <h1 id="00-what-an-fde-is">00. FDE আসলে কী<a class="anchor" aria-label="এই অংশের লিংক" href="#00-what-an-fde-is">#</a></h1>
 <blockquote>
 <p><strong>সময়:</strong> প্রায় 1 ঘণ্টা · <strong>আগে পড়ো:</strong> কিছু লাগবে না · <strong>শেষে পারবে:</strong> কাজটা কী, কাছাকাছি অন্য চাকরিগুলোর সাথে এর তফাত কোথায়, আর তোমার নিজের ঘাটতি কোথায়, এগুলো বুঝিয়ে বলতে</p>
 </blockquote>
 <p>এই মডিউলটা হলো ম্যাপ। কাজটা কী, একটা সপ্তাহ কেমন যায়, আর তোমাকে কী দিয়ে মাপা হবে, সব এখানে আছে। পরের প্রতিটা মডিউল এর একটা করে অংশ নিয়ে গভীরে যায়।</p>
-<h2 id="the-short-version">ছোট করে বললে<a class="anchor" href="#the-short-version" title="Permanent link">#</a></h2>
-<p>Forward Deployed Engineer হলো এমন একজন software engineer যে কাস্টমারের ভেতরে বসে কাজ করে, যাতে একটা product (সাধারণত AI বা data platform) সেই কাস্টমারের ব্যবসায় সত্যিকারের কাজে লাগে। তুমি কোড লেখো, scope ঠিক করো, পরের ধাপটা বিক্রি করো, আর শেখাও।</p>
-<p>এই role টা প্রথম শুরু করে Palantir। ওখানে engineer দের "সামনে পাঠানো" হতো, মানে একটা কাস্টমারের ভেতরে বসে কাজ করতে। এখন প্রায় সব AI lab আর অনেক AI startup FDE নেয়। কারণ "model এটা পারে" আর "এই কোম্পানি সত্যিই এটা করছে", এই দুইয়ের মাঝের ফাঁকটা বিশাল। আর সেই ফাঁক slide দিয়ে ভরে না, engineering দিয়ে ভরে।</p>
-<h2 id="what-a-week-looks-like">একটা সপ্তাহ কেমন যায়<a class="anchor" href="#what-a-week-looks-like" title="Permanent link">#</a></h2>
+<h2 id="the-short-version">ছোট করে বললে<a class="anchor" aria-label="এই অংশের লিংক" href="#the-short-version">#</a></h2>
+<p>Forward Deployed Engineer হলো এমন একজন software ইঞ্জিনিয়ার যে কাস্টমারের ভেতরে বসে কাজ করে, যাতে একটা product (সাধারণত AI বা data platform) সেই কাস্টমারের ব্যবসায় সত্যিকারের কাজে লাগে। তুমি কোড লেখো, scope ঠিক করো, পরের ধাপটা বিক্রি করো, আর শেখাও।</p>
+<p>এই রোল টা প্রথম শুরু করে Palantir। ওখানে ইঞ্জিনিয়ার দের "সামনে পাঠানো" হতো, মানে একটা কাস্টমারের ভেতরে বসে কাজ করতে। এখন প্রায় সব AI lab আর অনেক AI startup FDE নেয়। কারণ "model এটা পারে" আর "এই কোম্পানি সত্যিই এটা করছে", এই দুইয়ের মাঝের ফাঁকটা বিশাল। আর সেই ফাঁক slide দিয়ে ভরে না, engineering দিয়ে ভরে।</p>
+<h2 id="what-a-week-looks-like">একটা সপ্তাহ কেমন যায়<a class="anchor" aria-label="এই অংশের লিংক" href="#what-a-week-looks-like">#</a></h2>
 <p>চলতি একটা engagement এ মোটামুটি এরকম:</p>
 <ul>
 <li><strong>সোম:</strong> কাস্টমারের champion এর সাথে status call, গত সপ্তাহের সংখ্যাগুলো দেখা, কোনটা আগে হবে নতুন করে ঠিক করা</li>
@@ -117,11 +117,11 @@
 <li><strong>শুক্র:</strong> সবচেয়ে বাজে সমস্যাটা ঠিক করা, eval set আপডেট করা, সাপ্তাহিক আপডেট লেখা, রিস্কগুলো জানানো</li>
 </ul>
 <p>দুই engagement এর মাঝখানে: পরেরটা qualify করো, আবার কাজে লাগবে এমন tooling লেখো, আর product এ যা যা ঘাটতি দেখেছ সেটা নিজের engineering টিমকে জানাও।</p>
-<h2 id="how-its-different-from-nearby-roles">কাছাকাছি role গুলোর সাথে তফাত<a class="anchor" href="#how-its-different-from-nearby-roles" title="Permanent link">#</a></h2>
+<h2 id="how-its-different-from-nearby-roles">কাছাকাছি রোল গুলোর সাথে তফাত<a class="anchor" aria-label="এই অংশের লিংক" href="#how-its-different-from-nearby-roles">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Role</th>
+<th>রোল</th>
 <th>মূল output</th>
 <th>কোড লেখে?</th>
 <th>Outcome এর দায় নেয়?</th>
@@ -129,13 +129,13 @@
 </thead>
 <tbody>
 <tr>
-<td>Software engineer</td>
+<td>Software ইঞ্জিনিয়ার</td>
 <td>নিজের product এর ফিচার</td>
 <td>হ্যাঁ, সারাদিন</td>
 <td>নিজের product এর জন্য</td>
 </tr>
 <tr>
-<td>Sales / solutions engineer</td>
+<td>Sales / solutions ইঞ্জিনিয়ার</td>
 <td>ডেমো, technical win, deal ক্লোজ করার POC</td>
 <td>কিছুটা</td>
 <td>Deal ক্লোজ হওয়া পর্যন্ত</td>
@@ -161,23 +161,23 @@
 </tbody>
 </table></div>
 <p>জিনিসটা সত্যিই কাজ করছে কিনা, production এ, আসল ইউজারের জন্য, সংখ্যা সহ, এর জবাবদিহি একজনেরই। সে হলো FDE।</p>
-<h2 id="the-three-hats">তিনটা টুপি<a class="anchor" href="#the-three-hats" title="Permanent link">#</a></h2>
+<h2 id="the-three-hats">তিনটা টুপি<a class="anchor" aria-label="এই অংশের লিংক" href="#the-three-hats">#</a></h2>
 <ol>
-<li><strong>Engineer.</strong> অচেনা codebase এ, সময়ের চাপে, আসল কোড লেখো। Integration, ডেটার পাইপলাইন, agent এর logic, eval, deployment।</li>
-<li><strong>Product এর লোক.</strong> কোনটা আগে বানাবে আর কোনটাকে না বলবে, সেটা তুমি ঠিক করো। সেই সরু slice টা খুঁজে বের করো যেটা দ্রুত value প্রমাণ করে।</li>
-<li><strong>ভরসার পরামর্শদাতা.</strong> সীমাবদ্ধতা সৎভাবে বোঝাও, প্রত্যাশা সামলাও, আর তুমি চলে যাওয়ার পর কাস্টমারের টিম যেন নিজেরাই চালাতে পারে সেই ব্যবস্থা করো।</li>
+<li><strong>ইঞ্জিনিয়ার।</strong> অচেনা codebase এ, সময়ের চাপে, আসল কোড লেখো। Integration, ডেটার পাইপলাইন, agent এর logic, eval, deployment।</li>
+<li><strong>Product এর লোক।</strong> কোনটা আগে বানাবে আর কোনটাকে না বলবে, সেটা তুমি ঠিক করো। সেই সরু slice টা খুঁজে বের করো যেটা দ্রুত value প্রমাণ করে।</li>
+<li><strong>ভরসার পরামর্শদাতা।</strong> সীমাবদ্ধতা সৎভাবে বোঝাও, প্রত্যাশা সামলাও, আর তুমি চলে যাওয়ার পর কাস্টমারের টিম যেন নিজেরাই চালাতে পারে সেই ব্যবস্থা করো।</li>
 </ol>
-<p>বেশিরভাগ engineer প্রথম টুপিতে ভালো। কিন্তু এই চাকরিতে হার জিত ঠিক হয় মূলত দুই আর তিন নম্বর টুপিতে।</p>
-<h2 id="where-fdes-come-from">FDE রা কোথা থেকে আসে<a class="anchor" href="#where-fdes-come-from" title="Permanent link">#</a></h2>
+<p>বেশিরভাগ ইঞ্জিনিয়ার প্রথম টুপিতে ভালো। কিন্তু এই চাকরিতে হার জিত ঠিক হয় মূলত দুই আর তিন নম্বর টুপিতে।</p>
+<h2 id="where-fdes-come-from">FDE রা কোথা থেকে আসে<a class="anchor" aria-label="এই অংশের লিংক" href="#where-fdes-come-from">#</a></h2>
 <p>সাধারণত এই ধরনের background থেকে:</p>
 <ul>
-<li>Full stack বা backend engineer, যারা এমন ফিচার বানাতে বানাতে ক্লান্ত যেগুলো কেউ ব্যবহারই করে না</li>
-<li>Startup এর founding engineer (সব কাজ নিজে করা আর ইউজারের সাথে কথা বলার অভ্যাস আছে)</li>
-<li>Solutions engineer, যারা আরও বেশি বানাতে চায়</li>
-<li>Data engineer আর ML engineer, যারা ব্যবসার আরও কাছে থাকতে চায়</li>
+<li>Full stack বা backend ইঞ্জিনিয়ার, যারা এমন ফিচার বানাতে বানাতে ক্লান্ত যেগুলো কেউ ব্যবহারই করে না</li>
+<li>Startup এর founding ইঞ্জিনিয়ার (সব কাজ নিজে করা আর ইউজারের সাথে কথা বলার অভ্যাস আছে)</li>
+<li>Solutions ইঞ্জিনিয়ার, যারা আরও বেশি বানাতে চায়</li>
+<li>Data ইঞ্জিনিয়ার আর ML ইঞ্জিনিয়ার, যারা ব্যবসার আরও কাছে থাকতে চায়</li>
 </ul>
 <p>তুমি যদি একটা product শুরু থেকে শেষ পর্যন্ত বানিয়ে থাকো আর তার ইউজারদের সাথে কথা বলে থাকো, তাহলে কাঁচামালের বেশিরভাগ তোমার কাছে আগে থেকেই আছে।</p>
-<h2 id="what-makes-it-hard">কঠিন কেন<a class="anchor" href="#what-makes-it-hard" title="Permanent link">#</a></h2>
+<h2 id="what-makes-it-hard">কঠিন কেন<a class="anchor" aria-label="এই অংশের লিংক" href="#what-makes-it-hard">#</a></h2>
 <ul>
 <li>প্রতিটা কাস্টমার আলাদা: stack, ডেটার মান, ভেতরের রাজনীতি, security এর নিয়ম</li>
 <li>পরিষ্কার requirement প্রায় কখনোই পাবে না। পাবে এরকম কিছু: "আমাদের সাপোর্ট queue তে AI কিছু করতে পারবে?"</li>
@@ -185,46 +185,46 @@
 <li>সাফল্য মাপা হয় কাস্টমারের সংখ্যায়, তোমার commit এ না</li>
 <li>তোমাকে চলে যেতে হবে। যেটা শুধু তুমিই চালাতে পারো, সেটা ব্যর্থতা</li>
 </ul>
-<h2 id="what-youre-judged-on">তোমাকে কী দিয়ে বিচার করা হবে<a class="anchor" href="#what-youre-judged-on" title="Permanent link">#</a></h2>
+<h2 id="what-youre-judged-on">তোমাকে কী দিয়ে বিচার করা হবে<a class="anchor" aria-label="এই অংশের লিংক" href="#what-youre-judged-on">#</a></h2>
 <p>তোমার ম্যানেজার আর কাস্টমার, দুজনেই একই ছোট তালিকাটা দেখবে। এর কোনোটাই কত লাইন কোড লিখেছ সেটা না।</p>
 <ul>
 <li><strong>কোনো সংখ্যা নড়েছে?</strong> বানানোর আগে যে baseline এ সবাই রাজি হয়েছিল, তার তুলনায় মাপা ফলাফল</li>
 <li><strong>ব্যবহার হচ্ছে?</strong> আসল ইউজার, আসল কাজে, প্রতি সপ্তাহে, তোমার ঠেলাঠেলি ছাড়াই</li>
 <li><strong>ওরা নিজেরা চালাতে পারে?</strong> কাস্টমারের দিকে নাম ধরে একজন owner, যে তোমাকে ছাড়াই এটা বদলেছে</li>
 <li><strong>সিদ্ধান্ত হয়েছে?</strong> Scale, adjust নাকি stop, লিখিতভাবে, sponsor এর কাছ থেকে</li>
-<li><strong>তোমার নিজের কোম্পানি কিছু শিখেছে?</strong> Product feedback আর একটা ছোট internal case study</li>
+<li><strong>তোমার নিজের কোম্পানি কিছু শিখেছে?</strong> Product feedback আর একটা ছোট internal কেস স্টাডি</li>
 </ul>
 <p>ওই জায়গায় পৌঁছানোর পুরো lifecycle আছে <a href="../../bn/guide/17-completing-a-project.html">মডিউল 17</a> এ। আর যখন সব উল্টাপাল্টা হয়ে যায় তখন কী করবে, সেটা <a href="../../bn/guide/22-when-it-goes-wrong.html">মডিউল 22</a> এ।</p>
-<h2 id="practice">হাতে কলমে<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
 <ol>
-<li>টেক এর বাইরের এক বন্ধুকে FDE role টা বোঝাতে যে দুই বাক্য বলতে, সেটা লেখো। জোরে পড়ো। ওতে "solutions" শব্দটা থাকলে আবার লেখো।</li>
+<li>টেক এর বাইরের এক বন্ধুকে FDE রোল টা বোঝাতে যে দুই বাক্য বলতে, সেটা লেখো। জোরে পড়ো। ওতে "solutions" শব্দটা থাকলে আবার লেখো।</li>
 <li>শেষ যে প্রজেক্ট ship করেছ সেটা নাও। লেখো: কোন একটা সংখ্যা নড়ানোর কথা ছিল, কে ব্যবহার করত, আর তোমার পরে কে এর owner ছিল। যেটা ফাঁকা থাকবে সেটাই ঘাটতি, আর এই গাইড সেটা পূরণ করতে সাহায্য করবে।</li>
 <li>তিন টুপির প্রতিটায় নিজেকে 1 থেকে 5 এ নম্বর দাও, প্রতিটা নম্বরের পক্ষে একটা করে প্রমাণ সহ। ফলটা তোমার নোটের একদম উপরে রাখো, আর ওখান থেকে প্রথম তিনটা মডিউল বেছে নাও।</li>
 </ol>
-<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" aria-label="এই অংশের লিংক" href="#check-yourself">#</a></h2>
 <ol>
 <li>কাস্টমারের VP বললেন pilot টা "খুব ভালো গেছে" আর তোমাকে ধন্যবাদ দিলেন। কোনো সংখ্যা নেই, আর ওদের দিকে কেউ সিস্টেমটার owner না। প্রজেক্ট কি শেষ?</li>
-<li>একজন solutions engineer আর একজন FDE, দুজনেই একই কাস্টমারের জন্য একটা চালু prototype বানাল। কে কীসের জন্য জবাবদিহি করবে, তফাতটা কোথায়?</li>
+<li>একজন solutions ইঞ্জিনিয়ার আর একজন FDE, দুজনেই একই কাস্টমারের জন্য একটা চালু prototype বানাল। কে কীসের জন্য জবাবদিহি করবে, তফাতটা কোথায়?</li>
 <li>তুমি এমন কিছু বানিয়েছ যেটা শুধু তুমিই চালাতে পারো, আর ইউজাররা সেটা খুব পছন্দ করে। এই গাইড এটাকে ব্যর্থতা বলে কেন?</li>
-<li>কাস্টমারের engineer রা ওদের সিস্টেম তোমার চেয়ে ভালো চেনে। তাহলে তুমি এমন কী নিয়ে আসো যা ওদের নেই?</li>
+<li>কাস্টমারের ইঞ্জিনিয়ার রা ওদের সিস্টেম তোমার চেয়ে ভালো চেনে। তাহলে তুমি এমন কী নিয়ে আসো যা ওদের নেই?</li>
 </ol>
 <details>
 <summary>উত্তর দেখো</summary>
 <ol>
-<li>না। মাপা ফলাফল নেই, owner নেই, লিখিত সিদ্ধান্ত নেই, এমন প্রজেক্ট শেষ হয়নি, প্রশংসা যত গরমই হোক। ধন্যবাদ দাও, তারপর বের হওয়ার আগে baseline এর তুলনায় সংখ্যাগুলো আর নাম ধরে একজন owner জোগাড় করো।</li>
-<li>Solutions engineer এর দায় deal ক্লোজ হওয়া পর্যন্ত: prototype টাকে রাজি করাতে হবে। FDE এর দায় যতক্ষণ না জিনিসটা live, ব্যবহৃত আর মাপা হচ্ছে: আসল ডেটায়, আসল ইউজারের জন্য কাজ করতে হবে, আর ওরা চলে যাওয়ার পরেও চলতে হবে।</li>
+<li>না। মাপা ফলাফল নেই, owner নেই, লিখিত সিদ্ধান্ত নেই, এমন প্রজেক্ট শেষ হয়নি, ওরা যত প্রশংসাই করুক। ধন্যবাদ দাও, তারপর বের হওয়ার আগে baseline এর তুলনায় সংখ্যাগুলো আর নাম ধরে একজন owner জোগাড় করো।</li>
+<li>Solutions ইঞ্জিনিয়ার এর দায় deal ক্লোজ হওয়া পর্যন্ত: prototype দেখে কাস্টমার যেন রাজি হয়। FDE এর দায় যতক্ষণ না জিনিসটা live, ব্যবহৃত আর মাপা হচ্ছে: আসল ডেটায়, আসল ইউজারের জন্য কাজ করতে হবে, আর FDE চলে যাওয়ার পরেও চলতে হবে।</li>
 <li>কারণ তোমাকে চলে যেতে হবে। তুমি থামলে যদি ওটাও থামে, তাহলে কাস্টমার পেয়েছে একটা নির্ভরতা, ফলাফল না। কাজের মধ্যেই পড়ে একজন শেখানো owner, একটা runbook আর পরিষ্কারভাবে বের হয়ে আসা।</li>
 <li>Product আর তার সীমা নিয়ে গভীর জ্ঞান, অন্য deployment থেকে শেখা pattern, একটা delivery পদ্ধতি (সরু slice, baseline, আগে থেকে ঠিক করা মাপকাঠি, eval), আর পুরো সময়টা শুধু এই এক সমস্যার পেছনে। ওদের সিস্টেম তুমি ওদের চেয়ে ভালো জানো না, তাই ওদের সাথে জোড় বেঁধে কাজ করো।</li>
 </ol>
 </details>
-<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" aria-label="এই অংশের লিংক" href="#real-world">#</a></h2>
 <ul>
-<li>Palantir এই role টা দাঁড় করায় "Delta" engineer দিয়ে, যাদের একটা কাস্টমারের ভেতরে পাঠানো হতো। সাথে থাকত "Echo" স্টাফ, যারা mission আর adoption এর দায়িত্বে। দেখো <a href="../../bn/real-world.html#1-palantir-invents-the-role">সত্যি ঘটনা #1</a></li>
+<li>Palantir এই রোল টা দাঁড় করায় "Delta" ইঞ্জিনিয়ার দিয়ে, যাদের একটা কাস্টমারের ভেতরে পাঠানো হতো। সাথে থাকত "Echo" স্টাফ, যারা mission আর adoption এর দায়িত্বে। দেখো <a href="../../bn/real-world.html#1-palantir-invents-the-role">সত্যি ঘটনা #1</a></li>
 <li>বেশিরভাগ AI pilot আটকে যায় integration আর workflow এ, model এর মানে না। এজন্যই কোম্পানিগুলো FDE নেয়। দেখো <a href="../../bn/real-world.html#2-most-ai-pilots-go-nowhere">#2</a></li>
 </ul>
-<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" aria-label="এই অংশের লিংক" href="#youre-done-when">#</a></h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/00-what-is-an-fde.html#d865795a" ><span>এক বন্ধুকে দুই বাক্যে FDE role টা বোঝাতে পারো</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/00-what-is-an-fde.html#0638b372" ><span>এক বন্ধুকে দুই বাক্যে FDE রোল টা বোঝাতে পারো</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/00-what-is-an-fde.html#99d68357" ><span>তিন টুপির কোনটায় তুমি সবচেয়ে দুর্বল বলতে পারো, আর সেটা নিয়ে যে মডিউল সেটা পড়ে ফেলেছ</li>
 </ul>
       <nav class="prev-next"><a class="pn prev" href="../../bn/prerequisites.html"><small>আগের</small><span>একদম শূন্য থেকে শুরু</span></a><a class="pn next" href="../../bn/guide/01-mindset.html"><small>পরের</small><span>01 · মাইন্ডসেট</span></a></nav>
@@ -240,7 +240,7 @@
 <ul>
 <li><a href="#the-short-version">ছোট করে বললে</a></li>
 <li><a href="#what-a-week-looks-like">একটা সপ্তাহ কেমন যায়</a></li>
-<li><a href="#how-its-different-from-nearby-roles">কাছাকাছি role গুলোর সাথে তফাত</a></li>
+<li><a href="#how-its-different-from-nearby-roles">কাছাকাছি রোল গুলোর সাথে তফাত</a></li>
 <li><a href="#the-three-hats">তিনটা টুপি</a></li>
 <li><a href="#where-fdes-come-from">FDE রা কোথা থেকে আসে</a></li>
 <li><a href="#what-makes-it-hard">কঠিন কেন</a></li>
@@ -257,12 +257,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

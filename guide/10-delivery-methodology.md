@@ -1,6 +1,6 @@
 # 10. Delivery methodology
 
-> **Time:** about 3 hours · **Before this:** modules 00, 01, 09 · **You'll be able to:** qualify a use case, write a pilot plan with agreed success measures, and run it to a clear decision
+> **Time:** about 3 hours · **Before this:** modules 00, 01. It helps to have read 09, but the roadmap puts 09 after this one and you can follow this without it · **You'll be able to:** qualify a use case, write a pilot plan with agreed success measures, and run it to a clear decision
 
 This is the module that makes you an FDE and not just an engineer who's on site. It covers the path from "we want AI" to a pilot with a result.
 
@@ -69,6 +69,32 @@ Write the pilot plan ([templates/pilot-plan.md](../templates/pilot-plan.md)). It
 - Include guardrails ("quality score doesn't drop", "zero PII leaks")
 - Include adoption ("70% of pilot users use it weekly by week 4")
 
+### Guardrail noise
+
+A guardrail that rests on a sample can break by chance. If you don't allow for that, you'll stop a good pilot over a number that never really moved, or worse, you'll learn to ignore the guardrail.
+
+The working, with Harbor Freight's fictional numbers. QA scores 5% of tickets, so each two week window has about 120 scored in scope tickets for Team B. One ticket's score has a standard deviation of 12 points (ask the QA team, or work it out from their export).
+
+```
+Wobble of one window's average   = 12 ÷ √120          = about 1.1 points
+Wobble of the gap between two    = 1.1 × √2            = about 1.5 points
+The signed margin                = 86 − 84             = 2 points
+Margin in units of wobble        = 2 ÷ 1.5             = about 1.3
+Chance of a false alarm          = about 1 in 10, with no real change in quality
+```
+
+"Wobble" here is the standard error. The gap between two windows wobbles more than either one because both are samples. And if you check the guardrail every week on about 60 scores, the wobble per check is bigger (about 1.9 points against the baseline) and you get five or six chances to trip it: over the pilot the odds of at least one false alarm are better than even.
+
+Three ways to set a guardrail that noise won't trip. Pick before you sign:
+
+1. **Widen the margin to about twice the wobble.** 2 × 1.5 = 3 points, so the minimum would be 83, not 84. Then chance alone breaks it about 1 time in 40. Only do this if a real 3 point drop is something the sponsor could live with for a few weeks
+2. **Score more tickets.** To keep a 2 point margin at twice the wobble, the gap has to be good to 1 point: n = 2 × (12 ÷ 1)² = 288 scored tickets per window, which is 12% of Team B's 2,400 instead of 5%. That's a real cost in QA hours, so ask for it at the kickoff, not in week 5
+3. **Recheck before you stop.** Keep the 2 point margin and the normal sample, and write into the plan that a reading under the minimum triggers a bigger sample (290 per window here) within two working days. Under the minimum again means broken. This is what Harbor Freight signed
+
+The general sum, for an average: margin ≥ 2 × SD × √(2 ÷ n), where SD is the spread of one item and n is the sample in each window. For a rate such as reopens, the wobble of one window is √(p × (1 − p) ÷ n): at 9% on 2,400 tickets that's 0.6 points, 0.8 for the gap, so a 1 point margin is also thin.
+
+Two limits on all this. A guardrail that counts confirmed cases ("zero wrong policy sent") isn't a sample, so one case breaks it and there's nothing to recheck. And noise cuts both ways: Team B's QA went from 86 to 88, and plus 2 on 120 scores is no more proof of improvement than minus 2 would be proof of harm. Report it as "held".
+
 ### The decision rule
 
 Write it into the plan in these exact terms, so the readout is a lookup and not a debate:
@@ -97,6 +123,28 @@ How long it takes depends on where the number lives:
 - **Nobody records it** (time on a manual step, rework, user effort). You have to collect it by time study, self logging or survey. Plan two weeks of collection, starting in week 0, running while you design and build
 
 Either way the baseline closes before the first wave gets the tool, and the sponsor signs that it's fair. Harbor Freight used two weeks of Team B's Zendesk timestamps and QA scores, plus a short effort survey.
+
+### A comparison group
+
+Before and after on the same people is the weakest design that still counts. If handle time drops, was it the tool, a quiet fortnight, a new macro, or the carrier having a good month? You can't tell.
+
+The fix is cheap when the customer has more than one team doing the same work: measure a group that doesn't get the tool, over the same weeks, with the same report. Then report the difference between the two changes.
+
+| | Before | Weeks 5 and 6 | Change |
+|---|--------|---------------|--------|
+| Team B (has the tool), WISMO handle time | 7.8 min | 4.6 min | −3.2 |
+| Teams A, C and D (no tool yet), WISMO handle time | 7.9 min | 7.8 min | −0.1 |
+| **Effect of the tool** | | | **−3.2 − (−0.1) = −3.1 min** |
+
+Those are the fictional Harbor Freight numbers from the [case study](../case-study/README.md). How to set one up:
+
+- **Pick it before the pilot starts** and write it in the baseline. A comparison group chosen after the results are in is an excuse, not a control
+- **Same work, same weeks, same report.** Different levels are fine (7.9 against 7.8). You compare changes, not levels
+- **They must not get the tool.** Control it with a permission group, and say when they'll get it, so nobody feels left out. A staggered rollout gives you this for free: wave 2 is wave 1's comparison group
+- **Small movements in the comparison group are noise.** If it moves by less than about a tenth of your effect, report both numbers and use the simpler one. If it moves by more, the difference is your result
+- **Say what it can't fix.** Team B volunteered, so they may adopt better than the rest will. A comparison group tells you the baseline didn't drift. It doesn't tell you the next team will behave like the first
+
+No second team? Then say so in the plan, use a longer baseline so you can see how much the number moves on its own from one fortnight to the next, and call the result what it is: before and after.
 
 ## 4. Build and run
 
@@ -141,7 +189,8 @@ When one of these actually happens, go to [module 22](22-when-it-goes-wrong.md).
 1. Pick three candidate use cases from a company you know (your employer, a past client, or Harbor Freight's phase 2 list). Score all three on the nine criteria with the [scorecard](../templates/use-case-scorecard.md). Write one line on each red flag.
 2. For the winner, fill in the [pilot plan](../templates/pilot-plan.md): slice one, out of scope, one primary metric, two guardrails, one adoption measure, each with a target and a minimum.
 3. Write the decision rule for that plan in the three line form above. Then test it: invent three sets of results (one for each line) and check the rule gives an answer without any argument.
-4. Write the baseline method: which metrics come from system history, which need two weeks of collection, and who signs.
+4. Write the baseline method: which metrics come from system history, which need two weeks of collection, who the comparison group is, and who signs.
+5. For one sampled guardrail in your plan, do the noise sum: sample size per window, spread of one item, wobble of the gap, and the margin you'd sign. If you don't know the spread, write down who you'd ask.
 
 ## Check yourself
 
@@ -155,7 +204,7 @@ When one of these actually happens, go to [module 22](22-when-it-goes-wrong.md).
 <summary>Answers</summary>
 
 1. No. A 1 on Data access is a red flag whatever the total. Without data in the pilot window there's nothing to build on. Either fix access first (a named owner and a date) or pick the next candidate.
-2. Stop and review. A guardrail is broken, so the rule says stop, even with the primary above target. Say it plainly, show the QA examples, and propose what you'd change before any rerun. Scaling a tool that lowers quality is how you get the Klarna story.
+2. Stop and review. A guardrail is broken, so the rule says stop, even with the primary above target. A 4 point drop on about 120 scores a window is well outside the noise (the gap wobbles by about 1.5 points), so this isn't one to wave away as chance. Say it plainly, show the QA examples, and propose what you'd change before any rerun. Scaling a tool that lowers quality is how you get the Klarna story.
 3. Targets set after the results are always "whatever we got", and nobody outside the room will trust them. Say: "If we agree the target now, a good result is a result nobody can argue with. It takes one meeting." Offer a draft with a target and a minimum to react to.
 4. Don't skip it. Start a two week collection in week 0 (time study on a sample, or self logging) and run it in parallel with access and build, so it costs no calendar time. The first wave doesn't get the tool until the baseline is closed and signed.
 5. Adjust and extend. You're between minimum and target with guardrails intact. Agree a short extension with specific fixes and the same measures, then decide again.
@@ -164,7 +213,7 @@ When one of these actually happens, go to [module 22](22-when-it-goes-wrong.md).
 
 ## Real world
 
-- A study of about 5,000 support agents measured resolutions per hour before and after, split by experience: +14% on average, +34% for newer agents. That's a model baseline. See [Real world #3](../REAL-WORLD.md#3-a-real-baseline-5000-support-agents)
+- Brynjolfsson, Li and Raymond studied about 5,000 support agents as an AI assistant was rolled out in stages, so agents who had the tool could be compared with similar agents who didn't have it yet. Issues resolved per hour rose 14% on average in the 2023 working paper (about 15% in the later journal version), with much larger gains for newer and lower skilled agents (34% in the working paper). That's the comparison group design above, at scale. See [Real world #3](../REAL-WORLD.md#3-a-real-baseline-5000-support-agents)
 - Most integrated AI pilots in MIT NANDA's 2025 study showed no measurable business impact, and the authors pointed at workflow and integration, not the models. Qualifying the use case is the defence. See [#2](../REAL-WORLD.md#2-most-ai-pilots-go-nowhere)
 - Klarna's headline numbers looked great, then the CEO said cost focus had hurt quality. Always pair the primary metric with guardrails. See [#5](../REAL-WORLD.md#5-klarna-big-numbers-then-a-rethink)
 - McDonald's ran its AI drive thru test at real restaurants, then ended it on a set date and kept its options open. "Stop and review" in the decision rule is a legitimate result, and it only works if the rule is written before the pilot starts. See [#10](../REAL-WORLD.md#10-mcdonalds-ends-its-ai-drive-thru-test)
@@ -175,4 +224,6 @@ When one of these actually happens, go to [module 22](22-when-it-goes-wrong.md).
 - [ ] You've written a full pilot plan for a real or realistic use case, including baseline method and agreed success measures
 - [ ] You can explain why the success measures are agreed before building
 - [ ] Your plan has a three line decision rule that would give an answer for any result
+- [ ] Your plan names a comparison group, or says plainly why there isn't one
+- [ ] You can work out whether a sampled guardrail's margin is wider than its own noise
 - [ ] You can say how the five stages here map onto the six phases of module 17

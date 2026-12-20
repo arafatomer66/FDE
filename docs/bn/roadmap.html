@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>12 সপ্তাহের roadmap · FDE ফিল্ড গাইড</title>
-<meta name="description" content="ফুল টাইম চাকরির পাশাপাশি সপ্তাহে মোটামুটি 10 থেকে 15 ঘণ্টা। প্রতি সপ্তাহের শেষে হাতে এমন কিছু থাকবে যেটা কাউকে দেখানো যায়।">
+<title>24 সপ্তাহের roadmap · FDE ফিল্ড গাইড</title>
+<meta name="description" content="ফুল টাইম চাকরির পাশাপাশি সপ্তাহে মোটামুটি 10 থেকে 15 ঘণ্টা, 24 সপ্তাহ ধরে। সব মিলিয়ে প্রায় 290 ঘণ্টা। প্রতি সপ্তাহের শেষে হাতে এমন কিছু থাকবে যেটা কাউকে…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
-<meta property="og:title" content="12 সপ্তাহের roadmap">
-<meta property="og:description" content="ফুল টাইম চাকরির পাশাপাশি সপ্তাহে মোটামুটি 10 থেকে 15 ঘণ্টা। প্রতি সপ্তাহের শেষে হাতে এমন কিছু থাকবে যেটা কাউকে দেখানো যায়।">
+<meta property="og:title" content="24 সপ্তাহের roadmap">
+<meta property="og:description" content="ফুল টাইম চাকরির পাশাপাশি সপ্তাহে মোটামুটি 10 থেকে 15 ঘণ্টা, 24 সপ্তাহ ধরে। সব মিলিয়ে প্রায় 290 ঘণ্টা। প্রতি সপ্তাহের শেষে হাতে এমন কিছু থাকবে যেটা কাউকে…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/roadmap.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../roadmap.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link active" aria-current="page" href="../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link active" aria-current="page" href="../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,84 +100,166 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">শুরু</div>
-      <h1 id="12-week-roadmap">12 সপ্তাহের roadmap<a class="anchor" href="#12-week-roadmap" title="Permanent link">#</a></h1>
-<p>ফুল টাইম চাকরির পাশাপাশি সপ্তাহে মোটামুটি 10 থেকে 15 ঘণ্টা। প্রতি সপ্তাহের শেষে হাতে এমন কিছু থাকবে যেটা কাউকে দেখানো যায়।</p>
-<h2 id="pick-your-path">তোমার রাস্তা বেছে নাও<a class="anchor" href="#pick-your-path" title="Permanent link">#</a></h2>
+      <h1 id="24-week-roadmap">24 সপ্তাহের roadmap<a class="anchor" aria-label="এই অংশের লিংক" href="#24-week-roadmap">#</a></h1>
+<p>ফুল টাইম চাকরির পাশাপাশি সপ্তাহে মোটামুটি 10 থেকে 15 ঘণ্টা, 24 সপ্তাহ ধরে। সব মিলিয়ে প্রায় 290 ঘণ্টা। প্রতি সপ্তাহের শেষে হাতে এমন কিছু থাকবে যেটা কাউকে দেখানো যায়, আর প্রতি সপ্তাহের ঘণ্টা টেবিলেই লেখা আছে, যাতে আমার যোগফল তুমি নিজে মিলিয়ে দেখতে পারো।</p>
+<p>এই পেজের আগের ভার্সনে লেখা ছিল 12 সপ্তাহ। ওটা প্রায় অর্ধেক ভুল ছিল: মডিউলগুলোর নিজের সময়ের হিসাব আর প্রজেক্ট মিলিয়ে ওটুকুতে কখনোই আঁটত না। এই ভার্সন আসল সংখ্যা থেকে বানানো।</p>
+<h2 id="pick-your-path">তোমার রাস্তা বেছে নাও<a class="anchor" aria-label="এই অংশের লিংক" href="#pick-your-path">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>তুমি কে</th>
 <th>কী করবে</th>
+<th>সত্যি সত্যি কতটা</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>কোডিং এ নতুন, বা এখনো ছোট একটা ওয়েব অ্যাপ বানিয়ে deploy করতে পারো না</td>
-<td>আগে <a href="../bn/prerequisites.html">prerequisites</a> শেষ করো (প্রায় 16 সপ্তাহ), তারপর সপ্তাহ 1 এ ফিরে এসো</td>
+<td>আগে <a href="../bn/prerequisites.html">prerequisites</a> শেষ করো, তারপর সপ্তাহ 1 এ ফিরে এসো</td>
+<td>এখানে শুরু করার আগে প্রায় 16 সপ্তাহ</td>
 </tr>
 <tr>
-<td>কাজ করা software engineer, কিন্তু AI আর কাস্টমারের সাথে কাজে নতুন</td>
-<td>নিচের 12 সপ্তাহের প্ল্যান</td>
+<td>কাজ করা software ইঞ্জিনিয়ার, AI আর কাস্টমারের সাথে কাজে নতুন, আর পুরো পোর্টফোলিওটাই চাও</td>
+<td><a href="#the-24-week-plan">24 সপ্তাহের প্ল্যান</a></td>
+<td>24 সপ্তাহ, প্রায় 290 ঘণ্টা</td>
 </tr>
 <tr>
-<td>অভিজ্ঞ engineer, আগে থেকেই LLM ফিচার ship করো</td>
-<td><a href="#fast-track-for-experienced-engineers-about-2-weeks">fast track</a>, তারপর যেখানে ঘাটতি সেটা ভরতে মূল প্ল্যান থেকে সপ্তাহ বেছে নাও</td>
+<td>একই ইঞ্জিনিয়ার, হাতে সময় কম, চাও capstone আর একটা build প্রজেক্ট</td>
+<td><a href="#the-core-plan-18-weeks">core প্ল্যান</a></td>
+<td>18 সপ্তাহ, প্রায় 210 ঘণ্টা</td>
+</tr>
+<tr>
+<td>অভিজ্ঞ ইঞ্জিনিয়ার, আগে থেকেই LLM ফিচার ship করো</td>
+<td><a href="#fast-track-for-experienced-engineers-about-2-weeks">fast track</a>, তারপর capstone</td>
+<td>2 সপ্তাহ (প্রায় 32 ঘণ্টা), তারপর 10 সপ্তাহ (প্রায় 60 ঘণ্টা)</td>
 </tr>
 </tbody>
 </table></div>
 <p>যে রাস্তাই নাও, শুরুতে একবার <a href="../bn/skills-matrix.html">skills matrix</a> এ নিজেকে রেট করো, শেষে আরেকবার।</p>
-<h2 id="fast-track-for-experienced-engineers-about-2-weeks">অভিজ্ঞ engineer দের জন্য fast track (প্রায় 2 সপ্তাহ)<a class="anchor" href="#fast-track-for-experienced-engineers-about-2-weeks" title="Permanent link">#</a></h2>
-<p>বানাতে তুমি পারো। তোমার যেটা নেই সেটা হলো delivery র পদ্ধতি, তাই ওখান থেকেই শুরু। দিনে প্রায় 2 ঘণ্টা।</p>
+<p><strong>মডিউলের নম্বর না, এই পেজের সিরিয়াল ধরে চলো।</strong> নম্বরগুলো শুধু লেবেল, আমি যে সিরিয়ালে মডিউলগুলো লিখেছি সেখান থেকে আসা। মডিউল 17 পড়ে সপ্তাহ 1 এ আর মডিউল 19 পড়ে সপ্তাহ 19 এ, আর সেটা ইচ্ছা করেই। ওয়েবসাইটের "Next" বাটন sidebar এর গ্রুপ ধরে ধরে এগোয়, ঘুরে দেখার জন্য সেটা ঠিক আছে, কিন্তু পড়ার জন্য আমি যে সিরিয়ালটা বলি সেটা এই পেজেরটা। নিচের প্রতিটা সপ্তাহ প্রতিটা মডিউলের "আগে পড়ো" লাইন মেনে সাজানো।</p>
+<h2 id="how-the-hours-add-up">ঘণ্টার হিসাবটা কীভাবে মেলে<a class="anchor" aria-label="এই অংশের লিংক" href="#how-the-hours-add-up">#</a></h2>
+<p>যাতে প্ল্যানটাকে চোখ বুজে বিশ্বাস না করে নিজে মিলিয়ে নিতে পারো:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>অংশ</th>
+<th>ঘণ্টা</th>
+<th>সংখ্যাটা কোথা থেকে এলো</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>26টা মডিউলের সবগুলো</td>
+<td>136.5</td>
+<td>প্রতিটা মডিউলের ওপরের "সময়" লাইন যোগ করলে হয় 156.5। এর মধ্যে <a href="../bn/guide/02-engineering-foundations.html">মডিউল 02</a> এর "ফাঁক ভরতে হলে" 30 ঘণ্টা ধরা আছে। কাজ করা ইঞ্জিনিয়ারের জন্য আমি ওটায় 10 ঘণ্টা ধরি (পড়া আর তোমার সবচেয়ে দুর্বল দুটো জিনিস), তাতে দাঁড়ায় 136.5। তোমার পুরো 30 ই লাগলে দুই সপ্তাহ যোগ করে নাও</td>
+</tr>
+<tr>
+<td>ল্যাব 01 থেকে 10</td>
+<td>বাড়তি 0</td>
+<td>মডিউল 04, 07, 09 আর 12 এর ঘণ্টার ভেতরেই ধরা আছে</td>
+</tr>
+<tr>
+<td>ল্যাব 11, 12 আর 13</td>
+<td>6</td>
+<td>প্রতিটা 2 ঘণ্টা, আলাদা করে ধরা</td>
+</tr>
+<tr>
+<td>প্রজেক্ট 1 থেকে 4</td>
+<td>78</td>
+<td>প্রজেক্ট 1 থেকে 3 প্রতিটায় 18 ঘণ্টা (9 ঘণ্টা করে 2 সপ্তাহ), প্রজেক্ট 4 এ 24 (8 ঘণ্টা করে 3 সপ্তাহ)। দেখো <a href="../bn/projects/index.html">প্রজেক্ট</a></td>
+</tr>
+<tr>
+<td>Capstone (প্রজেক্ট 5)</td>
+<td>65</td>
+<td>একটা প্রতিষ্ঠান খোঁজা আর প্র্যাকটিসে 5 ঘণ্টা, তারপর ক্যালেন্ডারের 10 সপ্তাহ জুড়ে 60 ঘণ্টা</td>
+</tr>
+<tr>
+<td>Mock ইন্টারভিউ আর skills matrix</td>
+<td>7</td>
+<td>2 ঘণ্টার তিনটা mock সেশন, আর প্রথমবার matrix করতে 1 ঘণ্টা। শেষে matrix আবার করতে কয়েক মিনিট লাগে</td>
+</tr>
+<tr>
+<td><strong>মোট</strong></td>
+<td><strong>292.5</strong></td>
+<td>24 সপ্তাহ, গড়ে সপ্তাহে প্রায় 12 ঘণ্টা</td>
+</tr>
+</tbody>
+</table></div>
+<p>মূল প্ল্যানের কোনো সপ্তাহই 15 ঘণ্টার বেশি না। সবচেয়ে হালকাগুলো 10 ঘণ্টার।</p>
+<h2 id="fast-track-for-experienced-engineers-about-2-weeks">অভিজ্ঞ ইঞ্জিনিয়ারদের জন্য fast track (প্রায় 2 সপ্তাহ)<a class="anchor" aria-label="এই অংশের লিংক" href="#fast-track-for-experienced-engineers-about-2-weeks">#</a></h2>
+<p>বানাতে তুমি পারো। তোমার যেটা নেই সেটা হলো delivery র পদ্ধতি, তাই ওখান থেকেই শুরু। সব মিলিয়ে প্রায় 32 ঘণ্টা: 14 দিন ধরে দিনে 2 থেকে 3 ঘণ্টা।</p>
+<p>এই রাস্তায় মডিউল 02 থেকে 08 বাদ, কারণ ওগুলো তুমি এমনিতেই পারো। skills matrix যদি কোনোটার বেলায় উল্টো কথা বলে, সেই মডিউলটা করো। আর আমি ভান করছি না যে মডিউল 09 এর পুরো 12 ঘণ্টা তুমি তিন সন্ধ্যায় শেষ করবে: এখানে শুধু পড়াটা আর তিনটা ল্যাব করবে, ওর বাকি প্র্যাকটিস হবে capstone এর ভেতরে।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>দিন</th>
 <th>কী করবে</th>
+<th>ঘণ্টা</th>
 <th>হাতে কী আসবে</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
+<td><a href="../bn/guide/00-what-is-an-fde.html">00 FDE আসলে কী</a> আর <a href="../bn/guide/01-mindset.html">01 মাইন্ডসেট</a></td>
+<td>2</td>
+<td>Skills matrix এর baseline</td>
+</tr>
+<tr>
+<td>2</td>
 <td><a href="../bn/guide/17-completing-a-project.html">17 প্রজেক্ট শেষ করা</a></td>
+<td>2</td>
 <td>ছয়টা phase আর "done" মানে কী, সেটা বুঝিয়ে বলতে পারবে</td>
 </tr>
 <tr>
-<td>2 থেকে 3</td>
+<td>3 থেকে 4</td>
 <td><a href="../bn/guide/10-delivery-methodology.html">10 Delivery methodology</a></td>
-<td>তোমার চেনা একটা use case এর scorecard আর pilot প্ল্যানের খসড়া</td>
-</tr>
-<tr>
 <td>4</td>
-<td><a href="../bn/guide/15-engagement-playbook.html">15 Engagement playbook</a></td>
-<td>এক পাতার business case, সাথে sensitivity টেবিল</td>
+<td>তোমার চেনা একটা use case এর scorecard আর pilot প্ল্যানের ড্রাফট</td>
 </tr>
 <tr>
 <td>5</td>
-<td><a href="../bn/guide/09-evaluation.html">09 Evaluation</a></td>
-<td>ওই use case এর eval প্ল্যান: case, grader, আর bar</td>
+<td><a href="../bn/guide/13-customer-skills.html">13 কাস্টমার স্কিল</a></td>
+<td>3</td>
+<td>ওই use case এর জন্য discovery প্রশ্নের একটা লিস্ট</td>
 </tr>
 <tr>
 <td>6</td>
-<td><a href="../bn/case-study/index.html">worked case study</a>, শুরু থেকে শেষ</td>
+<td><a href="../bn/guide/15-engagement-playbook.html">15 Engagement playbook</a></td>
+<td>3</td>
+<td>এক পাতার business case, সাথে sensitivity টেবিল</td>
+</tr>
+<tr>
+<td>7 থেকে 9</td>
+<td><a href="../bn/guide/09-evaluation.html">09 Evaluation</a>: আগে পড়া, তারপর ল্যাব <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py">05</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py">08</a> আর <a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py">12</a>, তোমার নিজের নম্বর দিয়ে</td>
+<td>7</td>
+<td>ওই use case এর eval প্ল্যান: case, grader, আর bar</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="../bn/case-study/index.html">worked কেস স্টাডি</a>, শুরু থেকে শেষ</td>
+<td>2</td>
 <td>তুমি হলে কোথায় অন্যভাবে করতে, তার নোট</td>
 </tr>
 <tr>
-<td>7</td>
+<td>11</td>
 <td><a href="../bn/guide/22-when-it-goes-wrong.html">22 যখন গড়বড় হয়</a></td>
+<td>3</td>
 <td>target মিস করছে এমন একটা pilot এর জন্য লেখা একটা খারাপ খবরের মেসেজ</td>
 </tr>
 <tr>
-<td>8 থেকে 14</td>
-<td><a href="../bn/labs/index.html">ল্যাব</a> গুলো, 01 থেকে 10 পরপর। যেগুলো তুমি নিজেই লিখতে পারতে সেগুলোতে চোখ বুলিয়ে যাও, যেগুলো পারতে না সেগুলো করো</td>
-<td>দশটাই চলছে। ল্যাব 05, 08 আর 09 ঠিকঠাক করা, তোমার নিজের নম্বর দিয়ে</td>
+<td>12 থেকে 14</td>
+<td>বাকি <a href="../bn/labs/index.html">ল্যাব</a> গুলো। <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">09</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py">11</a> আর <a href="https://github.com/arafatomer66/FDE/blob/main/labs/13_tracing.py">13</a> ঠিকঠাক করো। যেগুলো তুমি নিজেই লিখতে পারতে সেগুলোতে চোখ বুলিয়ে যাও</td>
+<td>6</td>
+<td>তেরোটাই চলছে। ল্যাব 05, 08, 09, 11 আর 12 ঠিকঠাক করা, তোমার নিজের নম্বর দিয়ে</td>
 </tr>
 </tbody>
 </table></div>
-<p>তারপর একটা আসল প্রতিষ্ঠানের সাথে <a href="../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট 5</a> করো। নিচের capstone কলামের সপ্তাহ 3 থেকে 12 এটাই, আর যত engineering অভিজ্ঞতাই থাকুক, এই অংশের বদলি কিছু নেই। matrix এ যা ফাঁক থাকে সেটা আলাদা আলাদা মডিউল দিয়ে ভরো: বেশিরভাগ engineer এর লাগে 13, 11 আর 23।</p>
-<h2 id="the-12-week-plan">12 সপ্তাহের প্ল্যান<a class="anchor" href="#the-12-week-plan" title="Permanent link">#</a></h2>
-<p>দুটো জিনিস পাশাপাশি চলে। <strong>build track</strong> মানে মডিউল, ল্যাব আর পোর্টফোলিও প্রজেক্ট 1 থেকে 4। <strong>capstone</strong> হলো পোর্টফোলিও প্রজেক্ট 5: একটা আসল প্রতিষ্ঠানের সাথে একটা আসল engagement। এটা সপ্তাহ 3 এ শুরু করতে হয়, যাতে দুই সপ্তাহের baseline আর চার সপ্তাহের pilot ক্যালেন্ডারের ভেতরে এঁটে যায়।</p>
-<p>প্রতিষ্ঠানটা আগেভাগে খুঁজে রাখো। বন্ধুর ব্যবসা, কোনো nonprofit, বা নিজের অফিসের একটা টিম, সবই চলবে। লোকাল কোনো ব্যবসার কাছে কীভাবে যাবে, তার ধাপে ধাপে গাইড আছে <a href="../bn/guide/25-remote-and-freelance-routes.html">মডিউল 25</a> এ।</p>
+<p>তারপর একটা আসল প্রতিষ্ঠানের সাথে <a href="../bn/projects/index.html#5-a-full-mock-engagement-capstone">পোর্টফোলিও প্রজেক্ট 5</a> করো: ক্যালেন্ডারে 10 সপ্তাহ, প্রায় 60 ঘণ্টা। নিচের সপ্তাহ 9 থেকে 18 এর capstone কলামটাই এটা, আর যত engineering অভিজ্ঞতাই থাকুক, এই অংশের বদলি কিছু নেই। matrix এ যা ফাঁক থাকে সেটা আলাদা আলাদা মডিউল দিয়ে ভরো: বেশিরভাগ ইঞ্জিনিয়ারের লাগে 11, 18 আর 23 (23 এর আগে 07 লাগে)।</p>
+<h2 id="the-24-week-plan">24 সপ্তাহের প্ল্যান<a class="anchor" aria-label="এই অংশের লিংক" href="#the-24-week-plan">#</a></h2>
+<p>দুটো জিনিস পাশাপাশি চলে। <strong>build track</strong> মানে মডিউল, ল্যাব আর পোর্টফোলিও প্রজেক্ট 1 থেকে 4। <strong>capstone</strong> হলো পোর্টফোলিও প্রজেক্ট 5: একটা আসল প্রতিষ্ঠানের সাথে একটা আসল engagement। প্রতিষ্ঠান খোঁজা শুরু সপ্তাহ 1 থেকেই, আর engagement টা নিজে চলে সপ্তাহ 9 থেকে 18, যাতে দুই সপ্তাহের baseline আর চার সপ্তাহের pilot ক্যালেন্ডারের ভেতরে এঁটে যায়।</p>
+<p>প্রতিষ্ঠানটা আগেভাগে খুঁজে রাখো। বন্ধুর ব্যবসা, কোনো nonprofit, বা নিজের অফিসের একটা টিম, সবই চলবে। লোকাল কোনো ব্যবসার কাছে কীভাবে যাবে, তার ধাপে ধাপে গাইড আছে <a href="../bn/guide/25-remote-and-freelance-routes.html">মডিউল 25</a> এ, আর সেজন্যই ওটা একদম শেষে না রেখে সপ্তাহ 5 এ রাখা।</p>
+<p>ঘণ্টা ব্র্যাকেটে লেখা। ল্যাব 01 থেকে 10 তাদের মডিউলের ঘণ্টার ভেতরেই গোনা।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -186,129 +268,324 @@
 <th>মডিউল</th>
 <th>Build track: ল্যাব আর প্রজেক্ট</th>
 <th>Capstone (প্রজেক্ট 5)</th>
+<th>ঘণ্টা</th>
 <th>সপ্তাহ শেষে কী দেখাবে</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>role টা কী, আর AI কী পারে কী পারে না</td>
-<td>00, 01, 17, 03</td>
-<td>ল্যাব 01</td>
-<td>কাজ করা যায় এমন পাঁচটা প্রতিষ্ঠানের লিস্ট করো</td>
+<td>রোলটা কী, আর AI কী পারে কী পারে না</td>
+<td>00 (1), 01 (1), 17 (2), 03 (5)</td>
+<td>Skills matrix, প্রথমবার (1)</td>
+<td>কাজ করা যায় এমন পাঁচটা প্রতিষ্ঠানের লিস্ট করো (1)</td>
+<td>11</td>
 <td>Skills matrix এর baseline। চেনা একটা use case নিয়ে এক পাতার "AI কী পারে আর কী পারে না"</td>
 </tr>
 <tr>
 <td>2</td>
-<td>Engineering এর ভিত আর প্রথম building block গুলো</td>
-<td>02, 04 (সেকশন 1 থেকে 6)</td>
-<td>ল্যাব 02, 03</td>
-<td>পাঁচটার মধ্যে দুটোকে সপ্তাহ 4 এ কথা বলার জন্য বলো</td>
-<td>validated output সহ একটা টিকেট classifier, আর limit ও approval gate সহ একটা agent loop</td>
+<td>Engineering এর ভিত, প্রথম API call</td>
+<td>02 (10), 04 শুরু (3)</td>
+<td>ল্যাব 01, 02</td>
+<td></td>
+<td>13</td>
+<td>মডিউল 02 এর তোমার সবচেয়ে দুর্বল দুটো জিনিস সেরে ফেলা। validated output সহ একটা টিকেট classifier</td>
 </tr>
 <tr>
 <td>3</td>
-<td>কাস্টমার স্কিল আর delivery র পদ্ধতি</td>
-<td>13, 10</td>
-<td>ল্যাব 04</td>
-<td>বন্ধুর সাথে একটা mock discovery call রেকর্ড করো। আসলটার সময় ঠিক করে ফেলো</td>
-<td>রেকর্ডিং, সেটার লিখিত সারাংশ, আর একটা প্র্যাকটিস scorecard</td>
+<td>Tool, agent, retrieval। কাস্টমার স্কিল</td>
+<td>04 মাঝের অংশ (9), 13 (3)</td>
+<td>ল্যাব 03, 04</td>
+<td></td>
+<td>12</td>
+<td>limit আর approval gate সহ একটা agent loop। citation সহ উত্তর</td>
 </tr>
 <tr>
 <td>4</td>
-<td>Context, খরচ, platform বাছাই, playbook</td>
-<td>04 (সেকশন 7 থেকে 15), 05, 15</td>
-<td>ল্যাব 07। প্রজেক্ট 1 v1 (citation সহ ডকুমেন্ট Q&amp;A)</td>
-<td>আসল discovery চালাও। তিনটা use case স্কোর করো। এক দিনের মধ্যে discovery summary পাঠাও</td>
-<td>প্রজেক্ট 1 citation সহ উত্তর দিচ্ছে। Discovery summary আর scorecard</td>
+<td>খরচ আর context। Delivery র পদ্ধতি</td>
+<td>04 শেষ অংশ (8), 10 (3)</td>
+<td>ল্যাব 07</td>
+<td>পাঁচটার মধ্যে দুটোকে একটা আলাপের জন্য বলো (1)</td>
+<td>12</td>
+<td>caching সহ আর ছাড়া খরচের তুলনা। একটা প্র্যাকটিস scorecard</td>
 </tr>
 <tr>
 <td>5</td>
-<td>Evaluation আর spec</td>
-<td>09, 18</td>
-<td>ল্যাব 05, 08। প্রজেক্ট 1 এর eval</td>
-<td>Baseline সপ্তাহ 1। pilot প্ল্যান আর solution spec এর খসড়া করো</td>
-<td>দুটো model tier এ প্রজেক্ট 1 এর eval নম্বর। pilot প্ল্যানের খসড়া</td>
+<td>Platform বাছাই, playbook, কাস্টমার খোঁজা</td>
+<td>05 (4), 15 (3), 25 (4)</td>
+<td></td>
+<td>বন্ধুর সাথে একটা mock discovery call রেকর্ড করো আর লিখে ফেলো (2)</td>
+<td>13</td>
+<td>রেকর্ডিং আর তোমার লিখিত সারাংশ। এক পাতার একটা decision record</td>
 </tr>
 <tr>
 <td>6</td>
-<td>Integration আর security পার হওয়া</td>
-<td>07, 23</td>
-<td>ল্যাব 06, 10। প্রজেক্ট 3 (auth সহ MCP server)</td>
-<td>Baseline সপ্তাহ 2। pilot প্ল্যান সাইন হলো। Security one pager পাঠানো হলো</td>
-<td>Security one pager সহ প্রজেক্ট 3। দুই পক্ষের মানা baseline সহ সাইন করা প্ল্যান</td>
+<td>Evaluation</td>
+<td>09 (12)</td>
+<td>ল্যাব 05, 08</td>
+<td></td>
+<td>12</td>
+<td>দুটো model tier এ eval নম্বর, interval সহ</td>
 </tr>
 <tr>
 <td>7</td>
-<td>সত্যিকারের বানানো: coding agent, full stack, automation</td>
-<td>06, 19, 20</td>
-<td>প্রজেক্ট 2 (সাপোর্ট টিকেট copilot), টেস্ট সহ staging এ deploy করা</td>
-<td>ওদের ডেটার উপর slice one বানাও, সাথে ওদের আসল উদাহরণ থেকে বানানো একটা eval set</td>
-<td>প্রজেক্ট 2 staging এ। Capstone এর slice one তার eval bar পার করছে</td>
+<td>প্রজেক্ট 1, সপ্তাহ 1</td>
+<td></td>
+<td>ল্যাব 11 (2)। প্রজেক্ট 1: ingestion, hybrid retrieval, প্রথম 30টা eval প্রশ্ন (9)</td>
+<td>সপ্তাহ 9 এর জন্য আসল discovery র সময় ঠিক করে ফেলো (1)</td>
+<td>12</td>
+<td>প্রজেক্ট 1 retrieve করছে, recall@k মাপা</td>
 </tr>
 <tr>
 <td>8</td>
-<td>Adoption আর production readiness</td>
-<td>11, 12</td>
-<td>ল্যাব 09। প্রজেক্ট 2 তে logging, একটা dashboard আর একটা eval gate যোগ করো</td>
-<td>প্রথম wave কে onboard করো। Pilot সপ্তাহ 1। প্রথম শুক্রবারের আপডেট</td>
-<td>Red team এর রেজাল্ট। প্রথম সাপ্তাহিক আপডেট পাঠানো</td>
+<td>প্রজেক্ট 1, সপ্তাহ 2। Adoption</td>
+<td>11 (3)</td>
+<td>ল্যাব 12 (2)। প্রজেক্ট 1: বাকি 70টা প্রশ্ন, tuning, write up (9)</td>
+<td></td>
+<td>14</td>
+<td>প্রজেক্ট 1 এর README, retrieval, groundedness আর "I don't know" এর নম্বর সহ</td>
 </tr>
 <tr>
 <td>9</td>
-<td>Regulated কাস্টমার, আর ঝামেলায় পড়া pilot</td>
-<td>16, 22</td>
-<td>প্রজেক্ট 4 (multi step কাজের agent), প্রথম ভার্সন</td>
-<td>Pilot সপ্তাহ 2। সবচেয়ে বড় অভিযোগটা ঠিক করো। risk register আপডেট করো</td>
-<td>প্রজেক্ট 4 step limit আর log সহ চলছে। দ্বিতীয় আপডেট</td>
+<td>Spec। Capstone এর discovery</td>
+<td>18 (6)</td>
+<td></td>
+<td>Capstone সপ্তাহ 1: discovery, কাজটা নিজের চোখে দেখা, process map, stakeholder map (8)</td>
+<td>14</td>
+<td>Discovery র নোট আর সময় সহ একটা process map</td>
 </tr>
 <tr>
 <td>10</td>
-<td>Reuse, তোমার নিজের কোম্পানি, GTM এর চোখে দেখা</td>
-<td>08, 24, 21</td>
-<td>run dashboard সহ প্রজেক্ট 4 শেষ করো। দুইবার বানিয়েছ এমন একটা জিনিস reusable asset হিসেবে প্যাকেজ করো</td>
-<td>Pilot সপ্তাহ 3। handoff doc শুরু করো</td>
-<td>নম্বর সহ প্রজেক্ট 4 এর README। handoff এর খসড়া</td>
+<td>Integration</td>
+<td>07 (7)</td>
+<td>ল্যাব 06, 10</td>
+<td>Capstone সপ্তাহ 2: তিনটা use case স্কোর করো, discovery summary পাঠাও, baseline শুরু করো, pilot প্ল্যান সাইন (6)</td>
+<td>13</td>
+<td>Scorecard, শুধরে নেওয়া discovery summary, সাইন করা প্ল্যান</td>
 </tr>
 <tr>
 <td>11</td>
-<td>চাকরি পাওয়া</td>
-<td>14, 25</td>
-<td>প্রজেক্ট 1 থেকে 4 এর README, মডিউল 14 এর ছাঁচে</td>
-<td>Pilot সপ্তাহ 4। ফাইনাল নম্বর জোগাড় করো। মাপা ভ্যালু দিয়ে business case আপডেট করো</td>
-<td>CV আর LinkedIn নতুন করে লেখা। baseline এর পাশে রেজাল্ট টেবিল</td>
+<td>Security রিভিউ। Coding agent</td>
+<td>23 (2.5), 06 (6)</td>
+<td></td>
+<td>Capstone সপ্তাহ 3: baseline সপ্তাহ 2, security one pager, solution spec (6)</td>
+<td>14.5</td>
+<td>দুই পক্ষের মানা baseline নম্বর। Security one pager পাঠানো</td>
 </tr>
 <tr>
 <td>12</td>
-<td>সিদ্ধান্ত, বুঝিয়ে দেওয়া, ইন্টারভিউ</td>
-<td>নতুন কিছু না। 17 আবার পড়ো</td>
-<td><a href="../bn/interview.html">INTERVIEW.md</a> থেকে mock ইন্টারভিউ, sample take home সহ</td>
-<td>Exec readout আর লিখিত সিদ্ধান্ত: scale, adjust নাকি stop। Handover। Case study লিখে ফেলা</td>
-<td>Case study টা। Skills matrix আবার করা। দুটো mock ইন্টারভিউ শেষ</td>
+<td>কাস্টমারের জন্য বানানো। ঝামেলায় পড়া pilot</td>
+<td>22 (3)</td>
+<td></td>
+<td>Capstone সপ্তাহ 4: ওদের ডেটায় slice one, 30টা আসল case এর eval set (10)</td>
+<td>13</td>
+<td>Slice one তার eval bar পার করছে</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Production readiness, পর্ব 1</td>
+<td>12 প্রথম অর্ধেক (5)</td>
+<td>ল্যাব 09, 13 (ল্যাব 13 এর জন্য 2)</td>
+<td>Capstone সপ্তাহ 5: প্রথম ইউজারদের onboard করো, pilot সপ্তাহ 1, প্রথম শুক্রবারের আপডেট (6)</td>
+<td>13</td>
+<td>Red team এর রেজাল্ট। একটা request এর trace। প্রথম সাপ্তাহিক আপডেট পাঠানো</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Production readiness, পর্ব 2। Regulated কাস্টমার</td>
+<td>12 দ্বিতীয় অর্ধেক (5), 16 (2)</td>
+<td></td>
+<td>Capstone সপ্তাহ 6: pilot সপ্তাহ 2, সবচেয়ে বড় অভিযোগটা ঠিক করো, risk register আপডেট করো (4)</td>
+<td>11</td>
+<td>দ্বিতীয় আপডেট। তোমার slice এর খরচ আর capacity র একটা estimate</td>
+</tr>
+<tr>
+<td>15</td>
+<td>প্রজেক্ট 2, সপ্তাহ 1</td>
+<td></td>
+<td>প্রজেক্ট 2: classification, tool, ড্রাফট, eval (9)</td>
+<td>Capstone সপ্তাহ 7: pilot সপ্তাহ 3 (4)</td>
+<td>13</td>
+<td>প্রজেক্ট 2 reply ড্রাফট করছে। তৃতীয় আপডেট</td>
+</tr>
+<tr>
+<td>16</td>
+<td>প্রজেক্ট 2, সপ্তাহ 2</td>
+<td></td>
+<td>প্রজেক্ট 2: timing study, খরচের তুলনা, write up (9)</td>
+<td>Capstone সপ্তাহ 8: pilot সপ্তাহ 4, ফাইনাল নম্বর জোগাড় করো (4)</td>
+<td>13</td>
+<td>নম্বর সহ প্রজেক্ট 2 এর README। চতুর্থ আপডেট</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Packaging। তোমার নিজের কোম্পানি</td>
+<td>08 (5), 24 (2)</td>
+<td></td>
+<td>Capstone সপ্তাহ 9: মাপা ভ্যালু দিয়ে business case, readout, লিখিত সিদ্ধান্ত। Handover শুরু (6)</td>
+<td>13</td>
+<td>baseline এর পাশে রেজাল্ট টেবিল। sponsor এর সিদ্ধান্ত লিখিতভাবে</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Workflow automation</td>
+<td>20 (5)</td>
+<td></td>
+<td>Capstone সপ্তাহ 10: handover, owner তোমাকে ছাড়াই একটা বদল করে, কেস স্টাডি write up (6)</td>
+<td>11</td>
+<td>কেস স্টাডি টা। এমন একটা handoff doc যেটা অন্য কেউ ব্যবহার করেছে</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Full stack delivery। GTM এর চোখে দেখা</td>
+<td>19 (10), 21 (2)</td>
+<td></td>
+<td></td>
+<td>12</td>
+<td>টেস্ট আর eval gate সহ staging এ ছোট একটা service</td>
+</tr>
+<tr>
+<td>20</td>
+<td>প্রজেক্ট 3, সপ্তাহ 1। চাকরি পাওয়া</td>
+<td>14 প্রথম অর্ধেক (3)</td>
+<td>প্রজেক্ট 3: read only tool, auth, audit log (9)</td>
+<td></td>
+<td>12</td>
+<td>প্রজেক্ট 3 দুটো client থেকে উত্তর দিচ্ছে। কেস স্টাডি কে ঘিরে CV নতুন করে লেখা</td>
+</tr>
+<tr>
+<td>21</td>
+<td>প্রজেক্ট 3, সপ্তাহ 2</td>
+<td>14 দ্বিতীয় অর্ধেক (2)</td>
+<td>প্রজেক্ট 3: write action, red team, one pager (9)</td>
+<td></td>
+<td>11</td>
+<td>security one pager আর red team রিপোর্ট সহ প্রজেক্ট 3। প্রোফাইল আপডেট করা</td>
+</tr>
+<tr>
+<td>22</td>
+<td>প্রজেক্ট 4, সপ্তাহ 1</td>
+<td></td>
+<td>প্রজেক্ট 4: কাজটা end to end, দেখতে যত বিশ্রীই হোক (8)। <a href="../bn/interview.html">INTERVIEW.md</a> থেকে mock ইন্টারভিউ 1 (2)</td>
+<td></td>
+<td>10</td>
+<td>প্রজেক্ট 4 তার কাজটা একবার শেষ করছে</td>
+</tr>
+<tr>
+<td>23</td>
+<td>প্রজেক্ট 4, সপ্তাহ 2</td>
+<td></td>
+<td>প্রজেক্ট 4: limit, logging, trace, eval (8)। Mock ইন্টারভিউ 2 (2)</td>
+<td></td>
+<td>10</td>
+<td>প্রজেক্ট 4, step limit আর প্রতিটা ধাপের log সহ</td>
+</tr>
+<tr>
+<td>24</td>
+<td>প্রজেক্ট 4, সপ্তাহ 3। ইন্টারভিউ</td>
+<td></td>
+<td>প্রজেক্ট 4: 20 বার চালানো, সবচেয়ে বড় ফেলগুলো ঠিক করা, write up (8)। Mock ইন্টারভিউ 3, sample take home সহ (2)</td>
+<td></td>
+<td>10</td>
+<td>নম্বর সহ প্রজেক্ট 4 এর README। Skills matrix আবার করা। তিনটা mock ইন্টারভিউ শেষ</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="what-goes-where-as-a-checklist">কোনটা কোথায় যায়, চেকলিস্ট আকারে<a class="anchor" href="#what-goes-where-as-a-checklist" title="Permanent link">#</a></h3>
+<h3 id="what-goes-where-as-a-checklist">কোনটা কোথায় যায়, চেকলিস্ট আকারে<a class="anchor" aria-label="এই অংশের লিংক" href="#what-goes-where-as-a-checklist">#</a></h3>
 <ul>
-<li><strong>মডিউল:</strong> 00, 01, 03, 17 (সপ্তাহ 1) · 02, 04 (সপ্তাহ 2 আর 4) · 10, 13 (সপ্তাহ 3) · 05, 15 (সপ্তাহ 4) · 09, 18 (সপ্তাহ 5) · 07, 23 (সপ্তাহ 6) · 06, 19, 20 (সপ্তাহ 7) · 11, 12 (সপ্তাহ 8) · 16, 22 (সপ্তাহ 9) · 08, 21, 24 (সপ্তাহ 10) · 14, 25 (সপ্তাহ 11)</li>
-<li><strong>ল্যাব:</strong> <a href="https://github.com/arafatomer66/FDE/blob/main/labs/01_first_call.py">01</a> (সপ্তাহ 1) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/02_structured_output.py">02</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/03_agent_loop.py">03</a> (সপ্তাহ 2) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/04_rag_citations.py">04</a> (সপ্তাহ 3) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/07_caching_batch_streaming.py">07</a> (সপ্তাহ 4) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py">05</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py">08</a> (সপ্তাহ 5) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/06_mcp_server.py">06</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/10_remote_mcp_auth.py">10</a> (সপ্তাহ 6) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">09</a> (সপ্তাহ 8)</li>
-<li><strong>প্রজেক্ট:</strong> 1 (সপ্তাহ 4 থেকে 5) · 3 (সপ্তাহ 6) · 2 (সপ্তাহ 7 থেকে 8) · 4 (সপ্তাহ 9 থেকে 10) · 5 (সপ্তাহ 3 থেকে 12)</li>
+<li><strong>মডিউল:</strong> 00, 01, 17, 03 (সপ্তাহ 1) · 02 (সপ্তাহ 2) · 04 (সপ্তাহ 2 থেকে 4) · 13 (সপ্তাহ 3) · 10 (সপ্তাহ 4) · 05, 15, 25 (সপ্তাহ 5) · 09 (সপ্তাহ 6) · 11 (সপ্তাহ 8) · 18 (সপ্তাহ 9) · 07 (সপ্তাহ 10) · 23, 06 (সপ্তাহ 11) · 22 (সপ্তাহ 12) · 12 (সপ্তাহ 13 আর 14) · 16 (সপ্তাহ 14) · 08, 24 (সপ্তাহ 17) · 20 (সপ্তাহ 18) · 19, 21 (সপ্তাহ 19) · 14 (সপ্তাহ 20 আর 21)</li>
+<li><strong>ল্যাব:</strong> <a href="https://github.com/arafatomer66/FDE/blob/main/labs/01_first_call.py">01</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/02_structured_output.py">02</a> (সপ্তাহ 2) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/03_agent_loop.py">03</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/04_rag_citations.py">04</a> (সপ্তাহ 3) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/07_caching_batch_streaming.py">07</a> (সপ্তাহ 4) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py">05</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py">08</a> (সপ্তাহ 6) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py">11</a> (সপ্তাহ 7) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py">12</a> (সপ্তাহ 8) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/06_mcp_server.py">06</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/10_remote_mcp_auth.py">10</a> (সপ্তাহ 10) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">09</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/13_tracing.py">13</a> (সপ্তাহ 13)</li>
+<li><strong>প্রজেক্ট:</strong> 1 (সপ্তাহ 7 আর 8) · 5, মানে capstone (সপ্তাহ 9 থেকে 18) · 2 (সপ্তাহ 15 আর 16) · 3 (সপ্তাহ 20 আর 21) · 4 (সপ্তাহ 22 থেকে 24)</li>
 </ul>
-<h3 id="why-its-in-this-order">এই সিরিয়ালে কেন<a class="anchor" href="#why-its-in-this-order" title="Permanent link">#</a></h3>
+<h3 id="why-its-in-this-order">এই সিরিয়ালে কেন<a class="anchor" aria-label="এই অংশের লিংক" href="#why-its-in-this-order">#</a></h3>
 <ul>
-<li>মডিউল 13 আসল discovery র আগে, যাতে কাস্টমারের সাথে তোমার প্রথম কথাটাই জীবনের প্রথম চেষ্টা না হয়</li>
-<li>Discovery সপ্তাহ 4 এ, আর baseline চলে সপ্তাহ 5 আর 6 এ, যখন তুমি এখনো eval আর integration শিখছ। baseline এর দরকার ক্যালেন্ডারের সময়, তোমার নিজের সময় খুব একটা লাগে না</li>
-<li>pilot প্ল্যান সাইন হয় সপ্তাহ 6 এ, সপ্তাহ 7 এ slice one বানানোর আগে</li>
-<li>pilot চলে চার সপ্তাহ (8 থেকে 11), তাই সপ্তাহ 12 এর readout এ আসল নম্বর থাকে</li>
-<li>তোমার capstone এর use case যদি সাপোর্ট copilot বা multi step agent হয়, তাহলে slice one কেই প্রজেক্ট 2 বা 4 হিসেবে চালিয়ে দাও। একই জিনিস দুইবার বানিও না</li>
+<li>মডিউল 13, 10, 15 আর 25 সবগুলোই সপ্তাহ 9 এর আসল discovery র আগে, যাতে কাস্টমারের সাথে তোমার প্রথম কথাটাই জীবনের প্রথম চেষ্টা না হয়</li>
+<li>প্রজেক্ট 1 আসে capstone এর build এর আগে, যাতে অন্যের ডেটায় করার আগে নিজের ডেটায় একবার retrieval আর eval set বানানো হয়ে যায়</li>
+<li>মডিউল 23 এর আগে মডিউল 07 লাগে, তাই integration সপ্তাহ 10 এ আর security রিভিউ সপ্তাহ 11 এ, ঠিক যে সপ্তাহে capstone এর security one pager জমা দেওয়ার কথা</li>
+<li>প্ল্যান সাইন হয় capstone সপ্তাহ 2 এ, আর slice one বানানো হয় capstone সপ্তাহ 4 এ। কখনো উল্টোটা না</li>
+<li>pilot চলে চার সপ্তাহ (13 থেকে 16)। ওগুলো capstone এর হালকা সপ্তাহ, প্রতিটায় প্রায় 4 ঘণ্টা, তাই পাশে প্রজেক্ট 2 এঁটে যায়</li>
+<li>মডিউল 19 আসে capstone এর build এর পরে, কারণ বেশিরভাগ capstone slice হয় ছোট একটা tool, যেখানে প্রতিটা output একজন মানুষ approve করে। তোমারটা যদি পুরোদস্তুর একটা service হিসেবে deploy করতে হয়, সপ্তাহ 11 আর 12 এর মাঝে একটা সপ্তাহ যোগ করো আর মডিউল 19 ওখানে করো। তখন প্ল্যান হয়ে যায় 25 সপ্তাহের, আর পুরোনো সপ্তাহ 19 হয়ে যায় একটা হালকা সপ্তাহ</li>
+<li>তোমার capstone এর use case যদি সাপোর্ট copilot বা multi step agent হয়, তাহলে slice one কেই প্রজেক্ট 2 বা 4 হিসেবে চালিয়ে দাও। একই জিনিস দুইবার বানিও না, আর বেঁচে যাওয়া সপ্তাহগুলো ফেরত নাও</li>
 </ul>
-<h3 id="if-you-fall-behind">পিছিয়ে পড়লে<a class="anchor" href="#if-you-fall-behind" title="Permanent link">#</a></h3>
-<p>build track এর scope কাটো, capstone না। প্রজেক্ট 4 সপ্তাহ 12 এর পরেও করা যাবে। কিন্তু baseline, সাইন করা প্ল্যান, সাপ্তাহিক আপডেট আর সিদ্ধান্ত, এগুলো পরে আর পুষিয়ে নেওয়া যায় না।</p>
-<h2 id="after-week-12">সপ্তাহ 12 এর পরে<a class="anchor" href="#after-week-12" title="Permanent link">#</a></h2>
+<h3 id="if-you-fall-behind">পিছিয়ে পড়লে<a class="anchor" aria-label="এই অংশের লিংক" href="#if-you-fall-behind">#</a></h3>
+<p>build track এর scope কাটো, capstone না। প্রজেক্ট 4 সপ্তাহ 24 এর পরেও করা যাবে। কিন্তু baseline, সাইন করা প্ল্যান, সাপ্তাহিক আপডেট আর সিদ্ধান্ত, এগুলো পরে আর পুষিয়ে নেওয়া যায় না।</p>
+<h2 id="the-core-plan-18-weeks">Core প্ল্যান (18 সপ্তাহ)<a class="anchor" aria-label="এই অংশের লিংক" href="#the-core-plan-18-weeks">#</a></h2>
+<p>প্রায় 210 ঘণ্টা। এতে পাবে capstone, একটা build প্রজেক্ট আর ওগুলোর জন্য যে মডিউলগুলো লাগে। 24 সপ্তাহ যদি তোমার জীবনে না আঁটে, এটাই তোমার প্ল্যান।</p>
+<p><strong>কী বাদ যাচ্ছে, আর তার দাম কী:</strong></p>
+<ul>
+<li>প্রজেক্ট 2, 3 আর 4। তোমার পোর্টফোলিও তখন প্রজেক্ট 1 আর capstone। apply করার জন্য এটুকু যথেষ্ট, কিন্তু integration আর agent নিয়ে প্রশ্নে তোমার হাতে প্রমাণ কম থাকবে</li>
+<li>মডিউল 16 (regulated industries), 19 (full stack delivery), 20 (workflow automation), 21 (GTM engineering) আর 24 (নিজের কোম্পানির ভেতরে)। ব্যাংক বা হাসপাতালে ইন্টারভিউ দেওয়ার আগে 16 পড়ে নিও, আর চাকরির প্রথম সপ্তাহে 24</li>
+<li>ল্যাব 13 (tracing)। কিছু একটা production এ নেওয়ার সময় করে নিও</li>
+</ul>
+<p><strong>সপ্তাহ 1 থেকে 12:</strong> হুবহু মূল প্ল্যানের মতো।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>সপ্তাহ</th>
+<th>মডিউল</th>
+<th>Build track</th>
+<th>Capstone (প্রজেক্ট 5)</th>
+<th>ঘণ্টা</th>
+<th>সপ্তাহ শেষে কী দেখাবে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13</td>
+<td>12 প্রথম অর্ধেক (5)</td>
+<td>ল্যাব 09</td>
+<td>Capstone সপ্তাহ 5: প্রথম ইউজারদের onboard করো, pilot সপ্তাহ 1, প্রথম শুক্রবারের আপডেট (6)</td>
+<td>11</td>
+<td>Red team এর রেজাল্ট। প্রথম সাপ্তাহিক আপডেট পাঠানো</td>
+</tr>
+<tr>
+<td>14</td>
+<td>12 দ্বিতীয় অর্ধেক (5)</td>
+<td></td>
+<td>Capstone সপ্তাহ 6: pilot সপ্তাহ 2, সবচেয়ে বড় অভিযোগটা ঠিক করো (4)</td>
+<td>9</td>
+<td>দ্বিতীয় আপডেট। তোমার slice এর খরচের একটা estimate</td>
+</tr>
+<tr>
+<td>15</td>
+<td>08 (5)</td>
+<td></td>
+<td>Capstone সপ্তাহ 7: pilot সপ্তাহ 3 (4)</td>
+<td>9</td>
+<td>তৃতীয় আপডেট। একটা জিনিস এমনভাবে প্যাকেজ করা যাতে owner নিজেই বদলাতে পারে</td>
+</tr>
+<tr>
+<td>16</td>
+<td></td>
+<td><a href="../bn/interview.html">INTERVIEW.md</a> থেকে mock ইন্টারভিউ 1 (2)</td>
+<td>Capstone সপ্তাহ 8: pilot সপ্তাহ 4, ফাইনাল নম্বর জোগাড় করো (4)</td>
+<td>6</td>
+<td>চতুর্থ আপডেট। ফাইনাল নম্বর জোগাড় হয়ে গেছে</td>
+</tr>
+<tr>
+<td>17</td>
+<td>14 প্রথম অর্ধেক (3)</td>
+<td>Mock ইন্টারভিউ 2 (2)</td>
+<td>Capstone সপ্তাহ 9: business case, readout, লিখিত সিদ্ধান্ত (6)</td>
+<td>11</td>
+<td>baseline এর পাশে রেজাল্ট টেবিল। সিদ্ধান্ত লিখিতভাবে। ওটাকে ঘিরে CV নতুন করে লেখা</td>
+</tr>
+<tr>
+<td>18</td>
+<td>14 দ্বিতীয় অর্ধেক (2)</td>
+<td>Mock ইন্টারভিউ 3, sample take home সহ (2)। Skills matrix আবার করা</td>
+<td>Capstone সপ্তাহ 10: handover, কেস স্টাডি write up (6)</td>
+<td>10</td>
+<td>কেস স্টাডি টা। তিনটা mock ইন্টারভিউ শেষ</td>
+</tr>
+</tbody>
+</table></div>
+<p>সপ্তাহ 14 থেকে 16 ইচ্ছা করেই 10 ঘণ্টার নিচে রাখা। pilot এ ক্যালেন্ডারের সময় লাগে, তোমার নিজের সময় খুব একটা না, আর কোনো এক বৃহস্পতিবার একজন ইউজার যখন ভাঙা কিছু খুঁজে পাবে, তখন এই ফাঁকা সময়টুকুই কাজে দেবে।</p>
+<h2 id="after-week-24">সপ্তাহ 24 এর পরে<a class="anchor" aria-label="এই অংশের লিংক" href="#after-week-24">#</a></h2>
 <ul>
 <li>ইউজাররা কাজে লাগালে প্রজেক্ট 5 চালু রাখো। লম্বা সময় ধরে চলা আসল ব্যবহার সোনার মতো দামি</li>
 <li>যেসব কোম্পানিতে চাকরি চাও তাদের কাছে কাজে লাগলে একটা developer certification করে ফেলো</li>
-<li>Apply করো। প্রতিটা আবেদনের একদম শুরুতে case study টা রাখো</li>
+<li>Apply করো। প্রতিটা আবেদনের একদম শুরুতে কেস স্টাডি টা রাখো</li>
 </ul>
       <nav class="prev-next"><span></span><a class="pn next" href="../bn/skills-matrix.html"><small>পরের</small><span>স্কিলস ম্যাট্রিক্স</span></a></nav>
       <footer class="doc-foot">
@@ -322,14 +599,16 @@
     <div class="toc">
 <ul>
 <li><a href="#pick-your-path">তোমার রাস্তা বেছে নাও</a></li>
-<li><a href="#fast-track-for-experienced-engineers-about-2-weeks">অভিজ্ঞ engineer দের জন্য fast track (প্রায় 2 সপ্তাহ)</a></li>
-<li><a href="#the-12-week-plan">12 সপ্তাহের প্ল্যান</a><ul>
+<li><a href="#how-the-hours-add-up">ঘণ্টার হিসাবটা কীভাবে মেলে</a></li>
+<li><a href="#fast-track-for-experienced-engineers-about-2-weeks">অভিজ্ঞ ইঞ্জিনিয়ারদের জন্য fast track (প্রায় 2 সপ্তাহ)</a></li>
+<li><a href="#the-24-week-plan">24 সপ্তাহের প্ল্যান</a><ul>
 <li><a href="#what-goes-where-as-a-checklist">কোনটা কোথায় যায়, চেকলিস্ট আকারে</a></li>
 <li><a href="#why-its-in-this-order">এই সিরিয়ালে কেন</a></li>
 <li><a href="#if-you-fall-behind">পিছিয়ে পড়লে</a></li>
 </ul>
 </li>
-<li><a href="#after-week-12">সপ্তাহ 12 এর পরে</a></li>
+<li><a href="#the-core-plan-18-weeks">Core প্ল্যান (18 সপ্তাহ)</a></li>
+<li><a href="#after-week-24">সপ্তাহ 24 এর পরে</a></li>
 </ul>
 </div>
 
@@ -338,12 +617,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

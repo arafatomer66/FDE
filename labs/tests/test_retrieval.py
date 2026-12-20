@@ -75,6 +75,45 @@ def test_answer_without_citations_is_flagged_unsupported(monkeypatch, capsys):
     assert "UNSUPPORTED" in capsys.readouterr().out
 
 
+def test_one_citation_does_not_cover_an_uncited_claim_next_to_it(monkeypatch, capsys):
+    # The old check passed this: one real citation, plus an invented promise with none.
+    citation = SimpleNamespace(document_title="refund-policy", cited_text="Duplicate charges are always refunded in full")
+    fake = FakeClient(
+        response(
+            "end_turn",
+            text_block("Yes. "),
+            text_block("Duplicate charges are refunded in full.", [citation]),
+            text_block(" You will also get a 500.00 goodwill credit today."),
+        )
+    )
+    monkeypatch.setattr(lab04, "client", fake)
+    result = lab04.answer("I was billed twice")
+    assert result["sources"] and result["supported"] is False
+    assert result["unsupported"] == ["You will also get a 500.00 goodwill credit today."]
+    assert result["answer"].endswith("goodwill credit today.[NO SOURCE]")
+    lab04.show(result)
+    out = capsys.readouterr().out
+    assert "UNSUPPORTED" in out and "- You will also get a 500.00 goodwill credit today." in out
+
+
+def test_every_block_cited_is_supported_and_glue_text_is_not_flagged(monkeypatch):
+    c1 = SimpleNamespace(document_title="refund-policy", cited_text="Duplicate charges are always refunded in full")
+    c2 = SimpleNamespace(document_title="refund-policy", cited_text="within 5 to 10 business days")
+    fake = FakeClient(
+        response("end_turn", text_block("Yes. "), text_block("Refunded in full.", [c1]), text_block("\n\n"), text_block("It takes 5 to 10 business days.", [c2]))
+    )
+    monkeypatch.setattr(lab04, "client", fake)
+    result = lab04.answer("I was billed twice")
+    assert result["supported"] is True and result["unsupported"] == [] and len(result["sources"]) == 2
+
+
+def test_is_claim():
+    assert not lab04.is_claim("Yes. ") and not lab04.is_claim("\n\n") and not lab04.is_claim("In short:")
+    assert lab04.is_claim("You get it back in 2 days.")  # any number is a claim
+    assert lab04.is_claim("We will refund the whole order immediately.")
+    assert lab04.is_claim("Refund: 500.00")
+
+
 def test_cut_off_or_refused_answer_is_not_shown_as_an_answer(monkeypatch):
     fake = FakeClient(response("max_tokens", text_block("Duplicate charges are")))
     monkeypatch.setattr(lab04, "client", fake)

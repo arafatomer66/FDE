@@ -17,13 +17,14 @@ What to notice:
 - batch: many requests in one job at half price, results later, in any order. You match
   results to tickets by custom_id, never by position
 
-Run (all three call the API):
+Run live (all three call the API):
   python 07_caching_batch_streaming.py cache
   python 07_caching_batch_streaming.py stream
   python 07_caching_batch_streaming.py batch           submit 10 tickets, wait, print results
   python 07_caching_batch_streaming.py batch <id>      fetch results of a batch you already sent
 Most batches finish within an hour and the limit is 24 hours. If the wait runs out,
 the lab prints the id so you can come back with the last command.
+Run offline:  python -m pytest tests/test_lab07_shapes.py
 """
 
 import json
@@ -34,7 +35,7 @@ from pathlib import Path
 from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
 from anthropic.types.messages.batch_create_params import Request
 
-from common import MODEL, client, cost_usd, price_for, text_of
+from common import MODEL, client, cost_usd, price_for, stop_problem, text_of
 
 DATA = Path(__file__).parent / "data"
 CATEGORIES = ["billing", "account", "delivery", "how_to", "bug"]
@@ -54,8 +55,8 @@ def system_blocks() -> list[dict]:
 
 def uncached_cost(usage) -> float:
     """What the same call would cost with every prompt token at the normal input price."""
-    price_in, price_out, _ = price_for(MODEL)
     prompt = usage.input_tokens + (usage.cache_creation_input_tokens or 0) + (usage.cache_read_input_tokens or 0)
+    price_in, price_out, _ = price_for(MODEL, prompt)  # the prompt size picks the price tier on some models
     return (prompt * price_in + usage.output_tokens * price_out) / 1_000_000
 
 
@@ -76,6 +77,8 @@ def cache_demo() -> None:
         cost, plain = cost_usd(u), uncached_cost(u)
         total, total_plain = total + cost, total_plain + plain
         print(f"call {i}: stop={response.stop_reason}")
+        if stop_problem(response):
+            print(f"  NOTE: {stop_problem(response)}. The cache numbers below are still valid, the reply is not.")
         print(f"  cache write (cache_creation_input_tokens): {u.cache_creation_input_tokens}")
         print(f"  cache read  (cache_read_input_tokens)    : {u.cache_read_input_tokens}")
         print(f"  uncached input / output tokens           : {u.input_tokens} / {u.output_tokens}")
@@ -107,6 +110,9 @@ def stream_demo() -> None:
 
     print("\n\n--- what an FDE looks at ---")
     print("stop_reason        :", final.stop_reason)
+    if stop_problem(final):
+        # With streaming the user has already seen the partial text. Your UI has to mark it as incomplete.
+        print(f"NOT A COMPLETE REPLY: {stop_problem(final)}.")
     if first_text_at is not None:
         print(f"time to first text : {first_text_at:.2f}s   (the model thinks before it writes, that is included)")
     print(f"total time         : {total:.2f}s")
@@ -162,7 +168,11 @@ def batch_results(batch_id: str) -> None:
         if entry.result.type == "succeeded":
             message = entry.result.message
             total_cost += cost_usd(message.usage, batch=True)  # batches bill at half price
-            answers[entry.custom_id] = text_of(message).strip().lower() or f"(no text, stop={message.stop_reason})"
+            if message.stop_reason != "end_turn":
+                # cut off or refused: whatever text is there is not an answer, so it is not graded as one
+                answers[entry.custom_id] = f"(stop={message.stop_reason})"
+            else:
+                answers[entry.custom_id] = text_of(message).strip().lower() or "(no text)"
         else:
             answers[entry.custom_id] = f"({entry.result.type})"  # errored, canceled or expired: never drop it
 

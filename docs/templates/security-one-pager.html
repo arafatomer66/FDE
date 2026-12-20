@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/templates/security-one-pager.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,12 +100,12 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Reference</div>
-      <h1 id="security-one-pager-use-case">Security one pager: [Use case]<a class="anchor" href="#security-one-pager-use-case" title="Permanent link">#</a></h1>
+      <h1 id="security-one-pager-use-case">Security one pager: [Use case]<a class="anchor" aria-label="Link to this section" href="#security-one-pager-use-case">#</a></h1>
 <p>Hand this to the customer's security team in week 0, before they ask. It answers the questions every reviewer starts with, so the review begins at the hard parts. Keep it to one page plus the data flow table. Every statement must be true and checkable: take provider terms from the contract and the provider's published documentation, never from memory. Write "to be confirmed" instead of guessing. Filled in example: <a href="../case-study/documents.html#10-security-one-pager">case study documents</a>.</p>
 <p><strong>Customer:</strong>  <strong>Version:</strong>  <strong>Date:</strong>  <strong>Author (FDE):</strong>  <strong>Customer security reviewer:</strong>  <strong>Review status:</strong> not started / in review / approved for pilot / approved for production</p>
-<h2 id="1-what-it-does">1. What it does<a class="anchor" href="#1-what-it-does" title="Permanent link">#</a></h2>
+<h2 id="1-what-it-does">1. What it does<a class="anchor" aria-label="Link to this section" href="#1-what-it-does">#</a></h2>
 <p>Two or three lines in plain words. Who uses it, what it reads, what it produces, and whether a person reviews the output before anything happens.</p>
-<h2 id="2-architecture-summary">2. Architecture summary<a class="anchor" href="#2-architecture-summary" title="Permanent link">#</a></h2>
+<h2 id="2-architecture-summary">2. Architecture summary<a class="anchor" aria-label="Link to this section" href="#2-architecture-summary">#</a></h2>
 <ul>
 <li><strong>Where it runs:</strong> (customer's cloud account / our hosted service / on premises), region</li>
 <li><strong>Components:</strong></li>
@@ -113,7 +113,7 @@
 <li><strong>Network path:</strong> what calls what, over what (for example HTTPS / TLS), any traffic leaving the customer's network</li>
 <li><strong>Diagram:</strong> link</li>
 </ul>
-<h2 id="3-data-flow">3. Data flow<a class="anchor" href="#3-data-flow" title="Permanent link">#</a></h2>
+<h2 id="3-data-flow">3. Data flow<a class="anchor" aria-label="Link to this section" href="#3-data-flow">#</a></h2>
 <p>One row per kind of data. If a field isn't needed, don't send it.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -163,7 +163,7 @@
 </table></div>
 <p><strong>Data that is never sent:</strong> (for example payment card numbers, passwords, health data)</p>
 <p><strong>Data minimisation:</strong> what's masked or dropped before the model sees it.</p>
-<h2 id="4-retention-and-deletion">4. Retention and deletion<a class="anchor" href="#4-retention-and-deletion" title="Permanent link">#</a></h2>
+<h2 id="4-retention-and-deletion">4. Retention and deletion<a class="anchor" aria-label="Link to this section" href="#4-retention-and-deletion">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -213,7 +213,7 @@
 </tbody>
 </table></div>
 <p><strong>At the end of the pilot:</strong> what's deleted, what's handed over, by when.</p>
-<h2 id="5-access">5. Access<a class="anchor" href="#5-access" title="Permanent link">#</a></h2>
+<h2 id="5-access">5. Access<a class="anchor" aria-label="Link to this section" href="#5-access">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -268,7 +268,7 @@
 <li><strong>Least privilege:</strong> the service account can read only ___ and cannot ___</li>
 <li><strong>Audit log:</strong> what's recorded, where, how long</li>
 </ul>
-<h2 id="6-model-and-provider">6. Model and provider<a class="anchor" href="#6-model-and-provider" title="Permanent link">#</a></h2>
+<h2 id="6-model-and-provider">6. Model and provider<a class="anchor" aria-label="Link to this section" href="#6-model-and-provider">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -320,7 +320,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="7-what-the-model-can-and-cannot-do">7. What the model can and cannot do<a class="anchor" href="#7-what-the-model-can-and-cannot-do" title="Permanent link">#</a></h2>
+<h2 id="7-what-the-model-can-and-cannot-do">7. What the model can and cannot do<a class="anchor" aria-label="Link to this section" href="#7-what-the-model-can-and-cannot-do">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -357,7 +357,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="8-prompt-injection-and-misuse-defences">8. Prompt injection and misuse defences<a class="anchor" href="#8-prompt-injection-and-misuse-defences" title="Permanent link">#</a></h2>
+<h2 id="8-prompt-injection-and-misuse-defences">8. Prompt injection and misuse defences<a class="anchor" aria-label="Link to this section" href="#8-prompt-injection-and-misuse-defences">#</a></h2>
 <p>Text the model reads (tickets, documents, web pages) can contain instructions written by an attacker. Assume it will.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -416,7 +416,7 @@
 </tbody>
 </table></div>
 <p><strong>Known residual risks:</strong> what could still go wrong, and why that's acceptable for this pilot.</p>
-<h2 id="9-incidents">9. Incidents<a class="anchor" href="#9-incidents" title="Permanent link">#</a></h2>
+<h2 id="9-incidents">9. Incidents<a class="anchor" aria-label="Link to this section" href="#9-incidents">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -451,7 +451,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="10-open-items">10. Open items<a class="anchor" href="#10-open-items" title="Permanent link">#</a></h2>
+<h2 id="10-open-items">10. Open items<a class="anchor" aria-label="Link to this section" href="#10-open-items">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -472,7 +472,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="11-approval">11. Approval<a class="anchor" href="#11-approval" title="Permanent link">#</a></h2>
+<h2 id="11-approval">11. Approval<a class="anchor" aria-label="Link to this section" href="#11-approval">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -527,12 +527,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

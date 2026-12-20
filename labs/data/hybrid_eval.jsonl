@@ -1,0 +1,72 @@
+{"id": "h01", "type": "keyword", "question": "How long does a refund take to reach my card?", "relevant": ["refunds#how-long-a-refund-takes"]}
+{"id": "h02", "type": "keyword", "question": "Is a duplicate charge refunded even if I report it months later?", "relevant": ["duplicate-charges-and-disputes#refunding-a-duplicate-charge"]}
+{"id": "h03", "type": "keyword", "question": "Where can I download a copy of an invoice?", "relevant": ["invoices-and-vat#downloading-an-invoice"]}
+{"id": "h04", "type": "keyword", "question": "Do you accept cheques?", "relevant": ["payment-methods#accepted-ways-to-pay"]}
+{"id": "h05", "type": "keyword", "question": "What is the cut off time for same day collection?", "relevant": ["booking-a-collection#cut-off-time-for-same-day-collection"]}
+{"id": "h06", "type": "keyword", "question": "How long does the driver wait at the collection address?", "relevant": ["collection-windows#driver-waiting-time"]}
+{"id": "h07", "type": "keyword", "question": "What does the status Held at depot mean?", "relevant": ["tracking-statuses#what-each-status-means"]}
+{"id": "h08", "type": "keyword", "question": "How much is the standard cover for a lost parcel?", "relevant": ["lost-shipments#compensation-for-a-lost-shipment"]}
+{"id": "h09", "type": "keyword", "question": "How many photos do you need for a damaged item report?", "relevant": ["damaged-items#what-photos-we-need"]}
+{"id": "h10", "type": "keyword", "question": "How long is a return label valid?", "relevant": ["wrong-items-and-returns#booking-a-return-from-a-receiver"]}
+{"id": "h11", "type": "keyword", "question": "What is the maximum amount of liquid per parcel?", "relevant": ["packaging-rules#liquids"]}
+{"id": "h12", "type": "keyword", "question": "Can I ship loose lithium batteries or power banks?", "relevant": ["prohibited-goods#batteries"]}
+{"id": "h13", "type": "keyword", "question": "What must a commercial invoice state for an international shipment?", "relevant": ["international-shipping#customs-documents-needed"]}
+{"id": "h14", "type": "keyword", "question": "How much does a redirect cost inside the same city?", "relevant": ["addresses-and-redelivery#redirecting-a-shipment"]}
+{"id": "h15", "type": "keyword", "question": "When is a signature required on delivery?", "relevant": ["proof-of-delivery#when-a-signature-is-required"]}
+{"id": "h16", "type": "keyword", "question": "How long is the password reset link valid?", "relevant": ["login-and-security#resetting-a-password"]}
+{"id": "h17", "type": "keyword", "question": "How many recovery codes do I get with two factor authentication?", "relevant": ["two-factor-authentication#recovery-codes"]}
+{"id": "h18", "type": "keyword", "question": "What can the Billing role do?", "relevant": ["users-and-roles#the-four-roles"]}
+{"id": "h19", "type": "keyword", "question": "What is the monthly fee for Premium?", "relevant": ["plans-and-upgrades#the-two-plans"]}
+{"id": "h20", "type": "keyword", "question": "What is the API rate limit per key?", "relevant": ["api-keys-and-webhooks#rate-limits"]}
+{"id": "h21", "type": "keyword", "question": "How many rows can a CSV export contain?", "relevant": ["reports-and-export#exporting-shipments"]}
+{"id": "h22", "type": "keyword", "question": "Can we add our own logo to receiver emails?", "relevant": ["notifications#branding-receiver-emails"]}
+{"id": "h23", "type": "keyword", "question": "How quickly is a formal complaint acknowledged?", "relevant": ["escalation-and-complaints#formal-complaints"]}
+{"id": "h24", "type": "keyword", "question": "What temperature range does the cold chain service keep?", "relevant": ["fragile-and-cold-chain#cold-chain-service"]}
+{"id": "h25", "type": "paraphrase", "question": "I bought the yearly subscription and want out halfway through, do I get anything back?", "relevant": ["refunds#annual-plan-refunds"]}
+{"id": "h26", "type": "paraphrase", "question": "My bank statement shows the same amount twice but one says pending", "relevant": ["duplicate-charges-and-disputes#pending-holds-on-a-card"]}
+{"id": "h27", "type": "paraphrase", "question": "You charged me more because you say my box was heavier than I entered", "relevant": ["duplicate-charges-and-disputes#reweigh-surcharges"]}
+{"id": "h28", "type": "paraphrase", "question": "We haven't paid last month's bill yet, what happens now?", "relevant": ["payment-methods#late-payment-of-an-invoice"]}
+{"id": "h29", "type": "paraphrase", "question": "I don't have a printer, how do I get the sticker for the box?", "relevant": ["booking-a-collection#labels"]}
+{"id": "h30", "type": "paraphrase", "question": "Nobody turned up to pick up our boxes today", "relevant": ["collection-windows#if-the-driver-did-not-come"]}
+{"id": "h31", "type": "paraphrase", "question": "It says in transit for two days now and nothing has moved, is it gone?", "relevant": ["tracking-statuses#what-each-status-means", "tracking-statuses#tracking-shows-no-updates"]}
+{"id": "h32", "type": "paraphrase", "question": "It never showed up but your site says it was handed over", "relevant": ["lost-shipments#delivered-but-not-received"]}
+{"id": "h33", "type": "paraphrase", "question": "My stuff got wet in the rain", "relevant": ["damaged-items#water-damage"]}
+{"id": "h34", "type": "paraphrase", "question": "The box came crushed, should I have taken it from the driver?", "relevant": ["damaged-items#signing-for-a-damaged-parcel"]}
+{"id": "h35", "type": "paraphrase", "question": "I opened the door to a package with somebody else's name on it", "relevant": ["wrong-items-and-returns#wrong-parcel-delivered"]}
+{"id": "h36", "type": "paraphrase", "question": "Is it ok to send things in a box I already got from another shop?", "relevant": ["packaging-rules#reusing-old-boxes"]}
+{"id": "h37", "type": "paraphrase", "question": "Can I send a few bottles of wine to a client?", "relevant": ["prohibited-goods#restricted-goods-that-need-approval"]}
+{"id": "h38", "type": "paraphrase", "question": "The person abroad is being asked to pay money before they hand over the parcel", "relevant": ["international-shipping#duties-and-taxes"]}
+{"id": "h39", "type": "paraphrase", "question": "The customer was out both times you tried, where is the parcel now?", "relevant": ["addresses-and-redelivery#delivery-attempts"]}
+{"id": "h40", "type": "paraphrase", "question": "Can you just leave it in the shed if I'm not home?", "relevant": ["addresses-and-redelivery#safe-place-delivery"]}
+{"id": "h41", "type": "paraphrase", "question": "Someone signed for it and it wasn't me", "relevant": ["proof-of-delivery#disputing-a-signature"]}
+{"id": "h42", "type": "paraphrase", "question": "I typed my password wrong too many times and now I can't get in", "relevant": ["login-and-security#locked-accounts"]}
+{"id": "h43", "type": "paraphrase", "question": "I dropped my phone in a lake and the code app was on it", "relevant": ["two-factor-authentication#lost-phone"]}
+{"id": "h44", "type": "paraphrase", "question": "A colleague left the company, how do I stop them getting into the portal?", "relevant": ["users-and-roles#adding-and-removing-users"]}
+{"id": "h45", "type": "paraphrase", "question": "We want to go back to the free tier", "relevant": ["plans-and-upgrades#downgrading"]}
+{"id": "h46", "type": "paraphrase", "question": "Your system stopped calling our server when parcels are delivered", "relevant": ["api-keys-and-webhooks#webhooks"]}
+{"id": "h47", "type": "paraphrase", "question": "The weekly spreadsheet didn't land in my inbox this Monday", "relevant": ["reports-and-export#why-a-report-is-missing"]}
+{"id": "h48", "type": "paraphrase", "question": "Are you open on Saturday if I need to talk to someone?", "relevant": ["service-hours#support-hours"]}
+{"id": "h49", "type": "typo", "question": "how long do I have to ask for a full refnud", "relevant": ["refunds#refund-window"]}
+{"id": "h50", "type": "typo", "question": "how do I dispute an invoce line", "relevant": ["duplicate-charges-and-disputes#disputing-an-invoice-line"]}
+{"id": "h51", "type": "typo", "question": "can you add a VAT numbr to my invoice and reisue it", "relevant": ["invoices-and-vat#adding-a-purchase-order-or-vat-number"]}
+{"id": "h52", "type": "typo", "question": "my card was declind at booking", "relevant": ["payment-methods#when-a-card-payment-fails"]}
+{"id": "h53", "type": "typo", "question": "how to set up recuring colections", "relevant": ["booking-a-collection#recurring-collections"]}
+{"id": "h54", "type": "typo", "question": "do you do saterday collection", "relevant": ["collection-windows#saturday-collections"]}
+{"id": "h55", "type": "typo", "question": "trackng numbr not found", "relevant": ["tracking-statuses#tracking-number-does-not-work"]}
+{"id": "h56", "type": "typo", "question": "when is a shipmnt declared lost", "relevant": ["lost-shipments#when-a-shipment-is-declared-lost"]}
+{"id": "h57", "type": "typo", "question": "how long to report damged items", "relevant": ["damaged-items#reporting-window"]}
+{"id": "h58", "type": "typo", "question": "reciever refused the parcel at the door", "relevant": ["wrong-items-and-returns#refused-deliveries"]}
+{"id": "h59", "type": "typo", "question": "rules for packing a palet", "relevant": ["packaging-rules#pallets"]}
+{"id": "h60", "type": "typo", "question": "can I send perisable food", "relevant": ["prohibited-goods#perishable-food"]}
+{"id": "h61", "type": "typo", "question": "parcel held by costums, how long", "relevant": ["international-shipping#held-by-customs"]}
+{"id": "h62", "type": "typo", "question": "storage fes for a held parcel", "relevant": ["addresses-and-redelivery#storage-fees"]}
+{"id": "h63", "type": "typo", "question": "how long are delivery fotos kept", "relevant": ["proof-of-delivery#delivery-photos"]}
+{"id": "h64", "type": "typo", "question": "how to change my login emial adress", "relevant": ["login-and-security#changing-the-login-email"]}
+{"id": "h65", "type": "typo", "question": "authenticater codes not working", "relevant": ["two-factor-authentication#codes-not-working"]}
+{"id": "h66", "type": "typo", "question": "bulk user improt from spreadsheat", "relevant": ["users-and-roles#bulk-user-import"]}
+{"id": "h67", "type": "typo", "question": "how do I upgarde to premuim", "relevant": ["plans-and-upgrades#upgrading"]}
+{"id": "h68", "type": "typo", "question": "how to revok an API key", "relevant": ["api-keys-and-webhooks#revoking-and-rotating-keys"]}
+{"id": "h69", "type": "typo", "question": "schedual a weekly report", "relevant": ["reports-and-export#scheduling-a-report"]}
+{"id": "h70", "type": "typo", "question": "reciever wants to unsubscibe from texts", "relevant": ["notifications#unsubscribing"]}
+{"id": "h71", "type": "typo", "question": "how do I request a copy of my personel data", "relevant": ["data-privacy#requests-for-a-copy-of-personal-data"]}
+{"id": "h72", "type": "typo", "question": "packing glas and cermics", "relevant": ["fragile-and-cold-chain#packing-glass-and-ceramics"]}

@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../templates/security-one-pager.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,12 +100,12 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রেফারেন্স</div>
-      <h1 id="security-one-pager-use-case">Security one pager: [Use case]<a class="anchor" href="#security-one-pager-use-case" title="Permanent link">#</a></h1>
+      <h1 id="security-one-pager-use-case">Security one pager: [Use case]<a class="anchor" aria-label="এই অংশের লিংক" href="#security-one-pager-use-case">#</a></h1>
 <p>সপ্তাহ 0 তেই এটা কাস্টমারের সিকিউরিটি টিমের হাতে দাও, ওরা চাওয়ার আগেই। প্রত্যেক রিভিউয়ার যে প্রশ্নগুলো দিয়ে শুরু করেন, এটা সেগুলোর উত্তর দিয়ে রাখে, তাই রিভিউ সোজা কঠিন জায়গা থেকে শুরু হয়। এক পাতা আর সাথে data flow এর টেবিল, এর মধ্যেই রাখো। প্রতিটা কথা সত্যি আর যাচাই করার মতো হতে হবে: provider এর শর্তগুলো contract আর provider এর প্রকাশিত documentation থেকে নাও, কখনোই স্মৃতি থেকে না। আন্দাজে না লিখে লেখো "নিশ্চিত করা হবে"। পূরণ করা উদাহরণ: <a href="../../bn/case-study/documents.html#10-security-one-pager">case study এর ডকুমেন্ট</a>।</p>
 <p><strong>কাস্টমার:</strong>  <strong>ভার্সন:</strong>  <strong>তারিখ:</strong>  <strong>লেখক (FDE):</strong>  <strong>কাস্টমারের সিকিউরিটি রিভিউয়ার:</strong>  <strong>রিভিউয়ের অবস্থা:</strong> শুরু হয়নি / রিভিউ চলছে / pilot এর জন্য অনুমোদিত / production এর জন্য অনুমোদিত</p>
-<h2 id="1-what-it-does">1. এটা কী করে<a class="anchor" href="#1-what-it-does" title="Permanent link">#</a></h2>
+<h2 id="1-what-it-does">1. এটা কী করে<a class="anchor" aria-label="এই অংশের লিংক" href="#1-what-it-does">#</a></h2>
 <p>সহজ ভাষায় দুই বা তিন লাইন। কারা ব্যবহার করেন, এটা কী পড়ে, কী তৈরি করে, আর কিছু ঘটার আগে কোনো মানুষ output টা রিভিউ করেন কি না।</p>
-<h2 id="2-architecture-summary">2. Architecture এর সারাংশ<a class="anchor" href="#2-architecture-summary" title="Permanent link">#</a></h2>
+<h2 id="2-architecture-summary">2. Architecture এর সারাংশ<a class="anchor" aria-label="এই অংশের লিংক" href="#2-architecture-summary">#</a></h2>
 <ul>
 <li><strong>কোথায় চলে:</strong> (কাস্টমারের cloud account / আমাদের hosted service / on premises), region</li>
 <li><strong>Component:</strong></li>
@@ -113,7 +113,7 @@
 <li><strong>Network path:</strong> কে কাকে call করে, কিসের ওপর দিয়ে (যেমন HTTPS / TLS), কাস্টমারের network থেকে কোনো traffic বাইরে যায় কি না</li>
 <li><strong>Diagram:</strong> লিংক</li>
 </ul>
-<h2 id="3-data-flow">3. Data flow<a class="anchor" href="#3-data-flow" title="Permanent link">#</a></h2>
+<h2 id="3-data-flow">3. Data flow<a class="anchor" aria-label="এই অংশের লিংক" href="#3-data-flow">#</a></h2>
 <p>প্রতি ধরনের ডেটার জন্য একটা row। কোনো field দরকার না হলে সেটা পাঠিও না।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -163,7 +163,7 @@
 </table></div>
 <p><strong>যে ডেটা কখনোই পাঠানো হয় না:</strong> (যেমন payment card নম্বর, password, স্বাস্থ্য সংক্রান্ত ডেটা)</p>
 <p><strong>Data minimisation:</strong> model দেখার আগে কী mask করা হয় বা বাদ দেওয়া হয়।</p>
-<h2 id="4-retention-and-deletion">4. Retention আর deletion<a class="anchor" href="#4-retention-and-deletion" title="Permanent link">#</a></h2>
+<h2 id="4-retention-and-deletion">4. Retention আর deletion<a class="anchor" aria-label="এই অংশের লিংক" href="#4-retention-and-deletion">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -213,7 +213,7 @@
 </tbody>
 </table></div>
 <p><strong>Pilot শেষে:</strong> কী মোছা হবে, কী বুঝিয়ে দেওয়া হবে, কবের মধ্যে।</p>
-<h2 id="5-access">5. অ্যাক্সেস<a class="anchor" href="#5-access" title="Permanent link">#</a></h2>
+<h2 id="5-access">5. অ্যাক্সেস<a class="anchor" aria-label="এই অংশের লিংক" href="#5-access">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -268,7 +268,7 @@
 <li><strong>Least privilege:</strong> service account শুধু ___ পড়তে পারে, আর ___ করতে পারে না</li>
 <li><strong>Audit log:</strong> কী রেকর্ড হয়, কোথায়, কত দিন</li>
 </ul>
-<h2 id="6-model-and-provider">6. Model আর provider<a class="anchor" href="#6-model-and-provider" title="Permanent link">#</a></h2>
+<h2 id="6-model-and-provider">6. Model আর provider<a class="anchor" aria-label="এই অংশের লিংক" href="#6-model-and-provider">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -320,7 +320,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="7-what-the-model-can-and-cannot-do">7. Model কী পারে আর কী পারে না<a class="anchor" href="#7-what-the-model-can-and-cannot-do" title="Permanent link">#</a></h2>
+<h2 id="7-what-the-model-can-and-cannot-do">7. Model কী পারে আর কী পারে না<a class="anchor" aria-label="এই অংশের লিংক" href="#7-what-the-model-can-and-cannot-do">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -357,7 +357,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="8-prompt-injection-and-misuse-defences">8. Prompt injection আর অপব্যবহার ঠেকানোর ব্যবস্থা<a class="anchor" href="#8-prompt-injection-and-misuse-defences" title="Permanent link">#</a></h2>
+<h2 id="8-prompt-injection-and-misuse-defences">8. Prompt injection আর অপব্যবহার ঠেকানোর ব্যবস্থা<a class="anchor" aria-label="এই অংশের লিংক" href="#8-prompt-injection-and-misuse-defences">#</a></h2>
 <p>Model যে লেখা পড়ে (টিকেট, ডকুমেন্ট, ওয়েব পেজ), তার ভেতরে কোনো attacker এর লেখা নির্দেশ থাকতে পারে। ধরে নাও থাকবেই।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -416,7 +416,7 @@
 </tbody>
 </table></div>
 <p><strong>জানা residual risk:</strong> এখনো কী ভুল হতে পারে, আর এই pilot এর জন্য সেটা কেন মেনে নেওয়া যায়।</p>
-<h2 id="9-incidents">9. Incident<a class="anchor" href="#9-incidents" title="Permanent link">#</a></h2>
+<h2 id="9-incidents">9. Incident<a class="anchor" aria-label="এই অংশের লিংক" href="#9-incidents">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -451,7 +451,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="10-open-items">10. খোলা আইটেম<a class="anchor" href="#10-open-items" title="Permanent link">#</a></h2>
+<h2 id="10-open-items">10. খোলা আইটেম<a class="anchor" aria-label="এই অংশের লিংক" href="#10-open-items">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -472,7 +472,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="11-approval">11. অনুমোদন<a class="anchor" href="#11-approval" title="Permanent link">#</a></h2>
+<h2 id="11-approval">11. অনুমোদন<a class="anchor" aria-label="এই অংশের লিংক" href="#11-approval">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -527,12 +527,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

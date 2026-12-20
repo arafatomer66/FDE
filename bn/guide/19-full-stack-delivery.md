@@ -2,7 +2,7 @@
 
 > **সময়:** প্রায় 10 ঘণ্টা · **আগে পড়ো:** মডিউল 02, 04, 09, 18 · **শেষে পারবে:** API, database, টেস্ট, eval gate আর rollback প্ল্যান সহ একটা ছোট AI সার্ভিস কাস্টমার এর environment এ ship করতে
 
-pilot মরে শেষ মাইলে এসে: prototype তোমার ল্যাপটপে দিব্যি চলে, কিন্তু কাস্টমার এর environment এ আর কখনো পৌঁছায় না। এই মডিউলে আছে সত্যিকারের কিছু ship করার কাজের stack আর process: API, database, frontend, টেস্ট, code review, CI/CD, deployment।
+pilot মরে শেষ মাইলে এসে: prototype তোমার ল্যাপটপে দিব্যি চলে, কিন্তু কাস্টমার এর environment এ আর কখনো পৌঁছায় না। এই মডিউলে আছে সত্যিকারের কিছু ship করার কাজের stack আর process: API, database, frontend, টেস্ট, code রিভিউ, CI/CD, deployment।
 
 একটা framework এ ওস্তাদ হওয়ার দরকার নেই। দরকার একটা ভরসার রাস্তা যেটা তুমি বারবার হাঁটতে পারো, আর কাস্টমার আগে থেকে যা ব্যবহার করছে সেটা পড়ে বুঝে নেওয়ার ক্ষমতা।
 
@@ -52,15 +52,20 @@ class DraftResponse(BaseModel):
 def create_draft(req: DraftRequest) -> DraftResponse:
     response = client.messages.create(
         model="claude-opus-5-5",
-        max_tokens=1024,
+        max_tokens=4096,                       # thinking counts toward this, so leave room
+        output_config={"effort": "medium"},    # set it, don't inherit the default
         system="Draft a short, friendly support reply. If unsure, say a human will follow up.",
         messages=[{"role": "user", "content": req.text}],
     )
     if response.stop_reason == "refusal":
         raise HTTPException(422, "Model declined this ticket, route to a human")
+    if response.stop_reason != "end_turn":     # max_tokens or anything unexpected
+        raise HTTPException(502, f"No complete draft (stop_reason={response.stop_reason}), route to a human")
     text = "".join(b.text for b in response.content if b.type == "text")
     return DraftResponse(ticket_id=req.ticket_id, draft=text, model=response.model)
 ```
+
+এখানে দুটো খুঁটিনাটি সহজেই চোখ এড়িয়ে যায়। এখনকার Claude model এ thinking সবসময় চালু, আর তার token ও `max_tokens` এর মধ্যেই গোনা হয়। তাই 1024 এর মতো limit ড্রাফট শেষ হওয়ার আগেই ফুরিয়ে যেতে পারে, এমনকি শুরু হওয়ার আগেও। আর মাঝপথে কাটা পড়া reply কোনো error না: ওটা আসে 200 নিয়ে, সাথে `stop_reason: "max_tokens"`। শুধু refusal চেক করলে আধখানা বাক্য agent এর কাছে চলে যায় পুরো ড্রাফট সেজে। তাই এখানে সফল বলতে শুধু `end_turn`, বাকি সব যায় মানুষের কাছে।
 
 ### রিপ্লাই streaming করা
 
@@ -93,7 +98,8 @@ async def stream_draft(req: DraftRequest) -> StreamingResponse:
         try:
             async with client.messages.stream(
                 model="claude-opus-5-5",
-                max_tokens=1024,
+                max_tokens=4096,
+                output_config={"effort": "medium"},
                 system="Draft a short, friendly support reply. If unsure, say a human will follow up.",
                 messages=[{"role": "user", "content": req.text}],
             ) as stream:
@@ -128,7 +134,7 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 
 - **async client ব্যবহার করো।** async endpoint এর ভেতরে একটা blocking call ওই worker এর বাকি সব request জমিয়ে দেয়
 - **প্রথম byte চলে যাওয়ার পর error হলে status code আর বদলানো যায় না।** 200 ততক্ষণে চলে গেছে। এজন্যই একটা `error` event আছে, আর এজন্যই frontend কে সেটা সামলাতে হবে
-- **`done` event এ `stop_reason` দেখে নাও।** refusal হলে বা `max_tokens` এ কাটা পড়লেও stream স্বাভাবিকভাবেই শেষ হয়
+- **`done` event এ `stop_reason` দেখে নাও।** refusal হলে বা `max_tokens` এ কাটা পড়লেও stream স্বাভাবিকভাবেই শেষ হয়। Frontend ড্রাফটটা রাখে শুধু `end_turn` পেলে। আর যা ই আসুক, আধা লেখাটা ফেলে দিয়ে দেখায় "ড্রাফট নেই, এটা হাতে সামলান"
 - **Proxy রা buffer করে।** `X-Accel-Buffering: no` header টা nginx কে বলে stream আটকে না রাখতে। ওদের load balancer এর নিজের idle timeout থাকতে পারে, তাই শুধু localhost এ না, আসল network এর রাস্তা দিয়ে টেস্ট করো
 - **Browser এর built in `EventSource` শুধু GET পারে।** এরকম POST এর বেলায় frontend `fetch` দিয়ে response body টা stream হিসেবে পড়ে
 - **যেটা আগে validate করতেই হবে, সেটা stream কোরো না।** output কে যদি কারো চোখে পড়ার আগে কোনো চেক পার হতে হয় (structured data, policy চেক), তাহলে পুরোটা generate করো, validate করো, তারপর ফেরত দাও
@@ -139,38 +145,120 @@ data: {"stop_reason": "end_turn", "output_tokens": 42}
 - **প্রতিটা AI interaction জমিয়ে রাখো:** input এর reference, prompt version, model, output, token, latency, ইউজারের ফিডব্যাক। এটাই তোমার eval এর সোনার খনি আর audit trail
 - **Migration** থাকবে কোডে (Alembic, Prisma, Flyway), production এ কখনো হাতে হাতে না
 - যেটা দিয়ে filter করো তাতে **index**। আসল volume এ query plan দেখে নাও
-- **Least privilege:** অ্যাপের DB user শুধু ততটুকুই পারবে যতটুকু অ্যাপের দরকার। AI এর read এর জন্য read replica
+- **Least privilege:** অ্যাপের DB ইউজার শুধু ততটুকুই পারবে যতটুকু অ্যাপের দরকার। AI এর read এর জন্য read replica
 - production এর ওপর **model কে কখনো raw SQL লিখতে দিও না**
 
 ### pgvector দিয়ে semantic search
 
-Semantic search লেখা খোঁজে মানে ধরে, হুবহু শব্দ ধরে না। তুমি লেখাকে vector (embedding) বানাও, তারপর মিল দেখে খোঁজো।
+Semantic search লেখা খোঁজে মানে ধরে, হুবহু শব্দ ধরে না। Keyword search খোঁজে হুবহু শব্দ আর code। Harbor Freight এর policy page গুলোতে দুটোই লাগে: "my box showed up crushed" দিয়ে damaged item policy টা খুঁজে পেতে হবে, অথচ ওখানে "crushed" শব্দটাই নেই। আবার "carrier code NX" দিয়ে খুঁজে পেতে হবে সেই একটা প্যারাগ্রাফ যেখানে "NX" লেখা আছে। Pipeline এ পাঁচটা ধাপ, আর প্রতিটাই আলাদাভাবে ভুল হতে পারে: chunk, embed, দুইভাবে search, fuse, rerank। ল্যাব [`11_hybrid_retrieval.py`](../../labs/11_hybrid_retrieval.py) পাঁচটাই চালায় 100 এর বেশি chunk এর উপর, আর আগে ও পরে recall@k আর MRR print করে, কোনো database লাগে না। নিচে একই জিনিস Postgres এ।
+
+**1. Chunk।** Chunk হলো সেই একক যেটা তুমি retrieve করে prompt এ বসাও। বেশি বড় হলে উত্তরটা আজেবাজে লেখার ভিড়ে চাপা পড়ে, বেশি ছোট হলে আসল বাক্যটা তার context হারায়। আমি শুরু করি এভাবে: heading ধরে ভাগ করো, প্রতিটা chunk এর ভেতরে page এর title আর heading রাখো, আর লম্বা section হলে তবেই সেটাকে প্যারাগ্রাফের ফাঁকে আরও ভাগ করো, একটু overlap রেখে।
+
+```python
+import re
+
+def chunk_markdown(doc_id: str, title: str, text: str, max_chars: int = 1500) -> list[dict]:
+    chunks = []
+
+    def add(heading: str, paragraphs: list[str]) -> None:
+        label = f"{title} > {heading}"
+        chunks.append({"doc_id": doc_id, "title": label,
+                       "body": label + "\n\n" + "\n\n".join(paragraphs)})
+
+    for section in re.split(r"\n(?=#{1,3} )", text):          # split before each heading
+        heading, _, body = section.partition("\n")
+        heading = heading.lstrip("# ").strip()
+        piece: list[str] = []
+        for p in (p.strip() for p in body.split("\n\n") if p.strip()):
+            if piece and sum(len(x) for x in piece) + len(p) > max_chars:
+                add(heading, piece)
+                piece = piece[-1:]                             # one paragraph of overlap
+            piece.append(p)
+        if piece:
+            add(heading, piece)
+    return chunks
+```
+
+Title টা ইচ্ছা করেই body র ভেতরে ঢোকানো। যে chunk শুধু বলে "Report it within 48 hours", সেটা search এ কোনো কাজের না, যদি না সাথে এটাও বলে যে ওটা "Delivery policy > Damaged items" থেকে নেওয়া।
+
+**2. Embed।** একটা embedding model একটা লেখাকে সংখ্যার তালিকা বানিয়ে দেয়, এমনভাবে যে কাছাকাছি মানের লেখাগুলো কাছাকাছি গিয়ে পড়ে। এই provider বাছাইটা chat model থেকে আলাদা। Claude embedding বানায় না। Anthropic এর docs এ Voyage AI এর মতো provider দের কথা বলা আছে, আর প্রতিটা cloud এরই একটা আছে। মানে কাস্টমারের security রিভিউ এর জন্য আরও একটা vendor বা service, আরও একটা দাম, আর ডেটা যদি ওদের সীমানার বাইরে যেতে না পারে তাহলে আরও একটা জিনিস যেটাকে সীমানার ভেতরেই চলতে হবে। এটাকে একটা function এর পেছনে লুকিয়ে রাখো, যাতে বদলে ফেলা যায়। ল্যাব 11 ও এভাবেই একটা বদলি (stand in) দিয়ে offline চলে:
+
+```python
+def embed(texts: list[str], kind: str) -> list[list[float]]:
+    """kind is "document" or "query". Some embedding models treat the two differently."""
+    raise NotImplementedError("call the embedding provider the customer approved")
+```
+
+যে নিয়মগুলো ভোগান্তি বাঁচায়: ডকুমেন্ট আর query একই model দিয়ে embed করো, প্রতিটা vector এর পাশে model এর নাম জমিয়ে রাখো, আর model বদলালে সবকিছু আবার embed করো, কারণ দুই model এর vector একটার সাথে আরেকটার তুলনা চলে না।
+
+**3. দুইভাবেই জমাও আর index করো।**
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS vector;
 
 CREATE TABLE doc_chunks (
-  id          bigserial PRIMARY KEY,
-  doc_id      text NOT NULL,
-  title       text,
-  body        text NOT NULL,
-  embedding   vector(1024),          -- size depends on your embedding model
-  updated_at  timestamptz DEFAULT now()
+  id           bigserial PRIMARY KEY,
+  doc_id       text NOT NULL,
+  title        text,
+  body         text NOT NULL,
+  embedding    vector(1024),          -- size depends on your embedding model
+  embed_model  text NOT NULL,
+  tsv          tsvector GENERATED ALWAYS AS (to_tsvector('english', body)) STORED,
+  updated_at   timestamptz DEFAULT now()
 );
-CREATE INDEX ON doc_chunks USING hnsw (embedding vector_cosine_ops);
+CREATE INDEX ON doc_chunks USING hnsw (embedding vector_cosine_ops);   -- meaning
+CREATE INDEX ON doc_chunks USING gin (tsv);                            -- words
+```
 
--- nearest chunks to a query embedding
-SELECT doc_id, title, body
-FROM doc_chunks
-ORDER BY embedding <=> $1
+**4. দুইভাবে খোঁজো আর fuse করো।** Vector search আর keyword search আলাদা করে চালাও, প্রতিটা থেকে উপরের 20 টা নাও, তারপর দুই তালিকা মিলিয়ে ফেলো। দুই search এর score একই মাপে থাকে না, তাই ওগুলো যোগ কোরো না। Reciprocal rank fusion (RRF) শুধু অবস্থান দেখে: প্রতিটা তালিকা একটা chunk কে দেয় `1 / (60 + its rank)`, আর তুমি সেগুলো যোগ করো। 60 হলো প্রচলিত constant। এটা থাকায় কোনো এক তালিকার প্রথম স্থান বাকি সবকিছুকে ছাপিয়ে যেতে পারে না।
+
+```sql
+-- $1 = query embedding, $2 = the key terms of the query as text
+WITH vec AS (
+  SELECT id, row_number() OVER (ORDER BY embedding <=> $1) AS rank
+  FROM doc_chunks
+  ORDER BY embedding <=> $1
+  LIMIT 20
+),
+kw AS (
+  SELECT id, row_number() OVER (ORDER BY ts_rank_cd(tsv, q) DESC) AS rank
+  FROM doc_chunks, websearch_to_tsquery('english', $2) AS q
+  WHERE tsv @@ q
+  ORDER BY ts_rank_cd(tsv, q) DESC
+  LIMIT 20
+)
+SELECT c.id, c.doc_id, c.title, c.body,
+       coalesce(1.0 / (60 + vec.rank), 0) + coalesce(1.0 / (60 + kw.rank), 0) AS rrf_score
+FROM vec
+FULL OUTER JOIN kw USING (id)
+JOIN doc_chunks c USING (id)
+ORDER BY rrf_score DESC
 LIMIT 5;
 ```
 
+হাতে কষা সংখ্যা: যে chunk দুই তালিকাতেই 1 নম্বরে, তার score 1/61 + 1/61 = 0.0328। যে chunk 3 আর 2 নম্বরে, তার score 1/63 + 1/62 = 0.0320। যে chunk এক তালিকায় 1 নম্বরে আর অন্যটায় নেই, তার score 0.0164। মানে দুই search একমত হলে সেটা একটা একলা প্রথম স্থানকে হারিয়ে দেয়, আর তুমি এটাই চাও।
+
+Keyword এর অর্ধেকটা নিয়ে দুটো সোজা কথা। Postgres এর full text ranking BM25 না। BM25 হলো সেই ranking function যা বেশিরভাগ search engine ব্যবহার করে, আর ল্যাব 11 এ এটাই implement করা। শুরু করার জন্য Postgres এরটা যথেষ্ট ভালো। Keyword এর মানই যদি আটকে দেয়, তখন ওই অর্ধেকটা একটা search engine এ বা কোনো BM25 extension এ সরিয়ে নাও। আর `websearch_to_tsquery` চায় প্রতিটা শব্দই মিলুক, তাই ওকে দাও মূল শব্দগুলো (order number, product code, policy র নাম), কাস্টমারের পুরো বাক্যটা না।
+
+একই fusion Python এ, যখন দুই তালিকা আসে আলাদা দুটো সিস্টেম থেকে:
+
+```python
+def rrf(ranked_lists: list[list[int]], k: int = 60, top: int = 5) -> list[int]:
+    scores: dict[int, float] = {}
+    for ranked in ranked_lists:
+        for rank, chunk_id in enumerate(ranked, start=1):
+            scores[chunk_id] = scores.get(chunk_id, 0.0) + 1 / (k + rank)
+    return sorted(scores, key=scores.get, reverse=True)[:top]
+```
+
+**5. Rerank করো, যদি সংখ্যা বলে দরকার আছে।** প্রথম ধাপটা বানানো পুরো table এর উপর দ্রুত চলার জন্য। Reranker হলো দ্বিতীয় একটা ধীর ধাপ, শুধু 20 টার মতো candidate এর উপর: একটা model query আর প্রতিটা chunk একসাথে পড়ে score দেয় chunk টা কতটা ভালো উত্তর দিচ্ছে, আর তুমি সেরা 5 টা রাখো। আলাদা একটা reranking model নিতে পারো (এটাও আলাদা একটা provider বাছাই, প্রায়ই embedding এর vendor এর কাছ থেকেই), নয়তো ছোট একটা LLM call যা প্রতিটা chunk এর জন্য একটা relevance score ফেরত দেয়। এতে প্রতিটা query তে latency আর খরচ বাড়ে। তাই এটা যোগ করো শুধু তখন, যখন recall@20 ভালো অথচ recall@5 বা MRR ভালো না, মানে ঠিক chunk টা পাওয়া যাচ্ছে কিন্তু নিচে চাপা পড়ে আছে।
+
+**প্রতিটা ধাপ মাপো।** 50 টা আসল প্রশ্ন লেখো, ঠিক chunk চিহ্ন দিয়ে (metric গুলো মডিউল 09 এ আছে)। তারপর একই প্রশ্নে তুলনা করো: শুধু vector, শুধু keyword, fused, আর fused সাথে rerank। ধরেই নাও প্রতিটা আলাদা আলাদা প্রশ্নে জিতবে: keyword জিতবে code, নাম আর ID তে, vector জিতবে অন্য ভাষায় বলা একই কথায়। তোমার ডেটায় fusion যদি দুটোকেই হারাতে না পারে, তাহলে বাড়তি এই যন্ত্রপাতি ship কোরো না।
+
 কাজের নিয়ম:
-- আলাদা একটা embeddings model ব্যবহার করো (Claude embedding বানায় না। Anthropic এর docs এ Voyage AI এর মতো provider দের কথা বলা আছে, আর প্রতিটা cloud এরই একটা আছে)
-- **Hybrid search** (vector + keyword, যেমন Postgres full text) সাধারণত আলাদা আলাদা যেকোনোটার চেয়ে ভালো করে, বিশেষ করে product code, নাম, ID এর বেলায়
-- মানে ধরে chunk করো (section, heading), আর প্রতিটা chunk এর সাথে title টা রাখো
-- ডকুমেন্ট বদলালে আবার embed করো। `updated_at` আর embedding model এর নাম জমিয়ে রাখো
+- Permission আর ডকুমেন্টের status ধরে filter করো SQL এর `WHERE` এ, দুই অর্ধেকেই, ranking এর আগে। Harbor Freight এ সপ্তাহ 4 এর ভুলটা ছিল একটা পুরোনো policy page, যা তখনো index এ রয়ে গিয়েছিল
+- ডকুমেন্ট বদলালে আবার embed করো। কোনটা বাসি হয়ে গেছে সেটা বলে দেয় `updated_at` আর `embed_model`
+- প্রতিটা উত্তরের জন্য retrieve করা chunk ID গুলো trace এ রেখে দাও, যাতে একটা ভুল উত্তর ধরে বের করা যায় সমস্যাটা search এর নাকি prompt এর
 - অন্য কিছু tune করার আগে 50 টা আসল প্রশ্নে retrieval hit rate মেপে নাও
 
 ## Software quality engineering
@@ -199,13 +287,16 @@ model এর output একেক বার একেক রকম আসে, ট
 def draft_reply(client, ticket_text: str, model: str = "claude-opus-5-5") -> dict:
     response = client.messages.create(
         model=model,
-        max_tokens=1024,
+        max_tokens=4096,
+        output_config={"effort": "medium"},
         system="Draft a short, friendly support reply. If unsure, say a human will follow up.",
         messages=[{"role": "user", "content": ticket_text}],
     )
-    if response.stop_reason == "refusal":
-        return {"status": "needs_human", "draft": ""}
+    if response.stop_reason != "end_turn":   # refusal, max_tokens, anything unexpected
+        return {"status": "needs_human", "draft": "", "reason": response.stop_reason}
     text = "".join(b.text for b in response.content if b.type == "text")
+    if not text.strip():
+        return {"status": "needs_human", "draft": "", "reason": "empty"}
     return {"status": "ok", "draft": text}
 ```
 
@@ -243,6 +334,22 @@ def test_returns_the_draft_text():
 def test_refusal_goes_to_a_human():
     client = FakeClient(stop_reason="refusal")
     assert draft_reply(client, "anything")["status"] == "needs_human"
+
+
+def test_cut_off_draft_is_not_a_draft():
+    client = FakeClient(text="Hi Rina, sorry about the", stop_reason="max_tokens")
+    assert draft_reply(client, "anything") == {"status": "needs_human", "draft": "", "reason": "max_tokens"}
+
+
+def test_empty_reply_goes_to_a_human():
+    assert draft_reply(FakeClient(text="  "), "anything")["status"] == "needs_human"
+
+
+def test_limit_and_effort_are_set():
+    client = FakeClient(text="ok")
+    draft_reply(client, "anything")
+    call = client.messages.calls[0]
+    assert call["max_tokens"] >= 4096 and call["output_config"] == {"effort": "medium"}
 ```
 
 ড্রাফট ভালো কি না, এই টেস্টগুলো সে ব্যাপারে কিছুই বলে না। এরা প্রমাণ করে model refuse করলে, timeout হলে বা অদ্ভুত কিছু ফেরত দিলে তোমার কোড ঠিক কাজটাই করে। ব্যর্থতার প্রতিটা রাস্তার জন্য একটা করে লেখো।
@@ -263,6 +370,8 @@ if pass_rate < BAR or refund_promises > MUST_BE_ZERO:
     sys.exit(1)
 ```
 
+এটা সবচেয়ে সরল রূপ, bar বসানো score এর উপরেই। ল্যাব [`05_eval_harness.py`](../../labs/05_eval_harness.py) আরও কড়া: ও gate বসায় confidence interval এর নিচের প্রান্তে, আর safety field কে তার নিজের gate দেয় (কখন কোনটা লাগে, মডিউল 09 এ বোঝানো আছে)।
+
 কীভাবে বসালে লোকজন দ্বিতীয় সপ্তাহেই এটা বন্ধ করে দেবে না:
 
 - **দুটো set।** prompt, tool বা model config ছোঁয় এমন প্রতিটা বদলে একটা smoke set (20 থেকে 30 টা কেস, মিনিট দুয়েক)। প্রতিটা release এর আগে আর প্রতি রাতের schedule এ পুরো set
@@ -272,11 +381,11 @@ if pass_rate < BAR or refund_promises > MUST_BE_ZERO:
 - **খরচে লাগাম দাও।** runner এ একটা step limit আর একটা token বাজেট, যাতে একটা বাগ CI তে এক মাসের বাজেট পুড়িয়ে ফেলতে না পারে
 - **Key কে fork থেকে দূরে রাখো।** eval job এর একটা API key লাগে। শুধু বিশ্বস্ত branch এ চালাও, pipeline এর secret store থেকে
 
-## Code review আর recovery
+## Code রিভিউ আর recovery
 
-AI যখন কোডের বড় একটা অংশ লেখে, তখন review ই হয়ে যায় ইঞ্জিনিয়ারিংয়ের মূল স্কিল।
+AI যখন কোডের বড় একটা অংশ লেখে, তখন রিভিউই হয়ে যায় ইঞ্জিনিয়ারিংয়ের মূল স্কিল।
 
-Review করার সময় (তোমার কোড হোক বা agent এর):
+রিভিউ করার সময় (তোমার কোড হোক বা agent এর):
 - spec আর acceptance criteria এর সাথে মেলে?
 - টেস্ট আছে? আর ঠিক জিনিসটাই টেস্ট করছে?
 - Secret, injection, permission, log এ PII?
@@ -338,9 +447,10 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 1. `/v1/drafts` endpoint আর streaming এরটা বানাও। streaming টাকে `curl -N` দিয়ে call করো আর event গুলো আসতে দেখো। **জমা দেবে:** সার্ভিসটা, সাথে [labs/data/tickets.jsonl](../../labs/data/tickets.jsonl) এর একটা টিকেটের raw event output
 2. fake client দিয়ে চারটা রাস্তার unit test লেখো: স্বাভাবিক রিপ্লাই, refusal, API error, খালি টিকেটের লেখা। **জমা দেবে:** একটা পাস করা test run যেটা কোনো network call করে না (প্রমাণ করতে wifi বন্ধ করে দাও)
 3. তিনটা আসল response fixture হিসেবে record করো (পরিষ্কার করে নিও), আর প্রতিটার জন্য একটা replay টেস্ট লেখো। **জমা দেবে:** fixture গুলো আর টেস্টগুলো
-4. [lab 05](../../labs/05_eval_harness.py) কে একটা gate বানাও: মানের নিচে হলে non zero দিয়ে exit করবে, আর আগের run এর পর যে কেসগুলো বদলেছে সেগুলো print করবে। এটাকে একটা pipeline এ জুড়ে দাও (নিজের repo তে GitHub Actions হলেই চলবে)। **জমা দেবে:** একটা সবুজ run, আর ইচ্ছে করে বাজে prompt দিয়ে করানো একটা লাল run
+4. [ল্যাব 05](../../labs/05_eval_harness.py) আগে থেকেই একটা gate: কোনো gate fail করলে ও non zero দিয়ে exit করে, আর ওর `--save` আর `--compare` option দেখায় দুই run এর মাঝে কোন কেসগুলো বদলেছে। এটাকে একটা pipeline এ জুড়ে দাও (নিজের repo তে GitHub Actions হলেই চলবে), যাতে gate fail করলে merge আটকে যায় আর বদলে যাওয়া কেসগুলো job log এ print হয়। **জমা দেবে:** একটা সবুজ run, আর ইচ্ছে করে বাজে prompt দিয়ে করানো একটা লাল run
 5. Postgres যোগ করো: একটা `drafts` table যেখানে টিকেট ID, prompt version, model, output, token, latency আর ফিডব্যাক থাকবে, সাথে একটা migration। **জমা দেবে:** migration টা, আর এমন একটা query যেটা prompt version ধরে thumbs down এর হার দেখায়
 6. এটাকে containerise করো, একটা staging environment এ deploy করো, ড্রাফট করার কাজটা একটা feature flag এর পেছনে রাখো, আর একবার rollback প্র্যাকটিস করো। **জমা দেবে:** তুমি যে "incident" টা সাজিয়েছ তার একটা ছোট post incident note
+7. [ল্যাব 11](../../labs/11_hybrid_retrieval.py) চালাও, তারপর একই জিনিস Postgres এ বানাও: `labs/data/docs/` এর policy page গুলো chunk করো, তোমার বাছা একটা model দিয়ে embed করো, আর উপরের fused query টা চালাও। ঠিক chunk চিহ্ন দিয়ে 50 টা প্রশ্ন লেখো। **জমা দেবে:** শুধু vector, শুধু keyword আর fused এর জন্য recall@5 আর MRR এর একটা টেবিল, সাথে কোন embedding model নিয়েছ আর কেন
 
 ## নিজেকে যাচাই করো
 

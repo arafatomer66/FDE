@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/templates/discovery-questions.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,10 +100,10 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Reference</div>
-      <h1 id="discovery-question-bank">Discovery question bank<a class="anchor" href="#discovery-question-bank" title="Permanent link">#</a></h1>
+      <h1 id="discovery-question-bank">Discovery question bank<a class="anchor" aria-label="Link to this section" href="#discovery-question-bank">#</a></h1>
 <p>Don't ask all of these. Pick ten for each meeting, listen more than you talk, and ask to see the work. Write answers in the person's own words. When you're done, put what you learned into the <a href="../templates/discovery-summary.html">discovery summary</a> and send it the same day.</p>
 <p><strong>Customer:</strong>  <strong>Date:</strong>  <strong>Who I met (name, role):</strong>  <strong>My goal for this meeting:</strong></p>
-<h2 id="which-questions-for-whom">Which questions for whom<a class="anchor" href="#which-questions-for-whom" title="Permanent link">#</a></h2>
+<h2 id="which-questions-for-whom">Which questions for whom<a class="anchor" aria-label="Link to this section" href="#which-questions-for-whom">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -135,7 +135,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="business-goal">Business goal<a class="anchor" href="#business-goal" title="Permanent link">#</a></h2>
+<h2 id="business-goal">Business goal<a class="anchor" aria-label="Link to this section" href="#business-goal">#</a></h2>
 <ul>
 <li>What's the goal behind looking at AI right now?</li>
 <li>If this works brilliantly, what's different in a year?</li>
@@ -143,7 +143,7 @@
 <li>What happens if you do nothing?</li>
 <li>What have you already tried? What happened?</li>
 </ul>
-<h2 id="the-task">The task<a class="anchor" href="#the-task" title="Permanent link">#</a></h2>
+<h2 id="the-task">The task<a class="anchor" aria-label="Link to this section" href="#the-task">#</a></h2>
 <ul>
 <li>Who does this work today? How many people?</li>
 <li>Can you show me how you do it, start to finish?</li>
@@ -154,7 +154,7 @@
 <li>Which cases are easy and which are hard? Roughly what share is each?</li>
 <li>What do your best people do differently?</li>
 </ul>
-<h2 id="data">Data<a class="anchor" href="#data" title="Permanent link">#</a></h2>
+<h2 id="data">Data<a class="anchor" aria-label="Link to this section" href="#data">#</a></h2>
 <ul>
 <li>Where does the input come from? Where does the output go?</li>
 <li>What systems are involved? Who owns each one?</li>
@@ -163,27 +163,27 @@
 <li>Can we get a sample this week?</li>
 <li>Any personal, regulated or confidential data?</li>
 </ul>
-<h2 id="measurement">Measurement<a class="anchor" href="#measurement" title="Permanent link">#</a></h2>
+<h2 id="measurement">Measurement<a class="anchor" aria-label="Link to this section" href="#measurement">#</a></h2>
 <ul>
 <li>How do you measure this work today?</li>
 <li>Is there data we can pull for a baseline (timestamps, volumes, QA scores)?</li>
 <li>What would count as a clear win? What would be a disappointment?</li>
 <li>What must not get worse?</li>
 </ul>
-<h2 id="constraints">Constraints<a class="anchor" href="#constraints" title="Permanent link">#</a></h2>
+<h2 id="constraints">Constraints<a class="anchor" aria-label="Link to this section" href="#constraints">#</a></h2>
 <ul>
 <li>Security, legal or compliance rules we should know about now?</li>
 <li>Which cloud and vendors are approved?</li>
 <li>Who needs to sign off on a pilot? How long does that usually take?</li>
 <li>Timeline pressures? Any freeze periods?</li>
 </ul>
-<h2 id="money-and-timing">Money and timing<a class="anchor" href="#money-and-timing" title="Permanent link">#</a></h2>
+<h2 id="money-and-timing">Money and timing<a class="anchor" aria-label="Link to this section" href="#money-and-timing">#</a></h2>
 <ul>
 <li>Is there a budget for this, and whose is it?</li>
 <li>What would you need to see to fund a wider rollout?</li>
 <li>When does a decision have to be made?</li>
 </ul>
-<h2 id="people">People<a class="anchor" href="#people" title="Permanent link">#</a></h2>
+<h2 id="people">People<a class="anchor" aria-label="Link to this section" href="#people">#</a></h2>
 <ul>
 <li>Who's the sponsor? Who'd run this day to day?</li>
 <li>Who are the users who'd try it first? Are they keen or sceptical?</li>
@@ -191,13 +191,13 @@
 <li>Who would own it after the pilot?</li>
 </ul>
 <p>Put the names into the <a href="../templates/stakeholder-map.html">stakeholder map</a>.</p>
-<h2 id="close">Close<a class="anchor" href="#close" title="Permanent link">#</a></h2>
+<h2 id="close">Close<a class="anchor" aria-label="Link to this section" href="#close">#</a></h2>
 <ul>
 <li>What did I miss?</li>
 <li>Who else should I talk to?</li>
 <li>Can I send a summary today and check I got it right?</li>
 </ul>
-<h2 id="notes">Notes<a class="anchor" href="#notes" title="Permanent link">#</a></h2>
+<h2 id="notes">Notes<a class="anchor" aria-label="Link to this section" href="#notes">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -214,13 +214,86 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="straight-after-the-meeting">Straight after the meeting<a class="anchor" href="#straight-after-the-meeting" title="Permanent link">#</a></h2>
+<h2 id="straight-after-the-meeting">Straight after the meeting<a class="anchor" aria-label="Link to this section" href="#straight-after-the-meeting">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="templates/discovery-questions.html#ba86f85a" ><span>Three things I learned</li>
 <li class="task"><label><input type="checkbox" data-key="templates/discovery-questions.html#3de6d663" ><span>One thing that surprised me</li>
 <li class="task"><label><input type="checkbox" data-key="templates/discovery-questions.html#d5b5e206" ><span>Numbers I was given, and which ones I still need to check</li>
 <li class="task"><label><input type="checkbox" data-key="templates/discovery-questions.html#869cae4e" ><span>Names added to the stakeholder map</li>
-<li class="task"><label><input type="checkbox" data-key="templates/discovery-questions.html#1af495e9" ><span>Summary sent the same day</li>
+<li class="task"><label><input type="checkbox" data-key="templates/discovery-questions.html#a437bc9e" ><span>Summary sent the same day</li>
+</ul>
+<h2 id="filled-in-example-harbor-freight-co">Filled in example: Harbor Freight Co.<a class="anchor" aria-label="Link to this section" href="#filled-in-example-harbor-freight-co">#</a></h2>
+<p>Fictional, from the <a href="../case-study/index.html">case study</a>. This is the second discovery meeting of week 0.</p>
+<p><strong>Customer:</strong> Harbor Freight Co.  <strong>Date:</strong> week 0, Tuesday  <strong>Who I met (name, role):</strong> Marcus Oyelaran, Head of Support, 60 minutes, then a walk round the floor  <strong>My goal for this meeting:</strong> find the task that eats the most agent time, and the number we could move</p>
+<p>The ten I picked, and what I got. He's the champion, so I skipped the budget questions.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>What they said (their words)</th>
+<th>Follow up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who does this work today? How many people?</td>
+<td>"60 agents, four teams of 15. Team B would try anything"</td>
+<td>Ask Jo Park (Team B lead) for two hours next to her agents on Wednesday</td>
+</tr>
+<tr>
+<td>Can you show me how you do it, start to finish?</td>
+<td>He opened a "where is my order" ticket and went through four screens: Zendesk, the orders admin, the carrier site, Confluence</td>
+<td>Time it properly on Wednesday. Don't trust "about five minutes"</td>
+</tr>
+<tr>
+<td>Which cases are easy and which are hard? Roughly what share is each?</td>
+<td>"Where's my order is most of it. Damaged items are slower and people get upset"</td>
+<td>Pull the shares from the Zendesk category field (came back 38% and 14%)</td>
+</tr>
+<tr>
+<td>What's the hardest or most annoying part?</td>
+<td>"Copying tracking numbers between windows, and rewriting the policy wording every time"</td>
+<td>Watch for it on live tickets</td>
+</tr>
+<tr>
+<td>What does a mistake cost? How are mistakes caught today?</td>
+<td>"A wrong policy promise is the one that embarrasses me. QA scores 5% of tickets on a 100 point rubric"</td>
+<td>Meet Elena Ruiz (QA team lead). Ask for two weeks of scores</td>
+</tr>
+<tr>
+<td>Is there one source of truth, or several versions?</td>
+<td>"One current version of each policy in Confluence, as far as I know"</td>
+<td><strong>Told, not checked.</strong> Open Confluence myself and look for old versions. (I didn't. See week 4 of the case study)</td>
+</tr>
+<tr>
+<td>Is there data we can pull for a baseline?</td>
+<td>"Zendesk tracks handle time. Priya can build you a report"</td>
+<td>Ask Priya to save the report, so the same one runs at the end. Ask for the other three teams too, as a comparison group</td>
+</tr>
+<tr>
+<td>What must not get worse?</td>
+<td>"QA score. And reopens. I don't want speed that comes back as a second ticket"</td>
+<td>Two guardrails. He asked for the reopen one himself</td>
+</tr>
+<tr>
+<td>Who might push back, and why?</td>
+<td>"Elena. She'll say AI replies lower quality. Tom in security will ask where the data goes"</td>
+<td>Ask Elena to grade the eval references. Ask Tom how his review works</td>
+</tr>
+<tr>
+<td>Who would own it after the pilot?</td>
+<td>"Priya. Dana named her yesterday at the kickoff. She runs Zendesk for us"</td>
+<td>Pair with her from week 1, so she isn't handed it cold in week 6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Straight after the meeting.</strong></p>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="templates/discovery-questions.html#17a4ee17" checked><span>Three things I learned: two ticket types are about half the volume. The slow part is lookup and rewriting, not judgment. Quality is already measured, so guardrails are cheap</li>
+<li class="task"><label><input type="checkbox" data-key="templates/discovery-questions.html#500abc6a" checked><span>One thing that surprised me: new agents take six weeks to reach full speed, and he sees that as a bigger cost than handle time</li>
+<li class="task"><label><input type="checkbox" data-key="templates/discovery-questions.html#a3debbd0" checked><span>Numbers I was given, and which ones I still need to check: 60 agents (told), 6 weeks to full speed (told), QA samples 5% (told, confirm with Elena), "one current version of each policy" (told, <strong>must check</strong>)</li>
+<li class="task"><label><input type="checkbox" data-key="templates/discovery-questions.html#1df37752" checked><span>Names added to the stakeholder map: Jo Park, Elena Ruiz, Priya Nair</li>
+<li class="task"><label><input type="checkbox" data-key="templates/discovery-questions.html#ca4a632e" checked><span>Summary sent the same day: yes, as part of the <a href="../case-study/documents.html#3-discovery-summary">discovery summary</a> on Thursday, with a short note to Marcus on Tuesday evening</li>
 </ul>
       <nav class="prev-next"><a class="pn prev" href="../templates/index.html"><small>Previous</small><span>Templates</span></a><span></span></nav>
       <footer class="doc-foot">
@@ -244,6 +317,7 @@
 <li><a href="#close">Close</a></li>
 <li><a href="#notes">Notes</a></li>
 <li><a href="#straight-after-the-meeting">Straight after the meeting</a></li>
+<li><a href="#filled-in-example-harbor-freight-co">Filled in example: Harbor Freight Co.</a></li>
 </ul>
 </div>
 
@@ -252,12 +326,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

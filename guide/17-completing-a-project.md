@@ -1,8 +1,8 @@
 # 17. Completing a project as an FDE: the role and its responsibilities
 
-> **Time:** about 2 hours · **Before this:** modules 00, 01, 10 · **You'll be able to:** run an engagement through all six phases, know who is accountable for what, and tell when it's really finished
+> **Time:** about 2 hours · **Before this:** modules 00, 01 · **You'll be able to:** run an engagement through all six phases, know who is accountable for what, and tell when it's really finished
 
-This is the whole job on one page, and the canonical lifecycle for this guide: six phases. Other modules go deep on parts of it (module 10 covers the method behind phases 1 to 5 as five stages). If you only read one module before your first engagement, read this one.
+This is the whole job on one page, and the canonical lifecycle for this guide: six phases. Other modules go deep on parts of it (module 10 covers the method behind phases 1 to 5 as five stages, and you can read it after this one). If you only read one module before your first engagement, read this one.
 
 ## What you're responsible for
 

@@ -1,6 +1,6 @@
 # Kickoff
 
-Three parts: the email that sets it up, the pre read people get two days before, and the timed agenda. One hour is enough. The goal is not to present. It's to leave with names, dates and access requests that people have said yes to out loud. Filled in example: [case study documents](../case-study/documents.md#2-kickoff-agenda).
+Three parts: the email that sets it up, the pre read people get two days before, and the timed agenda. The kickoff is the first meeting of week 0. Often the use case isn't chosen yet, and then the meeting agrees where you'll look and how you'll choose. One hour is enough. The goal is not to present. It's to leave with names, dates and access requests that people have said yes to out loud. Filled in example: [case study documents](../case-study/documents.md#2-kickoff-agenda).
 
 **Customer:**  **Date and time:**  **Length:** 60 minutes  **Where / link:**  **Run by:**  **Note taker:**
 
@@ -29,7 +29,7 @@ Send a week before. Edit the parts in brackets.
 >
 > I've booked one hour on [date, time] to kick off. By the end of it I'd like us to have agreed:
 >
-> 1. The one workflow we start with
+> 1. The one workflow we start with [or, if it isn't chosen yet: which parts of the work we'll look at this week, and how we'll pick one]
 > 2. How we'll measure it, and what counts as success
 > 3. Who does what, and how much time it needs from each of you
 > 4. The access and security steps, with a name and date on each
@@ -39,7 +39,7 @@ Send a week before. Edit the parts in brackets.
 > Two things I need before we meet:
 >
 > - [Technical owner]: could you start the access request for [systems]? Details are on page 2
-> - [Security contact]: I've attached a one page summary of the data flow. Who should review it?
+> - [Security contact]: I've attached a one page summary of the data flow [or, before the use case is chosen: of where the model would run]. Who should review it, and what steps does the review go through?
 >
 > Thanks,
 > [Name]
@@ -67,9 +67,9 @@ Attach: draft [pilot plan](pilot-plan.md) if you have one, the [security one pag
 |------|-----|-------|-----------|--------|
 | 0:00 | 5 | Introductions: name, role, one thing you want from this | FDE | Everyone has spoken |
 | 0:05 | 10 | Why now, and what good looks like in a year | Sponsor | The goal, in the sponsor's words |
-| 0:15 | 10 | The first workflow: what's in, what's out | FDE, champion | Scope agreed or one open point named |
-| 0:25 | 10 | How we'll measure: baseline, target, guardrails | FDE | Draft measures, and who signs them |
-| 0:35 | 10 | Access, data and security: what, who, by when | Technical owner, security | Every item has a name and a date |
+| 0:15 | 10 | The first workflow: what's in, what's out. If it isn't chosen yet: where we'll look this week and how we'll choose | FDE, champion | Scope agreed, or a discovery plan with a day for the decision |
+| 0:25 | 10 | How we'll measure: baseline, comparison group, target, guardrails | FDE | Draft measures, and who signs them |
+| 0:35 | 10 | Access, data and security: what, who, by when | Technical owner, security | Every item has a name and a date. The steps of the security review are known |
 | 0:45 | 5 | How we'll work: weekly rhythm, update, channel, who's the first wave | Champion | Days and times booked |
 | 0:50 | 5 | Risks and worries: one each, round the table | Everyone | Top three in the [risk register](risk-register.md) |
 | 0:55 | 5 | Actions read back, next meeting | FDE | Action list everyone has heard |

@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/templates/process-map.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,10 +100,10 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Reference</div>
-      <h1 id="process-map-process-name-current-state">Process map: [Process name], current state<a class="anchor" href="#process-map-process-name-current-state" title="Permanent link">#</a></h1>
+      <h1 id="process-map-process-name-current-state">Process map: [Process name], current state<a class="anchor" aria-label="Link to this section" href="#process-map-process-name-current-state">#</a></h1>
 <p>Fill this in while sitting next to the people who do the work, not from a meeting room. Map what really happens, including the copy and paste and the sticky notes. Then mark each step as a candidate for AI, a plain rule, or staying manual. Most steps should not be AI. Filled in example: <a href="../case-study/documents.html#4-process-map">case study documents</a>.</p>
 <p><strong>Customer:</strong>  <strong>Process:</strong>  <strong>Team:</strong>  <strong>Observed by:</strong>  <strong>Date(s):</strong>  <strong>Number of cases watched:</strong></p>
-<h2 id="1-start-and-end">1. Start and end<a class="anchor" href="#1-start-and-end" title="Permanent link">#</a></h2>
+<h2 id="1-start-and-end">1. Start and end<a class="anchor" aria-label="Link to this section" href="#1-start-and-end">#</a></h2>
 <ul>
 <li><strong>Trigger (what starts it):</strong></li>
 <li><strong>Done when:</strong></li>
@@ -111,7 +111,7 @@
 <li><strong>Total time per case:</strong> average, and the range you saw</li>
 <li><strong>Variants:</strong> the main types of case and the share of each</li>
 </ul>
-<h2 id="2-current-state-step-by-step">2. Current state, step by step<a class="anchor" href="#2-current-state-step-by-step" title="Permanent link">#</a></h2>
+<h2 id="2-current-state-step-by-step">2. Current state, step by step<a class="anchor" aria-label="Link to this section" href="#2-current-state-step-by-step">#</a></h2>
 <p>Candidate: <strong>AI</strong> (needs reading, writing or judgment over messy text), <strong>Rule</strong> (a lookup, a calculation or an if / then that plain code can do), <strong>Manual</strong> (a person should keep doing it), <strong>Remove</strong> (the step adds nothing).</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -190,7 +190,7 @@
 </tbody>
 </table></div>
 <p>How the times were measured (stopwatch on N cases / system timestamps / the person's estimate):</p>
-<h2 id="3-decisions-and-branches">3. Decisions and branches<a class="anchor" href="#3-decisions-and-branches" title="Permanent link">#</a></h2>
+<h2 id="3-decisions-and-branches">3. Decisions and branches<a class="anchor" aria-label="Link to this section" href="#3-decisions-and-branches">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -211,7 +211,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="4-hand-offs-and-waits">4. Hand offs and waits<a class="anchor" href="#4-hand-offs-and-waits" title="Permanent link">#</a></h2>
+<h2 id="4-hand-offs-and-waits">4. Hand offs and waits<a class="anchor" aria-label="Link to this section" href="#4-hand-offs-and-waits">#</a></h2>
 <p>Time a case spends waiting usually dwarfs the time someone spends working on it.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -233,7 +233,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="5-errors-and-rework">5. Errors and rework<a class="anchor" href="#5-errors-and-rework" title="Permanent link">#</a></h2>
+<h2 id="5-errors-and-rework">5. Errors and rework<a class="anchor" aria-label="Link to this section" href="#5-errors-and-rework">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -252,10 +252,10 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="6-workarounds-i-saw">6. Workarounds I saw<a class="anchor" href="#6-workarounds-i-saw" title="Permanent link">#</a></h2>
+<h2 id="6-workarounds-i-saw">6. Workarounds I saw<a class="anchor" aria-label="Link to this section" href="#6-workarounds-i-saw">#</a></h2>
 <p>Things people do that aren't in the official process (personal spreadsheets, saved replies, asking a colleague). These tell you what the tools are missing.</p>
 <p>-</p>
-<h2 id="7-proposed-future-state">7. Proposed future state<a class="anchor" href="#7-proposed-future-state" title="Permanent link">#</a></h2>
+<h2 id="7-proposed-future-state">7. Proposed future state<a class="anchor" aria-label="Link to this section" href="#7-proposed-future-state">#</a></h2>
 <p>Only the steps that change.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -280,7 +280,7 @@
 </tbody>
 </table></div>
 <p><strong>Expected time per case after:</strong> ___ (an estimate until the pilot measures it)</p>
-<h2 id="8-checked-with">8. Checked with<a class="anchor" href="#8-checked-with" title="Permanent link">#</a></h2>
+<h2 id="8-checked-with">8. Checked with<a class="anchor" aria-label="Link to this section" href="#8-checked-with">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -326,12 +326,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

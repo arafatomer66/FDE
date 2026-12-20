@@ -1,6 +1,6 @@
 # 07. কাস্টমারের সিস্টেমের সাথে জোড়া লাগানো
 
-> **সময়:** প্রায় 7 ঘণ্টা · **আগে পড়ো:** মডিউল 04, 06 · **শেষে পারবে:** ছোট ছোট নির্দিষ্ট tool আর আসল auth দিয়ে একটা model কে কাস্টমারের সিস্টেমের সাথে জুড়তে, আর সেটা security review পার করাতে
+> **সময়:** প্রায় 7 ঘণ্টা · **আগে পড়ো:** মডিউল 04। 06 পড়া থাকলে সুবিধা হয়, তবে roadmap এ 06 আসে এটার পরে, আর ওটা ছাড়াও এটা বুঝতে পারবে · **শেষে পারবে:** ছোট ছোট নির্দিষ্ট tool আর আসল auth দিয়ে একটা model কে কাস্টমারের সিস্টেমের সাথে জুড়তে, আর সেটা security review পার করাতে
 
 আসল দামি জিনিসটা প্রায় সবসময় থাকে কাস্টমারের ডেটা আর সিস্টেমে: তাদের CRM, টিকেট, docs, warehouse, ভেতরের API। এই মডিউলটা model কে নিরাপদে সেখানে জোড়া লাগানো নিয়ে, আর সেই security review নিয়ে, যেটা পার না করলে কেউ তোমাকে ঢুকতেই দেবে না।
 
@@ -21,10 +21,10 @@ MCP একটা open protocol। model কীভাবে tool আর ডেট
 
 বানাতে বসার আগে দেখে নাও আগে থেকেই একটা আছে কি না। অনেক SaaS tool এখন নিজেরাই official MCP server দেয়।
 
-[Lab 06](../../labs/06_mcp_server.py) হলো একটা orders টেবিলের উপর ছোট একটা read only server। Claude Code এর সাথে এটা জুড়তে একটা কমান্ডই লাগে:
+[Lab 06](../../labs/06_mcp_server.py) হলো একটা orders টেবিলের উপর ছোট একটা read only server। Claude Code এর সাথে এটা জুড়তে একটা কমান্ডই লাগে। চালাও `labs` ফোল্ডার থেকে। Python টা venv এর হতেই হবে, নইলে `mcp` import হবে না আর server চালু হতেই মরে যাবে:
 
 ```bash
-claude mcp add orders -- python /full/path/to/06_mcp_server.py
+claude mcp add orders -- "$(pwd)/.venv/bin/python" "$(pwd)/06_mcp_server.py"
 ```
 
 remote server যোগ হয় `claude mcp add --transport http <name> <url>` দিয়ে, আর সেশনের ভেতরে `/mcp` দিয়ে সেখানে sign in করতে হয়।
@@ -61,7 +61,7 @@ security টিম সবচেয়ে বেশি মাথা ঘামা�
 
 local stdio server এ এসবের কিছুই খাটে না। ওটা চলে ইউজার হিসেবেই, তার environment এ যে credentials আছে তাই নিয়ে। তাই ওই credentials read only আর সীমিত রেখো।
 
-[Lab 10](../../labs/10_remote_mcp_auth.py) এ এটাই বানানো হয়: একটা remote server, যে নিজের জন্য দেওয়া valid token ছাড়া call নেয় না। Python SDK তে এর অংশ দুটো: একটা token verifier, যেটা তুমি লেখো, আর একটা auth settings object, যেখানে issuer, তোমার নিজের server এর URL আর দরকারি scope গুলো বসাও।
+[Lab 10](../../labs/10_remote_mcp_auth.py) এ এটাই বানানো হয়: একটা remote server, যে নিজের জন্য দেওয়া valid token ছাড়া call নেয় না। এর ডেমো তিন রকম চেষ্টা করে: কোনো token ছাড়া, একটা অচেনা token দিয়ে, আর অন্য audience এর জন্য দেওয়া একটা token দিয়ে। প্রতিটাই 401 পায়। Python SDK তে এর অংশ দুটো: একটা token verifier, যেটা তুমি লেখো, আর একটা auth settings object, যেখানে issuer, তোমার নিজের server এর URL আর দরকারি scope গুলো বসাও।
 
 ## ভালো integration কীভাবে ডিজাইন করবে
 
@@ -119,7 +119,7 @@ spec এর [security best practices পেজে](https://modelcontextprotocol.
 
 ## Security review (এটা তোমাকে পার হতেই হবে)
 
-শুরু করো সপ্তাহ শূন্যতেই। সাথে নাও দুটো জিনিস: পূরণ করা একটা [security one pager](../templates/security-one-pager.md) আর একটা data flow টেবিল। Harbor Freight এর জন্য এগুলো দেখতে কেমন, নিচে আছে। নিচের সবকিছুই একটা কাল্পনিক কাস্টমারের উদাহরণ। আসল engagement এ প্রতিটা লাইন আসতে হবে আসল contract, vendor এর প্রকাশিত terms আর আসল ডিজাইন থেকে।
+শুরু করো সপ্তাহ শূন্যতেই। সাথে নাও দুটো জিনিস: পূরণ করা একটা [security one pager](../templates/security-one-pager.md) আর একটা data flow টেবিল। Harbor Freight এর জন্য এগুলো দেখতে কেমন, নিচে ছোট করে আছে। পুরোটা হলো কেস স্টাডির [security one pager](../case-study/documents.md#10-security-one-pager), আর দুটো একই কথা বলে। নিচের সবকিছুই একটা কাল্পনিক কাস্টমারের উদাহরণ। আসল engagement এ প্রতিটা লাইন আসতে হবে আসল contract, vendor এর প্রকাশিত terms আর আসল ডিজাইন থেকে।
 
 ### উদাহরণ one pager: Harbor Freight এর reply drafting pilot
 
@@ -128,24 +128,24 @@ spec এর [security best practices পেজে](https://modelcontextprotocol.
 | এটা কী করে? | Team B এর 15 জন agent এর জন্য WISMO আর damaged item টিকেটের reply এর খসড়া লেখে। প্রতিটা reply একজন agent দেখে তারপর পাঠায় | এক বাক্যে বলো, আর এটা কী পারে না সেটাও বলো |
 | কোন ডেটা আমাদের environment এর বাইরে যায়, আর কোথায় যায়? | টিকেটের টেক্সট, order এর status আর tracking event, আর মিলে যাওয়া policy র প্যারাগ্রাফগুলো Amazon Bedrock হয়ে Claude এর কাছে যায়, Harbor Freight এর নিজের AWS account এর ভেতরেই। vendor চালায় এমন কোনো সিস্টেমে কিছু যায় না। payment এর তথ্য আর পুরো ঠিকানা কখনো পাঠানো হয় না | field গুলোর নাম বলো। "Customer data" কোনো উত্তর না। পাঠানোর আগে কী কী ছেঁটে ফেলো সেটা বলো |
 | আমাদের ডেটা কি training এ ব্যবহার হয়? | Harbor Freight এর AWS agreement আর Bedrock এর data handling ডকুমেন্টেশন অনুযায়ী, clause গুলো সংযুক্ত | মুখস্থ থেকে নিজের ভাষায় বলো না। আসলে যে route ব্যবহার করছ তার এখনকার terms জুড়ে দাও আর clause টা দেখিয়ে দাও |
-| Retention | model এর দিকে: সংযুক্ত AWS terms অনুযায়ী। আমাদের দিকে: খসড়া আর tool call এর log Harbor Freight এর নিজের Postgres এ 90 দিন থাকে, তারপর মুছে ফেলা হয় | সবসময় দুটো উত্তর: model provider এর retention আর তোমারটা |
+| Retention | model এর দিকে: সংযুক্ত AWS terms অনুযায়ী। আমাদের দিকে: prompt, tool call আর খসড়া Harbor Freight এর AWS account এর সার্ভিস log এ 30 দিন থাকে, ইমেইল আর ফোন mask করা অবস্থায়, তারপর নিজে থেকেই মুছে যায় | সবসময় দুটো উত্তর: model provider এর retention আর তোমারটা |
 | Data residency | সার্ভিস চলে Harbor Freight এর নিজের AWS account এ। model এ পৌঁছানো হয় ওই একই account এর Amazon Bedrock দিয়ে, platform decision এ যে region লেখা আছে সেখানে ([মডিউল 05](05-platform-decisions.md)) | region এর নাম বলো। এখনো না জানলে কবে জানবে সেটা বলো |
-| Auth model | agent রা কোম্পানির SSO দিয়ে sign in করে। MCP server শুধু তার নিজের জন্য দেওয়া token নেয়। সার্ভিস থেকে database এ যায় read only role দিয়ে | উপরের ডায়াগ্রামের তিন পক্ষকে এঁকে দেখাও |
-| Access control | tool গুলো read only। query filter হয় agent এর টিম ধরে। database role দুটো view পড়তে পারে, আর কিছু না | role এর grant গুলো দেখাও। least privilege এমন জিনিস যা হাতেনাতে দেখানো যায় |
-| Prompt injection | টিকেটের টেক্সটকে untrusted ধরা হয়। কোনো tool কিছু পাঠাতে, refund দিতে বা order বদলাতে পারে না। refund eligibility হিসাব হয় কোডে। প্রতিটা reply পাঠায় একজন মানুষ | সমাধান হয়ে গেছে বলে দাবি করো না। সবচেয়ে খারাপ কী হতে পারে আর সেটা কেন ছোট, সেটা বলো |
-| Logging আর audit | প্রতিটা tool call log হয় ইউজার, tool, argument, row সংখ্যা আর সময় সহ। support lead আর security এই log পড়তে পারে | একটা আসল log লাইন দেখাও |
+| Auth model | agent রা কোম্পানির single sign on দিয়ে Zendesk এ sign in করে। drafting সার্ভিস Zendesk এর session আর group মিলিয়ে দেখে। model কে call করা হয় সার্ভিসের IAM role দিয়ে, তাই model এর কোনো API key ই নেই। সার্ভিস থেকে database এ যায় replica র একটা read only account দিয়ে | বলো কে sign in করে, সার্ভিস কী মিলিয়ে দেখে, আর কোন credential কোন সিস্টেমে পৌঁছায়। tool গুলো remote MCP server দিয়ে খুলে দিলে উপরের ডায়াগ্রামের তিন পক্ষকে এঁকে দেখাও |
+| Access control | তিনটা tool, সবগুলো read only। ইমেইল দিয়ে order খুঁজলে সেটা টিকেটের requester এর সাথে মিলতে হবে, আর সর্বোচ্চ 5 টা order ফেরত আসে। database account orders replica র একটা view পড়তে পারে, আর কিছু না | role এর grant গুলো দেখাও। least privilege এমন জিনিস যা হাতেনাতে দেখানো যায় |
+| Prompt injection | টিকেটের টেক্সটকে untrusted ধরা হয়। কোনো tool কিছু পাঠাতে, refund দিতে বা order বদলাতে পারে না। কোন টিকেট যোগ্য আর lookup এর সীমা কত, সেটা ঠিক করা কোডে, prompt এ না। প্রতিটা reply পাঠায় একজন মানুষ | সমাধান হয়ে গেছে বলে দাবি করো না। সবচেয়ে খারাপ কী হতে পারে আর সেটা কেন ছোট, সেটা বলো |
+| Logging আর audit | প্রতিটা খসড়া log হয় agent এর Zendesk id, যে tool গুলো call হয়েছে, argument, row সংখ্যা আর সময় সহ। platform engineer আর security lead এই log পড়তে পারে | একটা আসল log লাইন দেখাও |
 | Incident response | feature flag দিয়ে এক মিনিটের কম সময়ে সবার জন্য drafting বন্ধ করা যায়। দুই পক্ষেই নাম ধরে ঠিক করা একজন contact। দুই কর্মদিবসের মধ্যে post incident নোট | বন্ধ করার switch টার নাম বলো, আর কে সেটা চাপতে পারে |
-| Third party component | আমাদের লেখা একটা MCP server (তাদের repo তে), version pin করা, কোনো community server নেই | ডেটা ছোঁয় এমন প্রতিটা dependency র লিস্ট দাও |
+| Third party component | drafting সার্ভিস আর তার তিনটা tool, তাদের repo তেই লেখা। version pin করা, কোনো community MCP server বা plugin নেই | ডেটা ছোঁয় এমন প্রতিটা dependency র লিস্ট দাও |
 
 ### উদাহরণ data flow টেবিল
 
 | ডেটা | কোথা থেকে | কোথায় | জমা থাকে? | ব্যক্তিগত ডেটা আছে? |
 |------|------|----|---------|-------------------------|
-| টিকেটের subject আর body | Zendesk | Drafting সার্ভিস, তারপর Amazon Bedrock এর Claude (একই AWS account) | সার্ভিস: 90 দিন। Bedrock: AWS terms অনুযায়ী | হ্যাঁ (নাম, কখনো কখনো free text এ ঠিকানা) |
-| Order status, tracking event | Orders DB (read only view) | Drafting সার্ভিস, তারপর Amazon Bedrock এর Claude | সার্ভিস: 90 দিন | শুধু order নম্বর |
-| Policy র প্যারাগ্রাফ | Confluence (current policies space) | Retrieval index, তারপর Amazon Bedrock এর Claude | Index: পেজ না বদলানো পর্যন্ত | না |
-| Reply এর খসড়া | Amazon Bedrock এর Claude | Zendesk sidebar | সার্ভিস: 90 দিন | হ্যাঁ |
-| Tool call এর audit log | MCP server | Harbor Freight Postgres | 1 বছর | User ID, order নম্বর |
+| টিকেটের subject আর body | Zendesk | Drafting সার্ভিস, তারপর Amazon Bedrock এর Claude (একই AWS account) | সার্ভিস log: 30 দিন, ইমেইল আর ফোন mask করা। Bedrock: AWS terms অনুযায়ী | হ্যাঁ (নাম, কখনো কখনো free text এ ঠিকানা) |
+| Order status, items, ship date, tracking event | Orders replica (একটা read only view) | Drafting সার্ভিস, তারপর Amazon Bedrock এর Claude | সার্ভিস log: 30 দিন | শুধু order নম্বর |
+| Policy র প্যারাগ্রাফ | Confluence (current policies space) | Retrieval index, তারপর Amazon Bedrock এর Claude | Index: প্রতি রাতে নতুন করে বানানো হয় | না |
+| Reply এর খসড়া | Amazon Bedrock এর Claude | Zendesk sidebar | সার্ভিস log: 30 দিন। agent পাঠালে Zendesk এ | শুধু কাস্টমারের প্রথম নাম |
+| Tool call এর log | Drafting সার্ভিস | Harbor Freight এর AWS account এর সার্ভিস log | 30 দিন | Agent এর Zendesk id, order নম্বর |
 | Payment এর তথ্য | Orders DB | কোথাও না। view তে নেই | প্রযোজ্য না | পাঠানো হয় না |
 
 শেষ row টা কিন্তু জরুরি। তুমি ইচ্ছা করে কী বাদ রেখেছ সেটা দেখালে reviewer রা হাঁফ ছেড়ে বাঁচে।
@@ -164,9 +164,9 @@ review এ কোনো উত্তর জানা না থাকলে ব�
 ## হাতে কলমে
 
 1. [lab 06](../../labs/06_mcp_server.py) চালাও, একটা coding agent এর সাথে জোড়ো, একটা প্রশ্ন করো আর audit log টা পড়ো। **জমা দেবে:** তোমার সেশনের audit log এর লাইনগুলো
-2. এতে দুটো জিনিস যোগ করো: প্রতিটা tool এ একটা `ToolAnnotations` read only hint, আর একটা `request_refund_review` tool, যেটা শুধু একটা review টেবিলে একটা row লেখে। **জমা দেবে:** diff টা, আর এক প্যারাগ্রাফে নতুন tool টার সবচেয়ে খারাপ অপব্যবহার কী হতে পারে
+2. Lab 06 এর দুটো tool এ আগে থেকেই read only hint বসানো আছে। তৃতীয় একটা tool যোগ করো, `request_refund_review`, যেটা শুধু একটা review টেবিলে একটা row লেখে। এটা read only না, তাই এতে সৎ annotation দাও, পড়া আর লেখার জন্য আলাদা একটা database connection দাও, আর audit log এ এটা log করো। **জমা দেবে:** diff টা, আর এক প্যারাগ্রাফে নতুন tool টার সবচেয়ে খারাপ অপব্যবহার কী হতে পারে
 3. উপরের টেবিলের তিনটা খারাপ tool তোমার চেনা কোনো সিস্টেমের জন্য নতুন করে লেখো (নিজের ticket tracker হলেও চলবে)। **জমা দেবে:** প্রতিটার নাম, description, parameter আর একটা উদাহরণ error
-4. [lab 10](../../labs/10_remote_mcp_auth.py) পুরোটা করো: একটা remote server, যে token ছাড়া call ফিরিয়ে দেয়, অন্য audience এর token দেওয়া call ফিরিয়ে দেয়, আর ঠিক token এলে নেয়। **জমা দেবে:** তিনটা response
+4. [lab 10](../../labs/10_remote_mcp_auth.py) পুরোটা করো। এর ডেমো চালাও আর তিনটা প্রত্যাখ্যান খুঁজে বের করো: কোনো token নেই, একটা অচেনা token, আর অন্য audience এর জন্য দেওয়া একটা token, প্রতিটাই 401। তারপর খুঁজে দেখো audience কোথায় মিলিয়ে দেখা হয় (verifier জানায় token টা কোন server এর জন্য দেওয়া, আর SDK সেটা এই server এর URL এর সাথে মেলায়), আর বুঝিয়ে লেখো ওই চেকটা বন্ধ থাকলে একজন attacker কী করতে পারত। **জমা দেবে:** ডেমোর output আর তোমার ব্যাখ্যা
 5. নিজের প্রজেক্টের জন্য [security one pager](../templates/security-one-pager.md) আর একটা data flow টেবিল পূরণ করো। একজন কলিগকে দাও 20 মিনিট ধরে এটার ফাঁক খুঁজতে। **জমা দেবে:** one pager টা, সাথে যে প্রশ্নগুলোর উত্তর দিতে পারোনি
 
 ## নিজেকে যাচাই করো
@@ -197,6 +197,6 @@ review এ কোনো উত্তর জানা না থাকলে ব�
 ## কখন বুঝবে শেষ
 
 - [ ] ছোট নির্দিষ্ট tool, সীমা বাঁধা ফলাফল আর audit log সহ একটা MCP server বানিয়েছ আর ব্যবহার করেছ
-- [ ] এমন একটা remote server চালিয়েছ, যে অন্য audience এর জন্য দেওয়া token ফিরিয়ে দেয়
+- [ ] lab 10 চালিয়ে দেখেছ অন্য audience এর জন্য দেওয়া একটা token 401 পায়, আর কোন চেকটা এই কাজ করে সেটা আঙুল দিয়ে দেখাতে পারো
 - [ ] নোট না দেখেই বুঝিয়ে বলতে পারো, কেন একটা server ইউজারের token অন্য সার্ভিসে পাঠিয়ে দিতে পারে না
 - [ ] নিজের প্রজেক্টের জন্য একটা security one pager আর data flow টেবিল পূরণ করেছ, আর একজন কলিগের প্রশ্নের মুখে টিকে গেছ

@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/templates/exec-readout.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,10 +100,10 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Reference</div>
-      <h1 id="pilot-results-readout-use-case">Pilot results readout: [Use case]<a class="anchor" href="#pilot-results-readout-use-case" title="Permanent link">#</a></h1>
+      <h1 id="pilot-results-readout-use-case">Pilot results readout: [Use case]<a class="anchor" aria-label="Link to this section" href="#pilot-results-readout-use-case">#</a></h1>
 <p>The meeting where the sponsor decides. Thirty minutes, eight slides or a four page doc. Lead with the answer. Send it the day before and walk the sponsor through it privately first, so nothing in the room is a surprise. Filled in example: <a href="../case-study/documents.html#16-exec-readout">case study documents</a>.</p>
 <p><strong>Customer:</strong>  <strong>Date:</strong>  <strong>Presenter:</strong>  <strong>Decision maker:</strong>  <strong>Pre read sent:</strong></p>
-<h2 id="1-the-answer-one-slide">1. The answer (one slide)<a class="anchor" href="#1-the-answer-one-slide" title="Permanent link">#</a></h2>
+<h2 id="1-the-answer-one-slide">1. The answer (one slide)<a class="anchor" aria-label="Link to this section" href="#1-the-answer-one-slide">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -130,9 +130,9 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="2-what-we-agreed-to-measure">2. What we agreed to measure<a class="anchor" href="#2-what-we-agreed-to-measure" title="Permanent link">#</a></h2>
+<h2 id="2-what-we-agreed-to-measure">2. What we agreed to measure<a class="anchor" aria-label="Link to this section" href="#2-what-we-agreed-to-measure">#</a></h2>
 <p>Copy the success measures and the decision rule from the signed <a href="../templates/pilot-plan.html">pilot plan</a>, unchanged. Say when and by whom they were signed.</p>
-<h2 id="3-results">3. Results<a class="anchor" href="#3-results" title="Permanent link">#</a></h2>
+<h2 id="3-results">3. Results<a class="anchor" aria-label="Link to this section" href="#3-results">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -186,9 +186,11 @@
 </table></div>
 <ul>
 <li><strong>Measured how:</strong> same source and definitions as the baseline? Which weeks? How many tasks?</li>
+<li><strong>Comparison group:</strong> what happened to the group without the tool over the same weeks, and the result net of that (pilot group's change minus theirs)</li>
+<li><strong>Sampled measures:</strong> for any guardrail based on a sample, the sample size, and whether the movement is bigger than its noise</li>
 <li><strong>Decision rule says:</strong> scale / adjust and extend / stop and review</li>
 </ul>
-<h2 id="4-what-didnt-go-well">4. What didn't go well<a class="anchor" href="#4-what-didnt-go-well" title="Permanent link">#</a></h2>
+<h2 id="4-what-didnt-go-well">4. What didn't go well<a class="anchor" aria-label="Link to this section" href="#4-what-didnt-go-well">#</a></h2>
 <p>Every pilot has this slide. Leaving it out costs you the room.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -208,12 +210,12 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="5-what-users-said">5. What users said<a class="anchor" href="#5-what-users-said" title="Permanent link">#</a></h2>
+<h2 id="5-what-users-said">5. What users said<a class="anchor" aria-label="Link to this section" href="#5-what-users-said">#</a></h2>
 <p>Two or three real quotes, at least one critical. Who used it most, who didn't and why.</p>
 <blockquote>
 <p>""</p>
 </blockquote>
-<h2 id="6-the-money">6. The money<a class="anchor" href="#6-the-money" title="Permanent link">#</a></h2>
+<h2 id="6-the-money">6. The money<a class="anchor" aria-label="Link to this section" href="#6-the-money">#</a></h2>
 <p>From the <a href="../templates/business-case.html">business case</a>, redone with measured numbers.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -257,7 +259,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="7-recommendation-and-plan">7. Recommendation and plan<a class="anchor" href="#7-recommendation-and-plan" title="Permanent link">#</a></h2>
+<h2 id="7-recommendation-and-plan">7. Recommendation and plan<a class="anchor" aria-label="Link to this section" href="#7-recommendation-and-plan">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -279,7 +281,7 @@
 <li><strong>Ownership:</strong> named owner, <a href="../templates/support-model.html">support model</a>, handover date</li>
 <li><strong>Risks at scale:</strong> top three and the mitigation for each</li>
 </ul>
-<h2 id="8-whats-next">8. What's next<a class="anchor" href="#8-whats-next" title="Permanent link">#</a></h2>
+<h2 id="8-whats-next">8. What's next<a class="anchor" aria-label="Link to this section" href="#8-whats-next">#</a></h2>
 <p>The next two workloads, scored with the <a href="../templates/use-case-scorecard.html">scorecard</a>. Things users asked for that went on the phase 2 list.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -299,7 +301,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="9-the-decision">9. The decision<a class="anchor" href="#9-the-decision" title="Permanent link">#</a></h2>
+<h2 id="9-the-decision">9. The decision<a class="anchor" aria-label="Link to this section" href="#9-the-decision">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -319,7 +321,7 @@
 </tbody>
 </table></div>
 <p>Get it in writing. A reply to your follow up email counts. Add it to the <a href="../templates/decision-log.html">decision log</a>.</p>
-<h2 id="appendix-have-ready-dont-present">Appendix (have ready, don't present)<a class="anchor" href="#appendix-have-ready-dont-present" title="Permanent link">#</a></h2>
+<h2 id="appendix-have-ready-dont-present">Appendix (have ready, don't present)<a class="anchor" aria-label="Link to this section" href="#appendix-have-ready-dont-present">#</a></h2>
 <ul>
 <li>Method: baseline and final measurement, definitions, sample sizes</li>
 <li>Eval results and how the eval set was built</li>
@@ -327,7 +329,7 @@
 <li>Cost detail and sensitivity</li>
 <li>Full list of issues and fixes by week</li>
 </ul>
-<h2 id="before-the-meeting">Before the meeting<a class="anchor" href="#before-the-meeting" title="Permanent link">#</a></h2>
+<h2 id="before-the-meeting">Before the meeting<a class="anchor" aria-label="Link to this section" href="#before-the-meeting">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="templates/exec-readout.html#f360c49d" ><span>Sponsor has seen the numbers privately</li>
 <li class="task"><label><input type="checkbox" data-key="templates/exec-readout.html#69b3d017" ><span>Champion agrees with every number</li>
@@ -366,12 +368,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

@@ -8,9 +8,11 @@ All people, companies and numbers in the model answers are made up for the examp
 
 - [LLM system design](#llm-system-design): 3 questions with spoken answers
 - [Customer role plays](#customer-role-plays): 3 scenarios with what to say
+- [Full mock, scored](#full-mock-a-customer-scenario-round-scored): a whole customer scenario round as a transcript, with the interviewer's scorecard
 - [Behavioural](#behavioural): 3 full answers and how to build your own
 - [Practical coding round](#practical-coding-round): 4 exercises and what interviewers look for
 - [Sample take home](#sample-take-home): brief, model solution outline, scoring rubric
+- [Remote and panel interviews](#remote-and-panel-interviews-logistics): what to set up and how to handle a panel
 - [Questions to ask the interviewer](#questions-to-ask-the-interviewer)
 - [Common reasons candidates fail](#common-reasons-candidates-fail)
 
@@ -162,6 +164,81 @@ The interviewer plays the customer. They're testing whether you stay calm, ask b
 > **You:** You'll have it tomorrow. Can we book 30 minutes on Thursday to go through it? And whatever you decide, can I have it in writing so the team builds to exactly that?
 
 **Never** say you'll "find a way around it". The interviewer is listening for that.
+
+## Full mock: a customer scenario round, scored
+
+This is an illustrative example. The company, the people, the numbers and the scorecard are all made up, and the scorecard is my own, not any employer's real rubric. Real loops score different things with different weights. What carries over is the shape: an interviewer plays a customer with a vague ask, a second person scores silently, and you have about 30 minutes.
+
+I've written a candidate who is good but not perfect, so you can see what loses points as well as what earns them.
+
+**The brief, given five minutes before.** "You're meeting Priya Nair, operations director at Northgate Clinics, a group of 12 outpatient clinics. She has asked for 'an AI receptionist'. Run the first meeting."
+
+**The transcript.** Turns are numbered so the scorecard can point at them.
+
+> **1. Priya:** Thanks for coming. We want an AI receptionist. Calls go unanswered and patients complain. How fast can you build one?
+>
+> **2. You:** Thanks for making the time. Before I talk about what to build, can I ask a few questions so I don't build the wrong thing? What happens today when a patient calls?
+>
+> **3. Priya:** The front desk picks up if they're free. If not, it rings out. Most sites have no voicemail.
+>
+> **4. You:** How many calls a day, roughly, and how many ring out?
+>
+> **5. Priya:** About 30% are missed, I'd say.
+>
+> **6. You:** OK, 30% missed. And what are people calling about?
+>
+> **7. Priya:** Mostly booking and rescheduling. Then directions, opening hours, test results, prescriptions.
+>
+> **8. You:** Which of those could be answered wrongly without hurting someone? I ask because hours and rescheduling are low risk, and results and prescriptions aren't.
+>
+> **9. Priya:** Fair. Results and prescriptions have to go to a nurse.
+>
+> **10. You:** Then here's where I'd start, and tell me if it's wrong. Not a receptionist. One narrow thing: when a call is missed, the patient gets a text within a minute offering to book or reschedule by reply. Anything clinical goes on a callback list for a nurse. For the first weeks, someone at the front desk confirms every booking before it's final.
+>
+> **11. Priya:** That's a lot smaller than I asked for. My CEO saw a demo of a voice agent that talks to callers. He wants that.
+>
+> **12. You:** I understand, and a talking agent is the better demo. Can I ask what he needs to be able to show, and by when?
+>
+> **13. Priya:** Board meeting in two months. He wants missed calls down.
+>
+> **14. You:** Then the number is missed calls that end in a booking. The text route can show that number in four weeks at two clinics, with no clinical risk. A voice agent that has to handle a worried patient on a phone line is a bigger build with a harder safety review. I wouldn't promise it in two months, and I'd rather tell you that today than in week six. If the text pilot hits its number, voice for booking calls only is a sensible phase two.
+>
+> **15. Priya:** What would you need from us?
+>
+> **16. You:** Three things. The phone system's call log for the last month for two clinics, so we have a real baseline and not an estimate. Half a day sitting at one front desk. And I need to know who signs off a message that goes to patients. Is that you?
+>
+> **17. Priya:** Me and our clinical lead, Dr Osei.
+>
+> **18. You:** Then I'd like 30 minutes with Dr Osei this week, before I write anything.
+>
+> **19. Priya:** How accurate will it be?
+>
+> **20. You:** I don't know yet, and I'd be guessing if I gave you a percentage today. What I can commit to is that we write the bar down before the pilot. For example: no clinical question ever gets an automated answer. And we test it on real past messages before any patient sees it.
+>
+> **21. Priya:** OK. What's next?
+>
+> **22. You:** Today I'll send you one page: what I heard, the first slice I'm proposing, what's out of scope, and the three things I need. Can we book 30 minutes on Thursday to correct it together?
+>
+> **23. Priya:** Thursday works.
+
+**The scorecard.** Seven things, each scored 1 (missing) to 4 (strong).
+
+| What the scorer looks for | Score | Scorer's comment |
+|---------------------------|-------|------------------|
+| Asks before proposing | 4 | No solution until turn 10. Turn 2 asks about today's process, turn 6 asks what the calls are about. Didn't take the bait on "how fast" in turn 1 |
+| Finds the number | 2 | Good: names the measure in turn 14, and asks for the call log in turn 16. Lost points: asked for call volume in turn 4, didn't get it, and didn't notice. Repeated "30%" in turn 6 as if it were a fact when Priya had said "I'd say". Never asked what a missed call costs the clinic, so there's no way to size the value |
+| Scopes to one slice | 4 | Turn 8 splits the work by risk. Turn 10 is one slice with a person confirming, and turn 14 names a phase two instead of saying no |
+| Honest about limits | 4 | Turn 14 refuses the two month voice promise and says why. Turn 20 refuses to invent an accuracy figure and offers a written bar instead |
+| Handles pushback | 3 | Turn 12 asks what's behind the CEO's request instead of arguing. Lost a point: Priya now has to defend the smaller scope to her CEO alone. Offering a short note she can forward, or to join that conversation, would have made it a 4 |
+| Maps the people | 2 | Found the clinical lead (turns 16 to 18). Never asked about the front desk staff who'd use it, who owns the phone system, whether patients have agreed to get texts, or who holds the budget. Any of those can stop this pilot |
+| Closes with a next step | 4 | Turn 22: a written summary the same day, an out of scope list, and a dated meeting to correct it |
+| **Total** | **23 of 28** | Pass. The follow up interviewer should probe measurement: ask the candidate to design the baseline |
+
+**What this candidate did that most don't.** Waited ten turns before proposing anything, said "I don't know yet" out loud, and turned a no into a phase two.
+
+**What cost the five points.** All of it was questions not asked. When the customer gives a soft number ("I'd say"), ask where it comes from. When you ask a two part question and get half an answer, ask the other half again. And before you leave, ask who will use it, who can block it, and who pays.
+
+**How to use this.** Get a friend to play a customer from a one line brief (the three role plays above work, or any business you know). Record 25 minutes. Then score yourself on the same seven rows, with turn numbers as evidence. If you can't point at a turn, you don't get the point.
 
 ## Behavioural
 
@@ -315,6 +392,39 @@ What wins:
 5. A short README: what it does, how to run, the number, what you'd do next
 
 The [labs](labs/) in this repo are a good warm up.
+
+## Remote and panel interviews: logistics
+
+If you're applying from outside the hiring country, most or all of your loop will be on video. Small things decide whether the interviewers see your thinking or your connection problems.
+
+**Before a remote round**
+
+- Confirm the time in writing in both time zones ("Tuesday 9pm Dhaka, 10am New York"). Check again in the weeks when clocks change in their country
+- Ask what each round is: who's in it, how long, what tool (video, shared editor, whiteboard), and whether you can use an AI coding assistant. It's a normal question and the answer changes how you prepare
+- Test the exact tool on the exact laptop the day before: camera, microphone, screen share permission. Screen share often needs a permission you only find out about when you click it
+- Have a second way to connect: a phone hotspot with data on it, and the laptop charged. If the power or the line drops, you want to be back in two minutes, and you want the recruiter's email or number open so you can tell them
+- For a coding or live build round: a clean repo, the language runtime and packages installed, an API key that works, and a tiny script that already makes one successful call. Don't spend your first ten minutes on setup
+- Close everything else. Notifications off. Share one window, not the whole screen
+
+**During**
+
+- If you didn't catch a question, say so and ask again. Guessing costs more than asking
+- Think out loud more than you would in a room. On video, silence looks like being stuck
+- In a design round, write as you go in the shared doc or whiteboard: the users, the number, the boxes. It gives the panel something to point at
+- If the connection drops, rejoin, say "sorry, I lost you after X", and carry on. How calmly you recover is itself a signal for a customer facing job
+
+**Panels**
+
+- Ask for names and roles beforehand and write them down. A panel often has an engineer, someone from the customer side (sales, solutions or success) and the hiring manager, and each is listening for something different: depth, how you'd be with a customer, and judgment
+- Answer the person who asked, then check the others: "does that cover what you wanted, or should I go deeper on the build?"
+- In a role play, one person plays the customer and the others score. Talk to the customer. Don't look to the scorers for approval
+- When two people ask at once, take them in order and say so: "I'll take the cost question first, then come back to security"
+- Have one question ready for each panellist's role. Asking the engineer about the product loop and the customer side person about how deals get scoped shows you understand who does what
+
+**After**
+
+- Send a short thank you the same day, with anything you promised (a link, a corrected answer)
+- If you gave a wrong answer and realised later, say so in that note with the right one. That's the job: bad news early, with the fix
 
 ## Questions to ask the interviewer
 

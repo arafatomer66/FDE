@@ -1,8 +1,30 @@
 # Prerequisites: if you're starting from zero
 
-The main guide assumes you can already build software. If you're switching careers or still learning to code, do this first. Everything linked here is free to study (some sites sell optional certificates, which you don't need).
+The main guide assumes you can already build software. If you're switching careers or still learning to code, do this first. Every course linked here is free to study (some sites sell optional certificates, which you don't need). One thing is not free: in weeks 15 and 16 you call a live model API, and that's paid. It's a small amount, and I've put the sums in [what it costs](#what-it-costs) below so you know before you start.
 
 It's about 16 weeks at 10 to 12 hours a week. It will take longer if this is your first time programming, and that's normal. Don't rush it. Every FDE skill later in the guide sits on top of this.
+
+## What it costs
+
+- **The courses, the tools and hosting:** free. Use any host with a free tier in week 14
+- **The labs' offline parts:** free. The test suite and the retrieval, red team rule checks and MCP labs run with no API key
+- **Live API calls (weeks 15 and 16, and every lab marked "needs the API"):** paid, by the token. You buy API credit with a card and each call takes a little from it
+
+How to work out what a run will cost, from the prices in the labs' own price table (per million tokens: Claude Opus 5.5 is $4 for input and $20 for output, Claude Haiku 5.5 is $0.10 and $0.50):
+
+```
+one call with 1,000 input tokens and 500 output tokens
+  Haiku 5.5: (1,000 × 0.10 + 500 × 0.50) ÷ 1,000,000 = $0.00035
+  Opus 5.5:  (1,000 × 4    + 500 × 20  ) ÷ 1,000,000 = $0.014
+
+100 calls like that
+  Haiku 5.5: about $0.04
+  Opus 5.5:  about $1.40
+```
+
+That's arithmetic, not a promise. Your prompts will be a different size, prices change, and the provider may set a minimum credit purchase, so check the provider's current pricing page before you pay. Every lab prints its own token count and cost, so after the first run you'll know your real number. To keep it small, run with `MODEL=claude-haiku-5-5` while you're learning, and move up a tier only when you want to compare.
+
+If you're in Bangladesh and wondering whether your card will work for this, read the "paying for API and cloud services" part of [module 25](guide/25-remote-and-freelance-routes.md) first.
 
 ## Am I ready to skip this page?
 
@@ -98,7 +120,7 @@ All six on GitHub, each with a README that says what it does, how to run it and 
 
 ## Readiness checklist
 
-Start the [12 week roadmap](ROADMAP.md) at week 1 when all of these are true:
+Start the [roadmap](ROADMAP.md) at week 1 when all of these are true:
 
 - [ ] All six projects are finished and on GitHub
 - [ ] Projects 4 and 5 are online at a public URL

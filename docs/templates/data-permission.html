@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data permission: [Client] / [Use case] · FDE Field Guide</title>
+<meta name="description" content="Written permission from a client to use their customers&#x27; data in a pilot. Get it signed before you see a single real record, even if the owner says &quot;just…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="Data permission: [Client] / [Use case]">
+<meta property="og:description" content="Written permission from a client to use their customers&#x27; data in a pilot. Get it signed before you see a single real record, even if the owner says &quot;just…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/templates/data-permission.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/templates/data-permission.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/templates/data-permission.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/templates/data-permission.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/templates/data-permission.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../bn/templates/data-permission.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
+<a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
+<a class="nav-link" href="../prerequisites.html">Starting from zero</a>
+</div>
+<div class="nav-section"><div class="nav-title">Role</div>
+<a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
+<a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+</div>
+<div class="nav-section"><div class="nav-title">Build</div>
+<a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
+<a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
+<a class="nav-link" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
+<a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
+<a class="nav-link" href="../guide/06-coding-agents-in-customer-repos.html">06 · Coding agents</a>
+<a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
+<a class="nav-link" href="../guide/08-packaging-reuse.html">08 · Packaging</a>
+<a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../guide/18-requirements-and-solution-architecture.html">18 · Requirements and architecture</a>
+<a class="nav-link" href="../guide/19-full-stack-delivery.html">19 · Full stack delivery</a>
+<a class="nav-link" href="../guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">Deliver</div>
+<a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
+<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
+<a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
+<a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
+</div>
+<div class="nav-section"><div class="nav-title">Career</div>
+<a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
+<a class="nav-link" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../interview.html">Interview kit</a>
+</div>
+<div class="nav-section"><div class="nav-title">Practice</div>
+<a class="nav-link" href="../labs/index.html">Labs</a>
+<a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../case-study/documents.html">Case study documents</a>
+<a class="nav-link" href="../projects/index.html">Portfolio projects</a>
+<a class="nav-link" href="../real-world.html">Real world lessons</a>
+</div>
+<div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link active" aria-current="page" href="../templates/index.html">Templates</a>
+<a class="nav-link" href="../resources.html">Resources</a>
+<a class="nav-link" href="../glossary.html">Glossary</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article" tabindex="-1">
+      <div class="eyebrow">Reference</div>
+      <h1 id="data-permission-client-use-case">Data permission: [Client] / [Use case]<a class="anchor" aria-label="Link to this section" href="#data-permission-client-use-case">#</a></h1>
+<p>Written permission from a client to use their customers' data in a pilot. Get it signed before you see a single real record, even if the owner says "just take what you need". It protects their customers, it protects them, and it protects you: if anything is ever questioned, this page shows what you were allowed to do. It goes with the <a href="../templates/pilot-agreement.html">pilot agreement</a>.</p>
+<p><strong>This is a starting point, not legal advice.</strong> Data protection law differs between countries and between industries, and some data (health, children's, payment card, government ID) carries extra rules. If the pilot touches any of those, or data about people in another country, the client needs proper advice before signing. Inside a larger company this page is not enough: their security and legal teams own the process (<a href="../guide/23-security-procurement-legal.html">module 23</a>).</p>
+<p><strong>Client:</strong>  <strong>Engineer:</strong>  <strong>Pilot:</strong>  <strong>Date:</strong>  <strong>Valid from ___ to ___</strong></p>
+<h2 id="1-what-data-and-why">1. What data, and why<a class="anchor" aria-label="Link to this section" href="#1-what-data-and-why">#</a></h2>
+<p>One row per kind of data. If you can't say why you need a field, don't ask for it.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Fields included</th>
+<th>Contains personal data?</th>
+<th>Why the pilot needs it</th>
+<th>Fields left out on purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Never included:</strong> (for example payment card numbers, passwords, ID document numbers, health information)</p>
+<p><strong>How much:</strong> (for example "a sample of 200 messages", "read access to one table")</p>
+<h2 id="2-what-the-engineer-may-do-with-it">2. What the engineer may do with it<a class="anchor" aria-label="Link to this section" href="#2-what-the-engineer-may-do-with-it">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="templates/data-permission.html#ec80d28b" ><span>Read it to understand how the work is done</li>
+<li class="task"><label><input type="checkbox" data-key="templates/data-permission.html#8024126c" ><span>Use it to build and test the pilot tool</li>
+<li class="task"><label><input type="checkbox" data-key="templates/data-permission.html#3be81de2" ><span>Keep a small set as test cases, with names and contact details removed</li>
+<li class="task"><label><input type="checkbox" data-key="templates/data-permission.html#01615ae4" ><span>Send it to a model provider so the tool can work (details in section 3)</li>
+<li class="task"><label><input type="checkbox" data-key="templates/data-permission.html#e8e3b9b0" ><span>Nothing else. In particular: not for any other client, not for training any model of the engineer's own, not shared with anyone not named here</li>
+</ul>
+<h2 id="3-where-its-processed">3. Where it's processed<a class="anchor" aria-label="Link to this section" href="#3-where-its-processed">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Place</th>
+<th>What goes there</th>
+<th>Who runs it</th>
+<th>Whose account</th>
+<th>Terms that apply</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The client's own systems</td>
+<td></td>
+<td>Client</td>
+<td>Client</td>
+<td></td>
+</tr>
+<tr>
+<td>The engineer's laptop</td>
+<td></td>
+<td>Engineer</td>
+<td></td>
+<td>Disk encrypted: yes / no. Screen lock: yes / no</td>
+</tr>
+<tr>
+<td>Hosting for the tool</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Model provider</td>
+<td></td>
+<td></td>
+<td></td>
+<td>The provider's current published data terms, copy attached, checked on ___</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fill in the "terms that apply" column from the provider's own current documents, not from memory. Whether the provider keeps the data, for how long, and whether it's used for training depends on the provider, the plan and the settings. If you can't find the answer in writing, that's a question to settle before signing.</p>
+<p><strong>Does any data leave the country?</strong> yes / no. If yes, where, and has the client checked that's allowed for this data?</p>
+<h2 id="4-who-can-see-it">4. Who can see it<a class="anchor" aria-label="Link to this section" href="#4-who-can-see-it">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Person</th>
+<th>Role</th>
+<th>Access to</th>
+<th>Until</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>Engineer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>Client's staff using the tool</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Nobody else. The engineer doesn't use subcontractors or share logins.</p>
+<h2 id="5-how-long-its-kept">5. How long it's kept<a class="anchor" aria-label="Link to this section" href="#5-how-long-its-kept">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Store</th>
+<th>What's in it</th>
+<th>Kept until</th>
+<th>Deleted how</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sample on the engineer's laptop</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Test cases (personal details removed)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Tool logs</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Model provider</td>
+<td></td>
+<td>As the provider's terms say</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-deletion-and-the-end-of-the-pilot">6. Deletion and the end of the pilot<a class="anchor" aria-label="Link to this section" href="#6-deletion-and-the-end-of-the-pilot">#</a></h2>
+<ul>
+<li>Within ___ days of the end date, or of the client asking, the engineer deletes every copy outside the client's systems and confirms it in writing, listing what was deleted and from where</li>
+<li>Access the client gave the engineer (accounts, keys) is removed on the end date</li>
+<li>What stays with the client: (the tool, its logs, the test cases)</li>
+</ul>
+<h2 id="7-if-something-goes-wrong">7. If something goes wrong<a class="anchor" aria-label="Link to this section" href="#7-if-something-goes-wrong">#</a></h2>
+<ul>
+<li>If the engineer thinks data has been lost, exposed or sent to the wrong place, they tell the client's contact the same day, by phone and then in writing: what, when, how many records, what's been done</li>
+<li><strong>Client contact for this:</strong>  <strong>Engineer contact:</strong></li>
+<li>The client decides whether its customers or any authority need to be told. The engineer helps with the facts</li>
+</ul>
+<h2 id="8-what-may-be-published">8. What may be published<a class="anchor" aria-label="Link to this section" href="#8-what-may-be-published">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>Allowed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Naming the client in a portfolio or CV</td>
+<td>yes / no</td>
+</tr>
+<tr>
+<td>Results as numbers (time saved, volumes), checked by the client first</td>
+<td>yes / no</td>
+</tr>
+<tr>
+<td>Screenshots, with all customer data replaced by made up data</td>
+<td>yes / no</td>
+</tr>
+<tr>
+<td>Any real customer data, in any form</td>
+<td>Never</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-signatures">9. Signatures<a class="anchor" aria-label="Link to this section" href="#9-signatures">#</a></h2>
+<p>"I confirm I have the authority to give this permission for the data listed above."</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Client</th>
+<th>Engineer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name and role</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Signature (or "agreed" by email, attached)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Date</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="filled-in-example-padma-parcel">Filled in example: Padma Parcel<a class="anchor" aria-label="Link to this section" href="#filled-in-example-padma-parcel">#</a></h2>
+<p>Fictional. Same made up client and engineer as the example in the <a href="../templates/pilot-agreement.html">pilot agreement</a>. It was signed a week before the agreement, on the first day of discovery, because it has to exist before the engineer sees any data. Where an answer depends on a real provider's terms, the example says where it comes from and doesn't invent it.</p>
+<p><strong>Client:</strong> Padma Parcel Ltd.  <strong>Engineer:</strong> Tania Ahmed  <strong>Pilot:</strong> draft replies for parcel tracking messages  <strong>Date:</strong> 24 February  <strong>Valid from 24 February to 2 May</strong></p>
+<p><strong>What data, and why.</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Fields included</th>
+<th>Contains personal data?</th>
+<th>Why the pilot needs it</th>
+<th>Fields left out on purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Support messages asking where a parcel is</td>
+<td>Message text, date, parcel ID</td>
+<td>Yes: customers sometimes type a name, phone number or address into the message</td>
+<td>To see what people ask, and to test drafts against real questions</td>
+<td>Sender's phone number and profile name are masked by the office manager before the sample is exported</td>
+</tr>
+<tr>
+<td>Parcel tracking table</td>
+<td>Parcel ID, status, last scan time, branch</td>
+<td>No</td>
+<td>The draft has to state the real status</td>
+<td>Sender and receiver names, addresses, phone numbers, payment amounts</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Never included:</strong> payment details, national ID numbers, the staff payroll sheet that sits in the same folder.</p>
+<p><strong>How much:</strong> a masked sample of 200 messages from February. Read only access to one view of the tracking table.</p>
+<p><strong>What the engineer may do with it.</strong> Read it, build and test with it, keep 30 messages as test cases with personal details removed, and send message text and parcel status to the model provider so the tool can draft. Nothing else.</p>
+<p><strong>Where it's processed.</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Place</th>
+<th>What goes there</th>
+<th>Who runs it</th>
+<th>Whose account</th>
+<th>Terms that apply</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Padma Parcel's office server</td>
+<td>The tool, its logs, the tracking view</td>
+<td>Padma Parcel</td>
+<td>Padma Parcel</td>
+<td>Their own</td>
+</tr>
+<tr>
+<td>Tania's laptop</td>
+<td>The masked sample of 200 messages, during the build only</td>
+<td>Tania</td>
+<td></td>
+<td>Disk encrypted: yes. Screen lock: yes</td>
+</tr>
+<tr>
+<td>Model provider</td>
+<td>Message text and parcel status, one message at a time</td>
+<td>The provider</td>
+<td>Padma Parcel's own API account, opened by Kamal</td>
+<td>The provider's published data terms, printed and attached, checked on 22 February. Kamal read the retention and training sections himself before signing</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Does any data leave the country?</strong> Yes, to the model provider. Kamal checked with his own adviser that this is acceptable for tracking messages with phone numbers masked.</p>
+<p><strong>Who can see it.</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Person</th>
+<th>Role</th>
+<th>Access to</th>
+<th>Until</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tania Ahmed</td>
+<td>Engineer</td>
+<td>The sample, the tracking view, the tool's logs</td>
+<td>2 May</td>
+</tr>
+<tr>
+<td>Three named support staff</td>
+<td>First users</td>
+<td>The tool</td>
+<td>Ongoing</td>
+</tr>
+<tr>
+<td>Office manager</td>
+<td>Checks 20 sent replies a week</td>
+<td>The tool's logs</td>
+<td>Ongoing</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How long it's kept.</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Store</th>
+<th>What's in it</th>
+<th>Kept until</th>
+<th>Deleted how</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sample on Tania's laptop</td>
+<td>200 masked messages</td>
+<td>2 May</td>
+<td>Deleted, and the bin emptied. Confirmed by email</td>
+</tr>
+<tr>
+<td>Test cases</td>
+<td>30 messages, personal details removed</td>
+<td>Stay with Padma Parcel on their server</td>
+<td>Not on Tania's laptop after 2 May</td>
+</tr>
+<tr>
+<td>Tool logs</td>
+<td>Message text, status looked up, draft</td>
+<td>30 days, then deleted automatically</td>
+<td>A scheduled job on the server</td>
+</tr>
+<tr>
+<td>Model provider</td>
+<td>As the attached terms say</td>
+<td>As the attached terms say</td>
+<td>Through Padma Parcel's own account</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Deletion.</strong> Within 7 days of 2 May, or of Kamal asking. Tania's login to the server and her access to the API account are removed on 2 May.</p>
+<p><strong>If something goes wrong.</strong> Tania phones Kamal the same day. Client contact: Kamal Hossain. Engineer contact: Tania Ahmed.</p>
+<p><strong>What may be published.</strong> Naming the client: yes. Results as numbers, checked by Kamal: yes. Screenshots with made up data: yes. Real customer data: never.</p>
+<p><strong>Signatures.</strong> Kamal Hossain, owner, 24 February. Tania Ahmed, 24 February.</p>
+      <nav class="prev-next"><a class="pn prev" href="../templates/index.html"><small>Previous</small><span>Templates</span></a><span></span></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/templates/data-permission.md">Edit this page on GitHub</a>
+        <span>MIT · FDE Field Guide</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <div class="toc">
+<ul>
+<li><a href="#1-what-data-and-why">1. What data, and why</a></li>
+<li><a href="#2-what-the-engineer-may-do-with-it">2. What the engineer may do with it</a></li>
+<li><a href="#3-where-its-processed">3. Where it's processed</a></li>
+<li><a href="#4-who-can-see-it">4. Who can see it</a></li>
+<li><a href="#5-how-long-its-kept">5. How long it's kept</a></li>
+<li><a href="#6-deletion-and-the-end-of-the-pilot">6. Deletion and the end of the pilot</a></li>
+<li><a href="#7-if-something-goes-wrong">7. If something goes wrong</a></li>
+<li><a href="#8-what-may-be-published">8. What may be published</a></li>
+<li><a href="#9-signatures">9. Signatures</a></li>
+<li><a href="#filled-in-example-padma-parcel">Filled in example: Padma Parcel</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

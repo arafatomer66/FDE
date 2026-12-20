@@ -51,13 +51,15 @@ Worked example: one damaged item ticket at Harbor Freight Co. (fictional, with m
 | 1 | Read the ticket, find the order number | Agent | Zendesk | 1.0 | Order number missing in about 1 in 5 tickets, agent has to ask |
 | 2 | Look up the order | Agent | Orders admin screen | 1.5 | Separate login, slow search |
 | 3 | Check delivery status and date | Agent | Carrier tracking site | 1.5 | Copy and paste of tracking number |
-| 4 | Find the damage policy | Agent | Confluence | 2.5 | Two versions of the policy, agents unsure which is current |
+| 4 | Find the damage policy | Agent | Confluence | 2.5 | Hard to find the right page, newer agents ask a neighbour |
 | 5 | Decide: replace, refund or ask for photos | Agent | In their head | 1.0 | New agents ask a senior |
 | 6 | Write the reply | Agent | Zendesk | 3.0 | Policy text retyped by hand, tone varies |
 | 7 | Send and tag the ticket | Agent | Zendesk | 0.9 | Tags often skipped |
 | | **Total** | | | **11.4** | |
 
-Now read it like an engineer. Steps 2, 3, 4 and 6 are lookup and drafting: 8.5 of 11.4 minutes. Step 5 is a judgment call that should stay with a person. Step 4 exposes a risk (two policy versions) before a line of code is written. That's a use case, a scope, a human in the loop decision and a risk, all from one table.
+Now read it like an engineer. Steps 2, 3, 4 and 6 are lookup and drafting: 8.5 of 11.4 minutes. Step 5 is a judgment call that should stay with a person. Step 4 raises a question you have to check yourself, before a line of code is written: is there one current version of each policy, and where do the old ones live? That's a use case, a scope, a human in the loop decision and an open question, all from one table.
+
+In the case study I asked that question, the support lead said "yes, as far as I know", and I wrote it down without opening Confluence. There were two versions of the damage policy, the old one in a space nobody had archived, and it cost a wrong draft in week 4. "Told" is not "checked". When an answer matters, ask to see it: "Show me two policies that changed this year. Where do the old versions live?"
 
 Check your map against system data where you can. If Zendesk says the average is 11.4 minutes and your observed steps add up to 6, you missed something.
 
@@ -77,13 +79,17 @@ Worked example (fictional):
 >
 > **Constraints.** Customer data must not leave approved systems. Read access to the orders database needs IT security approval. Nothing can be sent to a customer without an agent reading it. Decision needed before November.
 >
-> **Risks we noticed.** Two versions of the damage policy in Confluence. Order number missing from about 1 in 5 tickets.
+> **Risks we noticed.** Order number missing from about 1 in 5 tickets. Access to the orders database needs a ticket and may be slow.
+>
+> **Told, not yet checked.** That Confluence holds one current version of each policy (Marcus, "as far as I know"). That $28 is the right loaded hourly rate (to confirm with finance).
 >
 > **What we propose to look at.** Drafting replies for those two ticket types inside Zendesk, with the agent reviewing and sending. We'll score it against three other candidates and come back Thursday with a recommendation.
 >
 > **What we need from you.** A read only export of two weeks of Team B tickets (Marcus, support lead, by Wednesday). A date for the security review meeting (Tom, IT security lead, this week).
 >
 > **Did we get anything wrong?** Reply to this email and I'll fix it.
+
+The "told, not yet checked" line is the one to act on. In the case study it stayed unchecked, and that's where the week 4 policy error came from.
 
 ## Writing
 
@@ -115,7 +121,7 @@ End the email with: "If I got anything wrong, tell me by tomorrow, otherwise I'l
 |---|------|----------|-----|------------|-----------------------|
 | 1 | Week 0 | Slice one is draft replies for WISMO and damaged item tickets | Highest score (83 of 90), 52% of volume | Dana Whitfield (COO) | Auto send, routing |
 | 2 | Week 0 | Agents review every draft, nothing is sent automatically | Wrong policy text reaching a customer is the top risk | Dana Whitfield (COO), at the IT security lead's request | Auto send above a confidence level |
-| 3 | Week 4 | Retrieval limited to the "current" policy space | A draft quoted the old 24 hour damage window instead of 48 hours. Two versions of the policy in Confluence | Alex Rivera (FDE), agreed with Marcus Oyelaran (support lead). Dana told the same day | Deleting old pages (not ours to delete) |
+| 3 | Week 4 | Retrieval limited to the "Support Policies: Current" space | A draft quoted the old 24 hour damage window instead of 48 hours. Two versions of the policy were indexed, one from an old space nobody had archived | Alex Rivera (FDE), agreed with Marcus Oyelaran (support lead). Dana told the same day | Deleting old pages (not ours to delete) |
 
 Log it the day it happens. Link it from the weekly update. When somebody asks in week 5 "why doesn't it send automatically?", you paste row 2 and the meeting takes one minute.
 
@@ -194,7 +200,7 @@ Before the demo: run it twice on the exact cases, have a recording ready in case
 ## Real world
 
 - Most AI pilots fail on picking and integrating the workflow, not on the model. Discovery and the process map are where you pick the workflow. See [Real world #2](../REAL-WORLD.md#2-most-ai-pilots-go-nowhere)
-- Air Canada's chatbot told a customer something the real policy didn't say, and the airline had to pay. Asking "where does the real policy live, and is there more than one version?" in discovery is how you catch that early. See [#6](../REAL-WORLD.md#6-air-canada-pays-for-its-chatbot)
+- Air Canada's chatbot told a customer something the real policy didn't say, and the airline had to pay. Asking "where does the real policy live, and is there more than one version?" in discovery, and then looking for yourself, is how you catch that early. See [#6](../REAL-WORLD.md#6-air-canada-pays-for-its-chatbot)
 - A demo bot that "agrees" to anything is a public failure waiting to happen. Showing a failure case on purpose, and how it's handled, is the honest version. See [#8](../REAL-WORLD.md#8-a-1-chevy-tahoe)
 
 ## You're done when

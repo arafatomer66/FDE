@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="bn/skills-matrix.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="roadmap.html">Roadmap</a>
 <a class="nav-link active" aria-current="page" href="skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,11 +100,11 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Start</div>
-      <h1 id="skills-matrix">Skills matrix<a class="anchor" href="#skills-matrix" title="Permanent link">#</a></h1>
+      <h1 id="skills-matrix">Skills matrix<a class="anchor" aria-label="Link to this section" href="#skills-matrix">#</a></h1>
 <p>Rate yourself 0 to 3 on each row. Redo it every month. Anything at 0 or 1 tells you which module to do next.</p>
 <p><strong>0</strong> = never done it · <strong>1</strong> = done it with help · <strong>2</strong> = can do it alone · <strong>3</strong> = could teach it</p>
 <p>Be strict. "I read about it" is a 0. "I did it once in a lab" is a 1.</p>
-<h2 id="engineering">Engineering<a class="anchor" href="#engineering" title="Permanent link">#</a></h2>
+<h2 id="engineering">Engineering<a class="anchor" aria-label="Link to this section" href="#engineering">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -150,12 +150,12 @@
 <td>02, 07</td>
 </tr>
 <tr>
-<td>Observability: logs, metrics, dashboards</td>
+<td>Observability: logs, metrics, dashboards, and traces you can follow one request through</td>
 <td></td>
 <td></td>
 <td></td>
 <td></td>
-<td>12</td>
+<td>12, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/13_tracing.py">lab 13</a></td>
 </tr>
 <tr>
 <td>Write a spec with acceptance criteria</td>
@@ -182,12 +182,12 @@
 <td>19</td>
 </tr>
 <tr>
-<td>Semantic / hybrid search with pgvector</td>
+<td>Hybrid search: chunking, embeddings, keyword plus vector fusion, reranking (in Postgres with pgvector when it has to scale)</td>
 <td></td>
 <td></td>
 <td></td>
 <td></td>
-<td>19</td>
+<td>19, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py">lab 11</a></td>
 </tr>
 <tr>
 <td>Build a workflow with LLM, rules and human approval</td>
@@ -199,7 +199,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="ai-building">AI building<a class="anchor" href="#ai-building" title="Permanent link">#</a></h2>
+<h2 id="ai-building">AI building<a class="anchor" aria-label="Link to this section" href="#ai-building">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -242,7 +242,7 @@
 <td></td>
 <td></td>
 <td></td>
-<td>04, lab 04</td>
+<td>04, labs 04 and <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py">11</a></td>
 </tr>
 <tr>
 <td>Cut cost and latency with caching, batch and streaming, and prove quality held</td>
@@ -275,6 +275,14 @@
 <td></td>
 <td></td>
 <td>09, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py">lab 08</a></td>
+</tr>
+<tr>
+<td>Score whole answers and agent runs end to end: groundedness, correctness, task success</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>09, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py">lab 12</a></td>
 </tr>
 <tr>
 <td>Red team your own system (injection, rule bypass) and fix what you find</td>
@@ -310,7 +318,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="delivery">Delivery<a class="anchor" href="#delivery" title="Permanent link">#</a></h2>
+<h2 id="delivery">Delivery<a class="anchor" aria-label="Link to this section" href="#delivery">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -330,6 +338,14 @@
 <td></td>
 <td></td>
 <td>13</td>
+</tr>
+<tr>
+<td>Agree scope, data access and payment in writing before you start (pilot agreement, data permission, invoice)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>23, 25</td>
 </tr>
 <tr>
 <td>Map stakeholders: sponsor, champion, blockers, who decides</td>
@@ -437,7 +453,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="score">Score<a class="anchor" href="#score" title="Permanent link">#</a></h2>
+<h2 id="score">Score<a class="anchor" aria-label="Link to this section" href="#score">#</a></h2>
 <p>Add up each section.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -457,31 +473,31 @@
 </tr>
 <tr>
 <td>AI building</td>
-<td>12</td>
-<td>36</td>
+<td>13</td>
+<td>39</td>
 <td></td>
 </tr>
 <tr>
 <td>Engineering + AI building</td>
-<td>22</td>
-<td>66</td>
-<td><strong>44 or more</strong></td>
+<td>23</td>
+<td>69</td>
+<td><strong>46 or more</strong></td>
 </tr>
 <tr>
 <td>Delivery</td>
-<td>14</td>
-<td>42</td>
-<td><strong>28 or more</strong></td>
+<td>15</td>
+<td>45</td>
+<td><strong>30 or more</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>The maths: the bar is two thirds of the maximum, which is the same as averaging 2 ("can do it alone") on every row. Two thirds of 66 is 44. Two thirds of 42 is 28.</p>
+<p>The maths: the bar is two thirds of the maximum, which is the same as averaging 2 ("can do it alone") on every row. Two thirds of 69 is 46. Two thirds of 45 is 30.</p>
 <ul>
-<li><strong>Engineering + AI building ≥ 44 of 66</strong> and <strong>Delivery ≥ 28 of 42</strong> → you're ready to apply</li>
+<li><strong>Engineering + AI building ≥ 46 of 69</strong> and <strong>Delivery ≥ 30 of 45</strong> → you're ready to apply</li>
 <li>Anything at 0 → do that module's practice before your next interview. A high total doesn't cover a 0 in discovery, baseline, evals or handover, because interviewers ask about exactly those</li>
-<li>Delivery below 28 with a strong engineering score is the most common profile. The fix is <a href="projects/index.html">portfolio project 5</a>, not more labs</li>
+<li>Delivery below 30 with a strong engineering score is the most common profile. The fix is <a href="projects/index.html">portfolio project 5</a>, not more labs</li>
 </ul>
-      <nav class="prev-next"><a class="pn prev" href="roadmap.html"><small>Previous</small><span>12 week roadmap</span></a><a class="pn next" href="prerequisites.html"><small>Next</small><span>Starting from zero</span></a></nav>
+      <nav class="prev-next"><a class="pn prev" href="roadmap.html"><small>Previous</small><span>Roadmap</span></a><a class="pn next" href="prerequisites.html"><small>Next</small><span>Starting from zero</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/SKILLS-MATRIX.md">Edit this page on GitHub</a>
         <span>MIT · FDE Field Guide</span>
@@ -504,12 +520,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="assets/app.js" defer></script>
 </body>
 </html>

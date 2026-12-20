@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../guide/25-remote-and-freelance-routes.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,20 +100,21 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">ক্যারিয়ার</div>
-      <h1 id="25-remote-international-and-freelance-routes">25. রিমোট, বিদেশি আর ফ্রিল্যান্স রাস্তা<a class="anchor" href="#25-remote-international-and-freelance-routes" title="Permanent link">#</a></h1>
+      <h1 id="25-remote-international-and-freelance-routes">25. রিমোট, বিদেশি আর ফ্রিল্যান্স রাস্তা<a class="anchor" aria-label="এই অংশের লিংক" href="#25-remote-international-and-freelance-routes">#</a></h1>
 <blockquote>
-<p><strong>সময়:</strong> প্রায় 3 ঘণ্টা পড়া আর প্ল্যান করায়, তারপর করতে 90 দিন · <strong>আগে পড়ো:</strong> মডিউল 10, 13, 14 আর 17 · <strong>শেষে পারবে:</strong> US এর বাইরে বসে FDE কাজে ঢোকার একটা বাস্তব রাস্তা বাছতে, প্রমাণ হিসেবে প্রথম একটা লোকাল pilot চালাতে, আর চেনা ফাঁদগুলো এড়াতে</p>
+<p><strong>সময়:</strong> প্রায় 4 ঘণ্টা পড়া আর প্ল্যান করায়, তারপর করতে 90 দিন · <strong>আগে পড়ো:</strong> মডিউল 10, 13 আর 17 (90 দিনের প্ল্যানের শেষ দুই সপ্তাহে মডিউল 14 কাজে লাগে) · <strong>শেষে পারবে:</strong> US এর বাইরে বসে FDE কাজে ঢোকার একটা বাস্তব রাস্তা বাছতে, প্রমাণ হিসেবে প্রথম একটা লোকাল pilot চালাতে, আর চেনা ফাঁদগুলো এড়াতে</p>
 </blockquote>
-<p>FDE এর বেশিরভাগ বিজ্ঞাপন San Francisco, New York বা London এর জন্য, সাথে কাস্টমারের অফিসে যাওয়া আসা। তুমি যদি Dhaka, Lagos, Karachi বা Bogotá তে থাকো, মনে হতে পারে দরজাটা বন্ধ। বন্ধ না, তবে কঠিন, আর রাস্তাগুলো আলাদা। এটা আমি বাংলাদেশি ইঞ্জিনিয়ারদের কথা মাথায় রেখে লিখেছি। বড় হাবগুলোর বাইরে যেকোনো জায়গায় এটা খাটে।</p>
-<h2 id="the-honest-picture">সোজাসুজি ছবিটা<a class="anchor" href="#the-honest-picture" title="Permanent link">#</a></h2>
+<p>FDE এর বেশিরভাগ বিজ্ঞাপন San Francisco, New York বা London এর জন্য, সাথে কাস্টমারের অফিসে যাওয়া আসা। তুমি যদি Dhaka, Lagos, Karachi বা Bogotá তে থাকো, মনে হতে পারে দরজাটা বন্ধ। বন্ধ না, তবে কঠিন, আর রাস্তাগুলো আলাদা। এটা আমি বাংলাদেশি ইঞ্জিনিয়ারদের কথা মাথায় রেখে লিখেছি, আর পেমেন্ট, কার্ড আর ভিসার অংশগুলোতে সরাসরি বাংলাদেশের নিয়মের কথাই বলা আছে। বাকিটা বড় হাবগুলোর বাইরে যেকোনো জায়গায় খাটে।</p>
+<p>নিয়ম আর সার্ভিস বদলায়। নিচে বাংলাদেশ নিয়ে যত তথ্য আছে, প্রতিটার সাথে লিংক দেওয়া, আর সেগুলো 20 December 2026 এ যাচাই করা। যেখানে মূল সোর্স থেকে নিজে কিছু নিশ্চিত করতে পারিনি, সেখানে সেটা বলে দিয়েছি আর কোথায় দেখতে হবে তাও বলেছি। এটাকে ধরো কী কী যাচাই করতে হবে তার একটা ম্যাপ, আইন, ট্যাক্স বা ব্যাংকিং নিয়ে পরামর্শ না।</p>
+<h2 id="the-honest-picture">সোজাসুজি ছবিটা<a class="anchor" aria-label="এই অংশের লিংক" href="#the-honest-picture">#</a></h2>
 <ul>
-<li>ক্লাসিক FDE role চায় তুমি কাস্টমারের কাছাকাছি থাকো। <a href="../../bn/guide/14-getting-the-job.html">মডিউল 14</a> এর জন্য যতগুলো পোস্টিং পড়েছি, সবগুলোতে ট্রাভেল ছিল, কোনো কোনোটায় তোমার অর্ধেক সময় পর্যন্ত। পুরো রিমোট FDE role আছে, কিন্তু সেগুলো সংখ্যায় কম</li>
+<li>ক্লাসিক FDE রোল চায় তুমি কাস্টমারের কাছাকাছি থাকো। <a href="../../bn/guide/14-getting-the-job.html">মডিউল 14</a> এর জন্য যতগুলো পোস্টিং পড়েছি, সবগুলোতে ট্রাভেল ছিল, কোনো কোনোটায় তোমার অর্ধেক সময় পর্যন্ত। পুরো রিমোট FDE রোল আছে, কিন্তু সেগুলো সংখ্যায় কম</li>
 <li>এখানে বিক্রি হয় আসলে ভরসা। অন্য মহাদেশের একজন অচেনা মানুষকে লোকে ভরসা করে প্রমাণ দেখে: একটা আসল engagement, সংখ্যা সহ, যেটা কেউ যাচাই করতে পারে</li>
 <li>তোমার প্রথম FDE কাজের টাইটেলে খুব সম্ভব "forward deployed engineer" লেখা থাকবে না</li>
 <li>সবচেয়ে তাড়াতাড়ি যে প্রমাণ বানাতে পারো সেটা লোকাল। তোমার আশেপাশের ব্যবসাগুলোর সমস্যা আর যেকোনো কাস্টমারের সমস্যা একই, আর তুমি ওদের স্টাফের পাশে গিয়ে বসতে পারো, যেটা একজন রিমোট ইঞ্জিনিয়ার পারে না</li>
 </ul>
 <p>তাই এই মডিউলের প্ল্যানটা হলো: আগে কাজটা লোকালি করো, ছোট করে, তারপর সেই প্রমাণ নিয়ে আরও দূরে হাত বাড়াও।</p>
-<h2 id="six-routes-compared">ছয়টা রাস্তা, পাশাপাশি<a class="anchor" href="#six-routes-compared" title="Permanent link">#</a></h2>
+<h2 id="six-routes-compared">ছয়টা রাস্তা, পাশাপাশি<a class="anchor" aria-label="এই অংশের লিংক" href="#six-routes-compared">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -125,7 +126,7 @@
 </thead>
 <tbody>
 <tr>
-<td>1. যে কোম্পানি বিদেশ থেকে লোক নেয়, সেখানে রিমোট role</td>
+<td>1. যে কোম্পানি বিদেশ থেকে লোক নেয়, সেখানে রিমোট রোল</td>
 <td>সাধারণ একটা চাকরি, নিজের দেশে বসে করা</td>
 <td>নিয়মিত বেতন, শেখার মতো একটা টিম</td>
 <td>পদ কম, সারা দুনিয়ার সাথে প্রতিযোগিতা, টাইম জোনের চাপ</td>
@@ -162,15 +163,78 @@
 </tr>
 </tbody>
 </table></div>
-<p>হাতে কোনো পরিচিতি না থাকলে আমার পরামর্শ: চাকরি থাকা অবস্থায় রাস্তা 6 একবার pilot হিসেবে করো (টাকা নিয়ে বা ফ্রি), তারপর সেই case study নিয়ে রাস্তা 1, 4 আর 5 এ অ্যাপ্লাই করো।</p>
-<h3 id="how-to-find-route-1-to-4-openings">রাস্তা 1 থেকে 4 এর সুযোগ কীভাবে খুঁজবে<a class="anchor" href="#how-to-find-route-1-to-4-openings" title="Permanent link">#</a></h3>
+<p>হাতে কোনো পরিচিতি না থাকলে আমার পরামর্শ: চাকরি থাকা অবস্থায় রাস্তা 6 একবার pilot হিসেবে করো (টাকা নিয়ে বা ফ্রি), তারপর সেই কেস স্টাডি নিয়ে রাস্তা 1, 4 আর 5 এ অ্যাপ্লাই করো।</p>
+<h3 id="piloting-while-youre-employed-read-your-contract-first">চাকরি থাকা অবস্থায় pilot: আগে নিজের চুক্তিটা পড়ো<a class="anchor" aria-label="এই অংশের লিংক" href="#piloting-while-youre-employed-read-your-contract-first">#</a></h3>
+<p>"চাকরি থাকা অবস্থায়" কথাটার মধ্যে একটা প্যাঁচ আছে। কাউকে pilot অফার করার আগে তোমার চাকরির চুক্তি আর স্টাফ হ্যান্ডবুক খুলে এই পাঁচটা জিনিস খুঁজে দেখো:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>কী খুঁজবে</th>
+<th>কেন জরুরি</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>বাইরের কাজ বা exclusivity নিয়ে ধারা ("shall not engage in any other business or employment")</td>
+<td>এতে বাইরের কাজ একদম নিষেধ থাকতে পারে, টাকা নাও বা না নাও, কিংবা লিখিত অনুমতি লাগতে পারে</td>
+</tr>
+<tr>
+<td>Intellectual property নিয়ে ধারা</td>
+<td>কোনো কোনো চুক্তিতে লেখা থাকে, চাকরিতে থাকা অবস্থায় তুমি যা বানাও তার মালিক কোম্পানি, বাসায় বসে নিজের ল্যাপটপে বানালেও। তাহলে তোমার pilot টাও ওদের হয়ে যায়</td>
+</tr>
+<tr>
+<td>গোপনীয়তা (confidentiality)</td>
+<td>তোমার কোম্পানির কোড, prompt, ডেটা বা কাস্টমার নিয়ে জানা কথা pilot এ আবার কাজে লাগানো যাবে না</td>
+</tr>
+<tr>
+<td>Conflict of interest, non compete, non solicit</td>
+<td>তোমার pilot এর কাস্টমার তোমার কোম্পানির কাস্টমার, সাপ্লায়ার বা প্রতিযোগী হতে পারবে না</td>
+</tr>
+<tr>
+<td>জানানো বা অনুমতি নেওয়ার কোনো প্রক্রিয়া</td>
+<td>অনেক কোম্পানি বাইরের কাজ করতে দেয়, যদি আগে জিজ্ঞেস করো</td>
+</tr>
+</tbody>
+</table></div>
+<p>এরপর চারটা নিয়ম, চুক্তিতে যা ই লেখা থাকুক: নিজের ল্যাপটপ, নিজের অ্যাকাউন্ট, নিজের সময়, আর তোমার কোম্পানি যাদের সাথে ব্যবসা করে তাদের কেউ না।</p>
+<p>চুক্তিতে অনুমতি লাগলে লিখিতভাবে চাও। এরকম কিছু:</p>
+<div class="codehilite"><pre><span></span><code>Subject: Permission for a small outside project
+
+Hi [manager],
+
+I'd like to do a small unpaid project in my own time for [a relative's shop / a local nonprofit]:
+a four week trial of an AI tool for their support messages. It's outside our industry, it uses
+none of our code, data, tools or customers, and I'll do it on my own equipment outside work hours.
+
+My contract asks me to get approval for outside work. Could you confirm in writing that this is fine?
+Happy to share the one page plan.
+</code></pre></div>
+
+<p>উত্তর যদি না হয়, বা IP এর ধারাটা এত ঢালাও যে ঝুঁকি থেকে যায়, তবু দুটো সৎ রাস্তা খোলা থাকে: pilot টা নিজের কোম্পানির ভেতরেই একটা ইন্টারনাল প্রজেক্ট হিসেবে চালাও (<a href="../../bn/guide/24-inside-your-own-company.html">মডিউল 24</a>), অথবা কোম্পানির লিখিত হ্যাঁ নিয়ে কোনো nonprofit এর জন্য করো। তোমার চুক্তির মানে কী, বা তোমার দেশের শ্রম আইন এসব ধারা নিয়ে কী বলে, সেটা আমি বলতে পারব না। যেটা পরিষ্কার না, সেটা নিয়ে শুরুর আগে একজন উকিলকে জিজ্ঞেস করো, পরে না।</p>
+<h3 id="how-to-find-route-1-to-4-openings">রাস্তা 1 থেকে 4 এর সুযোগ কীভাবে খুঁজবে<a class="anchor" aria-label="এই অংশের লিংক" href="#how-to-find-route-1-to-4-openings">#</a></h3>
 <ul>
 <li>মডিউল 14 এর টাইটেলগুলোর সাথে "remote" জুড়ে সার্চ করো, আর লোকেশনের লাইনটা মন দিয়ে পড়ো। "Remote (US)" মানে শুধু US এর বাসিন্দা</li>
 <li>দেখো কোম্পানির আগে থেকেই তোমার অঞ্চলে স্টাফ আছে কিনা। থাকলে ওখানে হায়ার বা কন্ট্রাক্ট করার একটা ব্যবস্থা ওদের আছে</li>
 <li>তুমি যে প্ল্যাটফর্মগুলো জানো সেগুলো কারা বসায় দেখো। ভেন্ডরের পার্টনার ডিরেক্টরিতে অঞ্চল ধরে কনসাল্টিং ফার্মের লিস্ট থাকে</li>
 <li>সরাসরি আর শুরুতেই জিজ্ঞেস করো: "I'm based in Bangladesh. Do you hire or contract there, and how?" প্রথম সপ্তাহেই একটা পরিষ্কার না পেলে এক মাস বেঁচে যায়</li>
 </ul>
-<h2 id="working-across-time-zones">টাইম জোন পেরিয়ে কাজ<a class="anchor" href="#working-across-time-zones" title="Permanent link">#</a></h2>
+<h2 id="travel-and-visas-the-part-job-posts-skip">ট্রাভেল আর ভিসা: চাকরির বিজ্ঞাপন যে কথাটা এড়িয়ে যায়<a class="anchor" aria-label="এই অংশের লিংক" href="#travel-and-visas-the-part-job-posts-skip">#</a></h2>
+<p>যে রোলে লেখা "25 to 50% travel", সেটা ধরে নেয় তুমি সামনের সপ্তাহেই প্লেনে উঠে পড়তে পারো। বাংলাদেশি পাসপোর্টে সাধারণত সেটা হয় না, আর কথাটা কোম্পানি তোলার আগে তোমারই তোলা উচিত।</p>
+<p>সরকারি পেজ থেকে যা নিশ্চিত করতে পেরেছি (checked 20 December 2026):</p>
+<ul>
+<li><strong>UK।</strong> সরকারের নিজের চেকার বলছে, UK তে কাজ বা ব্যবসার জন্য যেতে একজন বাংলাদেশি নাগরিকের ভিসা লাগে, অল্প দিনের জন্য গেলেও: <a href="https://www.gov.uk/check-uk-visa/y/bangladesh/no/work/six_months_or_less">gov.uk/check-uk-visa</a>। বাংলাদেশ <a href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list">visa national list</a> এ আছে</li>
+<li><strong>Schengen এলাকা।</strong> কোন কোন দেশের নাগরিকের বাইরের সীমান্ত পার হতে ভিসা লাগে, EU তার একটাই লিস্ট রাখে, যেটা Regulation 2018/1806 দিয়ে ঠিক করা। <a href="https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en">EU visa policy পেজ</a> এ ব্যাপারটা বোঝানো আছে, লিস্টগুলোর লিংকও আছে। আমি যখন দেখেছি তখন annex টা নিজে খুলতে পারিনি, তাই বাংলাদেশের নাম ওখানে আছে কি না নিজে মিলিয়ে নাও</li>
+<li><strong>United States।</strong> আমি যখন দেখেছি তখন State Department এর পেজগুলো লোড হয়নি, তাই এখানে কোনো কিছুই মূল সোর্স থেকে নিশ্চিত করা না। Dhaka Tribune (UNB) <a href="https://www.dhakatribune.com/bangladesh/foreign-affairs/400449/us-adds-more-nations-including-bangladesh-to">7 January 2026 এ রিপোর্ট করেছে</a> যে US B1/B2 ভিজিটর ভিসার visa bond পলিসিতে বাংলাদেশকে যোগ করেছে, bond $5,000, $10,000 বা $15,000, 21 January 2026 থেকে। এর মধ্যে সেটা বদলে গিয়ে থাকতে পারে। কোনো কোম্পানিকে "ওখানে যেতে পারব" বলার আগে <a href="https://travel.state.gov/">travel.state.gov</a> এ এখনকার নিয়মটা দেখে নাও। Bangladesh Bank এর consolidated circular এ visa bond এর জন্য বৈদেশিক মুদ্রা ছাড়ার একটা প্যারাগ্রাফ আছে (<a href="https://www.bb.org.bd/mediaroom/circulars/fepd/sep302026fepd-140e.pdf">FEPD-1 Circular No. 40</a> এর Part C, paragraph 16), মানে তোমার ব্যাংকে এর একটা প্রক্রিয়া আছে</li>
+</ul>
+<p>তোমার জন্য এর মানে কী:</p>
+<ul>
+<li>ভিজিটর ভিসায় সপ্তাহের পর সপ্তাহ লাগে, টাকা লাগে, রিফিউজ হতে পারে, আর এতে মিটিং করা চলে, সাইটে গিয়ে টাকা নিয়ে কাজ করা চলে না। ভিজিটর ভিসায় "business" বলতে কী বোঝায় সেটা প্রতিটা দেশ নিজে ঠিক করে। ওটা ঠিক করবে কোম্পানির ইমিগ্রেশন অ্যাডভাইজার, তুমি না</li>
+<li>বাংলাদেশ থেকে ছয়টা রাস্তার মধ্যে সবচেয়ে কঠিন হলো ঘুরে ঘুরে কাজ করার ক্লাসিক FDE রোল। যেসব রাস্তায় ট্রাভেল কম বা নিজের অঞ্চলের ভেতরে, সেগুলো অনেক বেশি বাস্তব: রিমোট ডেলিভারি, সাথে বছরে একটা দুটো আগে থেকে ঠিক করা ট্রিপ, নিজের অঞ্চলের কাস্টমার, বা লোকাল কোনো কোম্পানি</li>
+<li>প্রথম কলেই বলে দাও, সাথে একটা প্ল্যান দিয়ে। "I hold a Bangladeshi passport, so I need a visa in advance for the US, UK and Schengen countries, and that takes weeks. I can do all delivery remotely with fixed overlap hours, and travel for planned trips if you support the visa application. How have you handled this with other people on the team?"</li>
+<li>ওরা যদি আগে কখনো ভিসা লাগে এমন কাউকে না নিয়ে থাকে, ধরে রাখো ওরা ব্যাপারটাকে হালকা ভাববে। জিজ্ঞেস করো আবেদনের খরচ কে দেবে, invitation letter কে লিখবে, আর ভিসা রিফিউজ হলে রোলটার কী হবে</li>
+<li>পাসপোর্টে ট্রাভেল হিস্ট্রি থাকলে পরের আবেদনগুলোতে সুবিধা হয়। আগে সহজ কোনো দেশে কনফারেন্স বা কাস্টমার ভিজিটে যাওয়ার সুযোগ পেলে নিয়ে নাও</li>
+</ul>
+<h2 id="working-across-time-zones">টাইম জোন পেরিয়ে কাজ<a class="anchor" aria-label="এই অংশের লিংক" href="#working-across-time-zones">#</a></h2>
 <p>ঘড়ি তো লুকানো যাবে না, তাই ওটাকেই প্ল্যান বানাও। Dhaka হলো UTC+6।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -214,7 +278,7 @@ Need from you: pick A or B for damaged item tickets (details below). Default is 
 Tomorrow: fix the two failing cases, start the baseline timing sheet.
 </code></pre></div>
 
-<h2 id="running-customer-calls-in-english">ইংরেজিতে কাস্টমার কল চালানো<a class="anchor" href="#running-customer-calls-in-english" title="Permanent link">#</a></h2>
+<h2 id="running-customer-calls-in-english">ইংরেজিতে কাস্টমার কল চালানো<a class="anchor" aria-label="এই অংশের লিংক" href="#running-customer-calls-in-english">#</a></h2>
 <p>নিখুঁত ইংরেজি লাগে না। লাগে পরিষ্কার কথা, আর ঠিকমতো বোঝা গেল কিনা সেটা মিলিয়ে নেওয়া। কাস্টমার অ্যাকসেন্ট মাফ করে দেয়। কী ঠিক হয়েছিল সেটা নিয়ে গোলমাল মাফ করে না।</p>
 <ul>
 <li>আগের দিন একটা এজেন্ডা পাঠাও, তিন লাইনের</li>
@@ -258,12 +322,12 @@ Tomorrow: fix the two failing cases, start the baseline timing sheet.
 </tbody>
 </table></div>
 <p>প্র্যাকটিস করো এভাবে: দশ মিনিটের একটা নকল discovery কল চালিয়ে নিজেকে রেকর্ড করো (<a href="../../bn/templates/discovery-questions.html">প্রশ্নের ভাণ্ডার</a> কাজে লাগাও), আর সপ্তাহে একবার সেটা শোনো। অস্বস্তি লাগে, কিন্তু কাজ হয়।</p>
-<h2 id="getting-paid-as-a-contractor-the-concepts">কন্ট্রাক্টর হিসেবে টাকা পাওয়া: ধারণাগুলো<a class="anchor" href="#getting-paid-as-a-contractor-the-concepts" title="Permanent link">#</a></h2>
-<p>কোন পেমেন্ট সার্ভিস নেবে সেটা আমি বলব না। কোনটা চলবে তা তোমার দেশের ওপর নির্ভর করে আর সময়ের সাথে বদলায়, তাই কাস্টমারকে কিছু কথা দেওয়ার আগে প্রোভাইডারের নিজের সাইটে তোমার দেশের জন্য কী লেখা আছে দেখে নাও।</p>
+<h2 id="getting-paid-as-a-contractor-the-concepts">কন্ট্রাক্টর হিসেবে টাকা পাওয়া: ধারণাগুলো<a class="anchor" aria-label="এই অংশের লিংক" href="#getting-paid-as-a-contractor-the-concepts">#</a></h2>
+<p>আগে ধারণাগুলো, কারণ ওগুলো সব দেশেই খাটে। তারপর বাংলাদেশের জন্য যা নিশ্চিত করতে পেরেছি।</p>
 <p>যা বুঝে নিতে হবে:</p>
 <ul>
-<li><strong>লিখিত চুক্তি।</strong> scope, ডেলিভারেবল, তারিখ, দাম, পেমেন্টের শর্ত, কাজের মালিক কে, গোপনীয়তা, দুই পক্ষের যে কেউ কীভাবে শেষ করতে পারবে। এক পাতা হলেও চলবে। মুখের কথায় কখনো কাজ করো না</li>
-<li><strong>ইনভয়েস।</strong> তোমার নাম বা ব্যবসার নাম, ওদের নাম, কী ডেলিভার হলো, অঙ্ক, কারেন্সি, শেষ তারিখ, কীভাবে পে করবে</li>
+<li><strong>লিখিত চুক্তি।</strong> scope, ডেলিভারেবল, তারিখ, দাম, পেমেন্টের শর্ত, কাজের মালিক কে, গোপনীয়তা, দুই পক্ষের যে কেউ কীভাবে শেষ করতে পারবে। এক পাতা হলেও চলবে। মুখের কথায় কখনো কাজ করো না। <a href="../../bn/templates/pilot-agreement.html">pilot agreement টেমপ্লেট</a> টা কাজে লাগাও</li>
+<li><strong>ইনভয়েস।</strong> তোমার নাম বা ব্যবসার নাম, ওদের নাম, কী ডেলিভার হলো, অঙ্ক, কারেন্সি, শেষ তারিখ, কীভাবে পে করবে। <a href="../../bn/templates/invoice.html">ইনভয়েস টেমপ্লেট</a> টা কাজে লাগাও। বাংলাদেশে বিদেশ থেকে টাকা এলে ব্যাংক প্রমাণ হিসেবে এই ইনভয়েস আর চুক্তিই চায়, তাই এগুলো গুছিয়ে রাখো</li>
 <li><strong>পেমেন্টের শর্ত।</strong> ছোট ফিক্সড কাজে কিছুটা আগে আর কিছুটা ডেলিভারিতে, এটাই চলতি নিয়ম। চলমান কাজে মাসে মাসে ইনভয়েস</li>
 <li><strong>পেমেন্টের রাস্তা।</strong> সাধারণত ইন্টারন্যাশনাল ব্যাংক ট্রান্সফার, বা এমন কোনো পেমেন্ট প্ল্যাটফর্ম যেটা তোমার দেশ সাপোর্ট করে। জিজ্ঞেস করো কী ফি আর কত দেরি হয়, আর ফি টা কে দেবে</li>
 <li><strong>কারেন্সি।</strong> দামটা কোন কারেন্সিতে সেটা ঠিক করে নাও, যাতে এক্সচেঞ্জ রেটের ওঠানামায় চমকে যেতে না হয়</li>
@@ -271,24 +335,176 @@ Tomorrow: fix the two failing cases, start the baseline timing sheet.
 <li><strong>রেকর্ড।</strong> প্রতিটা চুক্তি, ইনভয়েস আর পেমেন্টের রেকর্ড রেখে দাও</li>
 </ul>
 <p>বিদেশি আয় নেওয়া, ব্যবসা রেজিস্টার করা, ট্যাক্স আর ভিসার নিয়ম দেশে দেশে আলাদা, আর এগুলো বদলায়। যেখানে থাকো সেখানকার এখনকার নিয়ম দেখে নাও, আর একজন যোগ্য অ্যাকাউন্ট্যান্ট বা উকিলকে জিজ্ঞেস করো। এসব নিয়ে আমি পরামর্শ দিতে পারব না, কোনো ফোরামের পোস্টও পারবে না।</p>
-<h2 id="build-proof-with-a-local-pilot-step-by-step">লোকাল pilot দিয়ে প্রমাণ বানাও, ধাপে ধাপে<a class="anchor" href="#build-proof-with-a-local-pilot-step-by-step" title="Permanent link">#</a></h2>
+<h3 id="bangladesh-payment-routes-checked-20-december-2026">বাংলাদেশ: পেমেন্টের রাস্তা, checked 20 December 2026<a class="anchor" aria-label="এই অংশের লিংক" href="#bangladesh-payment-routes-checked-20-december-2026">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>রাস্তা</th>
+<th>যা নিশ্চিত করতে পেরেছি</th>
+<th>সোর্স</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>নিজের বাংলাদেশি ব্যাংক অ্যাকাউন্টে ব্যাংক ট্রান্সফার (SWIFT)</td>
+<td>কেন্দ্রীয় ব্যাংকের নিয়মগুলো এই রাস্তাকে ঘিরেই লেখা। নিচের circular টা দেখো</td>
+<td><a href="https://www.bb.org.bd/mediaroom/circulars/fepd/jul222026fepd-122e.pdf">FEPD-1 Circular No. 22, 22 July 2026</a></td>
+</tr>
+<tr>
+<td>Stripe</td>
+<td>পাওয়া যায় না। Stripe এর supported দেশের লিস্টে বাংলাদেশ নেই, তাই কাস্টমারের কার্ড চার্জ করার জন্য নিজের Stripe অ্যাকাউন্ট খুলতে পারবে না</td>
+<td><a href="https://stripe.com/global">stripe.com/global</a></td>
+</tr>
+<tr>
+<td>Wise</td>
+<td>কাস্টমার Wise দিয়ে তোমার বাংলাদেশি ব্যাংক অ্যাকাউন্টে বাংলাদেশি টাকা পাঠাতে পারে। বাংলাদেশের বাসিন্দা হিসেবে তুমি Wise এ balance রাখতে পারবে না: যেসব দেশে রাখা যায় সেই লিস্টে বাংলাদেশ নেই</td>
+<td><a href="https://wise.com/help/articles/2813542/what-countries-can-i-hold-a-balance-in">Where you can hold a balance</a>, <a href="https://wise.com/help/articles/2571907/what-countriesregions-can-i-send-to">where Wise sends to</a></td>
+</tr>
+<tr>
+<td>PayPal</td>
+<td>হ্যাঁ বা না, কোনোটাই নিশ্চিত না। আমি যখন দেখেছি তখন PayPal এর দেশের লিস্ট লোড হয়নি। Dhaka Tribune <a href="https://www.dhakatribune.com/business/banks/416263/bb-paves-way-for-paypal-international-payment">29 July 2026 এ রিপোর্ট করেছে</a> যে Bangladesh Bank এখন লোকাল ব্যাংকগুলোকে বিদেশি digital payment provider এর সাথে পার্টনার হতে দিচ্ছে। ওটা একটা কাঠামো, চালু হওয়া না। PayPal এর নিজের লিস্টে বাংলাদেশ না আসা পর্যন্ত কোনো কাস্টমারকে PayPal এর কথা দিও না</td>
+<td><a href="https://www.paypal.com/webapps/mpp/country-worldwide">PayPal's country list</a></td>
+</tr>
+<tr>
+<td>Payoneer, আর ফ্রিল্যান্স marketplace থেকে টাকা তোলা</td>
+<td>নিশ্চিত না। আমি যখন দেখেছি তখন ওদের পেজগুলো লোড হয়নি, তাই ওরা কী সাপোর্ট করে বা কত চার্জ নেয় সেটা আমি বলছি না। বাংলাদেশের জন্য Payoneer এর নিজের সাইট, bKash এর Payoneer পেজ, আর তোমার দেশের জন্য marketplace এর withdrawal পেজ দেখে নাও</td>
+<td><a href="https://www.bkash.com/en/products-services/payoneer">bKash: Payoneer</a></td>
+</tr>
+<tr>
+<td>Employer of record বা কন্ট্রাক্টর প্ল্যাটফর্ম</td>
+<td>Deel এর একটা পেজ আছে বাংলাদেশে কন্ট্রাক্টর নেওয়া নিয়ে। সেখানে payout এর উপায়গুলোর লিস্ট নেই, তাই সই করার আগে কোম্পানিকে জিজ্ঞেস করো ওদের প্ল্যাটফর্ম তোমাকে কোন কোন উপায় দেয়, আর কোনটায় কত খরচ</td>
+<td><a href="https://www.deel.com/en-gb/hiring/contractors/bangladesh/">Deel: contractors in Bangladesh</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bangladesh Bank এর ফ্রিল্যান্সার circular এ কী আছে।</strong> <a href="https://www.bb.org.bd/mediaroom/circulars/fepd/jul222026fepd-122e.pdf">FEPD-1 Circular No. 22</a> (22 July 2026) লেখা ব্যাংকগুলোকে উদ্দেশ্য করে, কিন্তু এটা ছোট আর এটা তোমাকে নিয়েই। পড়ে ফেলো। সবচেয়ে কাজের অংশগুলো:</p>
+<ul>
+<li>কাজের প্রমাণ হিসেবে ব্যাংক ইমেইল, চুক্তি, ইনভয়েস, প্ল্যাটফর্মের স্টেটমেন্ট বা অন্য digital যোগাযোগ নিতে পারে</li>
+<li>USD 20,000 পর্যন্ত inward remittance Form C ছাড়াই জমা হতে পারে। এর ওপরে গেলে আরও কাগজপত্র</li>
+<li>অনুমোদিত online payment gateway দিয়ে আসা পেমেন্টে সীমা প্রতি ট্রানজ্যাকশনে USD 10,000</li>
+<li>software আর অন্য ICT সার্ভিস থেকে নিট আয়ের 50% পর্যন্ত তুমি বৈদেশিক মুদ্রায় রাখতে পারো, একটা Exporters' Retention Quota (ERQ) অ্যাকাউন্টে। অন্য সার্ভিসের বেলায় এটা 30%। বাকিটা বাংলাদেশি টাকায় বদলে যায়</li>
+<li>যোগ্য ফ্রিল্যান্সারদের ব্যাংক একটা dual currency "Freelancer Card" দিতে পারে</li>
+<li>Paragraph 9 বলছে, export এর আয় বাংলাদেশের বাইরে, বিদেশি অ্যাকাউন্টে বা সম্পদে রেখে দেওয়া Foreign Exchange Regulation Act এর লঙ্ঘন, শুধু circular যেসব ব্যবস্থার অনুমতি দিয়েছে সেগুলো বাদে। তাই বিদেশের কোনো অ্যাকাউন্ট বা wallet এ আয় ফেলে রাখার প্ল্যান কোরো না। ওই প্যারাগ্রাফটা নিজে পড়ো, আর যে সার্ভিসটা ব্যবহার করতে চাও তার বেলায় এর মানে কী দাঁড়ায় সেটা ব্যাংককে জিজ্ঞেস করো</li>
+</ul>
+<p>ওই circular যেকোনো সময় বদলে নতুন একটা আসতে পারে। প্রথম ইনভয়েসের আগে তোমার ব্যাংকের foreign exchange ডেস্কে জিজ্ঞেস করো: "আমি একজন ব্যক্তি, IT সার্ভিস export করি। এখন কোন circular খাটে, প্রতিটা পেমেন্টের জন্য আপনাদের কী কী ডকুমেন্ট লাগবে, আর আমি কি একটা ERQ অ্যাকাউন্ট খুলতে পারব?" নতুন কিছু এসেছে কি না দেখতে <a href="https://www.bb.org.bd/">Bangladesh Bank এর circular পেজ</a> দেখো।</p>
+<p><strong>আরও তিনটা জিনিস খোঁজ নেওয়ার মতো, সাথে আমি কী জানি আর কী জানি না:</strong></p>
+<ul>
+<li><strong>Freelancer ID।</strong> সরকারের <a href="https://freelancers.gov.bd/">freelancers.gov.bd</a> একটা ID দেয়, যেটা ওদের নিজের ভাষায় "provides official proof of identity, income, and professional engagement"। এটা চালায় ICT Division। ওপরের কার্ড আর অ্যাকাউন্টের সুবিধাগুলো পেতে এটা কাজে লাগে কি না ব্যাংককে জিজ্ঞেস করো</li>
+<li><strong>Cash incentive।</strong> Dhaka Tribune <a href="https://www.dhakatribune.com/business/banks/414458/fy27-bb-retains-cash-incentive-for-exports-of-43">6 July 2026 এ রিপোর্ট করেছে</a> যে July 2026 থেকে June 2027 এর জন্য Bangladesh Bank ব্যক্তি ফ্রিল্যান্সারদের জন্য 2.5% আর software ও ITES export এর জন্য 6% cash assistance বহাল রেখেছে। এর পেছনের circular টা আমি পড়িনি, তাই তুমি পাবে কি না আর কীভাবে ক্লেইম করতে হয় সেটা ব্যাংককে জিজ্ঞেস করো</li>
+<li><strong>Income tax।</strong> The Daily Star <a href="https://www.thedailystar.net/business/economy/news/it-sector-experts-call-extended-tax-holiday-4213486">2 July 2026 এ রিপোর্ট করেছে</a> যে IT আর ITES আয়ের ট্যাক্স ছাড় 30 June 2027 এ শেষ হওয়ার কথা। এখনকার শর্তগুলো আমি National Board of Revenue এর নিজের লেখা থেকে নিশ্চিত করতে পারিনি। ছাড় থাকুক বা না থাকুক, ধরে নাও তোমাকে রিটার্ন জমা দিতেই হবে, আর এ বছর তোমার বেলায় কোন শর্ত খাটে সেটা একজন ট্যাক্স পেশাদারকে জিজ্ঞেস করো</li>
+</ul>
+<h2 id="paying-for-api-and-cloud-services-from-bangladesh">বাংলাদেশ থেকে API আর cloud সার্ভিসের টাকা দেওয়া<a class="anchor" aria-label="এই অংশের লিংক" href="#paying-for-api-and-cloud-services-from-bangladesh">#</a></h2>
+<p>model API, hosting আর tool এর জন্য তোমাকে বিদেশি কোম্পানিকে ডলারে টাকা দিতে হবে। অ্যাক্সেস পাওয়া সমস্যা না: বাংলাদেশ <a href="https://platform.claude.com/docs/en/api/supported-regions">Anthropic এর supported region এর লিস্টে</a> আছে, <a href="https://developers.openai.com/api/docs/supported-countries">OpenAI এর supported দেশের লিস্টেও</a> আছে। প্ল্যান করতে হবে টাকা দেওয়ার অংশটা নিয়ে। যেমন Google Cloud বাংলাদেশের জন্য <a href="https://docs.cloud.google.com/billing/docs/resources/currency">US ডলারে বিল করে</a>।</p>
+<p>কেন্দ্রীয় ব্যাংকের নিয়মে কী আছে (checked 20 December 2026)। সোর্স হলো 30 September 2026 এর consolidated <a href="https://www.bb.org.bd/mediaroom/circulars/fepd/sep302026fepd-140e.pdf">FEPD-1 Circular No. 40</a>, সাথে একটা ব্যাখ্যা, 7 December 2026 এর <a href="https://www.bb.org.bd/mediaroom/circulars/fepd/dec072026fepd-1l26e.pdf">FEPD-1 Circular Letter No. 26</a>:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>তুমি যদি হও</th>
+<th>circular কী করতে দেয়</th>
+<th>সীমা</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ইন্টারন্যাশনাল (dual currency) কার্ড আছে এমন যে কেউ</td>
+<td>বিদেশ থেকে বৈধ পণ্য আর সার্ভিসের online পেমেন্ট</td>
+<td>প্রতি ট্রানজ্যাকশনে USD 300। আলাদাভাবে, বছরের travel entitlement USD 18,000 পর্যন্ত, আর এর বিপরীতে দেওয়া কার্ড তোমার পাসপোর্টে endorse করা হয়</td>
+</tr>
+<tr>
+<td>ব্যক্তি ফ্রিল্যান্সার, বা মোবাইল অ্যাপ আর গেমের ডেভেলপার, যার স্বীকৃত ট্রেনিং সার্টিফিকেট আছে</td>
+<td>licence, ট্রেনিং ফি, domain, hosting আর cloud এর জন্য একটা virtual কার্ড</td>
+<td>ক্যালেন্ডার বছরে USD 500</td>
+</tr>
+<tr>
+<td>ERQ অ্যাকাউন্ট আছে এমন ফ্রিল্যান্সার</td>
+<td>তোমার ERQ balance এর বিপরীতে দেওয়া একটা কার্ড, আর সেখান থেকে ব্যবসার খরচ মেটানো</td>
+<td>তোমার ERQ balance। December 2026 এর চিঠি বলছে USD 300 এর সীমা এই পেমেন্টগুলোকে আটকায় না</td>
+</tr>
+<tr>
+<td>IT বা software ফার্ম</td>
+<td>software, domain, hosting আর এরকম জিনিসের জন্য remittance। BASIS এর সুপারিশে মনোনীত একজনের জন্য একটা কার্ড</td>
+<td>ক্যালেন্ডার বছরে USD 40,000। কার্ডটা USD 8,000, আবার ভরা যায়</td>
+</tr>
+</tbody>
+</table></div>
+<p>এটা নিয়ে আমি হলে যা করতাম:</p>
+<ul>
+<li><strong>শেখার জন্য</strong> সাধারণ একটা dual currency কার্ডই যথেষ্ট। পুরো ল্যাব সিরিজে খরচ খুবই কম (হিসাবটা <a href="../../bn/prerequisites.html#what-it-costs">prerequisites</a> এ আছে), প্রতি ট্রানজ্যাকশনে USD 300 এর অনেক নিচে। ব্যাংককে বলো কার্ডে online ইন্টারন্যাশনাল পেমেন্ট চালু করে দিতে, আর ওটার ওপর ভরসা করার আগে ছোট একটা কেনাকাটা করে দেখো। কোন provider কোন কার্ড নেবে সেটা আমি বলতে পারব না। ব্যাংক আর provider দুই পক্ষই নিজের নিজের কারণে কার্ড ফিরিয়ে দেয়, তাই আগেভাগে টেস্ট করো</li>
+<li><strong>কাস্টমারের pilot এর জন্য</strong> চালানোর খরচ যাবে কাস্টমারের অ্যাকাউন্টে আর কাস্টমারের কার্ডে, তোমারটায় না। নিচের দাম ঠিক করার অংশে এটা এমনিতেই নিয়ম, আর এখানে এতে আরেকটা লাভ: ওদের খরচ তোমার ব্যক্তিগত সীমার বাইরে থাকে</li>
+<li><strong>বৈদেশিক মুদ্রায় আয় শুরু হলে</strong> পরিষ্কার রাস্তা হলো ERQ অ্যাকাউন্ট: যা আয় করেছ সেখান থেকেই tool এর টাকা দাও। প্রথম পেমেন্টের সময়ই ব্যাংককে এটা নিয়ে জিজ্ঞেস করো</li>
+<li>বন্ধুর বিদেশি কার্ড বা অ্যাকাউন্ট ধার <strong>কোরো না</strong>, সোশ্যাল মিডিয়ার কোনো রিসেলারের কাছ থেকে "API credit" ও কিনো না। ওটার জন্য কাস্টমারের হাতে কোনো ইনভয়েস দিতে পারবে না, আর এটা নিচের স্ক্যাম লিস্টের ভাড়া করা অ্যাকাউন্টের মতোই একই ফাঁদ</li>
+</ul>
+<p>এই সীমাগুলো কয়েকবার বদলেছে, আবারও বদলাবে। কাউকে কোনো সংখ্যা বলার আগে সবচেয়ে নতুন circular টা দেখে নাও।</p>
+<h2 id="build-proof-with-a-local-pilot-step-by-step">লোকাল pilot দিয়ে প্রমাণ বানাও, ধাপে ধাপে<a class="anchor" aria-label="এই অংশের লিংক" href="#build-proof-with-a-local-pilot-step-by-step">#</a></h2>
 <p>এটা ছোট আকারে রাস্তা 6, আর এটাই পোর্টফোলিও প্রজেক্ট 5, সত্যি সত্যি করা। <a href="../../bn/guide/17-completing-a-project.html">মডিউল 17</a> এর ফেজগুলোই এখানে।</p>
 <p>ব্যাপারটা হাতে ধরার মতো করতে একটা উদাহরণ। "Padma Parcel" একটা বানানো কুরিয়ার কোম্পানি, 8 জন সাপোর্ট স্টাফ, যারা সারাদিন "আমার পার্সেল কোথায়" মেসেজের উত্তর দেয়। এটা Harbor Freight এর গল্পই, দশ ভাগের এক ভাগ সাইজে।</p>
 <ol>
-<li><strong>ব্যবসা বাছো (সপ্তাহ 1)।</strong> এমন একটা নাও যেখানে কাউকে চেনো: আত্মীয়ের দোকান, বন্ধুর ক্লিনিক, লোকাল কোনো ই কমার্স সেলার, কুরিয়ার, কোচিং সেন্টার। তোমার দরকার এমন একজন মালিক যিনি সপ্তাহে এক ঘণ্টা দেবেন, আর এমন স্টাফ যাদের কাজ তুমি দেখতে পারবে। অফারটা: "আমি চার সপ্তাহ সময় দিয়ে এমন একটা কাজ খুঁজে বের করব যেখানে AI আপনার টিমের সময় বাঁচাতে পারে, সেটা বানাব, আর মেপে দেখাব। টুল আর সংখ্যাগুলো আপনার। আমি পাব এটা নিয়ে লেখার অনুমতি।"</li>
-<li><strong>Discovery (সপ্তাহ 1)।</strong> <a href="../../bn/templates/discovery-questions.html">discovery প্রশ্নগুলো</a> কাজে লাগাও। স্টাফের সাথে আধা দিন বসো আর ফোন দিয়ে কাজটার সময় মাপো। Padma Parcel এ গিয়ে দেখলে, agent রা প্রতিটা ট্র্যাকিং প্রশ্নে প্রায় চার মিনিট দিচ্ছে, তিনটা স্ক্রিনের মধ্যে একটা ID কপি করতে করতে</li>
+<li><strong>ব্যবসা বাছো (সপ্তাহ 1)।</strong> এমন একটা নাও যেখানে কাউকে চেনো: আত্মীয়ের দোকান, বন্ধুর ক্লিনিক, লোকাল কোনো ই কমার্স সেলার, কুরিয়ার, কোচিং সেন্টার। তোমার দরকার এমন একজন মালিক যিনি সপ্তাহে এক ঘণ্টা দেবেন, আর এমন স্টাফ যাদের কাজ তুমি দেখতে পারবে। অফারটা: "আমি চার সপ্তাহ সময় দিয়ে এমন একটা কাজ খুঁজে বের করব যেখানে AI আপনার টিমের সময় বাঁচাতে পারে, সেটা বানাব, আর মেপে দেখাব। tool আর সংখ্যাগুলো আপনার। আমি পাব এটা নিয়ে লেখার অনুমতি।"</li>
+<li><strong>Discovery (সপ্তাহ 1)।</strong> <a href="../../bn/templates/discovery-questions.html">discovery প্রশ্নগুলো</a> কাজে লাগাও। ওদের কোনো ডেটায় চোখ দেওয়ার আগে মালিককে দিয়ে একটা <a href="../../bn/templates/data-permission.html">data permission</a> সই করিয়ে নাও: তুমি কী দেখতে পারবে, কী প্রকাশ করতে পারবে, ওদের নাম নিতে পারবে কি না। স্টাফের সাথে আধা দিন বসো আর ফোন দিয়ে কাজটার সময় মাপো। Padma Parcel এ গিয়ে দেখলে, agent রা প্রতিটা ট্র্যাকিং প্রশ্নে প্রায় চার মিনিট দিচ্ছে, তিনটা স্ক্রিনের মধ্যে একটা ID কপি করতে করতে</li>
 <li><strong>স্কোর করে বাছো (সপ্তাহ 2)।</strong> তিনটা সম্ভাব্য use case লিস্ট করো আর <a href="../../bn/templates/use-case-scorecard.html">scorecard</a> দিয়ে স্কোর দাও। যেটা একঘেয়ে, বারবার আসে আর রিস্ক কম, সেটাই নাও</li>
 <li><strong>Baseline (সপ্তাহ 2 আর 3)।</strong> <a href="../../bn/templates/baseline-capture.html">baseline capture</a> পূরণ করো। দুই সপ্তাহ ধরে আসল কাজ গোনো আর সময় মাপো, আর মালিককে দিয়ে সংখ্যাটায় সায় নিয়ে নাও</li>
-<li><strong>Pilot প্ল্যান (সপ্তাহ 2)।</strong> <a href="../../bn/templates/pilot-plan.html">pilot প্ল্যান টেমপ্লেট</a> থেকে এক পাতা: slice one, scope এর বাইরের লিস্ট, মূল মাপ, একটা guardrail, সিদ্ধান্তের নিয়ম, প্রথম ইউজার কারা। মালিককে দিয়ে সই করাও। হ্যাঁ, নিজের মামা হলেও</li>
-<li><strong>বানাও (সপ্তাহ 3 থেকে 5)।</strong> ওদের ডেটায় চলে এমন সবচেয়ে ছোট জিনিসটা, যেখানে প্রতিটা আউটপুট একজন মানুষ অ্যাপ্রুভ করে। eval সেট হিসেবে বিশটা আসল উদাহরণ। কাস্টমারের ডেটা নিরাপদ রাখো: যতটুকু না হলেই নয় ততটুকু অ্যাক্সেস, আর ওরা অনুমতি দেয়নি এমন tool এ ব্যক্তিগত কিছু পেস্ট করা যাবে না</li>
+<li><strong>Pilot প্ল্যান (সপ্তাহ 2)।</strong> <a href="../../bn/templates/pilot-plan.html">pilot প্ল্যান টেমপ্লেট</a> থেকে এক পাতা: slice one, scope এর বাইরের লিস্ট, মূল মাপ, একটা guardrail, সিদ্ধান্তের নিয়ম, প্রথম ইউজার কারা। মালিককে দিয়ে সই করাও, সাথে এক পাতার <a href="../../bn/templates/pilot-agreement.html">pilot agreement</a> টাও। হ্যাঁ, নিজের মামা হলেও</li>
+<li><strong>বানাও (সপ্তাহ 3 থেকে 5)।</strong> ওদের ডেটায় চলে এমন সবচেয়ে ছোট জিনিসটা, যেখানে প্রতিটা আউটপুট একজন মানুষ অ্যাপ্রুভ করে। eval সেট হিসেবে তিরিশটা আসল উদাহরণ, <a href="../../bn/projects/index.html#5-a-full-mock-engagement-capstone">capstone</a> এর মতো একই bar। কাস্টমারের ডেটা নিরাপদ রাখো: যতটুকু না হলেই নয় ততটুকু অ্যাক্সেস, আর ওরা অনুমতি দেয়নি এমন tool এ ব্যক্তিগত কিছু পেস্ট করা যাবে না</li>
 <li><strong>চালাও (সপ্তাহ 5 থেকে 8)।</strong> দুই বা তিনজন স্টাফ আসল কাজে এটা ব্যবহার করে। প্রতি সপ্তাহে যাও, সবচেয়ে বড় অভিযোগটা ঠিক করো, প্রতি শুক্রবার <a href="../../bn/templates/weekly-status.html">সাপ্তাহিক আপডেট</a> পাঠাও</li>
-<li><strong>Readout (সপ্তাহ 9)।</strong> baseline এর পাশে রেজাল্ট, সৎভাবে। সুপারিশ করো: বড় করা, বদলানো, নাকি থামানো। পরিষ্কার একটা "এটা কাজ করেনি, কারণ এই" ও একটা ঠিকঠাক case study</li>
+<li><strong>Readout (সপ্তাহ 9)।</strong> baseline এর পাশে রেজাল্ট, সৎভাবে। সুপারিশ করো: বড় করা, বদলানো, নাকি থামানো। পরিষ্কার একটা "এটা কাজ করেনি, কারণ এই" ও একটা ঠিকঠাক কেস স্টাডি</li>
 <li><strong>Handover (সপ্তাহ 9)।</strong> <a href="../../bn/templates/handoff.html">handoff</a> পূরণ করো। ওদের দিকের কেউ একজন এটা চালাতে পারে আর জানে মাসে এর খরচ কত</li>
-<li><strong>লিখে ফেলো (সপ্তাহ 10)।</strong> ওদের অনুমতি নিয়ে এক পাতার case study, সংখ্যাগুলো মালিকের যাচাই করা, আর দিতে রাজি থাকলে ওনার ছোট্ট একটা উক্তি। জিজ্ঞেস করো রেফারেন্স কল নিতে রাজি আছেন কিনা</li>
+<li><strong>লিখে ফেলো (সপ্তাহ 10)।</strong> ওদের অনুমতি নিয়ে এক পাতার কেস স্টাডি, সংখ্যাগুলো মালিকের যাচাই করা, আর দিতে রাজি থাকলে ওনার ছোট্ট একটা উক্তি। জিজ্ঞেস করো রেফারেন্স কল নিতে রাজি আছেন কিনা</li>
 </ol>
 <p>মালিক যদি এক পাতার প্ল্যানে সই না করেন বা তোমাকে মাপতে না দেন, অন্য ব্যবসা বাছো। ওই প্রতিক্রিয়া থেকেই বোঝা যায় বাকিটা কেমন যেত।</p>
-<h2 id="pricing-your-first-small-engagement">প্রথম ছোট engagement এর দাম ঠিক করা<a class="anchor" href="#pricing-your-first-small-engagement" title="Permanent link">#</a></h2>
-<p>এখানে কোনো রেট নেই। তোমার বাজার আমি জানি না, আর যে সংখ্যাই দিতাম সেটা হতো বানানো। কীভাবে হিসাব করবে সেটা বলছি।</p>
+<h2 id="pricing-your-first-small-engagement">প্রথম ছোট engagement এর দাম ঠিক করা<a class="anchor" aria-label="এই অংশের লিংক" href="#pricing-your-first-small-engagement">#</a></h2>
+<p>তোমার বাজারের জন্য কোনো রেট আমি দেব না। বাজারটা আমি জানি না, আর বানিয়ে একটা সংখ্যা দেওয়া কিছু না দেওয়ার চেয়েও খারাপ। যা দিতে পারি তা হলো মিলিয়ে দেখার জন্য কয়েকটা প্রকাশিত সংখ্যা, আর নিজেরটা বের করার একটা উপায়।</p>
+<h3 id="published-anchors-checked-20-december-2026">প্রকাশিত কিছু সংখ্যা, checked 20 December 2026<a class="anchor" aria-label="এই অংশের লিংক" href="#published-anchors-checked-20-december-2026">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>কী</th>
+<th>সংখ্যা</th>
+<th>কাদের নিয়ে</th>
+<th>সোর্স</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward Deployed Engineer, median total compensation</td>
+<td>বছরে $227,910</td>
+<td>United States, কর্মীদের নিজেদের দেওয়া তথ্য</td>
+<td><a href="https://www.levels.fyi/t/software-engineer/title/forward-deployed-engineer">levels.fyi</a></td>
+</tr>
+<tr>
+<td>OpenAI, Forward Deployed Engineer, San Francisco</td>
+<td>$185K থেকে $300K, সাথে equity</td>
+<td>চাকরির পোস্টে লেখা range</td>
+<td><a href="https://openai.com/careers/forward-deployed-engineer-(fde)-sf/">Job post</a></td>
+</tr>
+<tr>
+<td>OpenAI, Forward Deployed Software Engineer, New York</td>
+<td>$153K থেকে $325K, সাথে equity</td>
+<td>চাকরির পোস্টে লেখা range</td>
+<td><a href="https://openai.com/careers/forward-deployed-software-engineer-nyc/">Job post</a></td>
+</tr>
+<tr>
+<td>Palantir, Forward Deployed AI Engineer, New York</td>
+<td>বছরে $135,000 থেকে $200,000</td>
+<td>চাকরির পোস্টে লেখা range</td>
+<td><a href="https://jobs.lever.co/palantir/636fc05c-d348-4a06-be51-597cb9e07488">Job post</a></td>
+</tr>
+<tr>
+<td>বাংলাদেশে software ইঞ্জিনিয়ার, median total compensation</td>
+<td>মাসে BDT 97,310 (বছরে BDT 1.17 million)</td>
+<td>বাংলাদেশ, নিজেদের দেওয়া তথ্য, সব software ইঞ্জিনিয়ার, FDE না</td>
+<td><a href="https://www.levels.fyi/t/software-engineer/locations/bangladesh">levels.fyi</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>এগুলো সাবধানে পড়ো। প্রথম চারটা হলো US এ থাকা কর্মীদের যা অফার করা হয়, দুনিয়ার সবচেয়ে খরুচে শহরগুলোর দুটোতে। Dhaka র একজন কন্ট্রাক্টরকে কোম্পানি যা দেয়, এটা সেটা না, আর ওই সংখ্যার জন্য ভরসা করার মতো কোনো প্রকাশিত সোর্স আমি পাইনি। চাকরির পোস্ট বন্ধও হয়ে যায়, তাই ওই লিংকগুলো একসময় মরে যাবে। এখনকারগুলো পেতে একই টাইটেল দিয়ে সার্চ করো। আর নিজেদের দেওয়া তথ্য ঝুঁকে থাকে তাদের দিকে, যারা জানাতে চায়।</p>
+<p>টেবিলটা যে কাজে লাগে: লোকাল ইঞ্জিনিয়ারিং বেতন আর যেসব কোম্পানি এই রোলে লোক নেয় তাদের কাছে রোলটার দাম, এই দুইয়ের ফারাকটা এতে দেখা যায়। তোমার প্রথম রিমোট রেট ওই ফারাকের ভেতরেই কোথাও বসবে, আর ঠিক কোথায় সেটা নির্ভর করে তোমার প্রমাণের ওপর।</p>
+<p>নিজের সংখ্যাটা কীভাবে দাঁড় করাবে:</p>
+<ol>
+<li><strong>চাকরির জন্য (রাস্তা 1, 3, 4)।</strong> একই টাইটেলের এমন তিনটা পোস্ট খুঁজে বের করো যেগুলোতে range লেখা আছে আর বলা আছে ওরা তোমার অঞ্চলে লোক নেয়। প্রথম কলেই রিক্রুটারকে জিজ্ঞেস করো: "What's the band for this role for someone based in Bangladesh?" যেসব কোম্পানি বিদেশ থেকে লোক নেয় তাদের কাছে এর উত্তর থাকে। সেটা মিলিয়ে দেখো এখন যা আয় করো তার সাথে, ট্যাক্স বাদ দিয়ে, আর কন্ট্রাক্টর হলে যেসব বেনিফিট হারাবে তার দাম বাদ দিয়ে</li>
+<li><strong>কন্ট্রাক্টিং এর জন্য (রাস্তা 2)।</strong> কর্মচারী হলে বছরে যে অঙ্কটা মেনে নিতে, সেখান থেকে শুরু করো, তার সাথে যোগ করো এখন যা নিজের পকেট থেকে যায় (ট্যাক্স সামলানো, ছুটি, যন্ত্রপাতি, দুই কন্ট্রাক্টের মাঝের ফাঁকা সময়), আর ভাগ দাও সত্যি সত্যি যত দিন বিল করবে তা দিয়ে। তারপর চালু থাকা কয়েকটা কন্ট্রাক্ট পোস্টের day rate এর সাথে মিলিয়ে নাও</li>
+<li><strong>লোকাল pilot এর জন্য (রাস্তা 6)।</strong> নিচের ফ্লোর আর ভ্যালুর পদ্ধতিটা নাও। এখানে ছাদ ঠিক করে কাস্টমারের সাশ্রয়, কারও বেতনের টেবিল না</li>
+</ol>
+<h3 id="free-or-paid-and-the-three-numbers">ফ্রি না টাকা নিয়ে, আর তিনটা সংখ্যা<a class="anchor" aria-label="এই অংশের লিংক" href="#free-or-paid-and-the-three-numbers">#</a></h3>
 <p><strong>ফ্রি না টাকা নিয়ে?</strong> প্রথম pilot ফ্রি হলে সমস্যা নেই, যদি সেটাকে আসল engagement এর মতোই দেখো। শর্ত রাখো: সই করা প্ল্যান, স্টাফের কাছে অ্যাক্সেস, রেজাল্ট প্রকাশ করার অনুমতি, কাজ হলে একটা রেফারেন্স, আর প্রথম দিন থেকেই চালানোর খরচ (API ব্যবহার, হোস্টিং) ওরা দেবে, এই সম্মতি। শর্ত ছাড়া ফ্রি করলে কাস্টমার শেখে যে তোমার কাজের কোনো দাম নেই।</p>
 <p><strong>তিনটা সংখ্যা বের করতে হবে:</strong></p>
 <ol>
@@ -304,7 +520,7 @@ Tomorrow: fix the two failing cases, start the baseline timing sheet.
 <li>handover এর পর একটা সাপোর্ট পিরিয়ড, শেষ তারিখ সহ, তারপর ওরা তোমাকে ডাকলেই পেতে চাইলে ছোট একটা মাসিক ফি</li>
 <li>slice one এর বাইরের সবকিছু যাবে phase two লিস্টে, পরে আলাদা দামে</li>
 </ul>
-<h2 id="red-flags-and-scams">বিপদের লক্ষণ আর স্ক্যাম<a class="anchor" href="#red-flags-and-scams" title="Permanent link">#</a></h2>
+<h2 id="red-flags-and-scams">বিপদের লক্ষণ আর স্ক্যাম<a class="anchor" aria-label="এই অংশের লিংক" href="#red-flags-and-scams">#</a></h2>
 <p>যারা রিমোট চাকরি খোঁজে তারা স্ক্যামারদের টার্গেট। এর যেকোনো একটা দেখলে সরে এসো:</p>
 <ul>
 <li>চাকরি পেতে তোমাকে কিছু একটা পে করতে বলছে: ট্রেনিং ফি, রেজিস্ট্রেশন ফি, বা ওদের সাপ্লায়ারের কাছ থেকে কিনতেই হবে এমন যন্ত্রপাতি</li>
@@ -318,8 +534,8 @@ Tomorrow: fix the two failing cases, start the baseline timing sheet.
 <li>আজই সিদ্ধান্ত নেওয়ার চাপ</li>
 <li>একজন আসল ক্লায়েন্ট, যে শুধু scope বাড়ায় আর পেমেন্ট পেছায়। এটা স্ক্যাম না, তবে শেষ ইনভয়েসের টাকা না পাওয়া পর্যন্ত কাজ বন্ধ রাখো</li>
 </ul>
-<p>দশ মিনিটে যে যাচাইগুলো হয়ে যায়: কোম্পানির নিজের careers পেজ খুঁজে দেখো role টা সেখানে আছে কিনা, ইন্টারভিউয়ারের খোঁজ নাও, ভিডিও কল চাও, আর কোনো কাজ করার আগে চুক্তি চাও।</p>
-<h2 id="a-90-day-plan">90 দিনের প্ল্যান<a class="anchor" href="#a-90-day-plan" title="Permanent link">#</a></h2>
+<p>দশ মিনিটে যে যাচাইগুলো হয়ে যায়: কোম্পানির নিজের careers পেজ খুঁজে দেখো রোল টা সেখানে আছে কিনা, ইন্টারভিউয়ারের খোঁজ নাও, ভিডিও কল চাও, আর কোনো কাজ করার আগে চুক্তি চাও।</p>
+<h2 id="a-90-day-plan">90 দিনের প্ল্যান<a class="anchor" aria-label="এই অংশের লিংক" href="#a-90-day-plan">#</a></h2>
 <p>ধরে নিচ্ছি তুমি চাকরি বা পড়াশোনা করছ আর সপ্তাহে 10 থেকে 12 ঘণ্টা সময় আছে।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -347,55 +563,57 @@ Tomorrow: fix the two failing cases, start the baseline timing sheet.
 </tr>
 <tr>
 <td>61 থেকে 75</td>
-<td>Readout আর সিদ্ধান্ত। Handover। মালিকের সম্মতি নিয়ে case study লেখা</td>
-<td>case study, একটা রেফারেন্স, একটা handoff ডকুমেন্ট</td>
+<td>Readout আর সিদ্ধান্ত। Handover। মালিকের সম্মতি নিয়ে কেস স্টাডি লেখা</td>
+<td>কেস স্টাডি, একটা রেফারেন্স, একটা handoff ডকুমেন্ট</td>
 </tr>
 <tr>
 <td>76 থেকে 90</td>
-<td>case study কে ঘিরে CV আর LinkedIn নতুন করে লেখো (মডিউল 14)। রাস্তা 1, 4 আর 5 মিলিয়ে 15টা role এ অ্যাপ্লাই করো। আরও দুইটা ব্যবসাকে দ্বিতীয় একটা pilot অফার করো, এবার টাকা নিয়ে</td>
+<td>কেস স্টাডি কে ঘিরে CV আর LinkedIn নতুন করে লেখো (মডিউল 14)। রাস্তা 1, 4 আর 5 মিলিয়ে 15টা রোল এ অ্যাপ্লাই করো। আরও দুটো ব্যবসাকে দ্বিতীয় একটা pilot অফার করো, এবার টাকা নিয়ে</td>
 <td>পাঠানো অ্যাপ্লিকেশন, দ্বিতীয় pilot নিয়ে একটা আলাপ</td>
 </tr>
 </tbody>
 </table></div>
 <p>পিছিয়ে পড়লে scope কাটো, মাপামাপি না। পরিষ্কার baseline আর একটা সিদ্ধান্ত সহ ছোট্ট pilot এর দাম, ওগুলো ছাড়া বড় pilot এর চেয়ে বেশি।</p>
-<h2 id="practice">হাতে কলমে<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
 <ol>
 <li>কোন রাস্তা নিচ্ছ সেই সিদ্ধান্তটা লেখো। জমা দেবে: আধা পাতা, যেখানে তোমার প্রথম আর দ্বিতীয় পছন্দের রাস্তা, কেন, আর তারিখ সহ প্রথম তিনটা কাজ</li>
 <li>London এর একজন আর New York এর একজন কাস্টমারের জন্য তোমার overlap প্ল্যান বানাও। জমা দেবে: প্রত্যেককে যে সময়টা অফার করবে, ঠিক যেভাবে ওদের পাঠাতে সেভাবে লেখা</li>
+<li>এই মডিউলের পাঁচটা ধারা তোমার চাকরির চুক্তিতে খুঁজে পড়ো, আর পেমেন্টের অংশের প্রশ্নটা নিয়ে তোমার ব্যাংকের foreign exchange ডেস্কে ফোন করো। জমা দেবে: আধা পাতা, যেখানে লেখা তোমার চুক্তি কী করতে দেয়, বিদেশি পেমেন্ট কীভাবে নেবে, আর কোন কার্ড দিয়ে API credit এর টাকা দেবে</li>
 <li>ইংরেজিতে দশ মিনিটের একটা নকল discovery কল রেকর্ড করো, এক বন্ধু দোকান মালিক সাজবে। জমা দেবে: রেকর্ডিং আর দুই ঘণ্টার মধ্যে যে লিখিত সামারি পাঠাতে সেটা</li>
 <li>ফ্রি বা টাকা নিয়ে pilot এর জন্য একজন লোকাল ব্যবসার মালিককে যে এক প্যারাগ্রাফের অফার পাঠাবে সেটা লেখো, তোমার শর্ত সহ। জমা দেবে: মেসেজটা, অন্তত তিনজন আসল মালিককে পাঠানো</li>
 <li>একটা আসল সম্ভাব্য ব্যবসার জন্য তোমার ফ্লোর আর ওদের ভ্যালু বের করো। জমা দেবে: তিনটা সংখ্যা আর প্রতিটা কীভাবে পেলে</li>
 </ol>
-<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" aria-label="এই অংশের লিংক" href="#check-yourself">#</a></h2>
 <ol>
-<li>একটা US স্টার্টআপ তোমাকে কন্ট্রাক্টর role অফার করল, বলল "we'll sort out the paperwork later", আর সোমবার থেকে শুরু করতে বলল। কী করবে?</li>
-<li>তোমার লোকাল pilot এর কাস্টমার tool টা খুব পছন্দ করেছে, কিন্তু baseline মাপতে কখনো দেয়নি। case study তে সৎভাবে কী দাবি করতে পারো?</li>
+<li>একটা US স্টার্টআপ তোমাকে কন্ট্রাক্টর রোল অফার করল, বলল "we'll sort out the paperwork later", আর সোমবার থেকে শুরু করতে বলল। কী করবে?</li>
+<li>তোমার লোকাল pilot এর কাস্টমার tool টা খুব পছন্দ করেছে, কিন্তু baseline মাপতে কখনো দেয়নি। কেস স্টাডি তে সৎভাবে কী দাবি করতে পারো?</li>
 <li>San Francisco র একটা কোম্পানি চায় তুমি প্রতিদিন ওদের সময়ে সকাল 9টা থেকে বিকেল 5টা কলে থাকো। কী উত্তর দেবে?</li>
 <li>বন্ধুর ব্যবসা ফ্রি pilot চাইল আর দ্বিতীয় সপ্তাহে দ্বিতীয় আর তৃতীয় একটা use case জুড়ে দিল। কী বলবে?</li>
-<li>একটা চ্যাট অ্যাপে এক রিক্রুটার রিমোট AI role অফার করল, একটা "refundable onboarding deposit" আর তোমার জাতীয় পরিচয়পত্রের স্ক্যান চাইল। এটা কী?</li>
+<li>একটা চ্যাট অ্যাপে এক রিক্রুটার রিমোট AI রোল অফার করল, একটা "refundable onboarding deposit" আর তোমার জাতীয় পরিচয়পত্রের স্ক্যান চাইল। এটা কী?</li>
 </ol>
 <details>
 <summary>উত্তর দেখো</summary>
 <ol>
-<li>লিখিত চুক্তি ছাড়া শুরু করো না। ওরা ঢিলেমি করলে নিজেই এক পাতার একটা পাঠিয়ে দাও: scope, দাম, পেমেন্টের শর্ত, কাজের মালিক কে, কীভাবে শেষ হবে। আসল কোম্পানি কিছু একটায় সই করবেই। সাথে জিজ্ঞেস করো কীভাবে আর কোন কারেন্সিতে টাকা পাবে, আর নিজের দেশের নিয়ম একজন পেশাদারের সাথে মিলিয়ে নাও।</li>
+<li>লিখিত চুক্তি ছাড়া শুরু করো না। ওরা ঢিলেমি করলে নিজেই এক পাতার একটা পাঠিয়ে দাও (<a href="../../bn/templates/pilot-agreement.html">pilot agreement টেমপ্লেট</a> টা এর জন্যই বানানো): scope, দাম, পেমেন্টের শর্ত, কাজের মালিক কে, কীভাবে শেষ হবে। আসল কোম্পানি কিছু একটায় সই করবেই। সাথে জিজ্ঞেস করো কীভাবে আর কোন কারেন্সিতে টাকা পাবে, ওই রাস্তাটা তোমার দেশে সত্যিই চলে কি না দেখে নাও, আর নিজের দেশের নিয়ম একজন পেশাদারের সাথে মিলিয়ে নাও।</li>
 <li>শুধু যা মেপেছ: ব্যবহার, eval স্কোর, ইউজাররা কী বলেছে, আর tool দিয়ে প্রতি কাজে কত সময় লাগে। আগের সংখ্যা ছাড়া কোনো সাশ্রয় দাবি করা যায় না। পরের বার কী মাপতে সেটা বলতে পারো, আর কিছু কাজ যদি এখনো হাতে হয়, তাহলে এখনো একটা স্যাম্পলে পুরোনো পদ্ধতির সময় মেপে নিতে পারো।</li>
-<li>সৎভাবে। এমন একটা নির্দিষ্ট overlap অফার করো যেটা মাসের পর মাস রাখতে পারবে (যেমন ওদের সকাল, তোমার গভীর সন্ধ্যা, সপ্তাহে চার দিন), সাথে প্রতিদিনের লিখিত handover। ওদের যদি সারাদিনের কভারেজই লাগে, তাহলে এই role তোমার জন্য না, আর দুই পক্ষ সেটা এখনই জানলে ভালো।</li>
+<li>সৎভাবে। এমন একটা নির্দিষ্ট overlap অফার করো যেটা মাসের পর মাস রাখতে পারবে (যেমন ওদের সকাল, তোমার গভীর সন্ধ্যা, সপ্তাহে চার দিন), সাথে প্রতিদিনের লিখিত handover। ওদের যদি সারাদিনের কভারেজই লাগে, তাহলে এই রোল তোমার জন্য না, আর দুই পক্ষ সেটা এখনই জানলে ভালো।</li>
 <li>ধন্যবাদ দাও, দুটোই phase two লিস্টে তোলো, আর slice one ধরে রাখো। ফ্রি মানে আনলিমিটেড না। সই করা এক পাতার প্ল্যানটা আছে বলেই তুমি ঝগড়া ছাড়া এটা বলতে পারছ।</li>
 <li>স্ক্যাম। আসল এমপ্লয়ার শুরু করার জন্য টাকা নেয় না, আর চুক্তি হওয়ার আগে তোমার আইডিও লাগে না। উত্তর দেওয়া বন্ধ করো, আর কোনো ডকুমেন্ট পাঠিও না।</li>
 </ol>
 </details>
-<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" aria-label="এই অংশের লিংক" href="#real-world">#</a></h2>
 <ul>
 <li>যে pilot একটা পরিষ্কার থামার সিদ্ধান্তে শেষ হয় সেটাও ঠিকঠাক রেজাল্ট, আর সেটা লিখে রাখার মতোই। দেখো <a href="../../bn/real-world.html#10-mcdonalds-ends-its-ai-drive-thru-test">সত্যি ঘটনা #10</a></li>
 <li>বেশিরভাগ AI pilot আটকায় workflow আর ইন্টিগ্রেশনে, model এ না। তোমার আশেপাশের ব্যবসার বেলায়ও তাই, আর এজন্যই ওদের স্টাফের পাশে বসতে পারাটা তোমার বাড়তি সুবিধা। দেখো <a href="../../bn/real-world.html#2-most-ai-pilots-go-nowhere">সত্যি ঘটনা #2</a></li>
 <li>নিজের চ্যাটবট কাস্টমারকে যা বলে তার দায় ছোট ব্যবসারও, ঠিক একটা এয়ারলাইনের মতোই। প্রথম pilot এ আউটপুট অ্যাপ্রুভ করার জন্য একজন মানুষ রাখো। দেখো <a href="../../bn/real-world.html#6-air-canada-pays-for-its-chatbot">সত্যি ঘটনা #6</a></li>
 </ul>
-<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" aria-label="এই অংশের লিংক" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/25-remote-and-freelance-routes.html#492a16be" ><span>একটা রাস্তা বেছেছ আর কেন সেটা লিখে রেখেছ</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/25-remote-and-freelance-routes.html#222c194c" ><span>তোমার হাতে একটা আসল লোকাল ব্যবসা আছে, সই করা এক পাতার pilot প্ল্যান সহ</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/25-remote-and-freelance-routes.html#f8332885" ><span>অন্তত একজনকে লিখিত overlap এর সময় আর প্রতিদিনের handover নোটের ফরম্যাট পাঠিয়েছ</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/25-remote-and-freelance-routes.html#1e3103db" ><span>তোমার ফ্লোর দাম জানো আর ওদের ভ্যালু কীভাবে হিসাব করবে সেটাও জানো</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/25-remote-and-freelance-routes.html#29550056" ><span>বাইরের কাজ নিয়ে তোমার চাকরির চুক্তি কী বলে, বিদেশি পেমেন্ট কীভাবে তোমার ব্যাংক অ্যাকাউন্টে পৌঁছাবে, আর ট্রাভেল আছে এমন রোলের বেলায় তোমার পাসপোর্টের মানে কী, এগুলো জানো</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/25-remote-and-freelance-routes.html#93b4d016" ><span>পাঁচটা স্ক্যামের লক্ষণ মুখস্থ বলতে পারো</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/25-remote-and-freelance-routes.html#ef1ae6c0" ><span>তোমার 90 দিনের প্ল্যানে তারিখ বসানো আছে</li>
 </ul>
@@ -412,14 +630,24 @@ Tomorrow: fix the two failing cases, start the baseline timing sheet.
 <ul>
 <li><a href="#the-honest-picture">সোজাসুজি ছবিটা</a></li>
 <li><a href="#six-routes-compared">ছয়টা রাস্তা, পাশাপাশি</a><ul>
+<li><a href="#piloting-while-youre-employed-read-your-contract-first">চাকরি থাকা অবস্থায় pilot: আগে নিজের চুক্তিটা পড়ো</a></li>
 <li><a href="#how-to-find-route-1-to-4-openings">রাস্তা 1 থেকে 4 এর সুযোগ কীভাবে খুঁজবে</a></li>
 </ul>
 </li>
+<li><a href="#travel-and-visas-the-part-job-posts-skip">ট্রাভেল আর ভিসা: চাকরির বিজ্ঞাপন যে কথাটা এড়িয়ে যায়</a></li>
 <li><a href="#working-across-time-zones">টাইম জোন পেরিয়ে কাজ</a></li>
 <li><a href="#running-customer-calls-in-english">ইংরেজিতে কাস্টমার কল চালানো</a></li>
-<li><a href="#getting-paid-as-a-contractor-the-concepts">কন্ট্রাক্টর হিসেবে টাকা পাওয়া: ধারণাগুলো</a></li>
+<li><a href="#getting-paid-as-a-contractor-the-concepts">কন্ট্রাক্টর হিসেবে টাকা পাওয়া: ধারণাগুলো</a><ul>
+<li><a href="#bangladesh-payment-routes-checked-20-december-2026">বাংলাদেশ: পেমেন্টের রাস্তা, checked 20 December 2026</a></li>
+</ul>
+</li>
+<li><a href="#paying-for-api-and-cloud-services-from-bangladesh">বাংলাদেশ থেকে API আর cloud সার্ভিসের টাকা দেওয়া</a></li>
 <li><a href="#build-proof-with-a-local-pilot-step-by-step">লোকাল pilot দিয়ে প্রমাণ বানাও, ধাপে ধাপে</a></li>
-<li><a href="#pricing-your-first-small-engagement">প্রথম ছোট engagement এর দাম ঠিক করা</a></li>
+<li><a href="#pricing-your-first-small-engagement">প্রথম ছোট engagement এর দাম ঠিক করা</a><ul>
+<li><a href="#published-anchors-checked-20-december-2026">প্রকাশিত কিছু সংখ্যা, checked 20 December 2026</a></li>
+<li><a href="#free-or-paid-and-the-three-numbers">ফ্রি না টাকা নিয়ে, আর তিনটা সংখ্যা</a></li>
+</ul>
+</li>
 <li><a href="#red-flags-and-scams">বিপদের লক্ষণ আর স্ক্যাম</a></li>
 <li><a href="#a-90-day-plan">90 দিনের প্ল্যান</a></li>
 <li><a href="#practice">হাতে কলমে</a></li>
@@ -434,12 +662,13 @@ Tomorrow: fix the two failing cases, start the baseline timing sheet.
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

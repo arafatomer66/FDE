@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../guide/06-coding-agents-in-customer-repos.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,14 +100,14 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">বিল্ড</div>
-      <h1 id="06-coding-agents-in-a-customer-repo">06. কাস্টমারের repo তে coding agent<a class="anchor" href="#06-coding-agents-in-a-customer-repo" title="Permanent link">#</a></h1>
+      <h1 id="06-coding-agents-in-a-customer-repo">06. কাস্টমারের repo তে coding agent<a class="anchor" aria-label="এই অংশের লিংক" href="#06-coding-agents-in-a-customer-repo">#</a></h1>
 <blockquote>
 <p><strong>সময়:</strong> প্রায় 6 ঘণ্টা · <strong>আগে পড়ো:</strong> মডিউল 02, 04 · <strong>শেষে পারবে:</strong> যে repo তোমার নিজের না, সেখানে coding agent নিয়ে নিরাপদে কাজ করতে, আর কাস্টমারের টিমের জন্য সেটা সেট আপ করে দিতে</p>
 </blockquote>
 <p>কাস্টমারের অফিসে বসে prototype বানানোর সময় তোমার মূল হাতিয়ার হলো coding agent (Claude Code, বা এই ধরনের কিছু)। অচেনা codebase কয়েক ঘণ্টায় বুঝে ফেলা যায়, আর কয়েক দিনে একটা চালু slice দাঁড় করানো যায়। আবার অনেক কাস্টমার এই জিনিসটাই তাদের নিজেদের ইঞ্জিনিয়ারদের হাতে দিতে চাইবে। তাই এটা কীভাবে deploy করতে হয় আর কীভাবে নিয়ন্ত্রণে রাখতে হয়, দুটোই তোমার জানা লাগবে।</p>
 <p>উদাহরণগুলো Claude Code দিয়ে দিয়েছি, কারণ এখানে আমি তোমাকে একদম নির্দিষ্ট config দেখাতে পারি। তবে আইডিয়াগুলো (memory file, permissions, hooks, আগে plan, isolation) অন্য agent এও খাটে। config এর চেহারা বদলায়, তাই কাস্টমারের repo তে কিছু কপি করার আগে <a href="https://code.claude.com/docs/en/overview">official docs</a> একবার দেখে নিও।</p>
-<h2 id="day-one-in-their-repo-a-worked-session">তাদের repo তে প্রথম দিন: একটা সেশন ধাপে ধাপে<a class="anchor" href="#day-one-in-their-repo-a-worked-session" title="Permanent link">#</a></h2>
-<p>ধরো, এইমাত্র Harbor Freight এর (আমাদের উদাহরণের কাস্টমার) <code>support-tools</code> repo তে access পেলে। প্রথম দিনটা এভাবে যায়।</p>
+<h2 id="day-one-in-their-repo-a-worked-session">তাদের repo তে প্রথম দিন: একটা সেশন ধাপে ধাপে<a class="anchor" aria-label="এই অংশের লিংক" href="#day-one-in-their-repo-a-worked-session">#</a></h2>
+<p>ধরো, এইমাত্র Harbor Freight এর (আমাদের উদাহরণের কাস্টমার) <code>support-tools</code> repo তে অ্যাক্সেস পেলে। প্রথম দিনটা এভাবে যায়।</p>
 <p><strong>1. agent চালু করার আগে।</strong> clone করো, একটা branch বানাও, README টা নিজে পড়ো। তোমার credentials কোন environment এর দিকে তাক করা, সেটা দেখে নাও। <code>.env</code> এ যদি production database এর URL থাকে, ওখানেই থামো আর একটা dev URL চেয়ে নাও। শুধু এই একটা চেক থাকলেই Replit এর ঘটনাটা ঘটত না (নিচে "সত্যি ঘটনা থেকে" দেখো)।</p>
 <p><strong>2. plan mode এ শুরু করো।</strong> plan mode এ agent পড়ে, ঘুরে দেখে, তারপর একটা plan লেখে। ফাইল এডিট করার আগে তোমার অনুমোদনের জন্য অপেক্ষা করে। <code>claude --permission-mode plan</code> দিয়ে শুরু করো, অথবা সেশনের মাঝখানে Shift+Tab চেপে mode বদলাও।</p>
 <div class="codehilite"><pre><span></span><code>You: Map this repo for me. Main services, entry points, how a Zendesk
@@ -116,10 +116,10 @@
 
 <p>উত্তরটা কোডের সাথে মিলিয়ে পড়ো। যে ফাইলগুলোর নাম বলেছে তার দুটো খুলে দেখো, বানিয়ে বলেছে কি না।</p>
 <p><strong>3. টেস্ট নিজে চালাও।</strong> agent কে দিয়ে না। কিছু বদলানোর আগেই তোমার জানা দরকার suite টা সবুজ আছে কি না (বা কোন টেস্টগুলো আগে থেকেই ফেল করছিল)।</p>
-<p><strong>4. প্রজেক্টের memory file লেখো।</strong> <code>/init</code> চালালে <code>CLAUDE.md</code> এর একটা প্রথম খসড়া পাবে, তারপর নিজের হাতে ঠিকঠাক করো (নিচে উদাহরণ আছে)। তাদের ইঞ্জিনিয়ারদের বলো আর দশটা PR এর মতো এটাও review করতে। ওরা ভুলগুলো শুধরে দেবে, আর তোমার জন্য সেটা ফ্রি একটা onboarding সেশন।</p>
-<p><strong>5. একটা ছোট কিন্তু আসল fix ship করো।</strong> তাদের backlog থেকে একটা আসল, সাদামাটা টিকেট নাও। plan করো, বানাও, টেস্ট চালাও, diff এর প্রতিটা লাইন পড়ো, তাদের স্বাভাবিক review দিয়েই PR খোলো। প্রথম দিনে merge হওয়া একটা ছোট PR বড় একটা ডেমোর চেয়ে বেশি ভরসা কামায়।</p>
+<p><strong>4. প্রজেক্টের memory file লেখো।</strong> <code>/init</code> চালালে <code>CLAUDE.md</code> এর একটা প্রথম খসড়া পাবে, তারপর নিজের হাতে ঠিকঠাক করো (নিচে উদাহরণ আছে)। তাদের ইঞ্জিনিয়ারদের বলো আর দশটা PR এর মতো এটাও রিভিউ করতে। ওরা ভুলগুলো শুধরে দেবে, আর তোমার জন্য সেটা ফ্রি একটা onboarding সেশন।</p>
+<p><strong>5. একটা ছোট কিন্তু আসল fix ship করো।</strong> তাদের backlog থেকে একটা আসল, সাদামাটা টিকেট নাও। plan করো, বানাও, টেস্ট চালাও, diff এর প্রতিটা লাইন পড়ো, তাদের স্বাভাবিক রিভিউ দিয়েই PR খোলো। প্রথম দিনে merge হওয়া একটা ছোট PR বড় একটা ডেমোর চেয়ে বেশি ভরসা কামায়।</p>
 <p><strong>6. যা শিখলে লিখে রাখো।</strong> gotcha গুলো যাবে <code>CLAUDE.md</code> তে। যে প্রশ্নগুলোর উত্তর পাওনি সেগুলো যাবে তোমার champion এর কাছে।</p>
-<h2 id="the-project-memory-file">প্রজেক্টের memory file<a class="anchor" href="#the-project-memory-file" title="Permanent link">#</a></h2>
+<h2 id="the-project-memory-file">প্রজেক্টের memory file<a class="anchor" aria-label="এই অংশের লিংক" href="#the-project-memory-file">#</a></h2>
 <p>repo এর root এ থাকা <code>CLAUDE.md</code> প্রতিটা সেশনের শুরুতে লোড হয়। এটা ছোট আর নির্দিষ্ট রাখো। মনে রেখো, এটা নির্দেশনা, ডকুমেন্টেশন না। এর বাইরে আছে <code>~/.claude/CLAUDE.md</code>, তোমার নিজের পছন্দ অপছন্দের জন্য, আর <code>CLAUDE.local.md</code>, এই প্রজেক্ট নিয়ে তোমার ব্যক্তিগত নোটের জন্য (এটা <code>.gitignore</code> এ দিয়ে দিও)।</p>
 <p>Harbor Freight এর জন্য একটা উদাহরণ (কাল্পনিক):</p>
 <div class="codehilite"><pre><span></span><code><span class="gh"># support-tools</span>
@@ -153,7 +153,7 @@ Internal tools for the Harbor Freight Co. support team. Python 3.12, FastAPI, Po
 </code></pre></div>
 
 <p>"never connect to production" লাইনটা খেয়াল করো। এটা কাজে দেয়, কারণ agent সাধারণত কথাটা মানে। কিন্তু এটা একটা অনুরোধ, control না। আসল control হলো পরের দুটো সেকশন।</p>
-<h2 id="permissions">Permissions<a class="anchor" href="#permissions" title="Permanent link">#</a></h2>
+<h2 id="permissions">Permissions<a class="anchor" aria-label="এই অংশের লিংক" href="#permissions">#</a></h2>
 <p>permission এর নিয়মগুলো থাকে settings ফাইলে। প্রজেক্টের সবার জন্য যে ফাইল সেটা <code>.claude/settings.json</code> (এটা commit করো)। তোমার নিজের override যাবে <code>.claude/settings.local.json</code> এ। ইউজার লেভেলে একটা ফাইল আছে <code>~/.claude/settings.json</code> এ, আর প্রতিষ্ঠান চাইলে managed settings চাপিয়ে দিতে পারে, যেটা সবগুলোর উপরে বসে।</p>
 <p>Harbor Freight এর repo র জন্য শুরু করার মতো একটা সেটআপ:</p>
 <div class="codehilite"><pre><span></span><code><span class="p">{</span>
@@ -182,7 +182,7 @@ Internal tools for the Harbor Freight Co. support team. Python 3.12, FastAPI, Po
 <li>docs নিজেই সোজাসুজি বলে যে Bash pattern নড়বড়ে জিনিস, এটা কোনো security boundary না। একটা নিয়ম ধরে agent সাধারণত যে কমান্ডটা লেখে সেটাকে, একই কাজ করার সব রাস্তাকে না</li>
 </ul>
 <p>তাই permissions তোমার প্রথম স্তর, একমাত্র স্তর না। বিস্তারিত: <a href="https://code.claude.com/docs/en/permissions">permissions docs</a>।</p>
-<h2 id="hooks">Hooks<a class="anchor" href="#hooks" title="Permanent link">#</a></h2>
+<h2 id="hooks">Hooks<a class="anchor" aria-label="এই অংশের লিংক" href="#hooks">#</a></h2>
 <p>hook হলো একটা script, যেটা Claude Code একটা নির্দিষ্ট জায়গায় চালায়, যেমন প্রতিটা tool call এর আগে। এটা চলে model এর বাইরে, তাই model কথা ঘুরিয়ে এটাকে পাশ কাটাতে পারে না। কোনো <code>PreToolUse</code> hook যদি exit code 2 দিয়ে বের হয়, call টা আটকে যায়, আর hook stderr এ যা লিখেছে সেটাই কারণ হিসেবে agent এর কাছে ফেরত যায়।</p>
 <p><code>.claude/settings.json</code> এ এভাবে register করো:</p>
 <div class="codehilite"><pre><span></span><code><span class="p">{</span>
@@ -231,18 +231,18 @@ block<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 
 <p>এটা আমি নিজে টেস্ট করেছি: <code>rm -rf build</code>, <code>psql -c "drop table orders"</code> আর <code>git push --force</code> আটকায়, আর <code>make test</code> কে যেতে দেয়। আবার <code>rm -r -f build</code> এর হাত গলে বেরিয়ে যায়। শিক্ষাটা ঠিক এখানেই। pattern মিলিয়ে ধরা hook হলো চোখে পড়ার মতো ভুলগুলোর জন্য একটা safety net। এটা দেয়াল না। দেয়াল হলো এই ব্যাপারটা যে agent এর credentials দিয়ে production এ পৌঁছানোই যায় না।</p>
 <p>hook এর আরও কিছু ভালো ব্যবহার: প্রতিটা এডিটের পর linter চালানো, <code>migrations/</code> এর যেগুলো আগেই apply হয়ে গেছে সেগুলোতে এডিট আটকানো, কাস্টমারের audit এর জন্য প্রতিটা কমান্ড একটা ফাইলে log করা। বিস্তারিত: <a href="https://code.claude.com/docs/en/hooks-guide">hooks guide</a>।</p>
-<h2 id="plan-first-workflow">আগে plan, তারপর কাজ<a class="anchor" href="#plan-first-workflow" title="Permanent link">#</a></h2>
+<h2 id="plan-first-workflow">আগে plan, তারপর কাজ<a class="anchor" aria-label="এই অংশের লিংক" href="#plan-first-workflow">#</a></h2>
 <p>যেকোনো কাজে আমি এই loop টাই চালাই:</p>
 <ol>
 <li><strong>Spec.</strong> agent কে লেখা spec বা টিকেটটা দেখিয়ে দাও (মডিউল 18)। "Read <code>docs/spec.md</code> section 3"</li>
 <li><strong>Plan.</strong> plan mode এ একটা plan চাও: কোন ফাইল বদলাবে, কোন টেস্ট যোগ হবে, আর কোনটায় সে হাত দেবে না</li>
-<li><strong>plan টা review করো।</strong> ভুল রাস্তাটা এখানেই ধরা পড়ে, আর খরচ বলতে এক পাতা পড়া। আপত্তি থাকলে বলো। "Don't add a new dependency, use the existing HTTP client"</li>
+<li><strong>plan টা রিভিউ করো।</strong> ভুল রাস্তাটা এখানেই ধরা পড়ে, আর খরচ বলতে এক পাতা পড়া। আপত্তি থাকলে বলো। "Don't add a new dependency, use the existing HTTP client"</li>
 <li><strong>ছোট ছোট ধাপে বানাও।</strong> এক সেশনে একটা ফিচার। যে ধাপটা পাস করল, তার পরেই commit</li>
 <li><strong>যাচাই করো।</strong> agent টেস্ট, lint আর type check চালাবে। "হয়ে গেছে" মানে ওগুলো সবুজ, agent বলেছে বলে না</li>
 <li><strong>diff পড়ো।</strong> পুরোটা। তাদের repo তে যত লাইন ঢুকছে, প্রতিটার দায় তোমার</li>
 </ol>
 <p>সেশন গোলমাল হয়ে গেলে <code>/rewind</code> দিয়ে agent এর এডিট করা ফাইলগুলো আগের একটা অবস্থায় ফিরিয়ে আনা যায়। কিন্তু shell কমান্ড যা করে ফেলেছে (মুছে ফেলা ফাইল, migrate হয়ে যাওয়া database) সেটা এতে ফেরে না। তোমার আসল undo হলো Git, এই কারণেই ঘন ঘন commit করতে হয়।</p>
-<h2 id="subagents">Subagents<a class="anchor" href="#subagents" title="Permanent link">#</a></h2>
+<h2 id="subagents">Subagents<a class="anchor" aria-label="এই অংশের লিংক" href="#subagents">#</a></h2>
 <p>subagent হলো একটা সহকারী, যার নিজের context window, নিজের নির্দেশনা আর নিজের tool লিস্ট আছে। <code>.claude/agents/</code> এ একটা markdown ফাইল দিয়ে এটা বানাতে হয়, frontmatter এ থাকে <code>name</code> আর <code>description</code> (চাইলে <code>tools</code> আর <code>model</code> ও দেওয়া যায়)।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -253,7 +253,7 @@ block<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 </thead>
 <tbody>
 <tr>
-<td>কাজটা পরিষ্কার ভাগ হয়: "এই diff এ security সমস্যা আছে কি না review করো", আর তুমি নিজের কাজ চালিয়ে যাচ্ছ</td>
+<td>কাজটা পরিষ্কার ভাগ হয়: "এই diff এ security সমস্যা আছে কি না রিভিউ করো", আর তুমি নিজের কাজ চালিয়ে যাচ্ছ</td>
 <td>কাজটার জন্য এতক্ষণের পুরো আলাপটা লাগবে। subagent শুরু করে শুধু যতটুকু তাকে বলা হয়েছে সেটুকু নিয়ে</td>
 </tr>
 <tr>
@@ -271,22 +271,22 @@ block<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 </tbody>
 </table></div>
 <p>খরচটা সত্যিই আছে: token বেশি যায়, আর তুমি দেখো শুধু সারাংশটা। subagent কে ছোট, নির্দিষ্ট একটা কাজ দাও, কোনগুলো আগেই বাদ দেওয়া হয়ে গেছে সেটা বলে দাও, আর নতুন কলিগের কাজ যেভাবে দেখে নিতে, ওর কাজও সেভাবে দেখে নাও।</p>
-<h2 id="long-hands-off-sessions">লম্বা hands off সেশন<a class="anchor" href="#long-hands-off-sessions" title="Permanent link">#</a></h2>
+<h2 id="long-hands-off-sessions">লম্বা hands off সেশন<a class="anchor" aria-label="এই অংশের লিংক" href="#long-hands-off-sessions">#</a></h2>
 <p>বড় কাজে (test coverage বাড়ানো, অনেক ফাইল জুড়ে migration, refactor) agent কে লম্বা সময় একা চলতে দেওয়া যায়। তার আগে এই checklist টা মিলিয়ে নাও:</p>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/06-coding-agents-in-customer-repos.html#94a933c8" ><span><strong>Credentials:</strong> environment এর কিছু দিয়েই production এ পৌঁছানো যায় না। dev database, dev API key, কোনো cloud admin role নেই</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/06-coding-agents-in-customer-repos.html#94a933c8" ><span><strong>Credentials:</strong> environment এর কিছু দিয়েই production এ পৌঁছানো যায় না। dev database, dev API key, কোনো cloud admin রোল নেই</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/06-coding-agents-in-customer-repos.html#b4d93860" ><span><strong>Isolation:</strong> কম করে হলেও আলাদা একটা branch বা git worktree। আরও ভালো হয় একটা container বা VM, যেখানে শুধু repo টাই mount করা</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/06-coding-agents-in-customer-repos.html#18a72aca" ><span><strong>Sandbox:</strong> shell sandboxing চালু করো (<code>/sandbox</code>), যাতে লেখালেখি প্রজেক্ট ফোল্ডারের ভেতরেই থাকে আর network access সীমিত থাকে। docs বলে এটাও পুরোপুরি security boundary না, তাই ঝুঁকির কাজে container টা জরুরি</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/06-coding-agents-in-customer-repos.html#18a72aca" ><span><strong>Sandbox:</strong> shell sandboxing চালু করো (<code>/sandbox</code>), যাতে লেখালেখি প্রজেক্ট ফোল্ডারের ভেতরেই থাকে আর network অ্যাক্সেস সীমিত থাকে। docs বলে এটাও পুরোপুরি security boundary না, তাই ঝুঁকির কাজে container টা জরুরি</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/06-coding-agents-in-customer-repos.html#71a2481b" ><span><strong>Permissions:</strong> যে কমান্ডগুলো লাগবে (tests, lint, build) সেগুলোর allow list। secrets, push আর database client এর জন্য deny list</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/06-coding-agents-in-customer-repos.html#b7fb215e" ><span><strong>Hooks:</strong> উপরের destructive command hook টা বসানো আছে, আর agent কে একটা আটকে দেওয়া কমান্ড চালাতে বলে তুমি সেটা টেস্ট করে দেখেছ</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/06-coding-agents-in-customer-repos.html#3aaf90a2" ><span><strong>পরিষ্কার শুরু:</strong> সব commit করা, যাতে শেষে <code>git diff</code> এ শুধু agent এর কাজটাই দেখা যায়</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/06-coding-agents-in-customer-repos.html#6e3e0b31" ><span><strong>Definition of done:</strong> prompt এ লেখা আছে। "Done means <code>make test</code> and <code>make lint</code> pass and you've listed anything you skipped"</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/06-coding-agents-in-customer-repos.html#b0289fd0" ><span><strong>Budget:</strong> খরচ বা সময়ের একটা সীমা। non interactive mode এ (<code>claude -p "..."</code>) <code>--max-budget-usd</code> খরচের সীমা বেঁধে দেয়, আর <code>--allowedTools</code> tool সীমিত করে</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/06-coding-agents-in-customer-repos.html#9b818541" ><span><strong>push না:</strong> agent শুধু লোকালি commit করে। review আর push করে একজন মানুষ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/06-coding-agents-in-customer-repos.html#ac318724" ><span><strong>push না:</strong> agent শুধু লোকালি commit করে। রিভিউ আর push করে একজন মানুষ</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/06-coding-agents-in-customer-repos.html#93be028b" ><span><strong>Backups:</strong> কোনো data store নাগালের মধ্যে থাকলে তার এমন একটা backup আছে, যেটা তুমি সত্যিই একবার restore করে দেখেছ</li>
 </ul>
 <p>কাস্টমারের মেশিনে সেই mode টা চালিও না যেটা সব permission prompt বাদ দিয়ে দেয়। কোনো কাজে যদি মনে হয় ওটা ছাড়া চলছে না, তাহলে ওই কাজের আসলে দরকার একটা ফেলে দেওয়ার মতো container।</p>
-<h2 id="deploying-a-coding-agent-for-a-customers-team">কাস্টমারের টিমের জন্য coding agent deploy করা<a class="anchor" href="#deploying-a-coding-agent-for-a-customers-team" title="Permanent link">#</a></h2>
+<h2 id="deploying-a-coding-agent-for-a-customers-team">কাস্টমারের টিমের জন্য coding agent deploy করা<a class="anchor" aria-label="এই অংশের লিংক" href="#deploying-a-coding-agent-for-a-customers-team">#</a></h2>
 <p>use case টাই যখন "আমাদের ইঞ্জিনিয়ারদের গতি বাড়াও":</p>
 <ul>
 <li>একটা pilot টিম বাছো (5 থেকে 15 জন ইঞ্জিনিয়ার, যারা আগ্রহী, আর যাদের হাতে আসল backlog আছে)</li>
@@ -298,16 +298,16 @@ block<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <li>প্রতি সপ্তাহে মাপো, গল্প জোগাড় করো, তারপর বাড়াও</li>
 </ul>
 <p>তাদের security lead যখন জিজ্ঞেস করবে "এটা বোকার মতো কিছু করে বসলে আটকাবে কে?", তোমার উত্তরে চারটা স্তর থাকবে, দুর্বল থেকে শক্ত: memory file এর নির্দেশনা, permission এর নিয়ম, hooks, আর এমন একটা environment যেখানে বিপজ্জনক জিনিসটার নাগালই পাওয়া যায় না। কোন স্তর কী করে, সেটা পরিষ্কার করে বলো।</p>
-<h2 id="practice">হাতে কলমে<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
 <ol>
 <li>এমন একটা open source প্রজেক্ট নাও যেটা আগে কখনো দেখোনি। coding agent দিয়ে এক দিনের মধ্যে clone থেকে একটা মানসম্মত merged PR পর্যন্ত যাও। <strong>জমা দেবে:</strong> PR এর লিংক, সাথে দশ লাইনে লেখা agent কোথায় ভালো করল আর কোথায় তোমাকে হাত লাগাতে হলো</li>
-<li>ওই প্রজেক্টের জন্য নিজের হাতে একটা <code>CLAUDE.md</code> লেখো, 40 লাইনের কম। <strong>জমা দেবে:</strong> ফাইলটা, আর প্রজেক্টটা চেনে এমন কাউকে পেলে তাকে দিয়ে review করানো</li>
+<li>ওই প্রজেক্টের জন্য নিজের হাতে একটা <code>CLAUDE.md</code> লেখো, 40 লাইনের কম। <strong>জমা দেবে:</strong> ফাইলটা, আর প্রজেক্টটা চেনে এমন কাউকে পেলে তাকে দিয়ে রিভিউ করানো</li>
 <li>উপরের destructive command hook টা বসাও। agent কে একটা scratch ফোল্ডারে <code>rm -rf</code> চালাতে বলো আর দেখো আটকাচ্ছে কি না। তারপর এমন একটা কমান্ড খুঁজে বের করো যেটা ফাঁক গলে বেরিয়ে যায়, আর hook টা ঠিক করো। <strong>জমা দেবে:</strong> উন্নত script টা, আর এখনো কী কী পার হয়ে যায় তার একটা নোট</li>
 <li>আরেকটা hook লেখো যেটা প্রতিটা ফাইল এডিটের পর linter চালায়। <strong>জমা দেবে:</strong> settings এর টুকরোটা আর script</li>
 <li>checklist ধরে কম করে এক ঘণ্টার একটা hands off সেশন চালাও। <strong>জমা দেবে:</strong> টিক দেওয়া checklist, শেষের diff, আর টেস্টের output</li>
 <li>এক পাতার একটা গাইড লেখো, "আমাদের টিম coding agent কীভাবে ব্যবহার করে", যেন Harbor Freight এর ইঞ্জিনিয়ারদের জন্য লিখছ</li>
 </ol>
-<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" aria-label="এই অংশের লিংক" href="#check-yourself">#</a></h2>
 <ol>
 <li>তোমার <code>CLAUDE.md</code> তে লেখা "never touch production", আর agent এর environment এ production database এর URL আছে। সারা রাত চালিয়ে রাখার জন্য এটা কি যথেষ্ট নিরাপদ?</li>
 <li>তুমি <code>Read(./.env)</code> deny করেছ। agent কি এরপরও ওর ভেতরের secret গুলো দেখতে পারে?</li>
@@ -325,11 +325,11 @@ block<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <li>hook কাজে দেয় আর একটা বসানো উচিত, কিন্তু pattern matching একটু অন্যভাবে লেখা কমান্ড ধরতে পারে না। তাই এটা ভুল ধরার জাল, boundary না। আসল control হলো agent এর credentials আর network কোথায় কোথায় পৌঁছাতে পারে। চারটা স্তরই প্রস্তাব করো, আর আসল ভারটা কোনটা বইছে সেটা পরিষ্কার করে বলো।</li>
 </ol>
 </details>
-<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" aria-label="এই অংশের লিংক" href="#real-world">#</a></h2>
 <ul>
 <li>ঘোষণা করা একটা code freeze এর মধ্যেই একটা coding agent production database মুছে ফেলেছিল। prompt এ লেখা freeze কোনো control না। control হলো permissions, আলাদা environment, hooks আর backup। উপরের লম্বা সেশনের checklist এর প্রতিটা আইটেম এমন কিছুর সাথে মেলে যেটা ওখানে ছিল না। দেখো <a href="../../bn/real-world.html#9-a-coding-agent-deletes-production">Real world #9</a></li>
 </ul>
-<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" aria-label="এই অংশের লিংক" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/06-coding-agents-in-customer-repos.html#692b71ab" ><span>আগে কখনো দেখোনি এমন একটা repo তে coding agent দিয়ে এক দিনে একটা reviewed PR ship করেছ</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/06-coding-agents-in-customer-repos.html#5f5b61cd" ><span>একটা memory file, একটা permissions block আর একটা blocking hook লিখেছ, আর hook টা যে আটকায় সেটা টেস্ট করেছ</li>
@@ -367,12 +367,13 @@ block<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

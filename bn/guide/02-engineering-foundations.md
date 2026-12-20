@@ -36,7 +36,7 @@ order by tickets desc;
 
 - REST আর JSON, auth header, pagination, rate limit
 - Backoff সহ retry: কীভাবে কাজ করে জানো, আর কখন তোমার client library নিজেই এটা করে সেটাও জানো, যাতে তার উপরে আরেকটা loop না চাপাও (Anthropic SDK নিজেই retry করে, মডিউল 04 দেখো)
-- **Idempotency:** একই operation দুইবার চালালেও যেন ক্ষতি না হয়। যে job আবার চলতে পারে, সেটা যেন দুইটা টিকেট না খোলে বা দুইটা ইমেইল না পাঠায়। সাধারণ উপায় হলো idempotency key: প্রতিটা logical operation এর জন্য একটা unique ID, যেটা দেখে অপর পক্ষ একই জিনিস দ্বিতীয়বার এলে বাদ দেয়
+- **Idempotency:** একই operation দুইবার চালালেও যেন ক্ষতি না হয়। যে job আবার চলতে পারে, সেটা যেন দুটো টিকেট না খোলে বা দুটো ইমেইল না পাঠায়। সাধারণ উপায় হলো idempotency key: প্রতিটা logical operation এর জন্য একটা unique ID, যেটা দেখে অপর পক্ষ একই জিনিস দ্বিতীয়বার এলে বাদ দেয়
 - Webhook আর event driven flow
 - লম্বা সময়ের আর async job এর জন্য queue (SQS, Pub/Sub, Kafka, RabbitMQ)
 - দ্রুত একটা ছোট service লিখে ফেলা: FastAPI বা Express, সাথে health check আর log
@@ -49,7 +49,7 @@ order by tickets desc;
 - Search এর গোড়ার কথা: keyword search, embedding, আর দুটো মেলালে (hybrid search) কেন সাধারণত ভালো কাজ করে। কাস্টমার আগে থেকেই Postgres চালালে pgvector extension দিয়ে নতুন database না বসিয়েই vector search পেয়ে যাবে
 - কখন আসল সমস্যাটা ডেটার মান, সেটা ধরতে পারা (প্রায়ই তাই হয়)
 
-যে data access request তাড়াতাড়ি approve হয়, সেটা নির্দিষ্ট। Harbor Freight এর DBA কে আমি যা পাঠাতাম:
+যে data অ্যাক্সেস request তাড়াতাড়ি approve হয়, সেটা নির্দিষ্ট। Harbor Freight এর DBA কে আমি যা পাঠাতাম:
 
 ```text
 Request: read only role for the support drafting pilot
@@ -77,7 +77,7 @@ Owner:    (my name), approved by (support lead)
 
 - OAuth 2.0 আর OIDC flow, service account, API key আর সেগুলো rotate করার উপায়
 - SSO (SAML, OIDC), কারণ enterprise এর সব app এর পেছনে থাকে
-- Least privilege। Pilot এ যতটুকু লাগে তার বেশি access কখনো চেয়ো না
+- Least privilege। Pilot এ যতটুকু লাগে তার বেশি অ্যাক্সেস কখনো চেয়ো না
 - PII, data residency, retention। শব্দগুলো চেনো, আর design এ এগুলোর মানে কী দাঁড়ায় জানো
 
 ## অন্যের repo তে কাজ করা
@@ -85,7 +85,7 @@ Owner:    (my name), approved by (support lead)
 - কিছু ছোঁয়ার আগে README, CI config আর শেষ 50 টা commit পড়ো
 - আগে টেস্ট চালাও। সবুজ দেখতে কেমন জেনে নাও
 - ওদের convention মেনে চলো, তুমি নিজে অন্যভাবে করলেও
-- ছোট PR, পরিষ্কার description, ওদের engineer দের কাছে review চাও
+- ছোট PR, পরিষ্কার description, ওদের ইঞ্জিনিয়ার দের কাছে রিভিউ চাও
 - Codebase টা দ্রুত বুঝে নিতে coding agent লাগাও (মডিউল 06 দেখো)
 
 নতুন repo তে আমার প্রথম এক ঘণ্টা, পরপর:
@@ -95,7 +95,7 @@ Owner:    (my name), approved by (support lead)
 3. CI config পড়ো। README যা ই বলুক, ওরা আসলে কীভাবে build আর টেস্ট করে সেটা এখানেই লেখা
 4. টেস্ট চালাও। না চললে, সেগুলো চালু করাই তোমার প্রথম PR, আর সেটা ভালো একটা PR
 5. একটা আসল request শুরু থেকে শেষ পর্যন্ত ধরে ধরে দেখো, আর কোন কোন file ছুঁয়ে যায় লিখে রাখো
-6. একটা পুঁচকে PR খোলো (একটা typo, একটা doc ঠিক করা, একটা flaky টেস্ট), যাতে আসল PR এর আগেই ওদের review process টা বুঝে যাও
+6. একটা পুঁচকে PR খোলো (একটা typo, একটা doc ঠিক করা, একটা flaky টেস্ট), যাতে আসল PR এর আগেই ওদের রিভিউ process টা বুঝে যাও
 
 ## Observability
 
@@ -111,11 +111,11 @@ Owner:    (my name), approved by (support lead)
 3. একটা খেলনা app এ একদম শুরু থেকে, টেমপ্লেট ছাড়া, OAuth login (Google বা GitHub) বসাও। জমা দেবে: চালু একটা login আর নিজের ভাষায় flow টার এক পাতার diagram
 4. ওই service এর একটা endpoint কে idempotency key দিয়ে idempotent বানাও। জমা দেবে: একটা টেস্ট, যেটা endpoint টাকে দুইবার call করে প্রমাণ করে যে row লেখা হয়েছে একটাই
 5. নিজে একটা sample tickets table বানিয়ে তার উপর উপরের baseline SQL টা লেখো, তারপর সপ্তাহ ধরে একটা ভাগ যোগ করো। জমা দেবে: query আর তার output
-6. তোমার চেনা একটা সিস্টেমের জন্য উপরেরটার মতো একটা data access request লেখো। জমা দেবে: request টা, এত ছোট যেন এক মিনিটে পড়া যায়
+6. তোমার চেনা একটা সিস্টেমের জন্য উপরেরটার মতো একটা data অ্যাক্সেস request লেখো। জমা দেবে: request টা, এত ছোট যেন এক মিনিটে পড়া যায়
 
 ## নিজেকে যাচাই করো
 
-1. কাস্টমার "সময় বাঁচাতে" তোমাকে production database এর admin access দিয়ে দিল। কী করবে?
+1. কাস্টমার "সময় বাঁচাতে" তোমাকে production database এর admin অ্যাক্সেস দিয়ে দিল। কী করবে?
 2. তোমার রাতের job মাঝপথে ফেল করে আবার চালানো হয়েছে। সকালে দেখা গেল 300 জন কাস্টমার একই ইমেইল দুইবার পেয়েছে। কী ছিল না, আর সেটা কোথায় বসাতে?
 3. এমন একটা repo তে ঢুকলে যেখানে README নেই আর টেস্ট ফেল করছে। প্রথম দুই ঘণ্টায় কী করবে, আর কী করবে না?
 4. কাস্টমার বলল "আমরা AWS দিয়ে Claude ব্যবহার করি"। কোড লেখার আগে কোন দুটো প্রশ্ন জিজ্ঞেস করবে?
@@ -123,7 +123,7 @@ Owner:    (my name), approved by (support lead)
 <details markdown="1">
 <summary>উত্তর দেখো</summary>
 
-1. ভদ্রভাবে না বলো, আর pilot এ যা লাগে সেটুকুই চাও: replica তে একটা read only role, scope এর table গুলোতে সীমিত। কারণটাও বলো: "কিছু গড়বড় হলে যারা সেটা ঘটাতে পারত সেই তালিকায় আমি থাকতে চাই না, আর আপনাদের security টিমও এটা জিজ্ঞেস করবে।" ঢালাও access প্রথম দিনটা দ্রুত করে, আর তার পরের প্রতিটা review ধীর করে।
+1. ভদ্রভাবে না বলো, আর pilot এ যা লাগে সেটুকুই চাও: replica তে একটা read only রোল, scope এর table গুলোতে সীমিত। কারণটাও বলো: "কিছু গড়বড় হলে যারা সেটা ঘটাতে পারত সেই তালিকায় আমি থাকতে চাই না, আর আপনাদের security টিমও এটা জিজ্ঞেস করবে।" ঢালাও অ্যাক্সেস প্রথম দিনটা দ্রুত করে, আর তার পরের প্রতিটা রিভিউ ধীর করে।
 2. Idempotency। পাঠানোর ধাপে প্রতিটা logical ইমেইলের জন্য একটা key দরকার ছিল (যেমন customer ID, campaign ID আর তারিখ মিলিয়ে), যেটা পাঠানোর আগে বা সাথে সাথে লেখা হয়, যাতে আবার চালালে আগে হয়ে যাওয়াগুলো বাদ পড়ে। এটা বসাও যে ধাপে side effect ঘটে সেখানে, শুধু job এর স্তরে না।
 3. করবে: সাম্প্রতিক commit পড়া, owner কে খুঁজে বের করা, CI config পড়া, টেস্ট চালু করা আর ঠিক কী কী ফেল করছে লিখে রাখা, একটা request trace করা। করবে না: refactor, reformat, dependency upgrade, বা বড় একটা PR খোলা। তোমার প্রথম PR ছোট হবে আর কারও জীবন একটু সহজ করবে (একটা কাজ করে এমন setup doc একদম ঠিক জিনিস)।
 4. ঠিক কোন product (Amazon Bedrock, নাকি Claude Platform on AWS), আর কোন কোন model আর region ওদের চালু করা আছে। তারপর: use case এ কোন কোন ফিচার লাগবে, যাতে প্রতিটা ওই route এর সাথে মিলিয়ে দেখতে পারো। Client class, model ID এর format আর ফিচারের তালিকা, সবই এই উত্তরের উপর নির্ভর করে।
@@ -134,7 +134,7 @@ Owner:    (my name), approved by (support lead)
 
 - একটা coding agent একটা production database মুছে ফেলেছিল। পরে platform টার সমাধান ছিল development আর production database নিজে থেকেই আলাদা করে দেওয়া। Least privilege আর আলাদা environment হলো সেই ভিত যা এটা ঠেকায়। দেখো [সত্যি ঘটনা #9](../REAL-WORLD.md#9-a-coding-agent-deletes-production)
 - MIT এর study আটকে যাওয়া AI pilot এর দায় দিয়েছে integration কে, model এর মানকে না। Integration মানে ঠিক এই মডিউলটাই: ওদের API, ওদের ডেটা, ওদের auth, ওদের repo। দেখো [#2](../REAL-WORLD.md#2-most-ai-pilots-go-nowhere)
-- Palantir এর forward deployed engineer রা একটা platform নিয়ে একটা কাস্টমারের ভেতরে ঢোকে আর সেটাকে বাঁকিয়ে খাপ খাওয়ায়। অন্যের stack এ চটপটে না হলে এটা পারবে না। দেখো [#1](../REAL-WORLD.md#1-palantir-invents-the-role)
+- Palantir এর forward deployed ইঞ্জিনিয়ার রা একটা platform নিয়ে একটা কাস্টমারের ভেতরে ঢোকে আর সেটাকে বাঁকিয়ে খাপ খাওয়ায়। অন্যের stack এ চটপটে না হলে এটা পারবে না। দেখো [#1](../REAL-WORLD.md#1-palantir-invents-the-role)
 
 ## কখন বুঝবে শেষ
 

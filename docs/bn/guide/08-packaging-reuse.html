@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../guide/08-packaging-reuse.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,24 +100,24 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">বিল্ড</div>
-      <h1 id="08-packaging-what-works">08. যা কাজ করছে সেটা গুছিয়ে প্যাকেজ করা<a class="anchor" href="#08-packaging-what-works" title="Permanent link">#</a></h1>
+      <h1 id="08-packaging-what-works">08. যা কাজ করছে সেটা গুছিয়ে প্যাকেজ করা<a class="anchor" aria-label="এই অংশের লিংক" href="#08-packaging-what-works">#</a></h1>
 <blockquote>
 <p><strong>সময়:</strong> প্রায় 5 ঘণ্টা · <strong>আগে পড়ো:</strong> মডিউল 04, 06, 07 · <strong>শেষে পারবে:</strong> prompt, skill, tool আর runbook এমনভাবে প্যাকেজ করতে, যাতে কাস্টমারের টিম তোমাকে ছাড়াই সেগুলো চালাতে আর বদলাতে পারে</p>
 </blockquote>
 <p>তুমি একদিন চলে যাবে। তুমি যা বানিয়েছ সেটা চলতে থাকতে হবে, আর কাস্টমারের টিমের সেটা বদলাতে পারতে হবে। প্যাকেজিং দিয়েই এটা সম্ভব হয়। পরীক্ষাটা সোজা: কোনো এক মঙ্গলবার তোমাকে পাওয়া যাচ্ছে না, তখন তাদের ইঞ্জিনিয়ার কি একটা বাজে reply নিজে ঠিক করতে পারবে?</p>
-<h2 id="what-to-package">কী কী প্যাকেজ করবে<a class="anchor" href="#what-to-package" title="Permanent link">#</a></h2>
+<h2 id="what-to-package">কী কী প্যাকেজ করবে<a class="anchor" aria-label="এই অংশের লিংক" href="#what-to-package">#</a></h2>
 <ul>
 <li><strong>Prompts:</strong> version করা, repo তে রাখা, আর প্রতিটা অংশ কেন আছে তার নোট সহ</li>
-<li><strong>Skills:</strong> একটা ফোল্ডার, যাতে নির্দেশনা (<code>SKILL.md</code>), script আর reference ফাইল থাকে। কাজ মিলে গেলে model এটা লোড করে। বারবার করা workflow এর জন্য দারুণ, যেমন "আমাদের ফরম্যাটে সাপ্তাহিক sales summary লেখো" বা "আমাদের playbook এর সাথে মিলিয়ে একটা contract review করো"</li>
-<li><strong>MCP servers:</strong> সিস্টেমে access এর জন্য (মডিউল 07)</li>
+<li><strong>Skills:</strong> একটা ফোল্ডার, যাতে নির্দেশনা (<code>SKILL.md</code>), script আর reference ফাইল থাকে। কাজ মিলে গেলে model এটা লোড করে। বারবার করা workflow এর জন্য দারুণ, যেমন "আমাদের ফরম্যাটে সাপ্তাহিক sales summary লেখো" বা "আমাদের playbook এর সাথে মিলিয়ে একটা contract রিভিউ করো"</li>
+<li><strong>MCP servers:</strong> সিস্টেমে অ্যাক্সেস এর জন্য (মডিউল 07)</li>
 <li><strong>Eval sets:</strong> যাতে ওরা যেকোনো পরিবর্তন টেস্ট করতে পারে (মডিউল 09)</li>
 <li><strong>Runbooks:</strong> ভেঙে গেলে কী করতে হবে, prompt কীভাবে আপডেট করতে হয়, নতুন data source কীভাবে যোগ করতে হয়</li>
 <li><strong>Config:</strong> model, সীমা, feature flag, সব এক জায়গায় আর লিখে রাখা</li>
 </ul>
-<h2 id="skills">Skills<a class="anchor" href="#skills" title="Permanent link">#</a></h2>
+<h2 id="skills">Skills<a class="anchor" aria-label="এই অংশের লিংক" href="#skills">#</a></h2>
 <p>skill মানে একটা ফোল্ডার। বাধ্যতামূলক ফাইল একটাই, <code>SKILL.md</code>: শুরুতে ছোট একটা YAML frontmatter, তারপর markdown এ নির্দেশনা। শুরুতে model দেখে শুধু install করা প্রতিটা skill এর নাম আর description, আর পুরো নির্দেশনা লোড করে কেবল তখনই, যখন কাজটা মিলে যায়। এই কারণেই description এত জরুরি, আর এই কারণেই খুঁটিনাটি রাখতে হয় আলাদা ফাইলে, যেগুলো দরকার হলে লোড হয়।</p>
 <p>ফরম্যাটটা open (<a href="https://agentskills.io/specification">Agent Skills specification</a>), আর Anthropic উদাহরণ প্রকাশ করে <a href="https://github.com/anthropics/skills">github.com/anthropics/skills</a> এ। Claude Code এ প্রজেক্টের skill থাকে <code>.claude/skills/&lt;skill-name&gt;/SKILL.md</code> এ, আর <code>/skill-name</code> লিখে হাতেও চালানো যায় (<a href="https://code.claude.com/docs/en/skills">docs</a>)।</p>
-<h3 id="skeleton">কাঠামো<a class="anchor" href="#skeleton" title="Permanent link">#</a></h3>
+<h3 id="skeleton">কাঠামো<a class="anchor" aria-label="এই অংশের লিংক" href="#skeleton">#</a></h3>
 <div class="codehilite"><pre><span></span><code>---
 name: skill-name
 <span class="gu">description: What it does and when to use it. Write the words a user would actually say.</span>
@@ -150,7 +150,7 @@ Exactly what to produce.
 <li><code>SKILL.md</code> মোটামুটি 500 লাইনের নিচে রাখো। খুঁটিনাটি সরাও <code>references/</code> এ, deterministic কাজ <code>scripts/</code> এ, টেমপ্লেট <code>assets/</code> এ</li>
 <li>reference ফাইলের লিংক দাও relative path দিয়ে, এক ধাপের বেশি গভীরে না</li>
 </ul>
-<h3 id="worked-example-draft-a-damaged-item-reply">হাতে ধরা উদাহরণ: damaged item এর reply এর খসড়া<a class="anchor" href="#worked-example-draft-a-damaged-item-reply" title="Permanent link">#</a></h3>
+<h3 id="worked-example-draft-a-damaged-item-reply">হাতে ধরা উদাহরণ: damaged item এর reply এর খসড়া<a class="anchor" aria-label="এই অংশের লিংক" href="#worked-example-draft-a-damaged-item-reply">#</a></h3>
 <p>Harbor Freight এ (আমাদের কাল্পনিক কাস্টমার) Team B এর agent রা সারাদিন damaged item এর টিকেটের উত্তর দেয়। ফোল্ডারটা:</p>
 <div class="codehilite"><pre><span></span><code>.claude/skills/damaged-item-reply/
 ├── SKILL.md
@@ -202,10 +202,10 @@ Not for lost parcels or late deliveries (those are WISMO tickets).
 <li><strong>deterministic অংশের জন্য একটা script.</strong> তারিখের হিসাব করে কোড, model না</li>
 <li><strong>skill এর নিয়ম আর কোডের নিয়ম মেলে।</strong> "Never promise a refund" কথাটা tool দিয়েও বলবৎ করা: refund এর কোনো tool ই নেই (মডিউল 07)</li>
 <li><strong>একটা সৎ escape hatch.</strong> AGENT NOTE লাইনটা মানুষকে জানিয়ে দেয়, model কোথায় নিশ্চিত ছিল না</li>
-<li><strong>টেস্ট করা।</strong> handover এর আগে support lead কে সাথে নিয়ে আগের 10 টা আসল টিকেটে চালিয়ে দেখো। ওই 10 টাই পরে eval case হয়ে যায়</li>
+<li><strong>টেস্ট করা।</strong> handover এর আগে সাপোর্ট lead কে সাথে নিয়ে আগের 10 টা আসল টিকেটে চালিয়ে দেখো। ওই 10 টাই পরে eval case হয়ে যায়</li>
 </ul>
-<h2 id="prompt-versioning">Prompt versioning<a class="anchor" href="#prompt-versioning" title="Permanent link">#</a></h2>
-<p>prompt মানে কোড। এটা repo তে থাকে, review এর মধ্য দিয়ে বদলায়, আর প্রতিটা output এ লেখা থাকে কোন version সেটা বানিয়েছে।</p>
+<h2 id="prompt-versioning">Prompt versioning<a class="anchor" aria-label="এই অংশের লিংক" href="#prompt-versioning">#</a></h2>
+<p>prompt মানে কোড। এটা repo তে থাকে, রিভিউ এর মধ্য দিয়ে বদলায়, আর প্রতিটা output এ লেখা থাকে কোন version সেটা বানিয়েছে।</p>
 <div class="codehilite"><pre><span></span><code>prompts/
 ├── damaged_item_reply/
 │   ├── v3.md            (current)
@@ -231,7 +231,7 @@ Not for lost parcels or late deliveries (those are WISMO tickets).
 <li><strong>প্রতিটা output এর সাথে version log করো।</strong> <code>prompt_version: damaged_item_reply/v3</code> আর model ID যাবে খসড়ার সাথে একই log row তে। কেউ বাজে reply এর কথা জানালে তুমি বলতে পারবে কোন prompt সেটা লিখেছিল</li>
 <li><strong>কোডের মতোই roll out করো।</strong> নতুন version আগে একটা flag এর পেছনে কয়েকজন agent এর কাছে, নজর রাখো, তারপর সবার কাছে। rollback মানে একটা config value বদলানো</li>
 </ol>
-<h2 id="runbooks">Runbooks<a class="anchor" href="#runbooks" title="Permanent link">#</a></h2>
+<h2 id="runbooks">Runbooks<a class="anchor" aria-label="এই অংশের লিংক" href="#runbooks">#</a></h2>
 <p>runbook এমন কারো জন্য, যে চাপে আছে, বাজে একটা সময়ে, আর জিনিসটা যে নিজে বানায়নি। ছোট, নম্বর দেওয়া, কপি পেস্ট করার মতো। একটা entry (উদাহরণ):</p>
 <div class="codehilite"><pre><span></span><code><span class="gu">## Agents report drafts citing an old policy</span>
 
@@ -248,7 +248,7 @@ Not for lost parcels or late deliveries (those are WISMO tickets).
 </code></pre></div>
 
 <p>pilot চলার সময় যে যে failure সত্যিই দেখেছ, প্রতিটার জন্য একটা করে entry লেখো। সাথে চেনা কয়েকটা: error হঠাৎ বেড়ে যাওয়া, ধীর response, মান পড়ে যাওয়া, খরচ হঠাৎ বেড়ে যাওয়া, কোনো source সিস্টেম বদলে যাওয়া। টেবিলটা <a href="../../bn/templates/handoff.html">handoff টেমপ্লেটে</a> আছে।</p>
-<h2 id="what-a-good-handover-package-looks-like">ভালো handover প্যাকেজ দেখতে কেমন<a class="anchor" href="#what-a-good-handover-package-looks-like" title="Permanent link">#</a></h2>
+<h2 id="what-a-good-handover-package-looks-like">ভালো handover প্যাকেজ দেখতে কেমন<a class="anchor" aria-label="এই অংশের লিংক" href="#what-a-good-handover-package-looks-like">#</a></h2>
 <p>সবকিছু তাদের repo তে, শুধু তোমার ল্যাপটপে আছে এমন কিছু না:</p>
 <div class="codehilite"><pre><span></span><code>support-drafting/
 ├── README.md              what it does, what it doesn't, how to run it locally
@@ -270,18 +270,18 @@ Not for lost parcels or late deliveries (those are WISMO tickets).
 </code></pre></div>
 
 <p>তারপর প্রমাণ করো যে তোমাকে ছাড়াই এটা চলে। শেষ দুই সপ্তাহে তাদের ইঞ্জিনিয়ার একা একটা আসল পরিবর্তন করবে: একটা prompt এডিট করবে, eval চালাবে, PR খুলবে, deploy করবে, আর প্র্যাকটিসের জন্য একবার rollback ও করবে। তুমি শুধু দেখবে, মুখ খুলবে না। ওদের তোমাকে যা যা জিজ্ঞেস করতে হলো, সব যাবে docs এ।</p>
-<h2 id="handoff-checklist">Handoff checklist<a class="anchor" href="#handoff-checklist" title="Permanent link">#</a></h2>
+<h2 id="handoff-checklist">Handoff checklist<a class="anchor" aria-label="এই অংশের লিংক" href="#handoff-checklist">#</a></h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/08-packaging-reuse.html#30ff12a1" ><span>কোড তাদের repo তে, তাদের review process পার হয়ে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/08-packaging-reuse.html#f97e111c" ><span>কোড তাদের repo তে, তাদের রিভিউ process পার হয়ে</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/08-packaging-reuse.html#4565581d" ><span>তুমি দেখছ, এমন অবস্থায় তাদের ইঞ্জিনিয়াররা নিজেরা অন্তত একটা পরিবর্তন করেছে</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/08-packaging-reuse.html#9f6782e3" ><span>runbook লেখা আর ধরে ধরে বুঝিয়ে দেওয়া হয়েছে, kill switch টেস্ট করা</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/08-packaging-reuse.html#1567c9c7" ><span>eval set আর সেটা চালানোর নিয়ম লেখা আছে, release bar সহ</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/08-packaging-reuse.html#04906df0" ><span>তাদের দিকে একজন owner এর নাম ঠিক করা, সাথে একজন backup</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/08-packaging-reuse.html#e1a2a457" ><span>তোমার কোম্পানির কাছে escalation এর রাস্তা লেখা আছে</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/08-packaging-reuse.html#9d98f89d" ><span>ঠিক করা একটা তারিখে তোমার নিজের access সরানো বা কমানো হয়েছে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/08-packaging-reuse.html#91c5bc02" ><span>ঠিক করা একটা তারিখে তোমার নিজের অ্যাক্সেস সরানো বা কমানো হয়েছে</li>
 </ul>
 <p>দেখো <a href="../../bn/templates/handoff.html">templates/handoff.md</a>।</p>
-<h2 id="practice">হাতে কলমে<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
 <ol>
 <li>তোমার নিজের বারবার করা একটা কাজের জন্য একটা skill লেখো (সাপ্তাহিক status নোট, বা টিমের ফরম্যাটে PR description)। কাঠামোটা ব্যবহার করো। <strong>জমা দেবে:</strong> skill এর ফোল্ডার, এক সপ্তাহ সত্যি সত্যি ব্যবহার করা</li>
 <li>উপরের <code>damaged-item-reply</code> skill টা বানাও, সাথে একটা আসল <code>claim_window.py</code> আর তিনটা বানানো policy outcome। নিজে 10 টা নমুনা damaged item টিকেট লেখো (কিছু claim window এর বাইরে, কিছুতে order নম্বর নেই) আর সেগুলোতে চালাও। <strong>জমা দেবে:</strong> 10 টা খসড়া, প্রতিটায় তোমার দেওয়া pass বা fail, আর প্রতিটা fail এর কারণ</li>
@@ -289,7 +289,7 @@ Not for lost parcels or late deliveries (those are WISMO tickets).
 <li>তোমার একটা প্রজেক্টের জন্য উপরের ফরম্যাটে তিনটা runbook entry লেখো। এমন কাউকে দাও যে এটা বানায়নি, আর দেখো সে একটা ধরে কাজ করতে পারে কি না। <strong>জমা দেবে:</strong> entry গুলো, সাথে সে কোথায় কোথায় আটকে গেল</li>
 <li>ওই একই প্রজেক্টের জন্য <a href="../../bn/templates/handoff.html">handoff টেমপ্লেট</a> পূরণ করো</li>
 </ol>
-<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" aria-label="এই অংশের লিংক" href="#check-yourself">#</a></h2>
 <ol>
 <li>নাম টাইপ করলে তোমার skill চলে, কিন্তু model নিজে থেকে কখনো সেটা তোলে না। আগে কোথায় দেখবে?</li>
 <li>তোমার <code>SKILL.md</code> 900 লাইনে গিয়ে ঠেকেছে, কারণ পুরো damage policy টাই ওখানে পেস্ট করা। সমস্যা কী, আর সমাধান কী?</li>
@@ -307,12 +307,12 @@ Not for lost parcels or late deliveries (those are WISMO tickets).
 <li>না। এতে সম্ভাবনা কমে। control হলো এই: কোনো tool refund দিতে পারে না, eligibility হিসাব হয় কোডে, আর reply পাঠায় একজন মানুষ। নির্দেশনা আচরণকে একটা দিকে ঠেলে, আর কোড সেটাকে বেঁধে রাখে।</li>
 </ol>
 </details>
-<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" aria-label="এই অংশের লিংক" href="#real-world">#</a></h2>
 <ul>
 <li>Morgan Stanley র rollout দাঁড়িয়ে ছিল একটা eval framework এর উপর, সিস্টেম বদলাতে থাকলেও যেটা expert রা ব্যবহার করে গেছে। তোমার handover প্যাকেজের সবচেয়ে দামি জিনিস হলো এমন একটা eval set, যেটা কাস্টমার নিজেই চালাতে পারে। দেখো <a href="../../bn/real-world.html#4-morgan-stanley-builds-evals-before-shipping">Real world #4</a></li>
 <li>MIT NANDA দেখেছে, বেশিরভাগ pilot ব্যবসার রোজকার কাজের অংশ হয়ে ওঠার আগেই থমকে যায়। যে pilot শুধু তার নির্মাতাই বদলাতে পারে, সেটা ওই দলেরই একটা। দেখো <a href="../../bn/real-world.html#2-most-ai-pilots-go-nowhere">Real world #2</a></li>
 </ul>
-<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" aria-label="এই অংশের লিংক" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/08-packaging-reuse.html#f31afb70" ><span>নিজের বারবার করা একটা কাজের জন্য একটা skill লিখেছ আর এক সপ্তাহ ব্যবহার করেছ</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/08-packaging-reuse.html#5fd7e5d5" ><span>একটা prompt version করেছ, এমন changelog সহ যেখানে প্রতিটা পরিবর্তনের eval score লেখা আছে</li>
@@ -352,12 +352,13 @@ Not for lost parcels or late deliveries (those are WISMO tickets).
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

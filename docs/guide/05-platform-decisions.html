@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/guide/05-platform-decisions.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,12 +100,12 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Build</div>
-      <h1 id="05-the-four-early-decisions-and-picking-a-model">05. The four early decisions (and picking a model)<a class="anchor" href="#05-the-four-early-decisions-and-picking-a-model" title="Permanent link">#</a></h1>
+      <h1 id="05-the-four-early-decisions-and-picking-a-model">05. The four early decisions (and picking a model)<a class="anchor" aria-label="Link to this section" href="#05-the-four-early-decisions-and-picking-a-model">#</a></h1>
 <blockquote>
 <p><strong>Time:</strong> about 4 hours (reading 1, practice 3) · <strong>Before this:</strong> modules 03, 04 · <strong>You'll be able to:</strong> write a one page decision record for entry point, features, model and context that a customer architect will sign</p>
 </blockquote>
 <p>Before you write a single prompt for a customer, make four decisions. Write them in the pilot plan with the reason for each. Decisions made by default in week one are the ones you pay for in week six.</p>
-<h2 id="1-entry-point">1. Entry point<a class="anchor" href="#1-entry-point" title="Permanent link">#</a></h2>
+<h2 id="1-entry-point">1. Entry point<a class="anchor" aria-label="Link to this section" href="#1-entry-point">#</a></h2>
 <p>How will the customer reach the model?</p>
 <ul>
 <li><strong>Chat app</strong> (the vendor's own app, team or enterprise plan): fastest, no code, good for knowledge work pilots</li>
@@ -115,7 +115,7 @@
 <li><strong>Embedded in a tool they already use</strong> (Slack, CRM, ticketing) via integrations</li>
 </ul>
 <p>Rule of thumb: use the least custom option that solves the problem. Don't build an app if the chat product plus a connector does the job.</p>
-<h3 id="ways-to-reach-claude-through-an-api">Ways to reach Claude through an API<a class="anchor" href="#ways-to-reach-claude-through-an-api" title="Permanent link">#</a></h3>
+<h3 id="ways-to-reach-claude-through-an-api">Ways to reach Claude through an API<a class="anchor" aria-label="Link to this section" href="#ways-to-reach-claude-through-an-api">#</a></h3>
 <p>"We buy through AWS" or "we're a Microsoft shop" doesn't settle it, because some clouds have more than one door. This is how it stood in the Claude platform docs in December 2026:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -168,7 +168,7 @@
 <li><strong>Data handling differs too.</strong> On the routes Anthropic operates, Anthropic's data terms apply. On Bedrock and Vertex AI the cloud provider is the data processor and you read their terms. More in module 12</li>
 </ul>
 <p>Do this check before the pilot plan is signed. Finding out in week 3 that batch isn't on the customer's route is a bad day.</p>
-<h2 id="2-capability-features">2. Capability features<a class="anchor" href="#2-capability-features" title="Permanent link">#</a></h2>
+<h2 id="2-capability-features">2. Capability features<a class="anchor" aria-label="Link to this section" href="#2-capability-features">#</a></h2>
 <p>Which features does the use case need?</p>
 <ul>
 <li>Tool use, web search, code execution, file handling</li>
@@ -182,7 +182,55 @@
 <li>Hosted agents, computer use</li>
 </ul>
 <p>List them, mark each as must have or nice to have, then check every must have against the entry point you picked.</p>
-<h2 id="3-model">3. Model<a class="anchor" href="#3-model" title="Permanent link">#</a></h2>
+<p><strong>The same list for any provider.</strong> The examples in this course use Claude, but the customer may already have a contract with someone else, and the concepts carry over. Parameter names don't, so I'm not listing other vendors' names here. Look each one up in that provider's docs. This is what to look for:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What to look for in any provider's docs</th>
+<th>The question that catches people out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structured output</td>
+<td>A way to pass a JSON schema and get output that is guaranteed to parse against it</td>
+<td>Is it enforced by the API, or is it only "please reply in JSON"? Which parts of JSON schema are unsupported?</td>
+</tr>
+<tr>
+<td>Tool use</td>
+<td>Tool definitions with a name, description and input schema, and a response that tells you which tool the model wants and with what arguments</td>
+<td>Can it ask for several tools in one turn? How do you send an error back as a tool result?</td>
+</tr>
+<tr>
+<td>Prompt caching</td>
+<td>A discount on input tokens when a request starts with the same prefix as an earlier one</td>
+<td>Is it automatic or do you mark the prefix? Minimum size, lifetime, and does writing to the cache cost extra? Which usage field proves a read happened?</td>
+</tr>
+<tr>
+<td>Batch</td>
+<td>An asynchronous endpoint for many requests at a lower price</td>
+<td>The discount, the longest it can take, how results are matched to requests, and whether it exists on the customer's cloud route</td>
+</tr>
+<tr>
+<td>Citations</td>
+<td>Answers returned with pointers to the exact passage of the document you supplied</td>
+<td>Does the API return the quoted span, or do you have to ask for quotes in the prompt and check them yourself?</td>
+</tr>
+<tr>
+<td>Effort or reasoning control</td>
+<td>A setting for how much the model reasons before answering</td>
+<td>Can it be turned off or capped on this model? Are reasoning tokens billed, and do they count toward the output limit? What's the default?</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>Whether the provider's API or agent tooling can connect to MCP servers, local, remote or both</td>
+<td>Who runs the connection, your code or the provider's servers? That decides whose network has to reach the customer's system</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two habits make a later switch cheap. Keep everything provider specific in one thin module (client, model ID, parameter names, how usage is read). And keep the eval set provider neutral, because rerunning it is the only honest way to compare two vendors on the customer's own work.</p>
+<h2 id="3-model">3. Model<a class="anchor" aria-label="Link to this section" href="#3-model">#</a></h2>
 <p>Most providers have a tier ladder: a fast cheap model, a balanced middle model, and a top model for the hardest work. With Claude today that's Haiku, Sonnet and Opus (plus Fable at the very top). Names change every few months, the method below doesn't.</p>
 <p>How to pick:</p>
 <ol>
@@ -193,9 +241,9 @@
 <li>Sweep effort as well as model</li>
 </ol>
 <p>On step 5: current Claude models think adaptively, and you control depth with an <strong>effort</strong> setting (<code>low</code> to <code>max</code>) instead of switching thinking on or off. On Opus 5.5 thinking can't be disabled at all. So the grid you test is model × effort, not just model. A strong model at <code>low</code> effort is often a better deal than a cascade of two models, and one model is simpler to run. Defaults differ between models, so always set effort explicitly in the eval and in production.</p>
-<p>Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py"><code>05_eval_harness.py</code></a> does the model part: <code>MODEL=claude-haiku-5-5 python 05_eval_harness.py</code>.</p>
+<p>Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py"><code>05_eval_harness.py</code></a> does both: <code>MODEL=claude-haiku-5-5 python 05_eval_harness.py --effort low</code>.</p>
 <p>Also check: rate limits on the customer's plan, how each model draws on that limit, latency for user facing paths, whether the model is available on their route and region, and any data retention condition attached to the model. As I write this the top tier Fable models require 30 day retention, so a customer with a zero retention agreement can't use them without Anthropic's sign off.</p>
-<h2 id="4-context">4. Context<a class="anchor" href="#4-context" title="Permanent link">#</a></h2>
+<h2 id="4-context">4. Context<a class="anchor" aria-label="Link to this section" href="#4-context">#</a></h2>
 <p>What does the model need to know, and how will it get it?</p>
 <ul>
 <li>Static instructions: system prompt</li>
@@ -204,7 +252,7 @@
 <li>Live systems: tools or MCP</li>
 <li>User specific data: fetched per request with the user's permissions</li>
 </ul>
-<h2 id="decision-record-template">Decision record template<a class="anchor" href="#decision-record-template" title="Permanent link">#</a></h2>
+<h2 id="decision-record-template">Decision record template<a class="anchor" aria-label="Link to this section" href="#decision-record-template">#</a></h2>
 <div class="codehilite"><pre><span></span><code>Entry point:   ___   because ___
 Features:      ___   (checked available on entry point: yes / no, date checked)
 Model:         ___   effort ___   because it scored ___ on the eval vs ___ for the next option
@@ -212,7 +260,7 @@ Context:       ___   (sources, how fetched, permissions model)
 Revisit when:  ___
 </code></pre></div>
 
-<h2 id="worked-example-harbor-freight-co">Worked example: Harbor Freight Co.<a class="anchor" href="#worked-example-harbor-freight-co" title="Permanent link">#</a></h2>
+<h2 id="worked-example-harbor-freight-co">Worked example: Harbor Freight Co.<a class="anchor" aria-label="Link to this section" href="#worked-example-harbor-freight-co">#</a></h2>
 <p>Harbor Freight Co. is the example customer in this course: a logistics company, 60 support agents, about 40,000 tickets a month in Zendesk, orders in Postgres, policies in Confluence. Slice one is reply drafts for "where is my order" (WISMO) and damaged item tickets, for the 15 agents in Team B. All names and numbers below are made up for the example, and match the <a href="../case-study/index.html">case study</a>.</p>
 <div class="codehilite"><pre><span></span><code>DECISION RECORD  ·  Harbor Freight reply drafts  ·  v1, pilot week 1
 
@@ -260,14 +308,14 @@ champion), Priya Nair (platform engineer, technical owner).
 </code></pre></div>
 
 <p>Things worth copying from that record: the big choices have a rejected alternative, the feature check has a date, a missing feature has a named workaround and a cost note, and "revisit when" is a trigger, not a calendar reminder. One of those triggers fired in week 4: a draft cited an old policy page, and retrieval was limited to the current policy space.</p>
-<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Fill in the decision record for a use case you know: an internal HR policy assistant for 2,000 employees at a company that buys everything through Google Cloud. Deliverable: the record, one page, with a rejected alternative for each of the four decisions</li>
 <li>Pick three features your use case needs. For each, find its page in the provider's docs and write down which routes it's available on and the date you checked. Deliverable: a 3 row table with links</li>
-<li>Run lab 05 on three models. Then add an effort setting to the classifier call and run one model at two effort levels. Deliverable: a grid of accuracy, p50 latency and cost per ticket, with your pick circled and one sentence why</li>
+<li>Run lab 05 on three models. Then sweep effort. The harness takes <code>--effort</code> and <code>--save</code>, so run the cheapest model that looked viable at <code>low</code>, <code>medium</code> and <code>high</code> on the same tickets, save each run, and use <code>--compare</code> on the pairs to see which differences are more than noise. Deliverable: a grid of model and effort against accuracy with its interval, p50 latency and cost per ticket, your pick circled, and two sentences: why that cell, and which more expensive cells bought nothing you can tell apart from noise</li>
 <li>Take your record from task 1 and write the "revisit when" triggers as things you could actually detect (a metric, an event). Deliverable: the triggers, each with who would notice</li>
 </ol>
-<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
 <li>The customer's architect says "we're on Azure, so you'll use Azure OpenAI style endpoints for Claude, right?" What do you check and what do you tell them?</li>
 <li>Your eval shows the top model at 95% and the mid tier at 92%, bar is 90%. The sponsor wants "the best one". What do you recommend and how do you say it?</li>
@@ -283,13 +331,13 @@ champion), Priya Nair (platform engineer, technical owner).
 <li>Because a decision without an alternative is a default. Writing down what you rejected and why shows you actually compared, and it saves the argument when someone new joins in week 5 and asks "why didn't we just use X?"</li>
 </ol>
 </details>
-<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">Real world<a class="anchor" aria-label="Link to this section" href="#real-world">#</a></h2>
 <ul>
 <li>Morgan Stanley set up its evaluation before deploying each use case, which is what makes a "cheapest model that passes" decision possible at all. See <a href="../real-world.html#4-morgan-stanley-builds-evals-before-shipping">Real world #4</a></li>
 <li>Klarna later said cost had been too big a factor in how it judged its assistant. When you pick the cheaper model, write down the quality bar it has to keep clearing. See <a href="../real-world.html#5-klarna-big-numbers-then-a-rethink">#5</a></li>
 <li>Most pilots that stall do so on integration, not model quality. The entry point decision is an integration decision. See <a href="../real-world.html#2-most-ai-pilots-go-nowhere">#2</a></li>
 </ul>
-<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">You're done when<a class="anchor" aria-label="Link to this section" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/05-platform-decisions.html#62141d4a" ><span>You can fill in that decision record for any use case in 15 minutes</li>
 <li class="task"><label><input type="checkbox" data-key="guide/05-platform-decisions.html#d570621c" ><span>You've run the "cheapest model and effort that passes" test on one of your own projects</li>
@@ -328,12 +376,13 @@ champion), Priya Nair (platform engineer, technical owner).
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

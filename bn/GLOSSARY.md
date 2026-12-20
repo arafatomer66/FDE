@@ -7,11 +7,13 @@
 - **Adaptive thinking:** এখনকার Claude model গুলো উত্তর দেওয়ার আগে যেভাবে ভাবে। কখন আর কতটা ভাববে সেটা model নিজেই ঠিক করে। গভীরতা তুমি effort দিয়ে ঠিক করো, on/off সুইচ দিয়ে না (04)
 - **Agent:** একটা model যা loop এ চলে আর কাজ শেষ না হওয়া পর্যন্ত tool call করতে থাকে (04)
 - **Batch API:** অনেকগুলো request একসাথে পাঠানো, যেগুলো কম দামে asynchronously process হয় আর ফলাফল তোমার নিজের ID দিয়ে মিলিয়ে নেওয়া যায়। যে কাজের জন্য কেউ বসে অপেক্ষা করছে না, তার জন্য (04)
+- **Chunking:** ডকুমেন্টকে এমন ছোট ছোট টুকরোয় ভাগ করা, যেগুলো retrieve করে prompt এ বসানো যায়। Section বা heading ধরে ভাগ করো, আর প্রতিটা টুকরোর সাথে title টা রাখো (04, 19)
 - **Compaction:** লম্বা কথোপকথনের পুরোনো অংশটা সরিয়ে একটা সারাংশ বসানো, যাতে সেটা context window তে আঁটে। এতে কিছু তথ্য হারায়, তাই জরুরি state model এর বাইরেও রাখা উচিত (04)
 - **Computer use:** model স্ক্রিনশট দেখে mouse আর keyboard দিয়ে একটা স্ক্রিন চালায়। যে সিস্টেমের কোনো API নেই তার জন্য (04)
 - **Context engineering:** প্রতিটা ধাপে model এর context এ কী যাবে, কোন ক্রমে যাবে আর কী বাইরে থাকবে, সেটা ঠিক করা (04)
 - **Context window:** model একবারে কতটুকু লেখা মাথায় রাখতে পারে
 - **Effort:** যে setting ঠিক করে একটা request এ model কতটা ভাববে আর কত token খরচ করবে (Claude এ `low` থেকে `max`)। বেশি মানে আরও খুঁটিয়ে, আরও ধীরে আর আরও দামি। Model ভেদে default আলাদা, তাই নিজেই স্পষ্ট করে বসিয়ে দাও (04, 05)
+- **Embedding:** একটা লেখার জন্য embedding model যে সংখ্যার তালিকা বানায়, যাতে কাছাকাছি মানের লেখাগুলো কাছাকাছি থাকে। Vector search এটাই তুলনা করে। Embedding model বাছাইটা chat model থেকে আলাদা (19)
 - **Extended thinking:** উত্তর দেওয়ার আগে model কে ভাবতে দেওয়ার পুরোনো নাম, যেখানে নির্দিষ্ট একটা token budget তুমি চালু বা বন্ধ করতে। এখনকার Claude model এ এর জায়গায় এসেছে adaptive thinking আর effort। Claude Opus 5.5 এ thinking বন্ধ করা যায় না, আর নির্দিষ্ট budget দিলে সেটা reject হয়
 - **Grounding:** model যেন দেওয়া উৎস থেকেই উত্তর দেয়, সেই ব্যবস্থা
 - **Hallucination:** খুব আত্মবিশ্বাস নিয়ে দেওয়া output, যা সত্যি না বা যার কোনো ভিত্তি নেই
@@ -25,10 +27,13 @@
 - **Prompt caching:** process হয়ে যাওয়া prompt এর শুরুর অংশ (prefix) আবার ব্যবহার করা, খরচ আর latency বাঁচাতে। Prefix টা byte ধরে ধরে হুবহু এক থাকলেই শুধু কাজ করে (04)
 - **Prompt injection:** ডেটার ভেতরে লুকানো নির্দেশ, যা model কে অন্য দিকে চালাতে চায়। এটা ঠেকাতে হয় architecture দিয়ে (সীমিত tool, ডেটা বাইরে পাঠানোর রাস্তা বন্ধ), শুধু prompt এর শব্দ দিয়ে না (12)
 - **RAG:** retrieval augmented generation, মানে দরকারি docs খুঁজে এনে context এ বসানো (04)
+- **Reciprocal rank fusion (RRF):** দুটো rank করা result এর তালিকা (যেমন keyword আর vector search এর) মিলিয়ে ফেলার একটা উপায়, যা শুধু অবস্থান দেখে। প্রতিটা তালিকা একটা result কে দেয় 1 ভাগ (60 যোগ তার rank), আর যোগফল দিয়ে শেষ ক্রম ঠিক হয় (19)
+- **Reranking:** search এর উপরের result গুলোর উপর দ্বিতীয় একটা ধীর ধাপ, যেখানে একটা model প্রতিটাকে query র সাথে মিলিয়ে score দেয় আর তুমি সেরা কয়েকটা রাখো। ঠিক chunk টা পাওয়া যাচ্ছে কিন্তু অনেক নিচে থাকছে, এমন হলে লাগাও (19)
 - **Skill:** নির্দেশ, script আর resource এর একটা গোছানো ফোল্ডার, যা model দরকার পড়লে load করে (08)
 - **Streaming:** model এর output তৈরি হতে হতেই টুকরো টুকরো করে পাওয়া, পুরো response এর জন্য অপেক্ষা না করে (04)
 - **Structured output:** নির্দিষ্ট schema তে (সাধারণত JSON) model এর output
 - **Subagent:** নিজের context window সহ আলাদা একটা model run, যাকে lead agent একটা কাজ দেয় আর যার কাছ থেকে ছোট একটা ফলাফল ফেরত পায় (04)
+- **Token:** model যে একক ধরে পড়ে আর লেখে, একটা শব্দ বা শব্দের একটা টুকরো। দাম, context window, output limit আর rate limit, সবই token এ গোনা হয় (04)
 - **Tool use:** model তোমার কোডকে বলে নির্দিষ্ট একটা function চালাতে
 
 ## Evaluation এর term
@@ -37,11 +42,14 @@
 - **Confidence interval:** sample এর আকার অনুযায়ী মাপা score টা আসলে যে সীমার মধ্যে থাকতে পারে। 20 টায় 18 টা ঠিক মানে "মোটামুটি 70% থেকে 97% এর মধ্যে কোথাও" (09)
 - **Confusion matrix:** grader বা classifier কী বলল আর আসলে কী সত্যি ছিল, তার একটা টেবিল। এতে দেখা যায় ও কোন ধরনের ভুল করে (09)
 - **Eval / eval set:** প্রত্যাশিত ফলাফল সহ আসল উদাহরণের একটা set, যা দিয়ে quality মাপা হয় (09)
+- **Groundedness:** উত্তরের প্রতিটা দাবির পেছনে model কে দেওয়া source এর সমর্থন আছে কি না। Correctness থেকে আলাদা: একটা উত্তর ভুল বা পুরোনো হয়ে যাওয়া source এর উপরেও grounded হতে পারে (09)
 - **Held out set:** যে eval কেসগুলোর ওপর তুমি কখনো tune করো না, উন্নতিটা সত্যি কি না দেখার জন্য আলাদা করে রাখা (09)
 - **Model as judge:** একটা model দিয়ে আরেকটা model এর output grade করানো। ভরসা করার আগে মানুষের label এর সাথে মিলিয়ে calibrate করতে হয় (09)
 - **MRR (mean reciprocal rank):** retrieval এর একটা metric। প্রতিটা প্রশ্নে প্রথম সঠিক ফলাফলের অবস্থান দিয়ে 1 কে ভাগ করো, তারপর গড় নাও। সঠিক ফলাফলটা কত ওপরে আসে সেটা দেখায় (09)
 - **Recall@k:** retrieval এর একটা metric। যে ফলাফলগুলো পাওয়ার কথা ছিল, তার কত ভাগ প্রথম k টার মধ্যে এসেছে (09)
+- **McNemar's test:** একই কেসগুলোর উপর দুটো version তুলনা করার একটা টেস্ট। ও শুধু সেই কেসগুলো দেখে যেখানে দুজনের অমিল, আর জিজ্ঞেস করে এই ভাগাভাগিটা স্রেফ কপালের জোরে হতে পারত কি না (09)
 - **Release gate:** eval এর ওপর আগে থেকে ঠিক করা সীমা, যা পার না করলে কোনো বদল ship হয় না (09)
+- **Task success rate:** agent এর বেলায়, টেস্ট task গুলোর কত ভাগে tool call আর শেষ অবস্থা সবই প্রত্যাশা মতো ছিল, কোড দিয়ে যাচাই করা (09)
 
 ## Production আর security এর term
 
@@ -53,6 +61,8 @@
 - **OWASP Top 10 for LLM Applications:** LLM সিস্টেমের প্রধান security রিস্কগুলোর একটা প্রকাশিত তালিকা। Security টিমের সাথে মিলে ব্যবহার করার মতো checklist হিসেবে কাজে লাগে (12)
 - **Rate limit:** একটা নির্দিষ্ট সময়ে একটা API কতটা call করা যাবে তার সীমা, সাধারণত প্রতি মিনিটে request আর input ও output token দিয়ে গোনা হয় (12)
 - **Rollback:** একটা prompt, model বা release এর আগের জানা ভালো version এ ফিরে যাওয়া (12)
+- **Span:** একটা trace এর ভেতরে সময় মাপা একটা ধাপ, যেমন একটা model call বা একটা tool call, সাথে model, token এর সংখ্যা আর stop reason এর মতো attribute। কাস্টমারের কাঁচা লেখা span attribute এর বাইরে রাখো (12)
+- **Trace:** একটা কাজের শুরু থেকে শেষ পর্যন্ত record, যা tree আকারে সাজানো span দিয়ে তৈরি। এটা উত্তর দেয় "এই টিকেটের কী হয়েছিল?" (12)
 - **ZDR (zero data retention):** model provider এর সাথে এমন একটা বন্দোবস্ত, যেখানে response ফেরত দেওয়ার পর prompt আর response জমা রাখা হয় না, আইন আর অপব্যবহার সংক্রান্ত সীমিত কিছু ব্যতিক্রম ছাড়া। এটা প্রতিটা organisation এর সাথে আলাদা করে ঠিক হয় আর শুধু যোগ্য ফিচারগুলোতেই খাটে (12)
 
 ## Delivery আর কাস্টমারের term

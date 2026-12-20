@@ -4,4 +4,6 @@ anthropic==2.23.*
 mcp==2.4.*
 pydantic>=2.14,<3
 pytest==9.2.*
+# lab 13 (tracing). The API package comes in with it.
+opentelemetry-sdk==1.46.*
 # httpx2, uvicorn and starlette (used by lab 10 and the tests) come in with anthropic and mcp.

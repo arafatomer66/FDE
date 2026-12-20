@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/guide/16-regulated-industries.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link active" aria-current="page" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,7 +100,7 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Deliver</div>
-      <h1 id="16-regulated-industries-and-compliance">16. Regulated industries and compliance<a class="anchor" href="#16-regulated-industries-and-compliance" title="Permanent link">#</a></h1>
+      <h1 id="16-regulated-industries-and-compliance">16. Regulated industries and compliance<a class="anchor" aria-label="Link to this section" href="#16-regulated-industries-and-compliance">#</a></h1>
 <blockquote>
 <p><strong>Time:</strong> about 2 hours · <strong>Before this:</strong> modules 07, 12 · <strong>You'll be able to:</strong> recognise the main frameworks, ask the right compliance questions in week one, and write a model card a risk team can review</p>
 </blockquote>
@@ -108,7 +108,7 @@
 <blockquote>
 <p>This is a practical orientation, not legal advice. Always work with the customer's legal, risk and compliance people.</p>
 </blockquote>
-<h2 id="the-frameworks-youll-hear-about">The frameworks you'll hear about<a class="anchor" href="#the-frameworks-youll-hear-about" title="Permanent link">#</a></h2>
+<h2 id="the-frameworks-youll-hear-about">The frameworks you'll hear about<a class="anchor" aria-label="Link to this section" href="#the-frameworks-youll-hear-about">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -165,7 +165,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="questions-to-ask-in-week-one">Questions to ask in week one<a class="anchor" href="#questions-to-ask-in-week-one" title="Permanent link">#</a></h2>
+<h2 id="questions-to-ask-in-week-one">Questions to ask in week one<a class="anchor" aria-label="Link to this section" href="#questions-to-ask-in-week-one">#</a></h2>
 <ul>
 <li>What data classes are in scope (public, internal, confidential, PII, health, card)?</li>
 <li>Which vendors and services are already approved? Is there an approved way to reach models (their cloud, a gateway)?</li>
@@ -175,7 +175,7 @@
 <li>Do users or end customers need to be told they're dealing with AI?</li>
 <li>Who signs off on go live?</li>
 </ul>
-<h2 id="design-patterns-that-make-compliance-easier">Design patterns that make compliance easier<a class="anchor" href="#design-patterns-that-make-compliance-easier" title="Permanent link">#</a></h2>
+<h2 id="design-patterns-that-make-compliance-easier">Design patterns that make compliance easier<a class="anchor" aria-label="Link to this section" href="#design-patterns-that-make-compliance-easier">#</a></h2>
 <ul>
 <li><strong>Data minimisation:</strong> send only the fields the task needs. Redact or tokenise PII before it reaches the model when you can</li>
 <li><strong>Human decision makers:</strong> for anything affecting a person's money, health, job or legal position, the AI recommends and a person decides. Log both</li>
@@ -184,7 +184,7 @@
 <li><strong>Approved paths only:</strong> use the customer's approved cloud or gateway, regions and retention settings</li>
 <li><strong>Model documentation:</strong> a short "model card" for your system: purpose, data, evals, known limits, monitoring</li>
 </ul>
-<h2 id="a-model-card-example">A model card example<a class="anchor" href="#a-model-card-example" title="Permanent link">#</a></h2>
+<h2 id="a-model-card-example">A model card example<a class="anchor" aria-label="Link to this section" href="#a-model-card-example">#</a></h2>
 <p>A model card is one or two pages that tell a reviewer what the system is, what it was tested on and where it's weak. Risk and compliance teams can review a document. They can't review a demo. Write it for a reader who is clever, sceptical and not an engineer.</p>
 <p>Example for the fictional Harbor Freight Co. pilot (not a regulated firm, but the shape is the same; every number is made up and matches the <a href="../case-study/index.html">case study</a>):</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -259,14 +259,14 @@
 </table></div>
 <p>The square brackets are the parts you fill in from real documents. Never guess a retention period or a training policy in a model card. Look it up in the contract or ask.</p>
 <p>In a bank or a hospital the same card grows: a validation section written by someone independent of the builder, fairness testing where decisions affect people, and sign off names. Ask the customer's risk team for their template first. They usually have one, and using theirs saves a round of review.</p>
-<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Write a model card for one of your own projects using the sections above. Mark every field you couldn't fill in without asking someone. That list is your week one questions.</li>
 <li>Take this scenario: a health insurer in the EU wants an assistant that drafts replies to member questions about claims. List the frameworks from the table that probably apply, the data classes involved, and the five questions you'd ask their compliance lead first.</li>
 <li>For the same scenario, redesign one feature so that the AI recommends and a person decides. Write what gets logged.</li>
 <li>Draw the data flow for one of your projects and mark every point where personal data crosses a boundary (your system, the model provider, logs). For each, write what you'd minimise or redact.</li>
 </ol>
-<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
 <li>A hospital team wants to paste patient notes into a general chat tool to "try it out" before any contract is in place. What do you say?</li>
 <li>A bank asks whether your assistant is "a model" under their model risk policy. You're not sure. What do you do?</li>
@@ -284,19 +284,19 @@
 <li>The approved one. Speed isn't worth a finding from their security team. If the approved route is really blocking the pilot, raise it with the security lead and ask what approval of another route would take.</li>
 </ol>
 </details>
-<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">Real world<a class="anchor" aria-label="Link to this section" href="#real-world">#</a></h2>
 <ul>
 <li>Morgan Stanley ran expert graded evals on every use case before launch in a highly regulated wealth business. See <a href="../real-world.html#4-morgan-stanley-builds-evals-before-shipping">Real world lessons #4</a></li>
 <li>Air Canada was held responsible for what its chatbot told a customer. See <a href="../real-world.html#6-air-canada-pays-for-its-chatbot">#6</a></li>
 </ul>
-<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">You're done when<a class="anchor" aria-label="Link to this section" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/16-regulated-industries.html#c9a6a8b0" ><span>You can explain GDPR, HIPAA and the EU AI Act risk tiers in one sentence each</li>
 <li class="task"><label><input type="checkbox" data-key="guide/16-regulated-industries.html#5893fcea" ><span>You've written a one page "model card" for one of your projects</li>
 <li class="task"><label><input type="checkbox" data-key="guide/16-regulated-industries.html#e2939ac7" ><span>You can list the compliance questions you'd ask in week one without looking</li>
 <li class="task"><label><input type="checkbox" data-key="guide/16-regulated-industries.html#25d2fe78" ><span>You can explain why the AI recommends and a person decides for anything affecting someone's money, health, job or legal position</li>
 </ul>
-      <nav class="prev-next"><a class="pn prev" href="../guide/23-security-procurement-legal.html"><small>Previous</small><span>23 · Security, procurement, legal</span></a><a class="pn next" href="../guide/14-getting-the-job.html"><small>Next</small><span>14 · Getting the job</span></a></nav>
+      <nav class="prev-next"><a class="pn prev" href="../guide/24-inside-your-own-company.html"><small>Previous</small><span>24 · Inside your own company</span></a><a class="pn next" href="../guide/14-getting-the-job.html"><small>Next</small><span>14 · Getting the job</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/guide/16-regulated-industries.md">Edit this page on GitHub</a>
         <span>MIT · FDE Field Guide</span>
@@ -323,12 +323,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice · FDE Field Guide</title>
+<meta name="description" content="For when you work for yourself. Send one at each payment point in the pilot agreement, the same day the payment falls due. One page, numbered, with…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="Invoice">
+<meta property="og:description" content="For when you work for yourself. Send one at each payment point in the pilot agreement, the same day the payment falls due. One page, numbered, with…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/templates/invoice.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/templates/invoice.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/templates/invoice.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/templates/invoice.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/templates/invoice.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../bn/templates/invoice.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
+<a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
+<a class="nav-link" href="../prerequisites.html">Starting from zero</a>
+</div>
+<div class="nav-section"><div class="nav-title">Role</div>
+<a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
+<a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+</div>
+<div class="nav-section"><div class="nav-title">Build</div>
+<a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
+<a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
+<a class="nav-link" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
+<a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
+<a class="nav-link" href="../guide/06-coding-agents-in-customer-repos.html">06 · Coding agents</a>
+<a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
+<a class="nav-link" href="../guide/08-packaging-reuse.html">08 · Packaging</a>
+<a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../guide/18-requirements-and-solution-architecture.html">18 · Requirements and architecture</a>
+<a class="nav-link" href="../guide/19-full-stack-delivery.html">19 · Full stack delivery</a>
+<a class="nav-link" href="../guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">Deliver</div>
+<a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
+<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
+<a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
+<a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
+</div>
+<div class="nav-section"><div class="nav-title">Career</div>
+<a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
+<a class="nav-link" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../interview.html">Interview kit</a>
+</div>
+<div class="nav-section"><div class="nav-title">Practice</div>
+<a class="nav-link" href="../labs/index.html">Labs</a>
+<a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../case-study/documents.html">Case study documents</a>
+<a class="nav-link" href="../projects/index.html">Portfolio projects</a>
+<a class="nav-link" href="../real-world.html">Real world lessons</a>
+</div>
+<div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link active" aria-current="page" href="../templates/index.html">Templates</a>
+<a class="nav-link" href="../resources.html">Resources</a>
+<a class="nav-link" href="../glossary.html">Glossary</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article" tabindex="-1">
+      <div class="eyebrow">Reference</div>
+      <h1 id="invoice">Invoice<a class="anchor" aria-label="Link to this section" href="#invoice">#</a></h1>
+<p>For when you work for yourself. Send one at each payment point in the <a href="../templates/pilot-agreement.html">pilot agreement</a>, the same day the payment falls due. One page, numbered, with everything the client's accountant needs to pay it without emailing you a question. Keep a copy of every invoice and every payment record: banks and tax offices ask for them later.</p>
+<p><strong>Check your own country's rules before your first invoice.</strong> What an invoice must show (a tax number, a registration number, tax lines, a numbering scheme, the language, the currency) is set by local law and differs a lot between countries. This template covers what almost every client needs. It isn't tax or legal advice. Ask an accountant once, then reuse the answer.</p>
+<h2 id="the-invoice">The invoice<a class="anchor" aria-label="Link to this section" href="#the-invoice">#</a></h2>
+<p><strong>INVOICE</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Invoice number</strong></td>
+<td>(one unbroken sequence, never reuse a number)</td>
+</tr>
+<tr>
+<td><strong>Invoice date</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Due date</strong></td>
+<td>(invoice date + the payment days in the agreement)</td>
+</tr>
+<tr>
+<td><strong>Agreement reference</strong></td>
+<td>(agreement number and date)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your name or business name</td>
+<td>Client's legal name</td>
+</tr>
+<tr>
+<td>Address</td>
+<td>Address</td>
+</tr>
+<tr>
+<td>Email, phone</td>
+<td>Person who approves payment, their email</td>
+</tr>
+<tr>
+<td>Tax or registration number, if you have one</td>
+<td>Client's tax or purchase order number, if they ask for one</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Description</th>
+<th>Quantity</th>
+<th>Unit price</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>(what was delivered, in the words of the agreement, and which instalment)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>(costs passed on at cost, with receipts attached)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Subtotal</strong></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Tax (type and rate, or "not applicable" with the reason)</strong></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Total due</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Currency:</strong></p>
+<p><strong>How to pay.</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td>(bank transfer / other)</td>
+</tr>
+<tr>
+<td>Account name</td>
+<td></td>
+</tr>
+<tr>
+<td>Bank and branch</td>
+<td></td>
+</tr>
+<tr>
+<td>Account number / IBAN</td>
+<td></td>
+</tr>
+<tr>
+<td>SWIFT / routing code (for payments from abroad)</td>
+<td></td>
+</tr>
+<tr>
+<td>Reference to quote</td>
+<td>(the invoice number)</td>
+</tr>
+<tr>
+<td>Transfer fees</td>
+<td>Paid by (sender / receiver / each side its own), as the agreement says</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notes.</strong> (what happens if it's late, as the agreement says. A thank you. Nothing new: an invoice is not the place to change terms.)</p>
+<h2 id="before-you-send-it">Before you send it<a class="anchor" aria-label="Link to this section" href="#before-you-send-it">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="templates/invoice.html#bdc890ea" ><span>The amount and the trigger match the agreement exactly</li>
+<li class="task"><label><input type="checkbox" data-key="templates/invoice.html#6518260a" ><span>The number follows on from your last invoice</li>
+<li class="task"><label><input type="checkbox" data-key="templates/invoice.html#789fbc89" ><span>The client's legal name is the one on the agreement, not the brand name</li>
+<li class="task"><label><input type="checkbox" data-key="templates/invoice.html#492115d5" ><span>Receipts attached for anything passed on at cost</li>
+<li class="task"><label><input type="checkbox" data-key="templates/invoice.html#6181d0d8" ><span>Sent as a PDF, to the person who approves payment, with the person you work with copied</li>
+<li class="task"><label><input type="checkbox" data-key="templates/invoice.html#2f9a8bd8" ><span>Due date in your calendar, and a polite reminder drafted for the day after</li>
+</ul>
+<h2 id="after-its-paid">After it's paid<a class="anchor" aria-label="Link to this section" href="#after-its-paid">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="templates/invoice.html#b13eba03" ><span>Payment record saved next to the invoice (bank advice or statement line)</li>
+<li class="task"><label><input type="checkbox" data-key="templates/invoice.html#dde8d865" ><span>Marked paid in your own list, with the date and the amount actually received</li>
+<li class="task"><label><input type="checkbox" data-key="templates/invoice.html#77e0f4e2" ><span>A one line thank you sent</li>
+</ul>
+<h2 id="filled-in-example-padma-parcel">Filled in example: Padma Parcel<a class="anchor" aria-label="Link to this section" href="#filled-in-example-padma-parcel">#</a></h2>
+<p>Fictional. Same made up client, engineer and fee as the example in the <a href="../templates/pilot-agreement.html">pilot agreement</a>. The bank details are placeholders and the fee is not a suggested rate.</p>
+<p><strong>INVOICE</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Invoice number</strong></td>
+<td>TA-007</td>
+</tr>
+<tr>
+<td><strong>Invoice date</strong></td>
+<td>3 March</td>
+</tr>
+<tr>
+<td><strong>Due date</strong></td>
+<td>10 March</td>
+</tr>
+<tr>
+<td><strong>Agreement reference</strong></td>
+<td>PP-01, dated 3 March</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tania Ahmed</td>
+<td>Padma Parcel Ltd.</td>
+</tr>
+<tr>
+<td>Dhaka</td>
+<td>Dhaka</td>
+</tr>
+<tr>
+<td>tania@example.com</td>
+<td>Kamal Hossain, kamal@example.com</td>
+</tr>
+<tr>
+<td>Tax number: (as her accountant advised)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Description</th>
+<th>Quantity</th>
+<th>Unit price</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Draft reply pilot for parcel tracking messages. First instalment, 50% of the fixed pilot fee, due on signing</td>
+<td>1</td>
+<td>30,000</td>
+<td>30,000</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Subtotal</strong></td>
+<td>30,000</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Tax</strong></td>
+<td>(as her accountant advised)</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Total due</strong></td>
+<td>30,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Currency:</strong> BDT</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td>Bank transfer</td>
+</tr>
+<tr>
+<td>Account name</td>
+<td>Tania Ahmed</td>
+</tr>
+<tr>
+<td>Bank and branch</td>
+<td>Example Bank, Example Branch</td>
+</tr>
+<tr>
+<td>Account number</td>
+<td>0000 0000 0000</td>
+</tr>
+<tr>
+<td>Reference to quote</td>
+<td>TA-007</td>
+</tr>
+<tr>
+<td>Transfer fees</td>
+<td>Each side pays its own bank's fees</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notes.</strong> Payable within 7 days, as agreed. Thank you, Kamal.</p>
+<p>The second invoice, TA-009 for the other 30,000, went out on 25 April with the results summary.</p>
+      <nav class="prev-next"><a class="pn prev" href="../templates/index.html"><small>Previous</small><span>Templates</span></a><span></span></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/templates/invoice.md">Edit this page on GitHub</a>
+        <span>MIT · FDE Field Guide</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <div class="toc">
+<ul>
+<li><a href="#the-invoice">The invoice</a></li>
+<li><a href="#before-you-send-it">Before you send it</a></li>
+<li><a href="#after-its-paid">After it's paid</a></li>
+<li><a href="#filled-in-example-padma-parcel">Filled in example: Padma Parcel</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

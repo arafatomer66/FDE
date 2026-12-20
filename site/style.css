@@ -33,7 +33,7 @@
   --border-2: #D9D2C3;
   --text: #1A1D24;
   --text-2: #3A3F4A;
-  --muted: #6A7180;
+  --muted: #575E6B;
   --code-bg: #14171E;
   --shadow: 0 1px 2px rgba(20,20,30,.05), 0 20px 40px -28px rgba(20,20,30,.25);
   color-scheme: light;
@@ -80,6 +80,8 @@ kbd {
   color: var(--muted); font: 14px var(--font-body); cursor: pointer; transition: border-color .2s;
 }
 .search-btn:hover { border-color: var(--border-2); }
+.search-btn .search-ico { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .icon-btn {
   width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px;
   border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
@@ -137,7 +139,7 @@ kbd {
 .prose li::marker { color: var(--muted); }
 .prose hr { border: 0; border-top: 1px solid var(--border); margin: 40px 0; }
 .prose .anchor { margin-left: 8px; opacity: 0; text-decoration: none; color: var(--muted); font-weight: 400; transition: opacity .15s; }
-.prose h2:hover .anchor, .prose h3:hover .anchor { opacity: 1; }
+.prose h2:hover .anchor, .prose h3:hover .anchor, .prose .anchor:focus-visible { opacity: 1; }
 .prose code { font: 500 .86em var(--font-mono); padding: 2px 6px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
 .prose pre code { padding: 0; border: 0; background: none; font-size: 13.5px; color: #E6E1D6; }
 .codehilite, .prose pre {
@@ -210,8 +212,9 @@ blockquote.note, .prose blockquote {
   .sidebar { position: fixed; z-index: 40; top: var(--topbar); left: 0; width: 290px; background: var(--bg); transform: translateX(-100%); transition: transform .25s ease; box-shadow: 20px 0 40px rgba(0,0,0,.3); }
   body.nav-open .sidebar { transform: none; }
   .main { padding: 32px 22px 80px; }
-  .search-btn span { display: none; }
-  .search-btn { gap: 0; padding: 0 10px; }
+  .search-btn span, .search-btn kbd { display: none; }
+  .search-btn .search-ico { display: block; }
+  .search-btn { gap: 0; padding: 0; width: 36px; justify-content: center; }
   .prev-next { grid-template-columns: 1fr; }
 }
 
@@ -358,6 +361,7 @@ html[lang="bn"] .prose code, html[lang="bn"] pre { font-family: var(--font-mono)
   body.nav-open .sidebar { visibility: visible; }
   .prose table { min-width: 560px; }
 }
+@media (max-width: 380px) { .topbar .icon-btn[aria-label="GitHub"] { display: none; } }
 @media (max-width: 480px) {
   .brand-name em { display: none; }
   .topbar { padding: 0 12px; gap: 8px; }

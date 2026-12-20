@@ -27,6 +27,8 @@ Copy the success measures and the decision rule from the signed [pilot plan](pil
 | Adoption | | | | | | |
 
 - **Measured how:** same source and definitions as the baseline? Which weeks? How many tasks?
+- **Comparison group:** what happened to the group without the tool over the same weeks, and the result net of that (pilot group's change minus theirs)
+- **Sampled measures:** for any guardrail based on a sample, the sample size, and whether the movement is bigger than its noise
 - **Decision rule says:** scale / adjust and extend / stop and review
 
 ## 4. What didn't go well

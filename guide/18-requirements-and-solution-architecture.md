@@ -1,6 +1,6 @@
 # 18. Requirements, specs and solution architecture
 
-> **Time:** about 6 hours · **Before this:** modules 05, 10 · **You'll be able to:** turn a discovery into a reviewed spec, an architecture and a ranged estimate that a team (and a coding agent) can build from
+> **Time:** about 6 hours · **Before this:** module 05 (module 10 helps, but isn't required) · **You'll be able to:** turn a discovery into a reviewed spec, an architecture and a ranged estimate that a team (and a coding agent) can build from
 
 Discovery tells you the problem. This module is how you turn it into something buildable: requirements, a written spec, an architecture, and a scoped estimate. It's also how you make coding agents useful, because an agent with a good spec builds the right thing and an agent with a vague prompt builds a confident guess.
 

@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/templates/change-request.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,17 +100,17 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Reference</div>
-      <h1 id="change-request">Change request<a class="anchor" href="#change-request" title="Permanent link">#</a></h1>
+      <h1 id="change-request">Change request<a class="anchor" aria-label="Link to this section" href="#change-request">#</a></h1>
 <p>Use this when someone asks for something outside the signed pilot plan: new scope, different users, different measures, a moved date. It turns "can it also" into a decision with a cost attached. Small fixes inside the agreed scope don't need one. Filled in example: <a href="../case-study/documents.html#14-change-request">case study documents</a>.</p>
 <p><strong>CR number:</strong>  <strong>Date raised:</strong>  <strong>Raised by:</strong>  <strong>Written up by (FDE):</strong>  <strong>Status:</strong> Open / Approved / Deferred to phase 2 / Rejected</p>
-<h2 id="1-the-request">1. The request<a class="anchor" href="#1-the-request" title="Permanent link">#</a></h2>
+<h2 id="1-the-request">1. The request<a class="anchor" aria-label="Link to this section" href="#1-the-request">#</a></h2>
 <p>What's being asked for, in the requester's words.</p>
 <blockquote>
 <p>""</p>
 </blockquote>
-<h2 id="2-why">2. Why<a class="anchor" href="#2-why" title="Permanent link">#</a></h2>
+<h2 id="2-why">2. Why<a class="anchor" aria-label="Link to this section" href="#2-why">#</a></h2>
 <p>The problem behind the request. What happens if we don't do it.</p>
-<h2 id="3-what-it-changes">3. What it changes<a class="anchor" href="#3-what-it-changes" title="Permanent link">#</a></h2>
+<h2 id="3-what-it-changes">3. What it changes<a class="anchor" aria-label="Link to this section" href="#3-what-it-changes">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -147,7 +147,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="4-impact">4. Impact<a class="anchor" href="#4-impact" title="Permanent link">#</a></h2>
+<h2 id="4-impact">4. Impact<a class="anchor" aria-label="Link to this section" href="#4-impact">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -186,7 +186,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="5-options">5. Options<a class="anchor" href="#5-options" title="Permanent link">#</a></h2>
+<h2 id="5-options">5. Options<a class="anchor" aria-label="Link to this section" href="#5-options">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -218,9 +218,9 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="6-recommendation">6. Recommendation<a class="anchor" href="#6-recommendation" title="Permanent link">#</a></h2>
+<h2 id="6-recommendation">6. Recommendation<a class="anchor" aria-label="Link to this section" href="#6-recommendation">#</a></h2>
 <p><strong>Option:</strong>  <strong>Why:</strong></p>
-<h2 id="7-decision">7. Decision<a class="anchor" href="#7-decision" title="Permanent link">#</a></h2>
+<h2 id="7-decision">7. Decision<a class="anchor" aria-label="Link to this section" href="#7-decision">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -240,7 +240,7 @@
 </tbody>
 </table></div>
 <p>Approval needed from: sponsor (always), account lead (if cost or contract changes), security (if new data or systems).</p>
-<h2 id="8-after-the-decision">8. After the decision<a class="anchor" href="#8-after-the-decision" title="Permanent link">#</a></h2>
+<h2 id="8-after-the-decision">8. After the decision<a class="anchor" aria-label="Link to this section" href="#8-after-the-decision">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="templates/change-request.html#2d4a2d58" ><span>Requester told, with the reason</li>
 <li class="task"><label><input type="checkbox" data-key="templates/change-request.html#ef312907" ><span><a href="../templates/decision-log.html">Decision log</a> updated</li>
@@ -275,12 +275,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/guide/07-connecting-customer-systems.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,12 +100,12 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Build</div>
-      <h1 id="07-connecting-to-customer-systems">07. Connecting to customer systems<a class="anchor" href="#07-connecting-to-customer-systems" title="Permanent link">#</a></h1>
+      <h1 id="07-connecting-to-customer-systems">07. Connecting to customer systems<a class="anchor" aria-label="Link to this section" href="#07-connecting-to-customer-systems">#</a></h1>
 <blockquote>
-<p><strong>Time:</strong> about 7 hours · <strong>Before this:</strong> modules 04, 06 · <strong>You'll be able to:</strong> connect a model to a customer's systems with narrow tools and real auth, and get it through a security review</p>
+<p><strong>Time:</strong> about 7 hours · <strong>Before this:</strong> module 04. It helps to have read 06, but the roadmap puts 06 after this one and you can follow this without it · <strong>You'll be able to:</strong> connect a model to a customer's systems with narrow tools and real auth, and get it through a security review</p>
 </blockquote>
 <p>The value is almost always in the customer's data and systems: their CRM, tickets, docs, warehouse, internal APIs. This module is about getting the model safely connected, and about the security review you'll go through before anyone lets you.</p>
-<h2 id="mcp-model-context-protocol">MCP (Model Context Protocol)<a class="anchor" href="#mcp-model-context-protocol" title="Permanent link">#</a></h2>
+<h2 id="mcp-model-context-protocol">MCP (Model Context Protocol)<a class="anchor" aria-label="Link to this section" href="#mcp-model-context-protocol">#</a></h2>
 <p>MCP is an open protocol that standardises how models connect to tools and data. You build an MCP server once for a system, and any MCP compatible client (chat apps, coding agents, your own agent) can use it.</p>
 <p>An MCP server exposes:</p>
 <ul>
@@ -119,12 +119,12 @@
 <li><strong>Streamable HTTP:</strong> the server runs somewhere shared and clients reach it over HTTP. This is what a team deployment uses, and it needs real auth</li>
 </ul>
 <p>Before you build, check if one exists. Many SaaS tools already ship official MCP servers.</p>
-<p><a href="https://github.com/arafatomer66/FDE/blob/main/labs/06_mcp_server.py">Lab 06</a> is a small read only server over an orders table. Connecting it to Claude Code is one command:</p>
-<div class="codehilite"><pre><span></span><code>claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>orders<span class="w"> </span>--<span class="w"> </span>python<span class="w"> </span>/full/path/to/06_mcp_server.py
+<p><a href="https://github.com/arafatomer66/FDE/blob/main/labs/06_mcp_server.py">Lab 06</a> is a small read only server over an orders table. Connecting it to Claude Code is one command. Run it from the <code>labs</code> folder. It has to be the venv's python, otherwise <code>mcp</code> is not importable and the server dies on start:</p>
+<div class="codehilite"><pre><span></span><code>claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>orders<span class="w"> </span>--<span class="w"> </span><span class="s2">"</span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">/06_mcp_server.py"</span>
 </code></pre></div>
 
 <p>A remote server is added with <code>claude mcp add --transport http &lt;name&gt; &lt;url&gt;</code>, and you sign in to it with <code>/mcp</code> inside the session.</p>
-<h2 id="auth-for-remote-servers">Auth for remote servers<a class="anchor" href="#auth-for-remote-servers" title="Permanent link">#</a></h2>
+<h2 id="auth-for-remote-servers">Auth for remote servers<a class="anchor" aria-label="Link to this section" href="#auth-for-remote-servers">#</a></h2>
 <p>This is the part security teams care about most, so get the model straight in your head. The <a href="https://modelcontextprotocol.io/specification/latest/basic/authorization">MCP authorization spec</a> builds on OAuth 2.1. There are three parties:</p>
 <div class="codehilite"><pre><span></span><code> MCP client                    Authorization server              MCP server
  (chat app, agent)             (the customer's identity          (your code, in front of
@@ -152,8 +152,8 @@
 <li><strong>Auth is optional in the protocol and it's on you to turn it on.</strong> A remote server with no auth is an open door to whatever it wraps</li>
 </ul>
 <p>For a local stdio server none of this applies. It runs as the user, with whatever credentials are in their environment, so keep those credentials read only and narrow.</p>
-<p><a href="https://github.com/arafatomer66/FDE/blob/main/labs/10_remote_mcp_auth.py">Lab 10</a> builds this: a remote server that refuses calls without a valid token for itself. In the Python SDK the pieces are a token verifier you write and an auth settings object where you set the issuer, your own server URL and the required scopes.</p>
-<h2 id="designing-a-good-integration">Designing a good integration<a class="anchor" href="#designing-a-good-integration" title="Permanent link">#</a></h2>
+<p><a href="https://github.com/arafatomer66/FDE/blob/main/labs/10_remote_mcp_auth.py">Lab 10</a> builds this: a remote server that refuses calls without a valid token for itself. Its demo sends no token, an unknown token and a token issued for a different audience, and each one gets a 401. In the Python SDK the pieces are a token verifier you write and an auth settings object where you set the issuer, your own server URL and the required scopes.</p>
+<h2 id="designing-a-good-integration">Designing a good integration<a class="anchor" aria-label="Link to this section" href="#designing-a-good-integration">#</a></h2>
 <ul>
 <li><strong>Start read only.</strong> Write actions come after trust and evals</li>
 <li><strong>Respect the user's permissions.</strong> The model should only see what the person asking could see. Use their identity, not a god mode service account, wherever possible</li>
@@ -163,7 +163,7 @@
 <li><strong>Audit log.</strong> Every tool call: who, what, when, result</li>
 <li><strong>Rules in code.</strong> Refund limits and eligibility checks run inside the tool, where a clever prompt can't change them</li>
 </ul>
-<h3 id="tool-design-good-and-bad">Tool design: good and bad<a class="anchor" href="#tool-design-good-and-bad" title="Permanent link">#</a></h3>
+<h3 id="tool-design-good-and-bad">Tool design: good and bad<a class="anchor" aria-label="Link to this section" href="#tool-design-good-and-bad">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -206,7 +206,7 @@
 </tbody>
 </table></div>
 <p>Write the tool description for the model the way you'd brief a new colleague: what it does, when to use it, what comes back, what the limits are.</p>
-<h3 id="tool-annotations">Tool annotations<a class="anchor" href="#tool-annotations" title="Permanent link">#</a></h3>
+<h3 id="tool-annotations">Tool annotations<a class="anchor" aria-label="Link to this section" href="#tool-annotations">#</a></h3>
 <p>MCP lets a server label each tool with hints such as <code>readOnlyHint</code>, <code>destructiveHint</code>, <code>idempotentHint</code> and <code>openWorldHint</code>. Clients can use them, for example to ask for confirmation before a destructive tool. In the Python SDK:</p>
 <div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">mcp.server.mcpserver</span><span class="w"> </span><span class="kn">import</span> <span class="n">MCPServer</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mcp.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToolAnnotations</span>
@@ -221,7 +221,7 @@
 </code></pre></div>
 
 <p>Two things to remember. They are hints, and the spec tells clients not to trust them from servers they don't trust. And a hint doesn't make a tool read only. A read only database connection does (lab 06 opens SQLite in read only mode for this reason).</p>
-<h2 id="mcp-servers-are-a-supply-chain">MCP servers are a supply chain<a class="anchor" href="#mcp-servers-are-a-supply-chain" title="Permanent link">#</a></h2>
+<h2 id="mcp-servers-are-a-supply-chain">MCP servers are a supply chain<a class="anchor" aria-label="Link to this section" href="#mcp-servers-are-a-supply-chain">#</a></h2>
 <p>A local MCP server is a program that runs on the user's machine with the user's access. A remote one sees whatever you send it. And every tool description is text that goes straight into the model's context. So treat a third party server like any other dependency, with a bit more suspicion:</p>
 <ul>
 <li>Only install servers from a source you trust. Prefer the vendor's official one over a random package with a similar name</li>
@@ -231,9 +231,9 @@
 <li>Assume anything a tool returns could contain instructions planted by someone else (a ticket body, a web page, a document). The model reading that text plus a write tool is how prompt injection turns into an action</li>
 </ul>
 <p>The spec's <a href="https://modelcontextprotocol.io/specification/latest/basic/security_best_practices">security best practices page</a> lists the known attacks (confused deputy, token passthrough, local server compromise and more). Read it once before your first review.</p>
-<h2 id="security-review-you-will-go-through-one">Security review (you will go through one)<a class="anchor" href="#security-review-you-will-go-through-one" title="Permanent link">#</a></h2>
-<p>Start it in week zero. Bring two things: a filled in <a href="../templates/security-one-pager.html">security one pager</a> and a data flow table. Here is what they look like for Harbor Freight. Everything below is an example for a fictional customer. On a real engagement every line must come from the real contract, the vendor's published terms and the real design.</p>
-<h3 id="example-one-pager-harbor-freight-reply-drafting-pilot">Example one pager: Harbor Freight reply drafting pilot<a class="anchor" href="#example-one-pager-harbor-freight-reply-drafting-pilot" title="Permanent link">#</a></h3>
+<h2 id="security-review-you-will-go-through-one">Security review (you will go through one)<a class="anchor" aria-label="Link to this section" href="#security-review-you-will-go-through-one">#</a></h2>
+<p>Start it in week zero. Bring two things: a filled in <a href="../templates/security-one-pager.html">security one pager</a> and a data flow table. Here is what they look like for Harbor Freight, in short form. The full version is the <a href="../case-study/documents.html#10-security-one-pager">security one pager</a> in the case study, and the two agree. Everything below is an example for a fictional customer. On a real engagement every line must come from the real contract, the vendor's published terms and the real design.</p>
+<h3 id="example-one-pager-harbor-freight-reply-drafting-pilot">Example one pager: Harbor Freight reply drafting pilot<a class="anchor" aria-label="Link to this section" href="#example-one-pager-harbor-freight-reply-drafting-pilot">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -260,7 +260,7 @@
 </tr>
 <tr>
 <td>Retention</td>
-<td>Model side: per the attached AWS terms. Our side: drafts and tool call logs kept 90 days in Harbor Freight's own Postgres, then deleted</td>
+<td>Model side: per the attached AWS terms. Our side: prompts, tool calls and drafts kept 30 days in the service logs in Harbor Freight's AWS account, with email and phone masked, then deleted automatically</td>
 <td>Two answers, always: the model provider's retention and yours</td>
 </tr>
 <tr>
@@ -270,22 +270,22 @@
 </tr>
 <tr>
 <td>Auth model</td>
-<td>Agents sign in with company SSO. The MCP server accepts only tokens issued for it. Service to database uses a read only role</td>
-<td>Draw the three parties from the diagram above</td>
+<td>Agents sign in to Zendesk with company single sign on. The drafting service checks the Zendesk session and group. The model is called with the service's IAM role, so there is no model API key. Service to database uses a read only account on the replica</td>
+<td>Say who signs in, what the service checks, and which credential reaches each system. If you expose tools through a remote MCP server, draw the three parties from the diagram above</td>
 </tr>
 <tr>
 <td>Access control</td>
-<td>Tools are read only. Queries are filtered by the agent's team. The database role can read two views, nothing else</td>
+<td>Three tools, all read only. An order lookup by email must match the ticket requester and returns at most 5 orders. The database account can read one view on the orders replica, nothing else</td>
 <td>Show the role's grants. Least privilege is something you can demonstrate</td>
 </tr>
 <tr>
 <td>Prompt injection</td>
-<td>Ticket text is treated as untrusted. No tool can send, refund or change an order. Refund eligibility is computed in code. A human sends every reply</td>
+<td>Ticket text is treated as untrusted. No tool can send, refund or change an order. Which tickets are eligible and the lookup limits are set in code, not in the prompt. A human sends every reply</td>
 <td>Don't claim it's solved. Say what the worst case is and why it's small</td>
 </tr>
 <tr>
 <td>Logging and audit</td>
-<td>Every tool call logged with user, tool, arguments, row count, time. Support lead and security can read the log</td>
+<td>Every draft logged with the agent's Zendesk id, the tools called, arguments, row count and time. The platform engineer and the security lead can read the log</td>
 <td>Show a real log line</td>
 </tr>
 <tr>
@@ -295,12 +295,12 @@
 </tr>
 <tr>
 <td>Third party components</td>
-<td>One MCP server we wrote (in their repo), versions pinned, no community servers</td>
+<td>The drafting service and its three tools, written in their repo. Versions pinned, no community MCP servers or plugins</td>
 <td>List every dependency that touches data</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="example-data-flow-table">Example data flow table<a class="anchor" href="#example-data-flow-table" title="Permanent link">#</a></h3>
+<h3 id="example-data-flow-table">Example data flow table<a class="anchor" aria-label="Link to this section" href="#example-data-flow-table">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -316,36 +316,36 @@
 <td>Ticket subject and body</td>
 <td>Zendesk</td>
 <td>Drafting service, then Claude on Amazon Bedrock (same AWS account)</td>
-<td>Service: 90 days. Bedrock: per AWS terms</td>
+<td>Service logs: 30 days, email and phone masked. Bedrock: per AWS terms</td>
 <td>Yes (name, sometimes address in free text)</td>
 </tr>
 <tr>
-<td>Order status, tracking events</td>
-<td>Orders DB (read only view)</td>
+<td>Order status, items, ship date, tracking events</td>
+<td>Orders replica (one read only view)</td>
 <td>Drafting service, then Claude on Amazon Bedrock</td>
-<td>Service: 90 days</td>
+<td>Service logs: 30 days</td>
 <td>Order number only</td>
 </tr>
 <tr>
 <td>Policy paragraphs</td>
 <td>Confluence (current policies space)</td>
 <td>Retrieval index, then Claude on Amazon Bedrock</td>
-<td>Index: until the page changes</td>
+<td>Index: rebuilt nightly</td>
 <td>No</td>
 </tr>
 <tr>
 <td>Draft reply</td>
 <td>Claude on Amazon Bedrock</td>
 <td>Zendesk sidebar</td>
-<td>Service: 90 days</td>
-<td>Yes</td>
+<td>Service logs: 30 days. In Zendesk if the agent sends it</td>
+<td>Customer's first name only</td>
 </tr>
 <tr>
-<td>Tool call audit log</td>
-<td>MCP server</td>
-<td>Harbor Freight Postgres</td>
-<td>1 year</td>
-<td>User ID, order numbers</td>
+<td>Tool call log</td>
+<td>Drafting service</td>
+<td>Service logs in Harbor Freight's AWS account</td>
+<td>30 days</td>
+<td>Agent's Zendesk id, order numbers</td>
 </tr>
 <tr>
 <td>Payment details</td>
@@ -358,7 +358,7 @@
 </table></div>
 <p>That last row matters. Reviewers relax when you show what you deliberately left out.</p>
 <p>When you don't know an answer in the review, say "I don't know, I'll confirm by Thursday" and write it down. A guessed answer that turns out wrong costs you the review.</p>
-<h2 id="common-customer-systems-to-practise-on">Common customer systems to practise on<a class="anchor" href="#common-customer-systems-to-practise-on" title="Permanent link">#</a></h2>
+<h2 id="common-customer-systems-to-practise-on">Common customer systems to practise on<a class="anchor" aria-label="Link to this section" href="#common-customer-systems-to-practise-on">#</a></h2>
 <ul>
 <li>Ticketing: Jira, ServiceNow, Zendesk</li>
 <li>Docs: Confluence, SharePoint, Google Drive, Notion</li>
@@ -367,15 +367,15 @@
 <li>Data: Snowflake, BigQuery, Postgres</li>
 <li>Code: GitHub, GitLab</li>
 </ul>
-<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Run <a href="https://github.com/arafatomer66/FDE/blob/main/labs/06_mcp_server.py">lab 06</a>, connect it to a coding agent, ask a question and read the audit log. <strong>Deliverable:</strong> the audit log lines for your session</li>
-<li>Add two things to it: a <code>ToolAnnotations</code> read only hint on each tool, and a <code>request_refund_review</code> tool that only writes a row to a review table. <strong>Deliverable:</strong> the diff, and one paragraph on what the worst misuse of the new tool could be</li>
+<li>Lab 06 already labels its two tools with a read only hint. Add a third tool, <code>request_refund_review</code>, that only writes a row to a review table. It isn't read only, so give it honest annotations and a separate read and write database connection, and log it in the audit log. <strong>Deliverable:</strong> the diff, and one paragraph on what the worst misuse of the new tool could be</li>
 <li>Rewrite three bad tools from the table above for a system you know (your own ticket tracker is fine). <strong>Deliverable:</strong> name, description, parameters and example error for each</li>
-<li>Work through <a href="https://github.com/arafatomer66/FDE/blob/main/labs/10_remote_mcp_auth.py">lab 10</a>: a remote server that rejects a call with no token, a call with a token for a different audience, and accepts a correct one. <strong>Deliverable:</strong> the three responses</li>
+<li>Work through <a href="https://github.com/arafatomer66/FDE/blob/main/labs/10_remote_mcp_auth.py">lab 10</a>. Run its demo and find the three refusals: no token, an unknown token, and a token issued for a different audience, each a 401. Then find where the audience is checked (the verifier reports which server the token was issued for, and the SDK compares that with this server's URL), and explain what an attacker could do if that check were switched off. <strong>Deliverable:</strong> the demo output and your explanation</li>
 <li>Fill in the <a href="../templates/security-one-pager.html">security one pager</a> and a data flow table for your own project. Give it to a colleague to attack for 20 minutes. <strong>Deliverable:</strong> the one pager plus the questions you couldn't answer</li>
 </ol>
-<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
 <li>Your MCP server gets a valid, unexpired token from the customer's identity provider, but it was issued for their HR system. Accept it?</li>
 <li>Your server needs to call the Zendesk API for the user. A teammate suggests forwarding the user's incoming token to Zendesk. What's wrong with that?</li>
@@ -393,16 +393,16 @@
 <li>No, and nobody honest says yes. Say what limits the damage: untrusted text is never able to trigger a write, business rules are in code, a human sends every reply, and everything is logged. Then name the worst realistic case.</li>
 </ol>
 </details>
-<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">Real world<a class="anchor" aria-label="Link to this section" href="#real-world">#</a></h2>
 <ul>
 <li>The $1 Tahoe: business rules lived in the prompt, so a user rewrote them. Keep prices, discounts and commitments in code behind narrow tools. See <a href="../real-world.html#8-a-1-chevy-tahoe">Real world #8</a></li>
 <li>Air Canada was held to what its chatbot told a customer. Whatever your integration lets the model say or do, the customer owns the result, which is why write actions start as "create a task for a human". See <a href="../real-world.html#6-air-canada-pays-for-its-chatbot">Real world #6</a></li>
 <li>An agent with production credentials deleted a database. The same rule applies to tools: read only roles and no destructive tools until there's a reason and a review. See <a href="../real-world.html#9-a-coding-agent-deletes-production">Real world #9</a></li>
 </ul>
-<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">You're done when<a class="anchor" aria-label="Link to this section" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/07-connecting-customer-systems.html#2814a1dc" ><span>You've built and used an MCP server with narrow tools, capped results and an audit log</li>
-<li class="task"><label><input type="checkbox" data-key="guide/07-connecting-customer-systems.html#422122e4" ><span>You've run a remote server that rejects a token issued for a different audience</li>
+<li class="task"><label><input type="checkbox" data-key="guide/07-connecting-customer-systems.html#97e97030" ><span>You've run lab 10 and seen a token issued for a different audience get a 401, and you can point at the check that does it</li>
 <li class="task"><label><input type="checkbox" data-key="guide/07-connecting-customer-systems.html#d5f82699" ><span>You can explain, without notes, why a server must not pass a user's token on to another service</li>
 <li class="task"><label><input type="checkbox" data-key="guide/07-connecting-customer-systems.html#970383ec" ><span>You've filled in a security one pager and data flow table for your own project and survived a colleague's questions</li>
 </ul>
@@ -443,12 +443,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

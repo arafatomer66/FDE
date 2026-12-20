@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../guide/14-getting-the-job.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,12 +100,12 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">ক্যারিয়ার</div>
-      <h1 id="14-getting-the-job">14. চাকরিটা পাওয়া<a class="anchor" href="#14-getting-the-job" title="Permanent link">#</a></h1>
+      <h1 id="14-getting-the-job">14. চাকরিটা পাওয়া<a class="anchor" aria-label="এই অংশের লিংক" href="#14-getting-the-job">#</a></h1>
 <blockquote>
-<p><strong>সময়:</strong> প্রায় 5 ঘণ্টা (CV, প্রোফাইল আর একটা README নতুন করে লিখতে), তারপর চলতেই থাকবে · <strong>আগে পড়ো:</strong> মডিউল 00 আর 17, সাথে অন্তত দুইটা পোর্টফোলিও প্রজেক্ট · <strong>শেষে পারবে:</strong> একটা FDE job post ঠিকমতো পড়তে, ওরা যা যা চায় তার প্রতিটার প্রমাণ দেখাতে, আর প্রথম 90 দিনের একটা প্ল্যান হাতে নিয়ে ঢুকতে</p>
+<p><strong>সময়:</strong> প্রায় 5 ঘণ্টা (CV, প্রোফাইল আর একটা README নতুন করে লিখতে), তারপর চলতেই থাকবে · <strong>আগে পড়ো:</strong> মডিউল 00 আর 17, সাথে অন্তত দুটো পোর্টফোলিও প্রজেক্ট · <strong>শেষে পারবে:</strong> একটা FDE job post ঠিকমতো পড়তে, ওরা যা যা চায় তার প্রতিটার প্রমাণ দেখাতে, আর প্রথম 90 দিনের একটা প্ল্যান হাতে নিয়ে ঢুকতে</p>
 </blockquote>
 <p>FDE হিসেবে চাকরি পাওয়াটা আসলে প্রমাণ দেখানোর ব্যাপার। Hiring manager প্রমাণ চায় যে তুমি বানাতে পারো, কাস্টমারের সাথে বসতে পারো, আর যা ধরো তা শেষ করো। এই মডিউলে দেখাব বিজ্ঞাপনগুলো আসলে কী চায়, আর সেই প্রমাণ এক পাতায় কীভাবে সাজাবে।</p>
-<h2 id="who-hires-fdes">FDE কারা নেয়<a class="anchor" href="#who-hires-fdes" title="Permanent link">#</a></h2>
+<h2 id="who-hires-fdes">FDE কারা নেয়<a class="anchor" aria-label="এই অংশের লিংক" href="#who-hires-fdes">#</a></h2>
 <ul>
 <li>AI lab গুলো (Anthropic, OpenAI আর অন্যরা), enterprise deployment এর জন্য</li>
 <li>AI application startup, যারা enterprise এর কাছে বিক্রি করে (support, legal, finance, coding এর agent)</li>
@@ -114,7 +114,7 @@
 <li>বড় কোম্পানি, যারা ভেতরে "AI enablement" টিম বানাচ্ছে। Title হতে পারে AI engineer, solutions architect বা applied AI engineer, কিন্তু কাজ একই (<a href="../../bn/guide/24-inside-your-own-company.html">মডিউল 24</a> এ আছে নিজের কোম্পানির ভেতরে থেকে এই কাজ করার কথা)</li>
 </ul>
 <p>বড় tech hub গুলোর বাইরে থাকলে এরপর <a href="../../bn/guide/25-remote-and-freelance-routes.html">মডিউল 25</a> পড়ো। ওখানে remote, contract আর freelance পথগুলো আছে।</p>
-<h2 id="what-the-job-posts-actually-ask-for">Job post গুলো আসলে কী চায়<a class="anchor" href="#what-the-job-posts-actually-ask-for" title="Permanent link">#</a></h2>
+<h2 id="what-the-job-posts-actually-ask-for">Job post গুলো আসলে কী চায়<a class="anchor" aria-label="এই অংশের লিংক" href="#what-the-job-posts-actually-ask-for">#</a></h2>
 <p>আমি 2026 এর ডিসেম্বরে Anthropic, OpenAI আর Palantir এর public Forward Deployed Engineer posting গুলো পড়েছি। Posting প্রতি মাসেই বদলায়, তাই এখনকারগুলো নিজে পড়ে নিও (<a href="https://www.anthropic.com/careers/jobs">Anthropic</a>, <a href="https://openai.com/careers/search/?q=forward+deployed+engineer">OpenAI</a>, <a href="https://www.palantir.com/careers/">Palantir</a>)। ঘুরেফিরে একই ছয়টা চাওয়া বারবার এসেছে:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -164,14 +164,14 @@
 <li>কেউ না বললেও কি তুমি জিনিস মেপে দেখো?</li>
 <li>ওদের সবচেয়ে বড় কাস্টমারের সাথে তোমাকে একা ছেড়ে দিতে কি ওদের স্বস্তি লাগবে?</li>
 </ol>
-<h3 id="how-to-read-one-post-in-ten-minutes">দশ মিনিটে একটা post কীভাবে পড়বে<a class="anchor" href="#how-to-read-one-post-in-ten-minutes" title="Permanent link">#</a></h3>
+<h3 id="how-to-read-one-post-in-ten-minutes">দশ মিনিটে একটা post কীভাবে পড়বে<a class="anchor" aria-label="এই অংশের লিংক" href="#how-to-read-one-post-in-ten-minutes">#</a></h3>
 <ol>
 <li>Requirement গুলো দুই কলামের একটা টেবিলে copy করো</li>
 <li>প্রতিটা লাইনের পাশে তোমার প্রমাণ লেখো: একটা লিংক, একটা সংখ্যা, বা একটা গল্পের শিরোনাম</li>
 <li>ফাঁকা সারিগুলোই তোমার সামনের মাসের পড়ার প্ল্যান (কোন মডিউল লাগবে খুঁজতে <a href="../../bn/skills-matrix.html">skills matrix</a> দেখো)</li>
 <li>Post এর নিজের শব্দগুলো তোমার CV তে ব্যবহার করো, যেখানে সেগুলো তোমার বেলায় সত্যি</li>
 </ol>
-<h2 id="titles-the-same-work-hides-under">একই কাজ যে সব title এর আড়ালে লুকিয়ে থাকে<a class="anchor" href="#titles-the-same-work-hides-under" title="Permanent link">#</a></h2>
+<h2 id="titles-the-same-work-hides-under">একই কাজ যে সব title এর আড়ালে লুকিয়ে থাকে<a class="anchor" aria-label="এই অংশের লিংক" href="#titles-the-same-work-hides-under">#</a></h2>
 <p>শুধু "forward deployed engineer" লিখে খুঁজলে বাজারের বেশিরভাগটাই চোখ এড়িয়ে যাবে। এগুলো দিয়েও খোঁজো, তারপর দায়িত্বগুলো পড়ো, কারণ title গুলো বেশ ঢিলেঢালাভাবে ব্যবহার হয়:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -211,34 +211,37 @@
 </tr>
 </tbody>
 </table></div>
-<p>Level শুরু হয় new graduate role থেকে, তারপর senior আর staff হয়ে FDE টিমের ম্যানেজার পর্যন্ত যায়। Level এর সাথে যা বদলায় তা হলো সমস্যাটা কত বড় আর কত অস্পষ্ট, আর তুমি কয়টা কাস্টমার টানছ। কাজের ধরন বদলায় না।</p>
+<p>Level শুরু হয় new graduate রোল থেকে, তারপর senior আর staff হয়ে FDE টিমের ম্যানেজার পর্যন্ত যায়। Level এর সাথে যা বদলায় তা হলো সমস্যাটা কত বড় আর কত অস্পষ্ট, আর তুমি কয়টা কাস্টমার টানছ। কাজের ধরন বদলায় না।</p>
 <p>তিনটা প্রশ্ন, যা থেকে বোঝা যায় চাকরিটা আসলে কী:</p>
 <ul>
 <li>"আমার সপ্তাহের কতটা অংশ কোড লেখায় যাবে?"</li>
 <li>"কাস্টমারের কাছে ফলাফলের দায়িত্ব কার: আমার, নাকি একটা account টিমের?"</li>
 <li>"শেষ যে engagement টা খারাপ গিয়েছিল, সেখানে কী হয়েছিল?"</li>
 </ul>
-<h2 id="researching-pay">বেতন নিয়ে খোঁজখবর<a class="anchor" href="#researching-pay" title="Permanent link">#</a></h2>
+<h2 id="researching-pay">বেতন নিয়ে খোঁজখবর<a class="anchor" aria-label="এই অংশের লিংক" href="#researching-pay">#</a></h2>
 <p>আমি এখানে বেতনের সংখ্যা ছাপছি না। এক মাসেই সেগুলো পুরনো হয়ে যাবে, আর তোমার দেশের জন্য ভুলও হবে। তার বদলে এটা করো:</p>
 <ol>
 <li>US এর অনেক posting এ post এর মধ্যেই একটা pay range লেখা থাকে, কারণ US এর কয়েকটা state এ এটা বাধ্যতামূলক। এমন দশটা একটা sheet এ জমা করো</li>
 <li>কোম্পানি আর level ধরে <a href="https://www.levels.fyi/">levels.fyi</a> এর মতো crowd sourced pay সাইট দেখো, আর ওটাকে একটা মোটামুটি range হিসেবে ধরো</li>
 <li>প্রথম কলেই recruiter এর কাছে range টা জিজ্ঞেস করো। এটা একদম স্বাভাবিক প্রশ্ন</li>
 <li>জিজ্ঞেস করো বেতনটা কী কী দিয়ে তৈরি: base, bonus, equity, আর কোনো অংশ কাস্টমারের ফলাফলের ওপর নির্ভর করে কি না</li>
-<li>US এর বাইরের remote role এর বেলায় জিজ্ঞেস করো বেতন তোমার location দেখে ঠিক হয় কি না। Contractor হিসেবে কাজের ব্যবস্থাগুলো আছে <a href="../../bn/guide/25-remote-and-freelance-routes.html">মডিউল 25</a> এ</li>
+<li>US এর বাইরের remote রোলের বেলায় জিজ্ঞেস করো বেতন তোমার location দেখে ঠিক হয় কি না। Contractor হিসেবে কাজের ব্যবস্থাগুলো আছে <a href="../../bn/guide/25-remote-and-freelance-routes.html">মডিউল 25</a> এ</li>
 </ol>
-<h2 id="portfolio">পোর্টফোলিও<a class="anchor" href="#portfolio" title="Permanent link">#</a></h2>
+<h2 id="portfolio">পোর্টফোলিও<a class="anchor" aria-label="এই অংশের লিংক" href="#portfolio">#</a></h2>
 <p>তোমার পোর্টফোলিওর কাজ হলো ওপরের ছয়টা চাওয়া প্রমাণ করা। <a href="../../bn/projects/index.html">projects/README.md</a> এর প্রজেক্টগুলো বানাও। আসল ইউজার আর আসল সংখ্যাওয়ালা একটা প্রজেক্ট পাঁচটা খেলনা ডেমোর চেয়ে ভারী।</p>
-<h3 id="a-portfolio-readme-that-works">যে পোর্টফোলিও README কাজ করে<a class="anchor" href="#a-portfolio-readme-that-works" title="Permanent link">#</a></h3>
+<h3 id="a-portfolio-readme-that-works">যে পোর্টফোলিও README কাজ করে<a class="anchor" aria-label="এই অংশের লিংক" href="#a-portfolio-readme-that-works">#</a></h3>
 <p>চেহারাটা এরকম। নিচের সংখ্যাগুলো উদাহরণের জন্য বানানো, তোমারগুলো আসল হতে হবে।</p>
 <div class="codehilite"><pre><span></span><code><span class="gh"># Support reply copilot (pilot for Harbor Freight Co., a fictional example)</span>
 
-Drafts first replies to "where is my order" tickets from order data and the
-delivery policy. An agent approves every reply before it is sent.
+Drafts first replies to "where is my order" and damaged item tickets from order
+data and the support policies. An agent approves every reply before it is sent.
 
 <span class="gu">## Result (example numbers)</span>
-<span class="k">-</span><span class="w"> </span>Handle time on "where is my order" tickets: 7.8 min to 4.6 min, measured on
-  about 2,400 in scope tickets, 15 agents, 6 week pilot
+<span class="k">-</span><span class="w"> </span>Handle time on "where is my order" tickets: 7.8 min to 4.6 min (about 1,750
+  tickets). On damaged item tickets: 11.4 min to 7.9 min (about 650 tickets).
+  15 agents, 6 week pilot, two week measurement window
+<span class="k">-</span><span class="w"> </span>The other three teams, without the tool, stayed flat over the same weeks
+  (7.9 to 7.8 min and 11.6 to 11.8 min)
 <span class="k">-</span><span class="w"> </span>QA score 86 to 88 (guardrail held). Agents used the draft on 70% of eligible tickets
 <span class="k">-</span><span class="w"> </span>Cost: about 3 cents per draft
 
@@ -250,20 +253,22 @@ Diagram: link. Ticket to classifier to order lookup (read only tool) to
 draft with policy citations to human approval.
 
 <span class="gu">## Evals</span>
-120 real tickets graded by the support lead. Accuracy 91%, bar was 85%.
-Run it: <span class="sb">`python eval.py`</span>. Known weak spot: tickets with two orders.
+151 real tickets graded by the customer's QA team. 143 pass (94.7%), the bar
+was 88% with zero wrong policy answers. Run it: <span class="sb">`python eval.py`</span>. Known weak
+spot: damaged item drafts sometimes ask for photos that are already attached.
 
 <span class="gu">## What I'd do next</span>
-Damaged item tickets (scored second on the scorecard). Needs photo input.
+Auto routing by category (scored second on the scorecard, 72 of 90). It's the
+first write action, so it needs a new security review.
 
 <span class="gu">## How to run</span>
 3 commands, sample data included.
 </code></pre></div>
 
-<p>এটা কেন কাজ করে: ফলাফল সবার আগে, সংখ্যার সাথে sample size আছে, দুর্বল জায়গাটা স্বীকার করা হয়েছে, আর একদম অচেনা কেউও এটা চালাতে পারবে।</p>
-<h2 id="your-story">তোমার গল্প<a class="anchor" href="#your-story" title="Permanent link">#</a></h2>
+<p>এটা কেন কাজ করে: ফলাফল সবার আগে, সংখ্যার সাথে sample size আর একটা তুলনার দল আছে, দুর্বল জায়গাটা স্বীকার করা হয়েছে, আর একদম অচেনা কেউও এটা চালাতে পারবে।</p>
+<h2 id="your-story">তোমার গল্প<a class="anchor" aria-label="এই অংশের লিংক" href="#your-story">#</a></h2>
 <p>তোমার CV আর LinkedIn নতুন করে লেখো ফলাফলকে ঘিরে। ছাঁচটা হলো: X বানিয়েছি, কার জন্য, তাতে Y সংখ্যাটা A থেকে B হয়েছে। আর হ্যাঁ, CV আর LinkedIn ইংরেজিতেই লিখবে, তাই নিচের উদাহরণগুলোও ইংরেজিতে রাখা।</p>
-<h3 id="cv-bullets-before-and-after">CV র bullet, আগে আর পরে<a class="anchor" href="#cv-bullets-before-and-after" title="Permanent link">#</a></h3>
+<h3 id="cv-bullets-before-and-after">CV র bullet, আগে আর পরে<a class="anchor" aria-label="এই অংশের লিংক" href="#cv-bullets-before-and-after">#</a></h3>
 <p>একজন বানানো মানুষ, "Nadia R.", চার বছরের backend engineer। সব তথ্যই উদাহরণের জন্য বানানো।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -296,7 +301,7 @@ Damaged item tickets (scored second on the scorecard). Needs photo input.
 </tbody>
 </table></div>
 <p>কী বদলাল: প্রতিটা লাইনে আছে কে ব্যবহার করেছে, একটা সময়সহ একটা সংখ্যা, আর কাস্টমারের সাথে যোগাযোগ, মাপজোখ বা handover এর প্রমাণ। সংখ্যা বানিয়ে লিখো না। কখনও না মেপে থাকলে ফিরে গিয়ে এখন মাপো, নয়তো "প্রায়" লেখো আর কীভাবে জানো সেটা বোঝানোর জন্য তৈরি থাকো।</p>
-<h3 id="linkedin-headline-and-about">LinkedIn headline আর about<a class="anchor" href="#linkedin-headline-and-about" title="Permanent link">#</a></h3>
+<h3 id="linkedin-headline-and-about">LinkedIn headline আর about<a class="anchor" aria-label="এই অংশের লিংক" href="#linkedin-headline-and-about">#</a></h3>
 <p>আবারও কাল্পনিক উদাহরণ।</p>
 <p><strong>Headline:</strong> Software engineer who ships AI into real operations | LLM apps, evals, integrations | Open to forward deployed and applied AI roles</p>
 <p><strong>About:</strong></p>
@@ -308,7 +313,7 @@ Damaged item tickets (scored second on the scorecard). Needs photo input.
 <p>Looking for forward deployed or applied AI roles. Remote or hybrid.</p>
 </blockquote>
 <p>Case study টা featured লিংক হিসেবে pin করে রাখো। Recruiter রা keyword দিয়ে খোঁজে, তাই ওপরের টেবিলের title গুলো ব্যবহার করো, যেখানে সেগুলো সত্যি।</p>
-<h2 id="interview-loop-typical">ইন্টারভিউ loop (সাধারণত যেমন হয়)<a class="anchor" href="#interview-loop-typical" title="Permanent link">#</a></h2>
+<h2 id="interview-loop-typical">ইন্টারভিউ loop (সাধারণত যেমন হয়)<a class="anchor" aria-label="এই অংশের লিংক" href="#interview-loop-typical">#</a></h2>
 <p>Model answer সহ পুরো প্রশ্নের ভাণ্ডার, একটা coding round আর একটা sample take home: <a href="../../bn/interview.html">INTERVIEW.md</a>। আগে <a href="../../bn/skills-matrix.html">skills matrix</a> দিয়ে নিজেকে rate করে নাও।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -346,7 +351,7 @@ Damaged item tickets (scored second on the scorecard). Needs photo input.
 </tr>
 </tbody>
 </table></div>
-<h3 id="stories-to-prepare">যে গল্পগুলো তৈরি রাখবে<a class="anchor" href="#stories-to-prepare" title="Permanent link">#</a></h3>
+<h3 id="stories-to-prepare">যে গল্পগুলো তৈরি রাখবে<a class="anchor" aria-label="এই অংশের লিংক" href="#stories-to-prepare">#</a></h3>
 <ol>
 <li>যেবার একটা ঝাপসা অনুরোধকে তুমি scope ঠিক করা একটা deliverable এ বদলেছিলে</li>
 <li>যেবার কঠিন ডেডলাইনের মধ্যে deliver করেছিলে</li>
@@ -355,7 +360,7 @@ Damaged item tickets (scored second on the scorecard). Needs photo input.
 <li>যেবার নতুন একটা সিস্টেম বা stack খুব তাড়াতাড়ি শিখে নিয়েছিলে</li>
 <li>যেবার মানুষকে দিয়ে কিছু একটা adopt করিয়েছিলে</li>
 </ol>
-<h2 id="your-first-90-days-as-a-new-fde">নতুন FDE হিসেবে তোমার প্রথম 90 দিন<a class="anchor" href="#your-first-90-days-as-a-new-fde" title="Permanent link">#</a></h2>
+<h2 id="your-first-90-days-as-a-new-fde">নতুন FDE হিসেবে তোমার প্রথম 90 দিন<a class="anchor" aria-label="এই অংশের লিংক" href="#your-first-90-days-as-a-new-fde">#</a></h2>
 <p>Interviewer রা প্রায়ই জিজ্ঞেস করে "তোমার প্রথম তিন মাস কেমন হবে?" আর সত্যি সত্যি তোমার এটাই করা উচিত।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -370,7 +375,7 @@ Damaged item tickets (scored second on the scorecard). Needs photo input.
 <tr>
 <td>1 থেকে 30</td>
 <td>Product আর পদ্ধতিটা শেখা</td>
-<td>Product এর প্রতিটা অংশ দিয়ে ছোট কিছু একটা বানাও। আগের তিনটা engagement এর write up পড়ো। সপ্তাহে দুইটা কাস্টমার কল shadow করো আর summary টা নিজে লেখো, তারপর lead এর টার সাথে মিলিয়ে দেখো। Product এর একটা bug বা doc এর ফাঁক ঠিক করো</td>
+<td>Product এর প্রতিটা অংশ দিয়ে ছোট কিছু একটা বানাও। আগের তিনটা engagement এর write up পড়ো। সপ্তাহে দুটো কাস্টমার কল shadow করো আর summary টা নিজে লেখো, তারপর lead এর টার সাথে মিলিয়ে দেখো। Product এর একটা bug বা doc এর ফাঁক ঠিক করো</td>
 <td>Slide ছাড়াই একজন কাস্টমারের সমস্যার ওপর product টা ডেমো করতে পারো। একটা merge হওয়া contribution</td>
 </tr>
 <tr>
@@ -388,15 +393,15 @@ Damaged item tickets (scored second on the scorecard). Needs photo input.
 </tbody>
 </table></div>
 <p>প্রথম সপ্তাহেই তোমার ম্যানেজারকে জিজ্ঞেস করো: "আপনার চোখে দারুণ একটা প্রথম 90 দিন দেখতে কেমন?" আর উত্তরটা লিখে রাখো। তারপর প্রতি শুক্রবার পাঁচ লাইনের একটা আপডেট পাঠাও, কাস্টমারদের সাথেও তুমি এই অভ্যাসটাই কাজে লাগাবে।</p>
-<h2 id="certifications">Certification<a class="anchor" href="#certifications" title="Permanent link">#</a></h2>
+<h2 id="certifications">Certification<a class="anchor" aria-label="এই অংশের লিংক" href="#certifications">#</a></h2>
 <p>বাধ্যতামূলক না, তবে কাজে দেয়, বিশেষ করে partner দের বেলায়। উদাহরণ:</p>
 <ul>
 <li>তোমার পছন্দের employer রা যে platform এর ওপর বানায়, সেই vendor এর developer certification (এখন কোনটা চালু আছে জানতে vendor এর নিজের academy দেখো)</li>
 <li>Cloud cert (AWS, GCP বা Azure এর associate level)</li>
-<li>এই role এর জন্য বানানো vendor learning path (দেখো <a href="../../bn/resources.html">RESOURCES.md</a>)</li>
+<li>এই রোলের জন্য বানানো vendor learning path (দেখো <a href="../../bn/resources.html">RESOURCES.md</a>)</li>
 </ul>
 <p>Cert করো জিনিস বানানোর পরে, বানানোর বদলে না।</p>
-<h2 id="practice">হাতে কলমে<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
 <ol>
 <li>তিনটা আলাদা employer এর তিনটা চালু FDE ধরনের posting বেছে নাও। প্রতিটার জন্য দুই কলামের টেবিলটা বানাও (requirement, তোমার প্রমাণ)। Deliverable: একটা sheet, যেখানে তোমার ফাঁকা সারিগুলো চার সপ্তাহের একটা পড়ার লিস্টে বদলে গেছে</li>
 <li>CV র পাঁচটা bullet আগে আর পরের ঢঙে নতুন করে লেখো। Deliverable: নতুন CV, যা ইঞ্জিনিয়ার নিয়োগ দেয় এমন একজন দেখে দিয়েছে</li>
@@ -404,11 +409,11 @@ Damaged item tickets (scored second on the scorecard). Needs photo input.
 <li>তোমার LinkedIn headline আর about সেকশন নতুন করে লেখো। Deliverable: প্রোফাইলটা, case study featured করা অবস্থায়</li>
 <li>যে কোম্পানিতে apply করছ এমন একটা নির্দিষ্ট কোম্পানির জন্য নিজের 30/60/90 প্ল্যান লেখো। Deliverable: আধা পাতা, যা নিয়ে তুমি ইন্টারভিউ এ কথা বলতে পারবে</li>
 </ol>
-<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" aria-label="এই অংশের লিংক" href="#check-yourself">#</a></h2>
 <ol>
 <li>একটা post চায় "5+ years including customer facing work"। তোমার আছে তিন বছরের backend এর কাজ আর একটা লোকাল ব্যবসার সাথে করা একটা আসল pilot। Apply করবে, নাকি অপেক্ষা করবে?</li>
 <li>Pilot মাত্র চার দিন চলেছিল বলে তোমার প্রজেক্টে মাপার মতো কোনো ফলাফল নেই। README তে কী লিখবে?</li>
-<li>দুইটা offer: বড় একটা vendor এ "Solutions Architect" আর ছোট একটা startup এ "Forward Deployed Engineer"। তুলনা করার আগে কী কী জিজ্ঞেস করবে?</li>
+<li>দুটো offer: বড় একটা vendor এ "Solutions Architect" আর ছোট একটা startup এ "Forward Deployed Engineer"। তুলনা করার আগে কী কী জিজ্ঞেস করবে?</li>
 <li>প্রথম কলেই recruiter তোমার প্রত্যাশিত বেতন জানতে চাইল, আর range নিয়ে তোমার কোনো ধারণাই নেই। কী বলবে?</li>
 <li>30/60/90 প্ল্যানে কল চালানোর আগে shadow করতে বলা হয়েছে কেন?</li>
 </ol>
@@ -418,23 +423,23 @@ Damaged item tickets (scored second on the scorecard). Needs photo input.
 <li>Apply করো, আর pilot টাকে সামনে রাখো। বছরের সংখ্যাটা আসলে "তোমাকে কি একজন কাস্টমারের সাথে ভরসা করে ছাড়া যায়" এই প্রশ্নের একটা আন্দাজ। Baseline, ফলাফল আর handover সহ লিখিত একটা case study বছরের সংখ্যার চেয়ে অনেক সরাসরি সেটার উত্তর দেয়। আর যেটা এখনও করোনি সেটা সোজাসুজি বলে দাও।</li>
 <li>সত্যিটা: কী বানিয়েছ, eval এর যে সংখ্যাগুলো তোমার আছে, চার দিনে কী দেখেছ, আর ব্যবসার metric মাপার জন্য সময়টা খুব কম ছিল। তারপর চার সপ্তাহ পেলে কী মাপতে। সৎভাবে "এখনও মাপা হয়নি" বলা একটা বানানো সংখ্যার চেয়ে ভালো, আর interviewer রা ঠিকই ধরে ফেলে।</li>
 <li>সপ্তাহের কতটা বানানোর কাজ, কাস্টমারের ফলাফলের দায়িত্ব কার, সাফল্য মাপা হয় কীভাবে, আর শেষ কঠিন engagement টা কেমন ছিল। Title থেকে খুব কমই বোঝা যায়। Startup এর চাকরিটা হয়তো চারটা দায়িত্বই একসাথে। Vendor এর চাকরিটা হয়তো বেশিরভাগই design review।</li>
-<li>আগে ওদেরটা জানতে চাও: "এই role এর জন্য কোন range টা approve করা আছে?" চাপাচাপি করলে বলো তুমি এখনও খোঁজখবর করছ, আর ওই level এর পুরো package টা আগে দেখতে চাও। তারপর পরের কলের আগেই posting আর একটা pay সাইট থেকে range জোগাড় করে ফেলো।</li>
+<li>আগে ওদেরটা জানতে চাও: "এই রোলের জন্য কোন range টা approve করা আছে?" চাপাচাপি করলে বলো তুমি এখনও খোঁজখবর করছ, আর ওই level এর পুরো package টা আগে দেখতে চাও। তারপর পরের কলের আগেই posting আর একটা pay সাইট থেকে range জোগাড় করে ফেলো।</li>
 <li>কারণ প্রতিটা কোম্পানি discovery আর delivery একটু আলাদাভাবে চালায়, আর কাস্টমারের সাথে সম্পর্ক নষ্ট হলে তার দাম অনেক। Shadow করে নিজের summary লিখলে তুমি একজন senior এর সাথে নিজেকে মিলিয়ে নিতে পারো, কাস্টমারের কোনো ঝুঁকি ছাড়াই।</li>
 </ol>
 </details>
-<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" aria-label="এই অংশের লিংক" href="#real-world">#</a></h2>
 <ul>
-<li>এই role টা আছেই কারণ বেশিরভাগ AI pilot আটকে যায় integration আর adoption এ, model এ না। Employer রা সেই ফাঁক ভরাট করতেই FDE নেয়, তাই দেখাও যে তুমি সেটা পারো। দেখো <a href="../../bn/real-world.html#2-most-ai-pilots-go-nowhere">সত্যি ঘটনা #2</a></li>
+<li>এই রোলটা আছেই কারণ বেশিরভাগ AI pilot আটকে যায় integration আর adoption এ, model এ না। Employer রা সেই ফাঁক ভরাট করতেই FDE নেয়, তাই দেখাও যে তুমি সেটা পারো। দেখো <a href="../../bn/real-world.html#2-most-ai-pilots-go-nowhere">সত্যি ঘটনা #2</a></li>
 <li>Title গুলোতে চাকরির যে ভাগাভাগি দেখবে (builder আর deployment strategist), সেটা এসেছে Palantir থেকে। দেখো <a href="../../bn/real-world.html#1-palantir-invents-the-role">সত্যি ঘটনা #1</a></li>
 <li>Case study তে কী ধরনের মাপজোখ দিতে হয় তার একটা public উদাহরণ চাইলে পড়ো <a href="../../bn/real-world.html#3-a-real-baseline-5000-support-agents">সত্যি ঘটনা #3</a></li>
 </ul>
-<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" aria-label="এই অংশের লিংক" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/14-getting-the-job.html#64a2d066" ><span>তুমি তিনটা চালু posting কে নিজের প্রমাণের সাথে মিলিয়েছ আর নিজের ফাঁকগুলো জানো</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/14-getting-the-job.html#b1a3c8ed" ><span>পোর্টফোলিওতে eval আর সংখ্যাসহ অন্তত তিনটা প্রজেক্ট আছে, আর একটার আসল ইউজার আছে</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/14-getting-the-job.html#ace83eed" ><span>CV আর LinkedIn ফলাফলকে ঘিরে নতুন করে লেখা, এমন কোনো সংখ্যা নেই যা তুমি বোঝাতে পারবে না</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/14-getting-the-job.html#c97e0b48" ><span>ছয়টা গল্প লেখা আর মুখে বলে practice করা হয়েছে</li>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/14-getting-the-job.html#47181bbb" ><span>তুমি অন্তত দুইটা mock LLM system design ইন্টারভিউ দিয়েছ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/14-getting-the-job.html#dde62f84" ><span>তুমি অন্তত দুটো mock LLM system design ইন্টারভিউ দিয়েছ</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/14-getting-the-job.html#06ffdd45" ><span>তুমি নোট ছাড়াই তোমার প্রথম 90 দিন নিয়ে কথা বলতে পারো</li>
 </ul>
       <nav class="prev-next"><a class="pn prev" href="../../bn/guide/16-regulated-industries.html"><small>আগের</small><span>16 · Regulated ইন্ডাস্ট্রি</span></a><a class="pn next" href="../../bn/guide/25-remote-and-freelance-routes.html"><small>পরের</small><span>25 · রিমোট আর ফ্রিল্যান্স পথ</span></a></nav>
@@ -482,12 +487,13 @@ Damaged item tickets (scored second on the scorecard). Needs photo input.
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

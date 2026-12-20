@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../templates/change-request.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,17 +100,17 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রেফারেন্স</div>
-      <h1 id="change-request">Change request<a class="anchor" href="#change-request" title="Permanent link">#</a></h1>
+      <h1 id="change-request">Change request<a class="anchor" aria-label="এই অংশের লিংক" href="#change-request">#</a></h1>
 <p>কেউ সই করা pilot plan এর বাইরের কিছু চাইলে এটা ব্যবহার করো: নতুন scope, অন্য ইউজার, অন্য মাপকাঠি, সরে যাওয়া তারিখ। এটা "ওটাও কি পারবে" কথাটাকে এমন একটা সিদ্ধান্তে বদলে দেয়, যার গায়ে খরচ লেখা আছে। ঠিক করা scope এর ভেতরের ছোট fix এর জন্য এটা লাগে না। পূরণ করা উদাহরণ: <a href="../../bn/case-study/documents.html#14-change-request">case study এর ডকুমেন্ট</a>।</p>
 <p><strong>CR নম্বর:</strong>  <strong>তোলার তারিখ:</strong>  <strong>কে তুলেছেন:</strong>  <strong>লিখেছেন (FDE):</strong>  <strong>Status:</strong> খোলা / অনুমোদিত / Phase 2 তে পেছানো / বাতিল</p>
-<h2 id="1-the-request">1. অনুরোধ<a class="anchor" href="#1-the-request" title="Permanent link">#</a></h2>
+<h2 id="1-the-request">1. অনুরোধ<a class="anchor" aria-label="এই অংশের লিংক" href="#1-the-request">#</a></h2>
 <p>কী চাওয়া হচ্ছে, যিনি চেয়েছেন তার নিজের কথায়।</p>
 <blockquote>
 <p>""</p>
 </blockquote>
-<h2 id="2-why">2. কেন<a class="anchor" href="#2-why" title="Permanent link">#</a></h2>
+<h2 id="2-why">2. কেন<a class="anchor" aria-label="এই অংশের লিংক" href="#2-why">#</a></h2>
 <p>অনুরোধের পেছনের সমস্যাটা। আমরা না করলে কী হবে।</p>
-<h2 id="3-what-it-changes">3. এতে কী বদলায়<a class="anchor" href="#3-what-it-changes" title="Permanent link">#</a></h2>
+<h2 id="3-what-it-changes">3. এতে কী বদলায়<a class="anchor" aria-label="এই অংশের লিংক" href="#3-what-it-changes">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -147,7 +147,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="4-impact">4. প্রভাব<a class="anchor" href="#4-impact" title="Permanent link">#</a></h2>
+<h2 id="4-impact">4. প্রভাব<a class="anchor" aria-label="এই অংশের লিংক" href="#4-impact">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -186,7 +186,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="5-options">5. অপশন<a class="anchor" href="#5-options" title="Permanent link">#</a></h2>
+<h2 id="5-options">5. অপশন<a class="anchor" aria-label="এই অংশের লিংক" href="#5-options">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -218,9 +218,9 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="6-recommendation">6. সুপারিশ<a class="anchor" href="#6-recommendation" title="Permanent link">#</a></h2>
+<h2 id="6-recommendation">6. সুপারিশ<a class="anchor" aria-label="এই অংশের লিংক" href="#6-recommendation">#</a></h2>
 <p><strong>অপশন:</strong>  <strong>কেন:</strong></p>
-<h2 id="7-decision">7. সিদ্ধান্ত<a class="anchor" href="#7-decision" title="Permanent link">#</a></h2>
+<h2 id="7-decision">7. সিদ্ধান্ত<a class="anchor" aria-label="এই অংশের লিংক" href="#7-decision">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -240,7 +240,7 @@
 </tbody>
 </table></div>
 <p>যাদের অনুমোদন লাগবে: sponsor (সবসময়), account lead (খরচ বা contract বদলালে), সিকিউরিটি (নতুন ডেটা বা সিস্টেম এলে)।</p>
-<h2 id="8-after-the-decision">8. সিদ্ধান্তের পরে<a class="anchor" href="#8-after-the-decision" title="Permanent link">#</a></h2>
+<h2 id="8-after-the-decision">8. সিদ্ধান্তের পরে<a class="anchor" aria-label="এই অংশের লিংক" href="#8-after-the-decision">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="bn/templates/change-request.html#824bed01" ><span>যিনি চেয়েছিলেন তাকে জানানো হয়েছে, কারণসহ</li>
 <li class="task"><label><input type="checkbox" data-key="bn/templates/change-request.html#ddba2bad" ><span><a href="../../bn/templates/decision-log.html">Decision log</a> আপডেট করা হয়েছে</li>
@@ -275,12 +275,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../resources.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,9 +100,9 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রেফারেন্স</div>
-      <h1 id="resources">রিসোর্স<a class="anchor" href="#resources" title="Permanent link">#</a></h1>
+      <h1 id="resources">রিসোর্স<a class="anchor" aria-label="এই অংশের লিংক" href="#resources">#</a></h1>
 <p>হাতে বাছাই করা। প্রতিটা লিংক 20 ডিসেম্বর 2026 এ খুলে দেখে নেওয়া হয়েছে। লিংক মরে যায়, তাই কোনোটা না খুললে শিরোনাম ধরে সার্চ করো।</p>
-<h2 id="courses-and-learning-paths">কোর্স আর শেখার পথ<a class="anchor" href="#courses-and-learning-paths" title="Permanent link">#</a></h2>
+<h2 id="courses-and-learning-paths">কোর্স আর শেখার পথ<a class="anchor" aria-label="এই অংশের লিংক" href="#courses-and-learning-paths">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -134,7 +134,7 @@
 </tbody>
 </table></div>
 <p>একদম শূন্য থেকে শুরু করছ? নতুনদের ফ্রি রিসোর্সগুলো (CS50, The Odin Project, FastAPI tutorial, SQLBolt আর আরও অনেক কিছু) <a href="../bn/prerequisites.html">PREREQUISITES.md</a> তে সপ্তাহ ধরে ধরে দেওয়া আছে।</p>
-<h2 id="docs-youll-live-in">যে docs এ তোমার দিন কাটবে<a class="anchor" href="#docs-youll-live-in" title="Permanent link">#</a></h2>
+<h2 id="docs-youll-live-in">যে docs এ তোমার দিন কাটবে<a class="anchor" aria-label="এই অংশের লিংক" href="#docs-youll-live-in">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -181,7 +181,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="security-risk-and-compliance">Security, রিস্ক আর compliance<a class="anchor" href="#security-risk-and-compliance" title="Permanent link">#</a></h2>
+<h2 id="security-risk-and-compliance">Security, রিস্ক আর compliance<a class="anchor" aria-label="এই অংশের লিংক" href="#security-risk-and-compliance">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -200,7 +200,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="essential-reading">না পড়লেই নয়<a class="anchor" href="#essential-reading" title="Permanent link">#</a></h2>
+<h2 id="essential-reading">না পড়লেই নয়<a class="anchor" aria-label="এই অংশের লিংক" href="#essential-reading">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -238,8 +238,8 @@
 <td>Eval, RAG, guardrail, caching, feedback, সব এক লম্বা লেখায়</td>
 </tr>
 <tr>
-<td><a href="https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers">The Pragmatic Engineer: Forward deployed engineers</a></td>
-<td>Palantir, OpenAI আর অন্যদের কাছে এই role কীভাবে চলে</td>
+<td><a href="https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers">The Pragmatic Engineer: Forward deployed ইঞ্জিনিয়ার</a></td>
+<td>Palantir, OpenAI আর অন্যদের কাছে এই রোল কীভাবে চলে</td>
 </tr>
 <tr>
 <td><a href="https://www.nber.org/papers/w31161">Generative AI at Work (NBER)</a></td>
@@ -251,7 +251,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="adoption-and-change">Adoption আর change<a class="anchor" href="#adoption-and-change" title="Permanent link">#</a></h2>
+<h2 id="adoption-and-change">Adoption আর change<a class="anchor" aria-label="এই অংশের লিংক" href="#adoption-and-change">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -266,13 +266,13 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="books">বই<a class="anchor" href="#books" title="Permanent link">#</a></h2>
+<h2 id="books">বই<a class="anchor" aria-label="এই অংশের লিংক" href="#books">#</a></h2>
 <ul>
 <li><a href="https://www.momtestbook.com"><em>The Mom Test</em></a>, Rob Fitzpatrick: এমন প্রশ্ন কীভাবে করবে যাতে সৎ উত্তর আসে (discovery)</li>
 <li><em>Crossing the Chasm</em>, Geoffrey Moore: early adopter বনাম বাকি সবাই (adoption)</li>
 <li><em>The Pyramid Principle</em>, Barbara Minto: আসল কথাটা আগে বলো (exec দের জন্য লেখা)</li>
 </ul>
-<h2 id="job-hunting">চাকরি খোঁজা<a class="anchor" href="#job-hunting" title="Permanent link">#</a></h2>
+<h2 id="job-hunting">চাকরি খোঁজা<a class="anchor" aria-label="এই অংশের লিংক" href="#job-hunting">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -291,7 +291,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="tools-to-be-fluent-in">যে tool গুলোতে হাত পাকা থাকা চাই<a class="anchor" href="#tools-to-be-fluent-in" title="Permanent link">#</a></h2>
+<h2 id="tools-to-be-fluent-in">যে tool গুলোতে হাত পাকা থাকা চাই<a class="anchor" aria-label="এই অংশের লিংক" href="#tools-to-be-fluent-in">#</a></h2>
 <ul>
 <li>Python আর TypeScript এ একটা LLM SDK</li>
 <li>একটা coding agent</li>
@@ -300,7 +300,7 @@
 <li>OpenTelemetry আর সাথে একটা dashboard</li>
 <li>Docker, Terraform, একটা cloud</li>
 </ul>
-<h2 id="real-world-cases">সত্যি ঘটনা<a class="anchor" href="#real-world-cases" title="Permanent link">#</a></h2>
+<h2 id="real-world-cases">সত্যি ঘটনা<a class="anchor" aria-label="এই অংশের লিংক" href="#real-world-cases">#</a></h2>
 <p>উৎসসহ দশটা গল্প আর প্রতিটা থেকে কী শেখা যায়, তার জন্য <a href="../bn/real-world.html">REAL-WORLD.md</a> দেখো।</p>
       <nav class="prev-next"><a class="pn prev" href="../bn/templates/index.html"><small>আগের</small><span>টেমপ্লেট</span></a><a class="pn next" href="../bn/glossary.html"><small>পরের</small><span>শব্দকোষ</span></a></nav>
       <footer class="doc-foot">
@@ -330,12 +330,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

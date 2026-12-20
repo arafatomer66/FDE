@@ -6,20 +6,22 @@ Best case: find a real small business, nonprofit, or team at work and do it for 
 
 ## How to use this page
 
-- Do them in order. Each one reuses what the last one built
+- Do projects 1 to 4 in order. Each one reuses what the last one built. The capstone runs alongside them: the [roadmap](../ROADMAP.md) starts it straight after project 1, because it needs ten weeks on the calendar
 - Stick to the timebox. An FDE who ships a narrow thing on time beats one who ships a broad thing late, and the timebox is part of what you're practising
 - Grade yourself with the rubric before you show anyone. "Pass" means I'd believe you can do it. "Excellent" means I'd put you in front of a customer
 - Every project gets a README. That README is the deliverable an interviewer actually reads
 
 | # | Project | Proves | Timebox | Main modules | Labs |
 |---|---------|--------|---------|--------------|------|
-| 1 | [Document Q&A with citations](#1-document-qa-with-citations) | RAG, evals, honesty about limits | 2 weeks part time | 03, 04, 09 | 04, 05, 08 |
-| 2 | [Support ticket copilot](#2-support-ticket-copilot) | Structured output, tools, human in the loop, a business metric | 2 weeks part time | 04, 05, 09, 10 | 02, 03, 05, 07 |
-| 3 | [MCP server for an internal system](#3-mcp-server-for-an-internal-system) | Integration, auth, security thinking | 2 weeks part time | 07, 12, 23 | 06, 09, 10 |
-| 4 | [Agent that does a real multi step job](#4-agent-that-does-a-real-multi-step-job) | Agent loop, reliability, observability | 2 to 3 weeks part time | 04, 06, 12, 20 | 03, 05, 07, 09 |
-| 5 | [A full mock engagement](#5-a-full-mock-engagement-capstone) | Delivery methodology and customer skills | 6 to 8 weeks part time | 10, 11, 13, 15, 17, 18, 22 | all |
+| 1 | [Document Q&A with citations](#1-document-qa-with-citations) | RAG, evals, honesty about limits | 2 weeks part time (about 18 hours) | 03, 04, 09 | 04, 05, 08, 11, 12 |
+| 2 | [Support ticket copilot](#2-support-ticket-copilot) | Structured output, tools, human in the loop, a business metric | 2 weeks part time (about 18 hours) | 04, 05, 09, 10 | 02, 03, 05, 07, 12 |
+| 3 | [MCP server for an internal system](#3-mcp-server-for-an-internal-system) | Integration, auth, security thinking | 2 weeks part time (about 18 hours) | 07, 12, 23 | 06, 09, 10 |
+| 4 | [Agent that does a real multi step job](#4-agent-that-does-a-real-multi-step-job) | Agent loop, reliability, observability | 3 weeks part time (about 24 hours) | 04, 06, 12, 20 | 03, 05, 07, 09, 12, 13 |
+| 5 | [A full mock engagement](#5-a-full-mock-engagement-capstone) | Delivery methodology and customer skills | 10 weeks on the calendar (about 60 hours) | 10, 11, 13, 15, 17, 18, 22 | 08, 09, 12, plus whichever fit your build |
 
-"Part time" means about 8 to 10 hours a week. The labs are in [labs/](../labs/README.md): 07 is caching, batch and streaming, 08 is retrieval evaluation with a judge, 09 is red teaming, 10 is a remote MCP server with auth.
+"Part time" means about 8 to 10 hours a week, and the hours in the table are what the [roadmap](../ROADMAP.md) budgets. The capstone is different: it takes ten weeks on the calendar because a baseline and a pilot can't be hurried, but only about 6 hours a week of your time on average.
+
+The thirteen labs are in [labs/](../labs/README.md). Each project starts from lab code you've already run, so you're extending something that works instead of starting from a blank file. The later ones: 07 is caching, batch and streaming, 08 is retrieval evaluation with a judge, 09 is red teaming, 10 is a remote MCP server with auth, 11 is hybrid retrieval (chunking, embeddings, keyword plus vector search, reranking), 12 is end to end evaluation (groundedness, correctness, agent task success), 13 is tracing with OpenTelemetry.
 
 ## What every project README must have
 
@@ -42,14 +44,14 @@ Best case: find a real small business, nonprofit, or team at work and do it for 
 **Deliverables.**
 
 - An ingestion script and a query script (or a small web page)
-- Hybrid search (keyword plus vector) with the retrieval step kept separate from the answer step, so you can test each on its own
+- Hybrid search (keyword plus vector) with the retrieval step kept separate from the answer step, so you can test each on its own. Start from [lab 11](../labs/11_hybrid_retrieval.py), which has the chunking, a pluggable `embed()` function, BM25 plus vector fusion and a rerank step. Swap in a real embedding model and your own documents. Keeping the vectors in memory or in a file is fine at this size. Putting them in Postgres with pgvector ([module 19](../guide/19-full-stack-delivery.md)) is a good extra, not a requirement
 - An eval set of 100 questions with expected answers and expected source passages. Include at least 15 that the documents cannot answer
-- An eval report: retrieval hit rate, groundedness, answer accuracy, "I don't know" accuracy
+- An eval report: retrieval hit rate (recall@k and MRR, as in labs [08](../labs/08_retrieval_eval_and_judge.py) and 11), groundedness and answer accuracy (judged the way [lab 12](../labs/12_end_to_end_eval.py) does it), and "I don't know" accuracy
 - The README above
 
 **Timebox.** 2 weeks part time. Week 1: ingestion, retrieval, first 30 eval questions. Week 2: the remaining 70 questions, tuning, write up.
 
-**Draws on.** Modules 03 (capabilities and limits), 04 (building with LLM APIs), 09 (evaluation). Labs 04 (RAG with citations), 05 (eval harness), 08 (retrieval eval and judge).
+**Draws on.** Modules 03 (capabilities and limits), 04 (building with LLM APIs), 09 (evaluation). Labs 04 (RAG with citations), 05 (eval harness), 08 (retrieval eval and judge), [11](../labs/11_hybrid_retrieval.py) (hybrid retrieval: the starting point for your search step), [12](../labs/12_end_to_end_eval.py) (end to end eval: the starting point for your groundedness and accuracy numbers).
 
 **Stretch.** Per user permissions on documents, so two users asking the same question get different sources.
 
@@ -91,7 +93,7 @@ Best case: find a real small business, nonprofit, or team at work and do it for 
 
 **Timebox.** 2 weeks part time. Week 1: classification, tool, draft, evals. Week 2: the timing study, the cost comparison, write up.
 
-**Draws on.** Modules 04, 05 (platform decisions), 09, 10 (delivery methodology, for the baseline). Labs 02 (structured output), 03 (agent loop and approval gate), 05 (eval harness), 07 (caching, batch and streaming: cache the policy text and the instructions, stream the draft so it feels fast).
+**Draws on.** Modules 04, 05 (platform decisions), 09, 10 (delivery methodology, for the baseline). Labs 02 (structured output), 03 (agent loop and approval gate), 05 (eval harness), 07 (caching, batch and streaming: cache the policy text and the instructions, stream the draft so it feels fast), [12](../labs/12_end_to_end_eval.py) (end to end eval: judge each draft reply for groundedness against the tool result and for correctness against the reference reply).
 
 **Templates to fill in.** [Baseline capture](../templates/baseline-capture.md), [process map](../templates/process-map.md).
 
@@ -172,9 +174,9 @@ Best case: find a real small business, nonprofit, or team at work and do it for 
 - An eval: at least 20 tasks with a checkable definition of "done right"
 - A short failure analysis: the top three ways it fails and what you changed
 
-**Timebox.** 2 to 3 weeks part time. Week 1: the job end to end, ugly. Week 2: limits, logging, evals. Week 3: run it 20 times, fix the top failures, write up.
+**Timebox.** 3 weeks part time. Week 1: the job end to end, ugly. Week 2: limits, logging, evals. Week 3: run it 20 times, fix the top failures, write up.
 
-**Draws on.** Modules 04, 06 (coding agents in customer repos), 12, 20 (workflow automation). Labs 03 (agent loop), 05 (eval harness), [07](../labs/07_caching_batch_streaming.py) (batch for the non urgent steps, caching for the repeated context), [09](../labs/09_red_team.py) (red team the agent's inputs).
+**Draws on.** Modules 04, 06 (coding agents in customer repos), 12, 20 (workflow automation). Labs 03 (agent loop), 05 (eval harness), [07](../labs/07_caching_batch_streaming.py) (batch for the non urgent steps, caching for the repeated context), [09](../labs/09_red_team.py) (red team the agent's inputs), [12](../labs/12_end_to_end_eval.py) (its agent task success check is the model for your "done right" eval), [13](../labs/13_tracing.py) (tracing: one span per step gives you the step log and most of the dashboard).
 
 **Rubric.**
 
@@ -203,7 +205,7 @@ Best case: find a real small business, nonprofit, or team at work and do it for 
 
 This is the one interviewers love most. Write it up as a case study. The [Harbor Freight case study](../case-study/README.md) and its [20 filled in documents](../case-study/documents.md) are your model answer. Your version will be smaller, and that's fine.
 
-**Scope.** One real organisation: a small business, a nonprofit, a university department, a team at work, or a friend's team. One use case, three or more real users, at least two weeks of real use. You play the FDE. Someone there plays the sponsor and someone plays the champion (they can be the same person in a very small organisation, but say so). Out of scope: a second use case, building for users you never meet, anything that sends or changes things without a human.
+**Scope.** One real organisation: a small business, a nonprofit, a university department, a team at work, or a friend's team. One use case, three or more real users, four weeks of real use. You play the FDE. Someone there plays the sponsor and someone plays the champion (they can be the same person in a very small organisation, but say so). Out of scope: a second use case, building for users you never meet, anything that sends or changes things without a human.
 
 **Get permission first.** Agree in writing what data you can see, what you can publish, and whether you can name them. If you can't name them, anonymise. Never put their confidential or personal data into your public write up.
 
@@ -220,7 +222,7 @@ This is the one interviewers love most. Write it up as a case study. The [Harbor
 | Plan | Signed pilot plan with measures and the decision rule | [Pilot plan](../templates/pilot-plan.md) |
 | Plan | Security one pager | [Security one pager](../templates/security-one-pager.md) |
 | Build | Solution spec, then slice one working on their data | [Solution spec](../templates/solution-spec.md) |
-| Build | Eval set of at least 50 real cases, graded by someone who knows the work. Report the pass rate with its interval ([module 09](../guide/09-evaluation.md)) | |
+| Build | Eval set of at least 30 real cases, graded by someone who knows the work. Report the pass rate with its interval ([module 09](../guide/09-evaluation.md)) | |
 | Pilot | Onboarding session and a quick start | [Training plan](../templates/training-plan.md) |
 | Pilot | A weekly update for every week | [Weekly update](../templates/weekly-status.md) |
 | Pilot | Risk register and decision log, kept current | [Risk register](../templates/risk-register.md), [decision log](../templates/decision-log.md) |
@@ -229,19 +231,24 @@ This is the one interviewers love most. Write it up as a case study. The [Harbor
 | Hand over | Handoff doc, and the owner makes one change without you | [Handoff](../templates/handoff.md), [support model](../templates/support-model.md) |
 | Hand over | Your own case study write up | [Internal case study](../templates/internal-case-study.md) |
 
-**Timebox.** 6 to 8 weeks part time.
+**Timebox.** 10 weeks on the calendar, about 60 hours of your time. The bars are the same everywhere in this course ([roadmap](../ROADMAP.md), [module 25](../guide/25-remote-and-freelance-routes.md)): a two week baseline, a four week pilot with three or more real users, and an eval set of at least 30 real cases.
 
-| Week | What |
-|------|------|
-| 1 | Discovery, process map, scorecard, discovery summary. Baseline capture starts |
-| 2 | Pilot plan signed. Security one pager. Spec. Slice one end to end, ugly |
-| 3 | Eval set. Slice one good enough. Onboard users |
-| 4 to 5 | Real use. Weekly updates. Fix the top complaint each week |
-| 6 | Measure. Business case. Readout and decision |
-| 7 | Handoff. Case study write up |
-| 8 | Slack, because something will slip |
+| Week | What | Your hours |
+|------|------|-----------|
+| 1 | Discovery: three conversations, watch the work and time it. Process map, stakeholder map | 8 |
+| 2 | Score three use cases. Discovery summary sent and corrected. Baseline starts, with the method agreed. Pilot plan signed | 6 |
+| 3 | Baseline week 2, and the sponsor agrees the number. Security one pager. Solution spec | 6 |
+| 4 | Slice one end to end on their data. Eval set of 30 real cases. Good enough to pass your release bar | 10 |
+| 5 | Onboard the first users. Pilot week 1. First weekly update | 6 |
+| 6 | Pilot week 2. Fix the top complaint. Risk register and decision log | 4 |
+| 7 | Pilot week 3. Fix the top complaint | 4 |
+| 8 | Pilot week 4. Collect the final numbers | 4 |
+| 9 | Business case with measured values. Readout and the sponsor's written decision. Handover starts | 6 |
+| 10 | Handoff, the owner makes one change without you, case study write up | 6 |
 
-**Draws on.** Everything, but mainly modules 10 (delivery methodology), 11 (adoption and scale), 13 (customer skills), 15 (engagement playbook), 17 (completing a project), 18 (requirements and solution architecture) and [22](../guide/22-when-it-goes-wrong.md) (when it goes wrong). Use whichever labs fit your build. Run the [lab 08](../labs/08_retrieval_eval_and_judge.py) judge check on your evals and the [lab 09](../labs/09_red_team.py) red team on anything that reads text your users didn't write.
+If something slips, and something will, the pilot weeks are where the slack is. Don't shorten the baseline to get it back.
+
+**Draws on.** Everything, but mainly modules 10 (delivery methodology), 11 (adoption and scale), 13 (customer skills), 15 (engagement playbook), 17 (completing a project), 18 (requirements and solution architecture) and [22](../guide/22-when-it-goes-wrong.md) (when it goes wrong). Use whichever labs fit your build: [lab 11](../labs/11_hybrid_retrieval.py) if it retrieves, [lab 12](../labs/12_end_to_end_eval.py) for scoring whole answers or agent runs, [lab 13](../labs/13_tracing.py) so you can explain any bad output to the owner. Run the [lab 08](../labs/08_retrieval_eval_and_judge.py) judge check on your evals and the [lab 09](../labs/09_red_team.py) red team on anything that reads text your users didn't write.
 
 **Rubric.** Six areas. Score each 0 (missing), 1 (pass) or 2 (excellent). 8 or more out of 12, with no zeros, is a capstone you can show. 11 or 12 is one that gets you hired.
 
@@ -249,8 +256,8 @@ This is the one interviewers love most. Write it up as a case study. The [Harbor
 |------|------|-----------|
 | **1. Discovery and scoping** | You talked to a sponsor and to users. Three use cases scored. One chosen, with a written out of scope list | You watched the work being done and timed it. The process map marks each step as AI, rule or manual. The scorecard has evidence for each score. Your discovery summary was corrected by the customer, and you show the correction |
 | **2. Plan and measures** | A baseline exists. The plan has a primary measure, a target and a sign off | Baseline method agreed before the pilot, with definitions and sample sizes. Target and minimum for the primary measure, at least two guardrails, an adoption measure. The decision rule is written exactly: target met and guardrails hold → scale. Between minimum and target → adjust and extend. Below minimum or any guardrail broken → stop and review. Signed before you built |
-| **3. Build and quality** | Slice one works on their real data. A person reviews the output. An eval set exists | Eval set of 30 or more real cases graded by a domain expert, with a release bar you held yourself to. Model tier chosen on the evals and cost. Failure modes handled. Security one pager a reviewer could approve from. Red team cases included |
-| **4. Adoption** | Three or more real users used it on real work for two weeks | Usage tracked per user per week. You sat with users, found the top complaint and fixed it within the week, and usage moved. You can say who didn't use it and why |
+| **3. Build and quality** | Slice one works on their real data. A person reviews the output. An eval set of at least 30 real cases exists and you report the pass rate | The 30 or more cases were graded by a domain expert, the pass rate is reported with its interval, and you held yourself to a release bar set before you ran it. Model tier chosen on the evals and cost. Failure modes handled. Security one pager a reviewer could approve from. Red team cases included |
+| **4. Adoption** | Three or more real users used it on real work through the four week pilot | Usage tracked per user per week. You sat with users, found the top complaint and fixed it within the week, and usage moved. You can say who didn't use it and why |
 | **5. Communication and truth** | A weekly update exists for each week. Results are reported against the plan | Every update has a decisions needed line and the same numbers table. At least one piece of bad news is reported the day it happened, with what you did. A scope request was handled with a change request, not a quiet yes. Decision log and risk register are current |
 | **6. Results, decision and handover** | Results table against baseline and targets. A recommendation. A handoff doc | Business case with the working shown, capacity separated from cash, payback and a sensitivity table. A "what didn't go well" section. The sponsor's decision in writing. A named owner made a change without you, and your access is closed |
 

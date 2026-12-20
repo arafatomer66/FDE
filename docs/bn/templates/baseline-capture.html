@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../templates/baseline-capture.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,10 +100,10 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রেফারেন্স</div>
-      <h1 id="baseline-capture">Baseline মাপা<a class="anchor" href="#baseline-capture" title="Permanent link">#</a></h1>
+      <h1 id="baseline-capture">Baseline মাপা<a class="anchor" aria-label="এই অংশের লিংক" href="#baseline-capture">#</a></h1>
 <p>কাজটা আজ যেভাবে হয় সেটা মেপে নাও, কেউ নতুন tool ছোঁয়ার আগেই। শুরু করো সপ্তাহ 0 তে। ওদের সিস্টেম থেকে পুরোনো ডেটা টানতে পারলে কয়েক দিনেই baseline পেয়ে যাবে। নিজে বসে দেখতে বা log করতে হলে দুই সপ্তাহ ধরে রাখো। পদ্ধতিটা লিখিতভাবে মেনে নেওয়া চাই, কারণ baseline নিয়ে ঝগড়া বাধলে ভালো ফলাফলও মাঠে মারা যায়। পূরণ করা উদাহরণ: <a href="../../bn/case-study/documents.html#6-baseline-capture">কেস স্টাডি ডকুমেন্ট</a>।</p>
-<p><strong>Use case:</strong>  <strong>যে দলকে মাপা হলো:</strong>  <strong>সময়কাল:</strong> ___ থেকে ___ (2 সপ্তাহ ধরার চেষ্টা করো)  <strong>মেপেছেন:</strong>  <strong>পদ্ধতিতে সম্মতি দিয়েছেন:</strong></p>
-<h2 id="1-method">1. পদ্ধতি<a class="anchor" href="#1-method" title="Permanent link">#</a></h2>
+<p><strong>Use case:</strong>  <strong>Pilot এর দল:</strong>  <strong>তুলনার দল (একই কাজ, pilot চলাকালে tool নেই):</strong>  <strong>সময়কাল:</strong> ___ থেকে ___ (2 সপ্তাহ ধরার চেষ্টা করো)  <strong>মেপেছেন:</strong>  <strong>পদ্ধতিতে সম্মতি দিয়েছেন:</strong></p>
+<h2 id="1-method">1. পদ্ধতি<a class="anchor" aria-label="এই অংশের লিংক" href="#1-method">#</a></h2>
 <p>যেটা খাটে সেটা বেছে নাও। একটার বেশি হলে আরো ভালো।</p>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="bn/templates/baseline-capture.html#5f01f8cb" ><span>সিস্টেমের ডেটা (ওঁদের tool থেকে timestamp, volume)। পুরোনো ডেটাও চলে, আর এটাই সবচেয়ে তাড়াতাড়ি হয়</li>
@@ -114,7 +114,7 @@
 </ul>
 <p><strong>এই পদ্ধতি কেন:</strong></p>
 <p><strong>ডেটা কে টেনেছেন, কোন query বা রিপোর্ট দিয়ে:</strong> (রেখে দাও, শেষে এই একই জিনিস আবার চালাবে)</p>
-<h2 id="2-definitions">2. সংজ্ঞা<a class="anchor" href="#2-definitions" title="Permanent link">#</a></h2>
+<h2 id="2-definitions">2. সংজ্ঞা<a class="anchor" aria-label="এই অংশের লিংক" href="#2-definitions">#</a></h2>
 <p>মাপার আগে এগুলো ঠিক করে নাও। Baseline নিয়ে বেশিরভাগ তর্ক আসলে সংজ্ঞা নিয়ে তর্ক।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -157,21 +157,26 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="3-metrics">3. Metric<a class="anchor" href="#3-metrics" title="Permanent link">#</a></h2>
+<h2 id="3-metrics">3. Metric<a class="anchor" aria-label="এই অংশের লিংক" href="#3-metrics">#</a></h2>
+<p>তুলনার দলকেও একই রিপোর্ট দিয়ে, একই সময়কালে মাপো। ওদের কলাম ফাঁকা রাখবে শুধু তখনই, যখন সত্যিই দ্বিতীয় কোনো দল নেই, আর সেটা 4 নম্বর অংশে লিখে দেবে।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Metric</th>
 <th>উৎস</th>
-<th>নমুনার সংখ্যা</th>
-<th>মান</th>
-<th>ছড়ানো (range বা median)</th>
+<th>Pilot এর দল: নমুনার সংখ্যা</th>
+<th>Pilot এর দল: মান</th>
+<th>তুলনার দল: নমুনার সংখ্যা</th>
+<th>তুলনার দল: মান</th>
+<th>ছড়ানো (range, median বা standard deviation)</th>
 <th>নোট</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>প্রতি কাজে সময়</td>
+<td></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -185,9 +190,13 @@
 <td></td>
 <td></td>
 <td></td>
+<td></td>
+<td></td>
 </tr>
 <tr>
 <td>মাসে পরিমাণ</td>
+<td></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -201,9 +210,13 @@
 <td></td>
 <td></td>
 <td></td>
+<td></td>
+<td></td>
 </tr>
 <tr>
 <td>মানের স্কোর</td>
+<td></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -217,6 +230,8 @@
 <td></td>
 <td></td>
 <td></td>
+<td></td>
+<td></td>
 </tr>
 <tr>
 <td>ইউজার এর পরিশ্রম (survey)</td>
@@ -225,16 +240,53 @@
 <td></td>
 <td></td>
 <td></td>
+<td></td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="4-comparison-plan">4. তুলনার প্ল্যান<a class="anchor" href="#4-comparison-plan" title="Permanent link">#</a></h2>
-<ul>
-<li><strong>আগে পরে একই মানুষ, নাকি তুলনার জন্য আলাদা দল?</strong></li>
-<li><strong>Pilot এর শেষে মাপার সময়:</strong> কোন সপ্তাহগুলো</li>
-<li><strong>একই query, একই সংজ্ঞা:</strong> হ্যাঁ / না (না হলে, কেন)</li>
-</ul>
-<h2 id="5-caveats">5. সতর্কতা<a class="anchor" href="#5-caveats" title="Permanent link">#</a></h2>
+<p>যে metric নমুনা থেকে আসে (5% টিকেটের ওপর QA স্কোর, কোনো survey), সেটার নমুনার সংখ্যা আর একটা আইটেমের ছড়ানো লিখে রাখো। দুটোই লাগবে, যাতে guardrail এর margin এমনভাবে ঠিক করতে পারো যেটা নিছক কপালের ফেরে ভাঙবে না (হিসাবটা আছে <a href="../../bn/guide/10-delivery-methodology.html">মডিউল 10</a> এ)।</p>
+<h2 id="4-comparison-plan">4. তুলনার প্ল্যান<a class="anchor" aria-label="এই অংশের লিংক" href="#4-comparison-plan">#</a></h2>
+<p>শুধু একটা দলের আগে পরে মাপলে বোঝা যায় না কোনটা tool এর কাজ আর কোনটা ক্যালেন্ডারের। পারলে দুই রকম তুলনাই করো।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>প্রশ্ন</th>
+<th>উত্তর</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pilot এর দল: কারা, কয়জন, কীভাবে বাছা হলো</td>
+<td></td>
+</tr>
+<tr>
+<td>তুলনার দল: কারা, কয়জন, কেন ওদের সাথে তুলনা চলে</td>
+<td></td>
+</tr>
+<tr>
+<td>তুলনার দলকে কীভাবে tool থেকে দূরে রাখা হচ্ছে, আর ওরা কবে পাবে</td>
+<td></td>
+</tr>
+<tr>
+<td>Pilot এর শেষে মাপার সময় (দুই দলের জন্য একই সপ্তাহ)</td>
+<td></td>
+</tr>
+<tr>
+<td>দুই দল আর দুই সময়ের জন্যই একই query, একই সংজ্ঞা?</td>
+<td>হ্যাঁ / না (না হলে, কেন)</td>
+</tr>
+<tr>
+<td>কী রিপোর্ট করা হবে</td>
+<td>Pilot এর দলের বদল থেকে তুলনার দলের বদল বাদ দিয়ে যা থাকে</td>
+</tr>
+<tr>
+<td>তুলনার দল না থাকলে: কেন নেই, আর বদলে কী করবে (আরো লম্বা baseline, যাতে দেখা যায় সংখ্যাটা নিজে নিজেই কতটা নড়ে)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-caveats">5. সতর্কতা<a class="anchor" aria-label="এই অংশের লিংক" href="#5-caveats">#</a></h2>
 <p>কী কী কারণে এই baseline অন্যায্য হয়ে যেতে পারে?</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -266,7 +318,12 @@
 <td></td>
 </tr>
 <tr>
-<td>নমুনা ছোট</td>
+<td>নমুনা ছোট (guardrail এর margin তার নিজের noise এর মোটামুটি দ্বিগুণের চেয়ে সরু)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>তুলনার দল pilot এর দলের থেকে আলাদা (কাজের ধরন, অভিজ্ঞতা, শিফট)</td>
 <td></td>
 <td></td>
 </tr>
@@ -277,12 +334,12 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="6-sign-off">6. Sign off<a class="anchor" href="#6-sign-off" title="Permanent link">#</a></h2>
+<h2 id="6-sign-off">6. Sign off<a class="anchor" aria-label="এই অংশের লিংক" href="#6-sign-off">#</a></h2>
 <p>"আমরা একমত যে এটা একটা ন্যায্য baseline, আর চূড়ান্ত ফলাফলের জন্য ওপরের পদ্ধতিই ব্যবহার করা হবে।"</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Role</th>
+<th>রোল</th>
 <th>নাম</th>
 <th>তারিখ</th>
 </tr>
@@ -330,12 +387,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

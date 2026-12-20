@@ -33,9 +33,11 @@ Anything not listed as in scope is out of scope until a [change request](change-
 
 Capture starts in week 0, before anyone sees the new tool. Full method in the [baseline capture](baseline-capture.md).
 
-| Metric | Definition | How measured | Period | Sample size | Value | Agreed by |
-|--------|------------|--------------|--------|-------------|-------|-----------|
-| | | | | | | |
+| Metric | Definition | How measured | Period | Sample size | Pilot group value | Comparison group value | Agreed by |
+|--------|------------|--------------|--------|-------------|-------------------|------------------------|-----------|
+| | | | | | | | |
+
+**Comparison group:** who they are, how many, and how they're kept off the tool until the pilot ends. If there isn't one, say why.
 
 ## 5. Success measures (agreed before building)
 
@@ -55,6 +57,10 @@ For a guardrail, "minimum acceptable" is the limit. Cross it and the guardrail i
 - Below minimum OR any guardrail broken → stop and review
 
 **Measurement window:** which weeks count for the final numbers (usually the last two).
+
+**How the result is reported:** the pilot group's change, the comparison group's change over the same weeks, and the difference between them.
+
+**Guardrail noise:** for each guardrail that rests on a sample, the sample size per window, the spread of one item, and the margin between baseline and minimum. If the margin is under about twice the noise of the gap (2 × spread × √(2 ÷ sample size)), write down which you'll do: widen the margin, score a bigger sample, or recheck on a bigger sample before the guardrail counts as broken. A guardrail that counts confirmed cases (such as "zero wrong answers sent") needs none of this.
 
 **Who decides, and when:** name, meeting date.
 

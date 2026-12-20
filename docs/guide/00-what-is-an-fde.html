@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/guide/00-what-is-an-fde.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,15 +100,15 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Role</div>
-      <h1 id="00-what-an-fde-is">00. What an FDE is<a class="anchor" href="#00-what-an-fde-is" title="Permanent link">#</a></h1>
+      <h1 id="00-what-an-fde-is">00. What an FDE is<a class="anchor" aria-label="Link to this section" href="#00-what-an-fde-is">#</a></h1>
 <blockquote>
 <p><strong>Time:</strong> about 1 hour · <strong>Before this:</strong> nothing · <strong>You'll be able to:</strong> explain the role, how it differs from nearby jobs, and where your own gaps are</p>
 </blockquote>
 <p>This module is the map. It says what the job is, what a week looks like, and what you'll be held to. Every later module goes deep on one part of it.</p>
-<h2 id="the-short-version">The short version<a class="anchor" href="#the-short-version" title="Permanent link">#</a></h2>
+<h2 id="the-short-version">The short version<a class="anchor" aria-label="Link to this section" href="#the-short-version">#</a></h2>
 <p>A Forward Deployed Engineer is a software engineer who works embedded with a customer to get a product (usually an AI or data platform) delivering real value inside that customer's business. You code, you scope, you sell the next step, and you teach.</p>
 <p>The role was pioneered at Palantir, where engineers were "deployed forward" to work inside one customer. Now most AI labs and a lot of AI startups hire FDEs because the gap between "the model can do this" and "this company is actually doing this" is huge, and closing it takes engineering, not slides.</p>
-<h2 id="what-a-week-looks-like">What a week looks like<a class="anchor" href="#what-a-week-looks-like" title="Permanent link">#</a></h2>
+<h2 id="what-a-week-looks-like">What a week looks like<a class="anchor" aria-label="Link to this section" href="#what-a-week-looks-like">#</a></h2>
 <p>Roughly, on a live engagement:</p>
 <ul>
 <li><strong>Mon:</strong> status call with the customer champion, review last week's numbers, reprioritise</li>
@@ -117,7 +117,7 @@
 <li><strong>Fri:</strong> fix the worst issue, update the eval set, write the weekly update, flag risks</li>
 </ul>
 <p>Between engagements: qualify the next one, write reusable tooling, feed product gaps back to your own engineering team.</p>
-<h2 id="how-its-different-from-nearby-roles">How it's different from nearby roles<a class="anchor" href="#how-its-different-from-nearby-roles" title="Permanent link">#</a></h2>
+<h2 id="how-its-different-from-nearby-roles">How it's different from nearby roles<a class="anchor" aria-label="Link to this section" href="#how-its-different-from-nearby-roles">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -161,14 +161,14 @@
 </tbody>
 </table></div>
 <p>The FDE is the one person who is accountable for the thing actually working, in production, for real users, with numbers.</p>
-<h2 id="the-three-hats">The three hats<a class="anchor" href="#the-three-hats" title="Permanent link">#</a></h2>
+<h2 id="the-three-hats">The three hats<a class="anchor" aria-label="Link to this section" href="#the-three-hats">#</a></h2>
 <ol>
 <li><strong>Engineer.</strong> You write real code in an unfamiliar codebase under time pressure. Integrations, data plumbing, agent logic, evals, deployment.</li>
 <li><strong>Product person.</strong> You decide what to build first and what to say no to. You find the narrow slice that proves value fast.</li>
 <li><strong>Trusted advisor.</strong> You explain limits honestly, manage expectations, and help the customer's team own it after you leave.</li>
 </ol>
 <p>Most engineers are strong at hat one. The job is mostly won or lost on hats two and three.</p>
-<h2 id="where-fdes-come-from">Where FDEs come from<a class="anchor" href="#where-fdes-come-from" title="Permanent link">#</a></h2>
+<h2 id="where-fdes-come-from">Where FDEs come from<a class="anchor" aria-label="Link to this section" href="#where-fdes-come-from">#</a></h2>
 <p>Common backgrounds:</p>
 <ul>
 <li>Full stack or backend engineers who got tired of building features nobody uses</li>
@@ -177,7 +177,7 @@
 <li>Data engineers and ML engineers who want closer contact with the business</li>
 </ul>
 <p>If you've built a product end to end and talked to its users, you already have most of the raw material.</p>
-<h2 id="what-makes-it-hard">What makes it hard<a class="anchor" href="#what-makes-it-hard" title="Permanent link">#</a></h2>
+<h2 id="what-makes-it-hard">What makes it hard<a class="anchor" aria-label="Link to this section" href="#what-makes-it-hard">#</a></h2>
 <ul>
 <li>Every customer is different: stack, data quality, politics, security rules</li>
 <li>You rarely get clean requirements. You get "can AI help with our support queue?"</li>
@@ -185,7 +185,7 @@
 <li>Success is measured in the customer's numbers, not your commits</li>
 <li>You have to leave. Anything only you can run is a failure</li>
 </ul>
-<h2 id="what-youre-judged-on">What you're judged on<a class="anchor" href="#what-youre-judged-on" title="Permanent link">#</a></h2>
+<h2 id="what-youre-judged-on">What you're judged on<a class="anchor" aria-label="Link to this section" href="#what-youre-judged-on">#</a></h2>
 <p>Your manager and the customer will both look at the same short list. None of it is lines of code.</p>
 <ul>
 <li><strong>Did a number move?</strong> A measured result against a baseline that was agreed before the build</li>
@@ -195,13 +195,13 @@
 <li><strong>Did your own company learn something?</strong> Product feedback and a short internal case study</li>
 </ul>
 <p>The full lifecycle that gets you there is in <a href="../guide/17-completing-a-project.html">module 17</a>. What to do when it goes badly is in <a href="../guide/22-when-it-goes-wrong.html">module 22</a>.</p>
-<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Write the two sentence explanation of the FDE role you'd give a friend who isn't in tech. Read it out loud. If it has the word "solutions" in it, rewrite it.</li>
 <li>Take the last project you shipped. Write down the one number it was meant to move, who used it, and who owned it after you. Any blank is a gap this guide will help you close.</li>
 <li>Score yourself 1 to 5 on each of the three hats, with one piece of evidence for each score. Put the result at the top of your notes and pick your first three modules from it.</li>
 </ol>
-<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
 <li>A customer's VP says the pilot "went really well" and thanks you. There are no numbers and nobody on their side owns the system. Is the project done?</li>
 <li>A solutions engineer and an FDE both build a working prototype for the same customer. What's different about what each one is accountable for?</li>
@@ -217,12 +217,12 @@
 <li>Deep knowledge of the product and its limits, patterns from other deployments, a delivery method (narrow slice, baseline, agreed measures, evals), and time that is fully on this one problem. You don't bring better knowledge of their systems, so pair with them.</li>
 </ol>
 </details>
-<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">Real world<a class="anchor" aria-label="Link to this section" href="#real-world">#</a></h2>
 <ul>
 <li>Palantir built the role with "Delta" engineers deployed into one customer, paired with "Echo" staff who own the mission and adoption. See <a href="../real-world.html#1-palantir-invents-the-role">Real world #1</a></li>
 <li>Most AI pilots stall on integration and workflow, not model quality, which is why companies hire FDEs. See <a href="../real-world.html#2-most-ai-pilots-go-nowhere">#2</a></li>
 </ul>
-<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">You're done when<a class="anchor" aria-label="Link to this section" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/00-what-is-an-fde.html#12dfdc3d" ><span>You can explain the FDE role to a friend in two sentences</li>
 <li class="task"><label><input type="checkbox" data-key="guide/00-what-is-an-fde.html#a0cb1054" ><span>You can name which of the three hats is your weakest, and you've read the module that covers it</li>
@@ -257,12 +257,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # 07. Connecting to customer systems
 
-> **Time:** about 7 hours · **Before this:** modules 04, 06 · **You'll be able to:** connect a model to a customer's systems with narrow tools and real auth, and get it through a security review
+> **Time:** about 7 hours · **Before this:** module 04. It helps to have read 06, but the roadmap puts 06 after this one and you can follow this without it · **You'll be able to:** connect a model to a customer's systems with narrow tools and real auth, and get it through a security review
 
 The value is almost always in the customer's data and systems: their CRM, tickets, docs, warehouse, internal APIs. This module is about getting the model safely connected, and about the security review you'll go through before anyone lets you.
 
@@ -21,10 +21,10 @@ Two standard transports:
 
 Before you build, check if one exists. Many SaaS tools already ship official MCP servers.
 
-[Lab 06](../labs/06_mcp_server.py) is a small read only server over an orders table. Connecting it to Claude Code is one command:
+[Lab 06](../labs/06_mcp_server.py) is a small read only server over an orders table. Connecting it to Claude Code is one command. Run it from the `labs` folder. It has to be the venv's python, otherwise `mcp` is not importable and the server dies on start:
 
 ```bash
-claude mcp add orders -- python /full/path/to/06_mcp_server.py
+claude mcp add orders -- "$(pwd)/.venv/bin/python" "$(pwd)/06_mcp_server.py"
 ```
 
 A remote server is added with `claude mcp add --transport http <name> <url>`, and you sign in to it with `/mcp` inside the session.
@@ -61,7 +61,7 @@ What matters, in plain words:
 
 For a local stdio server none of this applies. It runs as the user, with whatever credentials are in their environment, so keep those credentials read only and narrow.
 
-[Lab 10](../labs/10_remote_mcp_auth.py) builds this: a remote server that refuses calls without a valid token for itself. In the Python SDK the pieces are a token verifier you write and an auth settings object where you set the issuer, your own server URL and the required scopes.
+[Lab 10](../labs/10_remote_mcp_auth.py) builds this: a remote server that refuses calls without a valid token for itself. Its demo sends no token, an unknown token and a token issued for a different audience, and each one gets a 401. In the Python SDK the pieces are a token verifier you write and an auth settings object where you set the issuer, your own server URL and the required scopes.
 
 ## Designing a good integration
 
@@ -119,7 +119,7 @@ The spec's [security best practices page](https://modelcontextprotocol.io/specif
 
 ## Security review (you will go through one)
 
-Start it in week zero. Bring two things: a filled in [security one pager](../templates/security-one-pager.md) and a data flow table. Here is what they look like for Harbor Freight. Everything below is an example for a fictional customer. On a real engagement every line must come from the real contract, the vendor's published terms and the real design.
+Start it in week zero. Bring two things: a filled in [security one pager](../templates/security-one-pager.md) and a data flow table. Here is what they look like for Harbor Freight, in short form. The full version is the [security one pager](../case-study/documents.md#10-security-one-pager) in the case study, and the two agree. Everything below is an example for a fictional customer. On a real engagement every line must come from the real contract, the vendor's published terms and the real design.
 
 ### Example one pager: Harbor Freight reply drafting pilot
 
@@ -128,24 +128,24 @@ Start it in week zero. Bring two things: a filled in [security one pager](../tem
 | What does it do? | Drafts replies for WISMO and damaged item tickets for 15 agents on Team B. An agent reviews and sends every reply | One sentence, and say what it can't do |
 | What data leaves our environment, and where does it go? | Ticket text, order status and tracking events, and the matching policy paragraphs are sent to Claude through Amazon Bedrock, inside Harbor Freight's own AWS account. Nothing goes to a system run by the vendor. Payment details and full addresses are never sent | Name the fields. "Customer data" is not an answer. Say what you strip before sending |
 | Is our data used for training? | Per Harbor Freight's AWS agreement and the Bedrock data handling documentation, clauses attached | Don't paraphrase from memory. Attach the current terms for the route you actually use and point at the clause |
-| Retention | Model side: per the attached AWS terms. Our side: drafts and tool call logs kept 90 days in Harbor Freight's own Postgres, then deleted | Two answers, always: the model provider's retention and yours |
+| Retention | Model side: per the attached AWS terms. Our side: prompts, tool calls and drafts kept 30 days in the service logs in Harbor Freight's AWS account, with email and phone masked, then deleted automatically | Two answers, always: the model provider's retention and yours |
 | Data residency | Service runs in Harbor Freight's own AWS account. The model is reached through Amazon Bedrock in the same account, in the region recorded in the platform decision ([module 05](05-platform-decisions.md)) | Name the region. If you don't know yet, say when you will |
-| Auth model | Agents sign in with company SSO. The MCP server accepts only tokens issued for it. Service to database uses a read only role | Draw the three parties from the diagram above |
-| Access control | Tools are read only. Queries are filtered by the agent's team. The database role can read two views, nothing else | Show the role's grants. Least privilege is something you can demonstrate |
-| Prompt injection | Ticket text is treated as untrusted. No tool can send, refund or change an order. Refund eligibility is computed in code. A human sends every reply | Don't claim it's solved. Say what the worst case is and why it's small |
-| Logging and audit | Every tool call logged with user, tool, arguments, row count, time. Support lead and security can read the log | Show a real log line |
+| Auth model | Agents sign in to Zendesk with company single sign on. The drafting service checks the Zendesk session and group. The model is called with the service's IAM role, so there is no model API key. Service to database uses a read only account on the replica | Say who signs in, what the service checks, and which credential reaches each system. If you expose tools through a remote MCP server, draw the three parties from the diagram above |
+| Access control | Three tools, all read only. An order lookup by email must match the ticket requester and returns at most 5 orders. The database account can read one view on the orders replica, nothing else | Show the role's grants. Least privilege is something you can demonstrate |
+| Prompt injection | Ticket text is treated as untrusted. No tool can send, refund or change an order. Which tickets are eligible and the lookup limits are set in code, not in the prompt. A human sends every reply | Don't claim it's solved. Say what the worst case is and why it's small |
+| Logging and audit | Every draft logged with the agent's Zendesk id, the tools called, arguments, row count and time. The platform engineer and the security lead can read the log | Show a real log line |
 | Incident response | Feature flag turns drafting off for everyone in under a minute. Named contact on both sides. Post incident note within two working days | Name the off switch and who can press it |
-| Third party components | One MCP server we wrote (in their repo), versions pinned, no community servers | List every dependency that touches data |
+| Third party components | The drafting service and its three tools, written in their repo. Versions pinned, no community MCP servers or plugins | List every dependency that touches data |
 
 ### Example data flow table
 
 | Data | From | To | Stored? | Contains personal data? |
 |------|------|----|---------|-------------------------|
-| Ticket subject and body | Zendesk | Drafting service, then Claude on Amazon Bedrock (same AWS account) | Service: 90 days. Bedrock: per AWS terms | Yes (name, sometimes address in free text) |
-| Order status, tracking events | Orders DB (read only view) | Drafting service, then Claude on Amazon Bedrock | Service: 90 days | Order number only |
-| Policy paragraphs | Confluence (current policies space) | Retrieval index, then Claude on Amazon Bedrock | Index: until the page changes | No |
-| Draft reply | Claude on Amazon Bedrock | Zendesk sidebar | Service: 90 days | Yes |
-| Tool call audit log | MCP server | Harbor Freight Postgres | 1 year | User ID, order numbers |
+| Ticket subject and body | Zendesk | Drafting service, then Claude on Amazon Bedrock (same AWS account) | Service logs: 30 days, email and phone masked. Bedrock: per AWS terms | Yes (name, sometimes address in free text) |
+| Order status, items, ship date, tracking events | Orders replica (one read only view) | Drafting service, then Claude on Amazon Bedrock | Service logs: 30 days | Order number only |
+| Policy paragraphs | Confluence (current policies space) | Retrieval index, then Claude on Amazon Bedrock | Index: rebuilt nightly | No |
+| Draft reply | Claude on Amazon Bedrock | Zendesk sidebar | Service logs: 30 days. In Zendesk if the agent sends it | Customer's first name only |
+| Tool call log | Drafting service | Service logs in Harbor Freight's AWS account | 30 days | Agent's Zendesk id, order numbers |
 | Payment details | Orders DB | Nowhere. Not in the view | Not applicable | Not sent |
 
 That last row matters. Reviewers relax when you show what you deliberately left out.
@@ -164,9 +164,9 @@ When you don't know an answer in the review, say "I don't know, I'll confirm by 
 ## Practice
 
 1. Run [lab 06](../labs/06_mcp_server.py), connect it to a coding agent, ask a question and read the audit log. **Deliverable:** the audit log lines for your session
-2. Add two things to it: a `ToolAnnotations` read only hint on each tool, and a `request_refund_review` tool that only writes a row to a review table. **Deliverable:** the diff, and one paragraph on what the worst misuse of the new tool could be
+2. Lab 06 already labels its two tools with a read only hint. Add a third tool, `request_refund_review`, that only writes a row to a review table. It isn't read only, so give it honest annotations and a separate read and write database connection, and log it in the audit log. **Deliverable:** the diff, and one paragraph on what the worst misuse of the new tool could be
 3. Rewrite three bad tools from the table above for a system you know (your own ticket tracker is fine). **Deliverable:** name, description, parameters and example error for each
-4. Work through [lab 10](../labs/10_remote_mcp_auth.py): a remote server that rejects a call with no token, a call with a token for a different audience, and accepts a correct one. **Deliverable:** the three responses
+4. Work through [lab 10](../labs/10_remote_mcp_auth.py). Run its demo and find the three refusals: no token, an unknown token, and a token issued for a different audience, each a 401. Then find where the audience is checked (the verifier reports which server the token was issued for, and the SDK compares that with this server's URL), and explain what an attacker could do if that check were switched off. **Deliverable:** the demo output and your explanation
 5. Fill in the [security one pager](../templates/security-one-pager.md) and a data flow table for your own project. Give it to a colleague to attack for 20 minutes. **Deliverable:** the one pager plus the questions you couldn't answer
 
 ## Check yourself
@@ -197,6 +197,6 @@ When you don't know an answer in the review, say "I don't know, I'll confirm by 
 ## You're done when
 
 - [ ] You've built and used an MCP server with narrow tools, capped results and an audit log
-- [ ] You've run a remote server that rejects a token issued for a different audience
+- [ ] You've run lab 10 and seen a token issued for a different audience get a 401, and you can point at the check that does it
 - [ ] You can explain, without notes, why a server must not pass a user's token on to another service
 - [ ] You've filled in a security one pager and data flow table for your own project and survived a colleague's questions

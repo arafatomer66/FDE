@@ -54,6 +54,20 @@ Which features does the use case need?
 
 List them, mark each as must have or nice to have, then check every must have against the entry point you picked.
 
+**The same list for any provider.** The examples in this course use Claude, but the customer may already have a contract with someone else, and the concepts carry over. Parameter names don't, so I'm not listing other vendors' names here. Look each one up in that provider's docs. This is what to look for:
+
+| Concept | What to look for in any provider's docs | The question that catches people out |
+|---------|------------------------------------------|--------------------------------------|
+| Structured output | A way to pass a JSON schema and get output that is guaranteed to parse against it | Is it enforced by the API, or is it only "please reply in JSON"? Which parts of JSON schema are unsupported? |
+| Tool use | Tool definitions with a name, description and input schema, and a response that tells you which tool the model wants and with what arguments | Can it ask for several tools in one turn? How do you send an error back as a tool result? |
+| Prompt caching | A discount on input tokens when a request starts with the same prefix as an earlier one | Is it automatic or do you mark the prefix? Minimum size, lifetime, and does writing to the cache cost extra? Which usage field proves a read happened? |
+| Batch | An asynchronous endpoint for many requests at a lower price | The discount, the longest it can take, how results are matched to requests, and whether it exists on the customer's cloud route |
+| Citations | Answers returned with pointers to the exact passage of the document you supplied | Does the API return the quoted span, or do you have to ask for quotes in the prompt and check them yourself? |
+| Effort or reasoning control | A setting for how much the model reasons before answering | Can it be turned off or capped on this model? Are reasoning tokens billed, and do they count toward the output limit? What's the default? |
+| MCP | Whether the provider's API or agent tooling can connect to MCP servers, local, remote or both | Who runs the connection, your code or the provider's servers? That decides whose network has to reach the customer's system |
+
+Two habits make a later switch cheap. Keep everything provider specific in one thin module (client, model ID, parameter names, how usage is read). And keep the eval set provider neutral, because rerunning it is the only honest way to compare two vendors on the customer's own work.
+
 ## 3. Model
 
 Most providers have a tier ladder: a fast cheap model, a balanced middle model, and a top model for the hardest work. With Claude today that's Haiku, Sonnet and Opus (plus Fable at the very top). Names change every few months, the method below doesn't.
@@ -68,7 +82,7 @@ How to pick:
 
 On step 5: current Claude models think adaptively, and you control depth with an **effort** setting (`low` to `max`) instead of switching thinking on or off. On Opus 5.5 thinking can't be disabled at all. So the grid you test is model × effort, not just model. A strong model at `low` effort is often a better deal than a cascade of two models, and one model is simpler to run. Defaults differ between models, so always set effort explicitly in the eval and in production.
 
-Lab [`05_eval_harness.py`](../labs/05_eval_harness.py) does the model part: `MODEL=claude-haiku-5-5 python 05_eval_harness.py`.
+Lab [`05_eval_harness.py`](../labs/05_eval_harness.py) does both: `MODEL=claude-haiku-5-5 python 05_eval_harness.py --effort low`.
 
 Also check: rate limits on the customer's plan, how each model draws on that limit, latency for user facing paths, whether the model is available on their route and region, and any data retention condition attached to the model. As I write this the top tier Fable models require 30 day retention, so a customer with a zero retention agreement can't use them without Anthropic's sign off.
 
@@ -148,7 +162,7 @@ Things worth copying from that record: the big choices have a rejected alternati
 
 1. Fill in the decision record for a use case you know: an internal HR policy assistant for 2,000 employees at a company that buys everything through Google Cloud. Deliverable: the record, one page, with a rejected alternative for each of the four decisions
 2. Pick three features your use case needs. For each, find its page in the provider's docs and write down which routes it's available on and the date you checked. Deliverable: a 3 row table with links
-3. Run lab 05 on three models. Then add an effort setting to the classifier call and run one model at two effort levels. Deliverable: a grid of accuracy, p50 latency and cost per ticket, with your pick circled and one sentence why
+3. Run lab 05 on three models. Then sweep effort. The harness takes `--effort` and `--save`, so run the cheapest model that looked viable at `low`, `medium` and `high` on the same tickets, save each run, and use `--compare` on the pairs to see which differences are more than noise. Deliverable: a grid of model and effort against accuracy with its interval, p50 latency and cost per ticket, your pick circled, and two sentences: why that cell, and which more expensive cells bought nothing you can tell apart from noise
 4. Take your record from task 1 and write the "revisit when" triggers as things you could actually detect (a metric, an event). Deliverable: the triggers, each with who would notice
 
 ## Check yourself

@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/guide/02-engineering-foundations.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link active" aria-current="page" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,12 +100,12 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Build</div>
-      <h1 id="02-engineering-foundations">02. Engineering foundations<a class="anchor" href="#02-engineering-foundations" title="Permanent link">#</a></h1>
+      <h1 id="02-engineering-foundations">02. Engineering foundations<a class="anchor" aria-label="Link to this section" href="#02-engineering-foundations">#</a></h1>
 <blockquote>
 <p><strong>Time:</strong> about 30 hours if you're filling gaps (reading 2, practice 28) · <strong>Before this:</strong> modules 00, 01 · <strong>You'll be able to:</strong> get productive in a customer's stack, in their repo and their cloud, within a day or two</p>
 </blockquote>
 <p>You'll land in codebases you've never seen, in languages you didn't pick. The goal isn't to master everything, it's to be productive anywhere within a day or two. This module is a checklist of what you need, plus how each item shows up on a real engagement.</p>
-<h2 id="languages">Languages<a class="anchor" href="#languages" title="Permanent link">#</a></h2>
+<h2 id="languages">Languages<a class="anchor" aria-label="Link to this section" href="#languages">#</a></h2>
 <ul>
 <li><strong>Python:</strong> most AI tooling, data work, scripts, notebooks. Must have.</li>
 <li><strong>TypeScript / JavaScript:</strong> frontends, Node services, a lot of MCP servers and internal tools. Must have.</li>
@@ -130,7 +130,7 @@
 </code></pre></div>
 
 <p>If you can't write that without looking things up, that's the gap to close first.</p>
-<h2 id="backend-and-apis">Backend and APIs<a class="anchor" href="#backend-and-apis" title="Permanent link">#</a></h2>
+<h2 id="backend-and-apis">Backend and APIs<a class="anchor" aria-label="Link to this section" href="#backend-and-apis">#</a></h2>
 <ul>
 <li>REST and JSON, auth headers, pagination, rate limits</li>
 <li>Retries with backoff: know how they work, and know when your client library already does them so you don't stack a second loop on top (the Anthropic SDK retries for you, see module 04)</li>
@@ -139,7 +139,7 @@
 <li>Queues (SQS, Pub/Sub, Kafka, RabbitMQ) for long running and async jobs</li>
 <li>Writing a small service fast: FastAPI or Express, with a health check and logs</li>
 </ul>
-<h2 id="data">Data<a class="anchor" href="#data" title="Permanent link">#</a></h2>
+<h2 id="data">Data<a class="anchor" aria-label="Link to this section" href="#data">#</a></h2>
 <ul>
 <li>Getting data out of messy places: Postgres, MySQL, Snowflake, BigQuery, S3, SharePoint, Google Drive, Confluence, PDFs, spreadsheets</li>
 <li>Cleaning and chunking documents</li>
@@ -159,7 +159,7 @@ Why:      look up order status for the ticket being answered
 Owner:    (my name), approved by (support lead)
 </code></pre></div>
 
-<h2 id="cloud-and-infra">Cloud and infra<a class="anchor" href="#cloud-and-infra" title="Permanent link">#</a></h2>
+<h2 id="cloud-and-infra">Cloud and infra<a class="anchor" aria-label="Link to this section" href="#cloud-and-infra">#</a></h2>
 <ul>
 <li>At least one cloud well (AWS, GCP or Azure): IAM, compute, storage, networking basics, secrets manager</li>
 <li>Docker, and reading a Kubernetes manifest</li>
@@ -168,14 +168,14 @@ Owner:    (my name), approved by (support lead)
 <li>The managed model offerings on each cloud. Lots of enterprises only buy models through their cloud</li>
 </ul>
 <p>On that last point, learn the names properly, because customers use them loosely. For Claude as of December 2026: on AWS there's Amazon Bedrock (run by AWS) and Claude Platform on AWS (run by Anthropic, billed through AWS). On Google Cloud there's Vertex AI and an Anthropic managed offering. On Azure it's Microsoft Foundry. They use different client classes and different model ID formats, and features differ between them. Module 05 has a comparison table and the habit that matters: check each feature's availability for your route in the docs before you design around it.</p>
-<h2 id="identity-and-security">Identity and security<a class="anchor" href="#identity-and-security" title="Permanent link">#</a></h2>
+<h2 id="identity-and-security">Identity and security<a class="anchor" aria-label="Link to this section" href="#identity-and-security">#</a></h2>
 <ul>
 <li>OAuth 2.0 and OIDC flows, service accounts, API keys and how to rotate them</li>
 <li>SSO (SAML, OIDC) because enterprise apps all sit behind it</li>
 <li>Least privilege. Never ask for more access than the pilot needs</li>
 <li>PII, data residency, retention. Know the words and what they mean for design</li>
 </ul>
-<h2 id="working-in-someone-elses-repo">Working in someone else's repo<a class="anchor" href="#working-in-someone-elses-repo" title="Permanent link">#</a></h2>
+<h2 id="working-in-someone-elses-repo">Working in someone else's repo<a class="anchor" aria-label="Link to this section" href="#working-in-someone-elses-repo">#</a></h2>
 <ul>
 <li>Read the README, CI config, and the last 50 commits before touching anything</li>
 <li>Run the tests first. Know what green looks like</li>
@@ -192,14 +192,14 @@ Owner:    (my name), approved by (support lead)
 <li>Trace one real request end to end and write down the files it touches</li>
 <li>Open a tiny PR (a typo, a doc fix, a flaky test) to learn their review process before the PR that matters</li>
 </ol>
-<h2 id="observability">Observability<a class="anchor" href="#observability" title="Permanent link">#</a></h2>
+<h2 id="observability">Observability<a class="anchor" aria-label="Link to this section" href="#observability">#</a></h2>
 <ul>
 <li>Structured logs, metrics, traces</li>
 <li>Being able to answer "what happened to request X?" in under five minutes</li>
 <li>Dashboards the customer can read without you</li>
 <li>OpenTelemetry basics: a trace is one request's journey, a span is one step in it. Most enterprise monitoring tools accept it, and it's how you'll trace agent runs in module 12</li>
 </ul>
-<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Clone three open source projects in languages you don't use daily. For each, get tests running and make one small fix within 4 hours. Deliverable: three merged or ready PRs, and your notes on what slowed you down</li>
 <li>Build a small FastAPI service that pulls from a public API, stores to Postgres, and exposes a search endpoint. Dockerise it, deploy it to a cloud of your choice. Deliverable: a URL, a health check, and a README someone else could deploy from</li>
@@ -208,7 +208,7 @@ Owner:    (my name), approved by (support lead)
 <li>Write the baseline SQL above against a sample tickets table you create, then add a breakdown by week. Deliverable: the query and its output</li>
 <li>Write a data access request like the one above for a system you know. Deliverable: the request, short enough to read in one minute</li>
 </ol>
-<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
 <li>The customer gives you admin access to the production database "to save time". What do you do?</li>
 <li>Your nightly job failed halfway and was rerun. This morning 300 customers have two copies of the same email. What was missing, and where would you add it?</li>
@@ -224,13 +224,13 @@ Owner:    (my name), approved by (support lead)
 <li>Which product exactly (Amazon Bedrock, or Claude Platform on AWS) and which models and region they have enabled. Then: which features does the use case need, so you can check each against that route. The client class, model ID format and feature set all depend on the answer.</li>
 </ol>
 </details>
-<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">Real world<a class="anchor" aria-label="Link to this section" href="#real-world">#</a></h2>
 <ul>
 <li>A coding agent deleted a production database, and the platform's fix afterwards was to separate development and production databases automatically. Least privilege and separate environments are the foundations that stop this. See <a href="../real-world.html#9-a-coding-agent-deletes-production">Real world #9</a></li>
 <li>MIT's study blamed stalled AI pilots on integration, not model quality. Integration is exactly this module: their APIs, their data, their auth, their repo. See <a href="../real-world.html#2-most-ai-pilots-go-nowhere">#2</a></li>
 <li>Palantir's forward deployed engineers take a platform into one customer and bend it to fit. You can only do that if you're quick in someone else's stack. See <a href="../real-world.html#1-palantir-invents-the-role">#1</a></li>
 </ul>
-<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">You're done when<a class="anchor" aria-label="Link to this section" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/02-engineering-foundations.html#5bd0f09b" ><span>You can stand up a service, a DB, and auth on a cloud in an afternoon</li>
 <li class="task"><label><input type="checkbox" data-key="guide/02-engineering-foundations.html#66d10811" ><span>You can get productive in a new repo in under a day</li>
@@ -238,7 +238,7 @@ Owner:    (my name), approved by (support lead)
 <li class="task"><label><input type="checkbox" data-key="guide/02-engineering-foundations.html#c43fcf27" ><span>You can explain idempotency with an example from your own code</li>
 <li class="task"><label><input type="checkbox" data-key="guide/02-engineering-foundations.html#46a7cd82" ><span>You can name the ways to reach your main model provider on each big cloud</li>
 </ul>
-      <nav class="prev-next"><a class="pn prev" href="../guide/24-inside-your-own-company.html"><small>Previous</small><span>24 · Inside your own company</span></a><a class="pn next" href="../guide/03-ai-capabilities-and-limits.html"><small>Next</small><span>03 · Capabilities and limits</span></a></nav>
+      <nav class="prev-next"><a class="pn prev" href="../guide/13-customer-skills.html"><small>Previous</small><span>13 · Customer skills</span></a><a class="pn next" href="../guide/03-ai-capabilities-and-limits.html"><small>Next</small><span>03 · Capabilities and limits</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/guide/02-engineering-foundations.md">Edit this page on GitHub</a>
         <span>MIT · FDE Field Guide</span>
@@ -268,12 +268,13 @@ Owner:    (my name), approved by (support lead)
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

@@ -85,12 +85,15 @@ Here's the shape. The numbers below are made up for the example, yours must be r
 ```markdown
 # Support reply copilot (pilot for Harbor Freight Co., a fictional example)
 
-Drafts first replies to "where is my order" tickets from order data and the
-delivery policy. An agent approves every reply before it is sent.
+Drafts first replies to "where is my order" and damaged item tickets from order
+data and the support policies. An agent approves every reply before it is sent.
 
 ## Result (example numbers)
-- Handle time on "where is my order" tickets: 7.8 min to 4.6 min, measured on
-  about 2,400 in scope tickets, 15 agents, 6 week pilot
+- Handle time on "where is my order" tickets: 7.8 min to 4.6 min (about 1,750
+  tickets). On damaged item tickets: 11.4 min to 7.9 min (about 650 tickets).
+  15 agents, 6 week pilot, two week measurement window
+- The other three teams, without the tool, stayed flat over the same weeks
+  (7.9 to 7.8 min and 11.6 to 11.8 min)
 - QA score 86 to 88 (guardrail held). Agents used the draft on 70% of eligible tickets
 - Cost: about 3 cents per draft
 
@@ -102,17 +105,19 @@ Diagram: link. Ticket to classifier to order lookup (read only tool) to
 draft with policy citations to human approval.
 
 ## Evals
-120 real tickets graded by the support lead. Accuracy 91%, bar was 85%.
-Run it: `python eval.py`. Known weak spot: tickets with two orders.
+151 real tickets graded by the customer's QA team. 143 pass (94.7%), the bar
+was 88% with zero wrong policy answers. Run it: `python eval.py`. Known weak
+spot: damaged item drafts sometimes ask for photos that are already attached.
 
 ## What I'd do next
-Damaged item tickets (scored second on the scorecard). Needs photo input.
+Auto routing by category (scored second on the scorecard, 72 of 90). It's the
+first write action, so it needs a new security review.
 
 ## How to run
 3 commands, sample data included.
 ```
 
-Why it works: the result comes first, the numbers have a sample size, the weak spot is admitted, and a stranger can run it.
+Why it works: the result comes first, the numbers have a sample size and a comparison group, the weak spot is admitted, and a stranger can run it.
 
 ## Your story
 

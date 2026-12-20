@@ -30,11 +30,11 @@
 
 এখান থেকে যা মাথায় রাখবে:
 
-- **Platform এর নিজের client class ব্যবহার করো.** এরপর `client.messages.create(...)` সবখানে একই রকম দেখায়
-- **Model ID এক জায়গা থেকে আরেক জায়গায় চলে না.** Model ID রাখো config এ, কোডে না
+- **Platform এর নিজের client class ব্যবহার করো।** এরপর `client.messages.create(...)` সবখানে একই রকম দেখায়
+- **Model ID এক জায়গা থেকে আরেক জায়গায় চলে না।** Model ID রাখো config এ, কোডে না
 - **"Bedrock" আর "Claude Platform on AWS" আলাদা product.** Google Cloud এর দুটো offering ও তাই (একটা Google চালায় Vertex AI নামে, আরেকটা চালায় Anthropic)। কাস্টমারকে জিজ্ঞেস করো ওদের contract এ কোনটা পড়ে। "Azure" মানে Microsoft Foundry, আর ওখানে প্রতিটা deployment এর জন্য একটা hosting option বাছতে হয়, যার উপর নির্ভর করে কোন ফিচার চলবে
-- **Route ভেদে ফিচার আলাদা, আর সেটা বদলায়.** নতুন আর beta ফিচার (batch, hosted agent, server side tool, কিছু model) প্রায়ই সব route এ থাকে না। আমি তোমাকে কোনো parity matrix দিচ্ছি না, কারণ এক মাসের মধ্যেই সেটা ভুল হয়ে যেত। সিদ্ধান্ত 2 এ তোমার তালিকার প্রতিটা ফিচারের জন্য platform docs এ সেই ফিচারের page খোলো আর তোমার route এর availability অংশটা পড়ো
-- **ডেটা সামলানোর নিয়মও আলাদা.** Anthropic যে route গুলো চালায় সেখানে Anthropic এর data terms খাটে। Bedrock আর Vertex AI তে cloud provider ই data processor, তাই পড়তে হবে ওদের terms। বিস্তারিত মডিউল 12 তে
+- **Route ভেদে ফিচার আলাদা, আর সেটা বদলায়।** নতুন আর beta ফিচার (batch, hosted agent, server side tool, কিছু model) প্রায়ই সব route এ থাকে না। আমি তোমাকে কোনো parity matrix দিচ্ছি না, কারণ এক মাসের মধ্যেই সেটা ভুল হয়ে যেত। সিদ্ধান্ত 2 এ তোমার তালিকার প্রতিটা ফিচারের জন্য platform docs এ সেই ফিচারের page খোলো আর তোমার route এর availability অংশটা পড়ো
+- **ডেটা সামলানোর নিয়মও আলাদা।** Anthropic যে route গুলো চালায় সেখানে Anthropic এর data terms খাটে। Bedrock আর Vertex AI তে cloud provider ই data processor, তাই পড়তে হবে ওদের terms। বিস্তারিত মডিউল 12 তে
 
 এই check টা pilot plan এ সই হওয়ার আগেই করো। সপ্তাহ 3 এ গিয়ে জানলে যে কাস্টমারের route এ batch নেই, দিনটা খারাপ যাবে।
 
@@ -54,6 +54,20 @@ Use case এ কোন ফিচারগুলো দরকার?
 
 তালিকা করো, প্রতিটার পাশে লেখো must have নাকি nice to have, তারপর প্রতিটা must have তোমার বাছা entry point এর সাথে মিলিয়ে দেখো।
 
+**যেকোনো provider এর জন্য একই তালিকা।** এই কোর্সের উদাহরণগুলো Claude দিয়ে, কিন্তু কাস্টমারের হয়তো আগে থেকেই অন্য কারও সাথে contract আছে। ধারণাগুলো সবখানেই খাটে। Parameter এর নাম খাটে না, তাই অন্য vendor দের নাম আমি এখানে লিখছি না। প্রতিটা ওই provider এর docs এ খুঁজে নাও। কী খুঁজবে সেটা এই:
+
+| ধারণা | যেকোনো provider এর docs এ কী খুঁজবে | যে প্রশ্নে মানুষ ধরা খায় |
+|---------|------------------------------------------|--------------------------------------|
+| Structured output | একটা JSON schema দেওয়ার উপায়, আর এমন output যা সেই schema অনুযায়ী parse হবেই, তার guarantee | এটা কি API নিজে enforce করে, নাকি শুধু "দয়া করে JSON এ উত্তর দাও"? JSON schema এর কোন কোন অংশ চলে না? |
+| Tool use | নাম, description আর input schema সহ tool definition, আর এমন response যা বলে দেয় model কোন tool চাইছে আর কোন argument দিয়ে | এক turn এ কি কয়েকটা tool চাইতে পারে? Error হলে সেটা tool result হিসেবে ফেরত পাঠাও কীভাবে? |
+| Prompt caching | আগের কোনো request এর মতো একই prefix দিয়ে request শুরু হলে input token এ ছাড় | এটা কি নিজে থেকেই হয়, নাকি prefix টা তোমাকে চিহ্ন দিয়ে দিতে হয়? সবচেয়ে কম কত বড় হতে হবে, কতক্ষণ টেকে, আর cache এ লিখতে কি বাড়তি খরচ? কোন usage field দেখে প্রমাণ হয় যে cache থেকে read হয়েছে? |
+| Batch | কম দামে অনেক request এর জন্য একটা asynchronous endpoint | ছাড় কত, সবচেয়ে বেশি কত সময় লাগতে পারে, result কীভাবে request এর সাথে মেলানো হয়, আর কাস্টমারের cloud route এ এটা আছে কিনা |
+| Citation | তোমার দেওয়া ডকুমেন্টের ঠিক কোন অংশ থেকে উত্তর এসেছে, সেটা দেখিয়ে দেওয়া উত্তর | API কি quote করা অংশটা নিজেই ফেরত দেয়, নাকি prompt এ quote চেয়ে তোমাকেই মিলিয়ে দেখতে হয়? |
+| Effort বা reasoning control | উত্তর দেওয়ার আগে model কতটা ভাববে তার একটা setting | এই model এ কি এটা বন্ধ করা যায় বা একটা সীমা বেঁধে দেওয়া যায়? Reasoning token এর কি বিল হয়, আর সেগুলো কি output limit এর মধ্যে গোনা হয়? Default কী? |
+| MCP | Provider এর API বা agent tooling MCP server এর সাথে জুড়তে পারে কিনা: local, remote নাকি দুটোই | Connection টা চালায় কে, তোমার কোড নাকি provider এর server? এটাই ঠিক করে কার network থেকে কাস্টমারের সিস্টেমে পৌঁছাতে হবে |
+
+দুটো অভ্যাস থাকলে পরে provider বদলানো সস্তা পড়ে। Provider এর নিজস্ব যা কিছু আছে সব একটা পাতলা মডিউলে রাখো (client, model ID, parameter এর নাম, usage কীভাবে পড়া হয়)। আর eval set টা রাখো provider নিরপেক্ষ, কারণ কাস্টমারের নিজের কাজের উপর দুই vendor কে সৎভাবে তুলনা করার একটাই উপায়: ওটা আবার চালানো।
+
 ## 3. Model
 
 বেশিরভাগ provider এর একটা tier এর সিঁড়ি থাকে: একটা দ্রুত সস্তা model, মাঝখানে একটা ভারসাম্যের model, আর সবচেয়ে কঠিন কাজের জন্য একটা সেরা model। Claude এ আজকের দিনে সেটা Haiku, Sonnet আর Opus (সাথে একদম উপরে Fable)। নাম কয়েক মাস পরপর বদলায়, নিচের পদ্ধতিটা বদলায় না।
@@ -68,7 +82,7 @@ Use case এ কোন ফিচারগুলো দরকার?
 
 ধাপ 5 নিয়ে: এখনকার Claude model গুলো adaptive ভাবে চিন্তা করে, আর thinking চালু বা বন্ধ করার বদলে তুমি গভীরতা ঠিক করো একটা **effort** setting দিয়ে (`low` থেকে `max`)। Opus 5.5 এ thinking বন্ধই করা যায় না। তাই তুমি যে grid টেস্ট করবে সেটা model × effort, শুধু model না। `low` effort এ একটা শক্তিশালী model প্রায়ই দুই model এর cascade এর চেয়ে ভালো সওদা, আর একটা model চালানোও সহজ। Model ভেদে default আলাদা, তাই eval এ আর production এ সবসময় effort স্পষ্ট করে সেট করো।
 
-Lab [`05_eval_harness.py`](../../labs/05_eval_harness.py) model এর অংশটা করে: `MODEL=claude-haiku-5-5 python 05_eval_harness.py`।
+ল্যাব [`05_eval_harness.py`](../../labs/05_eval_harness.py) দুটোই করে: `MODEL=claude-haiku-5-5 python 05_eval_harness.py --effort low`।
 
 আরও যা দেখে নেবে: কাস্টমারের plan এ rate limit, প্রতিটা model সেই limit থেকে কতটা খায়, ইউজারের সামনে থাকা path গুলোতে latency, ওদের route আর region এ model টা আছে কিনা, আর model এর সাথে data retention এর কোনো শর্ত জোড়া আছে কিনা। এটা লেখার সময় সবচেয়ে উপরের tier এর Fable model গুলোতে 30 দিনের retention লাগে। তাই যে কাস্টমারের zero retention agreement আছে, সে Anthropic এর sign off ছাড়া ওগুলো ব্যবহার করতে পারবে না।
 
@@ -94,7 +108,7 @@ Revisit when:  ___
 
 ## হাতে ধরে একটা উদাহরণ: Harbor Freight Co.
 
-Harbor Freight Co. এই কোর্সের উদাহরণ কাস্টমার: একটা logistics কোম্পানি, 60 জন সাপোর্ট agent, Zendesk এ মাসে প্রায় 40,000 টিকেট, order আছে Postgres এ, policy আছে Confluence এ। Slice one হলো "আমার order কোথায়" (WISMO) আর damaged item টিকেটের reply ড্রাফট, Team B এর 15 জন agent এর জন্য। নিচের সব নাম আর সংখ্যা উদাহরণের জন্য বানানো, আর [case study](../case-study/README.md) এর সাথে মেলে।
+Harbor Freight Co. এই কোর্সের উদাহরণ কাস্টমার: একটা logistics কোম্পানি, 60 জন সাপোর্ট agent, Zendesk এ মাসে প্রায় 40,000 টিকেট, order আছে Postgres এ, policy আছে Confluence এ। Slice one হলো "আমার order কোথায়" (WISMO) আর damaged item টিকেটের reply ড্রাফট, Team B এর 15 জন agent এর জন্য। নিচের সব নাম আর সংখ্যা উদাহরণের জন্য বানানো, আর [কেস স্টাডি](../case-study/README.md) এর সাথে মেলে।
 
 ```
 DECISION RECORD  ·  Harbor Freight reply drafts  ·  v1, pilot week 1
@@ -148,7 +162,7 @@ champion), Priya Nair (platform engineer, technical owner).
 
 1. তোমার চেনা একটা use case এর জন্য decision record টা পূরণ করো: একটা internal HR policy assistant, 2,000 কর্মীর জন্য, এমন কোম্পানিতে যারা সবকিছু Google Cloud দিয়ে কেনে। জমা দেবে: record টা, এক পাতায়, চার সিদ্ধান্তের প্রতিটার জন্য একটা বাতিল করা বিকল্প সহ
 2. তোমার use case এ লাগে এমন তিনটা ফিচার বাছো। প্রতিটার জন্য provider এর docs এ তার page খুঁজে বের করো, আর লিখে রাখো কোন কোন route এ সেটা আছে আর কোন তারিখে তুমি দেখেছ। জমা দেবে: link সহ 3 সারির একটা টেবিল
-3. তিনটা model এ lab 05 চালাও। তারপর classifier call এ একটা effort setting যোগ করো আর একটা model দুই effort level এ চালাও। জমা দেবে: accuracy, p50 latency আর প্রতি টিকেটে খরচের একটা grid, তোমার পছন্দটা গোল দাগ দেওয়া, সাথে এক বাক্যে কেন
+3. তিনটা model এ ল্যাব 05 চালাও। তারপর effort ঘুরিয়ে দেখো। Harness টা `--effort` আর `--save` নেয়। তাই যে সবচেয়ে সস্তা model টা চলার মতো মনে হয়েছে, সেটাকে একই টিকেটের উপর `low`, `medium` আর `high` এ চালাও, প্রতিটা run save করো, আর জোড়ায় জোড়ায় `--compare` চালিয়ে দেখো কোন পার্থক্যগুলো noise এর চেয়ে বেশি। জমা দেবে: model আর effort এর একটা grid, যাতে আছে interval সহ accuracy, p50 latency আর প্রতি টিকেটে খরচ, তোমার পছন্দটা গোল দাগ দেওয়া, সাথে দুই বাক্য: ওই ঘরটাই কেন, আর বেশি দামি কোন ঘরগুলো এমন কিছু দেয়নি যা noise থেকে আলাদা করা যায়
 4. কাজ 1 এর record টা নাও আর "revisit when" trigger গুলো এমনভাবে লেখো যেন সত্যিই ধরা যায় (একটা metric, একটা event)। জমা দেবে: trigger গুলো, প্রতিটার পাশে কে সেটা খেয়াল করবে
 
 ## নিজেকে যাচাই করো

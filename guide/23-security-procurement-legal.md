@@ -1,6 +1,6 @@
 # 23. Security, procurement and legal
 
-> **Time:** about 2.5 hours · **Before this:** modules 07, 12, 16 · **You'll be able to:** get a pilot through an enterprise's security review, paperwork and data access approval without losing weeks, and know which parts are yours
+> **Time:** about 2.5 hours · **Before this:** module 07. It helps to have read 12 and 16, but the roadmap puts them later and you can follow this without them · **You'll be able to:** get a pilot through an enterprise's security review, paperwork and data access approval without losing weeks, and know which parts are yours
 
 In an enterprise, the build is rarely what makes a pilot late. The wait is: for a security review, a signature, or access to data. You don't own these processes, but you're usually the only person who can see all of them at once. This module is how they go and how to keep them moving.
 
@@ -30,6 +30,8 @@ The order differs between companies, but the pieces are much the same:
 7. **Access provisioning.** Accounts, VPN, service accounts, data. Often a separate queue with its own approvals
 
 These run partly in parallel and each has its own owner. Nobody at the customer is watching all seven. That's the gap you fill.
+
+For a feel of the order and the waits, here is how the fictional Harbor Freight pilot went (full table in the [case study](../case-study/README.md#before-week-0-the-paperwork)): NDA and supplier onboarding started a month before week 0, the master agreement was signed the Friday before, the security questionnaire arrived in week 0, the one pager went out the day the use case was chosen, approval for a limited read only pilot came at the end of week 1, the pilot order form was signed with the pilot plan, and approval for production took until week 6. That was a fast one, because the model ran in the customer's own cloud account and no new data processing agreement was needed.
 
 ## The documents, at concept level
 
@@ -79,7 +81,7 @@ The right answers depend on your product, the plan the customer is on and the co
 
 You can't make a security team go faster. You can stop them waiting on you, and stop the tracks waiting on each other.
 
-- **Start in week 0.** Send the one pager and data flow before kickoff. Ask at kickoff: "What reviews does this need, who owns each, and what do they need from us?"
+- **Start before the kickoff.** Ask the security contact how their review works and who does it. If the use case is already agreed, send the one pager and data flow then. If it isn't, send one page on where the model would run, and send the one pager the day the use case is chosen. Ask at kickoff: "What reviews does this need, who owns each, and what do they need from us?"
 - **Run tracks in parallel.** Security review, legal paperwork, access provisioning and baseline capture don't depend on each other. Start all of them at once. Build on sample or synthetic data while they run
 - **A named owner on each side for each track.** "IT is looking at it" isn't an owner. A name and a date is
 - **Ask for the process, then the date.** "What are the steps, and where are we in them?" gets you further than "when will it be done?"
@@ -103,23 +105,23 @@ Data access is a negotiation, and the other side's job is to say no to anything 
 
 ### Worked example: the Harbor Freight request
 
-Fictional. The people are the cast of the [case study](../case-study/documents.md): Alex Rivera is the FDE, Priya Nair the platform engineer, Tom Becker the IT security lead.
+Fictional. The people are the cast of the [case study](../case-study/documents.md): Alex Rivera is the FDE, Sam Kowalski the database administrator who owns the orders DB, Priya Nair the platform engineer and Zendesk admin, Tom Becker the IT security lead.
 
 > **Subject: Data access request for the support drafts pilot (read only, 6 weeks)**
 >
-> **What we need.** Read only access to the orders database, limited to these fields: order ID, order date, item names, shipping status, carrier, tracking number, delivery date. We do not need payment details, full addresses or customer account data.
+> **What we need.** Read only access to the orders database, limited to these fields: order ID, order status, item names, ship date, carrier, tracking number. We do not need payment details, full addresses or customer account data.
 >
 > **Why.** To draft replies to "where is my order" and damaged item tickets, the assistant needs to look up the order mentioned in the ticket. Each field above appears in a reply or decides which policy applies.
 >
-> **How.** A dedicated service account, read only, restricted to a view with only these fields. Used only by the drafting service running in your own AWS account. Every query logged.
+> **How.** A dedicated service account, read only, on the read replica (not production), restricted to one view with only these fields. Used only by the drafting service running in your own AWS account. Every query logged.
 >
 > **For how long.** The six week pilot. Access is removed at handover unless you decide to scale.
 >
-> **In the meantime.** A masked export of 200 orders would let us start building this week.
+> **In the meantime.** A masked export of 200 orders would let us start building this week. (They got it, and needed it: the account took 6 working days against a promised 2.)
 >
-> **Who.** Requested by me (Alex Rivera, FDE). Technical contact: Priya Nair, platform engineer. Approval: Tom Becker, IT security lead.
+> **Who.** Requested by me (Alex Rivera, FDE). Database owner: Sam Kowalski, DBA. Technical contact: Priya Nair, platform engineer. Security approval: Tom Becker, IT security lead.
 
-If they come back with less than you asked for, take it and start. A view with five of seven fields this week beats seven fields in a month. Note the gap as a risk and keep going.
+If they come back with less than you asked for, take it and start. A view with four of six fields this week beats six fields in a month. Note the gap as a risk and keep going.
 
 ## The tracker
 
@@ -127,17 +129,18 @@ One table, updated twice a week, linked from the weekly update. This is the sing
 
 | # | Track | Item | Customer owner | Our owner | Needed by | Status | Next step | Blocker |
 |---|-------|------|----------------|-----------|-----------|--------|-----------|---------|
-| 1 | Legal | NDA | Legal counsel | Account manager | Before kickoff | Signed | None | None |
-| 2 | Procurement | Vendor onboarding | Procurement | Account manager | Week 0 | In progress | Tax form sent, waiting for confirmation | None |
-| 3 | Security | Questionnaire | Tom Becker (IT security lead) | Our security team, FDE for deployment questions | Week 1 | In progress | 12 deployment questions with FDE, due Wednesday | None |
-| 4 | Security | Architecture and data flow call | Tom Becker | FDE | Week 1 | Booked | Thursday | None |
-| 5 | Privacy | DPA | Legal counsel | Our legal team | Before real data | In review | Their comments expected | Waiting on customer |
-| 6 | Legal | SOW | Dana Whitfield (COO) | Account manager | Before week 1 | Signed | None | None |
-| 7 | Access | Masked sample of 200 orders | Priya Nair (platform engineer) | FDE | Week 0 | Done | None | None |
-| 8 | Access | Read only service account, orders view | Priya Nair | FDE | Week 1 | Requested | Needs item 3 approved | Depends on 3 |
-| 9 | Access | Zendesk sandbox and app install rights | Marcus Oyelaran (support lead) | FDE | Week 1 | Done | None | None |
+| 1 | Legal | NDA | Legal counsel | Nina Brandt (account lead) | Before kickoff | Signed | None | None |
+| 2 | Procurement | Vendor onboarding | Procurement | Nina Brandt | Week 0 | Done | None | None |
+| 3 | Legal | Master services agreement | Legal counsel | Our legal team | Before week 0 | Signed | None | None |
+| 4 | Security | Questionnaire | Tom Becker (IT security lead) | Our security team, FDE for deployment questions | Week 1, Tue | In progress | 12 deployment questions with FDE, due Tuesday | None |
+| 5 | Security | Architecture and data flow call | Tom Becker | FDE | Week 1, Thu | Booked | Thursday | None |
+| 6 | Privacy | Is a new DPA needed? | Legal counsel | Our legal team, Nina Brandt | Before real data | Answer expected Wednesday | Likely no: the model runs in their own AWS account under their existing AWS agreement, and our services contract covers the FDE's access | Waiting on customer |
+| 7 | Legal | Pilot order form (the SOW) | Dana Whitfield (COO), Li Chen (CFO) | Nina Brandt | Week 1, Mon | Signed with the pilot plan | None | None |
+| 8 | Access | Masked sample of 200 orders | Sam Kowalski (DBA) | FDE | Week 1, Mon | Done | None | None |
+| 9 | Access | Read only service account, one view on the orders replica | Sam Kowalski | FDE | Week 1, Tue | Late. Requested week 0, Fri | Marcus asked to help unblock | Depends on 4 and 5 for use with real data |
+| 10 | Access | Zendesk sandbox and sidebar app install rights | Priya Nair (platform engineer, Zendesk admin) | FDE | Week 2, Tue | Not started | Install after pilot approval | Depends on 4 and 5 |
 
-The rows are a made up example for Harbor Freight Co. Notice row 8 depends on row 3. Finding those dependencies early is the point of the tracker. The security side of it, filled in, is the [security one pager](../case-study/documents.md#10-security-one-pager) in the case study documents.
+The rows are a made up example for Harbor Freight Co., as the tracker stood in the middle of week 1. They agree with the [case study](../case-study/documents.md): no new DPA was needed in the end, Sam owns the orders database, and Priya is the Zendesk admin. Notice rows 9 and 10 depend on rows 4 and 5. Finding those dependencies early is the point of the tracker. The security side of it, filled in, is the [security one pager](../case-study/documents.md#10-security-one-pager) in the case study documents.
 
 ## Practice
 

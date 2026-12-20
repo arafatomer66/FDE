@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../guide/16-regulated-industries.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link active" aria-current="page" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,7 +100,7 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">ডেলিভারি</div>
-      <h1 id="16-regulated-industries-and-compliance">16. কড়া নিয়মের ইন্ডাস্ট্রি আর compliance<a class="anchor" href="#16-regulated-industries-and-compliance" title="Permanent link">#</a></h1>
+      <h1 id="16-regulated-industries-and-compliance">16. কড়া নিয়মের ইন্ডাস্ট্রি আর compliance<a class="anchor" aria-label="এই অংশের লিংক" href="#16-regulated-industries-and-compliance">#</a></h1>
 <blockquote>
 <p><strong>সময়:</strong> প্রায় 2 ঘণ্টা · <strong>আগে পড়ো:</strong> মডিউল 07, 12 · <strong>শেষে পারবে:</strong> মূল framework গুলো চিনতে, প্রথম সপ্তাহেই compliance নিয়ে ঠিক প্রশ্নগুলো করতে, আর এমন একটা model card লিখতে যেটা risk টিম রিভিউ করতে পারে</p>
 </blockquote>
@@ -108,7 +108,7 @@
 <blockquote>
 <p>এটা কাজ চালানোর মতো একটা পরিচিতি, আইনি পরামর্শ না। সবসময় কাস্টমার এর legal, risk আর compliance এর লোকদের সাথে মিলে কাজ করো।</p>
 </blockquote>
-<h2 id="the-frameworks-youll-hear-about">যে framework গুলোর নাম বারবার শুনবে<a class="anchor" href="#the-frameworks-youll-hear-about" title="Permanent link">#</a></h2>
+<h2 id="the-frameworks-youll-hear-about">যে framework গুলোর নাম বারবার শুনবে<a class="anchor" aria-label="এই অংশের লিংক" href="#the-frameworks-youll-hear-about">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -165,17 +165,17 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="questions-to-ask-in-week-one">প্রথম সপ্তাহে যে প্রশ্নগুলো করবে<a class="anchor" href="#questions-to-ask-in-week-one" title="Permanent link">#</a></h2>
+<h2 id="questions-to-ask-in-week-one">প্রথম সপ্তাহে যে প্রশ্নগুলো করবে<a class="anchor" aria-label="এই অংশের লিংক" href="#questions-to-ask-in-week-one">#</a></h2>
 <ul>
 <li>কোন কোন ধরনের ডেটা scope এ আছে (public, internal, confidential, PII, health, card)?</li>
 <li>কোন vendor আর সার্ভিস আগে থেকেই অনুমোদিত? model এ পৌঁছানোর কোনো অনুমোদিত রাস্তা আছে (ওদের cloud, কোনো gateway)?</li>
-<li>DPIA, model risk review, বা AI governance board এর সাইন অফ লাগবে? কত দিন লাগে?</li>
+<li>DPIA, model risk রিভিউ, বা AI governance board এর সাইন অফ লাগবে? কত দিন লাগে?</li>
 <li>Data residency নিয়ে কোনো শর্ত আছে?</li>
 <li>prompt, output আর log কত দিন রাখা যাবে, তার নিয়ম কী?</li>
 <li>ইউজার বা শেষ কাস্টমারকে কি জানাতে হবে যে তারা AI এর সাথে কাজ করছে?</li>
 <li>go live এ সাইন অফ কে দেয়?</li>
 </ul>
-<h2 id="design-patterns-that-make-compliance-easier">যে ডিজাইন প্যাটার্নগুলো compliance সহজ করে<a class="anchor" href="#design-patterns-that-make-compliance-easier" title="Permanent link">#</a></h2>
+<h2 id="design-patterns-that-make-compliance-easier">যে ডিজাইন প্যাটার্নগুলো compliance সহজ করে<a class="anchor" aria-label="এই অংশের লিংক" href="#design-patterns-that-make-compliance-easier">#</a></h2>
 <ul>
 <li><strong>Data minimisation:</strong> কাজটার জন্য যে ফিল্ডগুলো লাগে শুধু সেগুলোই পাঠাও। পারলে PII model এ পৌঁছানোর আগেই redact বা tokenise করে দাও</li>
 <li><strong>সিদ্ধান্ত নেবে মানুষ:</strong> কারো টাকা, স্বাস্থ্য, চাকরি বা আইনি অবস্থানে প্রভাব ফেলে এমন যেকোনো কিছুতে AI সুপারিশ করবে, মানুষ সিদ্ধান্ত নেবে। দুটোই log করো</li>
@@ -184,7 +184,7 @@
 <li><strong>শুধু অনুমোদিত রাস্তা:</strong> কাস্টমার এর অনুমোদিত cloud বা gateway, region আর retention সেটিং ব্যবহার করো</li>
 <li><strong>Model documentation:</strong> তোমার সিস্টেমের জন্য একটা ছোট "model card": উদ্দেশ্য, ডেটা, eval, জানা সীমাবদ্ধতা, monitoring</li>
 </ul>
-<h2 id="a-model-card-example">model card এর একটা উদাহরণ<a class="anchor" href="#a-model-card-example" title="Permanent link">#</a></h2>
+<h2 id="a-model-card-example">model card এর একটা উদাহরণ<a class="anchor" aria-label="এই অংশের লিংক" href="#a-model-card-example">#</a></h2>
 <p>model card হলো এক বা দুই পাতার একটা ডকুমেন্ট। এটা রিভিউয়ারকে বলে দেয় সিস্টেমটা কী, কীসের ওপর টেস্ট হয়েছে আর কোথায় দুর্বল। risk আর compliance টিম একটা ডকুমেন্ট রিভিউ করতে পারে। ডেমো রিভিউ করতে পারে না। তাই এমন একজন পাঠকের জন্য লেখো যে বুদ্ধিমান, সন্দেহপ্রবণ, কিন্তু ইঞ্জিনিয়ার না।</p>
 <p>কাল্পনিক Harbor Freight Co. এর pilot এর জন্য উদাহরণ (এটা কোনো regulated ফার্ম না, তবে আকারটা একই। প্রতিটা সংখ্যা বানানো, আর <a href="../../bn/case-study/index.html">কেস স্টাডি</a> এর সাথে মেলে):</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -197,11 +197,11 @@
 <tbody>
 <tr>
 <td><strong>সিস্টেমের নাম আর owner</strong></td>
-<td>সাপোর্ট রিপ্লাই ড্রাফট করার assistant। Business owner: support lead। Technical owner: platform engineer</td>
+<td>সাপোর্ট রিপ্লাই ড্রাফট করার assistant। Business owner: সাপোর্ট lead। Technical owner: platform ইঞ্জিনিয়ার</td>
 </tr>
 <tr>
 <td><strong>উদ্দেশ্য</strong></td>
-<td>"আমার অর্ডার কোথায়" আর নষ্ট পণ্যের টিকেটের রিপ্লাই ড্রাফট করে, যেটা একজন support agent দেখে, এডিট করে, তারপর পাঠায়</td>
+<td>"আমার অর্ডার কোথায়" আর নষ্ট পণ্যের টিকেটের রিপ্লাই ড্রাফট করে, যেটা একজন সাপোর্ট agent দেখে, এডিট করে, তারপর পাঠায়</td>
 </tr>
 <tr>
 <td><strong>যে কাজে না</strong></td>
@@ -209,7 +209,7 @@
 </tr>
 <tr>
 <td><strong>কারা ব্যবহার করে</strong></td>
-<td>ট্রেনিং পাওয়া support agent রা, Zendesk এর ভেতরে। কাস্টমার কখনো সরাসরি এটার সাথে কথা বলে না</td>
+<td>ট্রেনিং পাওয়া সাপোর্ট agent রা, Zendesk এর ভেতরে। কাস্টমার কখনো সরাসরি এটার সাথে কথা বলে না</td>
 </tr>
 <tr>
 <td><strong>মানুষের তদারকি</strong></td>
@@ -245,7 +245,7 @@
 </tr>
 <tr>
 <td><strong>Monitoring</strong></td>
-<td>প্রতি সপ্তাহে: ড্রাফট করা রিপ্লাইয়ের QA score, ড্রাফট ব্যবহারের হার, edit rate, রিপোর্ট হওয়া খারাপ ড্রাফট। Owner: support lead</td>
+<td>প্রতি সপ্তাহে: ড্রাফট করা রিপ্লাইয়ের QA score, ড্রাফট ব্যবহারের হার, edit rate, রিপোর্ট হওয়া খারাপ ড্রাফট। Owner: সাপোর্ট lead</td>
 </tr>
 <tr>
 <td><strong>বদলানোর নিয়ম</strong></td>
@@ -259,14 +259,14 @@
 </table></div>
 <p>তৃতীয় বন্ধনীর অংশগুলো তুমি আসল ডকুমেন্ট দেখে ভরবে। model card এ retention period বা training policy কখনো আন্দাজে লিখো না। contract এ খুঁজে দেখো, নয়তো জিজ্ঞেস করো।</p>
 <p>ব্যাংক বা হাসপাতালে এই একই card আরো বড় হয়: যে বানিয়েছে তার থেকে স্বাধীন কারো লেখা একটা validation অংশ, সিদ্ধান্ত মানুষের ওপর প্রভাব ফেললে fairness টেস্টিং, আর সাইন অফ যারা দিচ্ছে তাদের নাম। আগে কাস্টমার এর risk টিমের কাছে ওদের টেমপ্লেটটা চেয়ে নাও। সাধারণত একটা থাকেই, আর ওদেরটা ব্যবহার করলে এক রাউন্ড রিভিউ বেঁচে যায়।</p>
-<h2 id="practice">হাতে কলমে<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
 <ol>
 <li>ওপরের অংশগুলো ধরে তোমার নিজের একটা প্রজেক্টের model card লেখো। যে ঘরগুলো কাউকে জিজ্ঞেস না করে ভরতে পারোনি, সেগুলোতে দাগ দাও। ওই তালিকাটাই তোমার প্রথম সপ্তাহের প্রশ্ন।</li>
 <li>এই পরিস্থিতিটা ধরো: EU এর একটা স্বাস্থ্য বীমা কোম্পানি এমন একটা assistant চায় যেটা claim নিয়ে মেম্বারদের প্রশ্নের রিপ্লাই ড্রাফট করবে। টেবিল থেকে কোন framework গুলো সম্ভবত খাটবে, কোন কোন ধরনের ডেটা জড়িত, আর ওদের compliance lead কে প্রথমে কোন পাঁচটা প্রশ্ন করবে, লিখে ফেলো।</li>
 <li>একই পরিস্থিতিতে একটা ফিচার নতুন করে ডিজাইন করো, যাতে AI সুপারিশ করে আর মানুষ সিদ্ধান্ত নেয়। কী কী log হবে লেখো।</li>
 <li>তোমার একটা প্রজেক্টের data flow আঁকো, আর যেখানে যেখানে ব্যক্তিগত ডেটা কোনো সীমানা পার হয় (তোমার সিস্টেম, model provider, log) সেখানে দাগ দাও। প্রতিটার পাশে লেখো কী minimise বা redact করবে।</li>
 </ol>
-<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" aria-label="এই অংশের লিংক" href="#check-yourself">#</a></h2>
 <ol>
 <li>একটা হাসপাতালের টিম কোনো contract হওয়ার আগেই "একটু ট্রাই করে দেখতে" রোগীর নোট একটা সাধারণ chat tool এ পেস্ট করতে চায়। তুমি কী বলবে?</li>
 <li>একটা ব্যাংক জানতে চাইল, ওদের model risk policy অনুযায়ী তোমার assistant কি "একটা model"? তুমি নিশ্চিত না। কী করবে?</li>
@@ -284,19 +284,19 @@
 <li>অনুমোদিতটা। ওদের security টিমের কাছ থেকে একটা finding খাওয়ার বদলে একটু গতি কোনো লাভের কথা না। অনুমোদিত রাস্তাটা যদি সত্যিই pilot আটকে দেয়, security lead কে জানাও আর জিজ্ঞেস করো অন্য রাস্তা অনুমোদন করাতে কী কী লাগবে।</li>
 </ol>
 </details>
-<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" aria-label="এই অংশের লিংক" href="#real-world">#</a></h2>
 <ul>
 <li>Morgan Stanley খুব কড়া নিয়মের wealth ব্যবসায় লঞ্চের আগে প্রতিটা use case এ expert দের গ্রেড করা eval চালিয়েছিল। দেখো <a href="../../bn/real-world.html#4-morgan-stanley-builds-evals-before-shipping">Real world lessons #4</a></li>
 <li>Air Canada এর chatbot একজন কাস্টমারকে যা বলেছিল, তার দায় Air Canada কেই নিতে হয়েছে। দেখো <a href="../../bn/real-world.html#6-air-canada-pays-for-its-chatbot">#6</a></li>
 </ul>
-<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" aria-label="এই অংশের লিংক" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/16-regulated-industries.html#2efb94e1" ><span>GDPR, HIPAA আর EU AI Act এর risk tier গুলো প্রতিটা এক বাক্যে বোঝাতে পারো</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/16-regulated-industries.html#69f3ddae" ><span>তোমার একটা প্রজেক্টের জন্য এক পাতার "model card" লিখেছ</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/16-regulated-industries.html#659e34ee" ><span>প্রথম সপ্তাহে যে compliance প্রশ্নগুলো করবে, না দেখে বলে দিতে পারো</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/16-regulated-industries.html#474ff76b" ><span>কারো টাকা, স্বাস্থ্য, চাকরি বা আইনি অবস্থানে প্রভাব ফেলে এমন কিছুতে কেন AI সুপারিশ করে আর মানুষ সিদ্ধান্ত নেয়, বুঝিয়ে বলতে পারো</li>
 </ul>
-      <nav class="prev-next"><a class="pn prev" href="../../bn/guide/23-security-procurement-legal.html"><small>আগের</small><span>23 · Security, procurement, legal</span></a><a class="pn next" href="../../bn/guide/14-getting-the-job.html"><small>পরের</small><span>14 · চাকরি পাওয়া</span></a></nav>
+      <nav class="prev-next"><a class="pn prev" href="../../bn/guide/24-inside-your-own-company.html"><small>আগের</small><span>24 · নিজের কোম্পানির ভেতরে</span></a><a class="pn next" href="../../bn/guide/14-getting-the-job.html"><small>পরের</small><span>14 · চাকরি পাওয়া</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/bn/guide/16-regulated-industries.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
         <span>MIT · FDE ফিল্ড গাইড</span>
@@ -323,12 +323,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

@@ -46,7 +46,7 @@
 | [Claude Code best practices](https://code.claude.com/docs/en/best-practices) | আসল repo তে coding agent ভালোভাবে চালানো (মডিউল 06) |
 | [Hamel Husain: Your AI product needs evals](https://hamel.dev/blog/posts/evals/) | যিনি নিজে ship করেন, তাঁর কাছ থেকে eval নিয়ে কাজের ভাবনা |
 | [Eugene Yan: Patterns for building LLM systems](https://eugeneyan.com/writing/llm-patterns/) | Eval, RAG, guardrail, caching, feedback, সব এক লম্বা লেখায় |
-| [The Pragmatic Engineer: Forward deployed engineers](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers) | Palantir, OpenAI আর অন্যদের কাছে এই role কীভাবে চলে |
+| [The Pragmatic Engineer: Forward deployed ইঞ্জিনিয়ার](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers) | Palantir, OpenAI আর অন্যদের কাছে এই রোল কীভাবে চলে |
 | [Generative AI at Work (NBER)](https://www.nber.org/papers/w31161) | AI rollout মাপার সবচেয়ে ভালো প্রকাশ্য উদাহরণ ([সত্যি ঘটনা #3](REAL-WORLD.md#3-a-real-baseline-5000-support-agents)) |
 | [The GenAI Divide (MIT NANDA, PDF copy)](https://www.artificialintelligence-news.com/wp-content/uploads/2025/08/ai_report_2025.pdf) | "5% of pilots" সংখ্যাটার উৎস। উদ্ধৃত করার আগে methodology র পাতাটা পড়ে নিও ([সত্যি ঘটনা #2](REAL-WORLD.md#2-most-ai-pilots-go-nowhere)) |
 

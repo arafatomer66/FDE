@@ -1,4 +1,4 @@
-"""Labs 02, 03, 04 and 08 through the REAL anthropic SDK with a fake HTTP transport.
+"""Labs 01, 02, 03, 04 and 08 through the REAL anthropic SDK with a fake HTTP transport.
 
 The other tests swap the client for a scripted fake, which proves the lab logic. These
 prove the requests are ones the installed SDK accepts and that the labs read real SDK
@@ -67,7 +67,7 @@ def test_lab03_full_loop_with_real_sdk_objects(monkeypatch):
     monkeypatch.setattr(lab03, "client", sdk_client(replies, seen))
     lab03.REFUNDS.clear()
     try:
-        out = lab03.run("Rina says order 88213 was charged twice.", approve=lambda *a: True)
+        out = lab03.run("Rina says order 88213 was charged twice.", customer="Rina", approve=lambda *a: True)
         assert out == "Hi Rina, the extra charge is refunded."
         assert lab03.REFUNDS == {"88213": 42.0}
     finally:
@@ -85,6 +85,76 @@ def test_lab03_refusal_with_real_sdk_object(monkeypatch):
     refusal["stop_details"] = {"type": "refusal", "category": None, "explanation": None}
     monkeypatch.setattr(lab03, "client", sdk_client([refusal], seen))
     assert lab03.run("ticket").startswith(lab03.HANDOFF)
+
+
+def test_lab03_server_error_through_the_real_sdk_is_a_handoff(monkeypatch):
+    # A real 529 from the (fake) wire, through the SDK's own error mapping, with retries used up.
+    def overloaded(request):
+        return httpx2.Response(529, json={"type": "error", "error": {"type": "overloaded_error", "message": "Overloaded"}})
+
+    client = anthropic.Anthropic(api_key="test-key-not-real", max_retries=0, http_client=httpx2.Client(transport=httpx2.MockTransport(overloaded)))
+    monkeypatch.setattr(lab03, "client", client)
+    out = lab03.run("ticket", customer="Rina")
+    assert out.startswith(lab03.HANDOFF) and "API call failed" in out
+
+
+def test_lab03_retries_before_it_gives_up(monkeypatch):
+    attempts = []
+
+    def flaky(request):
+        attempts.append(1)
+        if len(attempts) < 3:
+            return httpx2.Response(529, json={"type": "error", "error": {"type": "overloaded_error", "message": "Overloaded"}})
+        return httpx2.Response(200, json=reply([{"type": "text", "text": "Hello Rina."}]))
+
+    client = anthropic.Anthropic(api_key="test-key-not-real", max_retries=2, http_client=httpx2.Client(transport=httpx2.MockTransport(flaky)))
+    monkeypatch.setattr(client, "_calculate_retry_timeout", lambda *a, **k: 0)  # do not sleep in a test
+    monkeypatch.setattr(lab03, "client", client)
+    assert lab03.run("ticket", customer="Rina") == "Hello Rina."
+    assert len(attempts) == 3  # the SDK retried twice on its own, the loop never noticed
+
+
+def test_lab01_request_and_report_with_real_sdk_objects(monkeypatch, capsys):
+    lab01 = load("01_first_call")
+    seen = []
+    monkeypatch.setattr(lab01, "client", sdk_client([reply([{"type": "thinking", "thinking": "", "signature": "s"}, {"type": "text", "text": "Check the payment record."}])], seen))
+    assert lab01.report(lab01.ask()) is True
+    out = capsys.readouterr().out
+    assert "Check the payment record." in out and "stop_reason : end_turn" in out
+    body = seen[0]
+    assert body["max_tokens"] == lab01.MAX_TOKENS >= 4000  # room for thinking
+    assert body["output_config"] == {"effort": "low"}
+    assert "thinking" not in body and "temperature" not in body
+
+
+@pytest.mark.parametrize("stop_reason", ["max_tokens", "refusal"])
+def test_lab01_does_not_print_a_cut_off_or_refused_reply_as_the_answer(monkeypatch, capsys, stop_reason):
+    lab01 = load("01_first_call")
+    seen = []
+    monkeypatch.setattr(lab01, "client", sdk_client([reply([{"type": "text", "text": "Check the paym"}], stop_reason)], seen))
+    assert lab01.report(lab01.ask(effort="high")) is False
+    out = capsys.readouterr().out
+    assert "NO ANSWER" in out and "Check the paym" not in out
+    assert f"stop_reason : {stop_reason}" in out and "cost" in out
+    assert seen[0]["output_config"] == {"effort": "high"}
+
+
+def test_lab02_effort_is_a_parameter(monkeypatch):
+    seen = []
+    triage_json = {"category": "delivery", "urgency": "medium", "summary": "Parcel missing", "needs_human": False}
+    answers = [reply([{"type": "text", "text": json.dumps(triage_json)}]) for _ in range(2)]
+    monkeypatch.setattr(lab02, "client", sdk_client(answers, seen))
+    lab02.triage("My parcel never came", effort="high")
+    lab02.triage_full("My parcel never came", effort="medium")
+    assert [b["output_config"]["effort"] for b in seen] == ["high", "medium"]
+
+
+@pytest.mark.parametrize("stop_reason", ["max_tokens", "refusal"])
+def test_lab02_triage_raises_instead_of_returning_none(monkeypatch, stop_reason):
+    seen = []
+    monkeypatch.setattr(lab02, "client", sdk_client([reply([{"type": "text", "text": '{"category": "bil'}], stop_reason)], seen))
+    with pytest.raises(RuntimeError, match="No usable answer"):
+        lab02.triage("I was charged twice")
 
 
 def test_lab04_reads_real_citation_objects(monkeypatch):

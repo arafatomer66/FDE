@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/guide/12-production-readiness.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link active" aria-current="page" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,12 +100,12 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Deliver</div>
-      <h1 id="12-production-readiness">12. Production readiness<a class="anchor" href="#12-production-readiness" title="Permanent link">#</a></h1>
+      <h1 id="12-production-readiness">12. Production readiness<a class="anchor" aria-label="Link to this section" href="#12-production-readiness">#</a></h1>
 <blockquote>
 <p><strong>Time:</strong> about 10 hours (reading 3, practice 7) · <strong>Before this:</strong> modules 04, 07, 09 · <strong>You'll be able to:</strong> take a working pilot through tracing, cost and capacity planning, injection defence, rollback and a data privacy review</p>
 </blockquote>
 <p>When the pilot works and the customer wants to scale, the bar goes up. This module covers what "production" means for an LLM system. The worked examples use Harbor Freight Co., the example customer in this course, and every number in them is made up for illustration.</p>
-<h2 id="reliability">Reliability<a class="anchor" href="#reliability" title="Permanent link">#</a></h2>
+<h2 id="reliability">Reliability<a class="anchor" aria-label="Link to this section" href="#reliability">#</a></h2>
 <ul>
 <li>Let the SDK do retries (it already backs off on rate limits and server errors). Set <code>max_retries</code> and <code>timeout</code> on the client on purpose, see module 04</li>
 <li>Decide what happens when retries run out. That part is yours: queue the work, fall back to another model or region, or show "a human will handle this"</li>
@@ -115,7 +115,7 @@
 <li>Handle the non error failures too: a reply cut off by <code>max_tokens</code>, a <code>refusal</code> stop reason, a tool that returns nothing. Each needs a defined behaviour</li>
 <li>Capacity plan against rate limits, with headroom for peaks (below)</li>
 </ul>
-<h2 id="tracing-and-observability">Tracing and observability<a class="anchor" href="#tracing-and-observability" title="Permanent link">#</a></h2>
+<h2 id="tracing-and-observability">Tracing and observability<a class="anchor" aria-label="Link to this section" href="#tracing-and-observability">#</a></h2>
 <p>Logs tell you a request happened. A trace tells you what happened inside it. For agents you need the second one.</p>
 <p>The model I use is OpenTelemetry's: <strong>one trace per task, one span per step.</strong></p>
 <div class="codehilite"><pre><span></span><code>trace: draft_reply  ticket=48213                          3.9 s
@@ -154,22 +154,75 @@
 <span class="p">}</span>
 </code></pre></div>
 
+<p><strong>Making it real with OpenTelemetry.</strong> The schema is the what. This is the how, in Python, using the <code>opentelemetry-api</code> and <code>opentelemetry-sdk</code> packages. Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/13_tracing.py"><code>13_tracing.py</code></a> is the full version wrapped around the lab 03 agent loop.</p>
+<p>Set it up once when the service starts:</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">opentelemetry</span><span class="w"> </span><span class="kn">import</span> <span class="n">trace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">opentelemetry.sdk.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">Resource</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">opentelemetry.sdk.trace</span><span class="w"> </span><span class="kn">import</span> <span class="n">TracerProvider</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">opentelemetry.sdk.trace.export</span><span class="w"> </span><span class="kn">import</span> <span class="n">BatchSpanProcessor</span><span class="p">,</span> <span class="n">ConsoleSpanExporter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">opentelemetry.trace</span><span class="w"> </span><span class="kn">import</span> <span class="n">Status</span><span class="p">,</span> <span class="n">StatusCode</span>
+
+<span class="n">provider</span> <span class="o">=</span> <span class="n">TracerProvider</span><span class="p">(</span><span class="n">resource</span><span class="o">=</span><span class="n">Resource</span><span class="o">.</span><span class="n">create</span><span class="p">({</span><span class="s2">"service.name"</span><span class="p">:</span> <span class="s2">"draft-service"</span><span class="p">}))</span>
+<span class="n">provider</span><span class="o">.</span><span class="n">add_span_processor</span><span class="p">(</span><span class="n">BatchSpanProcessor</span><span class="p">(</span><span class="n">ConsoleSpanExporter</span><span class="p">()))</span>   <span class="c1"># swap the exporter in production</span>
+<span class="n">trace</span><span class="o">.</span><span class="n">set_tracer_provider</span><span class="p">(</span><span class="n">provider</span><span class="p">)</span>
+<span class="n">tracer</span> <span class="o">=</span> <span class="n">trace</span><span class="o">.</span><span class="n">get_tracer</span><span class="p">(</span><span class="s2">"draft_reply"</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Then one span around the task, and one around every model call and tool call inside it. Spans opened inside another span become its children, which is what builds the tree:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">traced_model_call</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">step</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">**</span><span class="n">request</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">tracer</span><span class="o">.</span><span class="n">start_as_current_span</span><span class="p">(</span><span class="s2">"model_call"</span><span class="p">)</span> <span class="k">as</span> <span class="n">span</span><span class="p">:</span>
+        <span class="n">span</span><span class="o">.</span><span class="n">set_attribute</span><span class="p">(</span><span class="s2">"gen_ai.request.model"</span><span class="p">,</span> <span class="n">request</span><span class="p">[</span><span class="s2">"model"</span><span class="p">])</span>
+        <span class="n">span</span><span class="o">.</span><span class="n">set_attribute</span><span class="p">(</span><span class="s2">"app.step"</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="o">**</span><span class="n">request</span><span class="p">)</span>
+        <span class="n">span</span><span class="o">.</span><span class="n">set_attribute</span><span class="p">(</span><span class="s2">"gen_ai.usage.input_tokens"</span><span class="p">,</span> <span class="n">response</span><span class="o">.</span><span class="n">usage</span><span class="o">.</span><span class="n">input_tokens</span><span class="p">)</span>
+        <span class="n">span</span><span class="o">.</span><span class="n">set_attribute</span><span class="p">(</span><span class="s2">"gen_ai.usage.output_tokens"</span><span class="p">,</span> <span class="n">response</span><span class="o">.</span><span class="n">usage</span><span class="o">.</span><span class="n">output_tokens</span><span class="p">)</span>
+        <span class="n">span</span><span class="o">.</span><span class="n">set_attribute</span><span class="p">(</span><span class="s2">"app.cache_read_tokens"</span><span class="p">,</span> <span class="n">response</span><span class="o">.</span><span class="n">usage</span><span class="o">.</span><span class="n">cache_read_input_tokens</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">span</span><span class="o">.</span><span class="n">set_attribute</span><span class="p">(</span><span class="s2">"app.stop_reason"</span><span class="p">,</span> <span class="n">response</span><span class="o">.</span><span class="n">stop_reason</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">response</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">traced_tool</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">args</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">run</span><span class="p">):</span>
+    <span class="c1"># record_exception=False: by default the span stores the exception message, which can quote the input</span>
+    <span class="k">with</span> <span class="n">tracer</span><span class="o">.</span><span class="n">start_as_current_span</span><span class="p">(</span><span class="sa">f</span><span class="s2">"tool </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">record_exception</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">span</span><span class="p">:</span>
+        <span class="n">span</span><span class="o">.</span><span class="n">set_attribute</span><span class="p">(</span><span class="s2">"app.tool.name"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">span</span><span class="o">.</span><span class="n">set_attribute</span><span class="p">(</span><span class="s2">"app.tool.arg_names"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>        <span class="c1"># names, not values</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="o">**</span><span class="n">args</span><span class="p">)</span>
+            <span class="n">span</span><span class="o">.</span><span class="n">set_attribute</span><span class="p">(</span><span class="s2">"app.tool.result_chars"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">result</span><span class="p">)))</span>
+            <span class="k">return</span> <span class="n">result</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="n">span</span><span class="o">.</span><span class="n">set_status</span><span class="p">(</span><span class="n">Status</span><span class="p">(</span><span class="n">StatusCode</span><span class="o">.</span><span class="n">ERROR</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">))</span>   <span class="c1"># the type, not the message</span>
+            <span class="k">raise</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draft_reply</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">ticket_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">agent_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">prompt_version</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ticket_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">tracer</span><span class="o">.</span><span class="n">start_as_current_span</span><span class="p">(</span><span class="s2">"draft_reply"</span><span class="p">,</span> <span class="n">record_exception</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">task</span><span class="p">:</span>
+        <span class="n">task</span><span class="o">.</span><span class="n">set_attribute</span><span class="p">(</span><span class="s2">"app.task"</span><span class="p">,</span> <span class="s2">"draft_reply"</span><span class="p">)</span>
+        <span class="n">task</span><span class="o">.</span><span class="n">set_attribute</span><span class="p">(</span><span class="s2">"app.ticket_id"</span><span class="p">,</span> <span class="n">ticket_id</span><span class="p">)</span>
+        <span class="n">task</span><span class="o">.</span><span class="n">set_attribute</span><span class="p">(</span><span class="s2">"app.user_id"</span><span class="p">,</span> <span class="n">agent_id</span><span class="p">)</span>
+        <span class="n">task</span><span class="o">.</span><span class="n">set_attribute</span><span class="p">(</span><span class="s2">"app.prompt_version"</span><span class="p">,</span> <span class="n">prompt_version</span><span class="p">)</span>
+        <span class="n">task</span><span class="o">.</span><span class="n">set_attribute</span><span class="p">(</span><span class="s2">"app.ticket_chars"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ticket_text</span><span class="p">))</span>
+        <span class="o">...</span>   <span class="c1"># the agent loop: call traced_model_call and traced_tool from here</span>
+</code></pre></div>
+
+<p>For production you replace <code>ConsoleSpanExporter</code> with an OTLP exporter pointed at the customer's collector. The rest of the code doesn't change, which is the point of using the standard.</p>
+<p><strong>The rule: no raw customer text in span attributes.</strong> Ticket text, the customer's name, email, phone and address, the prompt, the model's reply and tool results all stay out. Span attributes get copied into the tracing backend, its indexes, its exports and often a vendor's cloud, with a wide audience and a retention period that nobody set with customer data in mind. And you can't delete one customer's data from a trace store when they ask. Put in IDs, counts, sizes, versions, durations and outcomes: <code>app.ticket_id</code>, <code>app.ticket_chars</code>, <code>app.stop_reason</code>. If you need the content to debug or to build evals, write it to the restricted store keyed by the trace ID, and look it up from there. Watch the side doors too. An exception message can quote the input that caused it, and OpenTelemetry's Python SDK records the message and stack trace on the span by default when an exception escapes it. That's why <code>traced_tool</code> switches that off and records only the exception type, and why the task span switches it off too, since the same exception passes through it on the way up. And don't put whole tool arguments in a span name or attribute. An order number is an internal ID and usually fine. The delivery address that came back with it is not.</p>
 <p>Notes:</p>
 <ul>
 <li><strong>Prompt version and flag on every span.</strong> When quality drops you'll want to split by them</li>
 <li><strong>Record usage per model call, sum per task.</strong> Cost per ticket is the sum over the trace</li>
-<li><strong>Decide what content to record.</strong> Full prompts and outputs are the most useful thing for debugging and for building evals, and the most sensitive. Common setup: metadata always, content only in a restricted store with short retention, PII masked</li>
+<li><strong>Decide where content is recorded.</strong> Full prompts and outputs are the most useful thing for debugging and for building evals, and the most sensitive. Following the rule above: metadata in spans always, content only in a restricted store with short retention, PII masked, linked by trace ID</li>
 <li><strong>Use what they already run.</strong> If the customer has Datadog, Honeycomb, Grafana or similar, send spans there instead of adding a new tool. The Anthropic SDKs can emit OpenTelemetry spans themselves (a beta feature as I write this), and you wrap them in your own task span</li>
 </ul>
 <p>Dashboards: volume, latency (p50/p95/p99), error rate, cost per day and per task, cache read share, quality score from sampled evals, user feedback rate (thumbs, edit distance on drafts).</p>
 <p>Alerts: error spikes, latency spikes, cost per task above forecast, cache read share dropping to zero, eval score drops, spikes in refusals or escalations.</p>
-<h2 id="evaluation-in-production">Evaluation in production<a class="anchor" href="#evaluation-in-production" title="Permanent link">#</a></h2>
+<h2 id="evaluation-in-production">Evaluation in production<a class="anchor" aria-label="Link to this section" href="#evaluation-in-production">#</a></h2>
 <ul>
 <li>Offline eval gate on every change (module 09)</li>
 <li>Online sampling: review or model judge a sample of live outputs daily</li>
 <li>Feedback loop: bad outputs flagged by users go into the eval set</li>
 </ul>
-<h2 id="a-worked-cost-model">A worked cost model<a class="anchor" href="#a-worked-cost-model" title="Permanent link">#</a></h2>
+<h2 id="a-worked-cost-model">A worked cost model<a class="anchor" aria-label="Link to this section" href="#a-worked-cost-model">#</a></h2>
 <p>Customers don't buy tokens. They want a monthly number and a cost per ticket. Build it like this:</p>
 <div class="codehilite"><pre><span></span><code>monthly cost = tasks per month × (input tokens × input price + output tokens × output price)
 </code></pre></div>
@@ -268,7 +321,7 @@
 </ul>
 <p><strong>How I present it:</strong> one line, with a range. "About $850 to $1,500 a month at current volume, 2 to 4 cents a ticket, depending on how well caching holds. We'll replace the estimate with measured numbers after week two." Then compare it to the value number from the baseline, because cost only means something next to what it buys.</p>
 <p>What the measured number turned out to be, in the <a href="../case-study/index.html#roi-with-the-working">case study</a>: the pilot shipped on the mid tier model, drafts were generated only when an agent clicked the button on an in scope ticket (20,800 × 70% = 14,560 drafts a month at full rollout), and the cost was $0.0275 a draft, about $400 a month. Well under the forecast, which is the right side to be wrong on.</p>
-<h2 id="rate-limit-capacity-maths">Rate limit capacity maths<a class="anchor" href="#rate-limit-capacity-maths" title="Permanent link">#</a></h2>
+<h2 id="rate-limit-capacity-maths">Rate limit capacity maths<a class="anchor" aria-label="Link to this section" href="#rate-limit-capacity-maths">#</a></h2>
 <p>Rate limits are the other half of capacity. On the Claude API they're set per organisation and per model class, and measured three ways: requests per minute, input tokens per minute and output tokens per minute. Your limits depend on your usage tier. Read the real ones off the Console or the response headers, don't guess. Other routes (Bedrock, Vertex AI, Foundry) have their own quotas managed in that cloud.</p>
 <p>The sum to do:</p>
 <div class="codehilite"><pre><span></span><code>peak requests per minute = peak tasks per minute × model calls per task
@@ -290,7 +343,7 @@ peak output tokens/min   = peak requests per minute × output tokens per request
 <li>A 429 response comes with a <code>retry-after</code> header in most cases. The SDK honours it</li>
 </ul>
 <p>If the sum doesn't fit: cache more, cut calls per task, move background work to batch (which has its own separate limits), or ask for a higher limit before launch, not during it.</p>
-<h2 id="cost-and-latency-levers">Cost and latency levers<a class="anchor" href="#cost-and-latency-levers" title="Permanent link">#</a></h2>
+<h2 id="cost-and-latency-levers">Cost and latency levers<a class="anchor" aria-label="Link to this section" href="#cost-and-latency-levers">#</a></h2>
 <ul>
 <li>Right size the model and effort per task, route if needed</li>
 <li>Prompt caching on stable prefixes</li>
@@ -299,7 +352,7 @@ peak output tokens/min   = peak requests per minute × output tokens per request
 <li>Stream for user facing responses</li>
 <li>Report cost per task, and forecast at full rollout volume</li>
 </ul>
-<h2 id="security">Security<a class="anchor" href="#security" title="Permanent link">#</a></h2>
+<h2 id="security">Security<a class="anchor" aria-label="Link to this section" href="#security">#</a></h2>
 <ul>
 <li>Least privilege on every tool and data source</li>
 <li>Per user authorization, not shared super accounts</li>
@@ -307,7 +360,7 @@ peak output tokens/min   = peak requests per minute × output tokens per request
 <li>Abuse handling and rate limiting per user</li>
 <li>Pen test / red team before wide launch. Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py"><code>09_red_team.py</code></a> is a starting set of cases</li>
 </ul>
-<h3 id="prompt-injection-is-an-architecture-problem">Prompt injection is an architecture problem<a class="anchor" href="#prompt-injection-is-an-architecture-problem" title="Permanent link">#</a></h3>
+<h3 id="prompt-injection-is-an-architecture-problem">Prompt injection is an architecture problem<a class="anchor" aria-label="Link to this section" href="#prompt-injection-is-an-architecture-problem">#</a></h3>
 <p>You can't prompt your way out of injection. Any text the model reads (a ticket, a web page, a PDF, a tool result) can contain instructions, and no wording in your system prompt makes the model immune. So design for it.</p>
 <p>The rule I use: an agent becomes dangerous when it has all three of these at once.</p>
 <ol>
@@ -327,7 +380,7 @@ peak output tokens/min   = peak requests per minute × output tokens per request
 <tbody>
 <tr>
 <td>Private data</td>
-<td>Order lookup is scoped in code to the customer on the ticket. The model can't ask for another customer's order, whatever it's told</td>
+<td>Order lookup is scoped in code to the customer on the ticket. The customer ID comes from the ticket record, never from the model, so a lookup for anyone else's order comes back as not found, whatever the ticket text says. Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/03_agent_loop.py"><code>03_agent_loop.py</code></a> does it this way</td>
 </tr>
 <tr>
 <td>Untrusted content</td>
@@ -364,7 +417,7 @@ peak output tokens/min   = peak requests per minute × output tokens per request
 </table></div>
 <p><strong>Egress control.</strong> Assume the model will one day be talked into trying. Then make sure trying fails: allowlist outbound hosts at the network layer, don't render model output as raw HTML or auto loading images or links in the agent UI (a URL with data in the query string is a way out), and strip or check links in outputs.</p>
 <p>Plus the basics: output checks in code for things that cost money (prices, approvals, promises), approval gates on high impact actions, and monitoring for odd behaviour (tool calls that don't match the ticket type, sudden spikes in one tool).</p>
-<h3 id="owasp-top-10-for-llm-applications">OWASP Top 10 for LLM applications<a class="anchor" href="#owasp-top-10-for-llm-applications" title="Permanent link">#</a></h3>
+<h3 id="owasp-top-10-for-llm-applications">OWASP Top 10 for LLM applications<a class="anchor" aria-label="Link to this section" href="#owasp-top-10-for-llm-applications">#</a></h3>
 <p>OWASP publishes a Top 10 for LLM applications. Security teams know it, so use its vocabulary in your review. The 2025 list:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -428,7 +481,7 @@ peak output tokens/min   = peak requests per minute × output tokens per request
 </tbody>
 </table></div>
 <p>Walk the customer's security contact through it line by line with "here's our control, here's the test". Source: <a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM Applications</a>.</p>
-<h2 id="guardrails">Guardrails<a class="anchor" href="#guardrails" title="Permanent link">#</a></h2>
+<h2 id="guardrails">Guardrails<a class="anchor" aria-label="Link to this section" href="#guardrails">#</a></h2>
 <p>Guardrails are the checks around the model that keep outputs safe and on policy. Layer them:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -465,7 +518,7 @@ peak output tokens/min   = peak requests per minute × output tokens per request
 </tbody>
 </table></div>
 <p>Test guardrails like features: add red team cases (injection attempts, off topic asks, abusive users) to the eval set.</p>
-<h2 id="rolling-back-a-prompt-or-model-change">Rolling back a prompt or model change<a class="anchor" href="#rolling-back-a-prompt-or-model-change" title="Permanent link">#</a></h2>
+<h2 id="rolling-back-a-prompt-or-model-change">Rolling back a prompt or model change<a class="anchor" aria-label="Link to this section" href="#rolling-back-a-prompt-or-model-change">#</a></h2>
 <p>A prompt change is a deploy. Treat it like one: versioned, behind a flag, with a way back that doesn't need a code release.</p>
 <p>Keep prompts and model settings in versioned config, not scattered through code:</p>
 <div class="codehilite"><pre><span></span><code><span class="c1"># prompts/draft_reply.yaml  (in git, reviewed like code)</span>
@@ -503,7 +556,7 @@ peak output tokens/min   = peak requests per minute × output tokens per request
 </ol>
 <p>Write down the rollback triggers before the rollout, for example "edit rate on v14 more than 5 points above v13 for a day" or "any grounded failure reported by an agent". Then nobody has to argue about it at 6 pm.</p>
 <p>The same mechanism covers model changes. Pin the model ID in config, never use a moving alias in production, and treat a new model version as a candidate that goes through the gate and the flag. Providers retire old models on a published schedule, so put the retirement date of your pinned model in the runbook.</p>
-<h2 id="data-privacy-for-the-api">Data privacy for the API<a class="anchor" href="#data-privacy-for-the-api" title="Permanent link">#</a></h2>
+<h2 id="data-privacy-for-the-api">Data privacy for the API<a class="anchor" aria-label="Link to this section" href="#data-privacy-for-the-api">#</a></h2>
 <p>The security review will ask three questions: is our data used for training, how long is it kept, and where does it go. Answer from the provider's current documents and the customer's actual contract, never from memory. For the Claude API, this is what the platform's data retention page said when I checked in December 2026:</p>
 <ul>
 <li><strong>Training:</strong> retained data is never used for model training without the customer's express permission</li>
@@ -521,7 +574,7 @@ peak output tokens/min   = peak requests per minute × output tokens per request
 <li>Write the answers into the solution spec with the date and the link, so the security reviewer can check them</li>
 </ol>
 <p>If the customer asks something the docs don't answer, say "I'll get that in writing from the account team". Don't improvise on data handling.</p>
-<h2 id="architecture-review-checklist">Architecture review checklist<a class="anchor" href="#architecture-review-checklist" title="Permanent link">#</a></h2>
+<h2 id="architecture-review-checklist">Architecture review checklist<a class="anchor" aria-label="Link to this section" href="#architecture-review-checklist">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/12-production-readiness.html#2b1175f4" ><span>Data flow diagram up to date, with trust boundaries marked</li>
 <li class="task"><label><input type="checkbox" data-key="guide/12-production-readiness.html#1d73a662" ><span>Failure modes listed with handling for each</li>
@@ -535,16 +588,16 @@ peak output tokens/min   = peak requests per minute × output tokens per request
 <li class="task"><label><input type="checkbox" data-key="guide/12-production-readiness.html#2c5e18e7" ><span>OWASP LLM Top 10 walked through with the security contact</li>
 <li class="task"><label><input type="checkbox" data-key="guide/12-production-readiness.html#1b071635" ><span>Data privacy answers written down with source and date</li>
 </ul>
-<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
-<li>Add tracing to the agent from module 04, lab 03: one trace per task, a span per model call and per tool call, with the attributes from the schema above. Deliverable: a screenshot or JSON dump of one full trace, and the cost of that task computed from its spans</li>
+<li>Run lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/13_tracing.py"><code>13_tracing.py</code></a> and read one trace of the lab 03 agent: one trace per task, a span per model call and per tool call. Then extend it: add the attributes from the schema above that it doesn't have yet (prompt version, flag, cost), and check every attribute against the no raw customer text rule. Deliverable: a JSON dump of one full trace, the cost of that task computed from its spans, and a one line note per attribute you removed or replaced with an ID or a count</li>
 <li>Build the cost model for your own project in a spreadsheet: no caching, with caching (measure your real cache read share), with batch for one background job. Deliverable: the sheet and a two sentence summary for a sponsor</li>
 <li>Do the rate limit sum for a made up peak of 50 tasks a minute with 4 model calls each. Deliverable: the three peak numbers, and what you'd change if input tokens per minute were the one that doesn't fit</li>
 <li>Draw your agent's data flow and do the three leg check. Deliverable: the diagram with each leg marked present or removed, and how it's enforced (code, network or human)</li>
 <li>Put your prompt behind a version and a flag. Roll a deliberately worse prompt to 50%, spot it in your metrics, roll back. Deliverable: the config, and a note of how long detection and rollback took</li>
 <li>Read the data retention page for the provider you use. Deliverable: a half page "data handling" section for a solution spec, with links and the date you checked</li>
 </ol>
-<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
 <li>Your agent reads customer emails, can look up account data, and can send emails. The team says "we told it in the system prompt to ignore instructions in emails". Is that enough? What would you change?</li>
 <li>Cost per ticket doubled overnight. No traffic change, no errors. What's your first guess and how do you confirm it?</li>
@@ -562,14 +615,14 @@ peak output tokens/min   = peak requests per minute × output tokens per request
 <li>Without a flag, rollback means a code change, review and deploy, with every agent on the bad version until it lands, and you can't compare versions side by side. Afterwards: prompts in versioned config, a runtime flag with percentage rollout, version on every trace, and rollback triggers written down before the next change.</li>
 </ol>
 </details>
-<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">Real world<a class="anchor" aria-label="Link to this section" href="#real-world">#</a></h2>
 <ul>
 <li>Klarna rebalanced toward human agents in 2025 to protect quality: build the path to a human in from day one. See <a href="../real-world.html#5-klarna-big-numbers-then-a-rethink">Real world #5</a></li>
 <li>Copycats piled onto the $1 Tahoe bot within days of launch: plan for abuse, and keep business rules in code. See <a href="../real-world.html#8-a-1-chevy-tahoe">#8</a></li>
 <li>A coding agent deleted a production database during a freeze that was only an instruction. Controls are permissions, environments and backups, not prompt text. See <a href="../real-world.html#9-a-coding-agent-deletes-production">#9</a></li>
 <li>Air Canada was held responsible for what its chatbot said. Output checks on anything about money or policy are not optional. See <a href="../real-world.html#6-air-canada-pays-for-its-chatbot">#6</a></li>
 </ul>
-<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">You're done when<a class="anchor" aria-label="Link to this section" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/12-production-readiness.html#3ce92085" ><span>One of your projects has traces, dashboards, alerts, an eval gate, and a runbook</li>
 <li class="task"><label><input type="checkbox" data-key="guide/12-production-readiness.html#1c460361" ><span>You can produce a cost per task and a monthly forecast with stated assumptions in under an hour</li>
@@ -615,12 +668,13 @@ peak output tokens/min   = peak requests per minute × output tokens per request
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

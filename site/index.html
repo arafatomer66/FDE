@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FDE Field Guide · From software engineer to Forward Deployed Engineer</title>
-<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer: 26 modules, 10 runnable labs, 24 templates, 10 real cases and a full worked pilot.">
+<meta name="description" content="The complete, practical guide to becoming a Forward Deployed Engineer: 26 modules, 13 runnable labs, 27 templates, 10 real cases and a full worked pilot.">
 <meta property="og:title" content="FDE Field Guide">
 <meta property="og:description" content="Pick the right problem. Prove it with numbers. Leave something the customer can run without you.">
 <meta property="og:type" content="website">
@@ -17,14 +17,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{root}}assets/style.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body class="landing">
 <a class="skip-link" href="#main">{{ui_skip}}</a>
 <header class="topbar">
   <a class="brand" href="index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="{{ui_searchlabel}}"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="{{ui_searchlabel}}"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="{{switch}}" lang="{{switchlang}}" hreflang="{{switchlang}}">{{switchlabel}}</a>
     <button class="icon-btn" id="themeBtn" aria-label="{{ui_theme}}">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -36,18 +37,18 @@
 <main class="wrap" id="main">
 
   <section class="hero">
-    <span class="pill"><b>FREE</b> Open source field guide · 26 modules · 10 labs</span>
+    <span class="pill"><b>FREE</b> Open source field guide · 26 modules · 13 labs</span>
     <h1>Become the engineer who makes AI <em>actually work.</em></h1>
     <p class="lede">A Forward Deployed Engineer takes a vague "we want AI" and turns it into a measured result inside a real company. This is the complete guide: the skills, the method, the documents, runnable code, and real stories of what went right and wrong.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="guide/17-completing-a-project.html">Start with the role →</a>
-      <a class="btn btn-ghost" href="roadmap.html">12 week roadmap</a>
+      <a class="btn btn-ghost" href="roadmap.html">The roadmap</a>
       <a class="btn btn-ghost" href="https://github.com/arafatomer66/FDE">★ GitHub</a>
     </div>
     <div class="stats reveal">
       <div class="stat"><b>26</b><span>modules</span></div>
-      <div class="stat"><b>10</b><span>runnable labs</span></div>
-      <div class="stat"><b>24</b><span>templates</span></div>
+      <div class="stat"><b>13</b><span>runnable labs</span></div>
+      <div class="stat"><b>27</b><span>templates</span></div>
       <div class="stat"><b>10</b><span>sourced real cases</span></div>
       <div class="stat"><b>1</b><span>full worked pilot</span></div>
     </div>
@@ -76,7 +77,7 @@
     </div>
     <div class="paths">
       <div class="path"><span class="who">Experienced engineer · about 2 weeks</span><h3>Fast track</h3><p>You ship software already. Learn the delivery method and the AI specifics.</p><ol><li><a href="guide/17-completing-a-project.html">17 Completing a project</a></li><li><a href="guide/10-delivery-methodology.html">10 Delivery methodology</a></li><li><a href="guide/15-engagement-playbook.html">15 Engagement playbook</a></li><li><a href="guide/09-evaluation.html">09 Evaluation</a></li><li><a href="case-study/index.html">The worked case study</a></li><li><a href="guide/22-when-it-goes-wrong.html">22 When it goes wrong</a></li></ol><a href="roadmap.html">See the fast track →</a></div>
-      <div class="path"><span class="who">Working engineer · 12 weeks</span><h3>Full course</h3><p>About 10 to 15 hours a week. Every module, every lab, five portfolio projects, and a real pilot as the capstone.</p><ol><li>Weeks 1 to 4: role, AI limits, building</li><li>Weeks 5 to 8: evals, agents, integrations</li><li>Weeks 9 to 12: run a pilot, prove it, apply</li></ol><a href="roadmap.html">Open the 12 week roadmap →</a></div>
+      <div class="path"><span class="who">Working engineer · 24 weeks</span><h3>Full course</h3><p>About 10 to 15 hours a week. Every module, every lab, five portfolio projects, and a real pilot as the capstone.</p><ol><li>The role, AI limits and building first</li><li>Then evals, agents and integrations</li><li>Last, run a real pilot, prove it, apply</li><li>Short on time? There's an 18 week core plan</li></ol><a href="roadmap.html">Open the roadmap →</a></div>
       <div class="path"><span class="who">New to coding · about 16 weeks first</span><h3>From zero</h3><p>A free, week by week path through Python, SQL, APIs and a first deployed app, before you start the course.</p><ol><li>Six small projects, all on GitHub</li><li>A readiness checklist at the end</li></ol><a href="prerequisites.html">Start from zero →</a></div>
     </div>
   </section>
@@ -148,14 +149,14 @@
   <section class="section reveal">
     <div class="section-head">
       <div><div class="kicker">Practice</div><h2>Don't just read it. Run it.</h2></div>
-      <p>Ten labs on one support team scenario with tests and sample output, a fully worked pilot with every document filled in, and 24 templates.</p>
+      <p>Thirteen labs on one support team scenario with tests, a fully worked pilot with 20 documents filled in, and 27 templates.</p>
     </div>
     <div class="cards">
-      <a class="card" href="labs/index.html"><div class="ico">🧪</div><h3>10 runnable labs</h3><p>Structured output, an agent with a human approval gate, RAG with citations, evals, MCP, caching and batch, judge calibration, red teaming.</p></a>
-      <a class="card" href="case-study/index.html"><div class="ico">🧭</div><h3>Worked pilot</h3><p>From "we want AI in support" to a signed scale decision, with every template filled in: plan, spec, readout, ROI with sensitivity.</p></a>
-      <a class="card" href="templates/index.html"><div class="ico">📄</div><h3>24 templates</h3><p>From stakeholder map and kickoff to pilot plan, security one pager, exec readout, change request, handoff and an email pack.</p></a>
+      <a class="card" href="labs/index.html"><div class="ico">🧪</div><h3>13 runnable labs</h3><p>Structured output, an agent with a human approval gate, RAG with citations, hybrid retrieval, evals end to end, MCP, tracing, red teaming.</p></a>
+      <a class="card" href="case-study/index.html"><div class="ico">🧭</div><h3>Worked pilot</h3><p>From "we want AI in support" to a signed scale decision, with 20 documents filled in: plan, spec, readout, ROI with sensitivity.</p></a>
+      <a class="card" href="templates/index.html"><div class="ico">📄</div><h3>27 templates</h3><p>From stakeholder map and kickoff to pilot plan, security one pager, exec readout, change request, handoff and an email pack.</p></a>
       <a class="card" href="projects/index.html"><div class="ico">🏗️</div><h3>Portfolio projects</h3><p>Five projects with grading rubrics, ending in a full mock engagement with real users.</p></a>
-      <a class="card" href="roadmap.html"><div class="ico">🗓️</div><h3>12 week roadmap</h3><p>About 10 to 15 hours a week, with something to show at the end of every week.</p></a>
+      <a class="card" href="roadmap.html"><div class="ico">🗓️</div><h3>Roadmap</h3><p>24 weeks at 10 to 15 hours a week, an 18 week core plan, or a 14 day fast track. The hours are added up for you.</p></a>
       <a class="card" href="resources.html"><div class="ico">📚</div><h3>Resources</h3><p>Courses, docs and essential reading, every link checked.</p></a>
     </div>
 
@@ -163,7 +164,7 @@
       <div class="txt">
         <div class="kicker">Lab 03</div>
         <h3>An agent that asks a human before it moves money.</h3>
-        <p>Step limit, cost budget, every tool call logged, and a refund tool that waits for a yes. The guardrails a customer's security team will ask about, in 120 lines.</p>
+        <p>Step limit, cost budget, every tool call logged, and a refund tool that waits for a yes. The guardrails a customer's security team will ask about, in one short file you can read in a sitting.</p>
         <p><a class="btn btn-ghost" href="labs/index.html">Open the labs →</a></p>
       </div>
 <pre><span class="c"># the loop: model asks, your code runs, repeat</span>
@@ -201,8 +202,9 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="{{ui_searchlabel}}" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" aria-label="{{ui_searchlabel}}" placeholder="Search modules, labs, templates…" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" aria-label="{{ui_searchlabel}}" placeholder="Search modules, labs, templates…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>↵</kbd> to open · <kbd>esc</kbd> to close</div>
   </div>
 </div>

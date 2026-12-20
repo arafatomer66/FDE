@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../glossary.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,18 +100,20 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রেফারেন্স</div>
-      <h1 id="glossary">শব্দকোষ<a class="anchor" href="#glossary" title="Permanent link">#</a></h1>
+      <h1 id="glossary">শব্দকোষ<a class="anchor" aria-label="এই অংশের লিংক" href="#glossary">#</a></h1>
 <p>পুরো গাইডে যে term গুলো আসে, তাদের সোজা ভাষার সংজ্ঞা। কোনো term এর নিজের মডিউল থাকলে সেটা ব্র্যাকেটে দেওয়া আছে।</p>
-<h2 id="ai-and-api-terms">AI আর API এর term<a class="anchor" href="#ai-and-api-terms" title="Permanent link">#</a></h2>
+<h2 id="ai-and-api-terms">AI আর API এর term<a class="anchor" aria-label="এই অংশের লিংক" href="#ai-and-api-terms">#</a></h2>
 <ul>
 <li><strong>Adaptive thinking:</strong> এখনকার Claude model গুলো উত্তর দেওয়ার আগে যেভাবে ভাবে। কখন আর কতটা ভাববে সেটা model নিজেই ঠিক করে। গভীরতা তুমি effort দিয়ে ঠিক করো, on/off সুইচ দিয়ে না (04)</li>
 <li><strong>Agent:</strong> একটা model যা loop এ চলে আর কাজ শেষ না হওয়া পর্যন্ত tool call করতে থাকে (04)</li>
 <li><strong>Batch API:</strong> অনেকগুলো request একসাথে পাঠানো, যেগুলো কম দামে asynchronously process হয় আর ফলাফল তোমার নিজের ID দিয়ে মিলিয়ে নেওয়া যায়। যে কাজের জন্য কেউ বসে অপেক্ষা করছে না, তার জন্য (04)</li>
+<li><strong>Chunking:</strong> ডকুমেন্টকে এমন ছোট ছোট টুকরোয় ভাগ করা, যেগুলো retrieve করে prompt এ বসানো যায়। Section বা heading ধরে ভাগ করো, আর প্রতিটা টুকরোর সাথে title টা রাখো (04, 19)</li>
 <li><strong>Compaction:</strong> লম্বা কথোপকথনের পুরোনো অংশটা সরিয়ে একটা সারাংশ বসানো, যাতে সেটা context window তে আঁটে। এতে কিছু তথ্য হারায়, তাই জরুরি state model এর বাইরেও রাখা উচিত (04)</li>
 <li><strong>Computer use:</strong> model স্ক্রিনশট দেখে mouse আর keyboard দিয়ে একটা স্ক্রিন চালায়। যে সিস্টেমের কোনো API নেই তার জন্য (04)</li>
 <li><strong>Context engineering:</strong> প্রতিটা ধাপে model এর context এ কী যাবে, কোন ক্রমে যাবে আর কী বাইরে থাকবে, সেটা ঠিক করা (04)</li>
 <li><strong>Context window:</strong> model একবারে কতটুকু লেখা মাথায় রাখতে পারে</li>
 <li><strong>Effort:</strong> যে setting ঠিক করে একটা request এ model কতটা ভাববে আর কত token খরচ করবে (Claude এ <code>low</code> থেকে <code>max</code>)। বেশি মানে আরও খুঁটিয়ে, আরও ধীরে আর আরও দামি। Model ভেদে default আলাদা, তাই নিজেই স্পষ্ট করে বসিয়ে দাও (04, 05)</li>
+<li><strong>Embedding:</strong> একটা লেখার জন্য embedding model যে সংখ্যার তালিকা বানায়, যাতে কাছাকাছি মানের লেখাগুলো কাছাকাছি থাকে। Vector search এটাই তুলনা করে। Embedding model বাছাইটা chat model থেকে আলাদা (19)</li>
 <li><strong>Extended thinking:</strong> উত্তর দেওয়ার আগে model কে ভাবতে দেওয়ার পুরোনো নাম, যেখানে নির্দিষ্ট একটা token budget তুমি চালু বা বন্ধ করতে। এখনকার Claude model এ এর জায়গায় এসেছে adaptive thinking আর effort। Claude Opus 5.5 এ thinking বন্ধ করা যায় না, আর নির্দিষ্ট budget দিলে সেটা reject হয়</li>
 <li><strong>Grounding:</strong> model যেন দেওয়া উৎস থেকেই উত্তর দেয়, সেই ব্যবস্থা</li>
 <li><strong>Hallucination:</strong> খুব আত্মবিশ্বাস নিয়ে দেওয়া output, যা সত্যি না বা যার কোনো ভিত্তি নেই</li>
@@ -125,25 +127,31 @@
 <li><strong>Prompt caching:</strong> process হয়ে যাওয়া prompt এর শুরুর অংশ (prefix) আবার ব্যবহার করা, খরচ আর latency বাঁচাতে। Prefix টা byte ধরে ধরে হুবহু এক থাকলেই শুধু কাজ করে (04)</li>
 <li><strong>Prompt injection:</strong> ডেটার ভেতরে লুকানো নির্দেশ, যা model কে অন্য দিকে চালাতে চায়। এটা ঠেকাতে হয় architecture দিয়ে (সীমিত tool, ডেটা বাইরে পাঠানোর রাস্তা বন্ধ), শুধু prompt এর শব্দ দিয়ে না (12)</li>
 <li><strong>RAG:</strong> retrieval augmented generation, মানে দরকারি docs খুঁজে এনে context এ বসানো (04)</li>
+<li><strong>Reciprocal rank fusion (RRF):</strong> দুটো rank করা result এর তালিকা (যেমন keyword আর vector search এর) মিলিয়ে ফেলার একটা উপায়, যা শুধু অবস্থান দেখে। প্রতিটা তালিকা একটা result কে দেয় 1 ভাগ (60 যোগ তার rank), আর যোগফল দিয়ে শেষ ক্রম ঠিক হয় (19)</li>
+<li><strong>Reranking:</strong> search এর উপরের result গুলোর উপর দ্বিতীয় একটা ধীর ধাপ, যেখানে একটা model প্রতিটাকে query র সাথে মিলিয়ে score দেয় আর তুমি সেরা কয়েকটা রাখো। ঠিক chunk টা পাওয়া যাচ্ছে কিন্তু অনেক নিচে থাকছে, এমন হলে লাগাও (19)</li>
 <li><strong>Skill:</strong> নির্দেশ, script আর resource এর একটা গোছানো ফোল্ডার, যা model দরকার পড়লে load করে (08)</li>
 <li><strong>Streaming:</strong> model এর output তৈরি হতে হতেই টুকরো টুকরো করে পাওয়া, পুরো response এর জন্য অপেক্ষা না করে (04)</li>
 <li><strong>Structured output:</strong> নির্দিষ্ট schema তে (সাধারণত JSON) model এর output</li>
 <li><strong>Subagent:</strong> নিজের context window সহ আলাদা একটা model run, যাকে lead agent একটা কাজ দেয় আর যার কাছ থেকে ছোট একটা ফলাফল ফেরত পায় (04)</li>
+<li><strong>Token:</strong> model যে একক ধরে পড়ে আর লেখে, একটা শব্দ বা শব্দের একটা টুকরো। দাম, context window, output limit আর rate limit, সবই token এ গোনা হয় (04)</li>
 <li><strong>Tool use:</strong> model তোমার কোডকে বলে নির্দিষ্ট একটা function চালাতে</li>
 </ul>
-<h2 id="evaluation-terms">Evaluation এর term<a class="anchor" href="#evaluation-terms" title="Permanent link">#</a></h2>
+<h2 id="evaluation-terms">Evaluation এর term<a class="anchor" aria-label="এই অংশের লিংক" href="#evaluation-terms">#</a></h2>
 <ul>
 <li><strong>Cohen's kappa:</strong> দুইজন grader (যেমন একটা model judge আর একজন মানুষ) কতটা একমত তার মাপ, যেখানে কপালজোরে যতটুকু মিল এমনিতেই হতো সেটা বাদ দেওয়া হয়। 0 মানে কপালের সমান, 1 মানে পুরোপুরি মিল (09)</li>
 <li><strong>Confidence interval:</strong> sample এর আকার অনুযায়ী মাপা score টা আসলে যে সীমার মধ্যে থাকতে পারে। 20 টায় 18 টা ঠিক মানে "মোটামুটি 70% থেকে 97% এর মধ্যে কোথাও" (09)</li>
 <li><strong>Confusion matrix:</strong> grader বা classifier কী বলল আর আসলে কী সত্যি ছিল, তার একটা টেবিল। এতে দেখা যায় ও কোন ধরনের ভুল করে (09)</li>
 <li><strong>Eval / eval set:</strong> প্রত্যাশিত ফলাফল সহ আসল উদাহরণের একটা set, যা দিয়ে quality মাপা হয় (09)</li>
+<li><strong>Groundedness:</strong> উত্তরের প্রতিটা দাবির পেছনে model কে দেওয়া source এর সমর্থন আছে কি না। Correctness থেকে আলাদা: একটা উত্তর ভুল বা পুরোনো হয়ে যাওয়া source এর উপরেও grounded হতে পারে (09)</li>
 <li><strong>Held out set:</strong> যে eval কেসগুলোর ওপর তুমি কখনো tune করো না, উন্নতিটা সত্যি কি না দেখার জন্য আলাদা করে রাখা (09)</li>
 <li><strong>Model as judge:</strong> একটা model দিয়ে আরেকটা model এর output grade করানো। ভরসা করার আগে মানুষের label এর সাথে মিলিয়ে calibrate করতে হয় (09)</li>
 <li><strong>MRR (mean reciprocal rank):</strong> retrieval এর একটা metric। প্রতিটা প্রশ্নে প্রথম সঠিক ফলাফলের অবস্থান দিয়ে 1 কে ভাগ করো, তারপর গড় নাও। সঠিক ফলাফলটা কত ওপরে আসে সেটা দেখায় (09)</li>
 <li><strong>Recall@k:</strong> retrieval এর একটা metric। যে ফলাফলগুলো পাওয়ার কথা ছিল, তার কত ভাগ প্রথম k টার মধ্যে এসেছে (09)</li>
+<li><strong>McNemar's test:</strong> একই কেসগুলোর উপর দুটো version তুলনা করার একটা টেস্ট। ও শুধু সেই কেসগুলো দেখে যেখানে দুজনের অমিল, আর জিজ্ঞেস করে এই ভাগাভাগিটা স্রেফ কপালের জোরে হতে পারত কি না (09)</li>
 <li><strong>Release gate:</strong> eval এর ওপর আগে থেকে ঠিক করা সীমা, যা পার না করলে কোনো বদল ship হয় না (09)</li>
+<li><strong>Task success rate:</strong> agent এর বেলায়, টেস্ট task গুলোর কত ভাগে tool call আর শেষ অবস্থা সবই প্রত্যাশা মতো ছিল, কোড দিয়ে যাচাই করা (09)</li>
 </ul>
-<h2 id="production-and-security-terms">Production আর security এর term<a class="anchor" href="#production-and-security-terms" title="Permanent link">#</a></h2>
+<h2 id="production-and-security-terms">Production আর security এর term<a class="anchor" aria-label="এই অংশের লিংক" href="#production-and-security-terms">#</a></h2>
 <ul>
 <li><strong>Egress control:</strong> একটা সিস্টেম কোথায় কোথায় ডেটা পাঠাতে পারবে (কোন host, কোন channel) তা সীমিত করা, network এ বা কোডে জোর করে বসানো (12)</li>
 <li><strong>Feature flag:</strong> চলন্ত অবস্থার একটা সুইচ, যা ঠিক করে কোন ইউজার কোন version পাবে (একটা prompt, একটা model)। এতে ধীরে ধীরে roll out করা যায় আর deploy ছাড়াই roll back করা যায় (12)</li>
@@ -153,9 +161,11 @@
 <li><strong>OWASP Top 10 for LLM Applications:</strong> LLM সিস্টেমের প্রধান security রিস্কগুলোর একটা প্রকাশিত তালিকা। Security টিমের সাথে মিলে ব্যবহার করার মতো checklist হিসেবে কাজে লাগে (12)</li>
 <li><strong>Rate limit:</strong> একটা নির্দিষ্ট সময়ে একটা API কতটা call করা যাবে তার সীমা, সাধারণত প্রতি মিনিটে request আর input ও output token দিয়ে গোনা হয় (12)</li>
 <li><strong>Rollback:</strong> একটা prompt, model বা release এর আগের জানা ভালো version এ ফিরে যাওয়া (12)</li>
+<li><strong>Span:</strong> একটা trace এর ভেতরে সময় মাপা একটা ধাপ, যেমন একটা model call বা একটা tool call, সাথে model, token এর সংখ্যা আর stop reason এর মতো attribute। কাস্টমারের কাঁচা লেখা span attribute এর বাইরে রাখো (12)</li>
+<li><strong>Trace:</strong> একটা কাজের শুরু থেকে শেষ পর্যন্ত record, যা tree আকারে সাজানো span দিয়ে তৈরি। এটা উত্তর দেয় "এই টিকেটের কী হয়েছিল?" (12)</li>
 <li><strong>ZDR (zero data retention):</strong> model provider এর সাথে এমন একটা বন্দোবস্ত, যেখানে response ফেরত দেওয়ার পর prompt আর response জমা রাখা হয় না, আইন আর অপব্যবহার সংক্রান্ত সীমিত কিছু ব্যতিক্রম ছাড়া। এটা প্রতিটা organisation এর সাথে আলাদা করে ঠিক হয় আর শুধু যোগ্য ফিচারগুলোতেই খাটে (12)</li>
 </ul>
-<h2 id="delivery-and-customer-terms">Delivery আর কাস্টমারের term<a class="anchor" href="#delivery-and-customer-terms" title="Permanent link">#</a></h2>
+<h2 id="delivery-and-customer-terms">Delivery আর কাস্টমারের term<a class="anchor" aria-label="এই অংশের লিংক" href="#delivery-and-customer-terms">#</a></h2>
 <ul>
 <li><strong>ADKAR:</strong> change management এর একটা model: Awareness, Desire, Knowledge, Ability, Reinforcement। কোনো কিছু adopt করার আগে ইউজারদের প্রতিটা দলের এখনো কী দরকার, সেটা মিলিয়ে দেখার একটা উপায়</li>
 <li><strong>Baseline:</strong> কাজটা আজ কেমন চলছে, pilot এর আগে মাপা</li>
@@ -198,12 +208,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ডেটার অনুমতি: [ক্লায়েন্ট] / [Use case] · FDE ফিল্ড গাইড</title>
+<meta name="description" content="Pilot এ ক্লায়েন্ট এর কাস্টমারদের ডেটা ব্যবহারের জন্য ক্লায়েন্ট এর লিখিত অনুমতি। একটা আসল রেকর্ড চোখে দেখার আগেই এতে সই করিয়ে নাও, মালিক &quot;যা লাগে নিয়ে…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE ফিল্ড গাইড">
+<meta property="og:title" content="ডেটার অনুমতি: [ক্লায়েন্ট] / [Use case]">
+<meta property="og:description" content="Pilot এ ক্লায়েন্ট এর কাস্টমারদের ডেটা ব্যবহারের জন্য ক্লায়েন্ট এর লিখিত অনুমতি। একটা আসল রেকর্ড চোখে দেখার আগেই এতে সই করিয়ে নাও, মালিক &quot;যা লাগে নিয়ে…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/templates/data-permission.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/bn/templates/data-permission.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/templates/data-permission.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/templates/data-permission.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/templates/data-permission.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../../templates/data-permission.html" lang="en" hreflang="en">English</a>
+    <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
+<a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
+<a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
+</div>
+<div class="nav-section"><div class="nav-title">রোল</div>
+<a class="nav-link" href="../../bn/guide/00-what-is-an-fde.html">00 · FDE কী</a>
+<a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
+<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
+<a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+</div>
+<div class="nav-section"><div class="nav-title">বিল্ড</div>
+<a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
+<a class="nav-link" href="../../bn/guide/03-ai-capabilities-and-limits.html">03 · AI কী পারে, কী পারে না</a>
+<a class="nav-link" href="../../bn/guide/04-building-with-llm-apis.html">04 · LLM API দিয়ে বিল্ড</a>
+<a class="nav-link" href="../../bn/guide/05-platform-decisions.html">05 · প্ল্যাটফর্ম সিদ্ধান্ত</a>
+<a class="nav-link" href="../../bn/guide/06-coding-agents-in-customer-repos.html">06 · Coding agent</a>
+<a class="nav-link" href="../../bn/guide/07-connecting-customer-systems.html">07 · কাস্টমারের সিস্টেম</a>
+<a class="nav-link" href="../../bn/guide/08-packaging-reuse.html">08 · প্যাকেজিং</a>
+<a class="nav-link" href="../../bn/guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
+<a class="nav-link" href="../../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
+<a class="nav-link" href="../../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">ডেলিভারি</div>
+<a class="nav-link" href="../../bn/guide/10-delivery-methodology.html">10 · ডেলিভারি পদ্ধতি</a>
+<a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
+<a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
+<a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
+<a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
+</div>
+<div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
+<a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../../bn/guide/25-remote-and-freelance-routes.html">25 · রিমোট আর ফ্রিল্যান্স পথ</a>
+<a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
+</div>
+<div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
+<a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
+<a class="nav-link" href="../../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/case-study/documents.html">কেস স্টাডির সব ডকুমেন্ট</a>
+<a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
+<a class="nav-link" href="../../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
+</div>
+<div class="nav-section"><div class="nav-title">রেফারেন্স</div>
+<a class="nav-link active" aria-current="page" href="../../bn/templates/index.html">টেমপ্লেট</a>
+<a class="nav-link" href="../../bn/resources.html">রিসোর্স</a>
+<a class="nav-link" href="../../bn/glossary.html">শব্দকোষ</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article" tabindex="-1">
+      <div class="eyebrow">রেফারেন্স</div>
+      <h1 id="data-permission-client-use-case">ডেটার অনুমতি: [ক্লায়েন্ট] / [Use case]<a class="anchor" aria-label="এই অংশের লিংক" href="#data-permission-client-use-case">#</a></h1>
+<p>Pilot এ ক্লায়েন্ট এর কাস্টমারদের ডেটা ব্যবহারের জন্য ক্লায়েন্ট এর লিখিত অনুমতি। একটা আসল রেকর্ড চোখে দেখার আগেই এতে সই করিয়ে নাও, মালিক "যা লাগে নিয়ে নিন" বললেও। এটা ওদের কাস্টমারদের বাঁচায়, ওদের বাঁচায়, আর তোমাকেও বাঁচায়: কখনো কোনো প্রশ্ন উঠলে এই পাতাই দেখাবে তোমাকে কী করার অনুমতি দেওয়া হয়েছিল। এটা যায় <a href="../../bn/templates/pilot-agreement.html">pilot চুক্তি</a> র সাথে।</p>
+<p><strong>এটা শুরু করার জায়গা, আইনি পরামর্শ না।</strong> ডেটা সুরক্ষার আইন দেশে দেশে আর ইন্ডাস্ট্রি ভেদে আলাদা, আর কিছু ডেটার (স্বাস্থ্য, শিশুদের, পেমেন্ট কার্ড, সরকারি পরিচয়পত্র) বেলায় বাড়তি নিয়ম আছে। Pilot যদি এর কোনোটা ছোঁয়, বা অন্য দেশের মানুষের ডেটা ছোঁয়, তাহলে সই এর আগে ক্লায়েন্ট এর ঠিকঠাক পরামর্শ নেওয়া দরকার। বড় কোম্পানির ভেতরে এই পাতা যথেষ্ট না: সেখানে প্রসেসটা ওদের সিকিউরিটি আর লিগ্যাল টিমের হাতে (<a href="../../bn/guide/23-security-procurement-legal.html">মডিউল 23</a>)।</p>
+<p><strong>ক্লায়েন্ট:</strong>  <strong>ইঞ্জিনিয়ার:</strong>  <strong>Pilot:</strong>  <strong>তারিখ:</strong>  <strong>বৈধ ___ থেকে ___ পর্যন্ত</strong></p>
+<h2 id="1-what-data-and-why">1. কোন ডেটা, আর কেন<a class="anchor" aria-label="এই অংশের লিংক" href="#1-what-data-and-why">#</a></h2>
+<p>প্রতি ধরনের ডেটার জন্য একটা সারি। কোনো field কেন লাগবে বলতে না পারলে সেটা চেয়ো না।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ডেটা</th>
+<th>যে field গুলো আছে</th>
+<th>ব্যক্তিগত ডেটা আছে?</th>
+<th>Pilot এ এটা কেন লাগবে</th>
+<th>ইচ্ছা করে বাদ দেওয়া field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>কখনোই থাকবে না:</strong> (যেমন পেমেন্ট কার্ডের নম্বর, পাসওয়ার্ড, পরিচয়পত্রের নম্বর, স্বাস্থ্যের তথ্য)</p>
+<p><strong>কতটুকু:</strong> (যেমন "200 টা মেসেজের একটা নমুনা", "একটা টেবিলে read access")</p>
+<h2 id="2-what-the-engineer-may-do-with-it">2. ইঞ্জিনিয়ার এটা দিয়ে কী করতে পারবেন<a class="anchor" aria-label="এই অংশের লিংক" href="#2-what-the-engineer-may-do-with-it">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/data-permission.html#54341744" ><span>কাজটা কীভাবে হয় বোঝার জন্য পড়া</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/data-permission.html#4b28cda0" ><span>Pilot এর tool বানানো আর টেস্ট করার কাজে লাগানো</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/data-permission.html#4b6eab62" ><span>ছোট একটা অংশ টেস্ট case হিসেবে রেখে দেওয়া, নাম আর যোগাযোগের তথ্য সরিয়ে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/data-permission.html#3610f8a0" ><span>Tool যাতে কাজ করতে পারে সেজন্য model provider এর কাছে পাঠানো (বিস্তারিত 3 নম্বর অংশে)</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/data-permission.html#dcfbe813" ><span>আর কিছু না। বিশেষ করে: অন্য কোনো ক্লায়েন্ট এর জন্য না, ইঞ্জিনিয়ার এর নিজের কোনো model ট্রেনিং এর জন্য না, এখানে নাম নেই এমন কারো সাথে শেয়ার না</li>
+</ul>
+<h2 id="3-where-its-processed">3. কোথায় প্রসেস হয়<a class="anchor" aria-label="এই অংশের লিংক" href="#3-where-its-processed">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>জায়গা</th>
+<th>সেখানে কী যায়</th>
+<th>কে চালান</th>
+<th>কার account</th>
+<th>যে শর্ত খাটে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ক্লায়েন্ট এর নিজের সিস্টেম</td>
+<td></td>
+<td>ক্লায়েন্ট</td>
+<td>ক্লায়েন্ট</td>
+<td></td>
+</tr>
+<tr>
+<td>ইঞ্জিনিয়ার এর ল্যাপটপ</td>
+<td></td>
+<td>ইঞ্জিনিয়ার</td>
+<td></td>
+<td>Disk encrypt করা: হ্যাঁ / না। Screen lock: হ্যাঁ / না</td>
+</tr>
+<tr>
+<td>Tool এর hosting</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Model provider</td>
+<td></td>
+<td></td>
+<td></td>
+<td>Provider এর এখনকার প্রকাশিত ডেটার শর্ত, কপি সাথে দেওয়া, মিলিয়ে দেখা হয়েছে ___ তারিখে</td>
+</tr>
+</tbody>
+</table></div>
+<p>"যে শর্ত খাটে" কলামটা পূরণ করো provider এর নিজের এখনকার ডকুমেন্ট দেখে, স্মৃতি থেকে না। Provider ডেটা রেখে দেয় কি না, কতদিন রাখে, আর ট্রেনিং এ ব্যবহার করে কি না, সেটা নির্ভর করে provider, প্ল্যান আর সেটিংসের ওপর। উত্তরটা লিখিতভাবে খুঁজে না পেলে সেটা সই এর আগেই মিটিয়ে নেওয়ার প্রশ্ন।</p>
+<p><strong>কোনো ডেটা কি দেশের বাইরে যায়?</strong> হ্যাঁ / না। হ্যাঁ হলে, কোথায়, আর এই ডেটার বেলায় সেটা চলে কি না ক্লায়েন্ট দেখে নিয়েছেন?</p>
+<h2 id="4-who-can-see-it">4. কে কে দেখতে পারেন<a class="anchor" aria-label="এই অংশের লিংক" href="#4-who-can-see-it">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ব্যক্তি</th>
+<th>রোল</th>
+<th>কিসে অ্যাক্সেস</th>
+<th>কবে পর্যন্ত</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>ইঞ্জিনিয়ার</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>ক্লায়েন্ট এর যে কর্মীরা tool ব্যবহার করেন</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>আর কেউ না। ইঞ্জিনিয়ার কোনো subcontractor কাজে লাগান না, login ও শেয়ার করেন না।</p>
+<h2 id="5-how-long-its-kept">5. কতদিন রাখা হয়<a class="anchor" aria-label="এই অংশের লিংক" href="#5-how-long-its-kept">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>কোথায় রাখা</th>
+<th>ভেতরে কী আছে</th>
+<th>কবে পর্যন্ত রাখা</th>
+<th>কীভাবে মোছা হয়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ইঞ্জিনিয়ার এর ল্যাপটপে নমুনা</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>টেস্ট case (ব্যক্তিগত তথ্য সরানো)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Tool এর log</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Model provider</td>
+<td></td>
+<td>Provider এর শর্তে যেমন লেখা</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-deletion-and-the-end-of-the-pilot">6. মুছে ফেলা আর pilot এর শেষ<a class="anchor" aria-label="এই অংশের লিংক" href="#6-deletion-and-the-end-of-the-pilot">#</a></h2>
+<ul>
+<li>শেষের তারিখের, অথবা ক্লায়েন্ট বলার, ___ দিনের মধ্যে ইঞ্জিনিয়ার ক্লায়েন্ট এর সিস্টেমের বাইরের প্রতিটা কপি মুছে ফেলবেন আর লিখিতভাবে নিশ্চিত করবেন, কী মোছা হলো আর কোথা থেকে তার লিস্টসহ</li>
+<li>ক্লায়েন্ট ইঞ্জিনিয়ার কে যে অ্যাক্সেস দিয়েছিলেন (account, key) সেটা শেষের তারিখেই সরিয়ে ফেলা হবে</li>
+<li>ক্লায়েন্ট এর কাছে যা থেকে যাবে: (tool টা, তার log, টেস্ট case গুলো)</li>
+</ul>
+<h2 id="7-if-something-goes-wrong">7. কিছু গোলমাল হলে<a class="anchor" aria-label="এই অংশের লিংক" href="#7-if-something-goes-wrong">#</a></h2>
+<ul>
+<li>ইঞ্জিনিয়ার এর যদি মনে হয় ডেটা হারিয়েছে, ফাঁস হয়েছে বা ভুল জায়গায় চলে গেছে, তিনি সেদিনই ক্লায়েন্ট এর কন্টাক্ট কে জানাবেন, আগে ফোনে, তারপর লিখিতভাবে: কী, কখন, কয়টা রেকর্ড, কী ব্যবস্থা নেওয়া হয়েছে</li>
+<li><strong>এর জন্য ক্লায়েন্ট এর কন্টাক্ট:</strong>  <strong>ইঞ্জিনিয়ার এর কন্টাক্ট:</strong></li>
+<li>নিজের কাস্টমারদের বা কোনো কর্তৃপক্ষকে জানাতে হবে কি না, সেই সিদ্ধান্ত ক্লায়েন্ট এর। ইঞ্জিনিয়ার তথ্য দিয়ে সাহায্য করবেন</li>
+</ul>
+<h2 id="8-what-may-be-published">8. কী প্রকাশ করা যাবে<a class="anchor" aria-label="এই অংশের লিংক" href="#8-what-may-be-published">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>জিনিস</th>
+<th>অনুমতি আছে?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>পোর্টফোলিও বা CV তে ক্লায়েন্ট এর নাম নেওয়া</td>
+<td>হ্যাঁ / না</td>
+</tr>
+<tr>
+<td>সংখ্যায় ফলাফল (বাঁচানো সময়, পরিমাণ), আগে ক্লায়েন্ট কে দেখিয়ে</td>
+<td>হ্যাঁ / না</td>
+</tr>
+<tr>
+<td>স্ক্রিনশট, কাস্টমার এর সব ডেটা বানানো ডেটা দিয়ে বদলে</td>
+<td>হ্যাঁ / না</td>
+</tr>
+<tr>
+<td>কাস্টমার এর কোনো আসল ডেটা, যেকোনো রূপে</td>
+<td>কখনোই না</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-signatures">9. সই<a class="anchor" aria-label="এই অংশের লিংক" href="#9-signatures">#</a></h2>
+<p>"আমি নিশ্চিত করছি, ওপরে লেখা ডেটার জন্য এই অনুমতি দেওয়ার এখতিয়ার আমার আছে।"</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>ক্লায়েন্ট</th>
+<th>ইঞ্জিনিয়ার</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>নাম আর রোল</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>সই (অথবা ইমেইলে "agreed", সাথে দেওয়া)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>তারিখ</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="filled-in-example-padma-parcel">পূরণ করা উদাহরণ: Padma Parcel<a class="anchor" aria-label="এই অংশের লিংক" href="#filled-in-example-padma-parcel">#</a></h2>
+<p>কাল্পনিক। <a href="../../bn/templates/pilot-agreement.html">Pilot চুক্তি</a> র উদাহরণের সেই একই বানানো ক্লায়েন্ট আর ইঞ্জিনিয়ার। এটা সই হয়েছিল চুক্তির এক সপ্তাহ আগে, discovery র প্রথম দিনে, কারণ ইঞ্জিনিয়ার কোনো ডেটা দেখার আগেই এটা থাকতে হবে। যেখানে উত্তরটা আসল কোনো provider এর শর্তের ওপর নির্ভর করে, সেখানে উদাহরণে বলা আছে উত্তরটা কোথা থেকে আসে, বানিয়ে কিছু বসানো হয়নি।</p>
+<p><strong>ক্লায়েন্ট:</strong> Padma Parcel Ltd.  <strong>ইঞ্জিনিয়ার:</strong> Tania Ahmed  <strong>Pilot:</strong> পার্সেল tracking এর মেসেজের জন্য draft reply  <strong>তারিখ:</strong> 24 ফেব্রুয়ারি  <strong>বৈধ 24 ফেব্রুয়ারি থেকে 2 মে পর্যন্ত</strong></p>
+<p><strong>কোন ডেটা, আর কেন।</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ডেটা</th>
+<th>যে field গুলো আছে</th>
+<th>ব্যক্তিগত ডেটা আছে?</th>
+<th>Pilot এ এটা কেন লাগবে</th>
+<th>ইচ্ছা করে বাদ দেওয়া field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>পার্সেল কোথায় জানতে চাওয়া সাপোর্ট মেসেজ</td>
+<td>মেসেজের লেখা, তারিখ, পার্সেল ID</td>
+<td>হ্যাঁ: কাস্টমাররা মাঝে মাঝে মেসেজের ভেতরেই নাম, ফোন নম্বর বা ঠিকানা লিখে দেন</td>
+<td>মানুষ কী জিজ্ঞেস করে সেটা দেখতে, আর আসল প্রশ্নের ওপর draft টেস্ট করতে</td>
+<td>নমুনা export করার আগে অফিস ম্যানেজার প্রেরকের ফোন নম্বর আর প্রোফাইলের নাম mask করে দেন</td>
+</tr>
+<tr>
+<td>পার্সেল tracking টেবিল</td>
+<td>পার্সেল ID, status, শেষ scan এর সময়, শাখা</td>
+<td>না</td>
+<td>Draft এ আসল status টাই বলতে হবে</td>
+<td>প্রেরক আর প্রাপকের নাম, ঠিকানা, ফোন নম্বর, পেমেন্ট এর অঙ্ক</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>কখনোই থাকবে না:</strong> পেমেন্ট এর তথ্য, জাতীয় পরিচয়পত্রের নম্বর, একই ফোল্ডারে রাখা কর্মীদের বেতনের শিট।</p>
+<p><strong>কতটুকু:</strong> ফেব্রুয়ারির 200 টা মেসেজের mask করা একটা নমুনা। Tracking টেবিলের একটা view তে read only অ্যাক্সেস।</p>
+<p><strong>ইঞ্জিনিয়ার এটা দিয়ে কী করতে পারবেন।</strong> পড়া, এটা দিয়ে বানানো আর টেস্ট করা, ব্যক্তিগত তথ্য সরিয়ে 30 টা মেসেজ টেস্ট case হিসেবে রেখে দেওয়া, আর tool যাতে draft করতে পারে সেজন্য মেসেজের লেখা আর পার্সেলের status model provider এর কাছে পাঠানো। আর কিছু না।</p>
+<p><strong>কোথায় প্রসেস হয়।</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>জায়গা</th>
+<th>সেখানে কী যায়</th>
+<th>কে চালান</th>
+<th>কার account</th>
+<th>যে শর্ত খাটে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Padma Parcel এর অফিসের সার্ভার</td>
+<td>Tool টা, তার log, tracking এর view</td>
+<td>Padma Parcel</td>
+<td>Padma Parcel</td>
+<td>ওদের নিজেদের</td>
+</tr>
+<tr>
+<td>Tania র ল্যাপটপ</td>
+<td>200 টা মেসেজের mask করা নমুনা, শুধু বানানোর সময়টুকু</td>
+<td>Tania</td>
+<td></td>
+<td>Disk encrypt করা: হ্যাঁ। Screen lock: হ্যাঁ</td>
+</tr>
+<tr>
+<td>Model provider</td>
+<td>মেসেজের লেখা আর পার্সেলের status, একবারে একটা মেসেজ</td>
+<td>Provider</td>
+<td>Padma Parcel এর নিজের API account, Kamal এর খোলা</td>
+<td>Provider এর প্রকাশিত ডেটার শর্ত, প্রিন্ট করে সাথে দেওয়া, মিলিয়ে দেখা হয়েছে 22 ফেব্রুয়ারি। সই এর আগে Kamal নিজে retention আর training এর অংশগুলো পড়ে নিয়েছেন</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>কোনো ডেটা কি দেশের বাইরে যায়?</strong> হ্যাঁ, model provider এর কাছে। ফোন নম্বর mask করা tracking এর মেসেজের বেলায় এটা চলে কি না, Kamal নিজের উপদেষ্টার কাছ থেকে জেনে নিয়েছেন।</p>
+<p><strong>কে কে দেখতে পারেন।</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ব্যক্তি</th>
+<th>রোল</th>
+<th>কিসে অ্যাক্সেস</th>
+<th>কবে পর্যন্ত</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tania Ahmed</td>
+<td>ইঞ্জিনিয়ার</td>
+<td>নমুনা, tracking এর view, tool এর log</td>
+<td>2 মে</td>
+</tr>
+<tr>
+<td>নাম ধরে ঠিক করা তিনজন সাপোর্ট কর্মী</td>
+<td>প্রথম ইউজার</td>
+<td>Tool টা</td>
+<td>চলতে থাকবে</td>
+</tr>
+<tr>
+<td>অফিস ম্যানেজার</td>
+<td>সপ্তাহে 20 টা পাঠানো reply মিলিয়ে দেখেন</td>
+<td>Tool এর log</td>
+<td>চলতে থাকবে</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>কতদিন রাখা হয়।</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>কোথায় রাখা</th>
+<th>ভেতরে কী আছে</th>
+<th>কবে পর্যন্ত রাখা</th>
+<th>কীভাবে মোছা হয়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tania র ল্যাপটপে নমুনা</td>
+<td>200 টা mask করা মেসেজ</td>
+<td>2 মে</td>
+<td>মুছে ফেলা, bin ও খালি করা। ইমেইলে নিশ্চিত করা</td>
+</tr>
+<tr>
+<td>টেস্ট case</td>
+<td>30 টা মেসেজ, ব্যক্তিগত তথ্য সরানো</td>
+<td>Padma Parcel এর সার্ভারে ওদের কাছেই থাকবে</td>
+<td>2 মে র পরে Tania র ল্যাপটপে থাকবে না</td>
+</tr>
+<tr>
+<td>Tool এর log</td>
+<td>মেসেজের লেখা, খুঁজে দেখা status, draft</td>
+<td>30 দিন, তারপর নিজে থেকেই মুছে যায়</td>
+<td>সার্ভারে সময় ধরে চলা একটা job</td>
+</tr>
+<tr>
+<td>Model provider</td>
+<td>সাথে দেওয়া শর্তে যেমন লেখা</td>
+<td>সাথে দেওয়া শর্তে যেমন লেখা</td>
+<td>Padma Parcel এর নিজের account দিয়ে</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>মুছে ফেলা।</strong> 2 মে র, অথবা Kamal বলার, 7 দিনের মধ্যে। সার্ভারে Tania র login আর API account এ তাঁর অ্যাক্সেস 2 মে তেই সরিয়ে ফেলা হবে।</p>
+<p><strong>কিছু গোলমাল হলে।</strong> Tania সেদিনই Kamal কে ফোন করবেন। ক্লায়েন্ট এর কন্টাক্ট: Kamal Hossain। ইঞ্জিনিয়ার এর কন্টাক্ট: Tania Ahmed।</p>
+<p><strong>কী প্রকাশ করা যাবে।</strong> ক্লায়েন্ট এর নাম নেওয়া: হ্যাঁ। সংখ্যায় ফলাফল, Kamal কে দেখিয়ে: হ্যাঁ। বানানো ডেটা দিয়ে স্ক্রিনশট: হ্যাঁ। কাস্টমার এর আসল ডেটা: কখনোই না।</p>
+<p><strong>সই।</strong> Kamal Hossain, মালিক, 24 ফেব্রুয়ারি। Tania Ahmed, 24 ফেব্রুয়ারি।</p>
+      <nav class="prev-next"><a class="pn prev" href="../../bn/templates/index.html"><small>আগের</small><span>টেমপ্লেট</span></a><span></span></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/templates/data-permission.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
+        <span>MIT · FDE ফিল্ড গাইড</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc" aria-label="এই পেজে">
+    <div class="toc-title">এই পেজে</div>
+    <div class="toc">
+<ul>
+<li><a href="#1-what-data-and-why">1. কোন ডেটা, আর কেন</a></li>
+<li><a href="#2-what-the-engineer-may-do-with-it">2. ইঞ্জিনিয়ার এটা দিয়ে কী করতে পারবেন</a></li>
+<li><a href="#3-where-its-processed">3. কোথায় প্রসেস হয়</a></li>
+<li><a href="#4-who-can-see-it">4. কে কে দেখতে পারেন</a></li>
+<li><a href="#5-how-long-its-kept">5. কতদিন রাখা হয়</a></li>
+<li><a href="#6-deletion-and-the-end-of-the-pilot">6. মুছে ফেলা আর pilot এর শেষ</a></li>
+<li><a href="#7-if-something-goes-wrong">7. কিছু গোলমাল হলে</a></li>
+<li><a href="#8-what-may-be-published">8. কী প্রকাশ করা যাবে</a></li>
+<li><a href="#9-signatures">9. সই</a></li>
+<li><a href="#filled-in-example-padma-parcel">পূরণ করা উদাহরণ: Padma Parcel</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

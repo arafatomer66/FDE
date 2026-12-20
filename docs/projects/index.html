@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/projects/index.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,12 +100,12 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Practice</div>
-      <h1 id="portfolio-projects">Portfolio projects<a class="anchor" href="#portfolio-projects" title="Permanent link">#</a></h1>
+      <h1 id="portfolio-projects">Portfolio projects<a class="anchor" aria-label="Link to this section" href="#portfolio-projects">#</a></h1>
 <p>Five projects that together prove you can do the FDE job. The first four prove you can build. The fifth proves you can deliver, and it's the one interviewers ask about most.</p>
 <p>Best case: find a real small business, nonprofit, or team at work and do it for them. Real users and real numbers are worth far more than a polished toy.</p>
-<h2 id="how-to-use-this-page">How to use this page<a class="anchor" href="#how-to-use-this-page" title="Permanent link">#</a></h2>
+<h2 id="how-to-use-this-page">How to use this page<a class="anchor" aria-label="Link to this section" href="#how-to-use-this-page">#</a></h2>
 <ul>
-<li>Do them in order. Each one reuses what the last one built</li>
+<li>Do projects 1 to 4 in order. Each one reuses what the last one built. The capstone runs alongside them: the <a href="../roadmap.html">roadmap</a> starts it straight after project 1, because it needs ten weeks on the calendar</li>
 <li>Stick to the timebox. An FDE who ships a narrow thing on time beats one who ships a broad thing late, and the timebox is part of what you're practising</li>
 <li>Grade yourself with the rubric before you show anyone. "Pass" means I'd believe you can do it. "Excellent" means I'd put you in front of a customer</li>
 <li>Every project gets a README. That README is the deliverable an interviewer actually reads</li>
@@ -126,23 +126,23 @@
 <td>1</td>
 <td><a href="#1-document-qa-with-citations">Document Q&amp;A with citations</a></td>
 <td>RAG, evals, honesty about limits</td>
-<td>2 weeks part time</td>
+<td>2 weeks part time (about 18 hours)</td>
 <td>03, 04, 09</td>
-<td>04, 05, 08</td>
+<td>04, 05, 08, 11, 12</td>
 </tr>
 <tr>
 <td>2</td>
 <td><a href="#2-support-ticket-copilot">Support ticket copilot</a></td>
 <td>Structured output, tools, human in the loop, a business metric</td>
-<td>2 weeks part time</td>
+<td>2 weeks part time (about 18 hours)</td>
 <td>04, 05, 09, 10</td>
-<td>02, 03, 05, 07</td>
+<td>02, 03, 05, 07, 12</td>
 </tr>
 <tr>
 <td>3</td>
 <td><a href="#3-mcp-server-for-an-internal-system">MCP server for an internal system</a></td>
 <td>Integration, auth, security thinking</td>
-<td>2 weeks part time</td>
+<td>2 weeks part time (about 18 hours)</td>
 <td>07, 12, 23</td>
 <td>06, 09, 10</td>
 </tr>
@@ -150,22 +150,23 @@
 <td>4</td>
 <td><a href="#4-agent-that-does-a-real-multi-step-job">Agent that does a real multi step job</a></td>
 <td>Agent loop, reliability, observability</td>
-<td>2 to 3 weeks part time</td>
+<td>3 weeks part time (about 24 hours)</td>
 <td>04, 06, 12, 20</td>
-<td>03, 05, 07, 09</td>
+<td>03, 05, 07, 09, 12, 13</td>
 </tr>
 <tr>
 <td>5</td>
 <td><a href="#5-a-full-mock-engagement-capstone">A full mock engagement</a></td>
 <td>Delivery methodology and customer skills</td>
-<td>6 to 8 weeks part time</td>
+<td>10 weeks on the calendar (about 60 hours)</td>
 <td>10, 11, 13, 15, 17, 18, 22</td>
-<td>all</td>
+<td>08, 09, 12, plus whichever fit your build</td>
 </tr>
 </tbody>
 </table></div>
-<p>"Part time" means about 8 to 10 hours a week. The labs are in <a href="../labs/index.html">labs/</a>: 07 is caching, batch and streaming, 08 is retrieval evaluation with a judge, 09 is red teaming, 10 is a remote MCP server with auth.</p>
-<h2 id="what-every-project-readme-must-have">What every project README must have<a class="anchor" href="#what-every-project-readme-must-have" title="Permanent link">#</a></h2>
+<p>"Part time" means about 8 to 10 hours a week, and the hours in the table are what the <a href="../roadmap.html">roadmap</a> budgets. The capstone is different: it takes ten weeks on the calendar because a baseline and a pilot can't be hurried, but only about 6 hours a week of your time on average.</p>
+<p>The thirteen labs are in <a href="../labs/index.html">labs/</a>. Each project starts from lab code you've already run, so you're extending something that works instead of starting from a blank file. The later ones: 07 is caching, batch and streaming, 08 is retrieval evaluation with a judge, 09 is red teaming, 10 is a remote MCP server with auth, 11 is hybrid retrieval (chunking, embeddings, keyword plus vector search, reranking), 12 is end to end evaluation (groundedness, correctness, agent task success), 13 is tracing with OpenTelemetry.</p>
+<h2 id="what-every-project-readme-must-have">What every project README must have<a class="anchor" aria-label="Link to this section" href="#what-every-project-readme-must-have">#</a></h2>
 <ol>
 <li><strong>The problem</strong>, in two lines, for a named kind of user</li>
 <li><strong>A demo</strong>: a two minute recording or a link someone can click</li>
@@ -176,19 +177,19 @@
 <li><strong>What's next</strong>: the three things you'd do with another week</li>
 </ol>
 <hr />
-<h2 id="1-document-qa-with-citations">1. Document Q&amp;A with citations<a class="anchor" href="#1-document-qa-with-citations" title="Permanent link">#</a></h2>
+<h2 id="1-document-qa-with-citations">1. Document Q&amp;A with citations<a class="anchor" aria-label="Link to this section" href="#1-document-qa-with-citations">#</a></h2>
 <p><strong>Proves:</strong> RAG, evals, honesty about limits.</p>
 <p><strong>Scope.</strong> Question answering over one real document set of 50 to 500 pages (policies, manuals, a company handbook, public regulations). Answers cite the passage they came from. When the documents don't support an answer, it says so. Out of scope: a chat history, a fancy interface, more than one document set.</p>
 <p><strong>Deliverables.</strong></p>
 <ul>
 <li>An ingestion script and a query script (or a small web page)</li>
-<li>Hybrid search (keyword plus vector) with the retrieval step kept separate from the answer step, so you can test each on its own</li>
+<li>Hybrid search (keyword plus vector) with the retrieval step kept separate from the answer step, so you can test each on its own. Start from <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py">lab 11</a>, which has the chunking, a pluggable <code>embed()</code> function, BM25 plus vector fusion and a rerank step. Swap in a real embedding model and your own documents. Keeping the vectors in memory or in a file is fine at this size. Putting them in Postgres with pgvector (<a href="../guide/19-full-stack-delivery.html">module 19</a>) is a good extra, not a requirement</li>
 <li>An eval set of 100 questions with expected answers and expected source passages. Include at least 15 that the documents cannot answer</li>
-<li>An eval report: retrieval hit rate, groundedness, answer accuracy, "I don't know" accuracy</li>
+<li>An eval report: retrieval hit rate (recall@k and MRR, as in labs <a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py">08</a> and 11), groundedness and answer accuracy (judged the way <a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py">lab 12</a> does it), and "I don't know" accuracy</li>
 <li>The README above</li>
 </ul>
 <p><strong>Timebox.</strong> 2 weeks part time. Week 1: ingestion, retrieval, first 30 eval questions. Week 2: the remaining 70 questions, tuning, write up.</p>
-<p><strong>Draws on.</strong> Modules 03 (capabilities and limits), 04 (building with LLM APIs), 09 (evaluation). Labs 04 (RAG with citations), 05 (eval harness), 08 (retrieval eval and judge).</p>
+<p><strong>Draws on.</strong> Modules 03 (capabilities and limits), 04 (building with LLM APIs), 09 (evaluation). Labs 04 (RAG with citations), 05 (eval harness), 08 (retrieval eval and judge), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py">11</a> (hybrid retrieval: the starting point for your search step), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py">12</a> (end to end eval: the starting point for your groundedness and accuracy numbers).</p>
 <p><strong>Stretch.</strong> Per user permissions on documents, so two users asking the same question get different sources.</p>
 <p><strong>Rubric.</strong></p>
 <div class="table-wrap" tabindex="0"><table>
@@ -236,7 +237,7 @@
 <li>Trusting an LLM judge you never compared to a human</li>
 </ul>
 <hr />
-<h2 id="2-support-ticket-copilot">2. Support ticket copilot<a class="anchor" href="#2-support-ticket-copilot" title="Permanent link">#</a></h2>
+<h2 id="2-support-ticket-copilot">2. Support ticket copilot<a class="anchor" aria-label="Link to this section" href="#2-support-ticket-copilot">#</a></h2>
 <p><strong>Proves:</strong> structured output, tools, human in the loop, measuring a business metric.</p>
 <p><strong>Scope.</strong> A copilot for one or two ticket types. It classifies the ticket, pulls order information through a tool, and drafts a reply that a human approves. This is the Harbor Freight pattern from the <a href="../case-study/index.html">case study</a>, built small. Out of scope: sending automatically, more than two ticket types, a real help desk integration (a simple page is fine).</p>
 <p><strong>Deliverables.</strong></p>
@@ -250,7 +251,7 @@
 <li>An eval set of at least 50 tickets with reference replies</li>
 </ul>
 <p><strong>Timebox.</strong> 2 weeks part time. Week 1: classification, tool, draft, evals. Week 2: the timing study, the cost comparison, write up.</p>
-<p><strong>Draws on.</strong> Modules 04, 05 (platform decisions), 09, 10 (delivery methodology, for the baseline). Labs 02 (structured output), 03 (agent loop and approval gate), 05 (eval harness), 07 (caching, batch and streaming: cache the policy text and the instructions, stream the draft so it feels fast).</p>
+<p><strong>Draws on.</strong> Modules 04, 05 (platform decisions), 09, 10 (delivery methodology, for the baseline). Labs 02 (structured output), 03 (agent loop and approval gate), 05 (eval harness), 07 (caching, batch and streaming: cache the policy text and the instructions, stream the draft so it feels fast), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py">12</a> (end to end eval: judge each draft reply for groundedness against the tool result and for correctness against the reference reply).</p>
 <p><strong>Templates to fill in.</strong> <a href="../templates/baseline-capture.html">Baseline capture</a>, <a href="../templates/process-map.html">process map</a>.</p>
 <p><strong>Rubric.</strong></p>
 <div class="table-wrap" tabindex="0"><table>
@@ -303,7 +304,7 @@
 <li>Comparing model tiers by feel, not on the eval set</li>
 </ul>
 <hr />
-<h2 id="3-mcp-server-for-an-internal-system">3. MCP server for an internal system<a class="anchor" href="#3-mcp-server-for-an-internal-system" title="Permanent link">#</a></h2>
+<h2 id="3-mcp-server-for-an-internal-system">3. MCP server for an internal system<a class="anchor" aria-label="Link to this section" href="#3-mcp-server-for-an-internal-system">#</a></h2>
 <p><strong>Proves:</strong> integration, auth, security thinking.</p>
 <p><strong>Scope.</strong> An MCP server in front of one system: a database or a SaaS API you have access to. Read only tools first, then exactly one write action behind an approval step. Out of scope: wrapping every endpoint, a custom client.</p>
 <p><strong>Deliverables.</strong></p>
@@ -370,7 +371,7 @@
 <li>Testing only with your own account</li>
 </ul>
 <hr />
-<h2 id="4-agent-that-does-a-real-multi-step-job">4. Agent that does a real multi step job<a class="anchor" href="#4-agent-that-does-a-real-multi-step-job" title="Permanent link">#</a></h2>
+<h2 id="4-agent-that-does-a-real-multi-step-job">4. Agent that does a real multi step job<a class="anchor" aria-label="Link to this section" href="#4-agent-that-does-a-real-multi-step-job">#</a></h2>
 <p><strong>Proves:</strong> agent loop, reliability, observability.</p>
 <p><strong>Scope.</strong> One recurring job with five or more steps and a clear finished state. Examples: a weekly competitor report, invoice reconciliation, an onboarding checklist runner. It must run unattended at least ten times. Out of scope: a general purpose assistant, multiple agents talking to each other (unless you can show one agent wasn't enough).</p>
 <p><strong>Deliverables.</strong></p>
@@ -381,8 +382,8 @@
 <li>An eval: at least 20 tasks with a checkable definition of "done right"</li>
 <li>A short failure analysis: the top three ways it fails and what you changed</li>
 </ul>
-<p><strong>Timebox.</strong> 2 to 3 weeks part time. Week 1: the job end to end, ugly. Week 2: limits, logging, evals. Week 3: run it 20 times, fix the top failures, write up.</p>
-<p><strong>Draws on.</strong> Modules 04, 06 (coding agents in customer repos), 12, 20 (workflow automation). Labs 03 (agent loop), 05 (eval harness), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/07_caching_batch_streaming.py">07</a> (batch for the non urgent steps, caching for the repeated context), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">09</a> (red team the agent's inputs).</p>
+<p><strong>Timebox.</strong> 3 weeks part time. Week 1: the job end to end, ugly. Week 2: limits, logging, evals. Week 3: run it 20 times, fix the top failures, write up.</p>
+<p><strong>Draws on.</strong> Modules 04, 06 (coding agents in customer repos), 12, 20 (workflow automation). Labs 03 (agent loop), 05 (eval harness), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/07_caching_batch_streaming.py">07</a> (batch for the non urgent steps, caching for the repeated context), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">09</a> (red team the agent's inputs), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py">12</a> (its agent task success check is the model for your "done right" eval), <a href="https://github.com/arafatomer66/FDE/blob/main/labs/13_tracing.py">13</a> (tracing: one span per step gives you the step log and most of the dashboard).</p>
 <p><strong>Rubric.</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -434,10 +435,10 @@
 <li>Running it three times and calling it reliable</li>
 </ul>
 <hr />
-<h2 id="5-a-full-mock-engagement-capstone">5. A full mock engagement (capstone)<a class="anchor" href="#5-a-full-mock-engagement-capstone" title="Permanent link">#</a></h2>
+<h2 id="5-a-full-mock-engagement-capstone">5. A full mock engagement (capstone)<a class="anchor" aria-label="Link to this section" href="#5-a-full-mock-engagement-capstone">#</a></h2>
 <p><strong>Proves:</strong> delivery methodology and customer skills. That you can take a vague ask, turn it into a measured result with real users, and hand it over.</p>
 <p>This is the one interviewers love most. Write it up as a case study. The <a href="../case-study/index.html">Harbor Freight case study</a> and its <a href="../case-study/documents.html">20 filled in documents</a> are your model answer. Your version will be smaller, and that's fine.</p>
-<p><strong>Scope.</strong> One real organisation: a small business, a nonprofit, a university department, a team at work, or a friend's team. One use case, three or more real users, at least two weeks of real use. You play the FDE. Someone there plays the sponsor and someone plays the champion (they can be the same person in a very small organisation, but say so). Out of scope: a second use case, building for users you never meet, anything that sends or changes things without a human.</p>
+<p><strong>Scope.</strong> One real organisation: a small business, a nonprofit, a university department, a team at work, or a friend's team. One use case, three or more real users, four weeks of real use. You play the FDE. Someone there plays the sponsor and someone plays the champion (they can be the same person in a very small organisation, but say so). Out of scope: a second use case, building for users you never meet, anything that sends or changes things without a human.</p>
 <p><strong>Get permission first.</strong> Agree in writing what data you can see, what you can publish, and whether you can name them. If you can't name them, anonymise. Never put their confidential or personal data into your public write up.</p>
 <p><strong>Deliverables, by phase.</strong></p>
 <div class="table-wrap" tabindex="0"><table>
@@ -496,7 +497,7 @@
 </tr>
 <tr>
 <td>Build</td>
-<td>Eval set of at least 50 real cases, graded by someone who knows the work. Report the pass rate with its interval (<a href="../guide/09-evaluation.html">module 09</a>)</td>
+<td>Eval set of at least 30 real cases, graded by someone who knows the work. Report the pass rate with its interval (<a href="../guide/09-evaluation.html">module 09</a>)</td>
 <td></td>
 </tr>
 <tr>
@@ -536,46 +537,70 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Timebox.</strong> 6 to 8 weeks part time.</p>
+<p><strong>Timebox.</strong> 10 weeks on the calendar, about 60 hours of your time. The bars are the same everywhere in this course (<a href="../roadmap.html">roadmap</a>, <a href="../guide/25-remote-and-freelance-routes.html">module 25</a>): a two week baseline, a four week pilot with three or more real users, and an eval set of at least 30 real cases.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
 <th>Week</th>
 <th>What</th>
+<th>Your hours</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>Discovery, process map, scorecard, discovery summary. Baseline capture starts</td>
+<td>Discovery: three conversations, watch the work and time it. Process map, stakeholder map</td>
+<td>8</td>
 </tr>
 <tr>
 <td>2</td>
-<td>Pilot plan signed. Security one pager. Spec. Slice one end to end, ugly</td>
+<td>Score three use cases. Discovery summary sent and corrected. Baseline starts, with the method agreed. Pilot plan signed</td>
+<td>6</td>
 </tr>
 <tr>
 <td>3</td>
-<td>Eval set. Slice one good enough. Onboard users</td>
+<td>Baseline week 2, and the sponsor agrees the number. Security one pager. Solution spec</td>
+<td>6</td>
 </tr>
 <tr>
-<td>4 to 5</td>
-<td>Real use. Weekly updates. Fix the top complaint each week</td>
+<td>4</td>
+<td>Slice one end to end on their data. Eval set of 30 real cases. Good enough to pass your release bar</td>
+<td>10</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Onboard the first users. Pilot week 1. First weekly update</td>
+<td>6</td>
 </tr>
 <tr>
 <td>6</td>
-<td>Measure. Business case. Readout and decision</td>
+<td>Pilot week 2. Fix the top complaint. Risk register and decision log</td>
+<td>4</td>
 </tr>
 <tr>
 <td>7</td>
-<td>Handoff. Case study write up</td>
+<td>Pilot week 3. Fix the top complaint</td>
+<td>4</td>
 </tr>
 <tr>
 <td>8</td>
-<td>Slack, because something will slip</td>
+<td>Pilot week 4. Collect the final numbers</td>
+<td>4</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Business case with measured values. Readout and the sponsor's written decision. Handover starts</td>
+<td>6</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Handoff, the owner makes one change without you, case study write up</td>
+<td>6</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Draws on.</strong> Everything, but mainly modules 10 (delivery methodology), 11 (adoption and scale), 13 (customer skills), 15 (engagement playbook), 17 (completing a project), 18 (requirements and solution architecture) and <a href="../guide/22-when-it-goes-wrong.html">22</a> (when it goes wrong). Use whichever labs fit your build. Run the <a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py">lab 08</a> judge check on your evals and the <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">lab 09</a> red team on anything that reads text your users didn't write.</p>
+<p>If something slips, and something will, the pilot weeks are where the slack is. Don't shorten the baseline to get it back.</p>
+<p><strong>Draws on.</strong> Everything, but mainly modules 10 (delivery methodology), 11 (adoption and scale), 13 (customer skills), 15 (engagement playbook), 17 (completing a project), 18 (requirements and solution architecture) and <a href="../guide/22-when-it-goes-wrong.html">22</a> (when it goes wrong). Use whichever labs fit your build: <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py">lab 11</a> if it retrieves, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py">lab 12</a> for scoring whole answers or agent runs, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/13_tracing.py">lab 13</a> so you can explain any bad output to the owner. Run the <a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py">lab 08</a> judge check on your evals and the <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">lab 09</a> red team on anything that reads text your users didn't write.</p>
 <p><strong>Rubric.</strong> Six areas. Score each 0 (missing), 1 (pass) or 2 (excellent). 8 or more out of 12, with no zeros, is a capstone you can show. 11 or 12 is one that gets you hired.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -598,12 +623,12 @@
 </tr>
 <tr>
 <td><strong>3. Build and quality</strong></td>
-<td>Slice one works on their real data. A person reviews the output. An eval set exists</td>
-<td>Eval set of 30 or more real cases graded by a domain expert, with a release bar you held yourself to. Model tier chosen on the evals and cost. Failure modes handled. Security one pager a reviewer could approve from. Red team cases included</td>
+<td>Slice one works on their real data. A person reviews the output. An eval set of at least 30 real cases exists and you report the pass rate</td>
+<td>The 30 or more cases were graded by a domain expert, the pass rate is reported with its interval, and you held yourself to a release bar set before you ran it. Model tier chosen on the evals and cost. Failure modes handled. Security one pager a reviewer could approve from. Red team cases included</td>
 </tr>
 <tr>
 <td><strong>4. Adoption</strong></td>
-<td>Three or more real users used it on real work for two weeks</td>
+<td>Three or more real users used it on real work through the four week pilot</td>
 <td>Usage tracked per user per week. You sat with users, found the top complaint and fixed it within the week, and usage moved. You can say who didn't use it and why</td>
 </tr>
 <tr>
@@ -631,7 +656,7 @@
 <li>No handover. If you're still the only one who can run it, the project isn't done</li>
 <li>Publishing the customer's data or name without asking</li>
 </ul>
-<h2 id="after-the-five">After the five<a class="anchor" href="#after-the-five" title="Permanent link">#</a></h2>
+<h2 id="after-the-five">After the five<a class="anchor" aria-label="Link to this section" href="#after-the-five">#</a></h2>
 <p>Put all five in one repository or one page, capstone first. In an interview, lead with the capstone story: the ask, the number, the thing that went wrong, the decision. Then use projects 1 to 4 as proof you can build whatever the next customer needs. Module 14 covers how to present them.</p>
       <nav class="prev-next"><a class="pn prev" href="../case-study/documents.html"><small>Previous</small><span>Case study documents</span></a><a class="pn next" href="../real-world.html"><small>Next</small><span>Real world lessons</span></a></nav>
       <footer class="doc-foot">
@@ -660,12 +685,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

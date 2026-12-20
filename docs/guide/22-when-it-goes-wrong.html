@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/guide/22-when-it-goes-wrong.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link active" aria-current="page" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,12 +100,12 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Deliver</div>
-      <h1 id="22-when-it-goes-wrong">22. When it goes wrong<a class="anchor" href="#22-when-it-goes-wrong" title="Permanent link">#</a></h1>
+      <h1 id="22-when-it-goes-wrong">22. When it goes wrong<a class="anchor" aria-label="Link to this section" href="#22-when-it-goes-wrong">#</a></h1>
 <blockquote>
 <p><strong>Time:</strong> about 3 hours · <strong>Before this:</strong> modules 10, 13, 17 · <strong>You'll be able to:</strong> triage a pilot that's in trouble, escalate properly, deliver bad news, handle a change request, read a statement of work, and recommend stopping when that's the right call</p>
 </blockquote>
 <p>Every other module describes a pilot that mostly works. This one is for the week it doesn't. Most engagements have one. What people remember afterwards is how you handled it.</p>
-<h2 id="what-red-looks-like">What "red" looks like<a class="anchor" href="#what-red-looks-like" title="Permanent link">#</a></h2>
+<h2 id="what-red-looks-like">What "red" looks like<a class="anchor" aria-label="Link to this section" href="#what-red-looks-like">#</a></h2>
 <p>A pilot is red when it will miss its agreed outcome unless something changes. There are five common versions.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -124,7 +124,7 @@
 <tr>
 <td><strong>A guardrail broken</strong></td>
 <td>QA score, error reports, an incident</td>
-<td>Stale or conflicting source data, missing eval cases, users trusting drafts without reading</td>
+<td>Stale or conflicting source data, missing eval cases, users trusting drafts without reading. For a sampled guardrail, also chance: check the sample size first</td>
 </tr>
 <tr>
 <td><strong>Users not adopting</strong></td>
@@ -144,7 +144,7 @@
 </tbody>
 </table></div>
 <p>One bad week is yellow. Two in a row on the same measure, or any broken guardrail, is red. Say the colour out loud. The worst pilots are the ones that were "basically on track" in every update until the readout.</p>
-<h2 id="triage-in-one-sitting">Triage in one sitting<a class="anchor" href="#triage-in-one-sitting" title="Permanent link">#</a></h2>
+<h2 id="triage-in-one-sitting">Triage in one sitting<a class="anchor" aria-label="Link to this section" href="#triage-in-one-sitting">#</a></h2>
 <p>When something goes red, do these five steps the same day, before you fix anything.</p>
 <ol>
 <li><strong>Contain.</strong> If a guardrail broke, stop the harm first. Turn the feature off for the affected case, roll back the last change, or add a review step. Doing less is fine. Doing harm isn't</li>
@@ -153,7 +153,7 @@
 <li><strong>Pick options.</strong> Always three: fix and continue, narrow the slice, or stop. Write the cost and the date for each</li>
 <li><strong>Tell people.</strong> Sponsor and your own lead, the same day, with the facts and the options. Then log it in the risk register and the decision log</li>
 </ol>
-<h3 id="triage-by-signal">Triage by signal<a class="anchor" href="#triage-by-signal" title="Permanent link">#</a></h3>
+<h3 id="triage-by-signal">Triage by signal<a class="anchor" aria-label="Link to this section" href="#triage-by-signal">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -196,21 +196,22 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="worked-example-harbor-freight-co-a-red-week">Worked example: Harbor Freight Co., a red week<a class="anchor" href="#worked-example-harbor-freight-co-a-red-week" title="Permanent link">#</a></h3>
+<h3 id="worked-example-harbor-freight-co-a-red-week">Worked example: Harbor Freight Co., a red week<a class="anchor" aria-label="Link to this section" href="#worked-example-harbor-freight-co-a-red-week">#</a></h3>
 <p>This is a "what if", a fictional variation on the <a href="../case-study/index.html">case study</a> with made up numbers. In the case study itself, one draft quoted the old 24 hour damage window in week 4, the agent caught it in review, nothing wrong reached a customer, and no guardrail broke (QA finished at 88). Now suppose week 4 had gone worse:</p>
 <ul>
-<li>QA score on drafted replies falls to 83. The agreed minimum is 84. A guardrail is broken</li>
+<li>QA score on drafted replies falls to 83. The agreed minimum is 84. On paper, a guardrail is broken</li>
 <li>Three drafts quoting the old 24 hour damage window reached customers because agents sent them without reading</li>
 </ul>
+<p>Which of those two makes the week red? The second. A week of QA scoring on drafted replies is about 60 tickets, and on a sample that small a reading of 83 against a baseline of 86 is inside the noise (<a href="../guide/10-delivery-methodology.html">module 10</a> has the sum). On its own it would call for a recheck on a bigger sample, not a stop. The three wrong replies are different: "zero wrong policy sent" is a count of confirmed cases, not a sample, so it's broken beyond argument. Lead with the guardrail nobody can dispute.</p>
 <p>Triage:</p>
 <ol>
 <li><strong>Contain.</strong> Turn off drafting for damaged item tickets that afternoon. WISMO drafts stay on, they aren't affected</li>
-<li><strong>Facts.</strong> 3 confirmed wrong replies in 212 damaged item tickets that week. All three cite an old policy page. All three were sent in under 20 seconds, so they weren't read</li>
-<li><strong>Category.</strong> Data (two policy versions in Confluence) and people (review being skipped)</li>
+<li><strong>Facts.</strong> 3 confirmed wrong replies in about 325 damaged item tickets that week (Team B handles about 650 a fortnight). All three cite an old policy page. All three were sent in under 20 seconds, so they weren't read</li>
+<li><strong>Category.</strong> Data (two policy versions in the index, one from an old Confluence space nobody had archived) and people (review being skipped)</li>
 <li><strong>Options.</strong> (a) Limit retrieval to the current policy space, add the cases to the eval, re-brief agents, turn back on Monday. (b) Drop damaged item tickets from the slice and finish the pilot on WISMO only. (c) Stop</li>
 <li><strong>Tell.</strong> Call Dana Whitfield (the COO, your sponsor) and Marcus Oyelaran (the support lead, your champion) before the end of the day, then send the email below</li>
 </ol>
-<h2 id="the-escalation-ladder">The escalation ladder<a class="anchor" href="#the-escalation-ladder" title="Permanent link">#</a></h2>
+<h2 id="the-escalation-ladder">The escalation ladder<a class="anchor" aria-label="Link to this section" href="#the-escalation-ladder">#</a></h2>
 <p>Escalating isn't telling on someone. It's getting a decision to the person who can make it. Agree the ladder at kickoff, so using it later isn't a surprise.</p>
 <p><strong>Inside the customer:</strong></p>
 <div class="table-wrap" tabindex="0"><table>
@@ -288,27 +289,27 @@
 </tbody>
 </table></div>
 <p>Rules: tell the person you're about to go above them ("I need to raise this with the COO by Thursday so we don't lose the date. Is there anything I should know first?"). Bring a specific ask, not a complaint. Never skip a step in secret.</p>
-<h2 id="delivering-bad-news">Delivering bad news<a class="anchor" href="#delivering-bad-news" title="Permanent link">#</a></h2>
+<h2 id="delivering-bad-news">Delivering bad news<a class="anchor" aria-label="Link to this section" href="#delivering-bad-news">#</a></h2>
 <p>Same day, by voice first, then in writing. The structure never changes: what happened, what it means, what you've already done, the options, your recommendation, what you need from them.</p>
-<h3 id="the-script">The script<a class="anchor" href="#the-script" title="Permanent link">#</a></h3>
+<h3 id="the-script">The script<a class="anchor" aria-label="Link to this section" href="#the-script">#</a></h3>
 <blockquote>
 <p>"I have bad news about the pilot and I want you to hear it from me today.</p>
-<p>This week three replies went to customers quoting the old damage policy, and the QA score on drafted replies dropped to 83, which is under the minimum of 84 that we agreed.</p>
+<p>This week three replies went to customers quoting the old damage policy. We agreed zero, so that guardrail is broken. The QA score on drafted replies also read 83 against the minimum of 84. That one is a small sample, and I'm having more tickets scored to confirm it.</p>
 <p>I've already turned off drafting for damaged item tickets, so it can't happen again while we fix it. WISMO drafts are unaffected and still running.</p>
-<p>The cause is two versions of the policy in Confluence, plus three replies that were sent without being read.</p>
+<p>The cause is an old version of the policy in a Confluence space nobody had archived, which our index picked up, plus three replies that were sent without being read. I was told in discovery there was one current version, and I didn't check.</p>
 <p>I see three options: fix and restart damaged item drafts on Monday, finish the pilot on WISMO only, or stop. I recommend the first, and I can show you why.</p>
 <p>What I need from you is a decision by Friday, and ten minutes with Team B from the support lead about reviewing every draft."</p>
 </blockquote>
 <p>Then stop talking and let them react. Don't fill the silence with excuses.</p>
 <p>What not to do: bury it in paragraph four of the weekly update, lead with the good numbers, blame their data or their people, say "minor issue" about a broken guardrail, or arrive with no options.</p>
-<h3 id="the-email">The email<a class="anchor" href="#the-email" title="Permanent link">#</a></h3>
+<h3 id="the-email">The email<a class="anchor" aria-label="Link to this section" href="#the-email">#</a></h3>
 <p>Send it within the hour, so there's a written record that matches what you said.</p>
 <blockquote>
 <p><strong>Subject: Support drafts pilot: guardrail breach on damaged item tickets, action taken, decision needed by Friday</strong></p>
-<p><strong>What happened.</strong> This week 3 of 212 damaged item replies quoted the old 24 hour damage window. QA score on drafted replies was 83 against an agreed minimum of 84.</p>
+<p><strong>What happened.</strong> This week 3 of about 325 damaged item replies quoted the old 24 hour damage window. The agreed limit is zero. QA score on drafted replies also read 83 against an agreed minimum of 84, on about 60 scored tickets. More are being scored to confirm it.</p>
 <p><strong>What it means.</strong> Under our decision rule a broken guardrail means stop and review. That's what we're doing for damaged item tickets.</p>
 <p><strong>Already done.</strong> Drafting for damaged item tickets is off as of 3pm today. WISMO drafts are unaffected. The support lead is contacting the three customers.</p>
-<p><strong>Cause.</strong> Two versions of the damage policy in Confluence. The three replies were sent in under 20 seconds, so the drafts weren't reviewed.</p>
+<p><strong>Cause.</strong> Two versions of the damage policy were in the index: the current one, and an old one from a Confluence space that was never archived. The three replies were sent in under 20 seconds, so the drafts weren't reviewed.</p>
 <p><strong>Options.</strong>
 1. Fix and restart Monday: retrieval limited to the current policy space, these cases added to the eval, agents re-briefed. Pilot end date holds.
 2. Finish the pilot on WISMO only. Lower risk, smaller result.
@@ -317,7 +318,7 @@
 <p><strong>Needed from you.</strong> Decision by Friday. Ten minutes at Monday's team meeting for the support lead to re-brief Team B.</p>
 </blockquote>
 <p>There are more ready to use emails in <a href="../templates/email-pack.html">templates/email-pack.md</a>.</p>
-<h2 id="change-requests-and-scope-pushback">Change requests and scope pushback<a class="anchor" href="#change-requests-and-scope-pushback" title="Permanent link">#</a></h2>
+<h2 id="change-requests-and-scope-pushback">Change requests and scope pushback<a class="anchor" aria-label="Link to this section" href="#change-requests-and-scope-pushback">#</a></h2>
 <p>Scope changes aren't the enemy. Unrecorded scope changes are. When someone asks for something outside the slice, there are three honest answers:</p>
 <ol>
 <li><strong>Phase 2 list.</strong> It waits until the readout. This is the default</li>
@@ -325,7 +326,7 @@
 <li><strong>Change request.</strong> It comes in on top. The date, the cost or the measures change, and the people who own those agree in writing</li>
 </ol>
 <p>A change request (<a href="../templates/change-request.html">templates/change-request.md</a>) is one page: what's being asked, why, the effect on timeline, on cost, on the success measures and on risk, the options, who decides, the decision and date. You fill in the effect. The sponsor decides the priority. The account team owns anything that changes the contract. Log the outcome in the <a href="../templates/decision-log.html">decision log</a>.</p>
-<h3 id="the-pushback-script">The pushback script<a class="anchor" href="#the-pushback-script" title="Permanent link">#</a></h3>
+<h3 id="the-pushback-script">The pushback script<a class="anchor" aria-label="Link to this section" href="#the-pushback-script">#</a></h3>
 <p>When a senior person asks for more in a meeting:</p>
 <blockquote>
 <p>"I can see why you want billing tickets in. Here's what it does to the plan. Adding it now means about two more weeks and a new baseline, because we'd be measuring a different mix of tickets, and we'd lose the clean result on the two types we agreed.</p>
@@ -334,7 +335,7 @@
 </blockquote>
 <p>You're not saying no. You're making the trade visible and handing the choice to the person who owns it. Most of the time they pick the phase 2 list.</p>
 <p>Never absorb a change quietly "to be helpful". It moves the date without anyone agreeing to it, blurs the measurement, and teaches everyone that scope is free.</p>
-<h2 id="the-anatomy-of-a-statement-of-work">The anatomy of a statement of work<a class="anchor" href="#the-anatomy-of-a-statement-of-work" title="Permanent link">#</a></h2>
+<h2 id="the-anatomy-of-a-statement-of-work">The anatomy of a statement of work<a class="anchor" aria-label="Link to this section" href="#the-anatomy-of-a-statement-of-work">#</a></h2>
 <p>The statement of work (SOW) is the document that says what your company will do for this customer on this project. You don't write or negotiate it. The account team and legal do. But you're the one who has to deliver it, so read it before week 0, and ask to review it before it's signed when you can.</p>
 <p>What's usually in it, and what to check:</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -411,7 +412,7 @@
 <li>"If data access is late, what does the SOW say happens to the dates?"</li>
 </ol>
 <p>If what the customer wants in week 2 differs from the SOW, tell the account team the same day. That's their conversation to have, with your estimate in hand.</p>
-<h2 id="when-and-how-to-recommend-stopping">When and how to recommend stopping<a class="anchor" href="#when-and-how-to-recommend-stopping" title="Permanent link">#</a></h2>
+<h2 id="when-and-how-to-recommend-stopping">When and how to recommend stopping<a class="anchor" aria-label="Link to this section" href="#when-and-how-to-recommend-stopping">#</a></h2>
 <p>Recommending a stop is part of the job. A clean stop saves the customer money and saves your credibility for the next use case. Consider it when:</p>
 <ul>
 <li>The decision rule says so: primary below minimum, or a guardrail broken, and the fix isn't clear</li>
@@ -429,7 +430,7 @@
 <p>I'd rather tell you this now than in three weeks."</p>
 </blockquote>
 <p>Then write it up in one page: the measures, the result, the cause, what's reusable, the options for what's next. Clean up access and hand over what was built, exactly as you would at a successful exit. A stop with lessons is a completed project. A pilot that drifts on with nobody deciding is not.</p>
-<h2 id="a-short-post-mortem">A short post mortem<a class="anchor" href="#a-short-post-mortem" title="Permanent link">#</a></h2>
+<h2 id="a-short-post-mortem">A short post mortem<a class="anchor" aria-label="Link to this section" href="#a-short-post-mortem">#</a></h2>
 <p>After any serious incident or a stopped pilot, write one page within a week. No blame, no names attached to mistakes: the question is what in the system let it happen.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -472,12 +473,12 @@
 <p>Example, for the fictional "what if" red week above (not the case study's real week 4):</p>
 <ul>
 <li><strong>Summary.</strong> Three customers received replies quoting an out of date damage policy. Drafting for that ticket type was off for two working days</li>
-<li><strong>Causes.</strong> Direct: retrieval returned an old policy page. Conditions: two policy versions in the same Confluence space, no eval case for policy versions, review skipped under time pressure</li>
+<li><strong>Causes.</strong> Direct: retrieval returned an old policy page. Conditions: an old policy space that was never archived and was still in the index, an answer in discovery ("one current version") that nobody checked, no eval case for policy versions, review skipped under time pressure</li>
 <li><strong>What went well.</strong> The QA sample caught it within the week. Containment took one afternoon</li>
-<li><strong>Changes.</strong> Retrieval limited to the current policy space (FDE, done). Five policy version cases added to the eval (FDE with Elena Ruiz, the QA team lead, this week). Old policy pages archived (support lead, by month end). Review reminder in the Monday team meeting (support lead)</li>
+<li><strong>Changes.</strong> Retrieval limited to the current policy space (FDE, done). Five policy version cases added to the eval (FDE with Elena Ruiz, the QA team lead, this week). Old policy space archived (support lead, by month end). Review reminder in the Monday team meeting (support lead)</li>
 </ul>
 <p>Share it with the sponsor and with your own company. Then send the product part to your product team (<a href="../guide/24-inside-your-own-company.html">module 24</a>).</p>
-<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Take the fictional red week above. Write your own version of the triage for a different failure: usage at Harbor Freight is 22% in week 3 and the support lead has stopped coming to the Monday call. Category, three options with dates, and who you tell.</li>
 <li>Write the bad news script and the email for that case. Read the script out loud and time it. It should be under 90 seconds.</li>
@@ -485,7 +486,7 @@
 <li>Find a real SOW or a public sample of one. Go through the table above and mark each section present, missing or vague. Write the three questions you'd ask the account team.</li>
 <li>Write a one page post mortem for a real incident from your own work, with no blame and one owner per action.</li>
 </ol>
-<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
 <li>The primary metric is 40% better than baseline, far above target. In the same week the "zero wrong information sent" guardrail is broken once. The sponsor says "one mistake is nothing, let's scale." What do you say?</li>
 <li>Data access has slipped twice. The engineer who owns it is friendly but keeps saying "next week". What's your next move?</li>
@@ -503,14 +504,14 @@
 <li>It turns a target into a contractual commitment for an outcome that depends on their data, their users and their adoption, none of which you control. Tell the account team before kickoff, and ask for it to be reworded as a target with assumptions, or covered by the assumptions section. It's their document to fix, with legal.</li>
 </ol>
 </details>
-<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">Real world<a class="anchor" aria-label="Link to this section" href="#real-world">#</a></h2>
 <ul>
 <li>Klarna's CEO said publicly that cost had been too dominant a factor and quality suffered, and the company brought human agents back. That's a guardrail review done late and in public. See <a href="../real-world.html#5-klarna-big-numbers-then-a-rethink">Real world #5</a></li>
 <li>McDonald's ended its AI drive thru ordering test in 2024. Ending a test is a legitimate result, not a disgrace. See <a href="../real-world.html#10-mcdonalds-ends-its-ai-drive-thru-test">#10</a></li>
 <li>When a coding agent deleted a production database during a freeze, the containment that mattered was controls, not instructions. Contain first, then explain. See <a href="../real-world.html#9-a-coding-agent-deletes-production">#9</a></li>
 <li>Air Canada tried to argue its chatbot was responsible for its own words and lost. When your system is wrong, the customer owns it, so tell them fast. See <a href="../real-world.html#6-air-canada-pays-for-its-chatbot">#6</a></li>
 </ul>
-<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">You're done when<a class="anchor" aria-label="Link to this section" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/22-when-it-goes-wrong.html#7f319594" ><span>You can triage a red pilot into product, data, people or plan and name three options</li>
 <li class="task"><label><input type="checkbox" data-key="guide/22-when-it-goes-wrong.html#6f405c74" ><span>You've written a bad news script and email for a realistic case</li>
@@ -561,12 +562,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

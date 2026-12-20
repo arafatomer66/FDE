@@ -10,9 +10,28 @@ Harbor Freight Co. is a mid sized logistics company. 60 support agents handle ab
 
 That's not a use case yet. It's a direction.
 
+## Before week 0: the paperwork
+
+The FDE doesn't walk in the day after the COO asks. The account lead started the paperwork a month earlier, and it's the reason week 0 could start on time.
+
+| Track | How long it took | Done by |
+|-------|------------------|---------|
+| Mutual NDA | 1 week | 4 weeks before week 0 |
+| Vendor onboarding (supplier form, tax and bank details, risk tier) | 4 weeks | Week 0, Tuesday |
+| Master services agreement | 4 weeks, two rounds of comments | The Friday before week 0 |
+| Pilot order form ($45,000 fixed, with the pilot plan as its scope) | 4 working days | Week 1, Monday, signed with the plan |
+| Security review for the pilot (15 agents, read only) | About 2 weeks from the first email | Week 1, Friday, with two conditions |
+| Check on whether a new data processing agreement was needed | 1 week | Week 1, Wednesday. Answer: no |
+| Orders DB access | 6 working days against a promised 2 | Week 2, Monday |
+| Security review for production (60 agents) | 3 weeks | Week 6, Thursday |
+
+Week 0 ran under the NDA and the master agreement and wasn't charged. The pilot fee covers weeks 1 to 6. The security one pager couldn't be written before there was a use case, so before the kickoff the FDE sent one page on where the model would run and asked the security lead how his review works. The real one pager went out on the Friday of week 0, the day the use case was chosen.
+
+**What usually takes longer.** This went fast for reasons you can design for. The model ran inside Harbor Freight's own AWS account under an agreement they already had, so no new company was processing their data and no new data processing agreement was needed. The pilot was read only with a person sending every reply. Harbor Freight is mid sized, with one security reviewer and no AI governance board. Change any of those and add weeks: a vendor hosted model that sees personal data, a regulated industry, or a big company's supplier onboarding queue can each outlast this whole pilot. [Module 23](../guide/23-security-procurement-legal.md) has the tracker and how to keep the tracks moving. (Document: [the full tracker](documents.md#2-kickoff-agenda), under the kickoff.)
+
 ## Week 0: discovery
 
-The FDE runs three sessions: one with the COO, one with the support lead, and two hours sitting next to agents. (Documents: [stakeholder map](documents.md#1-stakeholder-map), [discovery summary](documents.md#3-discovery-summary), [process map](documents.md#4-process-map).)
+The week opens with the [kickoff](documents.md#2-kickoff-agenda) on Monday, before any use case is chosen: its job is to agree where to look, how one workflow gets picked, and who owns access and security. Then the FDE runs three sessions: one with the COO, one with the support lead, and two hours sitting next to agents. (Documents: [stakeholder map](documents.md#1-stakeholder-map), [discovery summary](documents.md#3-discovery-summary), [process map](documents.md#4-process-map).)
 
 What they learn:
 
@@ -22,6 +41,7 @@ What they learn:
 - Quality is checked by a QA team that scores 5% of tickets on a 100 point rubric
 - New agents take 6 weeks to reach full speed
 - Data: tickets in Zendesk, orders in a Postgres DB, carrier tracking via an API, policies in Confluence
+- One answer the FDE wrote down and didn't check: "is there one current version of each policy?" The support lead said yes, as far as he knew. Remember that for week 4
 
 ## Use case scoring
 
@@ -57,13 +77,15 @@ Decision: **draft replies for WISMO and damaged item tickets, agent reviews and 
 
 **Baseline.** Captured in week 0, before anyone saw the tool. It came from 2 weeks of historical Zendesk timestamps and QA scores for Team B, so there was no waiting: the data already existed. That's about 2,400 in scope tickets (about 1,750 WISMO and 650 damaged item) and about 120 QA scored tickets. The effort survey was the only new measurement, filled in by all 15 agents in week 0. (Document: [baseline capture](documents.md#6-baseline-capture).)
 
-| Metric | Baseline |
-|--------|----------|
-| Avg handle time, WISMO | 7.8 min |
-| Avg handle time, damaged item | 11.4 min |
-| QA score (sampled) | 86 / 100 |
-| Reopen rate within 7 days | 9% |
-| Agent effort survey (1 to 5, 5 = painful) | 3.9 |
+| Metric | Team B baseline | Comparison group baseline (Teams A, C, D) |
+|--------|-----------------|-------------------------------------------|
+| Avg handle time, WISMO | 7.8 min | 7.9 min |
+| Avg handle time, damaged item | 11.4 min | 11.6 min |
+| QA score (sampled) | 86 / 100 | 86 / 100 |
+| Reopen rate within 7 days | 9% | 9% |
+| Agent effort survey (1 to 5, 5 = painful) | 3.9 | not surveyed |
+
+**Comparison group.** A before and after on one team can't tell the tool from the calendar: a quiet fortnight would look like a win. So the other three teams (45 agents) are measured with the same Zendesk report over the same two windows, and they don't get the button until the rollout. The result is reported as Team B's change minus theirs. This is the staggered design from [the support agent study](../REAL-WORLD.md#3-a-real-baseline-5000-support-agents), at small scale.
 
 **Success measures (signed by COO and support lead before building).**
 
@@ -76,6 +98,8 @@ Decision: **draft replies for WISMO and damaged item tickets, agent reviews and 
 | Adoption | Agents using drafts on ≥ 60% of eligible tickets by week 4 | 80% of agents | 60% |
 
 For a guardrail, the minimum is the limit. Go past it and the guardrail is broken.
+
+**Guardrail noise.** The QA guardrail rests on a sample of about 120 scored tickets per window, and one ticket's score has a standard deviation of 12 points. So a window's average is good to about 12 ÷ √120 = 1.1 points, and the gap between two windows to about 1.1 × √2 = 1.5 points. A 2 point drop is only 1.3 of those, which chance alone produces about one time in ten. The plan handles it this way: a QA reading under 84 triggers a recheck on a bigger sample (290 scored tickets per window, where a 2 point drop is 2 times the wobble and chance gives it about one time in forty) before it triggers the stop. The "wrong info sent" guardrail is a count of confirmed cases, so it needs no recheck: one is one. [Module 10](../guide/10-delivery-methodology.md) shows how to size this for your own pilot.
 
 **Decision rule.**
 
@@ -90,7 +114,7 @@ The final numbers come from weeks 5 and 6, from the same Zendesk report and the 
 - **Week 1.** Access to the orders DB took 6 days (expected 2). The FDE built against a sample export meanwhile, so no time was lost. Eval set v1: 150 real tickets with QA graded reference replies
 - **Week 2.** First wave of 15 agents onboarded in a one hour hands on session. Two agents loved it, three ignored it
 - **Week 3.** Top complaint: drafts too long and too formal. Fixed the prompt with three real "great reply" examples from the best agents. Draft use jumped from 41% to 67%
-- **Week 4.** A draft quoted the old 24 hour damage window instead of the new 48 hours. Cause: two versions of the policy in Confluence. Fix: retrieval limited to the "current" policy space, and the case added to the eval set. Logged in the risk register and told the sponsor the same day
+- **Week 4.** A draft quoted the old 24 hour damage window instead of the new 48 hours. Cause: two versions of the damage policy in Confluence, the current one and a superseded one in an old space nobody had archived, and the index had both. In discovery the FDE had been told there was one current version and hadn't checked. Fix: retrieval limited to the "Support Policies: Current" space, and the case added to the eval set. Logged in the risk register and told the sponsor the same day
 - **Week 5.** Newer agents gained the most, which matches published research on support copilots. The support lead asked for routing, which went on the phase 2 list
 - **Week 6.** Readout
 
@@ -112,6 +136,19 @@ The final numbers come from weeks 5 and 6, from the same Zendesk report and the 
 "Week 6" means the measurement window, weeks 5 and 6: about 2,400 in scope tickets, the same size as the baseline.
 
 The percentages: WISMO (7.8 − 4.6) ÷ 7.8 = 41%. Damaged item (11.4 − 7.9) ÷ 11.4 = 31%.
+
+**Was it the tool, or the fortnight?** The comparison group, same weeks, same report, no tool:
+
+| Metric | Team B change | Teams A, C, D before | Teams A, C, D weeks 5 and 6 | Their change | Difference |
+|--------|---------------|----------------------|-----------------------------|--------------|------------|
+| Handle time, WISMO | −3.2 min | 7.9 min | 7.8 min | −0.1 | −3.1 min |
+| Handle time, damaged | −3.5 min | 11.6 min | 11.8 min | +0.2 | −3.7 min |
+| QA score | +2 | 86 | 86 | 0 | +2 |
+| Reopen rate | −1 point | 9% | 9% | 0 | −1 point |
+
+The other teams barely moved, so the baseline didn't drift and the change belongs to the tool. Netting off their movement gives 3.1 and 3.7 minutes instead of 3.2 and 3.5. Across all teams that is 3.1 × 15,200 + 3.7 × 5,600 = 67,840 minutes a month, 0.6% under the 68,240 used below. That gap is noise, so the ROI keeps Team B's plain before and after and says so.
+
+One thing the table doesn't show is that quality improved. Plus 2 on about 120 QA scores is inside the sampling noise worked out above. The honest reading is "quality held", which is all the guardrail asked for.
 
 Target met and guardrails hold, so the decision rule says **scale**.
 
@@ -174,8 +211,8 @@ Same number, but now the assumption is visible: **the projection only holds if t
 | Scenario | Hours a month | Value a month | Run cost | Net a month | Payback | People (normal / peak) |
 |----------|---------------|---------------|----------|-------------|---------|------------------------|
 | As measured (3.28 min, 70% draft use) | 1,137 | $31,845 | $1,900 | $29,945 | 3.0 months | 8.1 / 13.0 |
-| Half the saving (1.64 min) | 569 | $15,923 | $1,900 | $14,022 | 6.4 months | 4.1 / 6.5 |
-| Half the adoption (35% draft use) | 569 | $15,923 | $1,700 | $14,222 | 6.3 months | 4.1 / 6.5 |
+| Half the saving (1.64 min) | 569 | $15,923 | $1,900 | $14,023 | 6.4 months | 4.1 / 6.5 |
+| Half the adoption (35% draft use) | 569 | $15,923 | $1,700 | $14,223 | 6.3 months | 4.1 / 6.5 |
 | Both | 284 | $7,961 | $1,700 | $6,261 | 14.4 months | 2.0 / 3.2 |
 
 Half the saving and half the adoption give the same hours, because hours are just tickets × use × minutes. Half the adoption is slightly better on cost because fewer drafts are generated.
@@ -186,6 +223,18 @@ Half the saving and half the adoption give the same hours, because hours are jus
 
 **Recommendation.** Scale to all 60 agents in two waves before November: Teams A and C first (30 agents), then Team D (15). Phase 2: auto routing (scored 72) and extending drafts to billing tickets. (Documents: [exec readout](documents.md#16-exec-readout), [training plan](documents.md#15-training-plan), [support model](documents.md#17-support-model), [handoff](documents.md#18-handoff).)
 
+## Three months later
+
+The story usually stops at the decision. Here is what the fictional numbers looked like in December, after the rollout and most of peak. (Document: [the full table](documents.md#20-internal-case-study), at the end of the internal case study.)
+
+- **Wave 1 adopted less than Team B.** Teams A and C used the draft on 58% of eligible tickets, against 70%. Handle time went from 7.9 to 5.3 minutes on WISMO and from 11.6 to 8.6 on damaged item: a volume weighted 2.71 minutes saved, 83% of Team B's 3.28. Guardrails held, so wave 2 went ahead
+- **All 60 agents, the four weeks before peak.** 2.85 minutes saved per in scope ticket at 58% draft use. 20,800 × 2.85 ÷ 60 = 988 hours a month, not 1,137. Worth 988 × $28 = $27,664 a month, net $25,832 after a $1,832 run cost, so payback on the capacity view is 3.5 months instead of 3.0
+- **The temp hiring.** Dana waited for the wave 1 numbers, as agreed, and hired 9 temps instead of 20. Not the 7 the readout suggested, and not zero. Cash not spent: 11 × 2 × $3,500 = $77,000, against a year one cost of $112,800. Short by $35,800 in year one, ahead by $54,200 a year after that
+- **November.** Volume up 57%. The saving dipped to 2.7 minutes per in scope ticket, worth about 10.5 full time people against the 11 planned on. QA was 85, above the minimum of 84
+- **What came back.** Someone copied a seasonal returns page into the current policy space without archiving the old one. An agent spotted the older date on the citation and it was fixed the same day
+
+The result landed between the first two rows of the sensitivity table, much nearer the top. One caveat on these later numbers: once everyone has the tool there is no comparison group left, so they are plain before and after and weaker evidence than the pilot's.
+
 ## What made it work
 
 1. The vague ask became one narrow, measurable workflow
@@ -194,6 +243,7 @@ Half the saving and half the adoption give the same hours, because hours are jus
 4. The tool lived where agents already worked
 5. The top user complaint was fixed in the same week it was raised
 6. Bad news (the policy error) went to the sponsor the same day
+7. A comparison group measured over the same weeks, so the result couldn't be explained away as a quiet fortnight
 
 See the real cases behind these patterns in [REAL-WORLD.md](../REAL-WORLD.md).
 

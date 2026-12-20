@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/guide/14-getting-the-job.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,12 +100,12 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Career</div>
-      <h1 id="14-getting-the-job">14. Getting the job<a class="anchor" href="#14-getting-the-job" title="Permanent link">#</a></h1>
+      <h1 id="14-getting-the-job">14. Getting the job<a class="anchor" aria-label="Link to this section" href="#14-getting-the-job">#</a></h1>
 <blockquote>
 <p><strong>Time:</strong> about 5 hours to rewrite your CV, profile and one README, then ongoing · <strong>Before this:</strong> modules 00 and 17, plus at least two portfolio projects · <strong>You'll be able to:</strong> read an FDE job post properly, show proof for each thing it asks, and walk in with a plan for your first 90 days</p>
 </blockquote>
 <p>Getting hired as an FDE is a proof problem. The hiring manager wants evidence that you can build, that you can sit with a customer, and that you finish things. This module shows what the adverts really ask for and how to put that evidence on one page.</p>
-<h2 id="who-hires-fdes">Who hires FDEs<a class="anchor" href="#who-hires-fdes" title="Permanent link">#</a></h2>
+<h2 id="who-hires-fdes">Who hires FDEs<a class="anchor" aria-label="Link to this section" href="#who-hires-fdes">#</a></h2>
 <ul>
 <li>AI labs (Anthropic, OpenAI, and others) for enterprise deployments</li>
 <li>AI application startups selling to enterprises (agents for support, legal, finance, coding)</li>
@@ -114,7 +114,7 @@
 <li>Big companies building internal "AI enablement" teams. The title might be AI engineer, solutions architect, or applied AI engineer, but the work is the same (<a href="../guide/24-inside-your-own-company.html">module 24</a> covers doing the job inside your own company)</li>
 </ul>
 <p>If you live outside the big tech hubs, read <a href="../guide/25-remote-and-freelance-routes.html">module 25</a> next. It covers remote, contract and freelance routes.</p>
-<h2 id="what-the-job-posts-actually-ask-for">What the job posts actually ask for<a class="anchor" href="#what-the-job-posts-actually-ask-for" title="Permanent link">#</a></h2>
+<h2 id="what-the-job-posts-actually-ask-for">What the job posts actually ask for<a class="anchor" aria-label="Link to this section" href="#what-the-job-posts-actually-ask-for">#</a></h2>
 <p>I read the public Forward Deployed Engineer postings from Anthropic, OpenAI and Palantir in December 2026. Postings change every month, so read the live ones yourself (<a href="https://www.anthropic.com/careers/jobs">Anthropic</a>, <a href="https://openai.com/careers/search/?q=forward+deployed+engineer">OpenAI</a>, <a href="https://www.palantir.com/careers/">Palantir</a>). The same six asks kept coming back:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -164,14 +164,14 @@
 <li>Do you measure things without being asked?</li>
 <li>Would they be comfortable leaving you alone with their biggest customer?</li>
 </ol>
-<h3 id="how-to-read-one-post-in-ten-minutes">How to read one post in ten minutes<a class="anchor" href="#how-to-read-one-post-in-ten-minutes" title="Permanent link">#</a></h3>
+<h3 id="how-to-read-one-post-in-ten-minutes">How to read one post in ten minutes<a class="anchor" aria-label="Link to this section" href="#how-to-read-one-post-in-ten-minutes">#</a></h3>
 <ol>
 <li>Copy the requirements into a two column table</li>
 <li>Next to each line write your evidence: a link, a number, or a story title</li>
 <li>Empty rows are your study plan for the next month (use the <a href="../skills-matrix.html">skills matrix</a> to find the module)</li>
 <li>Use the post's own words in your CV where they're true for you</li>
 </ol>
-<h2 id="titles-the-same-work-hides-under">Titles the same work hides under<a class="anchor" href="#titles-the-same-work-hides-under" title="Permanent link">#</a></h2>
+<h2 id="titles-the-same-work-hides-under">Titles the same work hides under<a class="anchor" aria-label="Link to this section" href="#titles-the-same-work-hides-under">#</a></h2>
 <p>Searching only for "forward deployed engineer" misses most of the market. Search these too, then read the duties, because titles are used loosely:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -218,7 +218,7 @@
 <li>"Who owns the result with the customer: me, or an account team?"</li>
 <li>"What happened on the last engagement that went badly?"</li>
 </ul>
-<h2 id="researching-pay">Researching pay<a class="anchor" href="#researching-pay" title="Permanent link">#</a></h2>
+<h2 id="researching-pay">Researching pay<a class="anchor" aria-label="Link to this section" href="#researching-pay">#</a></h2>
 <p>I'm not going to print pay numbers here. They'd be out of date in a month and wrong for your country. Do this instead:</p>
 <ol>
 <li>Many US postings print a pay range in the post itself because several US states require it. Collect ten of them in a sheet</li>
@@ -227,18 +227,21 @@
 <li>Ask how pay is made up: base, bonus, equity, and whether anything depends on customer results</li>
 <li>For remote roles outside the US, ask whether pay is set by your location. <a href="../guide/25-remote-and-freelance-routes.html">Module 25</a> covers contractor arrangements</li>
 </ol>
-<h2 id="portfolio">Portfolio<a class="anchor" href="#portfolio" title="Permanent link">#</a></h2>
+<h2 id="portfolio">Portfolio<a class="anchor" aria-label="Link to this section" href="#portfolio">#</a></h2>
 <p>Your portfolio should prove the six asks above. Build the projects in <a href="../projects/index.html">projects/README.md</a>. One project with a real user and real numbers beats five toy demos.</p>
-<h3 id="a-portfolio-readme-that-works">A portfolio README that works<a class="anchor" href="#a-portfolio-readme-that-works" title="Permanent link">#</a></h3>
+<h3 id="a-portfolio-readme-that-works">A portfolio README that works<a class="anchor" aria-label="Link to this section" href="#a-portfolio-readme-that-works">#</a></h3>
 <p>Here's the shape. The numbers below are made up for the example, yours must be real.</p>
 <div class="codehilite"><pre><span></span><code><span class="gh"># Support reply copilot (pilot for Harbor Freight Co., a fictional example)</span>
 
-Drafts first replies to "where is my order" tickets from order data and the
-delivery policy. An agent approves every reply before it is sent.
+Drafts first replies to "where is my order" and damaged item tickets from order
+data and the support policies. An agent approves every reply before it is sent.
 
 <span class="gu">## Result (example numbers)</span>
-<span class="k">-</span><span class="w"> </span>Handle time on "where is my order" tickets: 7.8 min to 4.6 min, measured on
-  about 2,400 in scope tickets, 15 agents, 6 week pilot
+<span class="k">-</span><span class="w"> </span>Handle time on "where is my order" tickets: 7.8 min to 4.6 min (about 1,750
+  tickets). On damaged item tickets: 11.4 min to 7.9 min (about 650 tickets).
+  15 agents, 6 week pilot, two week measurement window
+<span class="k">-</span><span class="w"> </span>The other three teams, without the tool, stayed flat over the same weeks
+  (7.9 to 7.8 min and 11.6 to 11.8 min)
 <span class="k">-</span><span class="w"> </span>QA score 86 to 88 (guardrail held). Agents used the draft on 70% of eligible tickets
 <span class="k">-</span><span class="w"> </span>Cost: about 3 cents per draft
 
@@ -250,20 +253,22 @@ Diagram: link. Ticket to classifier to order lookup (read only tool) to
 draft with policy citations to human approval.
 
 <span class="gu">## Evals</span>
-120 real tickets graded by the support lead. Accuracy 91%, bar was 85%.
-Run it: <span class="sb">`python eval.py`</span>. Known weak spot: tickets with two orders.
+151 real tickets graded by the customer's QA team. 143 pass (94.7%), the bar
+was 88% with zero wrong policy answers. Run it: <span class="sb">`python eval.py`</span>. Known weak
+spot: damaged item drafts sometimes ask for photos that are already attached.
 
 <span class="gu">## What I'd do next</span>
-Damaged item tickets (scored second on the scorecard). Needs photo input.
+Auto routing by category (scored second on the scorecard, 72 of 90). It's the
+first write action, so it needs a new security review.
 
 <span class="gu">## How to run</span>
 3 commands, sample data included.
 </code></pre></div>
 
-<p>Why it works: the result comes first, the numbers have a sample size, the weak spot is admitted, and a stranger can run it.</p>
-<h2 id="your-story">Your story<a class="anchor" href="#your-story" title="Permanent link">#</a></h2>
+<p>Why it works: the result comes first, the numbers have a sample size and a comparison group, the weak spot is admitted, and a stranger can run it.</p>
+<h2 id="your-story">Your story<a class="anchor" aria-label="Link to this section" href="#your-story">#</a></h2>
 <p>Rewrite your CV and LinkedIn around outcomes. The pattern is: built X, for whom, which changed number Y from A to B.</p>
-<h3 id="cv-bullets-before-and-after">CV bullets, before and after<a class="anchor" href="#cv-bullets-before-and-after" title="Permanent link">#</a></h3>
+<h3 id="cv-bullets-before-and-after">CV bullets, before and after<a class="anchor" aria-label="Link to this section" href="#cv-bullets-before-and-after">#</a></h3>
 <p>A made up person, "Nadia R.", backend engineer for four years. All details are invented for the example.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -296,7 +301,7 @@ Damaged item tickets (scored second on the scorecard). Needs photo input.
 </tbody>
 </table></div>
 <p>What changed: each line names who used it, gives a number with a period, and shows customer contact, measurement or handover. Don't invent numbers. If you never measured, go back and measure now, or say "about" and be ready to explain how you know.</p>
-<h3 id="linkedin-headline-and-about">LinkedIn headline and about<a class="anchor" href="#linkedin-headline-and-about" title="Permanent link">#</a></h3>
+<h3 id="linkedin-headline-and-about">LinkedIn headline and about<a class="anchor" aria-label="Link to this section" href="#linkedin-headline-and-about">#</a></h3>
 <p>Fictional example again.</p>
 <p><strong>Headline:</strong> Software engineer who ships AI into real operations | LLM apps, evals, integrations | Open to forward deployed and applied AI roles</p>
 <p><strong>About:</strong></p>
@@ -308,7 +313,7 @@ Damaged item tickets (scored second on the scorecard). Needs photo input.
 <p>Looking for forward deployed or applied AI roles. Remote or hybrid.</p>
 </blockquote>
 <p>Pin the case study as a featured link. Recruiters search by keyword, so use the titles from the table above where they're true.</p>
-<h2 id="interview-loop-typical">Interview loop (typical)<a class="anchor" href="#interview-loop-typical" title="Permanent link">#</a></h2>
+<h2 id="interview-loop-typical">Interview loop (typical)<a class="anchor" aria-label="Link to this section" href="#interview-loop-typical">#</a></h2>
 <p>Full question bank with model answers, a coding round and a sample take home: <a href="../interview.html">INTERVIEW.md</a>. Rate yourself first with the <a href="../skills-matrix.html">skills matrix</a>.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -346,7 +351,7 @@ Damaged item tickets (scored second on the scorecard). Needs photo input.
 </tr>
 </tbody>
 </table></div>
-<h3 id="stories-to-prepare">Stories to prepare<a class="anchor" href="#stories-to-prepare" title="Permanent link">#</a></h3>
+<h3 id="stories-to-prepare">Stories to prepare<a class="anchor" aria-label="Link to this section" href="#stories-to-prepare">#</a></h3>
 <ol>
 <li>A time you turned a vague request into a scoped deliverable</li>
 <li>A time you delivered under a hard deadline</li>
@@ -355,7 +360,7 @@ Damaged item tickets (scored second on the scorecard). Needs photo input.
 <li>A time you learned a new system or stack fast</li>
 <li>A time you got people to adopt something</li>
 </ol>
-<h2 id="your-first-90-days-as-a-new-fde">Your first 90 days as a new FDE<a class="anchor" href="#your-first-90-days-as-a-new-fde" title="Permanent link">#</a></h2>
+<h2 id="your-first-90-days-as-a-new-fde">Your first 90 days as a new FDE<a class="anchor" aria-label="Link to this section" href="#your-first-90-days-as-a-new-fde">#</a></h2>
 <p>Interviewers often ask "what would your first three months look like?" This is also what you should really do.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -388,7 +393,7 @@ Damaged item tickets (scored second on the scorecard). Needs photo input.
 </tbody>
 </table></div>
 <p>In week one, ask your manager: "What does a great first 90 days look like to you?" and write the answer down. Then send a five line update every Friday, the same habit you'll use with customers.</p>
-<h2 id="certifications">Certifications<a class="anchor" href="#certifications" title="Permanent link">#</a></h2>
+<h2 id="certifications">Certifications<a class="anchor" aria-label="Link to this section" href="#certifications">#</a></h2>
 <p>Not required, but they help, especially with partners. Examples:</p>
 <ul>
 <li>Vendor developer certifications from the platform your target employers build on (check the vendor's own academy for what is current)</li>
@@ -396,7 +401,7 @@ Damaged item tickets (scored second on the scorecard). Needs photo input.
 <li>Vendor learning paths built for this role (see <a href="../resources.html">RESOURCES.md</a>)</li>
 </ul>
 <p>Do the cert after you've built things, not instead.</p>
-<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Pick three live FDE style postings from three different employers. Build the two column table (requirement, your evidence) for each. Deliverable: one sheet, with your empty rows turned into a four week study list</li>
 <li>Rewrite five CV bullets in the before and after style. Deliverable: the new CV, checked by one person who hires engineers</li>
@@ -404,7 +409,7 @@ Damaged item tickets (scored second on the scorecard). Needs photo input.
 <li>Rewrite your LinkedIn headline and about section. Deliverable: the profile, with the case study featured</li>
 <li>Write your own 30/60/90 plan for one specific company you're applying to. Deliverable: half a page you can talk through in an interview</li>
 </ol>
-<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
 <li>A post asks for "5+ years including customer facing work". You have three years of backend work and one real pilot with a local business. Apply or wait?</li>
 <li>Your project had no measurable result because the pilot only ran for four days. What goes in the README?</li>
@@ -422,13 +427,13 @@ Damaged item tickets (scored second on the scorecard). Needs photo input.
 <li>Because every company runs discovery and delivery slightly differently, and a customer relationship is expensive to damage. Shadowing and writing your own summary lets you calibrate against a senior person at no risk to the customer.</li>
 </ol>
 </details>
-<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">Real world<a class="anchor" aria-label="Link to this section" href="#real-world">#</a></h2>
 <ul>
 <li>The role exists because most AI pilots stall on integration and adoption, not on the model. Employers hire FDEs to close that gap, so show that you can. See <a href="../real-world.html#2-most-ai-pilots-go-nowhere">Real world #2</a></li>
 <li>The job split you'll see in titles (builder and deployment strategist) comes from Palantir. See <a href="../real-world.html#1-palantir-invents-the-role">Real world #1</a></li>
 <li>If you want one public example of the kind of measurement to put in a case study, read <a href="../real-world.html#3-a-real-baseline-5000-support-agents">Real world #3</a></li>
 </ul>
-<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">You're done when<a class="anchor" aria-label="Link to this section" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/14-getting-the-job.html#720f1432" ><span>You've mapped three live postings to your own evidence and know your gaps</li>
 <li class="task"><label><input type="checkbox" data-key="guide/14-getting-the-job.html#e1151e27" ><span>Portfolio has at least three projects with evals and numbers, and one has a real user</li>
@@ -482,12 +487,13 @@ Damaged item tickets (scored second on the scorecard). Needs photo input.
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

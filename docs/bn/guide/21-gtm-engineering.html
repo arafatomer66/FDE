@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>21. GTM engineering: FDE এর জ্ঞাতি ভাই · FDE ফিল্ড গাইড</title>
-<meta name="description" content="FDE এর পাশে আরেকটা নতুন hybrid চাকরি হলো GTM (go to market) engineering। একজন FDE AI বসায় কাস্টমার এর কাজকর্মের ভেতরে। একজন GTM engineer AI আর automation…">
+<meta name="description" content="FDE এর পাশে আরেকটা নতুন hybrid চাকরি হলো GTM (go to market) engineering। একজন FDE AI বসায় কাস্টমার এর কাজকর্মের ভেতরে। একজন GTM ইঞ্জিনিয়ার AI আর…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
 <meta property="og:title" content="21. GTM engineering: FDE এর জ্ঞাতি ভাই">
-<meta property="og:description" content="FDE এর পাশে আরেকটা নতুন hybrid চাকরি হলো GTM (go to market) engineering। একজন FDE AI বসায় কাস্টমার এর কাজকর্মের ভেতরে। একজন GTM engineer AI আর automation…">
+<meta property="og:description" content="FDE এর পাশে আরেকটা নতুন hybrid চাকরি হলো GTM (go to market) engineering। একজন FDE AI বসায় কাস্টমার এর কাজকর্মের ভেতরে। একজন GTM ইঞ্জিনিয়ার AI আর…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/guide/21-gtm-engineering.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../guide/21-gtm-engineering.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,13 +100,13 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">ক্যারিয়ার</div>
-      <h1 id="21-gtm-engineering-the-sister-role">21. GTM engineering: FDE এর জ্ঞাতি ভাই<a class="anchor" href="#21-gtm-engineering-the-sister-role" title="Permanent link">#</a></h1>
+      <h1 id="21-gtm-engineering-the-sister-role">21. GTM engineering: FDE এর জ্ঞাতি ভাই<a class="anchor" aria-label="এই অংশের লিংক" href="#21-gtm-engineering-the-sister-role">#</a></h1>
 <blockquote>
 <p><strong>সময়:</strong> প্রায় 2 ঘণ্টা, আর starter প্রজেক্টটা করলে সাথে 4 সপ্তাহ part time · <strong>আগে পড়ো:</strong> মডিউল 13 আর 20 · <strong>শেষে পারবে:</strong> GTM engineering কোথায় FDE এর কাজ থেকে আলাদা সেটা বোঝাতে, আর মানুষের অনুমোদনের step সহ একটা মাপা lead বা content workflow বানাতে</p>
 </blockquote>
-<p>FDE এর পাশে আরেকটা নতুন hybrid চাকরি হলো GTM (go to market) engineering। একজন FDE AI বসায় <strong>কাস্টমার এর</strong> কাজকর্মের ভেতরে। একজন GTM engineer AI আর automation বসায় কোম্পানির <strong>নিজের</strong> growth এ: কাস্টমার খোঁজা, তাদের কাছে পৌঁছানো, তাদের convert করা, product লঞ্চ করা।</p>
-<p>অনেক FDE ই শেষমেশ কিছু GTM এর কাজ করে (ডেমো, যে pilot পরে কেস স্টাডি হয়ে যায়, sales কে deal qualify করতে সাহায্য করা), আর অনেক GTM engineer এসেছে ইঞ্জিনিয়ারিং থেকে। এই মডিউলটা হলো ম্যাপ, যাতে তুমি একটা বেছে নিতে পারো, বা দুটোই করতে পারো।</p>
-<h2 id="fde-vs-gtm-engineer">FDE বনাম GTM engineer<a class="anchor" href="#fde-vs-gtm-engineer" title="Permanent link">#</a></h2>
+<p>FDE এর পাশে আরেকটা নতুন hybrid চাকরি হলো GTM (go to market) engineering। একজন FDE AI বসায় <strong>কাস্টমার এর</strong> কাজকর্মের ভেতরে। একজন GTM ইঞ্জিনিয়ার AI আর automation বসায় কোম্পানির <strong>নিজের</strong> growth এ: কাস্টমার খোঁজা, তাদের কাছে পৌঁছানো, তাদের convert করা, product লঞ্চ করা।</p>
+<p>অনেক FDE ই শেষমেশ কিছু GTM এর কাজ করে (ডেমো, যে pilot পরে কেস স্টাডি হয়ে যায়, sales কে deal qualify করতে সাহায্য করা), আর অনেক GTM ইঞ্জিনিয়ার এসেছে ইঞ্জিনিয়ারিং থেকে। এই মডিউলটা হলো ম্যাপ, যাতে তুমি একটা বেছে নিতে পারো, বা দুটোই করতে পারো।</p>
+<h2 id="fde-vs-gtm-engineer">FDE বনাম GTM ইঞ্জিনিয়ার<a class="anchor" aria-label="এই অংশের লিংক" href="#fde-vs-gtm-engineer">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -144,10 +144,10 @@
 </tbody>
 </table></div>
 <p>দুই চাকরিতেই পদ্ধতি একই: একটা সরু জিনিস বেছে নাও, আগে মাপটা লিখে ফেলো, baseline নাও, একটা slice ship করো, মানুষকে loop এ রাখো, সৎভাবে রিপোর্ট করো।</p>
-<h2 id="the-gtm-engineering-skill-map">GTM engineering এর স্কিল ম্যাপ<a class="anchor" href="#the-gtm-engineering-skill-map" title="Permanent link">#</a></h2>
+<h2 id="the-gtm-engineering-skill-map">GTM engineering এর স্কিল ম্যাপ<a class="anchor" aria-label="এই অংশের লিংক" href="#the-gtm-engineering-skill-map">#</a></h2>
 <p><strong>1. বাজার আর কাস্টমার নিয়ে জানাশোনা</strong></p>
 <ul>
-<li>ideal customer profile (ICP) ঠিক করো: industry, সাইজ, role, কষ্ট, trigger event</li>
+<li>ideal customer profile (ICP) ঠিক করো: industry, সাইজ, রোল, কষ্ট, trigger event</li>
 <li>প্রতিযোগীদের ওপর নজর রাখো: positioning, দাম, কাস্টমাররা ওদের নিয়ে কী বলে</li>
 <li>মডিউল 13 এর সেই একই discovery স্কিল, এবার তাক করা buyer দের দিকে। <em>The Mom Test</em> পড়তেই হবে: ওদের আগের আচরণ নিয়ে জিজ্ঞেস করো, তোমার আইডিয়া নিয়ে না</li>
 <li>বানানোর আগে যাচাই করো: ইন্টারভিউ, landing page টেস্ট, pilot</li>
@@ -160,7 +160,7 @@
 <p><strong>3. Lead generation আর CRM automation</strong></p>
 <ul>
 <li>পরিষ্কার CRM data model: account, contact, deal, stage, source</li>
-<li>Enrichment: firmographics, role, signal (নিয়োগ, funding, নতুন tool)</li>
+<li>Enrichment: firmographics, রোল, signal (নিয়োগ, funding, নতুন tool)</li>
 <li>Lead scoring: rule দিয়ে শুরু করো, একটা model score যোগ করো, দুটোকেই জেতা deal এর সাথে মিলিয়ে দেখো</li>
 <li>Routing: ঠিক lead ঠিক rep এর কাছে, কয়েক মিনিটের মধ্যে</li>
 <li>আইন আর inbox, দুটোকেই সম্মান করো: consent, opt out, anti spam নিয়ম (GDPR, CAN SPAM), পাঠানোর সীমা</li>
@@ -189,8 +189,8 @@
 <li>প্রতিটা ধাপ instrument করো, আর প্রতি সপ্তাহে ধাপ থেকে ধাপে conversion দেখো</li>
 <li>একবারে একটা experiment, সাথে লিখে রাখা hypothesis আর একটা stop date</li>
 </ul>
-<h2 id="worked-example-lead-scoring-you-can-defend">হাতে করা উদাহরণ: এমন lead scoring যেটার পক্ষে দাঁড়ানো যায়<a class="anchor" href="#worked-example-lead-scoring-you-can-defend" title="Permanent link">#</a></h2>
-<p>ধরো একটা বানানো vendor, "Relay", যে এই কোর্সের support copilot টা Harbor Freight Co. এর মতো logistics কোম্পানির কাছে বিক্রি করে। sales এর অভিযোগ, বেশিরভাগ inbound lead ই সময় নষ্ট। আমি scoring টা কীভাবে বানাতাম সেটা নিচে, FDE pilot এর সেই একই ক্রমে।</p>
+<h2 id="worked-example-lead-scoring-you-can-defend">হাতে করা উদাহরণ: এমন lead scoring যেটার পক্ষে দাঁড়ানো যায়<a class="anchor" aria-label="এই অংশের লিংক" href="#worked-example-lead-scoring-you-can-defend">#</a></h2>
+<p>ধরো একটা বানানো vendor, "Relay", যে এই কোর্সের সাপোর্ট copilot টা Harbor Freight Co. এর মতো logistics কোম্পানির কাছে বিক্রি করে। sales এর অভিযোগ, বেশিরভাগ inbound lead ই সময় নষ্ট। আমি scoring টা কীভাবে বানাতাম সেটা নিচে, FDE pilot এর সেই একই ক্রমে।</p>
 <p><strong>Step 1. Baseline।</strong> কিছু ছোঁয়ার আগে CRM থেকে গত quarter এর lead গুলো টেনে আনো। কয়টা ছিল, কয়টা qualified মিটিং হলো, প্রথম যোগাযোগ পর্যন্ত কত সময় লাগল। উদাহরণের সংখ্যা: 400 টা lead, 28 টা qualified মিটিং (7%), প্রথম রিপ্লাই পর্যন্ত median 19 ঘণ্টা।</p>
 <p><strong>Step 2. আগে rule।</strong> সেরা দুজন rep এর সাথে বসো আর জিজ্ঞেস করো ওরা কী কী দেখে। সেটাকে এমন কোড বানাও যা একজন rep পড়তে পারে:</p>
 <div class="codehilite"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">rule_score</span><span class="p">(</span><span class="n">lead</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
@@ -211,7 +211,7 @@
 <p><strong>Step 4. history র সাথে মিলিয়ে দেখো।</strong> গত quarter এর 400 টা lead কে score দাও, আর সত্যিই যা ঘটেছিল তার সাথে মেলাও। score এ ওপরের এক পঞ্চমাংশের মধ্যে যদি 28 টা আসল মিটিংয়ের বেশিরভাগ পড়ে, তাহলে score টা কাজের। না পড়লে rep দের কাছে ফিরে যাও। এটা আসলে একটা eval set (মডিউল 09), শুধু নামটা আলাদা।</p>
 <p><strong>Step 5. মানুষকে loop এ রেখে route করো।</strong> বেশি score এর lead কয়েক মিনিটের মধ্যে একজন rep এর কাছে যায়, সাথে কারণগুলো আর ড্রাফট করা প্রথম রিপ্লাই। rep এডিট করে পাঠায়। কম score এর lead পায় ভদ্র একটা resource ইমেইল। rep এক ক্লিকে যেকোনো score override করতে পারে, আর override গুলো log হয় যাতে তুমি rule ঠিক করতে পারো।</p>
 <p><strong>Step 6. চার সপ্তাহ মাপো।</strong> baseline এর সেই একই সংখ্যা: qualified মিটিংয়ের হার, প্রথম রিপ্লাই পর্যন্ত সময়। সাথে একটা guardrail যোগ করো: unsubscribe আর spam complaint এর হার বাড়া চলবে না।</p>
-<h2 id="a-starter-gtm-engineering-project">একটা starter GTM engineering প্রজেক্ট<a class="anchor" href="#a-starter-gtm-engineering-project" title="Permanent link">#</a></h2>
+<h2 id="a-starter-gtm-engineering-project">একটা starter GTM engineering প্রজেক্ট<a class="anchor" aria-label="এই অংশের লিংক" href="#a-starter-gtm-engineering-project">#</a></h2>
 <p>একটা আসল ছোট ব্যবসার জন্য (বা তোমার নিজের side প্রজেক্টের জন্য) একটা সিস্টেম বানাও:</p>
 <ol>
 <li>ICP আর তিনটা positioning ঠিক করো</li>
@@ -220,21 +220,21 @@
 <li>positioning ধরে রিপ্লাই আর মিটিং ট্র্যাক করো</li>
 <li>চার সপ্তাহ পর লিখে ফেলো: কোনটা convert করল, মিটিং প্রতি খরচ, কী বদলাতে</li>
 </ol>
-<h2 id="how-it-connects-back-to-fde">এটা আবার FDE এর সাথে কীভাবে জোড়া লাগে<a class="anchor" href="#how-it-connects-back-to-fde" title="Permanent link">#</a></h2>
+<h2 id="how-it-connects-back-to-fde">এটা আবার FDE এর সাথে কীভাবে জোড়া লাগে<a class="anchor" aria-label="এই অংশের লিংক" href="#how-it-connects-back-to-fde">#</a></h2>
 <ul>
 <li>প্রতিটা FDE pilot থেকে এমন একটা কেস স্টাডি বেরোনো উচিত যা GTM টিম কাজে লাগাতে পারে</li>
 <li>কোন use case সবচেয়ে ভালো convert করে সেটা FDE রা দেখতে পায়। সেই খবর positioning আর targeting এ পৌঁছে দাও</li>
 <li>FDE দের product feedback ঠিক করে দেয় GTM এরপর কী বিক্রি করবে</li>
-<li>তুমি freelance করলে (<a href="../../bn/guide/25-remote-and-freelance-routes.html">মডিউল 25</a>) তুমি নিজেই নিজের GTM engineer। ওপরের ICP আর positioning এর কাজটা দিয়েই তুমি তোমার দ্বিতীয় কাস্টমার খুঁজে পাবে</li>
+<li>তুমি freelance করলে (<a href="../../bn/guide/25-remote-and-freelance-routes.html">মডিউল 25</a>) তুমি নিজেই নিজের GTM ইঞ্জিনিয়ার। ওপরের ICP আর positioning এর কাজটা দিয়েই তুমি তোমার দ্বিতীয় কাস্টমার খুঁজে পাবে</li>
 </ul>
-<h2 id="practice">হাতে কলমে<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
 <ol>
-<li>তোমার চেনা একটা product এর (বা তোমার নিজের freelance offer এর) ICP আর একটা positioning বাক্য লেখো। জমা দেবে: আধা পাতা, target role এর তিনজনের ওপর টেস্ট করা, সাথে তাদের প্রতিক্রিয়া টুকে রাখা</li>
+<li>তোমার চেনা একটা product এর (বা তোমার নিজের freelance offer এর) ICP আর একটা positioning বাক্য লেখো। জমা দেবে: আধা পাতা, target রোল এর তিনজনের ওপর টেস্ট করা, সাথে তাদের প্রতিক্রিয়া টুকে রাখা</li>
 <li><code>rule_score</code> কে ওই ICP অনুযায়ী বদলে নাও আর 50 টা আসল বা public lead এর ওপর চালাও। জমা দেবে: একটা sheet, যেখানে প্রতিটার পাশে score, কারণ আর তোমার নিজের মনের রেটিং আছে। কোথায় দুটো মিলছে না আর কেন, লিখে রাখো</li>
 <li>একটা আসল ব্যবসার funnel আঁকো, যে যে ধাপের সংখ্যা জোগাড় করতে পারো সেখানে সংখ্যা বসিয়ে। জমা দেবে: funnel টা, যেখানে সবচেয়ে দুর্বল ধাপে দাগ দেওয়া আর একটা experiment এর প্রস্তাব আছে (hypothesis, মাপ, stop date)</li>
 <li>একটা outreach workflow এর অনুমোদনের step লেখো। জমা দেবে: একটা ছোট spec যাতে লেখা কে অনুমোদন দেয়, সে কী দেখে, কী log হয়, আর মানুষ ছাড়া workflow টা কখনোই কী করবে না</li>
 </ol>
-<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" aria-label="এই অংশের লিংক" href="#check-yourself">#</a></h2>
 <ol>
 <li>marketing চায় model নিজে থেকেই 5,000 টা scrape করা contact কে personalised ইমেইল পাঠাক। তোমার উত্তর কী?</li>
 <li>তোমার নতুন scoring এমন lead কে বেশি score দিচ্ছে যেগুলোকে sales বলছে আবর্জনা। প্রথমে কী করবে?</li>
@@ -252,15 +252,15 @@
 <li>যখন এক কাস্টমার থেকে আরেক কাস্টমারে ঘোরার চেয়ে লম্বা সময় ধরে একটা কোম্পানির growth এর সংখ্যার দায়িত্ব নিতেই তোমার বেশি ভালো লাগে, আর অন্যের environment আর রাজনীতির ভেতরে কাজ করার চেয়ে নিজের সিস্টেমে চটজলদি experiment করা বেশি পছন্দ।</li>
 </ol>
 </details>
-<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" aria-label="এই অংশের লিংক" href="#real-world">#</a></h2>
 <ul>
 <li>কোম্পানির নিজের ছাপানো সংখ্যা যাচাই না হওয়া পর্যন্ত marketing ই, আর guardrail ছাড়া একটা headline metric নিজের টিমকেই ভুল পথে নিতে পারে। দেখো <a href="../../bn/real-world.html#5-klarna-big-numbers-then-a-rethink">Real world #5</a></li>
 <li>AI কাস্টমারকে যা বলে, তার দায় কোম্পানিরই। এটা chatbot এর বেলায় যতটা খাটে, AI এর লেখা outreach আর web content এর বেলায়ও ততটাই। দেখো <a href="../../bn/real-world.html#6-air-canada-pays-for-its-chatbot">Real world #6</a></li>
 <li>বেশিরভাগ pilot মাপার মতো কোনো ফল দেয় না, আর ঠিক এজন্যই আসল সংখ্যা সহ একটা pilot এত জোরালো sales asset। দেখো <a href="../../bn/real-world.html#2-most-ai-pilots-go-nowhere">Real world #2</a></li>
 </ul>
-<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" aria-label="এই অংশের লিংক" href="#youre-done-when">#</a></h2>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="bn/guide/21-gtm-engineering.html#f69eae82" ><span>FDE বনাম GTM engineer বুঝিয়ে বলতে পারো, আর তুমি নিজে কোনটার দিকে যাচ্ছ সেটাও</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/21-gtm-engineering.html#d45a852f" ><span>FDE বনাম GTM ইঞ্জিনিয়ার বুঝিয়ে বলতে পারো, আর তুমি নিজে কোনটার দিকে যাচ্ছ সেটাও</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/21-gtm-engineering.html#1b1ae2dd" ><span>মানুষের অনুমোদনের step সহ একটা lead বা content workflow বানিয়েছ আর তার ফল মেপেছ</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/21-gtm-engineering.html#7b84bd87" ><span>তোমার scoring বা content সিস্টেমে একটা baseline, একটা guardrail, আর মানুষের override করার একটা উপায় আছে</li>
 </ul>
@@ -275,7 +275,7 @@
     <div class="toc-title">এই পেজে</div>
     <div class="toc">
 <ul>
-<li><a href="#fde-vs-gtm-engineer">FDE বনাম GTM engineer</a></li>
+<li><a href="#fde-vs-gtm-engineer">FDE বনাম GTM ইঞ্জিনিয়ার</a></li>
 <li><a href="#the-gtm-engineering-skill-map">GTM engineering এর স্কিল ম্যাপ</a></li>
 <li><a href="#worked-example-lead-scoring-you-can-defend">হাতে করা উদাহরণ: এমন lead scoring যেটার পক্ষে দাঁড়ানো যায়</a></li>
 <li><a href="#a-starter-gtm-engineering-project">একটা starter GTM engineering প্রজেক্ট</a></li>
@@ -292,12 +292,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

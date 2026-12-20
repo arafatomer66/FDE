@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ইনভয়েস · FDE ফিল্ড গাইড</title>
+<meta name="description" content="যখন তুমি নিজের হয়ে কাজ করো, তখনকার জন্য। Pilot চুক্তি তে লেখা প্রতিটা পেমেন্ট এর সময়ে একটা করে পাঠাও, যেদিন পেমেন্ট পাওনা হয় সেদিনই। এক পাতা, নম্বর…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE ফিল্ড গাইড">
+<meta property="og:title" content="ইনভয়েস">
+<meta property="og:description" content="যখন তুমি নিজের হয়ে কাজ করো, তখনকার জন্য। Pilot চুক্তি তে লেখা প্রতিটা পেমেন্ট এর সময়ে একটা করে পাঠাও, যেদিন পেমেন্ট পাওনা হয় সেদিনই। এক পাতা, নম্বর…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/templates/invoice.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/bn/templates/invoice.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/templates/invoice.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/templates/invoice.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/templates/invoice.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../../templates/invoice.html" lang="en" hreflang="en">English</a>
+    <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
+<a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
+<a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
+</div>
+<div class="nav-section"><div class="nav-title">রোল</div>
+<a class="nav-link" href="../../bn/guide/00-what-is-an-fde.html">00 · FDE কী</a>
+<a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
+<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
+<a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+</div>
+<div class="nav-section"><div class="nav-title">বিল্ড</div>
+<a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
+<a class="nav-link" href="../../bn/guide/03-ai-capabilities-and-limits.html">03 · AI কী পারে, কী পারে না</a>
+<a class="nav-link" href="../../bn/guide/04-building-with-llm-apis.html">04 · LLM API দিয়ে বিল্ড</a>
+<a class="nav-link" href="../../bn/guide/05-platform-decisions.html">05 · প্ল্যাটফর্ম সিদ্ধান্ত</a>
+<a class="nav-link" href="../../bn/guide/06-coding-agents-in-customer-repos.html">06 · Coding agent</a>
+<a class="nav-link" href="../../bn/guide/07-connecting-customer-systems.html">07 · কাস্টমারের সিস্টেম</a>
+<a class="nav-link" href="../../bn/guide/08-packaging-reuse.html">08 · প্যাকেজিং</a>
+<a class="nav-link" href="../../bn/guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
+<a class="nav-link" href="../../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
+<a class="nav-link" href="../../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">ডেলিভারি</div>
+<a class="nav-link" href="../../bn/guide/10-delivery-methodology.html">10 · ডেলিভারি পদ্ধতি</a>
+<a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
+<a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
+<a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
+<a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
+</div>
+<div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
+<a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../../bn/guide/25-remote-and-freelance-routes.html">25 · রিমোট আর ফ্রিল্যান্স পথ</a>
+<a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
+</div>
+<div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
+<a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
+<a class="nav-link" href="../../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/case-study/documents.html">কেস স্টাডির সব ডকুমেন্ট</a>
+<a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
+<a class="nav-link" href="../../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
+</div>
+<div class="nav-section"><div class="nav-title">রেফারেন্স</div>
+<a class="nav-link active" aria-current="page" href="../../bn/templates/index.html">টেমপ্লেট</a>
+<a class="nav-link" href="../../bn/resources.html">রিসোর্স</a>
+<a class="nav-link" href="../../bn/glossary.html">শব্দকোষ</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article" tabindex="-1">
+      <div class="eyebrow">রেফারেন্স</div>
+      <h1 id="invoice">ইনভয়েস<a class="anchor" aria-label="এই অংশের লিংক" href="#invoice">#</a></h1>
+<p>যখন তুমি নিজের হয়ে কাজ করো, তখনকার জন্য। <a href="../../bn/templates/pilot-agreement.html">Pilot চুক্তি</a> তে লেখা প্রতিটা পেমেন্ট এর সময়ে একটা করে পাঠাও, যেদিন পেমেন্ট পাওনা হয় সেদিনই। এক পাতা, নম্বর দেওয়া, আর ক্লায়েন্ট এর অ্যাকাউন্ট্যান্টের যা যা লাগে সব এতে থাকবে, যাতে তোমাকে একটা প্রশ্নও ইমেইল না করে টাকাটা দিয়ে দিতে পারেন। প্রতিটা ইনভয়েস আর প্রতিটা পেমেন্ট এর রেকর্ডের একটা কপি রেখে দাও: ব্যাংক আর ট্যাক্স অফিস পরে এগুলো চায়।</p>
+<p><strong>প্রথম ইনভয়েস এর আগে নিজের দেশের নিয়ম দেখে নাও।</strong> একটা ইনভয়েস এ কী কী দেখাতেই হবে (ট্যাক্স নম্বর, রেজিস্ট্রেশন নম্বর, ট্যাক্সের লাইন, নম্বর দেওয়ার নিয়ম, ভাষা, মুদ্রা) সেটা ঠিক করে স্থানীয় আইন, আর দেশে দেশে এটা অনেক আলাদা। প্রায় সব ক্লায়েন্ট এর যা লাগে, এই টেমপ্লেট এ সেটুকু আছে। এটা ট্যাক্স বা আইনি পরামর্শ না। একজন অ্যাকাউন্ট্যান্টকে একবার জিজ্ঞেস করে নাও, তারপর সেই উত্তরই বারবার কাজে লাগাও।</p>
+<h2 id="the-invoice">ইনভয়েসটা<a class="anchor" aria-label="এই অংশের লিংক" href="#the-invoice">#</a></h2>
+<p><strong>INVOICE</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Invoice number</strong></td>
+<td>(একটানা একটাই ক্রম, কোনো নম্বর কখনো দ্বিতীয়বার না)</td>
+</tr>
+<tr>
+<td><strong>Invoice date</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Due date</strong></td>
+<td>(ইনভয়েস এর তারিখ + চুক্তিতে লেখা পেমেন্ট এর দিন)</td>
+</tr>
+<tr>
+<td><strong>Agreement reference</strong></td>
+<td>(চুক্তি নম্বর আর তারিখ)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>তোমার নাম বা ব্যবসার নাম</td>
+<td>ক্লায়েন্ট এর আইনি নাম</td>
+</tr>
+<tr>
+<td>ঠিকানা</td>
+<td>ঠিকানা</td>
+</tr>
+<tr>
+<td>ইমেইল, ফোন</td>
+<td>যিনি পেমেন্ট অনুমোদন করেন, তাঁর ইমেইল</td>
+</tr>
+<tr>
+<td>ট্যাক্স বা রেজিস্ট্রেশন নম্বর, থাকলে</td>
+<td>ক্লায়েন্ট এর ট্যাক্স বা purchase order নম্বর, ওঁরা চাইলে</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Description</th>
+<th>Quantity</th>
+<th>Unit price</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>(কী বুঝিয়ে দেওয়া হয়েছে, চুক্তির ভাষায়, আর কোন কিস্তি)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>(হুবহু খরচের দামে নেওয়া খরচ, রসিদ সাথে দেওয়া)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Subtotal</strong></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Tax (ধরন আর হার, অথবা কারণসহ "not applicable")</strong></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Total due</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Currency:</strong></p>
+<p><strong>কীভাবে টাকা দেবেন।</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td>(ব্যাংক ট্রান্সফার / অন্য কিছু)</td>
+</tr>
+<tr>
+<td>Account name</td>
+<td></td>
+</tr>
+<tr>
+<td>Bank and branch</td>
+<td></td>
+</tr>
+<tr>
+<td>Account number / IBAN</td>
+<td></td>
+</tr>
+<tr>
+<td>SWIFT / routing code (বিদেশ থেকে পেমেন্ট এর জন্য)</td>
+<td></td>
+</tr>
+<tr>
+<td>Reference to quote</td>
+<td>(ইনভয়েস নম্বরটা)</td>
+</tr>
+<tr>
+<td>Transfer fees</td>
+<td>কে দেবেন (যিনি পাঠান / যিনি পান / যে যার নিজেরটা), চুক্তিতে যেমন লেখা</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notes।</strong> (দেরি হলে কী হবে, চুক্তিতে যেমন লেখা। একটা ধন্যবাদ। নতুন কিছু না: শর্ত বদলানোর জায়গা ইনভয়েস না।)</p>
+<h2 id="before-you-send-it">পাঠানোর আগে<a class="anchor" aria-label="এই অংশের লিংক" href="#before-you-send-it">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/invoice.html#9b2a883c" ><span>পরিমাণ আর কোন ঘটনায় এটা পাওনা হলো, দুটোই চুক্তির সাথে হুবহু মেলে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/invoice.html#cf8cb782" ><span>নম্বরটা তোমার আগের ইনভয়েস এর ঠিক পরেরটা</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/invoice.html#a100042f" ><span>ক্লায়েন্ট এর আইনি নামটা চুক্তিতে যেটা আছে সেটাই, ব্র্যান্ডের নাম না</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/invoice.html#87fb2592" ><span>হুবহু খরচের দামে নেওয়া সবকিছুর রসিদ সাথে দেওয়া</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/invoice.html#5b4dfaa4" ><span>PDF করে পাঠানো, যিনি পেমেন্ট অনুমোদন করেন তাঁকে, আর যার সাথে তুমি কাজ করো তাকে copy তে রেখে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/invoice.html#1f7378a2" ><span>Due date তোমার ক্যালেন্ডারে তোলা, আর পরের দিনের জন্য একটা ভদ্র রিমাইন্ডার ড্রাফট করা</li>
+</ul>
+<h2 id="after-its-paid">টাকা পাওয়ার পরে<a class="anchor" aria-label="এই অংশের লিংক" href="#after-its-paid">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/invoice.html#99ffdbb0" ><span>পেমেন্ট এর রেকর্ড ইনভয়েস এর পাশেই সেভ করা (ব্যাংকের advice বা statement এর লাইন)</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/invoice.html#14b2ae51" ><span>নিজের লিস্টে paid দাগানো, তারিখ আর আসলে যত টাকা হাতে এসেছে সেটাসহ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/templates/invoice.html#ed54eeb0" ><span>এক লাইনের একটা ধন্যবাদ পাঠানো</li>
+</ul>
+<h2 id="filled-in-example-padma-parcel">পূরণ করা উদাহরণ: Padma Parcel<a class="anchor" aria-label="এই অংশের লিংক" href="#filled-in-example-padma-parcel">#</a></h2>
+<p>কাল্পনিক। <a href="../../bn/templates/pilot-agreement.html">Pilot চুক্তি</a> র উদাহরণের সেই একই বানানো ক্লায়েন্ট, ইঞ্জিনিয়ার আর ফি। ব্যাংকের তথ্যগুলো placeholder, আর এই ফি কোনো প্রস্তাবিত রেট না।</p>
+<p><strong>INVOICE</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Invoice number</strong></td>
+<td>TA-007</td>
+</tr>
+<tr>
+<td><strong>Invoice date</strong></td>
+<td>3 March</td>
+</tr>
+<tr>
+<td><strong>Due date</strong></td>
+<td>10 March</td>
+</tr>
+<tr>
+<td><strong>Agreement reference</strong></td>
+<td>PP-01, dated 3 March</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tania Ahmed</td>
+<td>Padma Parcel Ltd.</td>
+</tr>
+<tr>
+<td>Dhaka</td>
+<td>Dhaka</td>
+</tr>
+<tr>
+<td>tania@example.com</td>
+<td>Kamal Hossain, kamal@example.com</td>
+</tr>
+<tr>
+<td>Tax number: (as her accountant advised)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Description</th>
+<th>Quantity</th>
+<th>Unit price</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Draft reply pilot for parcel tracking messages. First instalment, 50% of the fixed pilot fee, due on signing</td>
+<td>1</td>
+<td>30,000</td>
+<td>30,000</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Subtotal</strong></td>
+<td>30,000</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Tax</strong></td>
+<td>(as her accountant advised)</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Total due</strong></td>
+<td>30,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Currency:</strong> BDT</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td>Bank transfer</td>
+</tr>
+<tr>
+<td>Account name</td>
+<td>Tania Ahmed</td>
+</tr>
+<tr>
+<td>Bank and branch</td>
+<td>Example Bank, Example Branch</td>
+</tr>
+<tr>
+<td>Account number</td>
+<td>0000 0000 0000</td>
+</tr>
+<tr>
+<td>Reference to quote</td>
+<td>TA-007</td>
+</tr>
+<tr>
+<td>Transfer fees</td>
+<td>Each side pays its own bank's fees</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notes.</strong> Payable within 7 days, as agreed. Thank you, Kamal.</p>
+<p>দ্বিতীয় ইনভয়েস, বাকি 30,000 এর জন্য TA-009, গিয়েছিল 25 এপ্রিল, ফলাফলের সামারির সাথে।</p>
+      <nav class="prev-next"><a class="pn prev" href="../../bn/templates/index.html"><small>আগের</small><span>টেমপ্লেট</span></a><span></span></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/templates/invoice.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
+        <span>MIT · FDE ফিল্ড গাইড</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc" aria-label="এই পেজে">
+    <div class="toc-title">এই পেজে</div>
+    <div class="toc">
+<ul>
+<li><a href="#the-invoice">ইনভয়েসটা</a></li>
+<li><a href="#before-you-send-it">পাঠানোর আগে</a></li>
+<li><a href="#after-its-paid">টাকা পাওয়ার পরে</a></li>
+<li><a href="#filled-in-example-padma-parcel">পূরণ করা উদাহরণ: Padma Parcel</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

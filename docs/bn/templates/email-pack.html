@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Email pack · FDE ফিল্ড গাইড</title>
+<title>ইমেইল প্যাক · FDE ফিল্ড গাইড</title>
 <meta name="description" content="সাতটা ইমেইল, যেগুলো তুমি প্রতিটা engagement এ পাঠাবে, এডিট করার জন্য তৈরি। [ব্র্যাকেটের] ভেতরের সবকিছু বদলে নাও। ছোট রাখো: যা চাইছ সেটা প্রথম তিন লাইনের…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
-<meta property="og:title" content="Email pack">
+<meta property="og:title" content="ইমেইল প্যাক">
 <meta property="og:description" content="সাতটা ইমেইল, যেগুলো তুমি প্রতিটা engagement এ পাঠাবে, এডিট করার জন্য তৈরি। [ব্র্যাকেটের] ভেতরের সবকিছু বদলে নাও। ছোট রাখো: যা চাইছ সেটা প্রথম তিন লাইনের…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/templates/email-pack.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../templates/email-pack.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,7 +100,7 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রেফারেন্স</div>
-      <h1 id="email-pack">Email pack<a class="anchor" href="#email-pack" title="Permanent link">#</a></h1>
+      <h1 id="email-pack">ইমেইল প্যাক<a class="anchor" aria-label="এই অংশের লিংক" href="#email-pack">#</a></h1>
 <p>সাতটা ইমেইল, যেগুলো তুমি প্রতিটা engagement এ পাঠাবে, এডিট করার জন্য তৈরি। [ব্র্যাকেটের] ভেতরের সবকিছু বদলে নাও। ছোট রাখো: যা চাইছ সেটা প্রথম তিন লাইনের মধ্যে যাবে, এক ইমেইলে একটাই চাওয়া, আর প্রতিটা চাওয়ার সাথে একটা নাম আর একটা তারিখ। মানুষের মতো করে লেখো। পাঠানোর আগে একবার জোরে পড়ে নাও।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -148,33 +148,33 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="1-kickoff">1. Kickoff<a class="anchor" href="#1-kickoff" title="Permanent link">#</a></h2>
+<h2 id="1-kickoff">1. Kickoff<a class="anchor" aria-label="এই অংশের লিংক" href="#1-kickoff">#</a></h2>
 <blockquote>
 <p><strong>Subject:</strong> [কাস্টমার] × [আমাদের কোম্পানি]: [use case] এর kickoff, [তারিখ]</p>
 <p>হ্যালো সবাই,</p>
 <p>আমি [নাম], আগামী [N] সপ্তাহ [use case] নিয়ে আপনাদের সাথে যে ইঞ্জিনিয়ার কাজ করবে, সে আমি। [Sponsor] আমাদের বলেছেন [এক লাইনে লক্ষ্য, ওনার নিজের কথায়]।</p>
-<p>Kickoff এর জন্য আমি [তারিখ, সময়] এ এক ঘণ্টা বুক করেছি। শেষে আমি চাই আমরা এই কয়টা বিষয়ে একমত হয়ে উঠি:</p>
+<p>Kickoff এর জন্য আমি [তারিখ, সময়] এ এক ঘণ্টা বুক করেছি। শেষে আমি চাই আমরা এই কয়টা বিষয় ঠিক করে ফেলি:</p>
 <ol>
-<li>কোন একটা workflow দিয়ে আমরা শুরু করব</li>
+<li>কোন একটা workflow দিয়ে আমরা শুরু করব [অথবা, এখনো বাছা না হলে: এই সপ্তাহে কাজের কোন কোন অংশ আমরা দেখব, আর কীভাবে একটা বেছে নেব]</li>
 <li>এটা কীভাবে মাপব, আর কোনটাকে সফল বলব</li>
 <li>কে কী করবেন, আর আপনাদের প্রত্যেকের কতটা সময় লাগবে</li>
 <li>অ্যাক্সেস আর সিকিউরিটির ধাপগুলো, প্রতিটার পাশে একটা নাম আর একটা তারিখ</li>
 </ol>
 <p>দুই পাতার একটা pre read সাথে দিলাম। পড়তে দশ মিনিট লাগবে। এতে কিছু ভুল থাকলে দয়া করে মিটিং এর আগেই আমাকে জানাবেন।</p>
-<p>মিটিং এর আগে আমার দুইটা জিনিস দরকার:</p>
+<p>মিটিং এর আগে আমার দুটো জিনিস দরকার:</p>
 <ul>
 <li>[Technical owner]: [সিস্টেমগুলো] র অ্যাক্সেস রিকোয়েস্টটা কি শুরু করে দিতে পারবেন? বিস্তারিত 2 নম্বর পাতায় আছে</li>
-<li>[সিকিউরিটি কন্টাক্ট]: data flow এর এক পাতার একটা সারাংশ সাথে দিলাম। এটা কে রিভিউ করবেন?</li>
+<li>[সিকিউরিটি কন্টাক্ট]: data flow এর এক পাতার একটা সারাংশ সাথে দিলাম [অথবা, use case বাছার আগে: model টা কোথায় চলবে তা নিয়ে এক পাতা]। এটা কে রিভিউ করবেন, আর রিভিউটা কোন কোন ধাপ পার হয়?</li>
 </ul>
 <p>ধন্যবাদ,
 [নাম]</p>
 </blockquote>
 <p>Agenda আর pre read: <a href="../../bn/templates/kickoff.html">kickoff টেমপ্লেট</a>।</p>
-<h2 id="2-access-chaser">2. অ্যাক্সেসের তাগাদা<a class="anchor" href="#2-access-chaser" title="Permanent link">#</a></h2>
+<h2 id="2-access-chaser">2. অ্যাক্সেসের তাগাদা<a class="anchor" aria-label="এই অংশের লিংক" href="#2-access-chaser">#</a></h2>
 <p>ভদ্র, নির্দিষ্ট, আর অপেক্ষার খরচটা চোখের সামনে এনে দেয়। প্রথমবার copy তে champion কে রাখো, sponsor কে না।</p>
 <blockquote>
 <p><strong>Subject:</strong> এখনো দরকার: [সিস্টেম] এ read access (চাওয়া হয়েছিল [তারিখ], টিকেট [নম্বর])</p>
-<p>হ্যালো [Name],</p>
+<p>হ্যালো [নাম],</p>
 <p>নিচের অ্যাক্সেস রিকোয়েস্টটা নিয়ে ছোট একটা তাগাদা। আমি এটা চেয়েছিলাম [তারিখ] এ, আর আমাদের প্ল্যান ছিল [তারিখ] এর মধ্যে পেয়ে যাওয়া।</p>
 <ul>
 <li><strong>কী:</strong> [account এর নাম] এর জন্য [সিস্টেম / table / space] এ read only access</li>
@@ -190,7 +190,7 @@
 <blockquote>
 <p>হ্যালো [Champion], [সিস্টেম] এর অ্যাক্সেস এখন [N] দিন দেরিতে আছে, আর [দিন] থেকে এটা আমাদের তারিখগুলো সরাতে শুরু করবে। এটা ছাড়াতে আপনি কি আমাকে একটু সাহায্য করতে পারবেন, অথবা বলতে পারবেন কে পারবেন? আমি এটা শুক্রবারের আপডেটে রিস্ক হিসেবে রেখেছি, যেন [Sponsor] হঠাৎ করে অবাক না হন।</p>
 </blockquote>
-<h2 id="3-weekly-update-cover">3. সাপ্তাহিক আপডেটের cover<a class="anchor" href="#3-weekly-update-cover" title="Permanent link">#</a></h2>
+<h2 id="3-weekly-update-cover">3. সাপ্তাহিক আপডেটের cover<a class="anchor" aria-label="এই অংশের লিংক" href="#3-weekly-update-cover">#</a></h2>
 <p>আপডেটটা নিজে হলো <a href="../../bn/templates/weekly-status.html">সাপ্তাহিক আপডেটের টেমপ্লেট</a>। Cover ইমেইলটা তিন লাইনের, যেন ফোনেই পড়ে ফেলা যায়।</p>
 <blockquote>
 <p><strong>Subject:</strong> [Use case] সপ্তাহ [N]: [🟢 ঠিক পথে / 🟡 ঝুঁকিতে / 🔴 আটকে আছে], [ছয় শব্দে headline]</p>
@@ -201,7 +201,7 @@
 <p>পুরো আপডেট নিচে / সাথে দেওয়া আছে।</p>
 <p>[নাম]</p>
 </blockquote>
-<h2 id="4-bad-news">4. খারাপ খবর<a class="anchor" href="#4-bad-news" title="Permanent link">#</a></h2>
+<h2 id="4-bad-news">4. খারাপ খবর<a class="anchor" aria-label="এই অংশের লিংক" href="#4-bad-news">#</a></h2>
 <p>আগে ফোন। এই ইমেইলটা হলো লিখিত রেকর্ড। তথ্যগুলো এই ক্রমে: কী হয়েছে, কারা ভুক্তভোগী, এর মধ্যে কী করা হয়ে গেছে, এরপর কী, তোমার কী দরকার। কোনো বিশেষণ না, কোনো অজুহাত না।</p>
 <blockquote>
 <p><strong>Subject:</strong> [Use case]: আজ একটা সমস্যা পাওয়া গেছে, [সামলানো হয়েছে / ঠিক করা হচ্ছে]</p>
@@ -216,11 +216,11 @@
 <p>নতুন খবর থাকুক বা না থাকুক, আমি [সময় ও দিন] এর মধ্যে একটা আপডেট পাঠাব।</p>
 <p>[নাম]</p>
 </blockquote>
-<h2 id="5-scope-pushback">5. Scope এ না বলা<a class="anchor" href="#5-scope-pushback" title="Permanent link">#</a></h2>
+<h2 id="5-scope-pushback">5. Scope এ না বলা<a class="anchor" aria-label="এই অংশের লিংক" href="#5-scope-pushback">#</a></h2>
 <p>আইডিয়াকে হ্যাঁ বলো, আর টাইমিংকে না। তারপর ওদের একটা সত্যিকারের পথ দেখাও, যেন এটা এড়িয়ে যাওয়ার মতো না শোনায়।</p>
 <blockquote>
 <p><strong>Subject:</strong> Re: এটা কি [X] ও করতে পারবে?</p>
-<p>হ্যালো [Name],</p>
+<p>হ্যালো [নাম],</p>
 <p>আইডিয়াটা ভালো, আর আপনি কেন এটা চাইছেন সেটাও বুঝতে পারছি: [ওনার কারণ, ওনার নিজের কথায়]।</p>
 <p>এই pilot এর জন্য আমরা যে slice ঠিক করেছিলাম, এটা তার মধ্যে নেই, আর একটা কারণে আমি এখন এটা যোগ করতে চাইছি না: [এতে readout প্রায় N সপ্তাহ পিছিয়ে যাবে / [Sponsor] কে আমরা যে সংখ্যাগুলোর কথা দিয়েছি সেগুলো ঘোলা হয়ে যাবে / এর জন্য একটা সিকিউরিটি রিভিউ লাগবে, যেটা আমাদের এখনো হয়নি]।</p>
 <p>এর বদলে আমি যা করেছি:</p>
@@ -233,7 +233,7 @@
 <p>[নাম]</p>
 </blockquote>
 <p>Change request এর ফর্ম: <a href="../../bn/templates/change-request.html">change request টেমপ্লেট</a>।</p>
-<h2 id="6-readout-invite">6. Readout এর দাওয়াত<a class="anchor" href="#6-readout-invite" title="Permanent link">#</a></h2>
+<h2 id="6-readout-invite">6. Readout এর দাওয়াত<a class="anchor" aria-label="এই অংশের লিংক" href="#6-readout-invite">#</a></h2>
 <blockquote>
 <p><strong>Subject:</strong> [Use case] pilot এর ফলাফল আর সিদ্ধান্ত, [তারিখ, সময়]</p>
 <p>হ্যালো [Sponsor],</p>
@@ -244,7 +244,7 @@
 <p>[নাম]</p>
 </blockquote>
 <p>Readout এর কাঠামো: <a href="../../bn/templates/exec-readout.html">exec readout টেমপ্লেট</a>।</p>
-<h2 id="7-handover">7. Handover<a class="anchor" href="#7-handover" title="Permanent link">#</a></h2>
+<h2 id="7-handover">7. Handover<a class="anchor" aria-label="এই অংশের লিংক" href="#7-handover">#</a></h2>
 <blockquote>
 <p><strong>Subject:</strong> [Use case]: handover সম্পূর্ণ, [তারিখ] থেকে কী বদলাচ্ছে</p>
 <p>হ্যালো সবাই,</p>
@@ -259,13 +259,61 @@
 <p><strong>যা খোলা আছে:</strong></p>
 <ul>
 <li>[খোলা আইটেম, owner, তারিখ]</li>
-<li>Phase 2 list: [লিংক]। সবার ওপরের দুইটা হলো [A] আর [B]</li>
+<li>Phase 2 list: [লিংক]। সবার ওপরের দুটো হলো [A] আর [B]</li>
 </ul>
 <p><strong>কিছু গোলমাল হলে:</strong> handoff ডকুমেন্টের runbook ধরে এগোবেন। [Owner] যা সমাধান করতে পারবেন না, তার জন্য [vendor সাপোর্টের পথ] এ যোগাযোগ করবেন। [hypercare শেষের তারিখ] পর্যন্ত আপনারা আমাকেও সরাসরি [কন্টাক্ট] এ পাবেন।</p>
 <p>আপনাদের সবাইকে ধন্যবাদ, বিশেষ করে [Champion] আর [Owner] কে। [ওনাদের করা একটা নির্দিষ্ট, সত্যি কাজ, যেটা ফারাক গড়ে দিয়েছে।]</p>
 <p>[নাম]</p>
 </blockquote>
 <p>এই ইমেইলের পেছনের checklist: <a href="../../bn/templates/handoff.html">handoff টেমপ্লেট</a>।</p>
+<h2 id="filled-in-examples-harbor-freight-co">পূরণ করা উদাহরণ: Harbor Freight Co.<a class="anchor" aria-label="এই অংশের লিংক" href="#filled-in-examples-harbor-freight-co">#</a></h2>
+<p>কাল্পনিক, <a href="../../bn/case-study/index.html">কেস স্টাডি</a> থেকে নেওয়া। 1 নম্বর ইমেইলটা পূরণ করা আছে <a href="../../bn/case-study/documents.html#2-kickoff-agenda">ডকুমেন্টের পাতায়</a>। এখানে 2, 4 আর 5 নম্বর, ঠিক যেভাবে পাঠানো হয়েছিল।</p>
+<p><strong>2. অ্যাক্সেসের তাগাদা</strong> (সপ্তাহ 1, বৃহস্পতিবার, Sam Kowalski কে, copy তে Marcus Oyelaran)</p>
+<blockquote>
+<p><strong>Subject:</strong> এখনো দরকার: orders replica তে read access (চাওয়া হয়েছিল সপ্তাহ 0 এর শুক্রবার, টিকেট IT-4821)</p>
+<p>হ্যালো Sam,</p>
+<p>নিচের অ্যাক্সেস রিকোয়েস্টটা নিয়ে ছোট একটা তাগাদা। আমি এটা চেয়েছিলাম গত শুক্রবার, আর আমাদের প্ল্যান ছিল মঙ্গলবারের মধ্যে পেয়ে যাওয়া।</p>
+<ul>
+<li><strong>কী:</strong> orders replica তে একটা read only service account, একটা view এর মধ্যে সীমিত (order id, status, items, ship date, tracking number)। কোনো নাম, ঠিকানা বা পেমেন্টের তথ্য না</li>
+<li><strong>কেন:</strong> কাস্টমারকে তাঁর অর্ডার কোথায় আছে জানাতে Draft reply বাটনটা এটাই পড়ে</li>
+<li><strong>টিকেট:</strong> IT-4821</li>
+</ul>
+<p>এর মধ্যে আমি mask করা sample export দিয়ে build চালিয়ে যাচ্ছি, তাই এখনো আমাদের কোনো সময় নষ্ট হয়নি। তবে আগামী সপ্তাহের মঙ্গলবারের মধ্যে এটা না হলে বুধবারের Team B session ঠিক ততগুলো দিনই পিছিয়ে যাবে।</p>
+<p>এটা অনুমোদন করাতে আমার দিক থেকে আপনার কি কিছু লাগবে? দায়িত্বটা অন্য কারো হলে আমাকে তাঁর নামটা বলে দিন, আমিই তাঁর সাথে যোগাযোগ করব।</p>
+<p>ধন্যবাদ,
+Alex</p>
+</blockquote>
+<p>দ্বিতীয় তাগাদাটা শুক্রবার Marcus এর কাছে গিয়েছিল। Account টা এসেছিল সপ্তাহ 2 এর সোমবার: কথা ছিল 2 কর্মদিবস, লাগল 6। টিকেট নম্বরটা বানানো।</p>
+<p><strong>4. খারাপ খবর</strong> (সপ্তাহ 4, বুধবার, 12:10, Dana Whitfield কে, 11:30 এর ফোন কলের পরে)</p>
+<blockquote>
+<p><strong>Subject:</strong> Draft replies: আজ সকালে একটা draft এ ভুল policy, পাঠানোর আগেই ধরা পড়েছে, ঠিক করা হচ্ছে</p>
+<p>হ্যালো Dana,</p>
+<p>ফোনে যা বলেছিলাম সেটাই লিখে পাঠাচ্ছি, যেন আপনার কাছে লিখিত থাকে।</p>
+<p><strong>কী হয়েছে:</strong> আজ সকালে একটা ভাঙা জিনিসের টিকেটের draft reply তে এখনকার 48 ঘণ্টার বদলে damage claim এর পুরনো 24 ঘণ্টার সময়সীমা লেখা ছিল।</p>
+<p><strong>প্রভাব:</strong> একটা draft। Agent রিভিউ করার সময় এটা ধরে ফেলেন আর পাঠানোর আগেই ঠিক করে দেন। কোনো ভুল কিছু কাস্টমারের কাছে পৌঁছায়নি।</p>
+<p><strong>কারণ:</strong> Confluence এ damage policy র দুটো ভার্সন আছে: এখনকারটা, আর একটা পুরনো, এমন একটা space এ যেটা কখনো archive করা হয়নি। আমাদের index এ দুটোই ছিল। সপ্তাহ 0 তে আমি জিজ্ঞেস করেছিলাম প্রতিটা policy র একটাই চলতি ভার্সন আছে কি না, আমাকে বলা হয়েছিল হ্যাঁ, আর আমি যাচাই করিনি। দায়টা আমার।</p>
+<p><strong>এ পর্যন্ত যা করা হয়েছে:</strong> ঠিক না হওয়া পর্যন্ত প্রতিটা ভাঙা জিনিসের draft এ claim এর সময়সীমা মিলিয়ে দেখতে Jo Team B কে বলে দিয়েছেন (11:45)। Priya আর আমি index টাকে "Support Policies: Current" space এর মধ্যে সীমিত করার কাজ শুরু করেছি।</p>
+<p><strong>এরপর:</strong> Retrieval এর বদলটা, এই টিকেটটা eval এ যোগ করে, কাল দুপুরের মধ্যে (আমি, Priya)। Go live এর পর থেকে Team B যত ভাঙা জিনিসের reply পাঠিয়েছে, প্রায় 650 টা, তার প্রতিটায় 24 ঘণ্টার কথাটা আছে কি না Elena র টিম দেখে নেবে, কাল দুপুরের মধ্যে।</p>
+<p><strong>আপনার কাছ থেকে যা দরকার:</strong> আজ কিছু না। শুক্রবার আমি Marcus কে বলব পুরনো space টা archive করার জন্য একজন owner ঠিক করে দিতে।</p>
+<p>নতুন খবর থাকুক বা না থাকুক, আমি কাল দুপুরের মধ্যে একটা আপডেট পাঠাব।</p>
+<p>Alex</p>
+</blockquote>
+<p><strong>5. Scope এ না বলা</strong> (সপ্তাহ 5, মঙ্গলবার, Marcus Oyelaran কে)</p>
+<blockquote>
+<p><strong>Subject:</strong> Re: এটা কি টিকেট route ও করতে পারবে?</p>
+<p>হ্যালো Marcus,</p>
+<p>আইডিয়াটা ভালো, আর আপনি কেন এটা চাইছেন সেটাও বুঝতে পারছি: প্রতি দশটা টিকেটের মোটামুটি একটা ভুল queue তে গিয়ে পড়ে, আর peak ও এসে যাচ্ছে।</p>
+<p>এই pilot এর জন্য আমরা যে slice ঠিক করেছিলাম, এটা তার মধ্যে নেই, আর একটা কারণে আমি এখন এটা যোগ করতে চাইছি না: routing ভালো হলে Team B কোন টিকেটগুলো পাবে সেটাই বদলে যায়, তাই সপ্তাহ 5 আর 6 এ আমরা যে handle time মাপব সেটা আর baseline এর সাথে তুলনা করা যাবে না। Dana কে আমরা যে পরিষ্কার উত্তরের কথা দিয়েছি, সেটা হারিয়ে ফেলব।</p>
+<p>এর বদলে আমি যা করেছি:</p>
+<ul>
+<li>এটা phase 2 list এ তুলে রেখেছি, আপনার নামসহ। সপ্তাহ 0 তে এটার স্কোর ছিল 72, চারটার মধ্যে দ্বিতীয়</li>
+<li>খাটুনি আর প্রভাবসহ ছোট একটা change request লিখে ফেলেছি (সাথে দিলাম, CR-001), যেন Dana ভালোভাবে সিদ্ধান্ত নিতে পারেন</li>
+<li>সপ্তাহ 6 এর readout এর agenda তে রেখেছি, যেখানে আমরা ঠিক করব এরপর কী আসবে</li>
+</ul>
+<p>এটা যদি এর চেয়েও জরুরি হয়, আমাকে জানাবেন। আমি এই সপ্তাহেই trade off টা পরিষ্কার করে লিখে Dana র কাছে নিয়ে যাব।</p>
+<p>Alex</p>
+</blockquote>
+<p>বৃহস্পতিবার Dana এটা phase 2 তে পিছিয়ে দেন। Change request টা হলো <a href="../../bn/case-study/documents.html#14-change-request">14 নম্বর ডকুমেন্ট</a>।</p>
       <nav class="prev-next"><a class="pn prev" href="../../bn/templates/index.html"><small>আগের</small><span>টেমপ্লেট</span></a><span></span></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/bn/templates/email-pack.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
@@ -284,6 +332,7 @@
 <li><a href="#5-scope-pushback">5. Scope এ না বলা</a></li>
 <li><a href="#6-readout-invite">6. Readout এর দাওয়াত</a></li>
 <li><a href="#7-handover">7. Handover</a></li>
+<li><a href="#filled-in-examples-harbor-freight-co">পূরণ করা উদাহরণ: Harbor Freight Co.</a></li>
 </ul>
 </div>
 
@@ -292,12 +341,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/guide/13-customer-skills.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link active" aria-current="page" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,12 +100,12 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Role</div>
-      <h1 id="13-customer-skills">13. Customer skills<a class="anchor" href="#13-customer-skills" title="Permanent link">#</a></h1>
+      <h1 id="13-customer-skills">13. Customer skills<a class="anchor" aria-label="Link to this section" href="#13-customer-skills">#</a></h1>
 <blockquote>
 <p><strong>Time:</strong> about 3 hours · <strong>Before this:</strong> modules 00, 01 · <strong>You'll be able to:</strong> run a discovery interview, map the current process, write it up the same day, give a demo that lands, and keep notes people can rely on</p>
 </blockquote>
 <p>The soft skills are the hard part. These are the ones that matter most for FDEs, with the structure and the actual words to use.</p>
-<h2 id="discovery">Discovery<a class="anchor" href="#discovery" title="Permanent link">#</a></h2>
+<h2 id="discovery">Discovery<a class="anchor" aria-label="Link to this section" href="#discovery">#</a></h2>
 <p>Your first meetings decide the whole engagement. Goals:</p>
 <ul>
 <li>Understand the business goal behind the ask</li>
@@ -123,7 +123,7 @@
 <li>Send a written summary the same day</li>
 </ul>
 <p>Full question bank in <a href="../templates/discovery-questions.html">templates/discovery-questions.md</a>.</p>
-<h3 id="the-structure-of-a-discovery-interview">The structure of a discovery interview<a class="anchor" href="#the-structure-of-a-discovery-interview" title="Permanent link">#</a></h3>
+<h3 id="the-structure-of-a-discovery-interview">The structure of a discovery interview<a class="anchor" aria-label="Link to this section" href="#the-structure-of-a-discovery-interview">#</a></h3>
 <p>A 45 minute interview has five parts. Keep the order. The timings are a guide.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -169,7 +169,7 @@
 </table></div>
 <p>Adjust by audience. With the sponsor, spend most of the time on parts 3 and 4: the goal, the number, the deadline, who decides. With users, spend it on part 2, sitting next to them.</p>
 <p>Three mistakes to avoid: pitching the product in the interview, asking "would you use an AI that does X?" (people say yes to be polite), and accepting "it takes about ten minutes" without watching it happen.</p>
-<h3 id="map-the-current-process-step-by-step">Map the current process step by step<a class="anchor" href="#map-the-current-process-step-by-step" title="Permanent link">#</a></h3>
+<h3 id="map-the-current-process-step-by-step">Map the current process step by step<a class="anchor" aria-label="Link to this section" href="#map-the-current-process-step-by-step">#</a></h3>
 <p>During the walk through, write every step down: who does it, in which tool, how long it takes, and what goes wrong. Use <a href="../templates/process-map.html">templates/process-map.md</a>. This is where the use case comes from.</p>
 <p>Worked example: one damaged item ticket at Harbor Freight Co. (fictional, with made up timings from sitting next to Team B agents):</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -214,7 +214,7 @@
 <td>Agent</td>
 <td>Confluence</td>
 <td>2.5</td>
-<td>Two versions of the policy, agents unsure which is current</td>
+<td>Hard to find the right page, newer agents ask a neighbour</td>
 </tr>
 <tr>
 <td>5</td>
@@ -250,9 +250,10 @@
 </tr>
 </tbody>
 </table></div>
-<p>Now read it like an engineer. Steps 2, 3, 4 and 6 are lookup and drafting: 8.5 of 11.4 minutes. Step 5 is a judgment call that should stay with a person. Step 4 exposes a risk (two policy versions) before a line of code is written. That's a use case, a scope, a human in the loop decision and a risk, all from one table.</p>
+<p>Now read it like an engineer. Steps 2, 3, 4 and 6 are lookup and drafting: 8.5 of 11.4 minutes. Step 5 is a judgment call that should stay with a person. Step 4 raises a question you have to check yourself, before a line of code is written: is there one current version of each policy, and where do the old ones live? That's a use case, a scope, a human in the loop decision and an open question, all from one table.</p>
+<p>In the case study I asked that question, the support lead said "yes, as far as I know", and I wrote it down without opening Confluence. There were two versions of the damage policy, the old one in a space nobody had archived, and it cost a wrong draft in week 4. "Told" is not "checked". When an answer matters, ask to see it: "Show me two policies that changed this year. Where do the old versions live?"</p>
 <p>Check your map against system data where you can. If Zendesk says the average is 11.4 minutes and your observed steps add up to 6, you missed something.</p>
-<h3 id="the-discovery-summary">The discovery summary<a class="anchor" href="#the-discovery-summary" title="Permanent link">#</a></h3>
+<h3 id="the-discovery-summary">The discovery summary<a class="anchor" aria-label="Link to this section" href="#the-discovery-summary">#</a></h3>
 <p>Send it the same day, one page (<a href="../templates/discovery-summary.html">templates/discovery-summary.md</a>). People correct a written summary. They don't correct what they think you understood.</p>
 <p>Worked example (fictional):</p>
 <blockquote>
@@ -261,12 +262,14 @@
 <p><strong>What we saw.</strong> 60 agents, about 40,000 tickets a month. 38% are "where is my order", 14% are damaged or wrong item. On those, agents spend most of their time looking things up in three systems and retyping policy text. New agents take about 6 weeks to reach full speed.</p>
 <p><strong>The number.</strong> Average handle time on those two ticket types. Quality is already measured: QA scores 5% of tickets on a 100 point rubric.</p>
 <p><strong>Constraints.</strong> Customer data must not leave approved systems. Read access to the orders database needs IT security approval. Nothing can be sent to a customer without an agent reading it. Decision needed before November.</p>
-<p><strong>Risks we noticed.</strong> Two versions of the damage policy in Confluence. Order number missing from about 1 in 5 tickets.</p>
+<p><strong>Risks we noticed.</strong> Order number missing from about 1 in 5 tickets. Access to the orders database needs a ticket and may be slow.</p>
+<p><strong>Told, not yet checked.</strong> That Confluence holds one current version of each policy (Marcus, "as far as I know"). That $28 is the right loaded hourly rate (to confirm with finance).</p>
 <p><strong>What we propose to look at.</strong> Drafting replies for those two ticket types inside Zendesk, with the agent reviewing and sending. We'll score it against three other candidates and come back Thursday with a recommendation.</p>
 <p><strong>What we need from you.</strong> A read only export of two weeks of Team B tickets (Marcus, support lead, by Wednesday). A date for the security review meeting (Tom, IT security lead, this week).</p>
 <p><strong>Did we get anything wrong?</strong> Reply to this email and I'll fix it.</p>
 </blockquote>
-<h2 id="writing">Writing<a class="anchor" href="#writing" title="Permanent link">#</a></h2>
+<p>The "told, not yet checked" line is the one to act on. In the case study it stayed unchecked, and that's where the week 4 policy error came from.</p>
+<h2 id="writing">Writing<a class="anchor" aria-label="Link to this section" href="#writing">#</a></h2>
 <p>FDEs live on writing: pilot plans, weekly updates, security docs, handoffs, product feedback.</p>
 <ul>
 <li>Lead with the point. First line says what you need or what happened</li>
@@ -276,7 +279,7 @@
 <li>Every update ends with asks and next steps</li>
 </ul>
 <p>Ready made emails for the common moments (kickoff, access request, bad news, scope pushback, readout invite) are in <a href="../templates/email-pack.html">templates/email-pack.md</a>.</p>
-<h2 id="meeting-notes-and-the-decision-log">Meeting notes and the decision log<a class="anchor" href="#meeting-notes-and-the-decision-log" title="Permanent link">#</a></h2>
+<h2 id="meeting-notes-and-the-decision-log">Meeting notes and the decision log<a class="anchor" aria-label="Link to this section" href="#meeting-notes-and-the-decision-log">#</a></h2>
 <p>Two habits that save engagements.</p>
 <p><strong>Meeting notes.</strong> Take them in every meeting and send them within a few hours (<a href="../templates/meeting-notes.html">templates/meeting-notes.md</a>). Skip the transcript. Write only three things:</p>
 <ul>
@@ -317,15 +320,15 @@
 <tr>
 <td>3</td>
 <td>Week 4</td>
-<td>Retrieval limited to the "current" policy space</td>
-<td>A draft quoted the old 24 hour damage window instead of 48 hours. Two versions of the policy in Confluence</td>
+<td>Retrieval limited to the "Support Policies: Current" space</td>
+<td>A draft quoted the old 24 hour damage window instead of 48 hours. Two versions of the policy were indexed, one from an old space nobody had archived</td>
 <td>Alex Rivera (FDE), agreed with Marcus Oyelaran (support lead). Dana told the same day</td>
 <td>Deleting old pages (not ours to delete)</td>
 </tr>
 </tbody>
 </table></div>
 <p>Log it the day it happens. Link it from the weekly update. When somebody asks in week 5 "why doesn't it send automatically?", you paste row 2 and the meeting takes one minute.</p>
-<h2 id="managing-stakeholders">Managing stakeholders<a class="anchor" href="#managing-stakeholders" title="Permanent link">#</a></h2>
+<h2 id="managing-stakeholders">Managing stakeholders<a class="anchor" aria-label="Link to this section" href="#managing-stakeholders">#</a></h2>
 <ul>
 <li>Know what each person cares about. The VP wants the number, the engineer wants a clean design, the user wants less busywork, security wants no surprises</li>
 <li>No surprises, ever. Bad news early, with a plan</li>
@@ -333,19 +336,19 @@
 <li>When people disagree, get it into the open and get a decision owner named</li>
 </ul>
 <p>The method for mapping who's who is in <a href="../guide/11-adoption-and-scale.html">module 11</a>.</p>
-<h2 id="saying-no-and-not-yet">Saying no (and "not yet")<a class="anchor" href="#saying-no-and-not-yet" title="Permanent link">#</a></h2>
+<h2 id="saying-no-and-not-yet">Saying no (and "not yet")<a class="anchor" aria-label="Link to this section" href="#saying-no-and-not-yet">#</a></h2>
 <p>You'll get asked for things that will hurt the pilot. Say:</p>
 <blockquote>
 <p>"Great idea. It's not in slice one because it would push the date and we'd lose the clean measurement. I've put it on the phase 2 list, and we'll look at it when we review results on [date]."</p>
 </blockquote>
 <p>Then actually put it on the list. When "not yet" isn't accepted, it becomes a change request: see <a href="../guide/22-when-it-goes-wrong.html">module 22</a>.</p>
-<h2 id="demos">Demos<a class="anchor" href="#demos" title="Permanent link">#</a></h2>
+<h2 id="demos">Demos<a class="anchor" aria-label="Link to this section" href="#demos">#</a></h2>
 <ul>
 <li>Use their data and their task, not a generic demo</li>
 <li>Show the failure case and how it's handled. It builds credibility</li>
 <li>Keep it short. Stop when they're excited and ask what they'd use it for</li>
 </ul>
-<h3 id="a-demo-script-structure">A demo script structure<a class="anchor" href="#a-demo-script-structure" title="Permanent link">#</a></h3>
+<h3 id="a-demo-script-structure">A demo script structure<a class="anchor" aria-label="Link to this section" href="#a-demo-script-structure">#</a></h3>
 <p>Write the script before you open the laptop (<a href="../templates/demo-script.html">templates/demo-script.md</a>). Ten minutes, six parts:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -396,14 +399,14 @@
 </tbody>
 </table></div>
 <p>Before the demo: run it twice on the exact cases, have a recording ready in case the network fails, close everything else on your screen, and never demo a case you haven't tested that morning. Don't show features that aren't in the slice. Whatever you show, they'll expect.</p>
-<h2 id="handling-tough-moments">Handling tough moments<a class="anchor" href="#handling-tough-moments" title="Permanent link">#</a></h2>
+<h2 id="handling-tough-moments">Handling tough moments<a class="anchor" aria-label="Link to this section" href="#handling-tough-moments">#</a></h2>
 <ul>
 <li><strong>"The AI got it wrong!"</strong> Thank them, get the example, add it to the eval set, show the fix next week</li>
 <li><strong>"Why is this taking so long?"</strong> Show what's blocking, what you're doing, what you need from them</li>
 <li><strong>"Can't it just do everything?"</strong> Back to the narrow slice and the measured result</li>
 <li><strong>Silence after your summary email.</strong> Don't assume agreement on anything important. Ask the sponsor directly in the next call and log the answer</li>
 </ul>
-<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Run a mock discovery interview with a friend who has a real job, using the five part structure. Write the summary within an hour and send it to them. Count how many things they correct.</li>
 <li>Ask the same friend to walk you through one real case of a task they do every week. Build the process map: steps, who, tool, minutes, what goes wrong. Mark which steps are lookup or drafting and which are judgment.</li>
@@ -411,7 +414,7 @@
 <li>Write a six part demo script for one of your projects, including the failure you'll show on purpose. Then record the demo in under 10 minutes for a non technical manager.</li>
 <li>Take notes in your next real meeting in the three part format and send them within two hours. Start a decision log with every decision from that meeting.</li>
 </ol>
-<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
 <li>In discovery, a team lead says "replies take about five minutes." Zendesk data later shows 11.4. What happened, and what do you do differently next time?</li>
 <li>A user tells you in the interview, "Yes, I'd definitely use an AI assistant for this." How much weight do you put on that?</li>
@@ -429,13 +432,13 @@
 <li>Usually not. Long judgment steps are where errors are costly and where a person should stay in charge. Start with the lookup and drafting steps around it. You can support the judgment step (show the policy, the history) without taking the decision.</li>
 </ol>
 </details>
-<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">Real world<a class="anchor" aria-label="Link to this section" href="#real-world">#</a></h2>
 <ul>
 <li>Most AI pilots fail on picking and integrating the workflow, not on the model. Discovery and the process map are where you pick the workflow. See <a href="../real-world.html#2-most-ai-pilots-go-nowhere">Real world #2</a></li>
-<li>Air Canada's chatbot told a customer something the real policy didn't say, and the airline had to pay. Asking "where does the real policy live, and is there more than one version?" in discovery is how you catch that early. See <a href="../real-world.html#6-air-canada-pays-for-its-chatbot">#6</a></li>
+<li>Air Canada's chatbot told a customer something the real policy didn't say, and the airline had to pay. Asking "where does the real policy live, and is there more than one version?" in discovery, and then looking for yourself, is how you catch that early. See <a href="../real-world.html#6-air-canada-pays-for-its-chatbot">#6</a></li>
 <li>A demo bot that "agrees" to anything is a public failure waiting to happen. Showing a failure case on purpose, and how it's handled, is the honest version. See <a href="../real-world.html#8-a-1-chevy-tahoe">#8</a></li>
 </ul>
-<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">You're done when<a class="anchor" aria-label="Link to this section" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/13-customer-skills.html#8a38098d" ><span>You've run a discovery interview with the five part structure and produced a scoped use case from it</li>
 <li class="task"><label><input type="checkbox" data-key="guide/13-customer-skills.html#d34caaed" ><span>You've built a step by step process map of a real task with timings</li>
@@ -443,7 +446,7 @@
 <li class="task"><label><input type="checkbox" data-key="guide/13-customer-skills.html#ac64063f" ><span>Someone non technical watched your demo and could explain back what it does and its limits</li>
 <li class="task"><label><input type="checkbox" data-key="guide/13-customer-skills.html#81598bdc" ><span>You keep meeting notes and a decision log on a real project</li>
 </ul>
-      <nav class="prev-next"><a class="pn prev" href="../guide/17-completing-a-project.html"><small>Previous</small><span>17 · Completing a project</span></a><a class="pn next" href="../guide/24-inside-your-own-company.html"><small>Next</small><span>24 · Inside your own company</span></a></nav>
+      <nav class="prev-next"><a class="pn prev" href="../guide/17-completing-a-project.html"><small>Previous</small><span>17 · Completing a project</span></a><a class="pn next" href="../guide/02-engineering-foundations.html"><small>Next</small><span>02 · Engineering foundations</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/guide/13-customer-skills.md">Edit this page on GitHub</a>
         <span>MIT · FDE Field Guide</span>
@@ -481,12 +484,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

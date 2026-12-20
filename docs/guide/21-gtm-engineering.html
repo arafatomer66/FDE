@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/guide/21-gtm-engineering.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,13 +100,13 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Career</div>
-      <h1 id="21-gtm-engineering-the-sister-role">21. GTM engineering: the sister role<a class="anchor" href="#21-gtm-engineering-the-sister-role" title="Permanent link">#</a></h1>
+      <h1 id="21-gtm-engineering-the-sister-role">21. GTM engineering: the sister role<a class="anchor" aria-label="Link to this section" href="#21-gtm-engineering-the-sister-role">#</a></h1>
 <blockquote>
 <p><strong>Time:</strong> about 2 hours, plus 4 weeks part time if you run the starter project · <strong>Before this:</strong> modules 13 and 20 · <strong>You'll be able to:</strong> explain how GTM engineering differs from FDE work, and build one measured lead or content workflow with a human approval step</p>
 </blockquote>
 <p>GTM (go to market) engineering is the other new hybrid job next to FDE. An FDE builds AI into a <strong>customer's</strong> operations. A GTM engineer builds AI and automation into a company's <strong>own</strong> growth: finding customers, reaching them, converting them, launching products.</p>
 <p>Many FDEs end up doing some GTM work (demos, pilots that become case studies, helping sales qualify deals), and many GTM engineers came from engineering. This module is the map, so you can choose, or do both.</p>
-<h2 id="fde-vs-gtm-engineer">FDE vs GTM engineer<a class="anchor" href="#fde-vs-gtm-engineer" title="Permanent link">#</a></h2>
+<h2 id="fde-vs-gtm-engineer">FDE vs GTM engineer<a class="anchor" aria-label="Link to this section" href="#fde-vs-gtm-engineer">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -144,7 +144,7 @@
 </tbody>
 </table></div>
 <p>The method is the same in both jobs: pick one narrow thing, write the measure down first, baseline it, ship a slice, keep a human in the loop, report honestly.</p>
-<h2 id="the-gtm-engineering-skill-map">The GTM engineering skill map<a class="anchor" href="#the-gtm-engineering-skill-map" title="Permanent link">#</a></h2>
+<h2 id="the-gtm-engineering-skill-map">The GTM engineering skill map<a class="anchor" aria-label="Link to this section" href="#the-gtm-engineering-skill-map">#</a></h2>
 <p><strong>1. Market and customer intelligence</strong></p>
 <ul>
 <li>Define the ideal customer profile (ICP): industry, size, role, pain, trigger events</li>
@@ -189,7 +189,7 @@
 <li>Instrument every step and look at conversion between steps weekly</li>
 <li>One experiment at a time, with a written hypothesis and a stop date</li>
 </ul>
-<h2 id="worked-example-lead-scoring-you-can-defend">Worked example: lead scoring you can defend<a class="anchor" href="#worked-example-lead-scoring-you-can-defend" title="Permanent link">#</a></h2>
+<h2 id="worked-example-lead-scoring-you-can-defend">Worked example: lead scoring you can defend<a class="anchor" aria-label="Link to this section" href="#worked-example-lead-scoring-you-can-defend">#</a></h2>
 <p>Take a made up vendor, "Relay", that sells the support copilot from this course to logistics companies like Harbor Freight Co. Sales complains that most inbound leads are a waste of time. Here's how I'd build scoring, in the same order as an FDE pilot.</p>
 <p><strong>Step 1. Baseline.</strong> Before touching anything, pull last quarter's leads from the CRM. How many, how many became a qualified meeting, how long until first contact. Example numbers: 400 leads, 28 qualified meetings (7%), median 19 hours to first reply.</p>
 <p><strong>Step 2. Rules first.</strong> Sit with the two best reps and ask what they look for. Turn it into code a rep can read:</p>
@@ -211,7 +211,7 @@
 <p><strong>Step 4. Check it against history.</strong> Score last quarter's 400 leads and compare with what really happened. If the top fifth by score holds most of the 28 real meetings, the score is useful. If not, go back to the reps. This is an eval set (module 09) by another name.</p>
 <p><strong>Step 5. Route with a human in the loop.</strong> High scores go to a rep within minutes with the reasons attached and a drafted first reply. The rep edits and sends. Low scores get a polite resource email. A rep can override any score with one click, and overrides get logged so you can fix the rules.</p>
 <p><strong>Step 6. Measure for four weeks.</strong> Same numbers as the baseline: qualified meeting rate, time to first reply. Add a guardrail: unsubscribe and spam complaint rate must not go up.</p>
-<h2 id="a-starter-gtm-engineering-project">A starter GTM engineering project<a class="anchor" href="#a-starter-gtm-engineering-project" title="Permanent link">#</a></h2>
+<h2 id="a-starter-gtm-engineering-project">A starter GTM engineering project<a class="anchor" aria-label="Link to this section" href="#a-starter-gtm-engineering-project">#</a></h2>
 <p>Build a system for a real small business (or your own side project):</p>
 <ol>
 <li>Define the ICP and three positionings</li>
@@ -220,21 +220,21 @@
 <li>Track replies and meetings by positioning</li>
 <li>After four weeks, write up: what converted, cost per meeting, what you'd change</li>
 </ol>
-<h2 id="how-it-connects-back-to-fde">How it connects back to FDE<a class="anchor" href="#how-it-connects-back-to-fde" title="Permanent link">#</a></h2>
+<h2 id="how-it-connects-back-to-fde">How it connects back to FDE<a class="anchor" aria-label="Link to this section" href="#how-it-connects-back-to-fde">#</a></h2>
 <ul>
 <li>Every FDE pilot should produce a case study the GTM team can use</li>
 <li>FDEs see which use cases convert best; feed that to positioning and targeting</li>
 <li>Product feedback from FDEs shapes what GTM sells next</li>
 <li>If you freelance (<a href="../guide/25-remote-and-freelance-routes.html">module 25</a>), you're your own GTM engineer. The ICP and positioning work above is how you find your second customer</li>
 </ul>
-<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Write the ICP and one positioning sentence for a product you know (or for your own freelance offer). Deliverable: half a page, tested on three people in the target role, with their reactions noted</li>
 <li>Adapt <code>rule_score</code> to that ICP and run it over 50 real or public leads. Deliverable: a sheet with score, reasons, and your own gut rating next to each. Note where they disagree and why</li>
 <li>Draw the funnel for one real business with a number at every step you can get. Deliverable: the funnel, with the weakest step marked and one experiment proposed (hypothesis, measure, stop date)</li>
 <li>Write the approval step for an outreach workflow. Deliverable: a short spec saying who approves, what they see, what gets logged, and what the workflow must never do without a person</li>
 </ol>
-<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
 <li>Marketing wants the model to send personalised emails automatically to 5,000 scraped contacts. What's your answer?</li>
 <li>Your new scoring gives high scores to leads that sales says are junk. What do you do first?</li>
@@ -252,13 +252,13 @@
 <li>When you'd rather own one company's growth numbers over time than move between customers, and you like fast experiments on your own systems more than working inside someone else's environment and politics.</li>
 </ol>
 </details>
-<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">Real world<a class="anchor" aria-label="Link to this section" href="#real-world">#</a></h2>
 <ul>
 <li>Company published numbers are marketing until checked, and a headline metric without guardrails can mislead its own team. See <a href="../real-world.html#5-klarna-big-numbers-then-a-rethink">Real world #5</a></li>
 <li>A company owns what its AI tells customers. That applies to AI written outreach and web content as much as to chatbots. See <a href="../real-world.html#6-air-canada-pays-for-its-chatbot">Real world #6</a></li>
 <li>Most pilots produce no measurable result, which is why a pilot with real numbers is such a strong sales asset. See <a href="../real-world.html#2-most-ai-pilots-go-nowhere">Real world #2</a></li>
 </ul>
-<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">You're done when<a class="anchor" aria-label="Link to this section" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/21-gtm-engineering.html#2dad44b7" ><span>You can explain FDE vs GTM engineer and which one you're aiming for</li>
 <li class="task"><label><input type="checkbox" data-key="guide/21-gtm-engineering.html#faef8dca" ><span>You've built one lead or content workflow with a human approval step and measured its results</li>
@@ -292,12 +292,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

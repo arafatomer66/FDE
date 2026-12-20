@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/templates/internal-case-study.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,12 +100,12 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Reference</div>
-      <h1 id="internal-case-study-customer-use-case">Internal case study: [Customer / use case]<a class="anchor" href="#internal-case-study-customer-use-case" title="Permanent link">#</a></h1>
+      <h1 id="internal-case-study-customer-use-case">Internal case study: [Customer / use case]<a class="anchor" aria-label="Link to this section" href="#internal-case-study-customer-use-case">#</a></h1>
 <p>One or two pages for your own company, written in your last week. The reader is the next FDE who gets a customer like this one. Tell them what you'd want to have known on day one. This is not marketing: include what went wrong. If it will ever be shared outside, the customer has to approve it first. Filled in example: <a href="../case-study/documents.html#20-internal-case-study">case study documents</a>.</p>
 <p><strong>Author (FDE):</strong>  <strong>Date:</strong>  <strong>Customer (or anonymised):</strong>  <strong>Shareable outside the company?</strong> no / yes, approved by ___ on ___</p>
-<h2 id="1-in-one-paragraph">1. In one paragraph<a class="anchor" href="#1-in-one-paragraph" title="Permanent link">#</a></h2>
+<h2 id="1-in-one-paragraph">1. In one paragraph<a class="anchor" aria-label="Link to this section" href="#1-in-one-paragraph">#</a></h2>
 <p>Who the customer is, what they asked for, what we built, what happened.</p>
-<h2 id="2-facts">2. Facts<a class="anchor" href="#2-facts" title="Permanent link">#</a></h2>
+<h2 id="2-facts">2. Facts<a class="anchor" aria-label="Link to this section" href="#2-facts">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -152,13 +152,13 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="3-the-ask-and-what-it-became">3. The ask, and what it became<a class="anchor" href="#3-the-ask-and-what-it-became" title="Permanent link">#</a></h2>
+<h2 id="3-the-ask-and-what-it-became">3. The ask, and what it became<a class="anchor" aria-label="Link to this section" href="#3-the-ask-and-what-it-became">#</a></h2>
 <ul>
 <li><strong>What they first asked for:</strong></li>
 <li><strong>What we actually did:</strong></li>
 <li><strong>How we got from one to the other:</strong></li>
 </ul>
-<h2 id="4-results">4. Results<a class="anchor" href="#4-results" title="Permanent link">#</a></h2>
+<h2 id="4-results">4. Results<a class="anchor" aria-label="Link to this section" href="#4-results">#</a></h2>
 <p>Against the measures agreed before the build. Say how each was measured.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -179,9 +179,9 @@
 </tbody>
 </table></div>
 <p><strong>Business value:</strong> hours, capacity or cash, payback. State which.</p>
-<h2 id="5-what-we-built">5. What we built<a class="anchor" href="#5-what-we-built" title="Permanent link">#</a></h2>
+<h2 id="5-what-we-built">5. What we built<a class="anchor" aria-label="Link to this section" href="#5-what-we-built">#</a></h2>
 <p>Five lines and a diagram link. The four platform decisions and why.</p>
-<h2 id="6-timeline">6. Timeline<a class="anchor" href="#6-timeline" title="Permanent link">#</a></h2>
+<h2 id="6-timeline">6. Timeline<a class="anchor" aria-label="Link to this section" href="#6-timeline">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -196,19 +196,19 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="7-what-worked">7. What worked<a class="anchor" href="#7-what-worked" title="Permanent link">#</a></h2>
+<h2 id="7-what-worked">7. What worked<a class="anchor" aria-label="Link to this section" href="#7-what-worked">#</a></h2>
 <p>Things I'd do again, with enough detail to copy.</p>
 <p>1.
 2.
 3.</p>
-<h2 id="8-what-went-wrong">8. What went wrong<a class="anchor" href="#8-what-went-wrong" title="Permanent link">#</a></h2>
+<h2 id="8-what-went-wrong">8. What went wrong<a class="anchor" aria-label="Link to this section" href="#8-what-went-wrong">#</a></h2>
 <p>What happened, what it cost, how we found out, what we changed.</p>
 <p>1.
 2.</p>
-<h2 id="9-what-id-do-differently">9. What I'd do differently<a class="anchor" href="#9-what-id-do-differently" title="Permanent link">#</a></h2>
+<h2 id="9-what-id-do-differently">9. What I'd do differently<a class="anchor" aria-label="Link to this section" href="#9-what-id-do-differently">#</a></h2>
 <p>1.
 2.</p>
-<h2 id="10-reusable-bits">10. Reusable bits<a class="anchor" href="#10-reusable-bits" title="Permanent link">#</a></h2>
+<h2 id="10-reusable-bits">10. Reusable bits<a class="anchor" aria-label="Link to this section" href="#10-reusable-bits">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -241,16 +241,16 @@
 </tbody>
 </table></div>
 <p>Strip anything customer specific or confidential before you share an asset.</p>
-<h2 id="11-if-you-get-a-customer-like-this">11. If you get a customer like this<a class="anchor" href="#11-if-you-get-a-customer-like-this" title="Permanent link">#</a></h2>
+<h2 id="11-if-you-get-a-customer-like-this">11. If you get a customer like this<a class="anchor" aria-label="Link to this section" href="#11-if-you-get-a-customer-like-this">#</a></h2>
 <ul>
 <li><strong>Ask this in the first week:</strong></li>
 <li><strong>Watch out for:</strong></li>
 <li><strong>Their security review took:</strong> and what it needed</li>
 <li><strong>The moment adoption turned:</strong></li>
 </ul>
-<h2 id="12-whats-next-for-this-account">12. What's next for this account<a class="anchor" href="#12-whats-next-for-this-account" title="Permanent link">#</a></h2>
+<h2 id="12-whats-next-for-this-account">12. What's next for this account<a class="anchor" aria-label="Link to this section" href="#12-whats-next-for-this-account">#</a></h2>
 <p>Phase 2 list, expansion, who owns the relationship now.</p>
-<h2 id="13-people-to-talk-to">13. People to talk to<a class="anchor" href="#13-people-to-talk-to" title="Permanent link">#</a></h2>
+<h2 id="13-people-to-talk-to">13. People to talk to<a class="anchor" aria-label="Link to this section" href="#13-people-to-talk-to">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -299,12 +299,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>01. মানসিকতা · FDE ফিল্ড গাইড</title>
+<title>01. মাইন্ডসেট · FDE ফিল্ড গাইড</title>
 <meta name="description" content="Technical দক্ষতা তোমাকে ইন্টারভিউ পর্যন্ত নিয়ে যায়। আর এই অভ্যাসগুলো তোমাকে engagement এ টিকিয়ে রাখে। প্রতিটার সাথে Harbor Freight Co. pilot থেকে একটা…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
-<meta property="og:title" content="01. মানসিকতা">
+<meta property="og:title" content="01. মাইন্ডসেট">
 <meta property="og:description" content="Technical দক্ষতা তোমাকে ইন্টারভিউ পর্যন্ত নিয়ে যায়। আর এই অভ্যাসগুলো তোমাকে engagement এ টিকিয়ে রাখে। প্রতিটার সাথে Harbor Freight Co. pilot থেকে একটা…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/guide/01-mindset.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../guide/01-mindset.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link active" aria-current="page" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,38 +100,38 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রোল</div>
-      <h1 id="01-mindset">01. মানসিকতা<a class="anchor" href="#01-mindset" title="Permanent link">#</a></h1>
+      <h1 id="01-mindset">01. মাইন্ডসেট<a class="anchor" aria-label="এই অংশের লিংক" href="#01-mindset">#</a></h1>
 <blockquote>
 <p><strong>সময়:</strong> প্রায় 1 ঘণ্টা · <strong>আগে পড়ো:</strong> মডিউল 00 · <strong>শেষে পারবে:</strong> ভালো FDE এর নয়টা কাজের অভ্যাস বলতে, আর চাপে পড়লে তুমি কোনগুলো বাদ দাও সেটা ধরতে</p>
 </blockquote>
-<p>Technical দক্ষতা তোমাকে ইন্টারভিউ পর্যন্ত নিয়ে যায়। আর এই অভ্যাসগুলো তোমাকে engagement এ টিকিয়ে রাখে। প্রতিটার সাথে Harbor Freight Co. pilot থেকে একটা উদাহরণ আছে। এটা একটা কাল্পনিক সাপোর্ট টিম, পুরো গাইড জুড়ে আমরা এদের সাথেই থাকব (<a href="../../bn/case-study/index.html">case study</a>)।</p>
-<h2 id="1-outcome-over-output">1. Output না, outcome<a class="anchor" href="#1-outcome-over-output" title="Permanent link">#</a></h2>
-<p>Agent loop টা কত সুন্দর, কাস্টমারের ওখানে কারও তাতে কিছু যায় আসে না। ওদের মাথাব্যথা হলো টিকেট তাড়াতাড়ি ক্লোজ হচ্ছে কিনা, বা contract review অর্ধেক সময়ে হচ্ছে কিনা। যেকোনো কাজ ধরার আগে জিজ্ঞেস করো: এটা কাজ করলে কোন সংখ্যাটা নড়বে?</p>
-<p><strong>উদাহরণ.</strong> Harbor Freight এ চাওয়াটা ছিল "কাস্টমার সাপোর্টে আমরা AI চাই"। Outcome ছিল "20 জন temp না নিয়েই peak season সামলানো"। সেটা গিয়ে দাঁড়াল একটা সংখ্যায়: দুই ধরনের টিকেটে handle time। এরপর প্রতিটা build সিদ্ধান্তকে একই পরীক্ষা দিতে হয়েছে: এতে কি QA score এর ক্ষতি না করে handle time কমে?</p>
-<h2 id="2-narrow-first-then-wide">2. আগে সরু, পরে চওড়া<a class="anchor" href="#2-narrow-first-then-wide" title="Permanent link">#</a></h2>
+<p>Technical দক্ষতা তোমাকে ইন্টারভিউ পর্যন্ত নিয়ে যায়। আর এই অভ্যাসগুলো তোমাকে engagement এ টিকিয়ে রাখে। প্রতিটার সাথে Harbor Freight Co. pilot থেকে একটা উদাহরণ আছে। এটা একটা কাল্পনিক সাপোর্ট টিম, পুরো গাইড জুড়ে আমরা এদের সাথেই থাকব (<a href="../../bn/case-study/index.html">কেস স্টাডি</a>)।</p>
+<h2 id="1-outcome-over-output">1. Output না, outcome<a class="anchor" aria-label="এই অংশের লিংক" href="#1-outcome-over-output">#</a></h2>
+<p>Agent loop টা কত সুন্দর, কাস্টমারের ওখানে কারও তাতে কিছু যায় আসে না। ওদের মাথাব্যথা হলো টিকেট তাড়াতাড়ি ক্লোজ হচ্ছে কিনা, বা contract রিভিউ অর্ধেক সময়ে হচ্ছে কিনা। যেকোনো কাজ ধরার আগে জিজ্ঞেস করো: এটা কাজ করলে কোন সংখ্যাটা নড়বে?</p>
+<p><strong>উদাহরণ।</strong> Harbor Freight এ চাওয়াটা ছিল "কাস্টমার সাপোর্টে আমরা AI চাই"। Outcome ছিল "20 জন temp না নিয়েই peak season সামলানো"। সেটা গিয়ে দাঁড়াল একটা সংখ্যায়: দুই ধরনের টিকেটে handle time। এরপর প্রতিটা build সিদ্ধান্তকে একই পরীক্ষা দিতে হয়েছে: এতে কি QA score এর ক্ষতি না করে handle time কমে?</p>
+<h2 id="2-narrow-first-then-wide">2. আগে সরু, পরে চওড়া<a class="anchor" aria-label="এই অংশের লিংক" href="#2-narrow-first-then-wide">#</a></h2>
 <p>Pilot মারার এক নম্বর খুনি হলো scope। "কাস্টমার সাপোর্ট automate করো" ফেল করে। "Team B এর 15 জন agent এর জন্য WISMO আর damaged item টিকেটে প্রথম reply টা ড্রাফট করে দাও" কাজ করে। সরু slice টা ship করো, মাপো, তারপর চওড়া করো।</p>
-<p><strong>উদাহরণ.</strong> Routing, refund আর ফোন channel, তিনটাই ভালো আইডিয়া ছিল। তিনটাই গেছে phase 2 এর তালিকায়। যে slice টা ship হলো সেটা Zendesk এ একটা button।</p>
-<h2 id="3-measure-before-you-build">3. বানানোর আগে মাপো<a class="anchor" href="#3-measure-before-you-build" title="Permanent link">#</a></h2>
+<p><strong>উদাহরণ।</strong> Routing, refund আর ফোন channel, তিনটাই ভালো আইডিয়া ছিল। তিনটাই গেছে phase 2 এর তালিকায়। যে slice টা ship হলো সেটা Zendesk এ একটা button।</p>
+<h2 id="3-measure-before-you-build">3. বানানোর আগে মাপো<a class="anchor" aria-label="এই অংশের লিংক" href="#3-measure-before-you-build">#</a></h2>
 <p>Pilot শুরুর আগে baseline না ধরলে পরে কিছুই প্রমাণ করতে পারবে না। প্রতি কাজে সময়, ভুলের হার, কত volume সামলানো হলো, প্রতি case এ খরচ। পদ্ধতিটা সপ্তাহ 0 তেই লিখে সবার সম্মতি নাও, আর প্রথম ইউজার tool টা ছোঁয়ার আগেই সংখ্যাগুলোতে সই করিয়ে নাও।</p>
-<p><strong>উদাহরণ.</strong> "Handle time 7.8 থেকে 4.6 মিনিটে নেমেছে" কথাটার মানে আছে শুধু এই কারণে যে 7.8 টা Zendesk এর timestamp থেকে মাপা হয়েছিল আর আগেই সই হয়েছিল। ওটা না থাকলে readout টা একটা মতামত মাত্র।</p>
-<h2 id="4-be-honest-about-limits-on-day-one">4. প্রথম দিনেই সীমাবদ্ধতা নিয়ে সৎ থাকো<a class="anchor" href="#4-be-honest-about-limits-on-day-one" title="Permanent link">#</a></h2>
-<p>Model ভুল করে। আগেভাগে বলো, পরিষ্কার করে বলো, আর guardrail গুলো কী সেটা দেখাও (human review, confidence threshold, eval)। যে সীমার কথা আগে বলা হয়েছে, কাস্টমার সেটা মাফ করে। চমক মাফ করে না।</p>
+<p><strong>উদাহরণ।</strong> "Handle time 7.8 থেকে 4.6 মিনিটে নেমেছে" কথাটার মানে আছে শুধু এই কারণে যে 7.8 টা Zendesk এর timestamp থেকে মাপা হয়েছিল আর আগেই সই হয়েছিল। ওটা না থাকলে readout টা একটা মতামত মাত্র।</p>
+<h2 id="4-be-honest-about-limits-on-day-one">4. প্রথম দিনেই সীমাবদ্ধতা নিয়ে সৎ থাকো<a class="anchor" aria-label="এই অংশের লিংক" href="#4-be-honest-about-limits-on-day-one">#</a></h2>
+<p>Model ভুল করে। আগেভাগে বলো, পরিষ্কার করে বলো, আর guardrail গুলো কী সেটা দেখাও (human রিভিউ, confidence threshold, eval)। যে সীমার কথা আগে বলা হয়েছে, কাস্টমার সেটা মাফ করে। চমক মাফ করে না।</p>
 <p><strong>Kickoff এ যা বলবে:</strong> "এটা মাঝে মাঝে ভুল ড্রাফট লিখবে। সেজন্যই প্রতিটা ড্রাফট পাঠানোর আগে একজন agent পড়ে দেখেন, আর প্রতিবার কিছু বদলানোর আগে আমরা 150 টা আসল টিকেটে এটা টেস্ট করি। খারাপ ড্রাফট চোখে পড়লে আমাকে পাঠিয়ে দেবেন। এভাবেই এটা ভালো হয়।"</p>
-<h2 id="5-bias-to-working-software">5. চালু software এর দিকে ঝোঁক<a class="anchor" href="#5-bias-to-working-software" title="Permanent link">#</a></h2>
+<h2 id="5-bias-to-working-software">5. চালু software এর দিকে ঝোঁক<a class="anchor" aria-label="এই অংশের লিংক" href="#5-bias-to-working-software">#</a></h2>
 <p>নিখুঁত architecture ডকুমেন্টের চেয়ে ওদের environment এ একটা কাঁচা কিন্তু চালু prototype অনেক ভালো। পারলে প্রথম সপ্তাহের মধ্যেই আসল কিছু একটা দেখাও, দেখতে বাজে হলেও।</p>
-<p><strong>উদাহরণ.</strong> Orders database এ access পেতে ছয় দিন লেগেছিল। FDE ততদিন একটা sample export এর উপর বানিয়ে গেছে, আর প্রথম সপ্তাহের শেষে ঠিকই একটা চালু ড্রাফট দেখিয়েছে। নিখুঁত access এর জন্য বসে থাকলে একটা সপ্তাহ চলে যেত।</p>
-<h2 id="6-write-everything-down">6. সব লিখে রাখো<a class="anchor" href="#6-write-everything-down" title="Permanent link">#</a></h2>
+<p><strong>উদাহরণ।</strong> Orders database এ অ্যাক্সেস পেতে ছয় দিন লেগেছিল। FDE ততদিন একটা sample export এর উপর বানিয়ে গেছে, আর প্রথম সপ্তাহের শেষে ঠিকই একটা চালু ড্রাফট দেখিয়েছে। নিখুঁত অ্যাক্সেস এর জন্য বসে থাকলে একটা সপ্তাহ চলে যেত।</p>
+<h2 id="6-write-everything-down">6. সব লিখে রাখো<a class="anchor" aria-label="এই অংশের লিংক" href="#6-write-everything-down">#</a></h2>
 <p>সিদ্ধান্ত, ঠিক হওয়া metric, scope এর বদল, রিস্ক। ছোট একটা লিখিত সাপ্তাহিক আপডেট তোমাকে "কিন্তু আমরা তো ভেবেছিলাম তুমি X বানাচ্ছ" থেকে বাঁচায়। আর তোমার নিজের কোম্পানিও এভাবেই জানে কী চলছে।</p>
-<p><strong>উদাহরণ.</strong> Decision log এ এক লাইনই যথেষ্ট: "12 মার্চ। Automatic sending slice one এ থাকছে না। Kickoff এ COO এর সিদ্ধান্ত। কারণ: ভুল policy text কাস্টমারের কাছে চলে যাওয়ার রিস্ক।" তিন সপ্তাহ পরে কেউ যখন জিজ্ঞেস করবে এটা নিজে থেকে পাঠায় না কেন, তুমি শুধু লাইনটা paste করে দেবে।</p>
-<h2 id="7-leave-them-able-to-run-it">7. ওরা যেন নিজেরাই চালাতে পারে<a class="anchor" href="#7-leave-them-able-to-run-it" title="Permanent link">#</a></h2>
-<p>প্রথম দিন থেকেই জিজ্ঞেস করো "আমি চলে গেলে এটার owner কে?" ওদের engineer দের সাথে জোড় বেঁধে কাজ করো। Runbook লেখো। Prompt আর workflow এমনভাবে গুছিয়ে দাও যাতে ওরা নিজেরা বদলাতে পারে। তুমি যে সপ্তাহে গেলে সেই সপ্তাহেই যদি ভাঙে, তাহলে তোমার কাজ শেষ হয়নি।</p>
-<p><strong>উদাহরণ.</strong> বের হওয়ার আগে কাস্টমারের engineer reply এর tone এর prompt টা বদলায়, eval চালায়, আর ship করে। তুমি পাশে দাঁড়িয়ে দেখো, একটা কথাও বলো না। ওরা না পারলে তোমার কাজ শেষ হয়নি।</p>
-<h2 id="8-low-ego-high-standards">8. Ego কম, মান উঁচু<a class="anchor" href="#8-low-ego-high-standards" title="Permanent link">#</a></h2>
-<p>Use case নিয়ে মাঝে মাঝে তুমি ভুল হবে। Security টিম তোমাকে না বলবে। ওদের engineer রা ওদের সিস্টেম তোমার চেয়ে ভালো চিনবে। শোনো, মানিয়ে নাও, কিন্তু মান আর সততার জায়গায় ছাড় দিও না।</p>
-<p><strong>উদাহরণ.</strong> Agent রা বলল ড্রাফটগুলো বেশি লম্বা আর বেশি formal। প্রথমেই মন চায় prompt টার পক্ষে তর্ক করতে। ঠিক কাজটা ছিল সেরা agent দের কাছে এমন তিনটা reply চাওয়া যেগুলো নিয়ে ওরা নিজেরা গর্বিত, আর সেগুলো ঘিরে নতুন করে বানানো। সেই সপ্তাহেই ড্রাফটের ব্যবহার 41% থেকে 67% এ উঠল।</p>
-<h2 id="9-feed-it-back">9. যা দেখলে, ফেরত পাঠাও<a class="anchor" href="#9-feed-it-back" title="Permanent link">#</a></h2>
+<p><strong>উদাহরণ।</strong> Decision log এ এক লাইনই যথেষ্ট: "12 মার্চ। Automatic sending slice one এ থাকছে না। Kickoff এ COO এর সিদ্ধান্ত। কারণ: ভুল policy text কাস্টমারের কাছে চলে যাওয়ার রিস্ক।" তিন সপ্তাহ পরে কেউ যখন জিজ্ঞেস করবে এটা নিজে থেকে পাঠায় না কেন, তুমি শুধু লাইনটা paste করে দেবে।</p>
+<h2 id="7-leave-them-able-to-run-it">7. ওরা যেন নিজেরাই চালাতে পারে<a class="anchor" aria-label="এই অংশের লিংক" href="#7-leave-them-able-to-run-it">#</a></h2>
+<p>প্রথম দিন থেকেই জিজ্ঞেস করো "আমি চলে গেলে এটার owner কে?" ওদের ইঞ্জিনিয়ার দের সাথে জোড় বেঁধে কাজ করো। Runbook লেখো। Prompt আর workflow এমনভাবে গুছিয়ে দাও যাতে ওরা নিজেরা বদলাতে পারে। তুমি যে সপ্তাহে গেলে সেই সপ্তাহেই যদি ভাঙে, তাহলে তোমার কাজ শেষ হয়নি।</p>
+<p><strong>উদাহরণ।</strong> বের হওয়ার আগে কাস্টমারের ইঞ্জিনিয়ার reply এর tone এর prompt টা বদলায়, eval চালায়, আর ship করে। তুমি পাশে দাঁড়িয়ে দেখো, একটা কথাও বলো না। ওরা না পারলে তোমার কাজ শেষ হয়নি।</p>
+<h2 id="8-low-ego-high-standards">8. Ego কম, মান উঁচু<a class="anchor" aria-label="এই অংশের লিংক" href="#8-low-ego-high-standards">#</a></h2>
+<p>Use case নিয়ে মাঝে মাঝে তোমার ভুল হবে। Security টিম তোমাকে না বলবে। ওদের ইঞ্জিনিয়ার রা ওদের সিস্টেম তোমার চেয়ে ভালো চিনবে। শোনো, মানিয়ে নাও, কিন্তু মান আর সততার জায়গায় ছাড় দিও না।</p>
+<p><strong>উদাহরণ।</strong> Agent রা বলল ড্রাফটগুলো বেশি লম্বা আর বেশি formal। প্রথমেই মন চায় prompt টার পক্ষে তর্ক করতে। ঠিক কাজটা ছিল সেরা agent দের কাছে এমন তিনটা reply চাওয়া যেগুলো নিয়ে ওরা নিজেরা গর্বিত, আর সেগুলো ঘিরে নতুন করে বানানো। সেই সপ্তাহেই ড্রাফটের ব্যবহার 41% থেকে 67% এ উঠল।</p>
+<h2 id="9-feed-it-back">9. যা দেখলে, ফেরত পাঠাও<a class="anchor" aria-label="এই অংশের লিংক" href="#9-feed-it-back">#</a></h2>
 <p>তুমি product এর এমন সব ঘাটতি দেখো যা HQ তে বসে কেউ দেখে না। পরিষ্কার করে লেখো (কাস্টমার কী করতে চেয়েছিল, কী ভাঙল, তাতে ওদের কী ক্ষতি হলো) আর তোমার product টিমকে পাঠাও। ভালো FDE রা ভবিষ্যতের প্রতিটা কাস্টমারের জন্য product টাকে ভালো করে। কীভাবে feedback লিখলে সেটা নিয়ে সত্যিই কাজ হয়, তা দেখানো আছে <a href="../../bn/guide/24-inside-your-own-company.html">মডিউল 24</a> এ।</p>
-<h2 id="which-habits-break-under-pressure">চাপে পড়লে কোন অভ্যাস ভাঙে<a class="anchor" href="#which-habits-break-under-pressure" title="Permanent link">#</a></h2>
+<h2 id="which-habits-break-under-pressure">চাপে পড়লে কোন অভ্যাস ভাঙে<a class="anchor" aria-label="এই অংশের লিংক" href="#which-habits-break-under-pressure">#</a></h2>
 <p>সবগুলো একই সময়ে ভাঙে না। কোনটা কখন ঝুঁকিতে থাকে জেনে রাখো:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -169,35 +169,35 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="practice">হাতে কলমে<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
 <ol>
 <li>তোমার করা যেকোনো একটা প্রজেক্ট নাও। নয়টা অভ্যাসের প্রতিটার জন্য এক বাক্য লেখো: কী করেছিলে, বা কী বাদ দিয়েছিলে। সবচেয়ে দুর্বল দুটো দাগিয়ে রাখো।</li>
 <li>একটা ঝাপসা লক্ষ্যকে সরু slice বানিয়ে লেখো। শুরু করো "AI দিয়ে আমাদের finance টিমের কাজ দ্রুত করো" থেকে, আর শেষ করো একটা কাজ, একটা টিম, একটা সংখ্যা আর scope এর বাইরে থাকা তিনটা জিনিসের তালিকায়।</li>
 <li>তোমার একটা প্রজেক্টের জন্য "প্রথম দিনেই সীমাবদ্ধতা" প্যারাগ্রাফটা লেখো, এমন ভাষায় যা তুমি non technical একজন sponsor কে মুখে বলতে পারো। সর্বোচ্চ তিন বাক্য।</li>
 <li>এখন যা নিয়ে কাজ করছ সেটাতেই আজ একটা decision log শুরু করো। তারিখ, সিদ্ধান্ত, কে নিল, কেন। দুই সপ্তাহ চালিয়ে যাও।</li>
 </ol>
-<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" aria-label="এই অংশের লিংক" href="#check-yourself">#</a></h2>
 <ol>
 <li>বৃহস্পতিবার তোমার একটা বদলের পর eval score পড়ে গেছে, আর সাপ্তাহিক আপডেট যায় শুক্রবার। Sponsor সেটা পড়েন। আপডেটে কী লিখবে?</li>
 <li>সপ্তাহ 3 এ champion বললেন দ্বিতীয় একটা টিকেট type যোগ করতে, কারণ "টিম খুব খুশি হবে"। কী করবে?</li>
-<li>কাস্টমারের engineer বলল তোমার integration approach ওদের deployment process এ টিকবে না। তোমার মনে হচ্ছে তোমারটাই বেশি পরিচ্ছন্ন। এখন কী?</li>
+<li>কাস্টমারের ইঞ্জিনিয়ার বলল তোমার integration approach ওদের deployment process এ টিকবে না। তোমার মনে হচ্ছে তোমারটাই বেশি পরিচ্ছন্ন। এখন কী?</li>
 <li>তোমার একটা ডেমো তৈরি, sample ডেটায় চলে কিন্তু ওদের আসল ডেটায় এখনো না। Kickoff কাল। দেখাবে?</li>
 </ol>
 <details>
 <summary>উত্তর দেখো</summary>
 <ol>
 <li>Score যে পড়েছে সেটা, কারণ জানা থাকলে কারণ, তুমি কী করেছ (rollback করেছ নাকি ঠিক করছ), আর ওরা পরের খবর কখন পাবে। খারাপ খবর সেদিনই, সাথে একটা প্ল্যান। লুকালে ছোট একটা সমস্যার বদলে পাবে ভরসার সমস্যা।</li>
-<li>ধন্যবাদ দাও, বুঝিয়ে বলো এখন এটা যোগ করলে মাপটা ঘোলা হয়ে যাবে আর তারিখ পিছাবে, তারপর একটা review এর তারিখ সহ phase 2 এর তালিকায় তুলে রাখো। খুব চাপ দিলে এটা sponsor এর সাথে একটা change request হবে, চুপচাপ ঢুকিয়ে দেওয়া কিছু না (<a href="../../bn/guide/22-when-it-goes-wrong.html">মডিউল 22</a>)।</li>
+<li>ধন্যবাদ দাও, বুঝিয়ে বলো এখন এটা যোগ করলে মাপটা ঘোলা হয়ে যাবে আর তারিখ পিছাবে, তারপর একটা রিভিউ এর তারিখ সহ phase 2 এর তালিকায় তুলে রাখো। খুব চাপ দিলে এটা sponsor এর সাথে একটা change request হবে, চুপচাপ ঢুকিয়ে দেওয়া কিছু না (<a href="../../bn/guide/22-when-it-goes-wrong.html">মডিউল 22</a>)।</li>
 <li>Ego কম: ওদের deployment process ওরা চেনে, তুমি চেনো না, তাই ধরে নাও কী টিকবে সে ব্যাপারে ওরাই ঠিক। মান উঁচু: constraint টা দেখাতে বলো, তারপর এমন একটা design খোঁজো যা ওদের process মানে আবার তোমার eval ও পাস করে। মান বা safety এর প্রশ্ন না থাকলে ওদের নিয়মই জিতবে।</li>
-<li>হ্যাঁ, আর ঠিক কী দেখাচ্ছ সেটা বলে দাও: "এটা sample ডেটায় চলছে। আসল ডেটার access আগামী সপ্তাহে আসবে, আর শুরুতে এটা একটু কাঁচা দেখাবে।" চালু software আর সৎভাবে বলা সীমা, দুটো মিলে অপেক্ষা করার চেয়ে ভালো।</li>
+<li>হ্যাঁ, আর ঠিক কী দেখাচ্ছ সেটা বলে দাও: "এটা sample ডেটায় চলছে। আসল ডেটার অ্যাক্সেস আগামী সপ্তাহে আসবে, আর শুরুতে এটা একটু কাঁচা দেখাবে।" চালু software আর সৎভাবে বলা সীমা, দুটো মিলে অপেক্ষা করার চেয়ে ভালো।</li>
 </ol>
 </details>
-<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" aria-label="এই অংশের লিংক" href="#real-world">#</a></h2>
 <ul>
 <li>বেশিরভাগ pilot ফেল করে workflow আর integration এ, model এ না। উপরের অভ্যাসগুলোই (একটা সংখ্যা, একটা সরু slice, একটা baseline) তার জবাব। দেখো <a href="../../bn/real-world.html#2-most-ai-pilots-go-nowhere">সত্যি ঘটনা #2</a></li>
 <li>Klarna এর বড় বড় সংখ্যা দারুণ দেখাচ্ছিল, যতক্ষণ না বোঝা গেল মান জিনিসটাই মাপা হয়নি। Output না outcome, এর মধ্যে সেই outcome গুলোও পড়ে যেগুলো তুমি শিরোনামে রাখোনি। দেখো <a href="../../bn/real-world.html#5-klarna-big-numbers-then-a-rethink">#5</a></li>
 </ul>
-<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" aria-label="এই অংশের লিংক" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/01-mindset.html#ec102d5f" ><span>তোমার এখনকার বা শেষ প্রজেক্টের কোন একটা সংখ্যা নড়ানোর কথা ছিল, বলতে পারো</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/01-mindset.html#64b8f449" ><span>একটা ঝাপসা লক্ষ্যের জন্য scope এর বাইরের তালিকা সহ একটা সরু slice লিখেছ</li>
@@ -237,12 +237,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

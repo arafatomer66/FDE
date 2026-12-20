@@ -1,6 +1,6 @@
 # 12. Production এ নামার প্রস্তুতি
 
-> **সময়:** প্রায় 10 ঘণ্টা (পড়া 3, প্র্যাকটিস 7) · **আগে পড়ো:** মডিউল 04, 07, 09 · **শেষে পারবে:** চালু একটা pilot কে tracing, খরচ আর capacity র হিসাব, injection ঠেকানো, rollback আর data privacy review এর ভেতর দিয়ে পার করাতে
+> **সময়:** প্রায় 10 ঘণ্টা (পড়া 3, প্র্যাকটিস 7) · **আগে পড়ো:** মডিউল 04, 07, 09 · **শেষে পারবে:** চালু একটা pilot কে tracing, খরচ আর capacity র হিসাব, injection ঠেকানো, rollback আর data privacy রিভিউ এর ভেতর দিয়ে পার করাতে
 
 Pilot কাজ করছে, কাস্টমার এবার বড় করতে চায়। তখনই bar টা উঁচু হয়ে যায়। LLM সিস্টেমের বেলায় "production" মানে আসলে কী, এই মডিউল সেটা নিয়ে। হাতে কষা উদাহরণগুলো Harbor Freight Co. কে নিয়ে, যে এই কোর্সের উদাহরণ কাস্টমার। ওখানকার প্রতিটা সংখ্যা বোঝানোর জন্য বানানো।
 
@@ -60,21 +60,81 @@ trace: draft_reply  ticket=48213                          3.9 s
 }
 ```
 
+**OpenTelemetry দিয়ে এটাকে বাস্তবে নামানো।** Schema বলে কী রাখবে। আর কীভাবে রাখবে সেটা এই, Python এ, `opentelemetry-api` আর `opentelemetry-sdk` package দিয়ে। পুরো version টা আছে ল্যাব [`13_tracing.py`](../../labs/13_tracing.py) এ, ল্যাব 03 এর agent loop এর চারপাশে জড়ানো।
+
+Service চালু হওয়ার সময় একবার সেট করে নাও:
+
+```python
+from opentelemetry import trace
+from opentelemetry.sdk.resources import Resource
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import BatchSpanProcessor, ConsoleSpanExporter
+from opentelemetry.trace import Status, StatusCode
+
+provider = TracerProvider(resource=Resource.create({"service.name": "draft-service"}))
+provider.add_span_processor(BatchSpanProcessor(ConsoleSpanExporter()))   # swap the exporter in production
+trace.set_tracer_provider(provider)
+tracer = trace.get_tracer("draft_reply")
+```
+
+তারপর পুরো কাজটার চারপাশে একটা span, আর ভেতরের প্রতিটা model call আর tool call এর চারপাশে একটা করে। একটা span এর ভেতরে খোলা span গুলো তার child হয়ে যায়, আর এভাবেই tree টা তৈরি হয়:
+
+```python
+def traced_model_call(client, step: int, **request):
+    with tracer.start_as_current_span("model_call") as span:
+        span.set_attribute("gen_ai.request.model", request["model"])
+        span.set_attribute("app.step", step)
+        response = client.messages.create(**request)
+        span.set_attribute("gen_ai.usage.input_tokens", response.usage.input_tokens)
+        span.set_attribute("gen_ai.usage.output_tokens", response.usage.output_tokens)
+        span.set_attribute("app.cache_read_tokens", response.usage.cache_read_input_tokens or 0)
+        span.set_attribute("app.stop_reason", response.stop_reason)
+        return response
+
+
+def traced_tool(name: str, args: dict, run):
+    # record_exception=False: by default the span stores the exception message, which can quote the input
+    with tracer.start_as_current_span(f"tool {name}", record_exception=False) as span:
+        span.set_attribute("app.tool.name", name)
+        span.set_attribute("app.tool.arg_names", sorted(args))        # names, not values
+        try:
+            result = run(**args)
+            span.set_attribute("app.tool.result_chars", len(str(result)))
+            return result
+        except Exception as exc:
+            span.set_status(Status(StatusCode.ERROR, type(exc).__name__))   # the type, not the message
+            raise
+
+
+def draft_reply(client, ticket_id: str, agent_id: str, prompt_version: str, ticket_text: str):
+    with tracer.start_as_current_span("draft_reply", record_exception=False) as task:
+        task.set_attribute("app.task", "draft_reply")
+        task.set_attribute("app.ticket_id", ticket_id)
+        task.set_attribute("app.user_id", agent_id)
+        task.set_attribute("app.prompt_version", prompt_version)
+        task.set_attribute("app.ticket_chars", len(ticket_text))
+        ...   # the agent loop: call traced_model_call and traced_tool from here
+```
+
+Production এ `ConsoleSpanExporter` এর জায়গায় বসাও একটা OTLP exporter, কাস্টমারের collector এর দিকে তাক করা। বাকি কোড বদলায় না, আর standard ব্যবহার করার আসল লাভটাই এখানে।
+
+**নিয়মটা হলো: span attribute এ কাস্টমারের কাঁচা লেখা থাকবে না।** টিকেটের লেখা, কাস্টমারের নাম, ইমেইল, ফোন আর ঠিকানা, prompt, model এর reply আর tool result, সব বাইরে থাকবে। Span attribute কপি হয়ে যায় tracing backend এ, তার index এ, তার export এ, আর প্রায়ই কোনো vendor এর cloud এ। সেখানে অনেক লোক সেটা দেখতে পায়, আর retention এর মেয়াদটা কেউ কাস্টমারের ডেটার কথা ভেবে ঠিক করেনি। তার উপর কোনো কাস্টমার চাইলে trace store থেকে শুধু তার ডেটাটুকু মুছে ফেলাও যায় না। ভেতরে রাখো ID, গোনা সংখ্যা, সাইজ, version, কত সময় লাগল আর ফলাফল: `app.ticket_id`, `app.ticket_chars`, `app.stop_reason`। Debug করতে বা eval বানাতে content লাগলে সেটা লেখো সীমিত অ্যাক্সেসের store এ, trace ID কে key করে, আর দরকারে ওখান থেকেই খুঁজে নাও। পাশের দরজাগুলোতেও চোখ রাখো। একটা exception message যে input এর কারণে হয়েছে সেটাকেই তুলে দিতে পারে, আর OpenTelemetry র Python SDK তে কোনো exception span থেকে বেরিয়ে গেলে default হিসেবেই message আর stack trace span এ রেকর্ড হয়ে যায়। সেজন্যই `traced_tool` ওটা বন্ধ করে শুধু exception এর type রেকর্ড করে। Task span এও ওটা বন্ধ, কারণ উপরে ওঠার পথে একই exception ওর ভেতর দিয়েও যায়। আর span এর নামে বা attribute এ আস্ত tool argument বসিও না। Order number একটা ভেতরের ID, সাধারণত সমস্যা নেই। তার সাথে যে delivery ঠিকানাটা ফেরত এসেছে, সেটায় সমস্যা আছে।
+
 কয়েকটা কথা:
 
 - **প্রতিটা span এ prompt version আর flag।** Quality পড়ে গেলে এগুলো ধরেই ভাগ করে দেখতে চাইবে
 - **Usage রেকর্ড করো প্রতি model call এ, যোগ করো প্রতি কাজে।** প্রতি টিকেটের খরচ হলো পুরো trace এর যোগফল
-- **কোন content রেকর্ড করবে ঠিক করো।** পুরো prompt আর output debug করতে আর eval বানাতে সবচেয়ে কাজের জিনিস, আবার সবচেয়ে স্পর্শকাতরও। প্রচলিত ব্যবস্থা: metadata সবসময়, content শুধু সীমিত access এর একটা store এ, অল্প দিনের retention সহ, PII ঢেকে
+- **Content কোথায় রেকর্ড হবে ঠিক করো।** পুরো prompt আর output debug করতে আর eval বানাতে সবচেয়ে কাজের জিনিস, আবার সবচেয়ে স্পর্শকাতরও। উপরের নিয়ম মেনে: span এ metadata সবসময়, content শুধু সীমিত অ্যাক্সেসের একটা store এ, অল্প দিনের retention সহ, PII ঢেকে, trace ID দিয়ে জোড়া
 - **ওদের যা আগে থেকে চলছে সেটাই ব্যবহার করো।** কাস্টমারের Datadog, Honeycomb, Grafana বা এ রকম কিছু থাকলে নতুন tool না ঢুকিয়ে span ওখানেই পাঠাও। Anthropic SDK গুলো নিজেরাই OpenTelemetry span ছাড়তে পারে (এটা লেখার সময় beta ফিচার), আর তুমি সেগুলোকে তোমার নিজের task span এ মুড়ে দাও
 
-Dashboard: volume, latency (p50/p95/p99), error rate, প্রতি দিন আর প্রতি কাজের খরচ, cache read এর ভাগ, sample করা eval থেকে quality score, ইউজার feedback এর হার (thumbs, draft এ edit distance)।
+Dashboard: volume, latency (p50/p95/p99), error rate, প্রতি দিন আর প্রতি কাজের খরচ, cache read এর ভাগ, sample করা eval থেকে quality score, ইউজার feedback এর হার (thumbs, ড্রাফট এ edit distance)।
 
 Alert: error হঠাৎ বেড়ে যাওয়া, latency হঠাৎ বেড়ে যাওয়া, প্রতি কাজের খরচ forecast ছাড়িয়ে যাওয়া, cache read এর ভাগ শূন্যে নেমে যাওয়া, eval score পড়ে যাওয়া, refusal বা escalation হঠাৎ বেড়ে যাওয়া।
 
 ## Production এ eval
 
 - প্রতিটা বদলে offline eval gate (মডিউল 09)
-- Online sampling: প্রতিদিন live output এর একটা sample review করো, বা model judge দিয়ে দেখাও
+- Online sampling: প্রতিদিন live output এর একটা sample রিভিউ করো, বা model judge দিয়ে দেখাও
 - Feedback loop: ইউজার যে খারাপ output গুলো flag করে, সেগুলো eval set এ ঢোকে
 
 ## হাতে কষা একটা cost model
@@ -85,13 +145,13 @@ Alert: error হঠাৎ বেড়ে যাওয়া, latency হঠা�
 monthly cost = tasks per month × (input tokens × input price + output tokens × output price)
 ```
 
-তারপর caching আর batch ধরে ঠিকঠাক করো। নিচে Harbor Freight এর reply draft এর হিসাব। এটা সেই forecast যা তুমি সপ্তাহ 0 তে লেখো, eval তখনো model বাছেনি। তাই ইচ্ছা করেই একে উপরের সীমা ধরে বানানো: prototype এ ব্যবহার করা সবচেয়ে উপরের tier এর model, আর প্রতিটা টিকেটের জন্য একটা draft।
+তারপর caching আর batch ধরে ঠিকঠাক করো। নিচে Harbor Freight এর reply ড্রাফট এর হিসাব। এটা সেই forecast যা তুমি সপ্তাহ 0 তে লেখো, eval তখনো model বাছেনি। তাই ইচ্ছা করেই একে উপরের সীমা ধরে বানানো: prototype এ ব্যবহার করা সবচেয়ে উপরের tier এর model, আর প্রতিটা টিকেটের জন্য একটা ড্রাফট।
 
 **যা ধরে নিয়েছি (উদাহরণের সংখ্যা):**
 
-- মাসে 40,000 টিকেট, প্রতিটায় একটা draft (উপরের সীমা: scope এ আছে মাত্র 20,800টা, আর তারও সবগুলোয় agent রা draft ব্যবহার করবে না)
+- মাসে 40,000 টিকেট, প্রতিটায় একটা ড্রাফট (উপরের সীমা: scope এ আছে মাত্র 20,800টা, আর তারও সবগুলোয় agent রা ড্রাফট ব্যবহার করবে না)
 - প্রতি টিকেটে: 6,000 input token, যার 4,500 হলো বদলায় না এমন prefix (instruction, policy, tool definition), আর 1,500 হলো টিকেট আর order এর ডেটা
-- প্রতি টিকেটে: 600 output token (draft আর reasoning, যার বিল output হিসেবেই হয়)
+- প্রতি টিকেটে: 600 output token (ড্রাফট আর reasoning, যার বিল output হিসেবেই হয়)
 - Model: `claude-opus-5-5`। আমি যখন লিখেছি তখনকার list price: প্রতি million input token $4, প্রতি million output token $20, cached read প্রতি million $0.20, 5 মিনিটের cache write input এর 1.25 গুণ (প্রতি million $5)। **দাম বদলায়, আর cloud marketplace এ আলাদা হয়। যেদিন quote দিচ্ছ সেদিন pricing page থেকে নাও।**
 
 **ধাপ 1, caching ছাড়া**
@@ -114,7 +174,7 @@ monthly cost = tasks per month × (input tokens × input price + output tokens �
 
 এই টেবিলে দুটো শিক্ষা। এক, caching input এর খরচ অর্ধেকেরও বেশি কমিয়েছে, আর এখন সবচেয়ে বড় লাইন output। তাই পরের lever হলো effort আর উত্তরের দৈর্ঘ্য, prompt আরও ছাঁটা না। দুই, ওই 90% একটা অনুমান: প্রথম সপ্তাহেই আসল cache read এর ভাগ মাপো আর টেবিলটা নতুন করে করো।
 
-**ধাপ 3, যেটার জন্য কেউ অপেক্ষা করে না সেটা batch এ।** রাতের যে job judge দিয়ে sample করা 2,000 draft এ score দেয়, তার সাথে সাথে উত্তর লাগে না। যে route এ batch API আছে সেখানে এটা token এর অর্ধেক দামে চলে। Route এ না থাকলে (মডিউল 05), forecast এ ওই লাইনে পুরো দাম ধরা হয়।
+**ধাপ 3, যেটার জন্য কেউ অপেক্ষা করে না সেটা batch এ।** রাতের যে job judge দিয়ে sample করা 2,000 ড্রাফট এ score দেয়, তার সাথে সাথে উত্তর লাগে না। যে route এ batch API আছে সেখানে এটা token এর অর্ধেক দামে চলে। Route এ না থাকলে (মডিউল 05), forecast এ ওই লাইনে পুরো দাম ধরা হয়।
 
 **ধাপ 4, যা লোকে ভুলে যায়**
 
@@ -122,11 +182,11 @@ monthly cost = tasks per month × (input tokens × input price + output tokens �
 - Retry আর আবার চালানো: একটা margin রাখো, আমি 10% ধরি
 - Eval suite নিজেই: 150টা case × 3 বার × প্রতিটা বদল
 - Growth: peak season এ টিকেটের volume
-- মানুষের খরচ শূন্য হয় না। Agent দের তো draft দেখতেই হয়
+- মানুষের খরচ শূন্য হয় না। Agent দের তো ড্রাফট দেখতেই হয়
 
 **আমি যেভাবে দেখাই:** এক লাইন, একটা range সহ। "এখনকার volume এ মাসে মোটামুটি $850 থেকে $1,500, টিকেট প্রতি 2 থেকে 4 সেন্ট, caching কতটা টেকে তার উপর নির্ভর করে। দ্বিতীয় সপ্তাহের পর আমরা অনুমানের জায়গায় মাপা সংখ্যা আপনাদের দেব।" তারপর এটাকে baseline থেকে পাওয়া value র সংখ্যার পাশে রাখো, কারণ খরচের মানে দাঁড়ায় শুধু তখনই, যখন পাশে দেখা যায় ওটা দিয়ে কী পাওয়া যাচ্ছে।
 
-মাপা সংখ্যাটা শেষ পর্যন্ত কী দাঁড়িয়েছিল, [case study](../case-study/README.md#roi-with-the-working) তে আছে: pilot ship হয়েছিল মাঝের tier এর model এ, draft তৈরি হতো শুধু তখন যখন scope এর ভেতরের কোনো টিকেটে একজন agent button এ click করত (পুরো rollout এ 20,800 × 70% = মাসে 14,560 draft), আর খরচ ছিল প্রতি draft এ $0.0275, মাসে প্রায় $400। Forecast এর অনেক নিচে। ভুল যদি হতেই হয়, এই দিকে হওয়াই ভালো।
+মাপা সংখ্যাটা শেষ পর্যন্ত কী দাঁড়িয়েছিল, [কেস স্টাডি](../case-study/README.md#roi-with-the-working) তে আছে: pilot ship হয়েছিল মাঝের tier এর model এ, ড্রাফট তৈরি হতো শুধু তখন যখন scope এর ভেতরের কোনো টিকেটে একজন agent button এ click করত (পুরো rollout এ 20,800 × 70% = মাসে 14,560 ড্রাফট), আর খরচ ছিল প্রতি ড্রাফট এ $0.0275, মাসে প্রায় $400। Forecast এর অনেক নিচে। ভুল যদি হতেই হয়, এই দিকে হওয়াই ভালো।
 
 ## Rate limit এর capacity হিসাব
 
@@ -178,7 +238,7 @@ Prompt লিখে injection থেকে বের হওয়া যায�
 
 আমি যে নিয়মটা মানি: একটা agent তখনই বিপজ্জনক, যখন ওর কাছে এই তিনটাই একসাথে থাকে।
 
-1. **গোপন ডেটায় access** (order, কাস্টমারের রেকর্ড, ভেতরের docs)
+1. **গোপন ডেটায় অ্যাক্সেস** (order, কাস্টমারের রেকর্ড, ভেতরের docs)
 2. **অবিশ্বস্ত content এর সংস্পর্শ** (তোমার trust boundary র বাইরের কারও লেখা যেকোনো কিছু, কাস্টমারের প্রতিটা টিকেটও এর মধ্যে পড়ে)
 3. **ডেটা বাইরে পাঠানোর একটা রাস্তা** (ইমেইল পাঠানো, কোনো URL এ post করা, বাইরের কেউ পড়তে পারে এমন কোথাও লেখা)
 
@@ -188,16 +248,16 @@ Harbor Freight এ ব্যাপারটা যেমন দাঁড়া�
 
 | পা | আমরা যা করেছি |
 |-----|-------------|
-| গোপন ডেটা | Order খোঁজা কোডেই বাঁধা, শুধু টিকেটের কাস্টমারের মধ্যে। Model কে যা ই বলা হোক, ও অন্য কাস্টমারের order চাইতে পারে না |
+| গোপন ডেটা | Order খোঁজা কোডেই বাঁধা, শুধু টিকেটের কাস্টমারের মধ্যে। কাস্টমার ID আসে টিকেটের record থেকে, model এর কাছ থেকে কখনোই না। তাই টিকেটের লেখায় যা ই থাকুক, অন্য কারও order খুঁজলে উত্তর আসে "পাওয়া যায়নি"। ল্যাব [`03_agent_loop.py`](../../labs/03_agent_loop.py) এভাবেই করে |
 | অবিশ্বস্ত content | টিকেটের লেখা আর attachment যায় label দেওয়া একটা ডেটা block এ। বাইরের সিস্টেম থেকে আসা tool result ও একইভাবে ধরা হয় |
-| বাইরে যাওয়ার রাস্তা | Agent এর কোনো send tool নেই। ও টিকেটে একটা draft লেখে, পাঠায় একজন মানুষ agent। Web fetch নেই, model endpoint, Zendesk আর orders DB ছাড়া service থেকে বাইরের দিকে কোনো HTTP নেই (এটা বলবৎ network এ, prompt এ না) |
+| বাইরে যাওয়ার রাস্তা | Agent এর কোনো send tool নেই। ও টিকেটে একটা ড্রাফট লেখে, পাঠায় একজন মানুষ agent। Web fetch নেই, model endpoint, Zendesk আর orders DB ছাড়া service থেকে বাইরের দিকে কোনো HTTP নেই (এটা বলবৎ network এ, prompt এ না) |
 
 **Trust level ধরে tool allowlist।** এই কাজে model কী কী পড়েছে তার ভিত্তিতে ঠিক করো কোন tool পাওয়া যাবে, আর সেটা করো কোডে:
 
 | Context এ যা আছে | যে tool চলবে |
 |----------------------|---------------|
 | শুধু আমাদের নিজেদের instruction আর ডেটা | Read tool, approval সহ write tool |
-| অবিশ্বস্ত content (কাস্টমারের টিকেট, fetch করা page) | এই কাস্টমারের মধ্যে বাঁধা read tool, write বলতে শুধু draft |
+| অবিশ্বস্ত content (কাস্টমারের টিকেট, fetch করা page) | এই কাস্টমারের মধ্যে বাঁধা read tool, write বলতে শুধু ড্রাফট |
 | অবিশ্বস্ত content, আর কাজে বাইরের দিকে একটা action লাগে | Action টা যায় মানুষের approval queue তে, যেখানে হুবহু দেখানো থাকে কী পাঠানো হবে আর কাকে |
 
 **Egress control।** ধরে নাও কোনো একদিন কেউ model কে পটিয়ে চেষ্টা করাবেই। তারপর নিশ্চিত করো চেষ্টাটা যেন ব্যর্থ হয়: network layer এ বাইরের host এর allowlist করো, agent UI তে model এর output কে raw HTML বা নিজে থেকে load হওয়া ছবি বা link হিসেবে render কোরো না (query string এ ডেটা সহ একটা URL ও বাইরে যাওয়ার রাস্তা), আর output এর link গুলো ফেলে দাও বা যাচাই করো।
@@ -206,7 +266,7 @@ Harbor Freight এ ব্যাপারটা যেমন দাঁড়া�
 
 ### LLM application এর জন্য OWASP Top 10
 
-OWASP LLM application এর জন্য একটা Top 10 প্রকাশ করে। Security টিমগুলো এটা চেনে, তাই তোমার review তে ওদের ভাষাই ব্যবহার করো। 2025 এর তালিকা:
+OWASP LLM application এর জন্য একটা Top 10 প্রকাশ করে। Security টিমগুলো এটা চেনে, তাই তোমার রিভিউ তে ওদের ভাষাই ব্যবহার করো। 2025 এর তালিকা:
 
 | ID | রিস্ক | এই কোর্সে কোথায় আছে |
 |----|------|------------------------------|
@@ -233,7 +293,7 @@ Guardrail হলো model এর চারপাশের সেই check গু
 | **Context** | এই ইউজার যা দেখতে পারে শুধু সেটুকুই retrieve করো, বাইরের content কে instruction না, ডেটা হিসেবে label দাও |
 | **Tools** | সরু tool, default এ read only, write এ approval gate, rate limit, budget |
 | **Output** | Schema validation, citation বাধ্যতামূলক, কোডে policy check (দাম, প্রতিশ্রুতি, চিকিৎসা বা আইনি পরামর্শ), refusal সামলানো |
-| **মানুষ** | কম confidence বা বড় প্রভাবের output এর জন্য review queue |
+| **মানুষ** | কম confidence বা বড় প্রভাবের output এর জন্য রিভিউ queue |
 | **Monitoring** | প্রতিদিন live output sample করো, refusal, escalation বা ইউজারের flag হঠাৎ বাড়লে alert |
 
 Guardrail কে ফিচারের মতোই টেস্ট করো: eval set এ red team case যোগ করো (injection এর চেষ্টা, বিষয়ের বাইরের অনুরোধ, গালাগাল করা ইউজার)।
@@ -275,7 +335,7 @@ cfg = PROMPTS["draft_reply"]["versions"][version]
 Harbor Freight এ v14 এর rollout:
 
 1. v14 eval gate পাস করে (মডিউল 09)
-2. Flag: দুই দিনের জন্য Team B এর 10% agent। Version ধরে ভাগ করে নজর রাখো draft এ edit rate, escalation, latency আর প্রতি টিকেটের খরচে
+2. Flag: দুই দিনের জন্য Team B এর 10% agent। Version ধরে ভাগ করে নজর রাখো ড্রাফট এ edit rate, escalation, latency আর প্রতি টিকেটের খরচে
 3. 50%, তারপর 100%
 4. **Rollback মানে একটা flag বদলানো:** `percent` কে 0 করে দাও। কোনো deploy নেই। Flag এর refresh time এর মধ্যেই সবাই আবার v13 এ
 5. v14 দুই সপ্তাহ স্থির না থাকা পর্যন্ত v13 চালানোর মতো অবস্থায় রেখে দাও
@@ -286,12 +346,12 @@ Model বদলের বেলায়ও একই ব্যবস্থা�
 
 ## API র data privacy
 
-Security review তে তিনটা প্রশ্ন আসবেই: আমাদের ডেটা দিয়ে কি training হয়, কতদিন রাখা হয়, আর ডেটা যায় কোথায়। উত্তর দাও provider এর এখনকার ডকুমেন্ট আর কাস্টমারের আসল চুক্তি থেকে, স্মৃতি থেকে কখনোই না। Claude API র বেলায়, December 2026 এ আমি যখন দেখেছি তখন platform এর data retention page এ এটাই লেখা ছিল:
+Security রিভিউ তে তিনটা প্রশ্ন আসবেই: আমাদের ডেটা দিয়ে কি training হয়, কতদিন রাখা হয়, আর ডেটা যায় কোথায়। উত্তর দাও provider এর এখনকার ডকুমেন্ট আর কাস্টমারের আসল চুক্তি থেকে, স্মৃতি থেকে কখনোই না। Claude API র বেলায়, December 2026 এ আমি যখন দেখেছি তখন platform এর data retention page এ এটাই লেখা ছিল:
 
 - **Training:** কাস্টমারের স্পষ্ট অনুমতি ছাড়া রেখে দেওয়া ডেটা কখনো model training এ ব্যবহার হয় না
 - **Retention নির্ভর করে ফিচার আর ব্যবস্থার উপর।** ঘোষিত নীতি হলো, একটা ফিচারের টেকনিক্যালি যেটুকু লাগে শুধু সেটুকু রাখা, যত কম সময়ের জন্য সম্ভব। কিছু ফিচার স্বভাবেই stateful, তুমি মুছে না দেওয়া পর্যন্ত content জমা রাখে। Hosted agent session তার একটা উদাহরণ। কোন ফিচার কী রাখে, সেটা তার নিজের page এ লেখা আছে
 - **Zero data retention (ZDR)** একটা নির্দিষ্ট ব্যবস্থা, যা একটা organisation চেয়ে নেয় আর Anthropic চালু করে দেয়। এর আওতায় response ফেরত দেওয়ার পর prompt আর response আর জমা রাখা হয় না (at rest), ব্যতিক্রম শুধু যেখানে আইন মানতে বা অপব্যবহার ঠেকাতে দরকার। এটা যোগ্য ফিচারের একটা নির্দিষ্ট তালিকায় খাটে, সবকিছুতে না। এটা লেখার সময় hosted agent session বা Console এর আওতায় পড়ে না, আর সবচেয়ে উপরের tier এর Fable model গুলোতে 30 দিনের retention লাগে, তাই Anthropic এর অনুমোদন ছাড়া ওগুলো এর আওতায় পাওয়া যায় না
-- **Processor কে, সেটা নির্ভর করে route এর উপর।** Claude API, Claude Platform on AWS, Anthropic এর সামলানো Google Cloud access আর Microsoft Foundry দিয়ে গেলে data processor হলো Anthropic। Amazon Bedrock আর Google এর Vertex AI দিয়ে গেলে processor হলো cloud provider, তখন তুমি পড়বে ওদের retention আর compliance এর docs। Harbor Freight এর বেলায় এটাই ঘটেছে: ওদের security one pager এর উত্তরগুলো এসেছে ওদের AWS চুক্তি আর Bedrock documentation থেকে, নিচের page থেকে না
+- **Processor কে, সেটা নির্ভর করে route এর উপর।** Claude API, Claude Platform on AWS, Anthropic এর সামলানো Google Cloud অ্যাক্সেস আর Microsoft Foundry দিয়ে গেলে data processor হলো Anthropic। Amazon Bedrock আর Google এর Vertex AI দিয়ে গেলে processor হলো cloud provider, তখন তুমি পড়বে ওদের retention আর compliance এর docs। Harbor Freight এর বেলায় এটাই ঘটেছে: ওদের security one pager এর উত্তরগুলো এসেছে ওদের AWS চুক্তি আর Bedrock documentation থেকে, নিচের page থেকে না
 - **স্বাস্থ্য ডেটার** নিজস্ব আলাদা ব্যবস্থা আছে (সই করা BAA সহ HIPAA readiness), যা ZDR থেকে আলাদা
 
 সূত্র: [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)। ওখানে ফিচার ধরে ধরে যোগ্যতার একটা টেবিল আছে। ওটা কাজে লাগাও।
@@ -300,12 +360,12 @@ Security review তে তিনটা প্রশ্ন আসবেই: আ�
 
 1. জিজ্ঞেস করি কাস্টমারের কোন route আর কোন চুক্তি, আর ZDR বা HIPAA ব্যবস্থা চালু আছে কি না। উত্তরটা নাও ওদের admin এর কাছ থেকে, কোনো slide থেকে না
 2. ডিজাইনে যত API ফিচার ব্যবহার হচ্ছে তার তালিকা করো (মডিউল 05, সিদ্ধান্ত 2), আর প্রতিটা যোগ্যতার টেবিলের সাথে মিলিয়ে দেখো। যে ডিজাইনে ওদের ব্যবস্থার বাইরের কোনো ফিচার লাগে, সেখানে হয় ডিজাইন বদলাবে, নয় চুক্তি বদলাবে। এটা প্রথম সপ্তাহেই জেনে নাও
-3. মনে রেখো তোমার নিজের সিস্টেমেও ডেটা জমে থাকে। তোমার trace, log, eval set আর vector store এ সেই একই কাস্টমার ডেটা থাকে, সাধারণত model provider এর চেয়েও বেশি দিন। ওগুলোতেও retention আর access ঠিক করে দাও
+3. মনে রেখো তোমার নিজের সিস্টেমেও ডেটা জমে থাকে। তোমার trace, log, eval set আর vector store এ সেই একই কাস্টমার ডেটা থাকে, সাধারণত model provider এর চেয়েও বেশি দিন। ওগুলোতেও retention আর অ্যাক্সেস ঠিক করে দাও
 4. উত্তরগুলো তারিখ আর link সহ solution spec এ লিখে রাখো, যাতে security reviewer মিলিয়ে দেখতে পারেন
 
 কাস্টমার যদি এমন কিছু জিজ্ঞেস করেন যার উত্তর docs এ নেই, বলো, "এটা আমি account টিমের কাছ থেকে লিখিত নিয়ে আপনাকে জানাব"। ডেটা সামলানোর ব্যাপারে বানিয়ে কিছু বোলো না।
 
-## Architecture review এর চেকলিস্ট
+## Architecture রিভিউ এর চেকলিস্ট
 
 - [ ] Data flow diagram হালনাগাদ, trust boundary চিহ্ন দেওয়া
 - [ ] Failure mode গুলোর তালিকা, প্রতিটা কীভাবে সামলানো হবে সেটা সহ
@@ -321,7 +381,7 @@ Security review তে তিনটা প্রশ্ন আসবেই: আ�
 
 ## হাতে কলমে
 
-1. মডিউল 04, ল্যাব 03 এর agent এ tracing যোগ করো: প্রতি কাজে একটা trace, প্রতিটা model call আর প্রতিটা tool call এ একটা span, উপরের schema র attribute সহ। Deliverable: একটা পুরো trace এর screenshot বা JSON dump, আর span গুলো থেকে হিসাব করা ওই কাজের খরচ
+1. ল্যাব [`13_tracing.py`](../../labs/13_tracing.py) চালাও আর ল্যাব 03 এর agent এর একটা trace পড়ো: প্রতি কাজে একটা trace, প্রতিটা model call আর প্রতিটা tool call এ একটা span। তারপর ওটাকে বাড়াও: উপরের schema র যে attribute গুলো এখনো নেই সেগুলো যোগ করো (prompt version, flag, খরচ), আর প্রতিটা attribute "কাস্টমারের কাঁচা লেখা না" নিয়মের সাথে মিলিয়ে দেখো। Deliverable: একটা পুরো trace এর JSON dump, span গুলো থেকে হিসাব করা ওই কাজের খরচ, আর যে attribute গুলো সরিয়েছ বা ID কিংবা গোনা সংখ্যা দিয়ে বদলেছ, প্রতিটার জন্য এক লাইনের নোট
 2. নিজের প্রজেক্টের cost model একটা spreadsheet এ বানাও: caching ছাড়া, caching সহ (তোমার আসল cache read এর ভাগ মেপে), আর একটা background job এর জন্য batch সহ। Deliverable: sheet টা, আর sponsor এর জন্য দুই বাক্যের একটা সারাংশ
 3. একটা বানানো peak এর জন্য rate limit এর হিসাব করো: মিনিটে 50টা কাজ, প্রতিটায় 4টা model call। Deliverable: তিনটা peak সংখ্যা, আর মিনিটে input token টাই যদি না আঁটে তাহলে কী বদলাতে
 4. তোমার agent এর data flow আঁকো আর তিন পায়ের check করো। Deliverable: diagram, যেখানে প্রতিটা পা "আছে" বা "সরানো" চিহ্ন দেওয়া, আর কীভাবে সেটা বলবৎ (কোড, network বা মানুষ)
@@ -334,7 +394,7 @@ Security review তে তিনটা প্রশ্ন আসবেই: আ�
 2. প্রতি টিকেটের খরচ এক রাতে দ্বিগুণ হয়ে গেছে। Traffic বদলায়নি, কোনো error নেই। তোমার প্রথম আন্দাজ কী, আর নিশ্চিত হবে কীভাবে?
 3. Forecast বলছে peak input হলো input token limit এর 60%। Launch এর দিন তবুও 429 খাচ্ছ। খাপ খায় এমন দুটো কারণ বলো।
 4. Zero retention ব্যবস্থায় থাকা একজন কাস্টমার পরের slice এ একটা hosted agent product ব্যবহার করতে চান। কী বলবে?
-5. একটা নতুন prompt version সবার জন্য live, আর agent রা বলছে draft খারাপ হয়ে গেছে। কোনো flag নেই। Flag থাকলে যা হতো তার তুলনায় এতে তোমার কী মাশুল গুনতে হচ্ছে, আর এরপর কী কী বসাবে?
+5. একটা নতুন prompt version সবার জন্য live, আর agent রা বলছে ড্রাফট খারাপ হয়ে গেছে। কোনো flag নেই। Flag থাকলে যা হতো তার তুলনায় এতে তোমার কী মাশুল গুনতে হচ্ছে, আর এরপর কী কী বসাবে?
 
 <details markdown="1">
 <summary>উত্তর দেখো</summary>
@@ -343,7 +403,7 @@ Security review তে তিনটা প্রশ্ন আসবেই: আ�
 2. Cache পড়া বন্ধ হয়ে গেছে। কেউ prefix বদলেছে (system prompt এ একটা তারিখ, tool list এর ক্রম উল্টেপাল্টে গেছে), তাই প্রতিটা request পুরো input এর দাম দিচ্ছে, সাথে লেখার বাড়তি দামও। নিশ্চিত হও আগে আর পরে প্রতি request এ cache read token দেখে, prompt version ধরে ভাগ করে। দ্বিতীয় আন্দাজ: এমন কোনো বদল যা প্রতি কাজে model call বাড়িয়েছে বা effort উঠিয়েছে।
 3. Burst: limit একটানা ভরতে থাকে, তাই একই সেকেন্ডে অনেক request এলে ফিরিয়ে দেওয়া হয়, মিনিটের মোট হিসাব ঠিক থাকলেও। Ramp: traffic প্রায় শূন্য থেকে খুব দ্রুত লাফ দিয়েছে। আরও হতে পারে: একই organisation এর অন্য কোনো workload limit ভাগ করে নিচ্ছে, অথবা forecast এ যে cache read ধরা হয়েছিল সেটা আসলে হচ্ছে না।
 4. বলবে যে hosted agent session মুছে না দেওয়া পর্যন্ত নিজের history জমা রাখে, আর এটা লেখার সময় ওগুলো zero retention ব্যবস্থার বাইরে। তাই হয় ডিজাইন বদলাতে হবে (সাধারণ API র উপর নিজের service এ agent loop চালানো), নয়তো ওদের security টিম আর provider এর account টিমের মধ্যে কথা হতে হবে। আগে এখনকার যোগ্যতার টেবিলটা দেখে নাও, তারপর ব্যাপারটা লিখিত করে ফেলো।
-5. Flag ছাড়া rollback মানে কোড বদল, review আর deploy, আর সেটা না পৌঁছানো পর্যন্ত প্রতিটা agent খারাপ version এই আটকে থাকে। দুটো version পাশাপাশি তুলনাও করতে পারো না। এরপর: prompt থাকবে version করা config এ, percentage rollout সহ একটা runtime flag, প্রতিটা trace এ version, আর পরের বদলের আগেই লিখে রাখা rollback trigger।
+5. Flag ছাড়া rollback মানে কোড বদল, রিভিউ আর deploy, আর সেটা না পৌঁছানো পর্যন্ত প্রতিটা agent খারাপ version এই আটকে থাকে। দুটো version পাশাপাশি তুলনাও করতে পারো না। এরপর: prompt থাকবে version করা config এ, percentage rollout সহ একটা runtime flag, প্রতিটা trace এ version, আর পরের বদলের আগেই লিখে রাখা rollback trigger।
 
 </details>
 

@@ -6,26 +6,36 @@ The other modules teach skills. This one is the calendar: what you actually do, 
 
 ## Before you arrive (week 0)
 
+One sequence runs through this module, the [templates](../templates/README.md) and the [case study](../case-study/documents.md#2-kickoff-agenda): the kickoff is the first meeting of week 0, discovery fills the rest of that week, and the pilot plan is signed at the start of week 1. So this checklist has two halves: what you do the week before, and what you do in week 0 itself.
+
+**The week before the kickoff.**
+
 - [ ] Read everything sales has: call notes, the use case they sold, the contract scope. Find the gap between what was promised and what's realistic now, not in week 3
-- [ ] Ask for access early: accounts, VPN, repo, sample data, a sandbox. Access is the number one delay on real pilots
-- [ ] Send the security one pager and data flow draft so their security review starts now ([template](../templates/security-one-pager.md), [module 23](23-security-procurement-legal.md))
-- [ ] Agree the baseline method and start baseline capture ([module 17](17-completing-a-project.md) explains when history is enough and when you need two weeks of collection)
-- [ ] Book the kickoff with sponsor, champion, technical owner and a security contact
-- [ ] Book two or three "show me how you work" sessions with real users
+- [ ] Ask the account team which paperwork is signed, in progress or not started ([module 23](23-security-procurement-legal.md))
+- [ ] Book the kickoff with sponsor, champion, technical owner and a security contact, and send the kickoff email a week ahead
+- [ ] Ask the security contact how their review works and who does it. If the use case is already agreed, send the [security one pager](../templates/security-one-pager.md) and data flow draft now. If it isn't, send one page on where the model would run, and the one pager follows the day the use case is chosen
+- [ ] Book two or three "show me how you work" sessions with real users for week 0
 - [ ] Set up your own notes doc: decisions, open questions, risks
 - [ ] Send the kickoff pre read two working days before the meeting
 
+**In week 0.**
+
+- [ ] Kickoff on day one
+- [ ] Ask for access: accounts, VPN, repo, sample data, a sandbox. Access is the number one delay on real pilots
+- [ ] Discovery sessions, the process map, the scorecard, and the discovery summary sent within a day
+- [ ] Agree the baseline method, pick the comparison group, and start baseline capture ([module 17](17-completing-a-project.md) explains when history is enough and when you need two weeks of collection, [module 10](10-delivery-methodology.md) covers the comparison group)
+
 ## The kickoff
 
-The kickoff sets the tone for the whole engagement. Sixty minutes, with the sponsor, champion, technical owner and a security contact in the room. Full form in [templates/kickoff.md](../templates/kickoff.md).
+The kickoff sets the tone for the whole engagement. It's the first meeting of week 0, and often the use case isn't chosen yet: then its job is to agree where you'll look and how one workflow gets picked. Sixty minutes, with the sponsor, champion, technical owner and a security contact in the room. Full form in [templates/kickoff.md](../templates/kickoff.md).
 
 ### The pre read
 
-One page, sent two working days before. People who read it arrive with objections ready, which is what you want. It contains:
+Two pages at most, sent two working days before. People who read it arrive with objections ready, which is what you want. It contains:
 
 - The goal in one sentence, in the sponsor's words
-- The candidate use case and why it was picked (or the shortlist, if not picked yet)
-- The proposed primary metric and how the baseline will be captured
+- What you've heard so far, and the first workflow if one was agreed before you arrived. If not, the shortlist, or just "discovery starts this week"
+- The kind of measure you expect to propose (one primary, guardrails, adoption) and how the baseline will be captured
 - A draft timeline with the decision date
 - Who is in which role, with gaps marked
 - What you need in week one: access, data, people's time
@@ -33,17 +43,20 @@ One page, sent two working days before. People who read it arrive with objection
 
 ### Timed agenda (60 minutes)
 
+This is the same agenda as the [kickoff template](../templates/kickoff.md), and the one Harbor Freight's kickoff ran to.
+
 | Minutes | Item | Who leads | Output |
 |---------|------|-----------|--------|
-| 0 to 5 | Why we're here, in business terms | Sponsor | Everyone has heard the goal from the sponsor, not from you |
-| 5 to 15 | The use case and slice one, and what's out of scope | FDE | Agreement or named objections |
-| 15 to 25 | How we'll measure: primary metric, guardrails, baseline method | FDE | Baseline method agreed, owner for the data named |
-| 25 to 35 | What the tool will and won't do, and how people stay in control | FDE | Limits said out loud on day one |
-| 35 to 45 | Timeline, roles and who decides what | FDE and champion | A name against every role, decision date in calendars |
-| 45 to 55 | Access, data, security: what's needed and by when | Technical owner and security contact | Owner and date for each access item |
-| 55 to 60 | How we'll talk, and actions | FDE | Channel, weekly update day, weekly call booked, actions read back |
+| 0 to 5 | Introductions: name, role, one thing you want from this | FDE | Everyone has spoken |
+| 5 to 15 | Why now, in business terms | Sponsor | Everyone has heard the goal from the sponsor, not from you |
+| 15 to 25 | The first workflow: what's in and what's out. If it isn't chosen yet: where we'll look this week and how we'll choose | FDE and champion | Scope agreed, or a discovery plan with a day for the decision |
+| 25 to 35 | How we'll measure: baseline, comparison group, target, guardrails | FDE | Draft measures or the method for setting them, and who signs |
+| 35 to 45 | Access, data, security: what's needed, who, by when | Technical owner and security contact | A name and a date on each item, and the steps of the security review |
+| 45 to 50 | How we'll work: weekly rhythm, update day, channel, first wave | Champion | Days and times booked |
+| 50 to 55 | Worries: one each, round the table | Everyone | Top three in the risk register |
+| 55 to 60 | Actions read back, next meeting | FDE | An action list everyone has heard |
 
-Get the sponsor to open. Five minutes from them does more for adoption than fifty from you.
+Get the sponsor to speak first after the introductions. Ten minutes from them does more for adoption than fifty from you.
 
 ### The kickoff email
 
@@ -57,15 +70,16 @@ Send it the same day. Example for Harbor Freight Co. (fictional, and it matches 
 >
 > **This week.** Discovery. I sit with Dana today, Marcus tomorrow, and Team B agents for two hours on Wednesday. We score three or four candidate use cases and pick one by Friday.
 >
-> **How we'll measure.** One primary measure, with guardrails on quality. The baseline comes from the last two weeks of Team B's Zendesk timestamps and QA scores, pulled this week. Dana and Marcus sign the baseline and the success measures before anything is built.
+> **How we'll measure.** One primary measure, with guardrails on quality. The baseline comes from the last two weeks of Team B's Zendesk timestamps and QA scores, pulled this week. The other three teams are measured over the same weeks as a comparison group. Dana and Marcus sign the baseline and the success measures before anything is built.
 >
 > **Decisions today.** One use case chosen by Friday (Dana). Priya is the technical owner and takes it over at the end (Dana). Nothing is sent to a customer automatically during any pilot (Dana, at Tom's request).
 >
 > **Actions.**
 > - Marcus: book two hours for me next to Team B agents, by Tuesday
 > - Priya: read only access to Zendesk reporting, by Tuesday
-> - Tom: first comments on the security one pager and data flow, by Friday
-> - Me: discovery summary and scored use cases, by Thursday
+> - Tom: send me the security questionnaire, by Wednesday
+> - Nina: draft the pilot order form, to be signed with the pilot plan, by Wednesday
+> - Me: discovery summary and scored use cases, by Thursday. Security one pager to Tom on Friday, once the use case is chosen
 >
 > **How we'll talk.** Working sessions Tuesday and Thursday at 14:00. Written update every Friday. Shared channel for day to day.
 >
@@ -73,18 +87,28 @@ Send it the same day. Example for Harbor Freight Co. (fictional, and it matches 
 
 ## Day one
 
+Day one is the Monday of week 0.
+
 - Kickoff (60 min), using the agenda above
 - Shadow users doing the actual task. Time it. Write down every tool they touch
-- Get the repo running locally and tests green
-- End of day: send a short written summary of what you heard and the plan for week one
+- Get the repo running locally and tests green, if there is one yet
+- End of day: send the kickoff notes and the plan for the rest of the week
 
 ## Week one
 
-- Close the baseline if it comes from system history. If it needs collection, keep collecting (it started in week 0) and get the method signed
-- Score candidate use cases, confirm slice one with the sponsor
+By the end of week 0 you should have:
+
+- The discovery summary sent and corrected
+- Candidate use cases scored, and slice one confirmed with the sponsor
+- The baseline pulled if it comes from system history. If it needs collection, it's running and the method is agreed
+- A draft pilot plan with the sponsor
+
+Then in week 1:
+
+- Get the pilot plan signed, with the baseline, the comparison group, the success measures and the decision rule in it
 - Build an ugly end to end prototype on real (or realistic) data
 - Collect the first 50 real examples for the eval set, and plan to grow it past 100 ([module 09](09-evaluation.md) on why small sets prove little). Harbor Freight had 150 graded tickets by the end of week 1
-- Draft the pilot plan and get it signed
+- Chase access and the security review. These are the two things most likely to move your dates
 
 ## The rhythm (weeks 2 to 6)
 
@@ -163,7 +187,7 @@ One trap with the usage rate: check how the saving was measured before you multi
 
 **Worked example.** Harbor Freight Co. is fictional and every number here is made up for teaching. They match the [case study](../case-study/README.md#roi-with-the-working) and the filled in [business case](../case-study/documents.md#7-business-case).
 
-The pilot measured handle time across every in scope ticket Team B handled, whether the agent used the draft or not. So the measured saving already includes the 70% draft use.
+The pilot measured handle time across every in scope ticket Team B handled, whether the agent used the draft or not. So the measured saving already includes the 70% draft use. The other three teams were measured over the same weeks without the tool and moved by −0.1 and +0.2 minutes, so the baseline didn't drift. Netting that off would change the total below by 0.6% (67,840 minutes instead of 68,240), which is noise, so the model uses Team B's plain before and after.
 
 | Type | Before | After | Saved per ticket | Tickets a month (all 60 agents) | Minutes saved a month |
 |------|--------|-------|------------------|---------------------------------|-----------------------|
@@ -189,7 +213,7 @@ The sums:
 ```
 Hours freed     = 68,240 minutes ÷ 60      = about 1,137 hours a month
                   (check: 20,800 × 70% × 4.69 ÷ 60 gives the same)
-Capacity value  = 1,137 × $28              = about $31,845 a month
+Capacity value  = 1,137.33 × $28           = about $31,845 a month
 Run cost        = $400 + $1,500            = $1,900 a month
 Net value       = $31,845 − $1,900         = $29,945 a month
 Payback         = $90,000 ÷ $29,945        = about 3.0 months
@@ -201,11 +225,11 @@ In people       = 1,137 ÷ 140 productive hours a month = about 8.1 full time eq
 | Scenario | Hours a month | Value a month | Run cost | Net a month | Payback |
 |----------|---------------|---------------|----------|-------------|---------|
 | As measured in the pilot (3.28 min, 70% draft use) | 1,137 | $31,845 | $1,900 | $29,945 | 3.0 months |
-| Half the saving (1.64 min) | 569 | $15,923 | $1,900 | $14,022 | 6.4 months |
-| Half the adoption (35% draft use) | 569 | $15,923 | $1,700 | $14,222 | 6.3 months |
+| Half the saving (1.64 min) | 569 | $15,923 | $1,900 | $14,023 | 6.4 months |
+| Half the adoption (35% draft use) | 569 | $15,923 | $1,700 | $14,223 | 6.3 months |
 | Both | 284 | $7,961 | $1,700 | $6,261 | 14.4 months |
 
-Half the adoption costs slightly less to run because fewer drafts are generated, so the model cost drops from $400 to $200.
+Half the adoption costs slightly less to run because fewer drafts are generated, so the model cost drops from $400 to $200. To reproduce any row: value = hours × $28 using the unrounded hours (1,137.33, 568.67, 284.33), net = value − run cost, payback = $90,000 ÷ net.
 
 Then say it in one sentence: "Even if the saving is half of what we measured, it pays back in about six and a half months. And this is capacity, about 1,137 hours a month. It turns into cash only through the temp hiring decision for peak season."
 

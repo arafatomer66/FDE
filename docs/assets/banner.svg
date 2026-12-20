@@ -24,7 +24,7 @@
   <text x="68" y="206" font-family="Georgia,'Times New Roman',serif" font-size="128" font-weight="700" fill="#F4F1EA">FDE</text>
   <text x="72" y="256" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="30" fill="#C9C4BA">From software engineer to Forward Deployed Engineer</text>
   <rect x="72" y="282" width="120" height="4" rx="2" fill="url(#accent)"/>
-  <text x="72" y="330" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#8A8F99">26 modules · 10 runnable labs · 24 templates · 10 real cases · 1 full pilot</text>
+  <text x="72" y="330" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#8A8F99">26 modules · 13 runnable labs · 27 templates · 10 real cases · 1 full pilot</text>
 
   <!-- lifecycle -->
   <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#C9C4BA">

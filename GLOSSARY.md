@@ -7,11 +7,13 @@ Plain definitions for the terms used across the guide. Where a term has a home m
 - **Adaptive thinking:** how current Claude models reason before answering. The model decides when and how much to think. You steer the depth with effort, not with an on/off switch (04)
 - **Agent:** a model running in a loop, calling tools until a task is done (04)
 - **Batch API:** sending many requests to be processed asynchronously at a lower price, with results matched back by your own ID. For work nobody is waiting on (04)
+- **Chunking:** splitting documents into pieces small enough to retrieve and paste into a prompt. Split by section or heading, and keep the title with each piece (04, 19)
 - **Compaction:** replacing the older part of a long conversation with a summary so it fits in the context window. Lossy, so important state should also live outside the model (04)
 - **Computer use:** the model operating a screen with mouse and keyboard through screenshots. For systems with no API (04)
 - **Context engineering:** deciding what goes into the model's context for each step, in what order, and what stays out (04)
 - **Context window:** how much text the model can consider at once
 - **Effort:** the setting that controls how much reasoning and how many tokens a model spends on a request (`low` to `max` on Claude). Higher means more thorough, slower and more expensive. Defaults differ by model, so set it explicitly (04, 05)
+- **Embedding:** a list of numbers that an embedding model produces for a piece of text, so that texts with similar meaning sit close together. It's what vector search compares. The embedding model is a separate choice from the chat model (19)
 - **Extended thinking:** the older name for letting a model reason before it answers, with a fixed token budget you turned on or off. On current Claude models this is replaced by adaptive thinking plus effort. On Claude Opus 5.5 thinking can't be turned off and a fixed budget is rejected
 - **Grounding:** making the model answer from provided sources
 - **Hallucination:** confident output that isn't true or supported
@@ -25,10 +27,13 @@ Plain definitions for the terms used across the guide. Where a term has a home m
 - **Prompt caching:** reusing a processed prompt prefix to save cost and latency. Works only while the prefix stays byte for byte identical (04)
 - **Prompt injection:** instructions hidden in data that try to steer the model. Defended with architecture (limited tools, no way to send data out), not with prompt wording alone (12)
 - **RAG:** retrieval augmented generation, fetching relevant docs and putting them in context (04)
+- **Reciprocal rank fusion (RRF):** a way to merge two ranked result lists, such as keyword and vector search, using positions only. Each list gives a result 1 divided by (60 plus its rank), and the sums decide the final order (19)
+- **Reranking:** a second, slower pass over the top results of a search, where a model scores each one against the query and you keep the best few. Use it when the right chunk is found but ranked too low (19)
 - **Skill:** a packaged folder of instructions, scripts and resources a model loads when relevant (08)
 - **Streaming:** receiving the model's output piece by piece as it's generated, instead of waiting for the whole response (04)
 - **Structured output:** model output in a fixed schema (usually JSON)
 - **Subagent:** a separate model run with its own context window that a lead agent hands a task to and gets a short result back from (04)
+- **Token:** the unit a model reads and writes, a word or a piece of a word. Prices, context windows, output limits and rate limits are all counted in tokens (04)
 - **Tool use:** the model requesting your code run a defined function
 
 ## Evaluation terms
@@ -37,11 +42,14 @@ Plain definitions for the terms used across the guide. Where a term has a home m
 - **Confidence interval:** the range a measured score could plausibly fall in given the sample size. 18 of 20 correct is "somewhere between about 70% and 97%" (09)
 - **Confusion matrix:** a table of what the grader or classifier said against what was true, so you can see which kind of mistake it makes (09)
 - **Eval / eval set:** a set of real examples with expected outcomes used to measure quality (09)
+- **Groundedness:** whether every claim in an answer is supported by the sources the model was given. Different from correctness: an answer can be grounded in the wrong or an out of date source (09)
 - **Held out set:** eval cases you never tune on, kept to check that improvements are real (09)
 - **Model as judge:** using a model to grade another model's output. Needs calibrating against human labels before you trust it (09)
 - **MRR (mean reciprocal rank):** a retrieval metric. For each question take 1 divided by the position of the first correct result, then average. Shows how high the right result lands (09)
 - **Recall@k:** a retrieval metric. Of the results that should have been found, the share that appear in the top k (09)
+- **McNemar's test:** a test for comparing two versions on the same cases. It looks only at the cases where they disagree and asks whether the split could be luck (09)
 - **Release gate:** thresholds on the eval, agreed in advance, that a change must clear before it ships (09)
+- **Task success rate:** for an agent, the share of test tasks where the tool calls and the end state were all as expected, checked by code (09)
 
 ## Production and security terms
 
@@ -53,6 +61,8 @@ Plain definitions for the terms used across the guide. Where a term has a home m
 - **OWASP Top 10 for LLM Applications:** a published list of the main security risks for LLM systems, useful as a shared checklist with security teams (12)
 - **Rate limit:** a cap on how much you can call an API in a period, usually counted in requests and in input and output tokens per minute (12)
 - **Rollback:** returning to the previous known good version of a prompt, model or release (12)
+- **Span:** one timed step inside a trace, such as a model call or a tool call, with attributes like model, token counts and stop reason. Keep raw customer text out of span attributes (12)
+- **Trace:** the record of one task from start to finish, made of spans arranged as a tree. It answers "what happened to this ticket?" (12)
 - **ZDR (zero data retention):** an arrangement with a model provider under which prompts and responses are not stored after the response is returned, apart from limited legal and misuse exceptions. Agreed per organisation and limited to eligible features (12)
 
 ## Delivery and customer terms

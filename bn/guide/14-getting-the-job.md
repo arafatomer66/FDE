@@ -1,6 +1,6 @@
 # 14. চাকরিটা পাওয়া
 
-> **সময়:** প্রায় 5 ঘণ্টা (CV, প্রোফাইল আর একটা README নতুন করে লিখতে), তারপর চলতেই থাকবে · **আগে পড়ো:** মডিউল 00 আর 17, সাথে অন্তত দুইটা পোর্টফোলিও প্রজেক্ট · **শেষে পারবে:** একটা FDE job post ঠিকমতো পড়তে, ওরা যা যা চায় তার প্রতিটার প্রমাণ দেখাতে, আর প্রথম 90 দিনের একটা প্ল্যান হাতে নিয়ে ঢুকতে
+> **সময়:** প্রায় 5 ঘণ্টা (CV, প্রোফাইল আর একটা README নতুন করে লিখতে), তারপর চলতেই থাকবে · **আগে পড়ো:** মডিউল 00 আর 17, সাথে অন্তত দুটো পোর্টফোলিও প্রজেক্ট · **শেষে পারবে:** একটা FDE job post ঠিকমতো পড়তে, ওরা যা যা চায় তার প্রতিটার প্রমাণ দেখাতে, আর প্রথম 90 দিনের একটা প্ল্যান হাতে নিয়ে ঢুকতে
 
 FDE হিসেবে চাকরি পাওয়াটা আসলে প্রমাণ দেখানোর ব্যাপার। Hiring manager প্রমাণ চায় যে তুমি বানাতে পারো, কাস্টমারের সাথে বসতে পারো, আর যা ধরো তা শেষ করো। এই মডিউলে দেখাব বিজ্ঞাপনগুলো আসলে কী চায়, আর সেই প্রমাণ এক পাতায় কীভাবে সাজাবে।
 
@@ -56,7 +56,7 @@ FDE হিসেবে চাকরি পাওয়াটা আসলে প
 | Technical account manager, customer success engineer | লম্বা সময়ের সম্পর্ক, বানানোর কাজ হালকা |
 | Internal enablement টিমে AI engineer | FDE এর কাজ, যেখানে কাস্টমার হলো আরেকটা ডিপার্টমেন্ট |
 
-Level শুরু হয় new graduate role থেকে, তারপর senior আর staff হয়ে FDE টিমের ম্যানেজার পর্যন্ত যায়। Level এর সাথে যা বদলায় তা হলো সমস্যাটা কত বড় আর কত অস্পষ্ট, আর তুমি কয়টা কাস্টমার টানছ। কাজের ধরন বদলায় না।
+Level শুরু হয় new graduate রোল থেকে, তারপর senior আর staff হয়ে FDE টিমের ম্যানেজার পর্যন্ত যায়। Level এর সাথে যা বদলায় তা হলো সমস্যাটা কত বড় আর কত অস্পষ্ট, আর তুমি কয়টা কাস্টমার টানছ। কাজের ধরন বদলায় না।
 
 তিনটা প্রশ্ন, যা থেকে বোঝা যায় চাকরিটা আসলে কী:
 
@@ -72,7 +72,7 @@ Level শুরু হয় new graduate role থেকে, তারপর sen
 2. কোম্পানি আর level ধরে [levels.fyi](https://www.levels.fyi/) এর মতো crowd sourced pay সাইট দেখো, আর ওটাকে একটা মোটামুটি range হিসেবে ধরো
 3. প্রথম কলেই recruiter এর কাছে range টা জিজ্ঞেস করো। এটা একদম স্বাভাবিক প্রশ্ন
 4. জিজ্ঞেস করো বেতনটা কী কী দিয়ে তৈরি: base, bonus, equity, আর কোনো অংশ কাস্টমারের ফলাফলের ওপর নির্ভর করে কি না
-5. US এর বাইরের remote role এর বেলায় জিজ্ঞেস করো বেতন তোমার location দেখে ঠিক হয় কি না। Contractor হিসেবে কাজের ব্যবস্থাগুলো আছে [মডিউল 25](25-remote-and-freelance-routes.md) এ
+5. US এর বাইরের remote রোলের বেলায় জিজ্ঞেস করো বেতন তোমার location দেখে ঠিক হয় কি না। Contractor হিসেবে কাজের ব্যবস্থাগুলো আছে [মডিউল 25](25-remote-and-freelance-routes.md) এ
 
 ## পোর্টফোলিও
 
@@ -85,12 +85,15 @@ Level শুরু হয় new graduate role থেকে, তারপর sen
 ```markdown
 # Support reply copilot (pilot for Harbor Freight Co., a fictional example)
 
-Drafts first replies to "where is my order" tickets from order data and the
-delivery policy. An agent approves every reply before it is sent.
+Drafts first replies to "where is my order" and damaged item tickets from order
+data and the support policies. An agent approves every reply before it is sent.
 
 ## Result (example numbers)
-- Handle time on "where is my order" tickets: 7.8 min to 4.6 min, measured on
-  about 2,400 in scope tickets, 15 agents, 6 week pilot
+- Handle time on "where is my order" tickets: 7.8 min to 4.6 min (about 1,750
+  tickets). On damaged item tickets: 11.4 min to 7.9 min (about 650 tickets).
+  15 agents, 6 week pilot, two week measurement window
+- The other three teams, without the tool, stayed flat over the same weeks
+  (7.9 to 7.8 min and 11.6 to 11.8 min)
 - QA score 86 to 88 (guardrail held). Agents used the draft on 70% of eligible tickets
 - Cost: about 3 cents per draft
 
@@ -102,17 +105,19 @@ Diagram: link. Ticket to classifier to order lookup (read only tool) to
 draft with policy citations to human approval.
 
 ## Evals
-120 real tickets graded by the support lead. Accuracy 91%, bar was 85%.
-Run it: `python eval.py`. Known weak spot: tickets with two orders.
+151 real tickets graded by the customer's QA team. 143 pass (94.7%), the bar
+was 88% with zero wrong policy answers. Run it: `python eval.py`. Known weak
+spot: damaged item drafts sometimes ask for photos that are already attached.
 
 ## What I'd do next
-Damaged item tickets (scored second on the scorecard). Needs photo input.
+Auto routing by category (scored second on the scorecard, 72 of 90). It's the
+first write action, so it needs a new security review.
 
 ## How to run
 3 commands, sample data included.
 ```
 
-এটা কেন কাজ করে: ফলাফল সবার আগে, সংখ্যার সাথে sample size আছে, দুর্বল জায়গাটা স্বীকার করা হয়েছে, আর একদম অচেনা কেউও এটা চালাতে পারবে।
+এটা কেন কাজ করে: ফলাফল সবার আগে, সংখ্যার সাথে sample size আর একটা তুলনার দল আছে, দুর্বল জায়গাটা স্বীকার করা হয়েছে, আর একদম অচেনা কেউও এটা চালাতে পারবে।
 
 ## তোমার গল্প
 
@@ -179,7 +184,7 @@ Interviewer রা প্রায়ই জিজ্ঞেস করে "তো
 
 | দিন | লক্ষ্য | তুমি কী করো | শেষে প্রমাণ |
 |------|------|-------------|------------------|
-| 1 থেকে 30 | Product আর পদ্ধতিটা শেখা | Product এর প্রতিটা অংশ দিয়ে ছোট কিছু একটা বানাও। আগের তিনটা engagement এর write up পড়ো। সপ্তাহে দুইটা কাস্টমার কল shadow করো আর summary টা নিজে লেখো, তারপর lead এর টার সাথে মিলিয়ে দেখো। Product এর একটা bug বা doc এর ফাঁক ঠিক করো | Slide ছাড়াই একজন কাস্টমারের সমস্যার ওপর product টা ডেমো করতে পারো। একটা merge হওয়া contribution |
+| 1 থেকে 30 | Product আর পদ্ধতিটা শেখা | Product এর প্রতিটা অংশ দিয়ে ছোট কিছু একটা বানাও। আগের তিনটা engagement এর write up পড়ো। সপ্তাহে দুটো কাস্টমার কল shadow করো আর summary টা নিজে লেখো, তারপর lead এর টার সাথে মিলিয়ে দেখো। Product এর একটা bug বা doc এর ফাঁক ঠিক করো | Slide ছাড়াই একজন কাস্টমারের সমস্যার ওপর product টা ডেমো করতে পারো। একটা merge হওয়া contribution |
 | 31 থেকে 60 | একটা slice এর দায়িত্ব নেওয়া | চলমান একটা engagement এর একটা workstream নাও: eval set, একটা integration, বা সাপ্তাহিক আপডেট। একজন senior FDE শুনছে, এমন অবস্থায় একটা discovery কল চালাও। তোমার প্রথম সাপ্তাহিক আপডেট পাঠাও | কাস্টমারের একজন stakeholder প্রশ্ন নিয়ে সরাসরি তোমার কাছে আসে |
 | 61 থেকে 90 | একটা engagement এর দায়িত্ব নেওয়া | ছোট একটা pilot শুরু থেকে শেষ পর্যন্ত lead করো, একজন senior FDE তোমার pilot প্ল্যান আর readout review করবে। তোমার প্রথম product feedback নোট জমা দাও। দুইবার বানিয়েছ এমন একটা জিনিসকে reusable asset এ বদলাও (মডিউল 08) | সই করা একটা pilot প্ল্যান, একটা baseline, আর তোমার নামে প্রথম একটা ফলাফল |
 
@@ -191,7 +196,7 @@ Interviewer রা প্রায়ই জিজ্ঞেস করে "তো
 
 - তোমার পছন্দের employer রা যে platform এর ওপর বানায়, সেই vendor এর developer certification (এখন কোনটা চালু আছে জানতে vendor এর নিজের academy দেখো)
 - Cloud cert (AWS, GCP বা Azure এর associate level)
-- এই role এর জন্য বানানো vendor learning path (দেখো [RESOURCES.md](../RESOURCES.md))
+- এই রোলের জন্য বানানো vendor learning path (দেখো [RESOURCES.md](../RESOURCES.md))
 
 Cert করো জিনিস বানানোর পরে, বানানোর বদলে না।
 
@@ -207,7 +212,7 @@ Cert করো জিনিস বানানোর পরে, বানান�
 
 1. একটা post চায় "5+ years including customer facing work"। তোমার আছে তিন বছরের backend এর কাজ আর একটা লোকাল ব্যবসার সাথে করা একটা আসল pilot। Apply করবে, নাকি অপেক্ষা করবে?
 2. Pilot মাত্র চার দিন চলেছিল বলে তোমার প্রজেক্টে মাপার মতো কোনো ফলাফল নেই। README তে কী লিখবে?
-3. দুইটা offer: বড় একটা vendor এ "Solutions Architect" আর ছোট একটা startup এ "Forward Deployed Engineer"। তুলনা করার আগে কী কী জিজ্ঞেস করবে?
+3. দুটো offer: বড় একটা vendor এ "Solutions Architect" আর ছোট একটা startup এ "Forward Deployed Engineer"। তুলনা করার আগে কী কী জিজ্ঞেস করবে?
 4. প্রথম কলেই recruiter তোমার প্রত্যাশিত বেতন জানতে চাইল, আর range নিয়ে তোমার কোনো ধারণাই নেই। কী বলবে?
 5. 30/60/90 প্ল্যানে কল চালানোর আগে shadow করতে বলা হয়েছে কেন?
 
@@ -217,14 +222,14 @@ Cert করো জিনিস বানানোর পরে, বানান�
 1. Apply করো, আর pilot টাকে সামনে রাখো। বছরের সংখ্যাটা আসলে "তোমাকে কি একজন কাস্টমারের সাথে ভরসা করে ছাড়া যায়" এই প্রশ্নের একটা আন্দাজ। Baseline, ফলাফল আর handover সহ লিখিত একটা case study বছরের সংখ্যার চেয়ে অনেক সরাসরি সেটার উত্তর দেয়। আর যেটা এখনও করোনি সেটা সোজাসুজি বলে দাও।
 2. সত্যিটা: কী বানিয়েছ, eval এর যে সংখ্যাগুলো তোমার আছে, চার দিনে কী দেখেছ, আর ব্যবসার metric মাপার জন্য সময়টা খুব কম ছিল। তারপর চার সপ্তাহ পেলে কী মাপতে। সৎভাবে "এখনও মাপা হয়নি" বলা একটা বানানো সংখ্যার চেয়ে ভালো, আর interviewer রা ঠিকই ধরে ফেলে।
 3. সপ্তাহের কতটা বানানোর কাজ, কাস্টমারের ফলাফলের দায়িত্ব কার, সাফল্য মাপা হয় কীভাবে, আর শেষ কঠিন engagement টা কেমন ছিল। Title থেকে খুব কমই বোঝা যায়। Startup এর চাকরিটা হয়তো চারটা দায়িত্বই একসাথে। Vendor এর চাকরিটা হয়তো বেশিরভাগই design review।
-4. আগে ওদেরটা জানতে চাও: "এই role এর জন্য কোন range টা approve করা আছে?" চাপাচাপি করলে বলো তুমি এখনও খোঁজখবর করছ, আর ওই level এর পুরো package টা আগে দেখতে চাও। তারপর পরের কলের আগেই posting আর একটা pay সাইট থেকে range জোগাড় করে ফেলো।
+4. আগে ওদেরটা জানতে চাও: "এই রোলের জন্য কোন range টা approve করা আছে?" চাপাচাপি করলে বলো তুমি এখনও খোঁজখবর করছ, আর ওই level এর পুরো package টা আগে দেখতে চাও। তারপর পরের কলের আগেই posting আর একটা pay সাইট থেকে range জোগাড় করে ফেলো।
 5. কারণ প্রতিটা কোম্পানি discovery আর delivery একটু আলাদাভাবে চালায়, আর কাস্টমারের সাথে সম্পর্ক নষ্ট হলে তার দাম অনেক। Shadow করে নিজের summary লিখলে তুমি একজন senior এর সাথে নিজেকে মিলিয়ে নিতে পারো, কাস্টমারের কোনো ঝুঁকি ছাড়াই।
 
 </details>
 
 ## সত্যি ঘটনা থেকে
 
-- এই role টা আছেই কারণ বেশিরভাগ AI pilot আটকে যায় integration আর adoption এ, model এ না। Employer রা সেই ফাঁক ভরাট করতেই FDE নেয়, তাই দেখাও যে তুমি সেটা পারো। দেখো [সত্যি ঘটনা #2](../REAL-WORLD.md#2-most-ai-pilots-go-nowhere)
+- এই রোলটা আছেই কারণ বেশিরভাগ AI pilot আটকে যায় integration আর adoption এ, model এ না। Employer রা সেই ফাঁক ভরাট করতেই FDE নেয়, তাই দেখাও যে তুমি সেটা পারো। দেখো [সত্যি ঘটনা #2](../REAL-WORLD.md#2-most-ai-pilots-go-nowhere)
 - Title গুলোতে চাকরির যে ভাগাভাগি দেখবে (builder আর deployment strategist), সেটা এসেছে Palantir থেকে। দেখো [সত্যি ঘটনা #1](../REAL-WORLD.md#1-palantir-invents-the-role)
 - Case study তে কী ধরনের মাপজোখ দিতে হয় তার একটা public উদাহরণ চাইলে পড়ো [সত্যি ঘটনা #3](../REAL-WORLD.md#3-a-real-baseline-5000-support-agents)
 
@@ -234,5 +239,5 @@ Cert করো জিনিস বানানোর পরে, বানান�
 - [ ] পোর্টফোলিওতে eval আর সংখ্যাসহ অন্তত তিনটা প্রজেক্ট আছে, আর একটার আসল ইউজার আছে
 - [ ] CV আর LinkedIn ফলাফলকে ঘিরে নতুন করে লেখা, এমন কোনো সংখ্যা নেই যা তুমি বোঝাতে পারবে না
 - [ ] ছয়টা গল্প লেখা আর মুখে বলে practice করা হয়েছে
-- [ ] তুমি অন্তত দুইটা mock LLM system design ইন্টারভিউ দিয়েছ
+- [ ] তুমি অন্তত দুটো mock LLM system design ইন্টারভিউ দিয়েছ
 - [ ] তুমি নোট ছাড়াই তোমার প্রথম 90 দিন নিয়ে কথা বলতে পারো

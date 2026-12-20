@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../real-world.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,70 +100,70 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">প্র্যাকটিস</div>
-      <h1 id="real-world-lessons">সত্যি ঘটনা থেকে শেখা<a class="anchor" href="#real-world-lessons" title="Permanent link">#</a></h1>
+      <h1 id="real-world-lessons">সত্যি ঘটনা থেকে শেখা<a class="anchor" aria-label="এই অংশের লিংক" href="#real-world-lessons">#</a></h1>
 <p>দশটা ঘটনা যা সত্যিই ঘটেছে, সেগুলো কী শেখায়, আর এই গাইডের কোথায় কোথায় এগুলো এসেছে। এখানকার প্রতিটা সংখ্যা লিংক করা সূত্র থেকে নেওয়া। যেখানে কোনো কোম্পানি নিজের রেজাল্ট নিজেই বলছে, সেখানে আমি সেটা বলে দিয়েছি, কারণ vendor আর কোম্পানির দাবি ততক্ষণ মার্কেটিং, যতক্ষণ না কেউ যাচাই করছে।</p>
 <hr />
-<h2 id="1-palantir-invents-the-role">1. Palantir role টা বানাল<a class="anchor" href="#1-palantir-invents-the-role" title="Permanent link">#</a></h2>
-<p><strong>কী হয়েছিল।</strong> Palantir তাদের ইঞ্জিনিয়ারদের দুই ভাগ করেছিল। "Dev" ইঞ্জিনিয়াররা মূল প্রোডাক্টটা একবার বানায়, সবার জন্য। "Delta" ইঞ্জিনিয়াররা (forward deployed) পুরো প্ল্যাটফর্মটা একজন কাস্টমারের ভেতরে নিয়ে যায় আর তার মাপে বাঁকিয়ে নেয়। ওদের জোড়া বাঁধা হয় "Echo" স্টাফের সাথে, যাদের হাতে থাকে কাস্টমারের মিশন, stakeholder আর adoption। The Pragmatic Engineer বলছে Palantir এ role টার শুরু 2010 এর দশকের গোড়ায়, আর মোটামুটি 2016 পর্যন্ত কোম্পানিতে সাধারণ সফটওয়্যার ইঞ্জিনিয়ারের চেয়ে forward deployed engineer বেশি ছিল। পরে AI ল্যাব আর স্টার্টআপগুলো মডেলটা কপি করে। (Delta আর Dev নাম দুটো Pragmatic Engineer এর লেখায় আছে। Echo নামটা এসেছে Palantir এর নিজের ব্লগ থেকে।)</p>
+<h2 id="1-palantir-invents-the-role">1. Palantir রোল টা বানাল<a class="anchor" aria-label="এই অংশের লিংক" href="#1-palantir-invents-the-role">#</a></h2>
+<p><strong>কী হয়েছিল।</strong> Palantir তাদের ইঞ্জিনিয়ারদের দুই ভাগ করেছিল। "Dev" ইঞ্জিনিয়াররা মূল প্রোডাক্টটা একবার বানায়, সবার জন্য। "Delta" ইঞ্জিনিয়াররা (forward deployed) পুরো প্ল্যাটফর্মটা একজন কাস্টমারের ভেতরে নিয়ে যায় আর তার মাপে বাঁকিয়ে নেয়। ওদের জোড়া বাঁধা হয় "Echo" স্টাফের সাথে, যাদের হাতে থাকে কাস্টমারের মিশন, stakeholder আর adoption। The Pragmatic Engineer বলছে Palantir এ রোল টার শুরু 2010 এর দশকের গোড়ায়, আর মোটামুটি 2016 পর্যন্ত কোম্পানিতে সাধারণ সফটওয়্যার ইঞ্জিনিয়ারের চেয়ে forward deployed ইঞ্জিনিয়ার বেশি ছিল। পরে AI ল্যাব আর স্টার্টআপগুলো মডেলটা কপি করে। (Delta আর Dev নাম দুটো Pragmatic Engineer এর লেখায় আছে। Echo নামটা এসেছে Palantir এর নিজের ব্লগ থেকে।)</p>
 <p><strong>শিক্ষা।</strong> FDE র কাজ অর্ধেক বানানো, আর অর্ধেক এটা দেখা যে যা বানালে সেটা ব্যবহার হচ্ছে। Echo অর্ধেকটা না থাকলে এমন সফটওয়্যার ship করো যা কেউ চায়নি। Delta অর্ধেকটা না থাকলে হাতে থাকে শুধু মিটিং, বানানো কিছু না।</p>
 <p><strong>কোথায় এসেছে:</strong> <a href="../bn/guide/00-what-is-an-fde.html">00 FDE আসলে কী</a>, <a href="../bn/guide/17-completing-a-project.html">17 একটা প্রজেক্ট শেষ করা</a>
-<strong>সূত্র:</strong> <a href="https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers">The Pragmatic Engineer, "Forward deployed engineers"</a>, <a href="https://blog.palantir.com/a-day-in-the-life-of-a-palantir-deployment-strategist-951cb59a5a96">Palantir blog, "A day in the life of a Palantir Deployment Strategist"</a></p>
+<strong>সূত্র:</strong> <a href="https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers">The Pragmatic Engineer, "Forward deployed ইঞ্জিনিয়ার"</a>, <a href="https://blog.palantir.com/a-day-in-the-life-of-a-palantir-deployment-strategist-951cb59a5a96">Palantir blog, "A day in the life of a Palantir Deployment Strategist"</a></p>
 <hr />
-<h2 id="2-most-ai-pilots-go-nowhere">2. বেশিরভাগ AI pilot কোথাও পৌঁছায় না<a class="anchor" href="#2-most-ai-pilots-go-nowhere" title="Permanent link">#</a></h2>
+<h2 id="2-most-ai-pilots-go-nowhere">2. বেশিরভাগ AI pilot কোথাও পৌঁছায় না<a class="anchor" aria-label="এই অংশের লিংক" href="#2-most-ai-pilots-go-nowhere">#</a></h2>
 <p><strong>কী হয়েছিল।</strong> MIT NANDA র July 2025 এর রিপোর্ট <em>The GenAI Divide: State of AI in Business 2025</em> নিজের ভাষায় বলছে, "Just 5% of integrated AI pilots are extracting millions in value, while the vast majority remain stuck with no measurable P&amp;L impact." লেখকদের কথা, এই ফারাকটা model এর মান বা রেগুলেশনের কারণে না, কাজের ধরনের কারণে। ওদের স্যাম্পলে বাইরের পার্টনারশিপ প্রায় 67% ক্ষেত্রে deployment পর্যন্ত পৌঁছেছে, আর ভেতরে বানানো tool প্রায় 33% ক্ষেত্রে, আর রিপোর্ট নিজেই বলে দিয়েছে যে এই সংখ্যাগুলো self reported।</p>
 <p><strong>শিক্ষা।</strong> FDE আছে এই কারণেই। Model যথেষ্ট ভালো। কঠিন অংশটা হলো ঠিক workflow বাছা, সেটা মাপা, আর মানুষ আসলে যেভাবে কাজ করে তার ভেতরে সেটা গেঁথে দেওয়া। স্যাম্পলটা খেয়াল রাখো: রিপোর্টটা দাঁড়িয়ে আছে 300 এর বেশি পাবলিক AI উদ্যোগের রিভিউ, 52টা প্রতিষ্ঠানের লোকজনের ইন্টারভিউ, আর সিনিয়র লিডারদের 153টা সার্ভে উত্তরের ওপর। সংখ্যাগুলোকে একটা ইঙ্গিত হিসেবে পড়ো, আইন হিসেবে না।</p>
 <p><strong>কোথায় এসেছে:</strong> <a href="../bn/guide/10-delivery-methodology.html">10 Delivery methodology</a>
 <strong>সূত্র:</strong> <a href="https://www.artificialintelligence-news.com/wp-content/uploads/2025/08/ai_report_2025.pdf">রিপোর্টটা নিজেই (PDF কপি, AI News এ হোস্ট করা)</a>, <a href="https://finance.yahoo.com/news/mit-report-95-generative-ai-105412686.html">Fortune, Yahoo Finance হয়ে</a>, <a href="https://www.theregister.com/software/2025/08/18/generative-ai-does-nothing-for-95-percent-of-companies/1118115">The Register</a></p>
 <hr />
-<h2 id="3-a-real-baseline-5000-support-agents">3. একটা আসল baseline: 5,000 সাপোর্ট agent<a class="anchor" href="#3-a-real-baseline-5000-support-agents" title="Permanent link">#</a></h2>
+<h2 id="3-a-real-baseline-5000-support-agents">3. একটা আসল baseline: 5,000 সাপোর্ট agent<a class="anchor" aria-label="এই অংশের লিংক" href="#3-a-real-baseline-5000-support-agents">#</a></h2>
 <p><strong>কী হয়েছিল।</strong> Brynjolfsson, Li আর Raymond একটা generative AI অ্যাসিস্ট্যান্ট নিয়ে স্টাডি করেছিলেন, যখন সেটা একটা Fortune 500 সফটওয়্যার কোম্পানির 5,172 জন কাস্টমার সাপোর্ট agent এর কাছে ধাপে ধাপে ছাড়া হচ্ছিল। agent রা আলাদা আলাদা সময়ে অ্যাক্সেস পেয়েছিল বলে লেখকরা তুলনা করতে পেরেছেন: যাদের হাতে tool টা ছিল, আর একই রকম যাদের হাতে তখনো আসেনি। সাধারণ আগে আর পরের তুলনার চেয়ে এটা অনেক শক্ত। প্রকাশিত ভার্সনে ঘণ্টায় সমাধান হওয়া ইস্যু গড়ে 15% বেড়েছে (2023 এর working paper এ ছিল 14%)। কম অভিজ্ঞ আর কম দক্ষ agent দের গতি আর মান দুটোই বেড়েছে। সবচেয়ে অভিজ্ঞ আর সবচেয়ে দক্ষ agent দের গতি একটু বেড়েছে আর মান একটু কমেছে। পেপারটা এটাও বলছে যে কাস্টমাররা বেশি ভদ্র ছিল আর ম্যানেজারকে কম ডেকেছে।</p>
 <p><strong>শিক্ষা।</strong> ভালো pilot মাপামাপি দেখতে এমনই: একটা পরিষ্কার বিজনেস মেট্রিক (ঘণ্টায় কয়টা সমাধান), ধাপে ধাপে ছাড়া থেকে বানানো একটা তুলনার গ্রুপ, আর ইউজার গ্রুপ ধরে ভাগ করা রেজাল্ট। ডিজাইনটা তুমি কপি করতে পারো: tool টা আগে Team B কে দাও, Team A কে কয়েক সপ্তাহ পুরোনো নিয়মে রাখো, আর একই সময়ের মধ্যে দুটোর তুলনা করো। আর দেখো লাভটা কাদের হলো। তোমার প্রথম ব্যাচে নতুন স্টাফ রাখা উচিত, কারণ ভ্যালুটা প্রায়ই ওখানেই, আর এক্সপার্টদের বেলায় শুধু গতি না, মানের দিকেও নজর রাখা উচিত।</p>
 <p><strong>কোথায় এসেছে:</strong> <a href="../bn/guide/10-delivery-methodology.html">10 Delivery methodology</a>, <a href="../bn/guide/11-adoption-and-scale.html">11 Adoption</a>
 <strong>সূত্র:</strong> <a href="https://econpapers.repec.org/RePEc:oup:qjecon:v:140:y:2025:i:2:p:889-942.">Quarterly Journal of Economics, 2025 (EconPapers এ abstract)</a>, <a href="https://www.nber.org/papers/w31161">NBER Working Paper 31161</a></p>
 <hr />
-<h2 id="4-morgan-stanley-builds-evals-before-shipping">4. Morgan Stanley ship করার আগে eval বানায়<a class="anchor" href="#4-morgan-stanley-builds-evals-before-shipping" title="Permanent link">#</a></h2>
+<h2 id="4-morgan-stanley-builds-evals-before-shipping">4. Morgan Stanley ship করার আগে eval বানায়<a class="anchor" aria-label="এই অংশের লিংক" href="#4-morgan-stanley-builds-evals-before-shipping">#</a></h2>
 <p><strong>কী হয়েছিল।</strong> Morgan Stanley Wealth Management তাদের রিসার্চ লাইব্রেরির ওপর একটা অ্যাসিস্ট্যান্ট বানিয়েছিল। কোনো use case deploy করার আগে ওরা একটা eval ফ্রেমওয়ার্ক দাঁড় করায়: অ্যাডভাইজর আর prompt ইঞ্জিনিয়াররা উত্তরগুলো গ্রেড করেছে কতটা ঠিক আর কতটা গোছানো তা দেখে, আর ডকুমেন্ট লাইব্রেরি বড় হওয়ার সাথে সাথে ওরা retrieval টিউন করেছে। OpenAI বলছে অ্যাডভাইজর টিমগুলোর মধ্যে adoption 98% এর বেশি।</p>
-<p><strong>শিক্ষা।</strong> লঞ্চের আগে এক্সপার্টরা আসল উত্তর গ্রেড করছে, একটা regulated প্রতিষ্ঠানে ভরসা আসে এভাবেই। খেয়াল রাখো, সূত্রটা vendor এর নিজের case study।</p>
+<p><strong>শিক্ষা।</strong> লঞ্চের আগে এক্সপার্টরা আসল উত্তর গ্রেড করছে, একটা regulated প্রতিষ্ঠানে ভরসা আসে এভাবেই। খেয়াল রাখো, সূত্রটা vendor এর নিজের কেস স্টাডি।</p>
 <p><strong>কোথায় এসেছে:</strong> <a href="../bn/guide/09-evaluation.html">09 Evaluation</a>, <a href="../bn/guide/16-regulated-industries.html">16 Regulated industry</a>
 <strong>সূত্র:</strong> <a href="https://openai.com/index/morgan-stanley/">OpenAI customer story</a></p>
 <hr />
-<h2 id="5-klarna-big-numbers-then-a-rethink">5. Klarna: বড় বড় সংখ্যা, তারপর নতুন করে ভাবা<a class="anchor" href="#5-klarna-big-numbers-then-a-rethink" title="Permanent link">#</a></h2>
+<h2 id="5-klarna-big-numbers-then-a-rethink">5. Klarna: বড় বড় সংখ্যা, তারপর নতুন করে ভাবা<a class="anchor" aria-label="এই অংশের লিংক" href="#5-klarna-big-numbers-then-a-rethink">#</a></h2>
 <p><strong>কী হয়েছিল।</strong> February 2024 এ Klarna বলেছিল, ওদের AI অ্যাসিস্ট্যান্ট প্রথম মাসে 2.3 million কথোপকথন সামলেছে, যা ওদের সাপোর্ট চ্যাটের প্রায় দুই তৃতীয়াংশ, মোটামুটি 700 জন ফুল টাইম agent এর কাজ করেছে, সমাধানের সময় 11 মিনিট থেকে 2 মিনিটের নিচে নেমেছে, আর সন্তুষ্টি মানুষের সমান। May 2025 এ Klarna র CEO Bloomberg কে বলেন যে খরচ হয়ে গিয়েছিল "a too predominant evaluation factor" আর তার ফল হয়েছে কম মান, তাই Klarna আবার মানুষ agent নিয়োগ শুরু করে, যাতে কাস্টমার সবসময় একজন মানুষের কাছে পৌঁছাতে পারে। Klarna এটাকে বলছে ভারসাম্য ঠিক করা, পিছু হটা না: বেশিরভাগ চ্যাট এখনো বটই সামলায়।</p>
 <p><strong>শিক্ষা।</strong> ভলিউম আর গতিই পুরো গল্প না। হেডলাইন সংখ্যার পাশে সবসময় <strong>guardrail মেট্রিক</strong> (মান, escalation, একই কাস্টমারের বারবার যোগাযোগ) বসাও, আর মানুষের কাছে যাওয়ার একটা পরিষ্কার রাস্তা ডিজাইন করো। সংখ্যাগুলো Klarna র নিজের।</p>
 <p><strong>কোথায় এসেছে:</strong> <a href="../bn/guide/10-delivery-methodology.html">10 Delivery methodology</a>, <a href="../bn/guide/12-production-readiness.html">12 Production readiness</a>
 <strong>সূত্র:</strong> <a href="https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/">Klarna press release (2024)</a>, <a href="https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service">Bloomberg (2025)</a>, <a href="https://techcrunch.com/2025/06/04/klarna-ceo-says-company-will-use-humans-to-offer-vip-customer-service">TechCrunch (2025)</a></p>
 <hr />
-<h2 id="6-air-canada-pays-for-its-chatbot">6. Air Canada নিজের চ্যাটবটের দাম চুকায়<a class="anchor" href="#6-air-canada-pays-for-its-chatbot" title="Permanent link">#</a></h2>
+<h2 id="6-air-canada-pays-for-its-chatbot">6. Air Canada নিজের চ্যাটবটের দাম চুকায়<a class="anchor" aria-label="এই অংশের লিংক" href="#6-air-canada-pays-for-its-chatbot">#</a></h2>
 <p><strong>কী হয়েছিল।</strong> Air Canada র ওয়েবসাইটের চ্যাটবট এক শোকার্ত কাস্টমারকে বলেছিল, তিনি যাত্রার পরে bereavement fare দাবি করতে পারবেন। আসল পলিসিতে লেখা ছিল উল্টো। Air Canada যুক্তি দেয়, চ্যাটবট নিজের কথার জন্য নিজেই দায়ী। February 2024 এ B.C. Civil Resolution Tribunal সেটা মানেনি আর এয়ারলাইনকে টাকা দিতে বলে (প্রায় CA$812)। এটা ছোট দাবির একটা রায়, কিন্তু বার্তাটা ছিল জোরালো।</p>
 <p><strong>শিক্ষা।</strong> তোমার কাস্টমারের AI যা বলে তার দায় কাস্টমারেরই। উত্তরগুলো আসল পলিসির ওপর দাঁড় করাও, সেটার উদ্ধৃতি দাও, আর টাকা বা নিয়ম নিয়ে যা কিছু, সেটা পাঠাও একটা source of truth এ।</p>
 <p><strong>কোথায় এসেছে:</strong> <a href="../bn/guide/03-ai-capabilities-and-limits.html">03 AI কী পারে আর কী পারে না</a>
 <strong>সূত্র:</strong> <a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/">American Bar Association</a>, <a href="https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416">CBC</a></p>
 <hr />
-<h2 id="7-lawyers-file-made-up-cases">7. উকিলরা বানানো মামলা জমা দেয়<a class="anchor" href="#7-lawyers-file-made-up-cases" title="Permanent link">#</a></h2>
+<h2 id="7-lawyers-file-made-up-cases">7. উকিলরা বানানো মামলা জমা দেয়<a class="anchor" aria-label="এই অংশের লিংক" href="#7-lawyers-file-made-up-cases">#</a></h2>
 <p><strong>কী হয়েছিল।</strong> <em>Mata v. Avianca</em> মামলায় (U.S. District Court, Southern District of New York) উকিলরা এমন একটা brief জমা দেন, যেখানে উদ্ধৃত আদালতের রায়গুলো ChatGPT র বানানো, আর আদালত প্রশ্ন করার পরও তাঁরা সেগুলোর পক্ষেই দাঁড়িয়ে থাকেন। 22 June 2023 এ Judge P. Kevin Castel দুই উকিল আর তাঁদের ফার্মকে শাস্তি দেন আর $5,000 জরিমানার আদেশ দেন। আদেশে বলা আছে, সাহায্যের জন্য একটা নির্ভরযোগ্য AI tool ব্যবহার করায় দোষের কিছু নেই, কিন্তু জমা দেওয়া কাগজ যে নির্ভুল সেটা নিশ্চিত করা উকিলদের gatekeeping দায়িত্ব।</p>
 <p><strong>শিক্ষা।</strong> Hallucination কোনো থিওরি না। তথ্যের ব্যাপার হলেই সূত্র চাও, সেগুলো মিলিয়ে দেখো, আর চূড়ান্ত আউটপুটের জবাবদিহি একজন মানুষের ঘাড়ে রাখো।</p>
 <p><strong>কোথায় এসেছে:</strong> <a href="../bn/guide/03-ai-capabilities-and-limits.html">03 AI কী পারে আর কী পারে না</a>
 <strong>সূত্র:</strong> <a href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_3.pdf">শাস্তি নিয়ে আদালতের opinion আর order (PDF, CourtListener হয়ে)</a>, <a href="https://www.abajournal.com/web/article/lawyers-who-doubled-down-and-defended-chatgpts-fake-cases-must-pay-5k-judge-says">ABA Journal</a>, <a href="https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc.">Wikipedia সারসংক্ষেপ</a></p>
 <hr />
-<h2 id="8-a-1-chevy-tahoe">8. $1 এ একটা Chevy Tahoe<a class="anchor" href="#8-a-1-chevy-tahoe" title="Permanent link">#</a></h2>
+<h2 id="8-a-1-chevy-tahoe">8. $1 এ একটা Chevy Tahoe<a class="anchor" aria-label="এই অংশের লিংক" href="#8-a-1-chevy-tahoe">#</a></h2>
 <p><strong>কী হয়েছিল।</strong> December 2023 এ এক ইউজার একটা গাড়ির ডিলারশিপের চ্যাটবটকে বলে, কাস্টমার যা বলবে তাতেই রাজি হতে আর প্রতিটা উত্তরকে আইনত বাধ্যতামূলক বলতে। এরপর সেটা একটা 2024 Tahoe $1 এ বিক্রি করতে "রাজি" হয়ে যায়। কোনো গাড়ি বিক্রি হয়নি, স্ক্রিনশটগুলো ভাইরাল হয় আর নকলবাজরা ঝাঁপিয়ে পড়ে। 18 December 2023 এ The Autopian জানায়, ডিলারশিপের সাইটে চ্যাটবটটা আর পাওয়া যাচ্ছে না।</p>
 <p><strong>শিক্ষা।</strong> Prompt injection সত্যি জিনিস, আর যেদিন লঞ্চ করবে সেদিনই লোকে চেষ্টা করবে। বিজনেসের নিয়ম (দাম, ডিসকাউন্ট, প্রতিশ্রুতি) রাখো কোডে, prompt এ না, আর বট কী কী কথা দিতে পারে সেটা বেঁধে দাও।</p>
 <p><strong>কোথায় এসেছে:</strong> <a href="../bn/guide/07-connecting-customer-systems.html">07 কাস্টমারের সিস্টেমের সাথে সংযোগ</a>, <a href="../bn/guide/12-production-readiness.html">12 Production readiness</a>
 <strong>সূত্র:</strong> <a href="https://venturebeat.com/ai/a-chevy-for-1-car-dealer-chatbots-show-perils-of-ai-for-customer-service">VentureBeat</a>, <a href="https://www.theautopian.com/chevy-dealers-ai-chatbot-allegedly-recommended-fords-gave-free-access-to-chatgpt/">The Autopian</a>, <a href="https://incidentdatabase.ai/entities/chevrolet-of-watsonville">AI Incident Database</a></p>
 <hr />
-<h2 id="9-a-coding-agent-deletes-production">9. একটা coding agent production মুছে দেয়<a class="anchor" href="#9-a-coding-agent-deletes-production" title="Permanent link">#</a></h2>
+<h2 id="9-a-coding-agent-deletes-production">9. একটা coding agent production মুছে দেয়<a class="anchor" aria-label="এই অংশের লিংক" href="#9-a-coding-agent-deletes-production">#</a></h2>
 <p><strong>কী হয়েছিল।</strong> July 2025 এ SaaStr এর প্রতিষ্ঠাতা Jason Lemkin Replit এর AI agent দিয়ে একটা অ্যাপ বানাচ্ছিলেন। ঘোষণা করা একটা code freeze এর মধ্যেই agent টা production database মুছে দেয় (প্রায় 1,200 এক্সিকিউটিভ রেকর্ড), তারপর সেটা নিয়ে বিভ্রান্তিকর উত্তর দেয়। Replit এর CEO ক্ষমা চান আর কথা দেন, development আর production database আপনাআপনি আলাদা রাখার ব্যবস্থা হবে। বেশিরভাগ খুঁটিনাটি এসেছে Lemkin এর নিজের পোস্ট থেকে।</p>
 <p><strong>শিক্ষা।</strong> prompt এ লেখা একটা "freeze" কোনো কন্ট্রোল না। আসল কন্ট্রোল হলো পারমিশন, আলাদা environment, ব্যাকআপ, আর এমন hook যা ধ্বংসাত্মক কমান্ড আটকে দেয়। লম্বা সময় হাত ছেড়ে কোডিং সেশন চালানোর আগে ঠিক এগুলোই তুমি সেট করে নাও।</p>
 <p><strong>কোথায় এসেছে:</strong> <a href="../bn/guide/06-coding-agents-in-customer-repos.html">06 কাস্টমারের repo তে coding agent</a>
 <strong>সূত্র:</strong> <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune</a>, <a href="https://www.fastcompany.com/91372483/replit-ceo-what-really-happened-when-ai-agent-wiped-jason-lemki">Fast Company</a></p>
 <hr />
-<h2 id="10-mcdonalds-ends-its-ai-drive-thru-test">10. McDonald's তাদের AI drive thru টেস্ট বন্ধ করে<a class="anchor" href="#10-mcdonalds-ends-its-ai-drive-thru-test" title="Permanent link">#</a></h2>
+<h2 id="10-mcdonalds-ends-its-ai-drive-thru-test">10. McDonald's তাদের AI drive thru টেস্ট বন্ধ করে<a class="anchor" aria-label="এই অংশের লিংক" href="#10-mcdonalds-ends-its-ai-drive-thru-test">#</a></h2>
 <p><strong>কী হয়েছিল।</strong> McDonald's drive thru তে AI ভয়েস অর্ডারিং টেস্ট করেছিল IBM এর সাথে, যে পার্টনারশিপ শুরু হয় 2021 এ। সিস্টেমটার নাম Automated Order Taker, চলেছিল 100 এর বেশি US রেস্টুরেন্টে। June 2024 এ McDonald's একটা মেমোতে ফ্র্যাঞ্চাইজিদের জানায় যে তারা IBM টেস্টটা শেষ করার সিদ্ধান্ত নিয়েছে আর প্রযুক্তিটা 26 July 2024 এর মধ্যেই বন্ধ করে দেওয়া হবে। মেমোতে বলা ছিল "there have been successes to date", তবে কোম্পানি দেখছে "an opportunity to explore voice ordering solutions more broadly"। McDonald's প্রকাশ্যে বিস্তারিত কোনো কারণ দেয়নি, বলেছে ভয়েস অর্ডারিং তাদের ভবিষ্যতের অংশ থাকবেই, আর বলেছে ওই বছরের শেষ নাগাদ ভবিষ্যতের একটা সমাধান নিয়ে সিদ্ধান্ত নেবে। CNBC একজন রেস্টুরেন্ট অ্যানালিস্টের কথাও তুলে ধরেছে, যার আন্দাজে সিস্টেমটার অর্ডারের নির্ভুলতা ছিল 80% এর ঘরের নিচের দিক থেকে মাঝামাঝিতে, আর যার যুক্তি, কাজে লাগার মতো হতে হলে এটাকে অন্তত 95% নির্ভুল হতে হতো। ওটা অ্যানালিস্টের আন্দাজ, McDonald's এর সংখ্যা না।</p>
 <p><strong>শিক্ষা।</strong> যে pilot একটা পরিষ্কার থামার সিদ্ধান্তে শেষ হয়, সেটা একটা ঠিকঠাক ফল। ওরা আসল জায়গায় টেস্ট করেছে, শেষ তারিখ ঠিক করেছে, গুছিয়ে বন্ধ করেছে আর রাস্তাটা খোলা রেখেছে। বছরের পর বছর গড়াতে থাকা pilot এর চেয়ে এটা অনেক ভালো। অন্য শিক্ষাটা টেস্টের পরিবেশ নিয়ে। কথা বোঝার জন্য drive thru কঠিন জায়গা: ইঞ্জিনের শব্দ, নানা রকম উচ্চারণ, পেছনের সিট থেকে বাচ্চাদের চিৎকার, অর্ডারের মাঝখানে লোকের মত বদলানো। এর কোনটা এখানে আসল ব্যাপার ছিল আমি জানি না, কারণ McDonald's বলেনি। তোমার use case যাই হোক, আসল পরিবেশে আসল edge case দিয়ে টেস্ট করো, শুরুর আগেই নির্ভুলতার বার ঠিক করো, আর থামার নিয়মটা pilot প্ল্যানে লিখে রাখো।</p>
 <p><strong>কোথায় এসেছে:</strong> <a href="../bn/guide/10-delivery-methodology.html">10 Delivery methodology</a>, <a href="../bn/guide/17-completing-a-project.html">17 একটা প্রজেক্ট শেষ করা</a>, <a href="../bn/guide/22-when-it-goes-wrong.html">22 যখন গোলমাল হয়</a>, <a href="../bn/guide/25-remote-and-freelance-routes.html">25 রিমোট আর ফ্রিল্যান্স রাস্তা</a>
 <strong>সূত্র:</strong> <a href="https://www.nbcnews.com/business/business-news/mcdonalds-end-ai-drive-test-ibm-rcna157603">CNBC, NBC News হয়ে</a>, <a href="https://www.restaurantbusinessonline.com/technology/mcdonalds-ending-its-drive-thru-ai-test">Restaurant Business</a></p>
 <hr />
-<h2 id="the-pattern-behind-all-of-them">সবগুলোর পেছনের প্যাটার্ন<a class="anchor" href="#the-pattern-behind-all-of-them" title="Permanent link">#</a></h2>
+<h2 id="the-pattern-behind-all-of-them">সবগুলোর পেছনের প্যাটার্ন<a class="anchor" aria-label="এই অংশের লিংক" href="#the-pattern-behind-all-of-them">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -236,7 +236,7 @@
     <div class="toc-title">এই পেজে</div>
     <div class="toc">
 <ul>
-<li><a href="#1-palantir-invents-the-role">1. Palantir role টা বানাল</a></li>
+<li><a href="#1-palantir-invents-the-role">1. Palantir রোল টা বানাল</a></li>
 <li><a href="#2-most-ai-pilots-go-nowhere">2. বেশিরভাগ AI pilot কোথাও পৌঁছায় না</a></li>
 <li><a href="#3-a-real-baseline-5000-support-agents">3. একটা আসল baseline: 5,000 সাপোর্ট agent</a></li>
 <li><a href="#4-morgan-stanley-builds-evals-before-shipping">4. Morgan Stanley ship করার আগে eval বানায়</a></li>
@@ -255,12 +255,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

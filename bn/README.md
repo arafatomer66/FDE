@@ -37,9 +37,9 @@ Model এখন যথেষ্ট ভালো। ঝামেলাটা mode
 
 | তুমি কে | পথ | সময় |
 |---------|-----|------|
-| **অভিজ্ঞ ইঞ্জিনিয়ার** | [ফাস্ট ট্র্যাক](ROADMAP.md): মডিউল 17, 10, 15, 09, [কেস স্টাডি](case-study/README.md), 22, তারপর ল্যাব | প্রায় ২ সপ্তাহ |
-| **চাকরির পাশাপাশি পুরোটা করতে চাও** | [১২ সপ্তাহের প্ল্যান](ROADMAP.md): সব মডিউল, সব ল্যাব, পাঁচটা প্রজেক্ট, শেষে একটা আসল pilot | সপ্তাহে ১০ থেকে ১৫ ঘণ্টা |
-| **কোডিং এ নতুন** | [শূন্য থেকে শুরু](PREREQUISITES.md): ফ্রি রিসোর্স দিয়ে প্রথম deploy করা app পর্যন্ত, তারপর প্ল্যান | আগে প্রায় ১৬ সপ্তাহ |
+| **অভিজ্ঞ ইঞ্জিনিয়ার** | [ফাস্ট ট্র্যাক](ROADMAP.md): মডিউল 17, 10, 15, 09, [কেস স্টাডি](case-study/README.md), 22, তারপর ল্যাব | প্রায় 2 সপ্তাহ |
+| **চাকরির পাশাপাশি পুরোটা করতে চাও** | [24 সপ্তাহের প্ল্যান](ROADMAP.md): সব মডিউল, সব ল্যাব, পাঁচটা প্রজেক্ট, শেষে একটা আসল pilot। সময় কম থাকলে 18 সপ্তাহের core প্ল্যানও আছে | সপ্তাহে 10 থেকে 15 ঘণ্টা |
+| **কোডিং এ নতুন** | [শূন্য থেকে শুরু](PREREQUISITES.md): ফ্রি রিসোর্স দিয়ে প্রথম deploy করা app পর্যন্ত, তারপর প্ল্যান | আগে প্রায় 16 সপ্তাহ |
 
 কোথায় আছো বুঝতে পারছ না? [স্কিলস ম্যাট্রিক্স](SKILLS-MATRIX.md) দিয়ে দশ মিনিটে নিজেকে মেপে নাও।
 
@@ -50,9 +50,9 @@ Model এখন যথেষ্ট ভালো। ঝামেলাটা mode
 | | কী | কোথায় |
 |:-:|----|--------|
 | 📘 | **26 মডিউল**: রোল, LLM API দিয়ে বিল্ড, eval, MCP, coding agent, full stack ডেলিভারি, pilot চালানো, adoption, security আর legal, ঝামেলা বাধলে কী করবে, চাকরি পাওয়া | [কোর্স](#কোর্স) |
-| 🧪 | **10টা ল্যাব**: একটা সাপোর্ট টিমের গল্প ধরে প্রথম API call থেকে red team পর্যন্ত। 99টা টেস্ট API key ছাড়াই চলে | [ল্যাব](labs/README.md) |
-| 📄 | **24টা টেমপ্লেট**: stakeholder map, kickoff, pilot plan, solution spec, security one pager, exec readout, change request, handoff, রেডি ইমেইল | [টেমপ্লেট](templates/README.md) |
-| 🧭 | **আগাগোড়া একটা pilot**: ঝাপসা চাওয়া থেকে সই করা scale সিদ্ধান্ত, সব টেমপ্লেট পূরণ করা, ROI এর পুরো হিসাব | [কেস স্টাডি](case-study/README.md) |
+| 🧪 | **13টা ল্যাব**: একটা সাপোর্ট টিমের গল্প ধরে প্রথম API call থেকে hybrid retrieval, end to end eval, tracing আর red team পর্যন্ত। 203টা টেস্ট API key ছাড়াই চলে | [ল্যাব](labs/README.md) |
+| 📄 | **27টা টেমপ্লেট**: stakeholder map, kickoff, pilot plan, solution spec, security one pager, exec readout, change request, handoff, রেডি ইমেইল | [টেমপ্লেট](templates/README.md) |
+| 🧭 | **আগাগোড়া একটা pilot**: ঝাপসা চাওয়া থেকে সই করা scale সিদ্ধান্ত, 20টা ডকুমেন্ট পূরণ করা, ROI এর পুরো হিসাব | [কেস স্টাডি](case-study/README.md) |
 | 🌍 | **10টা সত্যি ঘটনা**: Klarna, Air Canada, Morgan Stanley, McDonald's, $1 এর Tahoe, মুছে যাওয়া production database। সোর্সসহ | [সত্যি ঘটনা](REAL-WORLD.md) |
 | 🎯 | **ক্যারিয়ার কিট**: পুরো উত্তরসহ ইন্টারভিউ প্রশ্ন, take home, পাঁচটা প্রজেক্ট, বাংলাদেশে বসে FDE এর কাজ পাওয়ার পথ | [ইন্টারভিউ](INTERVIEW.md) |
 
@@ -94,7 +94,7 @@ flowchart LR
 | 04 | [LLM API দিয়ে বিল্ড](guide/04-building-with-llm-apis.md) | Structured output, tool, agent, RAG, caching, batch, streaming বানাতে |
 | 05 | [প্ল্যাটফর্ম সিদ্ধান্ত](guide/05-platform-decisions.md) | কারণসহ entry point, feature, model আর context বাছতে |
 | 06 | [কাস্টমারের repo তে coding agent](guide/06-coding-agents-in-customer-repos.md) | দ্রুত prototype বানাতে আর নিরাপদে লম্বা session চালাতে |
-| 07 | [কাস্টমারের সিস্টেমে যুক্ত হওয়া](guide/07-connecting-customer-systems.md) | MCP integration বানাতে আর security review পার হতে |
+| 07 | [কাস্টমারের সিস্টেমে যুক্ত হওয়া](guide/07-connecting-customer-systems.md) | MCP integration বানাতে আর security রিভিউ পার হতে |
 | 08 | [যা কাজ করে তা প্যাকেজ করা](guide/08-packaging-reuse.md) | Skill, prompt আর runbook বুঝিয়ে দিতে |
 | 09 | [Evaluation](guide/09-evaluation.md) | সংখ্যা দিয়ে মান প্রমাণ করতে, judge calibrate করতে |
 | 18 | [Requirements ও solution architecture](guide/18-requirements-and-solution-architecture.md) | Spec লিখতে, architecture ডিজাইন করতে, range দিয়ে estimate দিতে |
@@ -106,7 +106,7 @@ flowchart LR
 | 11 | [Adoption ও scale](guide/11-adoption-and-scale.md) | Stakeholder ম্যাপ করতে, প্রথম দফাকে শেখাতে, সাপোর্ট সাজাতে |
 | 12 | [Production প্রস্তুতি](guide/12-production-readiness.md) | Tracing, খরচের হিসাব, rate limit, guardrail, rollback |
 | 22 | [যখন ঝামেলা বাধে](guide/22-when-it-goes-wrong.md) | Pilot লাল হলে সামলাতে, খারাপ খবর দিতে, scope আটকাতে |
-| 23 | [Security, procurement, legal](guide/23-security-procurement-legal.md) | Questionnaire, চুক্তি আর data access পার হতে |
+| 23 | [Security, procurement, legal](guide/23-security-procurement-legal.md) | Questionnaire, চুক্তি আর data অ্যাক্সেস পার হতে |
 | 16 | [Regulated ইন্ডাস্ট্রি](guide/16-regulated-industries.md) | GDPR, HIPAA, EU AI Act, SOC 2 আর model risk টিমের সাথে কাজ করতে |
 | **ক্যারিয়ার** | | |
 | 14 | [চাকরি পাওয়া](guide/14-getting-the-job.md) | Job spec পড়তে, CV আর পোর্টফোলিও ঠিক করতে |
@@ -120,7 +120,7 @@ flowchart LR
 ```bash
 git clone https://github.com/arafatomer66/FDE.git && cd FDE/labs
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-python -m pytest -q        # 99টা টেস্ট, API key লাগে না
+python -m pytest -q        # 203টা টেস্ট, API key লাগে না
 export ANTHROPIC_API_KEY=...   # অথবা ant CLI দিয়ে: ant auth login
 python 03_agent_loop.py    # refund দেওয়ার আগে মানুষকে জিজ্ঞেস করে এমন agent
 ```

@@ -2,11 +2,11 @@
 
 > **সময়:** প্রায় 2 ঘণ্টা, আর starter প্রজেক্টটা করলে সাথে 4 সপ্তাহ part time · **আগে পড়ো:** মডিউল 13 আর 20 · **শেষে পারবে:** GTM engineering কোথায় FDE এর কাজ থেকে আলাদা সেটা বোঝাতে, আর মানুষের অনুমোদনের step সহ একটা মাপা lead বা content workflow বানাতে
 
-FDE এর পাশে আরেকটা নতুন hybrid চাকরি হলো GTM (go to market) engineering। একজন FDE AI বসায় **কাস্টমার এর** কাজকর্মের ভেতরে। একজন GTM engineer AI আর automation বসায় কোম্পানির **নিজের** growth এ: কাস্টমার খোঁজা, তাদের কাছে পৌঁছানো, তাদের convert করা, product লঞ্চ করা।
+FDE এর পাশে আরেকটা নতুন hybrid চাকরি হলো GTM (go to market) engineering। একজন FDE AI বসায় **কাস্টমার এর** কাজকর্মের ভেতরে। একজন GTM ইঞ্জিনিয়ার AI আর automation বসায় কোম্পানির **নিজের** growth এ: কাস্টমার খোঁজা, তাদের কাছে পৌঁছানো, তাদের convert করা, product লঞ্চ করা।
 
-অনেক FDE ই শেষমেশ কিছু GTM এর কাজ করে (ডেমো, যে pilot পরে কেস স্টাডি হয়ে যায়, sales কে deal qualify করতে সাহায্য করা), আর অনেক GTM engineer এসেছে ইঞ্জিনিয়ারিং থেকে। এই মডিউলটা হলো ম্যাপ, যাতে তুমি একটা বেছে নিতে পারো, বা দুটোই করতে পারো।
+অনেক FDE ই শেষমেশ কিছু GTM এর কাজ করে (ডেমো, যে pilot পরে কেস স্টাডি হয়ে যায়, sales কে deal qualify করতে সাহায্য করা), আর অনেক GTM ইঞ্জিনিয়ার এসেছে ইঞ্জিনিয়ারিং থেকে। এই মডিউলটা হলো ম্যাপ, যাতে তুমি একটা বেছে নিতে পারো, বা দুটোই করতে পারো।
 
-## FDE বনাম GTM engineer
+## FDE বনাম GTM ইঞ্জিনিয়ার
 
 | | FDE | GTM engineer |
 |--|-----|--------------|
@@ -21,7 +21,7 @@ FDE এর পাশে আরেকটা নতুন hybrid চাকরি �
 ## GTM engineering এর স্কিল ম্যাপ
 
 **1. বাজার আর কাস্টমার নিয়ে জানাশোনা**
-- ideal customer profile (ICP) ঠিক করো: industry, সাইজ, role, কষ্ট, trigger event
+- ideal customer profile (ICP) ঠিক করো: industry, সাইজ, রোল, কষ্ট, trigger event
 - প্রতিযোগীদের ওপর নজর রাখো: positioning, দাম, কাস্টমাররা ওদের নিয়ে কী বলে
 - মডিউল 13 এর সেই একই discovery স্কিল, এবার তাক করা buyer দের দিকে। *The Mom Test* পড়তেই হবে: ওদের আগের আচরণ নিয়ে জিজ্ঞেস করো, তোমার আইডিয়া নিয়ে না
 - বানানোর আগে যাচাই করো: ইন্টারভিউ, landing page টেস্ট, pilot
@@ -32,7 +32,7 @@ FDE এর পাশে আরেকটা নতুন hybrid চাকরি �
 
 **3. Lead generation আর CRM automation**
 - পরিষ্কার CRM data model: account, contact, deal, stage, source
-- Enrichment: firmographics, role, signal (নিয়োগ, funding, নতুন tool)
+- Enrichment: firmographics, রোল, signal (নিয়োগ, funding, নতুন tool)
 - Lead scoring: rule দিয়ে শুরু করো, একটা model score যোগ করো, দুটোকেই জেতা deal এর সাথে মিলিয়ে দেখো
 - Routing: ঠিক lead ঠিক rep এর কাছে, কয়েক মিনিটের মধ্যে
 - আইন আর inbox, দুটোকেই সম্মান করো: consent, opt out, anti spam নিয়ম (GDPR, CAN SPAM), পাঠানোর সীমা
@@ -59,7 +59,7 @@ FDE এর পাশে আরেকটা নতুন hybrid চাকরি �
 
 ## হাতে করা উদাহরণ: এমন lead scoring যেটার পক্ষে দাঁড়ানো যায়
 
-ধরো একটা বানানো vendor, "Relay", যে এই কোর্সের support copilot টা Harbor Freight Co. এর মতো logistics কোম্পানির কাছে বিক্রি করে। sales এর অভিযোগ, বেশিরভাগ inbound lead ই সময় নষ্ট। আমি scoring টা কীভাবে বানাতাম সেটা নিচে, FDE pilot এর সেই একই ক্রমে।
+ধরো একটা বানানো vendor, "Relay", যে এই কোর্সের সাপোর্ট copilot টা Harbor Freight Co. এর মতো logistics কোম্পানির কাছে বিক্রি করে। sales এর অভিযোগ, বেশিরভাগ inbound lead ই সময় নষ্ট। আমি scoring টা কীভাবে বানাতাম সেটা নিচে, FDE pilot এর সেই একই ক্রমে।
 
 **Step 1. Baseline।** কিছু ছোঁয়ার আগে CRM থেকে গত quarter এর lead গুলো টেনে আনো। কয়টা ছিল, কয়টা qualified মিটিং হলো, প্রথম যোগাযোগ পর্যন্ত কত সময় লাগল। উদাহরণের সংখ্যা: 400 টা lead, 28 টা qualified মিটিং (7%), প্রথম রিপ্লাই পর্যন্ত median 19 ঘণ্টা।
 
@@ -103,11 +103,11 @@ def rule_score(lead: dict) -> tuple[int, list[str]]:
 - প্রতিটা FDE pilot থেকে এমন একটা কেস স্টাডি বেরোনো উচিত যা GTM টিম কাজে লাগাতে পারে
 - কোন use case সবচেয়ে ভালো convert করে সেটা FDE রা দেখতে পায়। সেই খবর positioning আর targeting এ পৌঁছে দাও
 - FDE দের product feedback ঠিক করে দেয় GTM এরপর কী বিক্রি করবে
-- তুমি freelance করলে ([মডিউল 25](25-remote-and-freelance-routes.md)) তুমি নিজেই নিজের GTM engineer। ওপরের ICP আর positioning এর কাজটা দিয়েই তুমি তোমার দ্বিতীয় কাস্টমার খুঁজে পাবে
+- তুমি freelance করলে ([মডিউল 25](25-remote-and-freelance-routes.md)) তুমি নিজেই নিজের GTM ইঞ্জিনিয়ার। ওপরের ICP আর positioning এর কাজটা দিয়েই তুমি তোমার দ্বিতীয় কাস্টমার খুঁজে পাবে
 
 ## হাতে কলমে
 
-1. তোমার চেনা একটা product এর (বা তোমার নিজের freelance offer এর) ICP আর একটা positioning বাক্য লেখো। জমা দেবে: আধা পাতা, target role এর তিনজনের ওপর টেস্ট করা, সাথে তাদের প্রতিক্রিয়া টুকে রাখা
+1. তোমার চেনা একটা product এর (বা তোমার নিজের freelance offer এর) ICP আর একটা positioning বাক্য লেখো। জমা দেবে: আধা পাতা, target রোল এর তিনজনের ওপর টেস্ট করা, সাথে তাদের প্রতিক্রিয়া টুকে রাখা
 2. `rule_score` কে ওই ICP অনুযায়ী বদলে নাও আর 50 টা আসল বা public lead এর ওপর চালাও। জমা দেবে: একটা sheet, যেখানে প্রতিটার পাশে score, কারণ আর তোমার নিজের মনের রেটিং আছে। কোথায় দুটো মিলছে না আর কেন, লিখে রাখো
 3. একটা আসল ব্যবসার funnel আঁকো, যে যে ধাপের সংখ্যা জোগাড় করতে পারো সেখানে সংখ্যা বসিয়ে। জমা দেবে: funnel টা, যেখানে সবচেয়ে দুর্বল ধাপে দাগ দেওয়া আর একটা experiment এর প্রস্তাব আছে (hypothesis, মাপ, stop date)
 4. একটা outreach workflow এর অনুমোদনের step লেখো। জমা দেবে: একটা ছোট spec যাতে লেখা কে অনুমোদন দেয়, সে কী দেখে, কী log হয়, আর মানুষ ছাড়া workflow টা কখনোই কী করবে না
@@ -139,6 +139,6 @@ def rule_score(lead: dict) -> tuple[int, list[str]]:
 
 ## কখন বুঝবে শেষ
 
-- [ ] FDE বনাম GTM engineer বুঝিয়ে বলতে পারো, আর তুমি নিজে কোনটার দিকে যাচ্ছ সেটাও
+- [ ] FDE বনাম GTM ইঞ্জিনিয়ার বুঝিয়ে বলতে পারো, আর তুমি নিজে কোনটার দিকে যাচ্ছ সেটাও
 - [ ] মানুষের অনুমোদনের step সহ একটা lead বা content workflow বানিয়েছ আর তার ফল মেপেছ
 - [ ] তোমার scoring বা content সিস্টেমে একটা baseline, একটা guardrail, আর মানুষের override করার একটা উপায় আছে

@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/templates/pilot-plan.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,7 +100,7 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Reference</div>
-      <h1 id="pilot-plan-customer-use-case">Pilot plan: [Customer] / [Use case]<a class="anchor" href="#pilot-plan-customer-use-case" title="Permanent link">#</a></h1>
+      <h1 id="pilot-plan-customer-use-case">Pilot plan: [Customer] / [Use case]<a class="anchor" aria-label="Link to this section" href="#pilot-plan-customer-use-case">#</a></h1>
 <p>Write this at the end of week one and get it signed before you build. Keep it to three or four pages. If a section is empty, that's a question for the sponsor, not something to skip. Filled in example: <a href="../case-study/documents.html#8-pilot-plan">case study documents</a>.</p>
 <p><strong>Version:</strong> 0.1  <strong>Date:</strong>  <strong>Owner (FDE):</strong>  <strong>Status:</strong> draft / with sponsor / signed</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -121,7 +121,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="1-problem">1. Problem<a class="anchor" href="#1-problem" title="Permanent link">#</a></h2>
+<h2 id="1-problem">1. Problem<a class="anchor" aria-label="Link to this section" href="#1-problem">#</a></h2>
 <ul>
 <li><strong>Task:</strong> what work, exactly</li>
 <li><strong>Who does it today:</strong> team, headcount</li>
@@ -129,9 +129,9 @@
 <li><strong>Why it matters:</strong> cost, delay, risk, quality</li>
 <li><strong>Why now:</strong> the deadline or event behind the ask</li>
 </ul>
-<h2 id="2-goal">2. Goal<a class="anchor" href="#2-goal" title="Permanent link">#</a></h2>
+<h2 id="2-goal">2. Goal<a class="anchor" aria-label="Link to this section" href="#2-goal">#</a></h2>
 <p>One sentence with a number, a group of users and a date. Example: "Cut average time to draft a first reply on billing tickets from 9 minutes to under 4, with no drop in QA score, for the 12 agents of the billing team, in 6 weeks."</p>
-<h2 id="3-scope">3. Scope<a class="anchor" href="#3-scope" title="Permanent link">#</a></h2>
+<h2 id="3-scope">3. Scope<a class="anchor" aria-label="Link to this section" href="#3-scope">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -151,7 +151,7 @@
 </tbody>
 </table></div>
 <p>Anything not listed as in scope is out of scope until a <a href="../templates/change-request.html">change request</a> is approved.</p>
-<h2 id="4-baseline">4. Baseline<a class="anchor" href="#4-baseline" title="Permanent link">#</a></h2>
+<h2 id="4-baseline">4. Baseline<a class="anchor" aria-label="Link to this section" href="#4-baseline">#</a></h2>
 <p>Capture starts in week 0, before anyone sees the new tool. Full method in the <a href="../templates/baseline-capture.html">baseline capture</a>.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -161,7 +161,8 @@
 <th>How measured</th>
 <th>Period</th>
 <th>Sample size</th>
-<th>Value</th>
+<th>Pilot group value</th>
+<th>Comparison group value</th>
 <th>Agreed by</th>
 </tr>
 </thead>
@@ -174,10 +175,12 @@
 <td></td>
 <td></td>
 <td></td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="5-success-measures-agreed-before-building">5. Success measures (agreed before building)<a class="anchor" href="#5-success-measures-agreed-before-building" title="Permanent link">#</a></h2>
+<p><strong>Comparison group:</strong> who they are, how many, and how they're kept off the tool until the pilot ends. If there isn't one, say why.</p>
+<h2 id="5-success-measures-agreed-before-building">5. Success measures (agreed before building)<a class="anchor" aria-label="Link to this section" href="#5-success-measures-agreed-before-building">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -232,22 +235,24 @@
 <li>Below minimum OR any guardrail broken → stop and review</li>
 </ul>
 <p><strong>Measurement window:</strong> which weeks count for the final numbers (usually the last two).</p>
+<p><strong>How the result is reported:</strong> the pilot group's change, the comparison group's change over the same weeks, and the difference between them.</p>
+<p><strong>Guardrail noise:</strong> for each guardrail that rests on a sample, the sample size per window, the spread of one item, and the margin between baseline and minimum. If the margin is under about twice the noise of the gap (2 × spread × √(2 ÷ sample size)), write down which you'll do: widen the margin, score a bigger sample, or recheck on a bigger sample before the guardrail counts as broken. A guardrail that counts confirmed cases (such as "zero wrong answers sent") needs none of this.</p>
 <p><strong>Who decides, and when:</strong> name, meeting date.</p>
-<h2 id="6-solution">6. Solution<a class="anchor" href="#6-solution" title="Permanent link">#</a></h2>
+<h2 id="6-solution">6. Solution<a class="anchor" aria-label="Link to this section" href="#6-solution">#</a></h2>
 <ul>
 <li>Entry point / model / features / context (the four decisions from module 05, with the reason for each)</li>
 <li>Human in the loop: where a person reviews or approves</li>
 <li>Data sources and access method</li>
 <li>Architecture diagram link, <a href="../templates/solution-spec.html">solution spec</a> link, <a href="../templates/security-one-pager.html">security one pager</a> link</li>
 </ul>
-<h2 id="7-first-wave-users">7. First wave users<a class="anchor" href="#7-first-wave-users" title="Permanent link">#</a></h2>
+<h2 id="7-first-wave-users">7. First wave users<a class="anchor" aria-label="Link to this section" href="#7-first-wave-users">#</a></h2>
 <ul>
 <li>Who (names / roles), how many, why picked</li>
 <li>Onboarding: session date, length, who runs it (link the <a href="../templates/training-plan.html">training plan</a>)</li>
 <li>Office hours and feedback channel</li>
 <li>Time their manager has agreed to free up</li>
 </ul>
-<h2 id="8-timeline">8. Timeline<a class="anchor" href="#8-timeline" title="Permanent link">#</a></h2>
+<h2 id="8-timeline">8. Timeline<a class="anchor" aria-label="Link to this section" href="#8-timeline">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -290,7 +295,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="9-roles-and-time-commitment">9. Roles and time commitment<a class="anchor" href="#9-roles-and-time-commitment" title="Permanent link">#</a></h2>
+<h2 id="9-roles-and-time-commitment">9. Roles and time commitment<a class="anchor" aria-label="Link to this section" href="#9-roles-and-time-commitment">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -345,7 +350,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="10-assumptions">10. Assumptions<a class="anchor" href="#10-assumptions" title="Permanent link">#</a></h2>
+<h2 id="10-assumptions">10. Assumptions<a class="anchor" aria-label="Link to this section" href="#10-assumptions">#</a></h2>
 <p>If one of these turns out false, the plan changes. Say so the day you find out.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -365,7 +370,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="11-dependencies">11. Dependencies<a class="anchor" href="#11-dependencies" title="Permanent link">#</a></h2>
+<h2 id="11-dependencies">11. Dependencies<a class="anchor" aria-label="Link to this section" href="#11-dependencies">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -412,7 +417,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="12-commercial-terms">12. Commercial terms<a class="anchor" href="#12-commercial-terms" title="Permanent link">#</a></h2>
+<h2 id="12-commercial-terms">12. Commercial terms<a class="anchor" aria-label="Link to this section" href="#12-commercial-terms">#</a></h2>
 <p>The account team owns the contract. This section only records what the pilot runs under, so nobody is surprised.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -452,7 +457,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="13-change-control">13. Change control<a class="anchor" href="#13-change-control" title="Permanent link">#</a></h2>
+<h2 id="13-change-control">13. Change control<a class="anchor" aria-label="Link to this section" href="#13-change-control">#</a></h2>
 <ul>
 <li>Requests that change scope, measures, users or dates go on a <a href="../templates/change-request.html">change request</a></li>
 <li>The FDE writes the impact (time, cost, risk to the measures) within two working days</li>
@@ -460,7 +465,7 @@
 <li>Small fixes inside the agreed scope don't need a request. They go in the weekly update</li>
 <li>Every decision is recorded in the <a href="../templates/decision-log.html">decision log</a></li>
 </ul>
-<h2 id="14-risks">14. Risks<a class="anchor" href="#14-risks" title="Permanent link">#</a></h2>
+<h2 id="14-risks">14. Risks<a class="anchor" aria-label="Link to this section" href="#14-risks">#</a></h2>
 <p>Top three here, the rest in the <a href="../templates/risk-register.html">risk register</a>.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -478,7 +483,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="15-communication">15. Communication<a class="anchor" href="#15-communication" title="Permanent link">#</a></h2>
+<h2 id="15-communication">15. Communication<a class="anchor" aria-label="Link to this section" href="#15-communication">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -515,7 +520,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="16-sign-off">16. Sign off<a class="anchor" href="#16-sign-off" title="Permanent link">#</a></h2>
+<h2 id="16-sign-off">16. Sign off<a class="anchor" aria-label="Link to this section" href="#16-sign-off">#</a></h2>
 <p>By signing, you agree the baseline, the success measures and the decision rule above.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -588,12 +593,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

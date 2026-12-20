@@ -127,7 +127,7 @@
   }
 
   // search: titles, headings and body text; Bangla pages also match their English title
-  const modal = $("#searchModal"), input = $("#searchInput"), list = $("#searchResults");
+  const modal = $("#searchModal"), input = $("#searchInput"), list = $("#searchResults"), status = $("#searchStatus");
   let index = null, sel = 0, lastFocus = null;
   const norm = s => (s || "").normalize("NFC").toLowerCase();
   const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -160,8 +160,14 @@
     }).filter(r => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 12);
     sel = 0;
     list.innerHTML = results.map((r, i) =>
-      `<li class="${i === 0 ? "sel" : ""}"><a href="${root + r.p.u}"><strong>${esc(r.p.t)}</strong><small>${esc(r.sub || "")}</small></a></li>`
-    ).join("") || "<li><span><small>" + esc(T.none || "No matches") + "</small></span></li>";
+      `<li id="sr-${i}" role="option" aria-selected="${i === 0}" class="${i === 0 ? "sel" : ""}"><a tabindex="-1" href="${root + r.p.u}"><strong>${esc(r.p.t)}</strong><small>${esc(r.sub || "")}</small></a></li>`
+    ).join("") || "<li role=\"presentation\"><span><small>" + esc(T.none || "No matches") + "</small></span></li>";
+    mark(results.length ? 0 : -1);
+    if (status) status.textContent = results.length ? results.length + " " + (T.count || "results") : (T.none || "No matches");
+  };
+  const mark = i => {
+    $$("li", list).forEach((li, n) => { li.classList.toggle("sel", n === i); if (li.id) li.setAttribute("aria-selected", String(n === i)); });
+    i >= 0 ? input.setAttribute("aria-activedescendant", "sr-" + i) : input.removeAttribute("aria-activedescendant");
   };
   const open = async () => {
     if (!modal) return;
@@ -182,12 +188,12 @@
     if (e.key === "/" && modal?.hidden && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); open(); return; }
     if (!modal || modal.hidden) return;
     const items = $$("li", list);
-    if (e.key === "Tab") { e.preventDefault(); input.focus(); }  // keep focus inside the dialog
+    if (e.key === "Tab") { e.preventDefault(); input.focus(); }  // combobox: focus stays on the input, arrows move the option
     if (e.key === "ArrowDown") sel = Math.min(sel + 1, items.length - 1);
     if (e.key === "ArrowUp") sel = Math.max(sel - 1, 0);
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      items.forEach((li, i) => li.classList.toggle("sel", i === sel));
+      mark(sel);
       items[sel]?.scrollIntoView({ block: "nearest" });
     }
     if (e.key === "Enter") {

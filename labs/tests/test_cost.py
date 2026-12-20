@@ -55,3 +55,56 @@ def test_bad_override_is_rejected(monkeypatch):
     monkeypatch.setenv("PRICE_PER_MTOK", "3")
     with pytest.raises(common.UnknownModelPrice):
         common.price_for("my-new-model")
+
+
+# ---- the price table ----
+
+
+def test_listed_prices():
+    assert common.PRICES["claude-fable-5-2"] == (8.00, 40.00, 0.20)
+    assert common.PRICES["claude-opus-5-5"] == (4.00, 20.00, 0.20)
+    assert common.PRICES["claude-sonnet-5-5"] == (2.00, 10.00, 0.10)
+    assert common.PRICES["claude-haiku-5-5"] == (0.10, 0.50, 0.01)
+    assert common.cost_usd(usage(1_000_000, 1_000_000), "claude-fable-5-2") == pytest.approx(48.00)
+
+
+def test_haiku_short_prompt_uses_the_low_tier():
+    u = usage(input_tokens=100_000, output_tokens=1000)  # exactly 100K is still "up to 100K"
+    assert common.cost_usd(u, "claude-haiku-5-5") == pytest.approx((100_000 * 0.10 + 1000 * 0.50) / 1e6)
+
+
+def test_haiku_long_prompt_uses_the_high_tier_for_the_whole_request():
+    u = usage(input_tokens=100_001, output_tokens=1000)
+    assert common.cost_usd(u, "claude-haiku-5-5") == pytest.approx((100_001 * 0.50 + 1000 * 2.50) / 1e6)
+
+
+def test_haiku_tier_is_picked_by_the_whole_prompt_cached_tokens_included():
+    # 500 uncached tokens, but the prompt is 150,500 tokens once the cached part is counted
+    u = usage(input_tokens=500, output_tokens=1000, cache_write=50_000, cache_read=100_000)
+    expected = (500 * 0.50 + 50_000 * 0.50 * 1.25 + 100_000 * 0.05 + 1000 * 2.50) / 1e6
+    assert common.cost_usd(u, "claude-haiku-5-5") == pytest.approx(expected)
+    assert common.price_for("claude-haiku-5-5") == (0.10, 0.50, 0.01)
+    assert common.price_for("claude-haiku-5-5", 150_500) == (0.50, 2.50, 0.05)
+
+
+def test_models_without_a_long_prompt_tier_ignore_prompt_size():
+    assert common.price_for("claude-opus-5-5", 900_000) == common.price_for("claude-opus-5-5")
+
+
+# ---- reading stop_reason ----
+
+
+def test_stop_problem_names_the_two_that_matter():
+    from types import SimpleNamespace
+
+    def r(reason):
+        return SimpleNamespace(stop_reason=reason, stop_details=None)
+
+    assert common.stop_problem(r("end_turn")) is None
+    assert "cut off" in common.stop_problem(r("max_tokens"))
+    assert "declined" in common.stop_problem(r("refusal"))
+    assert "pause_turn" in common.stop_problem(r("pause_turn"))
+    assert common.stop_problem(r(None)) is not None  # no stop reason is not a finished answer
+    with pytest.raises(RuntimeError, match="cut off"):
+        common.check_stop(r("max_tokens"))
+    common.check_stop(r("end_turn"))

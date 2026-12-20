@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../templates/pilot-plan.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,7 +100,7 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রেফারেন্স</div>
-      <h1 id="pilot-plan-customer-use-case">Pilot প্ল্যান: [কাস্টমার] / [Use case]<a class="anchor" href="#pilot-plan-customer-use-case" title="Permanent link">#</a></h1>
+      <h1 id="pilot-plan-customer-use-case">Pilot প্ল্যান: [কাস্টমার] / [Use case]<a class="anchor" aria-label="এই অংশের লিংক" href="#pilot-plan-customer-use-case">#</a></h1>
 <p>এটা লেখো প্রথম সপ্তাহের শেষে, আর বানানো শুরুর আগেই সই করিয়ে নাও। তিন চার পাতার মধ্যে রাখো। কোনো অংশ ফাঁকা থাকলে সেটা বাদ দেওয়ার জিনিস না, sponsor কে জিজ্ঞেস করার প্রশ্ন। পূরণ করা উদাহরণ: <a href="../../bn/case-study/documents.html#8-pilot-plan">কেস স্টাডি ডকুমেন্ট</a>।</p>
 <p><strong>ভার্সন:</strong> 0.1  <strong>তারিখ:</strong>  <strong>Owner (FDE):</strong>  <strong>অবস্থা:</strong> খসড়া / sponsor এর কাছে / সই হয়েছে</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -121,7 +121,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="1-problem">1. সমস্যা<a class="anchor" href="#1-problem" title="Permanent link">#</a></h2>
+<h2 id="1-problem">1. সমস্যা<a class="anchor" aria-label="এই অংশের লিংক" href="#1-problem">#</a></h2>
 <ul>
 <li><strong>কাজ:</strong> ঠিক কোন কাজটা</li>
 <li><strong>এখন কে করেন:</strong> টিম, লোকসংখ্যা</li>
@@ -129,9 +129,9 @@
 <li><strong>কেন জরুরি:</strong> খরচ, দেরি, রিস্ক, মান</li>
 <li><strong>এখনই কেন:</strong> এই চাওয়ার পেছনের ডেডলাইন বা ঘটনা</li>
 </ul>
-<h2 id="2-goal">2. লক্ষ্য<a class="anchor" href="#2-goal" title="Permanent link">#</a></h2>
+<h2 id="2-goal">2. লক্ষ্য<a class="anchor" aria-label="এই অংশের লিংক" href="#2-goal">#</a></h2>
 <p>এক বাক্য, যাতে একটা সংখ্যা, একটা ইউজার দল আর একটা তারিখ থাকবে। উদাহরণ: "billing টিকেটে প্রথম reply এর খসড়া লেখার গড় সময় 9 মিনিট থেকে 4 মিনিটের নিচে নামানো, QA স্কোর না কমিয়ে, billing টিমের 12 জন agent এর জন্য, 6 সপ্তাহে।"</p>
-<h2 id="3-scope">3. Scope<a class="anchor" href="#3-scope" title="Permanent link">#</a></h2>
+<h2 id="3-scope">3. Scope<a class="anchor" aria-label="এই অংশের লিংক" href="#3-scope">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -151,7 +151,7 @@
 </tbody>
 </table></div>
 <p>Scope এর ভেতরে লেখা নেই এমন সবকিছু scope এর বাইরে, যতক্ষণ না একটা <a href="../../bn/templates/change-request.html">change request</a> অনুমোদন পায়।</p>
-<h2 id="4-baseline">4. Baseline<a class="anchor" href="#4-baseline" title="Permanent link">#</a></h2>
+<h2 id="4-baseline">4. Baseline<a class="anchor" aria-label="এই অংশের লিংক" href="#4-baseline">#</a></h2>
 <p>মাপা শুরু হয় সপ্তাহ 0 তে, কেউ নতুন tool দেখার আগে। পুরো পদ্ধতি আছে <a href="../../bn/templates/baseline-capture.html">baseline মাপা</a> তে।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -161,7 +161,8 @@
 <th>কীভাবে মাপা</th>
 <th>সময়কাল</th>
 <th>নমুনার সংখ্যা</th>
-<th>মান</th>
+<th>Pilot এর দলের মান</th>
+<th>তুলনার দলের মান</th>
 <th>কে সম্মতি দিয়েছেন</th>
 </tr>
 </thead>
@@ -174,10 +175,12 @@
 <td></td>
 <td></td>
 <td></td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="5-success-measures-agreed-before-building">5. সাফল্যের মাপ (বানানোর আগেই ঠিক করা)<a class="anchor" href="#5-success-measures-agreed-before-building" title="Permanent link">#</a></h2>
+<p><strong>তুলনার দল:</strong> কারা, কয়জন, আর pilot শেষ না হওয়া পর্যন্ত ওদের কীভাবে tool থেকে দূরে রাখা হচ্ছে। তুলনার দল না থাকলে কেন নেই সেটা লেখো।</p>
+<h2 id="5-success-measures-agreed-before-building">5. সাফল্যের মাপ (বানানোর আগেই ঠিক করা)<a class="anchor" aria-label="এই অংশের লিংক" href="#5-success-measures-agreed-before-building">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -232,22 +235,24 @@
 <li>ন্যূনতমের নিচে অথবা কোনো একটা guardrail ভেঙেছে → stop করে রিভিউ</li>
 </ul>
 <p><strong>মাপার সময়:</strong> চূড়ান্ত সংখ্যার জন্য কোন সপ্তাহগুলো ধরা হবে (সাধারণত শেষ দুই সপ্তাহ)।</p>
+<p><strong>ফলাফল যেভাবে রিপোর্ট হবে:</strong> pilot এর দলের বদল, একই সপ্তাহগুলোতে তুলনার দলের বদল, আর দুটোর মধ্যে তফাত।</p>
+<p><strong>Guardrail এর noise:</strong> যে guardrail নমুনার ওপর দাঁড়িয়ে, তার প্রতিটার জন্য: প্রতি window তে নমুনার সংখ্যা, একটা আইটেমের ছড়ানো, আর baseline ও ন্যূনতমের মাঝের margin। Margin যদি ফারাকটার noise এর মোটামুটি দ্বিগুণের কম হয় (2 × ছড়ানো × √(2 ÷ নমুনার সংখ্যা)), তাহলে লিখে রাখো কোনটা করবে: margin বাড়াবে, আরো বড় নমুনা স্কোর করবে, নাকি guardrail ভেঙেছে ধরার আগে বড় নমুনায় আবার যাচাই করবে। যে guardrail নিশ্চিত হওয়া ঘটনা গোনে (যেমন "একটাও ভুল উত্তর পাঠানো হয়নি"), তার জন্য এসবের কিছুই লাগে না।</p>
 <p><strong>কে সিদ্ধান্ত নেবেন, আর কবে:</strong> নাম, মিটিং এর তারিখ।</p>
-<h2 id="6-solution">6. Solution<a class="anchor" href="#6-solution" title="Permanent link">#</a></h2>
+<h2 id="6-solution">6. Solution<a class="anchor" aria-label="এই অংশের লিংক" href="#6-solution">#</a></h2>
 <ul>
 <li>Entry point / model / ফিচার / context (মডিউল 05 এর চার সিদ্ধান্ত, প্রতিটার কারণসহ)</li>
 <li>Human in the loop: কোথায় একজন মানুষ রিভিউ বা অনুমোদন করেন</li>
 <li>ডেটার উৎস আর access এর উপায়</li>
 <li>Architecture diagram এর লিংক, <a href="../../bn/templates/solution-spec.html">solution spec</a> এর লিংক, <a href="../../bn/templates/security-one-pager.html">সিকিউরিটি one pager</a> এর লিংক</li>
 </ul>
-<h2 id="7-first-wave-users">7. প্রথম দলের ইউজার<a class="anchor" href="#7-first-wave-users" title="Permanent link">#</a></h2>
+<h2 id="7-first-wave-users">7. প্রথম দলের ইউজার<a class="anchor" aria-label="এই অংশের লিংক" href="#7-first-wave-users">#</a></h2>
 <ul>
-<li>কারা (নাম / role), কয়জন, কেন বাছা হলো</li>
+<li>কারা (নাম / রোল), কয়জন, কেন বাছা হলো</li>
 <li>Onboarding: সেশনের তারিখ, কতক্ষণ, কে চালাবেন (<a href="../../bn/templates/training-plan.html">ট্রেনিং প্ল্যান</a> এর লিংক দাও)</li>
 <li>Office hours আর ফিডব্যাক দেওয়ার channel</li>
 <li>ওঁদের ম্যানেজার যতটা সময় ছেড়ে দিতে রাজি হয়েছেন</li>
 </ul>
-<h2 id="8-timeline">8. সময়সূচি<a class="anchor" href="#8-timeline" title="Permanent link">#</a></h2>
+<h2 id="8-timeline">8. সময়সূচি<a class="anchor" aria-label="এই অংশের লিংক" href="#8-timeline">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -290,7 +295,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="9-roles-and-time-commitment">9. Role আর সময় দেওয়ার কথা<a class="anchor" href="#9-roles-and-time-commitment" title="Permanent link">#</a></h2>
+<h2 id="9-roles-and-time-commitment">9. Role আর সময় দেওয়ার কথা<a class="anchor" aria-label="এই অংশের লিংক" href="#9-roles-and-time-commitment">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -345,7 +350,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="10-assumptions">10. যা ধরে নেওয়া হয়েছে<a class="anchor" href="#10-assumptions" title="Permanent link">#</a></h2>
+<h2 id="10-assumptions">10. যা ধরে নেওয়া হয়েছে<a class="anchor" aria-label="এই অংশের লিংক" href="#10-assumptions">#</a></h2>
 <p>এগুলোর কোনো একটা ভুল বের হলে প্ল্যান বদলাবে। যেদিন জানবে সেদিনই বলে দাও।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -365,7 +370,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="11-dependencies">11. Dependency<a class="anchor" href="#11-dependencies" title="Permanent link">#</a></h2>
+<h2 id="11-dependencies">11. Dependency<a class="anchor" aria-label="এই অংশের লিংক" href="#11-dependencies">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -412,7 +417,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="12-commercial-terms">12. ব্যবসায়িক শর্ত<a class="anchor" href="#12-commercial-terms" title="Permanent link">#</a></h2>
+<h2 id="12-commercial-terms">12. ব্যবসায়িক শর্ত<a class="anchor" aria-label="এই অংশের লিংক" href="#12-commercial-terms">#</a></h2>
 <p>চুক্তির দায়িত্ব account টিমের। এই অংশে শুধু লেখা থাকে pilot কোন শর্তে চলছে, যাতে পরে কেউ অবাক না হন।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -452,7 +457,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="13-change-control">13. Change control<a class="anchor" href="#13-change-control" title="Permanent link">#</a></h2>
+<h2 id="13-change-control">13. Change control<a class="anchor" aria-label="এই অংশের লিংক" href="#13-change-control">#</a></h2>
 <ul>
 <li>যে অনুরোধে scope, মাপ, ইউজার বা তারিখ বদলায়, সেটা যাবে একটা <a href="../../bn/templates/change-request.html">change request</a> এ</li>
 <li>FDE দুই কর্মদিবসের মধ্যে প্রভাবটা লিখে দেবেন (সময়, খরচ, মাপগুলোর ওপর রিস্ক)</li>
@@ -460,7 +465,7 @@
 <li>ঠিক করা scope এর ভেতরের ছোটখাটো fix এর জন্য request লাগে না। সেগুলো সাপ্তাহিক আপডেট এ যায়</li>
 <li>প্রতিটা সিদ্ধান্ত <a href="../../bn/templates/decision-log.html">সিদ্ধান্তের লগ</a> এ লেখা থাকে</li>
 </ul>
-<h2 id="14-risks">14. রিস্ক<a class="anchor" href="#14-risks" title="Permanent link">#</a></h2>
+<h2 id="14-risks">14. রিস্ক<a class="anchor" aria-label="এই অংশের লিংক" href="#14-risks">#</a></h2>
 <p>এখানে সবচেয়ে বড় তিনটা, বাকিগুলো <a href="../../bn/templates/risk-register.html">রিস্ক রেজিস্টার</a> এ।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -478,7 +483,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="15-communication">15. যোগাযোগ<a class="anchor" href="#15-communication" title="Permanent link">#</a></h2>
+<h2 id="15-communication">15. যোগাযোগ<a class="anchor" aria-label="এই অংশের লিংক" href="#15-communication">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -515,7 +520,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="16-sign-off">16. Sign off<a class="anchor" href="#16-sign-off" title="Permanent link">#</a></h2>
+<h2 id="16-sign-off">16. Sign off<a class="anchor" aria-label="এই অংশের লিংক" href="#16-sign-off">#</a></h2>
 <p>সই করার মানে, ওপরের baseline, সাফল্যের মাপ আর সিদ্ধান্তের নিয়মে আপনি সম্মতি দিচ্ছেন।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -588,12 +593,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

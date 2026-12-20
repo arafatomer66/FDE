@@ -29,13 +29,13 @@ This is the paperwork behind the [case study story](README.md). Each section is 
 | Prove | [16. Exec readout](#16-exec-readout) |
 | Hand over | [17. Support model](#17-support-model) · [18. Handoff](#18-handoff) · [19. Product feedback](#19-product-feedback) · [20. Internal case study](#20-internal-case-study) |
 
-Dates are written as "week N, day" so the example doesn't go stale. Week 0 is discovery. The pilot runs weeks 1 to 6.
+Dates are written as "week N, day" so the example doesn't go stale. Week 0 is the kickoff and discovery. The pilot runs weeks 1 to 6.
 
 ---
 
 ## 1. Stakeholder map
 
-Template: [stakeholder-map.md](../templates/stakeholder-map.md). Private to the FDE. Last updated: week 2, Friday.
+Template: [stakeholder-map.md](../templates/stakeholder-map.md). Private to the FDE. Last updated: week 3, Friday.
 
 | Name | Role | Part in this project | What they care about | Stance | Influence | What they need from me | How often, which channel |
 |------|------|----------------------|----------------------|--------|-----------|------------------------|--------------------------|
@@ -43,7 +43,7 @@ Template: [stakeholder-map.md](../templates/stakeholder-map.md). Private to the 
 | Marcus Oyelaran | Head of Support | Champion | Agent workload, QA score, not being embarrassed by a wrong reply | Champion | H | Fast fixes for what agents complain about | Two working sessions a week, chat daily |
 | Jo Park | Team B lead | First wave user lead | Team B's targets while they learn a new tool | Supporter | M | Queue cover during training, a quick start | Weekly, in person |
 | Priya Nair | Platform engineer | Technical owner | Not inheriting something she can't maintain | Neutral, warming | H | To be in the code from week 1, not handed it in week 6 | Pairing twice a week |
-| Tom Becker | IT security lead | Security reviewer | Customer data leaving the company, audit trail | Sceptic | H | The one pager early, straight answers, no surprises | Email, one review meeting |
+| Tom Becker | IT security lead | Security reviewer | Customer data leaving the company, audit trail | Sceptic | H | To be asked how his review works before anything is built, straight answers, no surprises | Email, one review meeting |
 | Sam Kowalski | DBA | Orders DB access | Load on the production database | Neutral | M | A read replica request he can approve quickly | Ticket, chat |
 | Elena Ruiz | QA team lead | Domain expert for evals | That AI drafts are held to the same rubric as people | Sceptic at first | M | To grade the reference replies herself | Two sessions in week 1, then weekly |
 | Li Chen | CFO | Economic buyer | That the ROI isn't vendor maths, and that "hours saved" isn't sold to her as cash | Neutral | H | The working, not just the answer. Capacity and cash kept apart | Rates check in week 1, a walk through before the readout |
@@ -74,7 +74,7 @@ Template: [stakeholder-map.md](../templates/stakeholder-map.md). Private to the 
 
 | Name | Stated concern | Likely real concern | What would move them | Next step |
 |------|----------------|---------------------|----------------------|-----------|
-| Tom Becker | "Customer data going to a third party" | Being blamed for an incident he approved | Read only tools, no auto send, masked logs, a kill switch | One pager sent week 0. Review meeting week 1 |
+| Tom Becker | "Customer data going to a third party" | Being blamed for an incident he approved | Read only tools, no auto send, masked logs, a kill switch | Questionnaire answered in week 0. One pager sent week 0, Friday. Architecture call week 1 |
 | Elena Ruiz | "AI replies will lower quality" | QA being bypassed | She grades the eval references, and QA samples AI assisted tickets with the same rubric | Two grading sessions in week 1 |
 | Three Team B agents | "I'm faster without it" | Drafts were too long and formal (they were right) | Shorter drafts in the best agents' style | Fixed in week 3 |
 
@@ -82,7 +82,7 @@ Template: [stakeholder-map.md](../templates/stakeholder-map.md). Private to the 
 
 ## 2. Kickoff agenda
 
-Template: [kickoff.md](../templates/kickoff.md). Held week 0, Monday, 10:00 to 11:00, at Harbor Freight's office. Run by Alex Rivera. Notes by Nina Brandt.
+Template: [kickoff.md](../templates/kickoff.md). Held week 0, Monday, 10:00 to 11:00, at Harbor Freight's office. Run by Alex Rivera. Notes by Nina Brandt. It was the first meeting of week 0. The use case hadn't been chosen yet, so the agenda is about where to look and how to choose, not about a workflow.
 
 **There:** Dana Whitfield, Marcus Oyelaran, Priya Nair, Tom Becker, Nina Brandt, Alex Rivera.
 
@@ -103,7 +103,7 @@ Template: [kickoff.md](../templates/kickoff.md). Held week 0, Monday, 10:00 to 1
 >
 > A two page pre read is attached. If anything in it is wrong, tell me before Monday.
 >
-> Two things I need before we meet. Priya: which systems hold tickets, orders and policies, and who owns each? Tom: a one page data flow summary is attached. Are you the right reviewer?
+> Two things I need before we meet. Priya: which systems hold tickets, orders and policies, and who owns each? Tom: I've attached one page on where the model would run (inside your own AWS account, through Amazon Bedrock). It isn't a data flow yet, because we haven't picked the workflow. Are you the right reviewer, and what steps does a review like this go through here?
 >
 > Thanks, Alex
 
@@ -115,7 +115,7 @@ Template: [kickoff.md](../templates/kickoff.md). Held week 0, Monday, 10:00 to 1
 | 10:05 | 10 | Why now | Dana | "Peak is +60% volume. Last year we hired 20 temps and quality dropped. I don't want to do that again" |
 | 10:15 | 10 | Where to look this week | Alex, Marcus | Discovery plan: COO session Monday, support lead Tuesday, two hours with Team B agents Wednesday |
 | 10:25 | 10 | How we'll choose and measure | Alex | Use the scorecard on three or four candidates. One primary measure, guardrails on quality. Dana and Marcus sign before any build |
-| 10:35 | 10 | Access, data and security | Priya, Tom | Systems named: Zendesk, orders DB (Postgres), carrier tracking API, Confluence. Tom will review the one pager this week |
+| 10:35 | 10 | Access, data and security | Priya, Tom | Systems named: Zendesk, orders DB (Postgres), carrier tracking API, Confluence. Tom's review has three steps: his questionnaire, an architecture call, his sign off. The one pager follows on Friday, once the use case is chosen |
 | 10:45 | 5 | How we'll work | Marcus | Working sessions Tuesday and Thursday 14:00. Update every Friday |
 | 10:50 | 5 | Worries, one each | Everyone | Tom: data leaving. Marcus: wrong replies. Priya: maintenance. Dana: time |
 | 10:55 | 5 | Actions read back | Alex | Below |
@@ -134,11 +134,29 @@ Template: [kickoff.md](../templates/kickoff.md). Held week 0, Monday, 10:00 to 1
 |---|--------|-------|-----|
 | 1 | Book two hours next to Team B agents | Marcus | Week 0, Tue |
 | 2 | Share Zendesk reporting access (read only) | Priya | Week 0, Tue |
-| 3 | First comments on the security one pager | Tom | Week 0, Fri |
+| 3 | Send the security questionnaire | Tom | Week 0, Wed |
 | 4 | Discovery summary and scored use cases | Alex | Week 0, Thu |
-| 5 | Confirm the pilot order form covers six weeks | Nina | Week 0, Wed |
+| 5 | Draft the pilot order form, to be signed with the pilot plan | Nina | Week 0, Wed |
+| 6 | Security one pager v0.1, once the use case is chosen | Alex | Week 0, Fri |
 
 Notes went out at 11:40 the same morning.
+
+**The paperwork behind the kickoff.** None of this is on the agenda, and all of it had to be moving before I could touch real data. Nina started it a month before I arrived. The tracker format is from [module 23](../guide/23-security-procurement-legal.md).
+
+| Track | Started | Done | How long | Owners |
+|-------|---------|------|----------|--------|
+| Mutual NDA | 5 weeks before week 0 | 4 weeks before week 0 | 1 week | Nina, Harbor Freight legal |
+| Vendor onboarding (supplier form, tax and bank details, risk tier) | 4 weeks before week 0 | Week 0, Tue | 4 weeks | Nina, Harbor Freight procurement |
+| Master services agreement | 4 weeks before week 0 | The Friday before week 0 | 4 weeks, two rounds of comments | Legal on both sides |
+| Pilot order form ($45,000 fixed, scope = the signed pilot plan) | Week 0, Wed | Week 1, Mon, signed with the plan | 4 working days, only because the master agreement was done | Nina, Dana, Li |
+| Security review, pilot scope (15 agents, read only) | Questionnaire week 0, Wed | Week 1, Fri, with two conditions | About 2 weeks from my first email to Tom | Tom, Alex |
+| Is a new data processing agreement needed? | Week 0, Thu | Week 1, Wed. Answer: no | 1 week | Legal on both sides, Nina |
+| Orders DB access (read only, one view, on the replica) | Week 0, Fri | Week 2, Mon | 6 working days against a promised 2 | Sam, Alex |
+| Security review, production scope (60 agents) | Week 4 | Week 6, Thu | 3 weeks, waiting on the load test plan | Tom, Priya, Alex |
+
+Week 0 (the kickoff and discovery) ran under the NDA and the master agreement and wasn't charged. The $45,000 pilot fee covers weeks 1 to 6.
+
+**What usually takes longer.** This was quick, and not by luck. The model ran inside Harbor Freight's own AWS account under an agreement they already had, so there was no new company processing their data and no new data processing agreement. The pilot was read only, with a person sending every reply. Harbor Freight is mid sized: one security reviewer, no AI governance board. And the account lead had started the NDA and the master agreement a month early. Change any one of those and you add weeks. A vendor hosted model that sees personal data means a data processing agreement and often a privacy assessment. A bank or a hospital adds a model risk or AI review. A large company's supplier onboarding can outlast this whole pilot. How long each step takes differs a lot between companies, so ask at the kickoff and put the answers in the tracker.
 
 ---
 
@@ -217,7 +235,7 @@ The number behind it: peak (November and December) is +60% ticket volume. The de
 | Is there one current version of each policy in Confluence? | Marcus | Week 1 |
 | Will finance accept $28 as the loaded rate? | Li Chen | Week 1 |
 
-That second question was asked and answered "yes, as far as I know". It turned out to be wrong in week 4.
+That second question was asked and answered "yes, as far as I know". I wrote the answer down and didn't open Confluence to check it myself. It turned out to be wrong in week 4.
 
 **Next steps.** Corrections by Friday noon. Baseline pulled Thursday and Friday. Draft pilot plan Monday of week 1.
 
@@ -316,11 +334,11 @@ Template: [use-case-scorecard.md](../templates/use-case-scorecard.md). Scored we
 
 Template: [baseline-capture.md](../templates/baseline-capture.md). Captured week 0, Thursday and Friday, by Alex Rivera and Priya Nair.
 
-**Use case:** draft replies, WISMO and damaged item. **Group measured:** Team B, 15 agents. **Period:** the 2 weeks before week 0. **Method agreed by:** Dana Whitfield, Marcus Oyelaran.
+**Use case:** draft replies, WISMO and damaged item. **Group measured:** Team B, 15 agents (the pilot group), and Teams A, C and D, 45 agents (the comparison group, who don't get the tool during the pilot). **Period:** the 2 weeks before week 0. **Method agreed by:** Dana Whitfield, Marcus Oyelaran.
 
 **Method.**
 
-- [x] System data: 2 weeks of historical Zendesk timestamps for Team B
+- [x] System data: 2 weeks of historical Zendesk timestamps, for Team B and for the comparison group
 - [ ] Time study (only the 14 tickets used for the process map, not part of the baseline)
 - [ ] Self logging
 - [x] Quality sample: existing QA scores for the same 2 weeks
@@ -340,24 +358,29 @@ Why this method: the history already existed, so the baseline took two days inst
 
 **Metrics.**
 
-| Metric | Source | Sample size | Value | Notes |
-|--------|--------|-------------|-------|-------|
-| Avg handle time, WISMO | Zendesk | about 1,750 tickets | 7.8 min | |
-| Avg handle time, damaged item | Zendesk | about 650 tickets | 11.4 min | |
-| Avg handle time, all in scope | Calculated | about 2,400 tickets | 8.8 min | Weighted by the monthly mix: (15,200 × 7.8 + 5,600 × 11.4) ÷ 20,800 = 8.77 |
-| Tickets per agent per day | Zendesk | 15 agents | about 32, all types | 40,000 ÷ 60 agents ÷ 21 working days |
-| QA score, in scope tickets | QA tool | about 120 scored tickets | 86 / 100 | 5% sample of 2,400 |
-| Reopen rate within 7 days | Zendesk | about 2,400 tickets | 9% | |
-| Cost per in scope ticket | Calculated | | about $4.09 | 8.77 min ÷ 60 × $28 |
-| Agent effort (5 = painful) | Survey | 15 of 15 | 3.9 | |
+| Metric | Source | Team B sample | Team B value | Comparison group sample | Comparison group value | Notes |
+|--------|--------|---------------|--------------|-------------------------|------------------------|-------|
+| Avg handle time, WISMO | Zendesk | about 1,750 tickets | 7.8 min | about 5,250 tickets | 7.9 min | |
+| Avg handle time, damaged item | Zendesk | about 650 tickets | 11.4 min | about 1,950 tickets | 11.6 min | |
+| Avg handle time, all in scope | Calculated | about 2,400 tickets | 8.8 min | about 7,200 tickets | 8.9 min | Weighted by the monthly mix. Team B: (15,200 × 7.8 + 5,600 × 11.4) ÷ 20,800 = 8.77. Comparison: (15,200 × 7.9 + 5,600 × 11.6) ÷ 20,800 = 8.90 |
+| Tickets per agent per day | Zendesk | 15 agents | about 32, all types | 45 agents | about 32, all types | 40,000 ÷ 60 agents ÷ 21 working days |
+| QA score, in scope tickets | QA tool | about 120 scored tickets | 86 / 100 | about 360 scored tickets | 86 / 100 | 5% sample. Spread: the standard deviation of one ticket's score is 12 points |
+| Reopen rate within 7 days | Zendesk | about 2,400 tickets | 9% | about 7,200 tickets | 9% | |
+| Cost per in scope ticket | Calculated | | about $4.09 | | | 8.77 min ÷ 60 × $28 |
+| Agent effort (5 = painful) | Survey | 15 of 15 | 3.9 | Not surveyed | | |
 
-**Comparison plan.** Same 15 people before and after. Final numbers from weeks 5 and 6, same saved report, same definitions, all in scope tickets whether the draft was used or not.
+**Comparison plan.** Two comparisons, and the result needs both.
+
+- **Team B before and after.** The same 15 people. Final numbers from weeks 5 and 6, same saved report, same definitions, all in scope tickets whether the draft was used or not
+- **A comparison group over the same weeks.** Teams A, C and D do the same work and don't get the button until the rollout (a Zendesk group controls who sees it). Priya runs the same report for them over the same two windows. If their numbers move, something other than the tool moved them: a quiet fortnight, a carrier strike, a policy change
+- **What I report.** Team B's change minus the comparison group's change. A before and after on its own can't tell the tool from the calendar
 
 **Caveats.**
 
 | Possible distortion | Applies? | What we'll do |
 |---------------------|----------|---------------|
-| Seasonality | A little. Baseline and pilot are both outside peak | Note it. The peak projection is labelled an estimate |
+| Seasonality | A little. Baseline and pilot are both outside peak | The comparison group covers the same weeks, so a seasonal shift shows up there too. The peak projection is labelled an estimate |
+| The comparison group isn't identical to Team B | Yes. Team B volunteered, and its baseline is slightly lower (7.8 against 7.9 minutes) | Compare changes, not levels |
 | Staffing changes | No. Same 15 agents | |
 | Other changes in the same weeks | A macro refresh was planned for week 3 | Marcus moved it to after the pilot |
 | People know they're measured | Not for the baseline (historical). Yes for the pilot | Use weeks 5 and 6, when the novelty has worn off |
@@ -389,7 +412,8 @@ The week 1 estimate version used the target instead of a result: a 30% cut on 8.
 |-------|-------|-----------|--------|
 | In scope tickets a month | 20,800 (15,200 WISMO + 5,600 damaged) | M | Zendesk |
 | Minutes per ticket before | 7.8 WISMO, 11.4 damaged | M | Baseline |
-| Minutes per ticket after | 4.6 WISMO, 7.9 damaged | M | Weeks 5 and 6, all in scope tickets |
+| Minutes per ticket after | 4.6 WISMO, 7.9 damaged | M | Weeks 5 and 6, all in scope tickets, Team B |
+| Drift in the comparison group over the same weeks | −0.1 min WISMO, +0.2 min damaged | M | Teams A, C and D, same report. See the note under the benefit table |
 | Share of eligible tickets where the draft was used | 70% | M | App log, weeks 5 and 6 |
 | Loaded hourly cost of an agent | $28 | T | Li Chen |
 | Productive hours per agent per month | 140 | E | A full time month less breaks, meetings and training. Agreed with Marcus |
@@ -411,13 +435,15 @@ The week 1 estimate version used the target instead of a result: a 30% cut on 8.
 
 The use rate is already inside these numbers, because the "after" times cover every in scope ticket, drafted or not. Split out: 3.28 ÷ 0.70 = 4.69 minutes saved per drafted ticket, and 20,800 × 0.70 × 4.69 = 68,240 minutes, give or take rounding. I haven't applied the 70% a second time.
 
+These are Team B's before and after figures. The comparison group moved by −0.1 minutes on WISMO and +0.2 on damaged item over the same weeks. Netting that off gives (3.2 − 0.1) × 15,200 + (3.5 + 0.2) × 5,600 = 47,120 + 20,720 = 67,840 minutes, which is 400 minutes (0.6%) under the 68,240 above. Movements that small in the comparison group are noise, so I've kept the plain before and after figure here and said so. If the comparison group had moved by more than about a tenth of Team B's change, I'd have used the difference.
+
 **Capacity or cash?**
 
 | Benefit | Amount | Type | What has to happen | Who owns it |
 |---------|--------|------|--------------------|-------------|
 | Hours freed in a normal month | 1,137 hours, $31,845 | Capacity | Agents use the time on harder tickets and the backlog | Marcus |
 | Temps not hired at peak | 13 fewer × 2 months × $3,500 = $91,000 a year | Cash | Dana actually approves 7 temps instead of 20 | Dana |
-| QA score up 2 points, effort survey 3.9 → 2.6 | Not valued in money | | | |
+| QA score held (88 against 86), effort survey 3.9 → 2.6 | Not valued in money | | | |
 
 **Costs.**
 
@@ -437,21 +463,23 @@ The use rate is already inside these numbers, because the "after" times cover ev
 |------|---------|--------|
 | Net benefit a month (capacity view) | $31,845 − $1,900 | $29,945 |
 | Payback (capacity view) | $90,000 ÷ $29,945 | 3.0 months |
-| Year one cost | $90,000 + 12 × $1,900 | $112,805 |
-| Year one cash view | $91,000 temp cost avoided − $112,805 | −$21,805 |
-| Year two cash view | $91,000 − 12 × $1,900 | +$68,195 |
+| Year one cost | $90,000 + 12 × $1,900 = $90,000 + $22,800 | $112,800 |
+| Year one cash view | $91,000 temp cost avoided − $112,800 | −$21,800 |
+| Year two cash view | $91,000 − $22,800 | +$68,200 |
 
 **Sensitivity.**
 
 | Scenario | Hours a month | Value a month | Run cost | Net a month | Payback (months) | FTE normal / peak |
 |----------|---------------|---------------|----------|-------------|------------------|-------------------|
 | As measured | 1,137 | $31,845 | $1,900 | $29,945 | 3.0 | 8.1 / 13.0 |
-| Half the saving (1.64 min) | 569 | $15,923 | $1,900 | $14,022 | 6.4 | 4.1 / 6.5 |
-| Half the adoption (35% draft use) | 569 | $15,923 | $1,700 | $14,222 | 6.3 | 4.1 / 6.5 |
+| Half the saving (1.64 min) | 569 | $15,923 | $1,900 | $14,023 | 6.4 | 4.1 / 6.5 |
+| Half the adoption (35% draft use) | 569 | $15,923 | $1,700 | $14,223 | 6.3 | 4.1 / 6.5 |
 | Both | 284 | $7,961 | $1,700 | $6,261 | 14.4 | 2.0 / 3.2 |
-| Model cost doubles | 1,137 | $31,845 | $2,301 | $29,545 | 3.0 | 8.1 / 13.0 |
+| Model cost doubles | 1,137 | $31,845 | $2,300 | $29,545 | 3.0 | 8.1 / 13.0 |
 
-On the capacity view the case holds in the first three rows (payback inside 7 months) and gets thin if both things go wrong at once (14.4 months). On the cash view it does not pay back in year one even as measured: $91,000 of temp hiring avoided against a $112,805 year one cost. It pays back in cash in year two, when the cost is only the $22,805 run cost. At half the saving (6 fewer temps, $42,000 a year) the cash case takes nearly five years ($42,000 − $22,805 = $19,195 a year against $90,000). Li Chen asked for exactly this split.
+How each row is worked: value = hours × $28, using the unrounded hours (1,137.33, 568.67, 284.33). Run cost = model usage + $300 + $1,200, where model usage is $400 at 70% draft use, $200 at 35% and $800 if the price doubles. Net = value − run cost. Payback = $90,000 ÷ net.
+
+On the capacity view the case holds in the first three rows (payback inside 7 months) and gets thin if both things go wrong at once (14.4 months). On the cash view it does not pay back in year one even as measured: $91,000 of temp hiring avoided against a $112,800 year one cost. It pays back in cash in year two, when the cost is only the $22,800 run cost. At half the saving (6 fewer temps, $42,000 a year) the cash case takes nearly five years ($42,000 − $22,800 = $19,200 a year against $90,000). Li Chen asked for exactly this split.
 
 **Risks to the numbers.**
 
@@ -479,7 +507,7 @@ Template: [pilot-plan.md](../templates/pilot-plan.md).
 | Version | Date | What changed | Changed by |
 |---------|------|--------------|------------|
 | 0.1 | Week 0, Fri | First draft | Alex Rivera |
-| 1.0 | Week 1, Mon | Reopen guardrail added at Marcus's request. Signed | Alex Rivera |
+| 1.0 | Week 1, Mon | Reopen guardrail added at Marcus's request. Comparison group and the QA recheck rule added after Li Chen asked how we'd know it wasn't just a quiet fortnight. Signed | Alex Rivera |
 
 ### 1. Problem
 
@@ -502,7 +530,7 @@ Cut average handle time on WISMO and damaged item tickets by at least 30%, with 
 | Email and chat | Phone |
 | Order and live tracking lookup, read only | Refunds, replacements or any write to the orders system |
 | Draft with the policy cited, agent edits and sends | Ticket routing |
-| Team B, 15 agents | Teams A, C and D |
+| Team B, 15 agents | Teams A, C and D (they are the comparison group: measured, no button) |
 
 ### 4. Baseline
 
@@ -515,6 +543,8 @@ Captured in week 0 from 2 weeks of historical Zendesk timestamps and QA scores f
 | QA score | QA rubric, 5% sample | Same | about 120 | 86 / 100 | Dana, Marcus, Elena |
 | Reopen rate within 7 days | Zendesk | Same | about 2,400 | 9% | Dana, Marcus |
 | Agent effort (5 = painful) | Survey | Week 0, Fri | 15 | 3.9 | Marcus |
+
+The comparison group (Teams A, C and D, 45 agents) is measured with the same report over the same 2 weeks: 7.9 minutes WISMO, 11.6 damaged item, QA 86, reopen rate 9%.
 
 ### 5. Success measures (agreed before building)
 
@@ -537,6 +567,10 @@ For a guardrail, the minimum is the limit. Cross it and the guardrail is broken.
 For this pilot: "scale" means all 60 agents before November. "Adjust and extend" means 3 more weeks with fixes. "Stop and review" means the button is switched off and we write up why.
 
 **Measurement window:** weeks 5 and 6, every in scope ticket Team B handles, whether the draft was used or not.
+
+**Comparison group:** Teams A, C and D, same report, same two windows, no button. The readout shows Team B's change, the comparison group's change, and the difference.
+
+**Guardrail noise.** The QA guardrail rests on a sample, about 120 scored tickets per window, and a sample wobbles. One ticket's score has a standard deviation of 12 points, so a window's average is good to about 12 ÷ √120 = 1.1 points, and the gap between two windows to about 1.1 × √2 = 1.5 points. The limit is 2 points under the baseline, which is only 2 ÷ 1.5 = 1.3 of those. With no real change in quality at all, a reading under 84 would turn up by chance about one time in ten. So for this guardrail only: a reading under 84 triggers a recheck before it triggers the stop. Elena's team scores 170 more in scope tickets from each window (290 each) within two working days. On 290 the gap is good to about 1.0 point, a 2 point drop is 2 of those, and chance alone gives that about one time in forty. Still under 84 on the larger sample means broken. The wrong info guardrail is a count of confirmed cases, not a sample, so one case breaks it and there is nothing to recheck. The reopen rate is counted on all 2,400 tickets, where a 1 point rise is about 1.2 times its own wobble (0.8 points), so it gets the same care as QA: a reading over 10% is checked against the next two weeks before it counts as broken.
 
 **Who decides, and when:** Dana Whitfield, at the readout in week 6.
 
@@ -588,7 +622,7 @@ For this pilot: "scale" means all 60 agents before November. "Adjust and extend"
 | 3 | Confluence holds one current version of each policy | Marcus | Restrict retrieval to a vetted set of pages |
 | 4 | Team B's ticket mix is like the other teams' | Marcus | Say so at the readout and discount the projection |
 
-Assumption 3 turned out false in week 4.
+Assumption 3 turned out false in week 4. Marcus confirmed it in good faith. I never opened Confluence to look, and an assumption that rests on one person's "as far as I know" should have been tested in week 1.
 
 ### 11. Dependencies
 
@@ -606,8 +640,8 @@ Fictional terms. The account team owns the contract.
 
 | Item | Agreed |
 |------|--------|
-| Order form | Pilot order form signed by Dana Whitfield before week 0 |
-| Pilot fee | $45,000 fixed, covering weeks 0 to 6 |
+| Order form | Pilot order form signed by Dana Whitfield and Li Chen in week 1, Monday, with this plan attached as the scope. It sits under the master services agreement signed the Friday before week 0 |
+| Pilot fee | $45,000 fixed, covering weeks 1 to 6. Week 0 (kickoff and discovery) was not charged |
 | Usage during the pilot | Billed by AWS to Harbor Freight's own account. A $500 budget alert for the pilot |
 | If "scale" | Rollout services $27,000 fixed. Model usage is billed by AWS to Harbor Freight's own account |
 | If "stop" | Nothing further owed. Pilot logs and the eval set deleted within 30 days on request |
@@ -706,7 +740,7 @@ Agents spend 7.8 minutes on a WISMO ticket and 11.4 on a damaged item ticket, mo
 - **Sidebar app** in Zendesk (their framework for sidebar apps). Shows the button, the facts and the draft
 - **Draft service**: a small backend in Harbor Freight's AWS account. Holds the prompt, calls the tools, calls the model, validates the output
 - **Tools** (all read only): `get_order`, `get_tracking`, `search_policies`
-- **Policy index**: built nightly from the "Support Policies: Current" Confluence space only (changed in week 4)
+- **Policy index**: built nightly from the "Support Policies: Current" Confluence space only (changed in week 4. Before that it indexed every space with support policies in it, including an old one nobody had archived)
 - **Model**: the mid tier Claude model, called through Amazon Bedrock in Harbor Freight's AWS account
 - **Business rules in code, not in the prompt**: which ticket categories are eligible, the "can't send" rule, the row limit on order lookups, the confidence threshold for the banner
 - **Human in the loop**: every draft, always
@@ -807,7 +841,7 @@ Sending. Refunds or any write. Other ticket types. Phone. Routing. Languages oth
 
 ## 10. Security one pager
 
-Template: [security-one-pager.md](../templates/security-one-pager.md). Version 1.1 (week 4). Author: Alex Rivera. Reviewer: Tom Becker. Status: approved for pilot, week 1, Friday. This is a fictional example, so the contract answers in the "Model and provider" table are left as pointers to where the real answer comes from. In a real one pager you quote the clause.
+Template: [security-one-pager.md](../templates/security-one-pager.md). Version 1.1 (week 4). Author: Alex Rivera. Reviewer: Tom Becker. First version (0.1) sent to Tom in week 0, Friday, the day the use case was chosen. Status: approved for pilot, week 1, Friday. This is a fictional example, so the contract answers in the "Model and provider" table are left as pointers to where the real answer comes from. In a real one pager you quote the clause.
 
 **What it does.** Adds a "Draft reply" button to Zendesk for WISMO and damaged item tickets. It reads the order and its tracking status, finds the relevant support policy, and writes a draft. A support agent reads, edits and sends every reply. The app cannot send anything.
 
@@ -919,16 +953,16 @@ Template: [risk-register.md](../templates/risk-register.md). Owner: Alex Rivera.
 | # | Risk | Date raised | L | I | Trigger | Mitigation | Owner | Status | Last reviewed |
 |---|------|-------------|---|---|---------|------------|-------|--------|---------------|
 | 1 | Orders DB access delayed | Wk 0, Fri | M | H | No credentials by week 1, Tue | Requested in week 0. Sample export as fallback | Alex, Sam | Happened (issue 1). Closed | Wk 2 |
-| 2 | Security review outlasts the pilot | Wk 0, Mon | M | H | No comments by week 0, Fri | One pager sent at kickoff. Named reviewer | Alex, Tom | Closed. Approved week 1 | Wk 2 |
+| 2 | Security review outlasts the pilot | Wk 0, Mon | M | H | No questionnaire by week 0, Wed | Review steps asked for before the kickoff. Named reviewer. One pager sent week 0, Fri | Alex, Tom | Closed. Pilot scope approved week 1. Production scope approved week 6 | Wk 6 |
 | 3 | Low agent adoption | Wk 0, Fri | M | H | Draft use under 50% in week 2 | In Zendesk. Fix the top complaint weekly | Marcus, Alex | Triggered week 2 (41%). Mitigated week 3 (67%) | Wk 6 |
 | 4 | Draft states the wrong policy or order fact | Wk 0, Fri | M | H | Any agent report or QA finding | Agent review. Citations. Evals | Alex, Elena | Happened (issue 2). Mitigated | Wk 6 |
 | 5 | Scope creep | Wk 1, Mon | H | M | A second "can it also" in a week | Out of scope list. Change requests | Alex | Triggered week 5. Handled by CR-001 | Wk 6 |
 | 6 | Marcus pulled onto peak planning | Wk 1, Mon | M | H | Two missed sessions | Jo Park as backup | Alex | Open, watching | Wk 6 |
-| 7 | Baseline disputed at the readout | Wk 0, Fri | L | H | A question about the method | Method signed with the plan. Saved report | Alex, Priya | Closed | Wk 6 |
+| 7 | Baseline disputed at the readout | Wk 0, Fri | L | H | A question about the method | Method signed with the plan. Saved report. Comparison group over the same weeks | Alex, Priya | Closed | Wk 6 |
 | 8 | Prompt injection through ticket text | Wk 0, Mon | L | H | A red team case fails. Odd tool calls in logs | Read only tools. Validation. No send | Alex, Tom | Open, watching | Wk 6 |
 | 9 | Cost above forecast | Wk 1, Mon | L | M | Over $0.05 per draft two weeks running | Mid tier model. Weekly cost check | Alex | Closed. About $0.03 | Wk 6 |
 | 10 | Other teams adopt less than Team B | Wk 5, Thu | M | H | Wave 1 draft use under 50% after two weeks | Floor champions from Team B. Measure wave 1 before fixing the temp number | Marcus | Open | Wk 6 |
-| 11 | Policy pages change and the index goes stale | Wk 4, Wed | M | H | A cited page is older than the live one | Nightly rebuild. Current space only. Policy owners tell Priya | Priya | Open, handed over | Wk 6 |
+| 11 | Policy pages change and the index goes stale | Wk 4, Wed | M | H | A cited page is older than the live one | Nightly rebuild. Current space only. The old space archived. Policy owners tell Priya | Priya | Open, handed over | Wk 6 |
 
 **Issues (risks that happened).**
 
@@ -947,11 +981,11 @@ Template: [decision-log.md](../templates/decision-log.md). Kept by Alex Rivera i
 |---|------|----------|--------------------|--------------|------------|-----------|------------------|
 | D1 | Wk 0, Mon | Nothing is sent to a customer automatically | Auto send for simple cases. Agent sends everything | A wrong reply with nobody to catch it is the one outcome nobody would accept | Dana Whitfield | Tom, Marcus | Active. Revisit only with a new security review |
 | D2 | Wk 0, Fri | Pilot draft replies for WISMO and damaged item tickets | Fully automatic replies (59, risk red flag). Auto routing (72). Claim call summaries (51) | Highest score (83), 52% of volume, a person catches mistakes | Dana Whitfield | Marcus, Alex | Active |
-| D3 | Wk 1, Mon | Baseline is 2 weeks of historical Zendesk timestamps and QA scores for Team B. Final numbers from weeks 5 and 6, all in scope tickets | A fresh 2 week time study. Self logging | Already exists, costs nothing, can't be changed by being watched | Dana Whitfield, Marcus Oyelaran | Elena, Priya | Active |
+| D3 | Wk 1, Mon | Baseline is 2 weeks of historical Zendesk timestamps and QA scores for Team B. Final numbers from weeks 5 and 6, all in scope tickets. Teams A, C and D are measured over the same windows as a comparison group | A fresh 2 week time study. Self logging. Team B before and after with no comparison group | Already exists, costs nothing, can't be changed by being watched. The comparison group shows whether anything other than the tool moved the numbers | Dana Whitfield, Marcus Oyelaran | Elena, Priya | Active |
 | D4 | Wk 1, Mon | Success measures and the decision rule as in the pilot plan, section 5 | Handle time only. Handle time plus guardrails | Speed without a quality floor would be a bad trade | Dana Whitfield | Marcus, Elena | Active |
 | D5 | Wk 1, Fri | Ship on the mid tier model | Top tier (137 of 150). Mid tier (136 of 150) | Within 1 point on the eval, about half the cost | Alex Rivera | Priya | Revisit at the readout. Kept |
 | D6 | Wk 3, Tue | Rewrite the draft style: shorter, using three real replies from the best agents as examples | Leave as is. Let each agent set a style. One house style from the best agents | Top complaint was "too long and too formal". Draft use was 41% | Marcus Oyelaran | Jo, Team B | Active. Draft use 67% by Friday |
-| D7 | Wk 4, Wed | Limit retrieval to the "Support Policies: Current" space | Index everything and rank by date. Current space only. A hand picked list | Two versions of a policy existed. Limiting the source is simple and can be checked | Alex Rivera | Marcus, Tom, Dana (told the same day) | Active. Policy owners must archive old pages |
+| D7 | Wk 4, Wed | Limit retrieval to the "Support Policies: Current" space | Index everything and rank by date. Current space only. A hand picked list | Two versions of the damage policy were in the index: the current one, and a superseded one in an old space nobody had archived. Limiting the source is simple and can be checked | Alex Rivera | Marcus, Tom, Dana (told the same day) | Active. Marcus's team must archive the old space and keep old versions out of the current one |
 | D8 | Wk 5, Thu | Defer auto routing to phase 2 (CR-001) | Add it now. Defer. A smaller version for Team B | It would move the readout by about 3 weeks and change the measure mid pilot | Dana Whitfield | Marcus, Alex | Phase 2 list, scored 72 |
 | D9 | Wk 6, Thu | Scale to all 60 agents in two waves before November | Scale. Extend. Stop | Target met and every guardrail held | Dana Whitfield | Marcus, Li, Tom, Priya | Active |
 
@@ -973,7 +1007,7 @@ Template: [weekly-status.md](../templates/weekly-status.md). The week of the pol
 
 | Decision | From whom | By when | If it slips |
 |----------|-----------|---------|-------------|
-| Name one owner for archiving old policy pages in Confluence | Marcus | Week 5, Wed | The same kind of error can come back when the next policy changes |
+| Name one owner for archiving the old policy space in Confluence, and for keeping old versions out of the current one | Marcus | Week 5, Wed | The same kind of error can come back when the next policy changes |
 
 **Numbers.**
 
@@ -988,6 +1022,8 @@ Template: [weekly-status.md](../templates/weekly-status.md). The week of the pol
 | Draft use, share of eligible tickets | n/a | (none) | 68% | 67% | Up |
 | Eval score | n/a | ≥ 88% | 143 of 151 (94.7%) | 141 of 150 (94.0%) | Up |
 | Cost per draft | n/a | < $0.05 | about $0.03 | about $0.03 | Flat |
+
+Comparison group this week (Teams A, C and D, no button): WISMO 7.9 minutes, damaged item 11.7, QA 86. Nothing there that would explain Team B's change.
 
 **Done this week.**
 
@@ -1005,10 +1041,10 @@ Template: [weekly-status.md](../templates/weekly-status.md). The week of the pol
 
 | Risk | Since | What I'm doing | Help needed |
 |------|-------|----------------|-------------|
-| Old policy pages in Confluence | Wed | Retrieval now reads the current space only | An owner for archiving (see decisions) |
+| An old policy space in Confluence that was never archived | Wed | Retrieval now reads the current space only | An owner for archiving (see decisions) |
 | Damaged item handle time short of target | Wk 3 | Agents still look for photos by hand. Adding "photos attached: yes / no" to the facts panel | None |
 
-**Bad news.** On Wednesday morning a draft on a damaged item ticket told the customer they had 24 hours to report damage. The policy changed to 48 hours in the spring. The agent noticed, corrected it and flagged it in the channel. I phoned Dana at 11:30. Cause: Confluence held two versions of the damage policy and the index had both. By Thursday noon, retrieval was limited to the "Support Policies: Current" space, the ticket was added to the eval set as case 151, and Elena's team had checked every damaged item reply Team B sent since go live (about 650). None quoted 24 hours. Logged as issue 2 in the risk register.
+**Bad news.** On Wednesday morning a draft on a damaged item ticket told the customer they had 24 hours to report damage. The policy changed to 48 hours in the spring. The agent noticed, corrected it and flagged it in the channel. I phoned Dana at 11:30. Cause: Confluence held two versions of the damage policy and the index had both. The current one is in the "Support Policies: Current" space. The old one sits in an earlier space that was never archived when the policies were rewritten. In discovery I asked whether there was one current version of each policy, was told yes, and didn't check. That part is on me. By Thursday noon, retrieval was limited to the "Support Policies: Current" space, the ticket was added to the eval set as case 151, and Elena's team had checked every damaged item reply Team B sent since go live (about 650). None quoted 24 hours. Logged as issue 2 in the risk register.
 
 **Scope.** No new requests this week.
 
@@ -1145,7 +1181,7 @@ Template: [exec-readout.md](../templates/exec-readout.md). Week 6, Thursday, 30 
 | | |
 |---|---|
 | **We set out to** | Cut average handle time on WISMO and damaged item tickets by at least 30%, with no drop in QA score, for the 15 agents of Team B, in 6 weeks |
-| **Result** | WISMO −41%, damaged item −31%. QA up 2 points. Every guardrail held |
+| **Result** | WISMO −41%, damaged item −31%, while the other three teams stayed flat. QA held (88 against 86). Every guardrail held |
 | **Recommendation** | Scale to all 60 agents in two waves before November |
 | **We need from you today** | The decision, $27,000 for rollout services, and a number for peak temp hiring |
 
@@ -1168,11 +1204,24 @@ Signed by Dana and Marcus in week 1, before any build. Decision rule: target met
 - **Also:** agents used the draft on 70% of eligible tickets. Effort survey went from 3.9 to 2.6
 - **Decision rule says:** scale
 
+**Was it the tool, or the fortnight?** Teams A, C and D did the same work over the same weeks without the button. Same report, same definitions.
+
+| Metric | Team B before | Team B weeks 5 and 6 | Team B change | Teams A, C, D before | Teams A, C, D weeks 5 and 6 | Their change | Difference |
+|--------|---------------|----------------------|---------------|----------------------|-----------------------------|--------------|------------|
+| Handle time, WISMO | 7.8 min | 4.6 min | −3.2 | 7.9 min | 7.8 min | −0.1 | −3.1 min |
+| Handle time, damaged item | 11.4 min | 7.9 min | −3.5 | 11.6 min | 11.8 min | +0.2 | −3.7 min |
+| QA score | 86 | 88 | +2 | 86 | 86 | 0 | +2 |
+| Reopen rate | 9% | 8% | −1 point | 9% | 9% | 0 | −1 point |
+
+- **Sample sizes:** Team B about 2,400 in scope tickets and 120 QA scores per window. Comparison group about 7,200 tickets and 360 QA scores per window
+- **What it shows:** the comparison group barely moved, so the baseline didn't drift and the change is Team B's. Netting off their movement gives 3.1 and 3.7 minutes instead of 3.2 and 3.5, which is 67,840 minutes a month across all teams instead of 68,240. That 0.6% is noise, so the money below uses Team B's plain before and after
+- **What it doesn't show:** that QA improved. Plus 2 on about 120 scores is inside the sampling noise worked out in the [pilot plan](#8-pilot-plan), section 5. The honest reading is "quality held", which is all the guardrail asked for
+
 ### What didn't go well
 
 | What happened | Impact | What we did | Still open? |
 |---------------|--------|-------------|-------------|
-| Week 4: a draft quoted the old 24 hour damage window, not 48 hours | One draft, caught by the agent. Nothing wrong sent | Retrieval limited to current policies. Case added to the evals. About 650 sent replies checked | Old pages still need an owner to archive them |
+| Week 4: a draft quoted the old 24 hour damage window, not 48 hours | One draft, caught by the agent. Nothing wrong sent | Retrieval limited to the current policy space. Case added to the evals. About 650 sent replies checked | The old policy space still needs an owner to archive it |
 | Week 2: three agents ignored it, draft use 41% | Slow start | Shorter drafts in the best agents' style. 67% by the end of week 3 | Two agents are still under 60% |
 | Orders DB access took 6 working days, not 2 | None, built on a sample export | Chased, escalated to Marcus | Closed |
 | Damaged item only just cleared the target | 31% against 30% | "Photos attached" added to the facts panel | Watch it in wave 1 |
@@ -1192,7 +1241,7 @@ Fictional rates, confirmed by Li Chen. Working in the [business case](#7-busines
 | | |
 |---|---|
 | In scope tickets a month, all teams | 20,800 |
-| Average saving per in scope ticket | 3.28 min (at 70% draft use) |
+| Average saving per in scope ticket | 3.28 min (at 70% draft use). Team B before and after. 3.26 net of the comparison group |
 | Hours saved a month | 1,137 |
 | Full time equivalents | 8.1 in a normal month, 13.0 at peak volume |
 | Value of those hours (capacity) | $31,845 a month |
@@ -1425,7 +1474,7 @@ Template: [product-feedback.md](../templates/product-feedback.md). Goes to the p
 **Detail for item 1.**
 
 - **The customer was trying to:** let drafts cite support policy
-- **What happened:** the index included an archived page with a 24 hour damage window. The current policy is 48 hours
+- **What happened:** the index included a superseded page with a 24 hour damage window, from an old space that nobody had archived. The current policy is 48 hours
 - **What should happen:** the starter kit should make you choose what counts as current, and the citation should show a date by default
 - **Who else hits this:** any customer with a wiki. I'd expect most of them
 - **What I built:** a source allow list and a "last updated" field on each citation. Both are generic
@@ -1445,7 +1494,7 @@ Template: [product-feedback.md](../templates/product-feedback.md). Goes to the p
 | Route tickets automatically | Head of Support | Twice | About 1 in 10 tickets lands in the wrong queue |
 | Drafts that "sound like me" | Experienced agents | Several times | One house style doesn't fit everyone |
 
-**What I learned about this kind of customer.** A mid sized operations company with a small IT team. The security review took one week because the one pager arrived before the reviewer asked. The database access took three times longer than promised, for no reason other than a queue.
+**What I learned about this kind of customer.** A mid sized operations company with a small IT team. Approval for a limited, read only pilot took about two weeks from my first email, because I asked for the review steps before the kickoff and the one pager arrived the day the use case was chosen. Approval for production took until week 6. The database access took three times longer than promised, for no reason other than a queue.
 
 ---
 
@@ -1453,7 +1502,7 @@ Template: [product-feedback.md](../templates/product-feedback.md). Goes to the p
 
 Template: [internal-case-study.md](../templates/internal-case-study.md). For the vendor's own FDE team. Not shareable outside without Harbor Freight's approval.
 
-**In one paragraph.** A logistics company with 60 support agents asked for "AI in customer support". In one week of discovery that became draft replies for two ticket types, with an agent sending every one. A six week pilot with 15 agents cut handle time by 41% and 31% with QA up 2 points. The sponsor decided to scale to all 60 before peak season.
+**In one paragraph.** A logistics company with 60 support agents asked for "AI in customer support". In one week of discovery that became draft replies for two ticket types, with an agent sending every one. A six week pilot with 15 agents cut handle time by 41% and 31% while the other 45 agents stayed flat, with QA holding (86 to 88). The sponsor decided to scale to all 60 before peak season.
 
 **Facts.**
 
@@ -1480,6 +1529,8 @@ Template: [internal-case-study.md](../templates/internal-case-study.md). For the
 | Wrong info sent | n/a | 0 | 0 |
 | Agents at ≥ 60% draft use | n/a | 80% | 87% (13 of 15) |
 
+Over the same weeks the comparison group (Teams A, C and D, no tool) went from 7.9 to 7.8 minutes on WISMO and from 11.6 to 11.8 on damaged item, with QA and reopen rate unchanged.
+
 **Business value.** About 1,137 hours a month of capacity (8.1 full time equivalents, 13.0 at peak), worth $31,845 a month at their loaded rate. Payback 3.0 months on the capacity view, against a $90,000 one off cost and $1,900 a month to run. Cash only if they hire fewer temps: we advised 7 instead of 20.
 
 **What we built.** A sidebar app, a small draft service in their AWS account, calling Claude through Amazon Bedrock, three read only tools, a policy index, and an eval set of 151 graded tickets. Mid tier model: it scored 136 of 150 against the top tier's 137, at about half the cost.
@@ -1488,8 +1539,8 @@ Template: [internal-case-study.md](../templates/internal-case-study.md). For the
 
 | Week | What happened |
 |------|---------------|
-| 0 | Kickoff, discovery, scorecard, baseline from history, security one pager sent |
-| 1 | Plan signed. Eval set of 150. Security approved. DB access late, built on a sample |
+| 0 | Kickoff on Monday, then discovery, scorecard, baseline from history, security one pager sent on Friday |
+| 1 | Plan and order form signed. Eval set of 150. Security approved for the pilot scope. DB access late, built on a sample |
 | 2 | 15 agents onboarded. Draft use 41% |
 | 3 | Shorter drafts in the best agents' style. Draft use 67% |
 | 4 | Old policy quoted in one draft. Fixed and reported the same day |
@@ -1499,14 +1550,15 @@ Template: [internal-case-study.md](../templates/internal-case-study.md). For the
 **What worked.**
 
 1. Baseline from historical system data. Two days, not two weeks, and nobody could argue with it
-2. The security one pager went out at the kickoff. Approval took one week
+2. I asked Tom how his review works before the kickoff, and the security one pager went out the day the use case was chosen. Approval for the pilot scope came a week after that
 3. The technical owner was named at the kickoff and paired with me twice a week. By week 4 she was making changes herself
 4. Fixing the top user complaint within the week. That's what moved draft use from 41% to 67%
 5. Phoning the sponsor about the policy error before she heard it from anyone else
+6. A comparison group. Teams A, C and D were measured over the same weeks without the tool and stayed flat, so nobody at the readout could say it was just a quiet fortnight
 
 **What went wrong.**
 
-1. I accepted "there's one current version of each policy" without checking. There were two. Cost: one wrong draft, a day of rework, and some trust I had to earn back
+1. I accepted "there's one current version of each policy" without checking. For the damage policy there were two: the current page, and an old one in a space nobody had archived. Cost: one wrong draft, a day of rework, and some trust I had to earn back
 2. Database access took 6 working days against a promised 2. I'd asked on the Friday of week 0. I should have asked at the kickoff
 
 **What I'd do differently.**
@@ -1521,9 +1573,30 @@ Template: [internal-case-study.md](../templates/internal-case-study.md). For the
 
 - **Ask in the first week:** "Show me two policies that changed this year. Where do the old versions live?"
 - **Watch out for:** the experienced agents. They're already fast, they adopt last, and they're right about tone
-- **Their security review took:** one week, with two conditions (a scoped database view, masked logs)
+- **Their security review took:** about two weeks from first contact for the pilot scope, with two conditions (a scoped database view, masked logs). The production scope took until week 6. The contract paperwork took a month and was started before I arrived
 - **The moment adoption turned:** when drafts started to sound like their own best agents
 
 **What's next for this account.** Phase 2: auto routing (scored 72), then billing ticket drafts. Nina Brandt owns the relationship. Priya Nair owns the service.
 
 **People to talk to.** Alex Rivera (the build, the evals), Nina Brandt (commercials).
+
+**Three months later (added in December).** I went back to Priya and Marcus for the numbers, because a case study that stops at the decision hasn't said whether the decision was right. Fictional, like everything else here.
+
+| Question | What the readout said | What happened |
+|----------|-----------------------|---------------|
+| Would the other teams use it like Team B? | Unknown. The first thing to test | No, a bit less. Wave 1 (Teams A and C, 30 agents) used the draft on 58% of eligible tickets in its two measured weeks, against Team B's 70% |
+| Wave 1 handle time | Team B saved 3.2 and 3.5 minutes | WISMO 7.9 to 5.3 minutes, damaged item 11.6 to 8.6. That's 2.6 and 3.0 minutes, a volume weighted 2.71, or 83% of Team B's 3.28 |
+| Did the gate between waves hold? | Same guardrails as the pilot | Yes. QA 86, reopen rate 9%, no wrong info sent. Wave 2 (Team D) went ahead in rollout week 3 |
+| All 60 agents, the four weeks before peak | 3.28 minutes, 1,137 hours a month | 2.85 minutes at 58% draft use. 20,800 × 2.85 ÷ 60 = 988 hours a month, 7.1 full time equivalents, 11.3 at peak volume |
+| Capacity value and payback | $31,845 a month, 3.0 months | 988 × $28 = $27,664 a month. Run cost $1,832 (model usage fell to $332 with lower use). Net $25,832. Payback $90,000 ÷ $25,832 = 3.5 months |
+| Temps hired for peak | Plan for 7, hold an option on more | 9. Dana set the number in rollout week 3, after the wave 1 measurement, as agreed. 11 fewer than last year |
+| Cash | $91,000 a year if 13 fewer temps | 11 fewer × 2 months × $3,500 = $77,000. Year one: $77,000 − $112,800 = −$35,800. From year two: $77,000 − $22,800 = +$54,200 a year |
+| November, the first peak month | Saving may be smaller at peak | Volume up 57%. Saving 2.7 minutes per in scope ticket, about 10.5 full time equivalents against the 11 planned on. QA 85 on about 1,600 scored tickets, above the minimum of 84 |
+
+What I take from it:
+
+- The measured result landed between "as measured" and "half the adoption" in the sensitivity table, much nearer the top. The table was there for exactly this, and nobody was surprised
+- With all 60 agents on the tool there's no comparison group left. Everything after wave 2 is before and after against each team's own baseline, which is weaker evidence than the pilot's. I said so in the note to Dana and Li
+- The cash only appeared because Dana made the hiring decision. Without it the 988 hours would have been real and invisible
+- The policy problem came back once. In November someone copied a seasonal returns page into the current space without archiving the old one. An agent spotted the older date on the citation. Severity 2, fixed the same day, added to the evals as case 152. The "last updated" date on citations earned its place
+- Still open: Team D's draft use is the lowest on the floor at 46%, and it's the team with the most experienced agents. Marcus named the backup owner in November, a month later than promised

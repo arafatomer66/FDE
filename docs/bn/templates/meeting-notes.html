@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meeting notes: [বিষয়] · FDE ফিল্ড গাইড</title>
+<title>মিটিং নোট: [বিষয়] · FDE ফিল্ড গাইড</title>
 <meta name="description" content="এক ঘণ্টার মধ্যে পাঠাও, কে কী মেনে নিয়েছে সেটা সবার মনে থাকতে থাকতে। সিদ্ধান্ত আর action একদম ওপরে যাবে। বেশিরভাগ মানুষ ওখানেই পড়া থামায়। আলোচনার অংশটা…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
-<meta property="og:title" content="Meeting notes: [বিষয়]">
+<meta property="og:title" content="মিটিং নোট: [বিষয়]">
 <meta property="og:description" content="এক ঘণ্টার মধ্যে পাঠাও, কে কী মেনে নিয়েছে সেটা সবার মনে থাকতে থাকতে। সিদ্ধান্ত আর action একদম ওপরে যাবে। বেশিরভাগ মানুষ ওখানেই পড়া থামায়। আলোচনার অংশটা…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/templates/meeting-notes.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../templates/meeting-notes.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,13 +100,13 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">রেফারেন্স</div>
-      <h1 id="meeting-notes-topic">Meeting notes: [বিষয়]<a class="anchor" href="#meeting-notes-topic" title="Permanent link">#</a></h1>
+      <h1 id="meeting-notes-topic">মিটিং নোট: [বিষয়]<a class="anchor" aria-label="এই অংশের লিংক" href="#meeting-notes-topic">#</a></h1>
 <p>এক ঘণ্টার মধ্যে পাঠাও, কে কী মেনে নিয়েছে সেটা সবার মনে থাকতে থাকতে। সিদ্ধান্ত আর action একদম ওপরে যাবে। বেশিরভাগ মানুষ ওখানেই পড়া থামায়। আলোচনার অংশটা ছোট রাখো: যা বলা হয়েছে তার মধ্যে যেটুকু কিছু একটা বদলায়, পুরো transcript না।</p>
 <p><strong>তারিখ:</strong>  <strong>সময়:</strong>  <strong>কাস্টমার:</strong>  <strong>নোট নিয়েছেন:</strong></p>
 <p><strong>উপস্থিত:</strong></p>
 <p><strong>অনুপস্থিত (নোট পাঠাতে হবে):</strong></p>
 <p><strong>মিটিং এর উদ্দেশ্য:</strong> এক লাইন</p>
-<h2 id="decisions">সিদ্ধান্ত<a class="anchor" href="#decisions" title="Permanent link">#</a></h2>
+<h2 id="decisions">সিদ্ধান্ত<a class="anchor" aria-label="এই অংশের লিংক" href="#decisions">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -124,7 +124,7 @@
 </tbody>
 </table></div>
 <p>কোনো সিদ্ধান্ত না হলে লেখো "কোনো সিদ্ধান্ত হয়নি"। আসল সিদ্ধান্তগুলো <a href="../../bn/templates/decision-log.html">decision log</a> এ কপি করো।</p>
-<h2 id="actions">Action<a class="anchor" href="#actions" title="Permanent link">#</a></h2>
+<h2 id="actions">Action<a class="anchor" aria-label="এই অংশের লিংক" href="#actions">#</a></h2>
 <p>প্রতিটা action এর একজন owner আর একটা তারিখ থাকবে। "টিম" কোনো owner না।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -146,7 +146,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="discussion">আলোচনা<a class="anchor" href="#discussion" title="Permanent link">#</a></h2>
+<h2 id="discussion">আলোচনা<a class="anchor" aria-label="এই অংশের লিংক" href="#discussion">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -163,7 +163,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="numbers-and-facts-i-was-given">আমাকে যেসব সংখ্যা আর তথ্য দেওয়া হয়েছে<a class="anchor" href="#numbers-and-facts-i-was-given" title="Permanent link">#</a></h2>
+<h2 id="numbers-and-facts-i-was-given">আমাকে যেসব সংখ্যা আর তথ্য দেওয়া হয়েছে<a class="anchor" aria-label="এই অংশের লিংক" href="#numbers-and-facts-i-was-given">#</a></h2>
 <p>প্রতিটায় চিহ্ন দাও: <strong>M</strong> মাপা, <strong>T</strong> মুখে শোনা, <strong>E</strong> আন্দাজ। T আর E গুলো প্ল্যানে ঢোকার আগে যাচাই করে নাও।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -183,7 +183,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="open-questions">খোলা প্রশ্ন<a class="anchor" href="#open-questions" title="Permanent link">#</a></h2>
+<h2 id="open-questions">খোলা প্রশ্ন<a class="anchor" aria-label="এই অংশের লিংক" href="#open-questions">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -200,20 +200,183 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="risks-or-worries-raised">যেসব রিস্ক বা দুশ্চিন্তা উঠেছে<a class="anchor" href="#risks-or-worries-raised" title="Permanent link">#</a></h2>
+<h2 id="risks-or-worries-raised">যেসব রিস্ক বা দুশ্চিন্তা উঠেছে<a class="anchor" aria-label="এই অংশের লিংক" href="#risks-or-worries-raised">#</a></h2>
 <p>এগুলো <a href="../../bn/templates/risk-register.html">risk register</a> এ যোগ করো।</p>
 <p>-</p>
-<h2 id="things-said-that-i-should-remember">যে কথাগুলো আমার মনে রাখা দরকার<a class="anchor" href="#things-said-that-i-should-remember" title="Permanent link">#</a></h2>
+<h2 id="things-said-that-i-should-remember">যে কথাগুলো আমার মনে রাখা দরকার<a class="anchor" aria-label="এই অংশের লিংক" href="#things-said-that-i-should-remember">#</a></h2>
 <p>হুবহু সেই শব্দগুলো, যা থেকে বোঝা যায় কেউ আসলে কী নিয়ে ভাবছেন।</p>
 <blockquote>
 <p>""</p>
 </blockquote>
-<h2 id="next-meeting">পরের মিটিং<a class="anchor" href="#next-meeting" title="Permanent link">#</a></h2>
+<h2 id="next-meeting">পরের মিটিং<a class="anchor" aria-label="এই অংশের লিংক" href="#next-meeting">#</a></h2>
 <p><strong>তারিখ:</strong>  <strong>উদ্দেশ্য:</strong></p>
-<h2 id="cover-note-when-you-send-it">পাঠানোর সময় সাথের নোট<a class="anchor" href="#cover-note-when-you-send-it" title="Permanent link">#</a></h2>
+<h2 id="cover-note-when-you-send-it">পাঠানোর সময় সাথের নোট<a class="anchor" aria-label="এই অংশের লিংক" href="#cover-note-when-you-send-it">#</a></h2>
 <blockquote>
 <p>হ্যালো সবাই, আজকের নোট নিচে দিলাম। [N] টা সিদ্ধান্ত আর [N] টা action একদম ওপরে আছে। আমি কোথাও ভুল লিখে থাকলে [দিন] এর মধ্যে reply দিয়ে জানাবেন, আমি ঠিক করে দেব। না হলে ধরে নেব আপনারা এগুলোতে একমত।</p>
 </blockquote>
+<h2 id="filled-in-example-harbor-freight-co">পূরণ করা উদাহরণ: Harbor Freight Co.<a class="anchor" aria-label="এই অংশের লিংক" href="#filled-in-example-harbor-freight-co">#</a></h2>
+<p>কাল্পনিক, <a href="../../bn/case-study/index.html">কেস স্টাডি</a> থেকে নেওয়া। এটা সেই working session, যেখানে draft এর style বদলানো হয়েছিল।</p>
+<p><strong>তারিখ:</strong> সপ্তাহ 3, মঙ্গলবার  <strong>সময়:</strong> 14:00 থেকে 14:40  <strong>কাস্টমার:</strong> Harbor Freight Co.  <strong>নোট নিয়েছেন:</strong> Alex Rivera</p>
+<p><strong>উপস্থিত:</strong> Marcus Oyelaran, Jo Park, Priya Nair, Alex Rivera</p>
+<p><strong>অনুপস্থিত (নোট পাঠাতে হবে):</strong> Dana Whitfield, Elena Ruiz</p>
+<p><strong>মিটিং এর উদ্দেশ্য:</strong> সপ্তাহ 2 তে draft এর ব্যবহার 41% ছিল, সেটা নিয়ে কী করা হবে ঠিক করা</p>
+<p><strong>সিদ্ধান্ত।</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>সিদ্ধান্ত</th>
+<th>কে নিলেন</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Draft এর style নতুন করে লেখা: আরো ছোট, Team B এর সেরা agent দের তিনটা আসল reply উদাহরণ হিসেবে নিয়ে। পুরো কোম্পানির একটাই style, agent প্রতি আলাদা না</td>
+<td>Marcus</td>
+</tr>
+<tr>
+<td>2</td>
+<td>বাড়তি কোনো ট্রেনিং session না। সমস্যাটা draft এ, agent দের মধ্যে না</td>
+<td>Marcus</td>
+</tr>
+</tbody>
+</table></div>
+<p>Decision log এ D6 হিসেবে কপি করা হয়েছে।</p>
+<p><strong>Action।</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Action</th>
+<th>Owner</th>
+<th>কবের মধ্যে</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>সেরা agent দের কাছ থেকে তিনটা "দারুণ reply" বাছা (একটা WISMO, একটা দেরি হওয়া পার্সেল, একটা ভাঙা জিনিস)</td>
+<td>Jo</td>
+<td>সপ্তাহ 3, বুধবার দুপুর</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Prompt বদলে ওগুলো ব্যবহার করা, 150 case এর eval চালানো, টিকে গেলে Team B তে deploy করা</td>
+<td>Alex, সাথে Priya</td>
+<td>সপ্তাহ 3, বৃহস্পতিবার</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>3</td>
+<td>যে agent দের draft এর ব্যবহার 30% এর নিচে তাদের সাথে কথা বলা, শোনার জন্য, বোঝানোর জন্য না</td>
+<td>Marcus, Alex</td>
+<td>সপ্তাহ 3, বৃহস্পতিবার</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>4</td>
+<td>নতুন style লাইভ হলে channel এ "আপনারা বলেছিলেন, আমরা ঠিক করেছি" পোস্ট করা</td>
+<td>Marcus</td>
+<td>সপ্তাহ 3, শুক্রবার</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>আলোচনা।</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>বিষয়</th>
+<th>মূল কথা</th>
+<th>ফলাফল</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draft এর ব্যবহার কম কেন</td>
+<td>Jo পাঁচটা thumbs down এর কারণ পড়ে শোনালেন। চারটায় লেখা "বেশি লম্বা" বা "বেশি formal"। তথ্য ভুল, এ কথা কেউ বলেননি</td>
+<td>সমস্যা style এ, content এ না</td>
+</tr>
+<tr>
+<td>আরো ট্রেনিং?</td>
+<td>Marcus এর প্রথম আইডিয়া। Jo: "ওরা জানে কীভাবে ব্যবহার করতে হয়। ওরা এটা নতুন করে লিখতে চায় না"</td>
+<td>সিদ্ধান্ত 2</td>
+</tr>
+<tr>
+<td>একটা style নাকি agent প্রতি একটা</td>
+<td>Priya: agent প্রতি style মানে agent প্রতি একটা করে prompt সামলানো। Marcus চান কাস্টমাররা একটাই গলা শুনুক</td>
+<td>সিদ্ধান্ত 1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>আমাকে যেসব সংখ্যা আর তথ্য দেওয়া হয়েছে।</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>তথ্য</th>
+<th>মান</th>
+<th>M / T / E</th>
+<th>কার কাছ থেকে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draft এর ব্যবহার, সপ্তাহ 2</td>
+<td>যোগ্য টিকেটের 41%</td>
+<td>M</td>
+<td>App এর log</td>
+</tr>
+<tr>
+<td>3 দিনের মধ্যে লাইভ টিকেটে ব্যবহার করেছেন এমন agent</td>
+<td>15 জনের 12 জন</td>
+<td>M</td>
+<td>App এর log</td>
+</tr>
+<tr>
+<td>দৈর্ঘ্য বা tone নিয়ে thumbs down এর কারণ</td>
+<td>পড়ে শোনানো 5 টার 4 টা</td>
+<td>T</td>
+<td>Jo। Log থেকে সবগুলো গুনে দেখা</td>
+</tr>
+<tr>
+<td>"সেরা agent দের reply প্রায় অর্ধেক লম্বা"</td>
+<td>মাপা হয়নি</td>
+<td>T</td>
+<td>Jo। তিনটা উদাহরণ এলে মিলিয়ে দেখা</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>খোলা প্রশ্ন।</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>প্রশ্ন</th>
+<th>কে উত্তর দিতে পারবেন</th>
+<th>কবের মধ্যে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ছোট style এ QA স্কোর বদলায় কি?</td>
+<td>Elena, এই সপ্তাহের নমুনা থেকে</td>
+<td>সপ্তাহ 4, সোমবার</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>যেসব রিস্ক বা দুশ্চিন্তা উঠেছে।</strong> সপ্তাহ 2 তে draft এর ব্যবহার 50% এর নিচে থাকাটাই রিস্ক 3 (কম adoption) এর trigger। Risk register এ triggered হিসেবে দাগানো হয়েছে।</p>
+<p><strong>যে কথাগুলো আমার মনে রাখা দরকার।</strong></p>
+<blockquote>
+<p>"এটা ছাড়াই আমার কাজ তাড়াতাড়ি হয়।" (Team B এর একজন agent, Jo র মুখে শোনা। Draft গুলো বেশি লম্বা ছিল, আর ওঁর কথাই ঠিক)</p>
+</blockquote>
+<p><strong>পরের মিটিং।</strong> <strong>তারিখ:</strong> সপ্তাহ 3, বৃহস্পতিবার, 14:00  <strong>উদ্দেশ্য:</strong> লাইভ টিকেটে নতুন style টা দেখা</p>
+<p><strong>সাথের নোট (সেদিনই 15:20 এ পাঠানো)।</strong></p>
+<blockquote>
+<p>হ্যালো সবাই, আজকের নোট নিচে দিলাম। 2 টা সিদ্ধান্ত আর 4 টা action একদম ওপরে আছে। আমি কোথাও ভুল লিখে থাকলে কাল দুপুরের মধ্যে reply দিয়ে জানাবেন, আমি ঠিক করে দেব। না হলে ধরে নেব আপনারা এগুলোতে একমত।</p>
+</blockquote>
+<p>এরপর যা হলো: নতুন style বৃহস্পতিবার লাইভ হয়, আর শুক্রবার নাগাদ draft এর ব্যবহার দাঁড়ায় 67%।</p>
       <nav class="prev-next"><a class="pn prev" href="../../bn/templates/index.html"><small>আগের</small><span>টেমপ্লেট</span></a><span></span></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/bn/templates/meeting-notes.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
@@ -234,6 +397,7 @@
 <li><a href="#things-said-that-i-should-remember">যে কথাগুলো আমার মনে রাখা দরকার</a></li>
 <li><a href="#next-meeting">পরের মিটিং</a></li>
 <li><a href="#cover-note-when-you-send-it">পাঠানোর সময় সাথের নোট</a></li>
+<li><a href="#filled-in-example-harbor-freight-co">পূরণ করা উদাহরণ: Harbor Freight Co.</a></li>
 </ul>
 </div>
 
@@ -242,12 +406,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

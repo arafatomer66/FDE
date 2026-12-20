@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/templates/solution-spec.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,16 +100,16 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Reference</div>
-      <h1 id="solution-spec-feature-slice">Solution spec: [Feature / slice]<a class="anchor" href="#solution-spec-feature-slice" title="Permanent link">#</a></h1>
+      <h1 id="solution-spec-feature-slice">Solution spec: [Feature / slice]<a class="anchor" aria-label="Link to this section" href="#solution-spec-feature-slice">#</a></h1>
 <p>Write one per slice, before you build it. Two to four pages. Their engineers review it, and it doubles as the brief you give a coding agent. If you can't fill in the acceptance criteria, you don't understand the slice yet. Filled in example: <a href="../case-study/documents.html#9-solution-spec">case study documents</a>.</p>
 <p><strong>Version:</strong>  <strong>Author:</strong>  <strong>Date:</strong>  <strong>Reviewed by (customer business owner):</strong>  <strong>Reviewed by (their engineers):</strong>  <strong>Reviewed by (security):</strong></p>
-<h2 id="1-problem-and-goal">1. Problem and goal<a class="anchor" href="#1-problem-and-goal" title="Permanent link">#</a></h2>
+<h2 id="1-problem-and-goal">1. Problem and goal<a class="anchor" aria-label="Link to this section" href="#1-problem-and-goal">#</a></h2>
 <p>One paragraph. Link the <a href="../templates/pilot-plan.html">pilot plan</a> and the <a href="../templates/process-map.html">process map</a>.</p>
-<h2 id="2-users-and-stories">2. Users and stories<a class="anchor" href="#2-users-and-stories" title="Permanent link">#</a></h2>
+<h2 id="2-users-and-stories">2. Users and stories<a class="anchor" aria-label="Link to this section" href="#2-users-and-stories">#</a></h2>
 <ul>
 <li>As a [user], I want [capability], so that [outcome]</li>
 </ul>
-<h2 id="3-requirements">3. Requirements<a class="anchor" href="#3-requirements" title="Permanent link">#</a></h2>
+<h2 id="3-requirements">3. Requirements<a class="anchor" aria-label="Link to this section" href="#3-requirements">#</a></h2>
 <p><strong>Functional</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -166,7 +166,7 @@
 </table></div>
 <p><strong>Constraints</strong> (where it runs, data residency, approved services, their coding standards)</p>
 <p>-</p>
-<h2 id="4-acceptance-criteria">4. Acceptance criteria<a class="anchor" href="#4-acceptance-criteria" title="Permanent link">#</a></h2>
+<h2 id="4-acceptance-criteria">4. Acceptance criteria<a class="anchor" aria-label="Link to this section" href="#4-acceptance-criteria">#</a></h2>
 <p>Each one becomes a test or an eval case.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -188,7 +188,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="5-architecture">5. Architecture<a class="anchor" href="#5-architecture" title="Permanent link">#</a></h2>
+<h2 id="5-architecture">5. Architecture<a class="anchor" aria-label="Link to this section" href="#5-architecture">#</a></h2>
 <ul>
 <li>Diagram link</li>
 <li>Components and where each runs</li>
@@ -214,7 +214,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="6-data-flow">6. Data flow<a class="anchor" href="#6-data-flow" title="Permanent link">#</a></h2>
+<h2 id="6-data-flow">6. Data flow<a class="anchor" aria-label="Link to this section" href="#6-data-flow">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -238,7 +238,7 @@
 </tbody>
 </table></div>
 <p>The customer facing version of this table goes in the <a href="../templates/security-one-pager.html">security one pager</a>.</p>
-<h2 id="7-interfaces">7. Interfaces<a class="anchor" href="#7-interfaces" title="Permanent link">#</a></h2>
+<h2 id="7-interfaces">7. Interfaces<a class="anchor" aria-label="Link to this section" href="#7-interfaces">#</a></h2>
 <p>API contracts, tool definitions, events. Link OpenAPI or schema files.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -260,7 +260,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="8-failure-modes">8. Failure modes<a class="anchor" href="#8-failure-modes" title="Permanent link">#</a></h2>
+<h2 id="8-failure-modes">8. Failure modes<a class="anchor" aria-label="Link to this section" href="#8-failure-modes">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -297,19 +297,19 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="9-security-and-access">9. Security and access<a class="anchor" href="#9-security-and-access" title="Permanent link">#</a></h2>
+<h2 id="9-security-and-access">9. Security and access<a class="anchor" aria-label="Link to this section" href="#9-security-and-access">#</a></h2>
 <p>Auth, permissions, secrets, logging, prompt injection defences. Link the <a href="../templates/security-one-pager.html">security one pager</a>.</p>
-<h2 id="10-evaluation">10. Evaluation<a class="anchor" href="#10-evaluation" title="Permanent link">#</a></h2>
+<h2 id="10-evaluation">10. Evaluation<a class="anchor" aria-label="Link to this section" href="#10-evaluation">#</a></h2>
 <ul>
 <li>Eval set: size, source of cases, who graded the references</li>
 <li>Release bar: the score a change must reach before it ships</li>
 <li>How to run it: <code>command here</code></li>
 </ul>
-<h2 id="11-observability">11. Observability<a class="anchor" href="#11-observability" title="Permanent link">#</a></h2>
+<h2 id="11-observability">11. Observability<a class="anchor" aria-label="Link to this section" href="#11-observability">#</a></h2>
 <p>What gets logged, which dashboard, which alerts go to whom.</p>
-<h2 id="12-rollout-and-rollback">12. Rollout and rollback<a class="anchor" href="#12-rollout-and-rollback" title="Permanent link">#</a></h2>
+<h2 id="12-rollout-and-rollback">12. Rollout and rollback<a class="anchor" aria-label="Link to this section" href="#12-rollout-and-rollback">#</a></h2>
 <p>Who gets it first, the feature flag, how to turn it off.</p>
-<h2 id="13-estimate">13. Estimate<a class="anchor" href="#13-estimate" title="Permanent link">#</a></h2>
+<h2 id="13-estimate">13. Estimate<a class="anchor" aria-label="Link to this section" href="#13-estimate">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -330,9 +330,9 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="14-out-of-scope">14. Out of scope<a class="anchor" href="#14-out-of-scope" title="Permanent link">#</a></h2>
+<h2 id="14-out-of-scope">14. Out of scope<a class="anchor" aria-label="Link to this section" href="#14-out-of-scope">#</a></h2>
 <p>-</p>
-<h2 id="15-open-questions">15. Open questions<a class="anchor" href="#15-open-questions" title="Permanent link">#</a></h2>
+<h2 id="15-open-questions">15. Open questions<a class="anchor" aria-label="Link to this section" href="#15-open-questions">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -385,12 +385,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

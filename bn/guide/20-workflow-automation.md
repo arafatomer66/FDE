@@ -111,7 +111,7 @@ FROM support_orders_view
 WHERE id = $1;
 ```
 
-credential টা একটা read only database role, যেটা শুধু এই একটা view ই দেখতে পায়। n8n credential গুলো encrypt করে রাখে, আর node নিজে password ধরে না রেখে credential টাকে নাম দিয়ে চেনে। এই node এ On Error কে "Continue (using error output)" সেট করো, আর error output টা node 10 এর সাথে জুড়ে দাও।
+credential টা একটা read only database রোল, যেটা শুধু এই একটা view ই দেখতে পায়। n8n credential গুলো encrypt করে রাখে, আর node নিজে password ধরে না রেখে credential টাকে নাম দিয়ে চেনে। এই node এ On Error কে "Continue (using error output)" সেট করো, আর error output টা node 10 এর সাথে জুড়ে দাও।
 
 **Node 7. Code।** ব্যবসার rule গুলো, কোডে, যেখানে সেগুলো পড়া যায় আর টেস্ট করা যায়। prompt এ না:
 
@@ -140,10 +140,10 @@ return [{ json: { ...order, category: t.category, route } }];
 
 1. এমন 200 টা পুরনো টিকেট টেনে আনো যেগুলো agent রা আগেই categorise করেছে। এটাই তোমার labelled set
 2. Zendesk update বন্ধ রেখে এগুলোকে node 2 থেকে 7 এর ভেতর দিয়ে চালাও
-3. category আর অর্ডার নম্বর মিলিয়ে দেখো agent রা যা করেছিল তার সাথে। মানটা আগে support lead এর সাথে ঠিক করে নাও (যেমন high confidence টিকেটে category তে 95%), আর প্রতিটা ভুল পড়ে দেখো
+3. category আর অর্ডার নম্বর মিলিয়ে দেখো agent রা যা করেছিল তার সাথে। মানটা আগে সাপোর্ট lead এর সাথে ঠিক করে নাও (যেমন high confidence টিকেটে category তে 95%), আর প্রতিটা ভুল পড়ে দেখো
 4. low confidence এর ভাগটা দেখো। অর্ধেক টিকেটই যদি "low" আসে, তাহলে workflow টা এখনো কারো সময় বাঁচাচ্ছে না
 5. Team B এর queue তে এক সপ্তাহ shadow তে চালাও: ও tag দেবে, কিন্তু agent রা আগের মতোই triage করবে। রোজ মিলিয়ে দেখো
-6. শুধু Team B এর জন্য চালু করো। workflow এর owner হলো support lead, আর সে অন্তত একবার এটা খুলে বদলেছে
+6. শুধু Team B এর জন্য চালু করো। workflow এর owner হলো সাপোর্ট lead, আর সে অন্তত একবার এটা খুলে বদলেছে
 
 ### কোথায় কোথায় গড়বড় হতে পারে
 
@@ -163,12 +163,12 @@ New form submission
    → log run + outcome; weekly: compare LLM fit score vs deals won
 ```
 
-একই প্যাটার্ন support intake, invoice processing, HR এর অনুরোধ, vendor onboarding এও চলে।
+একই প্যাটার্ন সাপোর্ট intake, invoice processing, HR এর অনুরোধ, vendor onboarding এও চলে।
 
 ## কখন workflow tool ছেড়ে কোডে যাবে
 
 - flow এ ~20 টার বেশি step, বা অনেক বেশি branching
-- ঠিকঠাক টেস্ট, code review আর versioning দরকার
+- ঠিকঠাক টেস্ট, code রিভিউ আর versioning দরকার
 - volume বা latency tool এর সাধ্য ছাড়িয়ে গেছে
 - security বা audit এর এমন কিছু লাগে যা tool টা দিতে পারে না
 
@@ -179,7 +179,7 @@ New form submission
 | প্রতিবার একই step, অল্প কয়েকটা সিস্টেম, আর একটা ops টিম যারা এটার দায়িত্ব নেবে | Workflow tool | তাড়াতাড়ি বানানো যায়, চোখে দেখা যায়, owner নিজেই বদলাতে পারে |
 | একই step, কিন্তু একটায় এলোমেলো লেখার ওপর বিচার বিবেচনা লাগে | একটা LLM step আর structured output সহ workflow | বিচার বিবেচনার জায়গাটা ছোট আর চেক করার মতো থাকে |
 | কেস ধরে step বদলায়, জিনিস খুঁজে দেখতে হয় আর এরপর কী করবে ঠিক করতে হয় | ছোট ছোট tool সহ agent (মডিউল 04, 07) | বাঁধা flow দিয়ে এটা প্রকাশ করা যায় না। step limit আর অনুমোদন যোগ করো |
-| volume বেশি, latency কড়া, logic জটিল, টেস্ট আর code review দরকার | Custom সার্ভিস (মডিউল 19) | এমন ইঞ্জিনিয়ারিং control লাগবে যা tool টা দিতে পারে না |
+| volume বেশি, latency কড়া, logic জটিল, টেস্ট আর code রিভিউ দরকার | Custom সার্ভিস (মডিউল 19) | এমন ইঞ্জিনিয়ারিং control লাগবে যা tool টা দিতে পারে না |
 | যা কিছু টাকা পাঠায়, ডেটা মোছে বা কাস্টমার এর কাছে লেখে | ওপরের যেটা মানায়, সাথে শুরুতে একটা মানুষের অনুমোদনের step | যে কাজ ফেরানো যায় না, তাতে স্বাধীনতা আসে আস্তে আস্তে |
 | ইঞ্জিনিয়ারিং টিমের হাতে, আর ওরা আগে থেকেই একটা cloud workflow service চালায় | ওই service টাই | ওরা যেটা চালাতে আর audit করতে পারে সেটাই ব্যবহার করো |
 
@@ -214,7 +214,7 @@ New form submission
 
 ## সত্যি ঘটনা থেকে
 
-- Klarna এর support এর সংখ্যাগুলো দেখায় বড় volume এ automation কী করতে পারে, আর 2025 এ ওদের নতুন করে ভারসাম্য আনা দেখায় কেন একটা মানুষের রাস্তা খোলা রাখতে হয়। দেখো [Real world #5](../REAL-WORLD.md#5-klarna-big-numbers-then-a-rethink)
+- Klarna এর সাপোর্ট এর সংখ্যাগুলো দেখায় বড় volume এ automation কী করতে পারে, আর 2025 এ ওদের নতুন করে ভারসাম্য আনা দেখায় কেন একটা মানুষের রাস্তা খোলা রাখতে হয়। দেখো [Real world #5](../REAL-WORLD.md#5-klarna-big-numbers-then-a-rethink)
 - MIT NANDA সবচেয়ে বড় ROI পেয়েছে back office automation এ, সেই চোখ ধাঁধানো front office প্রজেক্টগুলোতে না যেখানে বেশিরভাগ বাজেট যায়। দেখো [#2](../REAL-WORLD.md#2-most-ai-pilots-go-nowhere)
 
 ## কখন বুঝবে শেষ

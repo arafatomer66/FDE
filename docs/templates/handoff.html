@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/templates/handoff.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,13 +100,13 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Reference</div>
-      <h1 id="handoff-use-case">Handoff: [Use case]<a class="anchor" href="#handoff-use-case" title="Permanent link">#</a></h1>
+      <h1 id="handoff-use-case">Handoff: [Use case]<a class="anchor" aria-label="Link to this section" href="#handoff-use-case">#</a></h1>
 <p>Start this in week one and fill it in as you go. Walk through it with the owner in person in the last week. The test: could they keep it running if you were unreachable tomorrow? Filled in example: <a href="../case-study/documents.html#18-handoff">case study documents</a>.</p>
 <p><strong>Handed from:</strong> (FDE)  <strong>Handed to:</strong> (customer technical owner)  <strong>Backup owner:</strong>  <strong>Date:</strong></p>
-<h2 id="1-what-it-does">1. What it does<a class="anchor" href="#1-what-it-does" title="Permanent link">#</a></h2>
+<h2 id="1-what-it-does">1. What it does<a class="anchor" aria-label="Link to this section" href="#1-what-it-does">#</a></h2>
 <p>Two or three lines, plus links to the <a href="../templates/exec-readout.html">pilot results</a> and the <a href="../templates/pilot-plan.html">pilot plan</a>.</p>
 <p><strong>What it does not do:</strong> the limits users should know about.</p>
-<h2 id="2-where-things-live">2. Where things live<a class="anchor" href="#2-where-things-live" title="Permanent link">#</a></h2>
+<h2 id="2-where-things-live">2. Where things live<a class="anchor" aria-label="Link to this section" href="#2-where-things-live">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -173,7 +173,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="3-current-state">3. Current state<a class="anchor" href="#3-current-state" title="Permanent link">#</a></h2>
+<h2 id="3-current-state">3. Current state<a class="anchor" aria-label="Link to this section" href="#3-current-state">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -208,7 +208,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="4-how-to-change-it-safely">4. How to change it safely<a class="anchor" href="#4-how-to-change-it-safely" title="Permanent link">#</a></h2>
+<h2 id="4-how-to-change-it-safely">4. How to change it safely<a class="anchor" aria-label="Link to this section" href="#4-how-to-change-it-safely">#</a></h2>
 <ol>
 <li>Edit the prompt / config / code in a branch</li>
 <li>Run the evals: <code>command here</code></li>
@@ -218,7 +218,7 @@
 <li>Watch the dashboard for 24 hours</li>
 <li>Roll back with: <code>command here</code></li>
 </ol>
-<h2 id="5-routine-jobs">5. Routine jobs<a class="anchor" href="#5-routine-jobs" title="Permanent link">#</a></h2>
+<h2 id="5-routine-jobs">5. Routine jobs<a class="anchor" aria-label="Link to this section" href="#5-routine-jobs">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -267,7 +267,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="6-runbook">6. Runbook<a class="anchor" href="#6-runbook" title="Permanent link">#</a></h2>
+<h2 id="6-runbook">6. Runbook<a class="anchor" aria-label="Link to this section" href="#6-runbook">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -317,7 +317,7 @@
 </tbody>
 </table></div>
 <p><strong>Kill switch:</strong> how to turn the feature off for everyone, and who may do it.</p>
-<h2 id="7-support-model-and-slas">7. Support model and SLAs<a class="anchor" href="#7-support-model-and-slas" title="Permanent link">#</a></h2>
+<h2 id="7-support-model-and-slas">7. Support model and SLAs<a class="anchor" aria-label="Link to this section" href="#7-support-model-and-slas">#</a></h2>
 <p>Summary here, detail in the <a href="../templates/support-model.html">support model</a>.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -384,7 +384,7 @@
 </tbody>
 </table></div>
 <p><strong>Hypercare:</strong> from ___ to ___ the FDE is still on call via ___. After that date, requests go through ___.</p>
-<h2 id="8-owners-and-escalation">8. Owners and escalation<a class="anchor" href="#8-owners-and-escalation" title="Permanent link">#</a></h2>
+<h2 id="8-owners-and-escalation">8. Owners and escalation<a class="anchor" aria-label="Link to this section" href="#8-owners-and-escalation">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -426,13 +426,13 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="9-whats-next">9. What's next<a class="anchor" href="#9-whats-next" title="Permanent link">#</a></h2>
+<h2 id="9-whats-next">9. What's next<a class="anchor" aria-label="Link to this section" href="#9-whats-next">#</a></h2>
 <ul>
 <li>Phase 2 list (link), with the top two scored</li>
 <li>Open risks handed over (from the risk register)</li>
 <li>Open change requests</li>
 </ul>
-<h2 id="10-checklist">10. Checklist<a class="anchor" href="#10-checklist" title="Permanent link">#</a></h2>
+<h2 id="10-checklist">10. Checklist<a class="anchor" aria-label="Link to this section" href="#10-checklist">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="templates/handoff.html#a36fe98a" ><span>Owner made at least one change alone, evals run, merged, deployed</li>
 <li class="task"><label><input type="checkbox" data-key="templates/handoff.html#9c45c113" ><span>Runbook walked through together, kill switch tested</li>
@@ -443,7 +443,7 @@
 <li class="task"><label><input type="checkbox" data-key="templates/handoff.html#8ad60236" ><span>Phase 2 list handed to the sponsor and account lead</li>
 <li class="task"><label><input type="checkbox" data-key="templates/handoff.html#42e91c91" ><span>Hypercare end date agreed</li>
 </ul>
-<h2 id="11-sign-off">11. Sign off<a class="anchor" href="#11-sign-off" title="Permanent link">#</a></h2>
+<h2 id="11-sign-off">11. Sign off<a class="anchor" aria-label="Link to this section" href="#11-sign-off">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -500,12 +500,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

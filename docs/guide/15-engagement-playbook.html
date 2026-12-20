@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/guide/15-engagement-playbook.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,36 +100,45 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Deliver</div>
-      <h1 id="15-engagement-playbook-and-the-commercial-side">15. Engagement playbook and the commercial side<a class="anchor" href="#15-engagement-playbook-and-the-commercial-side" title="Permanent link">#</a></h1>
+      <h1 id="15-engagement-playbook-and-the-commercial-side">15. Engagement playbook and the commercial side<a class="anchor" aria-label="Link to this section" href="#15-engagement-playbook-and-the-commercial-side">#</a></h1>
 <blockquote>
 <p><strong>Time:</strong> about 3 hours · <strong>Before this:</strong> modules 10, 13 · <strong>You'll be able to:</strong> run week 0 and the kickoff, keep the weekly rhythm, and build a one page business case with an honest ROI</p>
 </blockquote>
 <p>The other modules teach skills. This one is the calendar: what you actually do, day by day, from the moment a deal is signed to the day you hand over. Plus the money side, because every pilot is really a business case.</p>
-<h2 id="before-you-arrive-week-0">Before you arrive (week 0)<a class="anchor" href="#before-you-arrive-week-0" title="Permanent link">#</a></h2>
+<h2 id="before-you-arrive-week-0">Before you arrive (week 0)<a class="anchor" aria-label="Link to this section" href="#before-you-arrive-week-0">#</a></h2>
+<p>One sequence runs through this module, the <a href="../templates/index.html">templates</a> and the <a href="../case-study/documents.html#2-kickoff-agenda">case study</a>: the kickoff is the first meeting of week 0, discovery fills the rest of that week, and the pilot plan is signed at the start of week 1. So this checklist has two halves: what you do the week before, and what you do in week 0 itself.</p>
+<p><strong>The week before the kickoff.</strong></p>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/15-engagement-playbook.html#990eb4aa" ><span>Read everything sales has: call notes, the use case they sold, the contract scope. Find the gap between what was promised and what's realistic now, not in week 3</li>
-<li class="task"><label><input type="checkbox" data-key="guide/15-engagement-playbook.html#8b89c18d" ><span>Ask for access early: accounts, VPN, repo, sample data, a sandbox. Access is the number one delay on real pilots</li>
-<li class="task"><label><input type="checkbox" data-key="guide/15-engagement-playbook.html#e34358a8" ><span>Send the security one pager and data flow draft so their security review starts now (<a href="../templates/security-one-pager.html">template</a>, <a href="../guide/23-security-procurement-legal.html">module 23</a>)</li>
-<li class="task"><label><input type="checkbox" data-key="guide/15-engagement-playbook.html#bfde8e92" ><span>Agree the baseline method and start baseline capture (<a href="../guide/17-completing-a-project.html">module 17</a> explains when history is enough and when you need two weeks of collection)</li>
-<li class="task"><label><input type="checkbox" data-key="guide/15-engagement-playbook.html#7d35fe6b" ><span>Book the kickoff with sponsor, champion, technical owner and a security contact</li>
-<li class="task"><label><input type="checkbox" data-key="guide/15-engagement-playbook.html#d8ebac35" ><span>Book two or three "show me how you work" sessions with real users</li>
+<li class="task"><label><input type="checkbox" data-key="guide/15-engagement-playbook.html#3e893110" ><span>Ask the account team which paperwork is signed, in progress or not started (<a href="../guide/23-security-procurement-legal.html">module 23</a>)</li>
+<li class="task"><label><input type="checkbox" data-key="guide/15-engagement-playbook.html#7d35fe6b" ><span>Book the kickoff with sponsor, champion, technical owner and a security contact, and send the kickoff email a week ahead</li>
+<li class="task"><label><input type="checkbox" data-key="guide/15-engagement-playbook.html#9c3ee55f" ><span>Ask the security contact how their review works and who does it. If the use case is already agreed, send the <a href="../templates/security-one-pager.html">security one pager</a> and data flow draft now. If it isn't, send one page on where the model would run, and the one pager follows the day the use case is chosen</li>
+<li class="task"><label><input type="checkbox" data-key="guide/15-engagement-playbook.html#d8ebac35" ><span>Book two or three "show me how you work" sessions with real users for week 0</li>
 <li class="task"><label><input type="checkbox" data-key="guide/15-engagement-playbook.html#465378d5" ><span>Set up your own notes doc: decisions, open questions, risks</li>
 <li class="task"><label><input type="checkbox" data-key="guide/15-engagement-playbook.html#b2049b37" ><span>Send the kickoff pre read two working days before the meeting</li>
 </ul>
-<h2 id="the-kickoff">The kickoff<a class="anchor" href="#the-kickoff" title="Permanent link">#</a></h2>
-<p>The kickoff sets the tone for the whole engagement. Sixty minutes, with the sponsor, champion, technical owner and a security contact in the room. Full form in <a href="../templates/kickoff.html">templates/kickoff.md</a>.</p>
-<h3 id="the-pre-read">The pre read<a class="anchor" href="#the-pre-read" title="Permanent link">#</a></h3>
-<p>One page, sent two working days before. People who read it arrive with objections ready, which is what you want. It contains:</p>
+<p><strong>In week 0.</strong></p>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="guide/15-engagement-playbook.html#b7d5eedd" ><span>Kickoff on day one</li>
+<li class="task"><label><input type="checkbox" data-key="guide/15-engagement-playbook.html#2a1a8984" ><span>Ask for access: accounts, VPN, repo, sample data, a sandbox. Access is the number one delay on real pilots</li>
+<li class="task"><label><input type="checkbox" data-key="guide/15-engagement-playbook.html#64da9a97" ><span>Discovery sessions, the process map, the scorecard, and the discovery summary sent within a day</li>
+<li class="task"><label><input type="checkbox" data-key="guide/15-engagement-playbook.html#fd41bd09" ><span>Agree the baseline method, pick the comparison group, and start baseline capture (<a href="../guide/17-completing-a-project.html">module 17</a> explains when history is enough and when you need two weeks of collection, <a href="../guide/10-delivery-methodology.html">module 10</a> covers the comparison group)</li>
+</ul>
+<h2 id="the-kickoff">The kickoff<a class="anchor" aria-label="Link to this section" href="#the-kickoff">#</a></h2>
+<p>The kickoff sets the tone for the whole engagement. It's the first meeting of week 0, and often the use case isn't chosen yet: then its job is to agree where you'll look and how one workflow gets picked. Sixty minutes, with the sponsor, champion, technical owner and a security contact in the room. Full form in <a href="../templates/kickoff.html">templates/kickoff.md</a>.</p>
+<h3 id="the-pre-read">The pre read<a class="anchor" aria-label="Link to this section" href="#the-pre-read">#</a></h3>
+<p>Two pages at most, sent two working days before. People who read it arrive with objections ready, which is what you want. It contains:</p>
 <ul>
 <li>The goal in one sentence, in the sponsor's words</li>
-<li>The candidate use case and why it was picked (or the shortlist, if not picked yet)</li>
-<li>The proposed primary metric and how the baseline will be captured</li>
+<li>What you've heard so far, and the first workflow if one was agreed before you arrived. If not, the shortlist, or just "discovery starts this week"</li>
+<li>The kind of measure you expect to propose (one primary, guardrails, adoption) and how the baseline will be captured</li>
 <li>A draft timeline with the decision date</li>
 <li>Who is in which role, with gaps marked</li>
 <li>What you need in week one: access, data, people's time</li>
 <li>Three open questions you want answered in the meeting</li>
 </ul>
-<h3 id="timed-agenda-60-minutes">Timed agenda (60 minutes)<a class="anchor" href="#timed-agenda-60-minutes" title="Permanent link">#</a></h3>
+<h3 id="timed-agenda-60-minutes">Timed agenda (60 minutes)<a class="anchor" aria-label="Link to this section" href="#timed-agenda-60-minutes">#</a></h3>
+<p>This is the same agenda as the <a href="../templates/kickoff.html">kickoff template</a>, and the one Harbor Freight's kickoff ran to.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -142,82 +151,97 @@
 <tbody>
 <tr>
 <td>0 to 5</td>
-<td>Why we're here, in business terms</td>
+<td>Introductions: name, role, one thing you want from this</td>
+<td>FDE</td>
+<td>Everyone has spoken</td>
+</tr>
+<tr>
+<td>5 to 15</td>
+<td>Why now, in business terms</td>
 <td>Sponsor</td>
 <td>Everyone has heard the goal from the sponsor, not from you</td>
 </tr>
 <tr>
-<td>5 to 15</td>
-<td>The use case and slice one, and what's out of scope</td>
-<td>FDE</td>
-<td>Agreement or named objections</td>
-</tr>
-<tr>
 <td>15 to 25</td>
-<td>How we'll measure: primary metric, guardrails, baseline method</td>
-<td>FDE</td>
-<td>Baseline method agreed, owner for the data named</td>
+<td>The first workflow: what's in and what's out. If it isn't chosen yet: where we'll look this week and how we'll choose</td>
+<td>FDE and champion</td>
+<td>Scope agreed, or a discovery plan with a day for the decision</td>
 </tr>
 <tr>
 <td>25 to 35</td>
-<td>What the tool will and won't do, and how people stay in control</td>
+<td>How we'll measure: baseline, comparison group, target, guardrails</td>
 <td>FDE</td>
-<td>Limits said out loud on day one</td>
+<td>Draft measures or the method for setting them, and who signs</td>
 </tr>
 <tr>
 <td>35 to 45</td>
-<td>Timeline, roles and who decides what</td>
-<td>FDE and champion</td>
-<td>A name against every role, decision date in calendars</td>
+<td>Access, data, security: what's needed, who, by when</td>
+<td>Technical owner and security contact</td>
+<td>A name and a date on each item, and the steps of the security review</td>
 </tr>
 <tr>
-<td>45 to 55</td>
-<td>Access, data, security: what's needed and by when</td>
-<td>Technical owner and security contact</td>
-<td>Owner and date for each access item</td>
+<td>45 to 50</td>
+<td>How we'll work: weekly rhythm, update day, channel, first wave</td>
+<td>Champion</td>
+<td>Days and times booked</td>
+</tr>
+<tr>
+<td>50 to 55</td>
+<td>Worries: one each, round the table</td>
+<td>Everyone</td>
+<td>Top three in the risk register</td>
 </tr>
 <tr>
 <td>55 to 60</td>
-<td>How we'll talk, and actions</td>
+<td>Actions read back, next meeting</td>
 <td>FDE</td>
-<td>Channel, weekly update day, weekly call booked, actions read back</td>
+<td>An action list everyone has heard</td>
 </tr>
 </tbody>
 </table></div>
-<p>Get the sponsor to open. Five minutes from them does more for adoption than fifty from you.</p>
-<h3 id="the-kickoff-email">The kickoff email<a class="anchor" href="#the-kickoff-email" title="Permanent link">#</a></h3>
+<p>Get the sponsor to speak first after the introductions. Ten minutes from them does more for adoption than fifty from you.</p>
+<h3 id="the-kickoff-email">The kickoff email<a class="anchor" aria-label="Link to this section" href="#the-kickoff-email">#</a></h3>
 <p>Send it the same day. Example for Harbor Freight Co. (fictional, and it matches the <a href="../case-study/documents.html#2-kickoff-agenda">kickoff in the case study</a>, which was held on the Monday of week 0, before the use case was chosen). Alex is the FDE, Dana Whitfield the COO and sponsor, Marcus Oyelaran the support lead and champion, Priya Nair the platform engineer, Tom Becker the IT security lead:</p>
 <blockquote>
 <p><strong>Subject: Support AI pilot: kickoff summary and this week's actions</strong></p>
 <p>Thanks all for today. Here's what we agreed.</p>
 <p><strong>Goal.</strong> In Dana's words: get through peak season (about 60% more volume) without hiring 20 temps and without quality dropping.</p>
 <p><strong>This week.</strong> Discovery. I sit with Dana today, Marcus tomorrow, and Team B agents for two hours on Wednesday. We score three or four candidate use cases and pick one by Friday.</p>
-<p><strong>How we'll measure.</strong> One primary measure, with guardrails on quality. The baseline comes from the last two weeks of Team B's Zendesk timestamps and QA scores, pulled this week. Dana and Marcus sign the baseline and the success measures before anything is built.</p>
+<p><strong>How we'll measure.</strong> One primary measure, with guardrails on quality. The baseline comes from the last two weeks of Team B's Zendesk timestamps and QA scores, pulled this week. The other three teams are measured over the same weeks as a comparison group. Dana and Marcus sign the baseline and the success measures before anything is built.</p>
 <p><strong>Decisions today.</strong> One use case chosen by Friday (Dana). Priya is the technical owner and takes it over at the end (Dana). Nothing is sent to a customer automatically during any pilot (Dana, at Tom's request).</p>
 <p><strong>Actions.</strong>
 - Marcus: book two hours for me next to Team B agents, by Tuesday
 - Priya: read only access to Zendesk reporting, by Tuesday
-- Tom: first comments on the security one pager and data flow, by Friday
-- Me: discovery summary and scored use cases, by Thursday</p>
+- Tom: send me the security questionnaire, by Wednesday
+- Nina: draft the pilot order form, to be signed with the pilot plan, by Wednesday
+- Me: discovery summary and scored use cases, by Thursday. Security one pager to Tom on Friday, once the use case is chosen</p>
 <p><strong>How we'll talk.</strong> Working sessions Tuesday and Thursday at 14:00. Written update every Friday. Shared channel for day to day.</p>
 <p>If I got anything wrong, reply by tomorrow and I'll correct it. Otherwise I'll treat this as agreed.</p>
 </blockquote>
-<h2 id="day-one">Day one<a class="anchor" href="#day-one" title="Permanent link">#</a></h2>
+<h2 id="day-one">Day one<a class="anchor" aria-label="Link to this section" href="#day-one">#</a></h2>
+<p>Day one is the Monday of week 0.</p>
 <ul>
 <li>Kickoff (60 min), using the agenda above</li>
 <li>Shadow users doing the actual task. Time it. Write down every tool they touch</li>
-<li>Get the repo running locally and tests green</li>
-<li>End of day: send a short written summary of what you heard and the plan for week one</li>
+<li>Get the repo running locally and tests green, if there is one yet</li>
+<li>End of day: send the kickoff notes and the plan for the rest of the week</li>
 </ul>
-<h2 id="week-one">Week one<a class="anchor" href="#week-one" title="Permanent link">#</a></h2>
+<h2 id="week-one">Week one<a class="anchor" aria-label="Link to this section" href="#week-one">#</a></h2>
+<p>By the end of week 0 you should have:</p>
 <ul>
-<li>Close the baseline if it comes from system history. If it needs collection, keep collecting (it started in week 0) and get the method signed</li>
-<li>Score candidate use cases, confirm slice one with the sponsor</li>
+<li>The discovery summary sent and corrected</li>
+<li>Candidate use cases scored, and slice one confirmed with the sponsor</li>
+<li>The baseline pulled if it comes from system history. If it needs collection, it's running and the method is agreed</li>
+<li>A draft pilot plan with the sponsor</li>
+</ul>
+<p>Then in week 1:</p>
+<ul>
+<li>Get the pilot plan signed, with the baseline, the comparison group, the success measures and the decision rule in it</li>
 <li>Build an ugly end to end prototype on real (or realistic) data</li>
 <li>Collect the first 50 real examples for the eval set, and plan to grow it past 100 (<a href="../guide/09-evaluation.html">module 09</a> on why small sets prove little). Harbor Freight had 150 graded tickets by the end of week 1</li>
-<li>Draft the pilot plan and get it signed</li>
+<li>Chase access and the security review. These are the two things most likely to move your dates</li>
 </ul>
-<h2 id="the-rhythm-weeks-2-to-6">The rhythm (weeks 2 to 6)<a class="anchor" href="#the-rhythm-weeks-2-to-6" title="Permanent link">#</a></h2>
+<h2 id="the-rhythm-weeks-2-to-6">The rhythm (weeks 2 to 6)<a class="anchor" aria-label="Link to this section" href="#the-rhythm-weeks-2-to-6">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -244,20 +268,20 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="readout-and-handover">Readout and handover<a class="anchor" href="#readout-and-handover" title="Permanent link">#</a></h2>
+<h2 id="readout-and-handover">Readout and handover<a class="anchor" aria-label="Link to this section" href="#readout-and-handover">#</a></h2>
 <ul>
 <li>Results against the agreed measures, guardrails, adoption, user quotes. The readout structure is in <a href="../guide/17-completing-a-project.html">module 17</a>, the form in <a href="../templates/exec-readout.html">templates/exec-readout.md</a></li>
 <li>Recommendation: scale, adjust or stop, with what it needs</li>
 <li>Handoff document walked through with the owner</li>
 <li>Next workload candidates, scored</li>
 </ul>
-<h2 id="the-commercial-side">The commercial side<a class="anchor" href="#the-commercial-side" title="Permanent link">#</a></h2>
+<h2 id="the-commercial-side">The commercial side<a class="anchor" aria-label="Link to this section" href="#the-commercial-side">#</a></h2>
 <p>You're not in sales, but you are the reason the next contract happens or doesn't. Know these:</p>
 <p><strong>Scope and SOW.</strong> The statement of work says what you'll deliver. Read it. If what the customer now wants is different, raise it with your account team the same day. Never quietly build something outside scope "to be nice", it trains everyone to expect it. What's inside an SOW and how to handle a change request are in <a href="../guide/22-when-it-goes-wrong.html">module 22</a>.</p>
 <p><strong>Effort estimates.</strong> When asked "how long would X take?", give a range and your assumptions: "2 to 3 weeks if we get read access to the ticket system by Monday. If access takes longer, add that delay."</p>
 <p><strong>Pricing.</strong> Know roughly how your product is priced so your design doesn't blow up the customer's bill, and never quote a price yourself. See <a href="../guide/24-inside-your-own-company.html">module 24</a>.</p>
 <p><strong>Expansion.</strong> The best renewals come from a second workload that users asked for. Keep the "what else could it do" list from day one and bring the top two to the readout.</p>
-<h2 id="the-one-page-business-case">The one page business case<a class="anchor" href="#the-one-page-business-case" title="Permanent link">#</a></h2>
+<h2 id="the-one-page-business-case">The one page business case<a class="anchor" aria-label="Link to this section" href="#the-one-page-business-case">#</a></h2>
 <p>Execs decide on money. At the readout (and often before the pilot, as a forecast) you need one page that someone can defend to a finance person who wasn't in the room. Form in <a href="../templates/business-case.html">templates/business-case.md</a>. It has six parts:</p>
 <ol>
 <li><strong>The problem and what it costs today.</strong> In their numbers</li>
@@ -267,7 +291,7 @@
 <li><strong>Risks.</strong> What could make the numbers wrong</li>
 <li><strong>Recommendation and the ask.</strong></li>
 </ol>
-<h3 id="options">Options<a class="anchor" href="#options" title="Permanent link">#</a></h3>
+<h3 id="options">Options<a class="anchor" aria-label="Link to this section" href="#options">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -300,14 +324,14 @@
 </tbody>
 </table></div>
 <p>Putting "fix it without AI" on the page is what makes the rest believable.</p>
-<h3 id="capacity-saving-is-not-cash-saving">Capacity saving is not cash saving<a class="anchor" href="#capacity-saving-is-not-cash-saving" title="Permanent link">#</a></h3>
+<h3 id="capacity-saving-is-not-cash-saving">Capacity saving is not cash saving<a class="anchor" aria-label="Link to this section" href="#capacity-saving-is-not-cash-saving">#</a></h3>
 <p>This is the mistake that gets business cases thrown out by finance.</p>
 <ul>
 <li><strong>Capacity saving:</strong> hours freed up. Real, but nobody's bank balance changes. The team can absorb more volume, clear a backlog, or spend longer on hard cases</li>
 <li><strong>Cash saving:</strong> money that actually isn't spent. Fewer temps hired, less overtime paid, an outsourcing contract reduced, a planned hire not made</li>
 </ul>
 <p>Hours multiplied by loaded hourly cost is the <strong>value of capacity</strong>. It only becomes cash when someone makes a decision that removes a cost. Say which one you're claiming. At Harbor Freight the honest claim is: "This frees about 1,137 hours a month. That becomes cash only if you hire fewer temps for peak season, and that's the COO's decision."</p>
-<h3 id="an-honest-roi-model">An honest ROI model<a class="anchor" href="#an-honest-roi-model" title="Permanent link">#</a></h3>
+<h3 id="an-honest-roi-model">An honest ROI model<a class="anchor" aria-label="Link to this section" href="#an-honest-roi-model">#</a></h3>
 <div class="codehilite"><pre><span></span><code>Saving per assisted task  = baseline minutes − minutes when the tool is used
 Usage rate                = share of eligible tasks where the tool is actually used
 Hours freed per month     = saving per assisted task × usage rate × tasks per month ÷ 60
@@ -320,7 +344,7 @@ Payback in months         = one time cost (build + rollout + training) ÷ net va
 <p>Two things people leave out: the usage rate (it is never 100%) and the one time cost (your time and the customer's time aren't free).</p>
 <p>One trap with the usage rate: check how the saving was measured before you multiply. If you timed only the tasks where the tool was used, multiply by the usage rate. If you measured every in scope task, used or not, the usage rate is already inside your average, and multiplying again counts it twice.</p>
 <p><strong>Worked example.</strong> Harbor Freight Co. is fictional and every number here is made up for teaching. They match the <a href="../case-study/index.html#roi-with-the-working">case study</a> and the filled in <a href="../case-study/documents.html#7-business-case">business case</a>.</p>
-<p>The pilot measured handle time across every in scope ticket Team B handled, whether the agent used the draft or not. So the measured saving already includes the 70% draft use.</p>
+<p>The pilot measured handle time across every in scope ticket Team B handled, whether the agent used the draft or not. So the measured saving already includes the 70% draft use. The other three teams were measured over the same weeks without the tool and moved by −0.1 and +0.2 minutes, so the baseline didn't drift. Netting that off would change the total below by 0.6% (67,840 minutes instead of 68,240), which is noise, so the model uses Team B's plain before and after.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -414,7 +438,7 @@ Payback in months         = one time cost (build + rollout + training) ÷ net va
 <p>The sums:</p>
 <div class="codehilite"><pre><span></span><code>Hours freed     = 68,240 minutes ÷ 60      = about 1,137 hours a month
                   (check: 20,800 × 70% × 4.69 ÷ 60 gives the same)
-Capacity value  = 1,137 × $28              = about $31,845 a month
+Capacity value  = 1,137.33 × $28           = about $31,845 a month
 Run cost        = $400 + $1,500            = $1,900 a month
 Net value       = $31,845 − $1,900         = $29,945 a month
 Payback         = $90,000 ÷ $29,945        = about 3.0 months
@@ -447,7 +471,7 @@ In people       = 1,137 ÷ 140 productive hours a month = about 8.1 full time eq
 <td>569</td>
 <td>$15,923</td>
 <td>$1,900</td>
-<td>$14,022</td>
+<td>$14,023</td>
 <td>6.4 months</td>
 </tr>
 <tr>
@@ -455,7 +479,7 @@ In people       = 1,137 ÷ 140 productive hours a month = about 8.1 full time eq
 <td>569</td>
 <td>$15,923</td>
 <td>$1,700</td>
-<td>$14,222</td>
+<td>$14,223</td>
 <td>6.3 months</td>
 </tr>
 <tr>
@@ -468,10 +492,10 @@ In people       = 1,137 ÷ 140 productive hours a month = about 8.1 full time eq
 </tr>
 </tbody>
 </table></div>
-<p>Half the adoption costs slightly less to run because fewer drafts are generated, so the model cost drops from $400 to $200.</p>
+<p>Half the adoption costs slightly less to run because fewer drafts are generated, so the model cost drops from $400 to $200. To reproduce any row: value = hours × $28 using the unrounded hours (1,137.33, 568.67, 284.33), net = value − run cost, payback = $90,000 ÷ net.</p>
 <p>Then say it in one sentence: "Even if the saving is half of what we measured, it pays back in about six and a half months. And this is capacity, about 1,137 hours a month. It turns into cash only through the temp hiring decision for peak season."</p>
 <p>Why the wider rollout might do worse than the pilot: Team B was picked because they were willing, the other 45 agents weren't. Say that out loud. Execs trust a range with its reasons more than one perfect number.</p>
-<h3 id="risks-to-list-on-the-page">Risks to list on the page<a class="anchor" href="#risks-to-list-on-the-page" title="Permanent link">#</a></h3>
+<h3 id="risks-to-list-on-the-page">Risks to list on the page<a class="anchor" aria-label="Link to this section" href="#risks-to-list-on-the-page">#</a></h3>
 <ul>
 <li>Usage lower outside the pilot team</li>
 <li>Volume or ticket mix changes</li>
@@ -479,7 +503,7 @@ In people       = 1,137 ÷ 140 productive hours a month = about 8.1 full time eq
 <li>Quality drift if nobody maintains the eval set</li>
 <li>The owner leaves</li>
 </ul>
-<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Write a kickoff pre read and a timed 60 minute agenda for a real or realistic pilot. Then write the kickoff email you'd send afterwards, with decisions and named actions.</li>
 <li>Build the ROI model in a spreadsheet for one of your projects, with usage rate and one time cost as separate inputs. Add three sensitivity rows. If you have no project, rebuild the Harbor Freight example and check you get the same numbers.</li>
@@ -487,7 +511,7 @@ In people       = 1,137 ÷ 140 productive hours a month = about 8.1 full time eq
 <li>Write the one page business case with at least three options, including "do nothing" and "fix it without AI".</li>
 <li>Run the week 0 checklist against a past project. Which items did you skip, and what did each one cost you later?</li>
 </ol>
-<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
 <li>Your model shows 1,137 hours freed a month. The CFO asks, "So which line of my budget goes down?" What's the honest answer?</li>
 <li>A colleague's business case assumes every agent uses the tool on every ticket. What's wrong, and what would you use instead?</li>
@@ -505,12 +529,12 @@ In people       = 1,137 ÷ 140 productive hours a month = about 8.1 full time eq
 <li>No. Show it, and say what would have to be true for it to happen. Hiding the bad case costs you the customer's trust the day they work it out themselves. If the pessimistic case is that weak, the recommendation may be "adjust" or "narrow", and that's a legitimate result.</li>
 </ol>
 </details>
-<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">Real world<a class="anchor" aria-label="Link to this section" href="#real-world">#</a></h2>
 <ul>
 <li>MIT NANDA's 2025 study found only about 5% of integrated pilots were producing millions in value, and pointed at integration and workflow, not the models. A kickoff with a named owner and an agreed metric is where you start avoiding that. See <a href="../real-world.html#2-most-ai-pilots-go-nowhere">Real world lessons #2</a></li>
 <li>Klarna's first numbers were all about volume and cost. The later rethink was about quality. A business case that lists only savings and no risks is half a business case. See <a href="../real-world.html#5-klarna-big-numbers-then-a-rethink">#5</a></li>
 </ul>
-<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">You're done when<a class="anchor" aria-label="Link to this section" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/15-engagement-playbook.html#06434d09" ><span>You can run a week 0 checklist from memory</li>
 <li class="task"><label><input type="checkbox" data-key="guide/15-engagement-playbook.html#769a3a1a" ><span>You've written a kickoff pre read, a timed agenda and a kickoff email</li>
@@ -560,12 +584,13 @@ In people       = 1,137 ÷ 140 productive hours a month = about 8.1 full time eq
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

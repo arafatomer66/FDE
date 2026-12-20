@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../guide/10-delivery-methodology.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,12 +100,12 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">ডেলিভারি</div>
-      <h1 id="10-delivery-methodology">10. Delivery এর পদ্ধতি<a class="anchor" href="#10-delivery-methodology" title="Permanent link">#</a></h1>
+      <h1 id="10-delivery-methodology">10. Delivery এর পদ্ধতি<a class="anchor" aria-label="এই অংশের লিংক" href="#10-delivery-methodology">#</a></h1>
 <blockquote>
-<p><strong>সময়:</strong> প্রায় 3 ঘণ্টা · <strong>আগে পড়ো:</strong> মডিউল 00, 01, 09 · <strong>শেষে পারবে:</strong> একটা use case qualify করতে, আগে থেকে ঠিক করা সাফল্যের মাপকাঠি সহ pilot plan লিখতে, আর সেটাকে একটা পরিষ্কার সিদ্ধান্ত পর্যন্ত চালিয়ে নিতে</p>
+<p><strong>সময়:</strong> প্রায় 3 ঘণ্টা · <strong>আগে পড়ো:</strong> মডিউল 00, 01। 09 পড়া থাকলে সুবিধা হয়, তবে roadmap এ 09 আসে এটার পরে, আর ওটা ছাড়াও এটা বুঝতে পারবে · <strong>শেষে পারবে:</strong> একটা use case qualify করতে, আগে থেকে ঠিক করা সাফল্যের মাপকাঠি সহ pilot plan লিখতে, আর সেটাকে একটা পরিষ্কার সিদ্ধান্ত পর্যন্ত চালিয়ে নিতে</p>
 </blockquote>
 <p>এই মডিউলটাই তোমাকে FDE বানায়, শুধু on site এ বসে থাকা একজন engineer না। "আমরা AI চাই" থেকে ফলাফল সহ একটা pilot পর্যন্ত পুরো পথটা এখানে।</p>
-<h2 id="the-five-stages">পাঁচটা stage<a class="anchor" href="#the-five-stages" title="Permanent link">#</a></h2>
+<h2 id="the-five-stages">পাঁচটা stage<a class="anchor" aria-label="এই অংশের লিংক" href="#the-five-stages">#</a></h2>
 <div class="codehilite"><pre><span></span><code>Qualify  →  Design the pilot  →  Capture baseline  →  Build and run  →  Decide (scale / adjust / stop)
 </code></pre></div>
 
@@ -145,7 +145,7 @@
 </tbody>
 </table></div>
 <p>Stage গুলো সময়ের হিসাবে একটার উপর আরেকটা চড়ে থাকে। Baseline ধরা শুরু হয় সপ্তাহ 0 তে, আর তুমি design আর build করার সময়ও চলতে থাকে।</p>
-<h2 id="1-qualify-the-use-case">1. Use case টা qualify করো<a class="anchor" href="#1-qualify-the-use-case" title="Permanent link">#</a></h2>
+<h2 id="1-qualify-the-use-case">1. Use case টা qualify করো<a class="anchor" aria-label="এই অংশের লিংক" href="#1-qualify-the-use-case">#</a></h2>
 <p>সব use case pilot পাওয়ার যোগ্য না। প্রতিটা candidate কে নম্বর দাও (<a href="../../bn/templates/use-case-scorecard.html">templates/use-case-scorecard.md</a> দেখো):</p>
 <p>Scorecard এ নয়টা criterion আছে। প্রতিটায় 1 থেকে 5 নম্বর দাও আর তার weight দিয়ে গুণ করো:</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -207,7 +207,7 @@
 <p>সর্বোচ্চ 90। Data access, Sponsor বা Risk of errors এ 1 পেলে মোট নম্বর যা ই হোক, সেটা red flag। Harbor Freight এ "সব টিকেটে পুরো automatic reply" পেয়েছিল 59, রিস্কে 1 নিয়ে। তাই ওটা হেরে গেছে 83 পাওয়া "reply ড্রাফট করো, agent দেখে পাঠাবে" এর কাছে।</p>
 <p>ভালো প্রথম pilot: volume বেশি, লেখায় ভরা, output আগে থেকেই একজন মানুষ review করে, metric পরিষ্কার, টিম রাজি।</p>
 <p>খারাপ প্রথম pilot: বড় ঝুঁকির সিদ্ধান্ত পুরো নিজে নিজে নেওয়া, ডেটায় access নেই, "পুরো কোম্পানি বদলে দাও", নাম ধরে কোনো ইউজার নেই।</p>
-<h2 id="2-design-the-pilot">2. Pilot টা design করো<a class="anchor" href="#2-design-the-pilot" title="Permanent link">#</a></h2>
+<h2 id="2-design-the-pilot">2. Pilot টা design করো<a class="anchor" aria-label="এই অংশের লিংক" href="#2-design-the-pilot">#</a></h2>
 <p>Pilot plan লেখো (<a href="../../bn/templates/pilot-plan.html">templates/pilot-plan.md</a>)। এটা যে প্রশ্নগুলোর উত্তর দেয়:</p>
 <ul>
 <li><strong>সমস্যা:</strong> কোন কাজ, কার জন্য, আজ সেটা কীভাবে হয়</li>
@@ -218,9 +218,9 @@
 <li><strong>Timeline:</strong> সাধারণত 4 থেকে 8 সপ্তাহ</li>
 <li><strong>Decision rule:</strong> কোন ফল মানে "scale", "adjust", "stop", কেউ কোনো ফল দেখার আগেই লেখা</li>
 <li><strong>রিস্ক আর তার সমাধান</strong></li>
-<li><strong>Role:</strong> sponsor, champion, ইউজার, ওদের engineer রা, তুমি</li>
+<li><strong>রোল:</strong> sponsor, champion, ইউজার, ওদের engineer রা, তুমি</li>
 </ul>
-<h3 id="good-success-measures">ভালো সাফল্যের মাপকাঠি<a class="anchor" href="#good-success-measures" title="Permanent link">#</a></h3>
+<h3 id="good-success-measures">ভালো সাফল্যের মাপকাঠি<a class="anchor" aria-label="এই অংশের লিংক" href="#good-success-measures">#</a></h3>
 <ul>
 <li>ব্যবসার সাথে বাঁধা, model এর সাথে না ("average handle time", "BLEU score" না)</li>
 <li>একটা baseline আছে</li>
@@ -228,7 +228,26 @@
 <li>Guardrail আছে ("quality score কমবে না", "একটাও PII leak না")</li>
 <li>Adoption আছে ("সপ্তাহ 4 এর মধ্যে pilot এর 70% ইউজার প্রতি সপ্তাহে ব্যবহার করে")</li>
 </ul>
-<h3 id="the-decision-rule">Decision rule<a class="anchor" href="#the-decision-rule" title="Permanent link">#</a></h3>
+<h3 id="guardrail-noise">Guardrail এর noise<a class="anchor" aria-label="এই অংশের লিংক" href="#guardrail-noise">#</a></h3>
+<p>যে guardrail একটা নমুনার ওপর দাঁড়িয়ে, সেটা নিছক কপালের ফেরেও ভাঙতে পারে। এটা হিসাবে না ধরলে তুমি এমন একটা সংখ্যার জন্য ভালো একটা pilot থামিয়ে দেবে যেটা আসলে নড়েইনি। অথবা আরো খারাপ, guardrail টাকেই পাত্তা না দিতে শিখে যাবে।</p>
+<p>হিসাবটা, Harbor Freight এর কাল্পনিক সংখ্যা দিয়ে। QA স্কোর করে 5% টিকেট, তাই প্রতি দুই সপ্তাহের window তে Team B এর scope এর ভেতরের স্কোর করা টিকেট থাকে প্রায় 120 টা। একটা টিকেটের স্কোরের standard deviation 12 পয়েন্ট (QA টিমকে জিজ্ঞেস করো, অথবা ওদের export থেকে বের করে নাও)।</p>
+<div class="codehilite"><pre><span></span><code>Wobble of one window's average   = 12 ÷ √120          = about 1.1 points
+Wobble of the gap between two    = 1.1 × √2            = about 1.5 points
+The signed margin                = 86 − 84             = 2 points
+Margin in units of wobble        = 2 ÷ 1.5             = about 1.3
+Chance of a false alarm          = about 1 in 10, with no real change in quality
+</code></pre></div>
+
+<p>এখানে "wobble" মানে standard error, সোজা কথায় সংখ্যাটা নিজে নিজে কতটা দোলে। দুটো window এর ফারাক যেকোনো একটার চেয়ে বেশি দোলে, কারণ দুটোই নমুনা। আর guardrail টা যদি প্রতি সপ্তাহে প্রায় 60 টা স্কোরের ওপর মিলিয়ে দেখো, তাহলে প্রতিবারের wobble আরো বড় (baseline এর তুলনায় প্রায় 1.9 পয়েন্ট), আর ভাঙার সুযোগ পাচ্ছ পাঁচ ছয়বার: পুরো pilot জুড়ে অন্তত একটা false alarm আসার সম্ভাবনা আধাআধির চেয়েও বেশি।</p>
+<p>Noise যাতে guardrail ভাঙতে না পারে, সেভাবে ঠিক করার তিনটা উপায়। সই এর আগেই একটা বেছে নাও:</p>
+<ol>
+<li><strong>Margin বাড়িয়ে wobble এর মোটামুটি দ্বিগুণ করো।</strong> 2 × 1.5 = 3 পয়েন্ট, তাই ন্যূনতম হবে 83, 84 না। তখন শুধু কপালের ফেরে এটা ভাঙবে 40 বারে মোটামুটি 1 বার। এটা তখনই করো, যখন সত্যিকারের 3 পয়েন্টের পতন sponsor কয়েক সপ্তাহ সহ্য করতে পারবেন</li>
+<li><strong>আরো বেশি টিকেট স্কোর করো।</strong> 2 পয়েন্টের margin কে wobble এর দ্বিগুণে রাখতে হলে ফারাকটা 1 পয়েন্টের মধ্যে নির্ভুল হতে হবে: n = 2 × (12 ÷ 1)² = প্রতি window তে 288 টা স্কোর করা টিকেট, মানে Team B এর 2,400 এর 5% না, 12%। QA এর ঘণ্টায় এটা সত্যিকারের খরচ, তাই চাইতে হলে kickoff এই চাও, সপ্তাহ 5 এ না</li>
+<li><strong>থামানোর আগে আবার যাচাই করো।</strong> 2 পয়েন্টের margin আর স্বাভাবিক নমুনাই রাখো, আর plan এ লিখে দাও যে ন্যূনতমের নিচের কোনো reading এলে দুই কর্মদিবসের মধ্যে আরো বড় একটা নমুনা নেওয়া হবে (এখানে প্রতি window তে 290)। আবারও ন্যূনতমের নিচে এলে তবেই ভেঙেছে। Harbor Freight এটাতেই সই করেছিল</li>
+</ol>
+<p>সাধারণ হিসাবটা, গড়ের বেলায়: margin ≥ 2 × SD × √(2 ÷ n), যেখানে SD হলো একটা আইটেমের ছড়ানো আর n হলো প্রতি window র নমুনা। Reopen এর মতো কোনো হারের বেলায় একটা window র wobble হলো √(p × (1 − p) ÷ n): 2,400 টিকেটে 9% হলে সেটা 0.6 পয়েন্ট, ফারাকের জন্য 0.8, তাই 1 পয়েন্টের margin ও সরু।</p>
+<p>এসবের দুটো সীমা আছে। যে guardrail নিশ্চিত হওয়া ঘটনা গোনে ("একটাও ভুল policy পাঠানো হয়নি"), সেটা নমুনা না, তাই একটা ঘটনাতেই ভাঙে আর আবার যাচাইয়ের কিছু নেই। আর noise দুই দিকেই কাটে: Team B এর QA 86 থেকে 88 হয়েছিল, আর 120 টা স্কোরে প্লাস 2 উন্নতির যতটুকু প্রমাণ, মাইনাস 2 ক্ষতির ততটুকুই প্রমাণ হতো, মানে প্রায় কিছুই না। রিপোর্টে লেখো "ঠিক ছিল"।</p>
+<h3 id="the-decision-rule">Decision rule<a class="anchor" aria-label="এই অংশের লিংক" href="#the-decision-rule">#</a></h3>
 <p>Plan এ এটা ঠিক এই ভাষায় লেখো, যাতে readout এ শুধু টেবিল মিলিয়ে দেখতে হয়, তর্ক করতে না হয়:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -253,7 +272,7 @@
 </tbody>
 </table></div>
 <p>"Stop and review" মানে সবসময় সব শেষ, তা না। এর মানে হলো তুমি আর sponsor মিলে কারণটা না দেখা পর্যন্ত pilot যেভাবে design করা হয়েছিল সেভাবে চলা বন্ধ। Primary metric যত চমৎকারই দেখাক, একটা guardrail ভাঙলেই pilot থামে। Guardrail রাখার পুরো মানেটাই এটা।</p>
-<h2 id="3-capture-the-baseline">3. Baseline ধরো<a class="anchor" href="#3-capture-the-baseline" title="Permanent link">#</a></h2>
+<h2 id="3-capture-the-baseline">3. Baseline ধরো<a class="anchor" aria-label="এই অংশের লিংক" href="#3-capture-the-baseline">#</a></h2>
 <p>নতুন tool টা কেউ ছোঁয়ার আগে মাপো এখন কাজটা কীভাবে হয়। দেখো <a href="../../bn/templates/baseline-capture.html">templates/baseline-capture.md</a>। Baseline ধরা শুরু হয় সপ্তাহ 0 তে, যে সপ্তাহে তুমি access চাও সেই সপ্তাহেই।</p>
 <ul>
 <li>প্রতি কাজে সময় (time study, সিস্টেমের timestamp, বা নিজে লিখে রাখা log)</li>
@@ -268,7 +287,49 @@
 <li><strong>কেউ রেকর্ড করে না</strong> (হাতের কোনো ধাপে সময়, rework, ইউজারের খাটুনি)। Time study, নিজে log রাখা বা survey দিয়ে তোমাকেই জোগাড় করতে হবে। দুই সপ্তাহের collection ধরে রাখো, শুরু সপ্তাহ 0 তে, design আর build এর পাশাপাশি চলবে</li>
 </ul>
 <p>যেভাবেই হোক, প্রথম wave tool পাওয়ার আগেই baseline বন্ধ হয়, আর sponsor সই করেন যে এটা ন্যায্য। Harbor Freight নিয়েছিল Team B এর দুই সপ্তাহের Zendesk timestamp আর QA score, সাথে খাটুনি নিয়ে ছোট একটা survey।</p>
-<h2 id="4-build-and-run">4. বানাও আর চালাও<a class="anchor" href="#4-build-and-run" title="Permanent link">#</a></h2>
+<h3 id="a-comparison-group">একটা তুলনার দল<a class="anchor" aria-label="এই অংশের লিংক" href="#a-comparison-group">#</a></h3>
+<p>একই মানুষের ওপর আগে আর পরে মাপা হলো সবচেয়ে দুর্বল design, যেটা তবুও গোনায় ধরা যায়। Handle time কমলে সেটা কি tool এর জন্য, নাকি দুই সপ্তাহ চাপ কম ছিল, নাকি নতুন একটা macro এসেছিল, নাকি carrier এর মাসটা ভালো গেছে? বলার উপায় নেই।</p>
+<p>কাস্টমারের যদি একই কাজ করা একাধিক টিম থাকে, তাহলে সমাধানটা সস্তা: যে দল tool পায়নি তাদেরও মাপো, একই সপ্তাহগুলোতে, একই রিপোর্ট দিয়ে। তারপর দুটো বদলের তফাতটা রিপোর্ট করো।</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>আগে</th>
+<th>সপ্তাহ 5 আর 6</th>
+<th>বদল</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Team B (tool আছে), WISMO handle time</td>
+<td>7.8 মিনিট</td>
+<td>4.6 মিনিট</td>
+<td>−3.2</td>
+</tr>
+<tr>
+<td>Team A, C আর D (এখনো tool নেই), WISMO handle time</td>
+<td>7.9 মিনিট</td>
+<td>7.8 মিনিট</td>
+<td>−0.1</td>
+</tr>
+<tr>
+<td><strong>Tool এর প্রভাব</strong></td>
+<td></td>
+<td></td>
+<td><strong>−3.2 − (−0.1) = −3.1 মিনিট</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>এগুলো <a href="../../bn/case-study/index.html">case study</a> র কাল্পনিক Harbor Freight এর সংখ্যা। এরকম একটা দল কীভাবে দাঁড় করাবে:</p>
+<ul>
+<li><strong>Pilot শুরুর আগেই বেছে নাও</strong> আর baseline এ লিখে রাখো। ফল হাতে আসার পরে বাছা তুলনার দল একটা অজুহাত, control না</li>
+<li><strong>একই কাজ, একই সপ্তাহ, একই রিপোর্ট।</strong> Level আলাদা হলে সমস্যা নেই (7.9 আর 7.8)। তুমি তুলনা করছ বদলের সাথে বদল, level এর সাথে level না</li>
+<li><strong>ওরা tool পাবে না।</strong> একটা permission group দিয়ে এটা নিয়ন্ত্রণ করো, আর বলে দাও ওরা কবে পাবে, যাতে কেউ নিজেকে বাদ পড়া মনে না করে। ধাপে ধাপে rollout করলে এটা এমনিতেই পেয়ে যাও: wave 2 ই wave 1 এর তুলনার দল</li>
+<li><strong>তুলনার দলে ছোটখাটো নড়াচড়া মানে noise।</strong> সেটা তোমার effect এর মোটামুটি দশ ভাগের এক ভাগের কম নড়লে দুটো সংখ্যাই রিপোর্ট করো আর সহজটা ব্যবহার করো। বেশি নড়লে তফাতটাই তোমার ফলাফল</li>
+<li><strong>এটা কী ঠিক করতে পারে না, সেটা বলে দাও।</strong> Team B নিজে থেকে এগিয়ে এসেছিল, তাই বাকিদের চেয়ে ওদের adoption ভালো হতে পারে। তুলনার দল তোমাকে বলে baseline নিজে নিজে সরে যায়নি। পরের টিম প্রথমটার মতোই আচরণ করবে, এ কথা সে বলে না</li>
+</ul>
+<p>দ্বিতীয় কোনো টিম নেই? তাহলে plan এ সেটাই লেখো, আরো লম্বা একটা baseline নাও যাতে দেখা যায় এক দুই সপ্তাহ থেকে পরের দুই সপ্তাহে সংখ্যাটা নিজে নিজেই কতটা নড়ে, আর ফলাফলকে তার আসল নামেই ডাকো: আগে আর পরে।</p>
+<h2 id="4-build-and-run">4. বানাও আর চালাও<a class="anchor" aria-label="এই অংশের লিংক" href="#4-build-and-run">#</a></h2>
 <ul>
 <li>Slice one প্রথম wave এর কাছে তাড়াতাড়ি ship করো, কাঁচা হলেও</li>
 <li>সাপ্তাহিক ছন্দ: মাপো, ইউজারদের দেখো, সবচেয়ে বড় সমস্যাগুলো ঠিক করো, eval আপডেট করো, আপডেট পাঠাও (<a href="../../bn/templates/weekly-status.html">templates/weekly-status.md</a>)</li>
@@ -276,7 +337,7 @@
 <li>শুধু সংখ্যা না, গল্প আর quote ও জমাও। Exec রা গল্প মনে রাখেন</li>
 <li>Scope আগলে রাখো। নতুন আইডিয়া যাবে "phase 2" তালিকায়</li>
 </ul>
-<h2 id="5-decide">5. সিদ্ধান্ত নাও<a class="anchor" href="#5-decide" title="Permanent link">#</a></h2>
+<h2 id="5-decide">5. সিদ্ধান্ত নাও<a class="anchor" aria-label="এই অংশের লিংক" href="#5-decide">#</a></h2>
 <p>শেষে, আগে ঠিক করা মাপকাঠির পাশে রেখে ফলাফল দেখাও:</p>
 <ul>
 <li>Target ছুঁয়েছি? Guardrail ঠিক ছিল?</li>
@@ -287,7 +348,7 @@
 </ul>
 <p>Readout টার নিজের কাঠামো আছে <a href="../../bn/guide/17-completing-a-project.html">মডিউল 17, phase 5</a> এ আর <a href="../../bn/templates/exec-readout.html">templates/exec-readout.md</a> এ।</p>
 <p>শিক্ষা সহ একটা পরিষ্কার "stop" ও সফল pilot। "মনে তো হয় ভালোই গেছে" জাতীয় ঝাপসা কথা সফল pilot না।</p>
-<h2 id="managing-risk">রিস্ক সামলানো<a class="anchor" href="#managing-risk" title="Permanent link">#</a></h2>
+<h2 id="managing-risk">রিস্ক সামলানো<a class="anchor" aria-label="এই অংশের লিংক" href="#managing-risk">#</a></h2>
 <p>Pilot এর চেনা রিস্কগুলো আর কী করতে হবে:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -328,14 +389,15 @@
 </tbody>
 </table></div>
 <p>এর কোনোটা সত্যি সত্যি ঘটে গেলে চলে যাও <a href="../../bn/guide/22-when-it-goes-wrong.html">মডিউল 22</a> এ।</p>
-<h2 id="practice">হাতে কলমে<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
 <ol>
 <li>তোমার চেনা একটা কোম্পানি থেকে (তোমার অফিস, পুরনো কোনো client, বা Harbor Freight এর phase 2 তালিকা) তিনটা candidate use case বাছো। <a href="../../bn/templates/use-case-scorecard.html">Scorecard</a> দিয়ে তিনটাকেই নয় criterion এ নম্বর দাও। প্রতিটা red flag নিয়ে এক লাইন লেখো।</li>
-<li>যেটা জিতল তার জন্য <a href="../../bn/templates/pilot-plan.html">pilot plan</a> পূরণ করো: slice one, scope এর বাইরে, একটা primary metric, দুইটা guardrail, একটা adoption এর মাপ, প্রতিটার সাথে একটা target আর একটা ন্যূনতম।</li>
+<li>যেটা জিতল তার জন্য <a href="../../bn/templates/pilot-plan.html">pilot plan</a> পূরণ করো: slice one, scope এর বাইরে, একটা primary metric, দুটো guardrail, একটা adoption এর মাপ, প্রতিটার সাথে একটা target আর একটা ন্যূনতম।</li>
 <li>ওই plan এর decision rule উপরের তিন লাইনের ধাঁচে লেখো। তারপর টেস্ট করো: তিন সেট ফলাফল বানাও (প্রতি লাইনের জন্য একটা) আর দেখো rule টা কোনো তর্ক ছাড়াই উত্তর দেয় কিনা।</li>
-<li>Baseline এর পদ্ধতি লেখো: কোন metric গুলো আসবে সিস্টেমের history থেকে, কোনগুলোর জন্য দুই সপ্তাহ collection লাগবে, আর কে সই করবে।</li>
+<li>Baseline এর পদ্ধতি লেখো: কোন metric গুলো আসবে সিস্টেমের history থেকে, কোনগুলোর জন্য দুই সপ্তাহ collection লাগবে, তুলনার দল কারা, আর কে সই করবে।</li>
+<li>তোমার plan এর নমুনা থেকে মাপা একটা guardrail এর জন্য noise এর হিসাবটা করো: প্রতি window তে নমুনার সংখ্যা, একটা আইটেমের ছড়ানো, ফারাকের wobble, আর যে margin এ তুমি সই করতে। ছড়ানোটা না জানলে লিখে রাখো কাকে জিজ্ঞেস করবে।</li>
 </ol>
-<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" aria-label="এই অংশের লিংক" href="#check-yourself">#</a></h2>
 <ol>
 <li>একটা use case 90 এর মধ্যে 78 পেয়েছে, কিন্তু Data access এ 1। ওটা দিয়েই কি প্রথম pilot করবে?</li>
 <li>Readout এ দেখা গেল 30% target এর জায়গায় handle time কমেছে 35%, কিন্তু QA score 86 থেকে নেমে 82, যেখানে ন্যূনতম 84। Sponsor খুব খুশি। তোমার সুপারিশ কী?</li>
@@ -347,25 +409,27 @@
 <summary>উত্তর দেখো</summary>
 <ol>
 <li>না। Data access এ 1 মানে red flag, মোট নম্বর যা ই হোক। Pilot এর সময়ের মধ্যে ডেটা না পেলে দাঁড়ানোর মতো কিছুই নেই। হয় আগে access ঠিক করো (নাম ধরে একজন owner আর একটা তারিখ), নয়তো পরের candidate ধরো।</li>
-<li>Stop and review। একটা guardrail ভেঙেছে, তাই rule বলছে থামো, primary target এর উপরে থাকলেও। সোজাসুজি বলো, QA এর উদাহরণগুলো দেখাও, আর আবার চালানোর আগে কী বদলাতে চাও তার প্রস্তাব দাও। যে tool মান কমায় সেটাকে scale করলেই Klarna এর গল্পটা তৈরি হয়।</li>
+<li>Stop and review। একটা guardrail ভেঙেছে, তাই rule বলছে থামো, primary target এর উপরে থাকলেও। প্রতি window তে প্রায় 120 টা স্কোরের ওপর 4 পয়েন্টের পতন noise এর অনেক বাইরে (ফারাকটা দোলে প্রায় 1.5 পয়েন্ট), তাই এটাকে কপালের ফের বলে উড়িয়ে দেওয়ার উপায় নেই। সোজাসুজি বলো, QA এর উদাহরণগুলো দেখাও, আর আবার চালানোর আগে কী বদলাতে চাও তার প্রস্তাব দাও। যে tool মান কমায় সেটাকে scale করলেই Klarna এর গল্পটা তৈরি হয়।</li>
 <li>ফল দেখার পরে ঠিক করা target সবসময়ই হয় "যা পেয়েছি তা ই", আর ঘরের বাইরের কেউ সেটা বিশ্বাস করবে না। বলো: "Target টা এখনই ঠিক করে নিলে, ভালো ফল এলে সেটা নিয়ে কেউ তর্ক করতে পারবে না। একটা মিটিংই লাগবে।" একটা target আর একটা ন্যূনতম সহ ড্রাফট এগিয়ে দাও, যাতে ওরা তার উপর মত দিতে পারে।</li>
 <li>বাদ দিও না। সপ্তাহ 0 তেই দুই সপ্তাহের collection শুরু করো (একটা sample এর উপর time study, বা নিজে log রাখা) আর access ও build এর পাশাপাশি চালাও, তাহলে calendar এ বাড়তি কোনো সময় যায় না। Baseline বন্ধ আর সই না হওয়া পর্যন্ত প্রথম wave tool পাবে না।</li>
 <li>Adjust and extend। তুমি ন্যূনতম আর target এর মাঝখানে, guardrail অক্ষত। নির্দিষ্ট কিছু fix আর একই মাপকাঠি নিয়ে ছোট একটা extension এ রাজি হও, তারপর আবার সিদ্ধান্ত নাও।</li>
 </ol>
 </details>
-<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" aria-label="এই অংশের লিংক" href="#real-world">#</a></h2>
 <ul>
-<li>প্রায় 5,000 সাপোর্ট agent এর উপর একটা study আগে আর পরে প্রতি ঘণ্টায় resolution মেপেছিল, অভিজ্ঞতা ধরে ভাগ করে: গড়ে +14%, নতুন agent দের বেলায় +34%। Baseline এরকমই হওয়া উচিত। দেখো <a href="../../bn/real-world.html#3-a-real-baseline-5000-support-agents">সত্যি ঘটনা #3</a></li>
+<li>Brynjolfsson, Li আর Raymond প্রায় 5,000 সাপোর্ট agent এর ওপর study করেছিলেন, যখন একটা AI assistant ধাপে ধাপে চালু হচ্ছিল। ফলে যে agent রা tool পেয়েছে তাদের তুলনা করা গেছে একই রকম সেই agent দের সাথে, যারা তখনো পায়নি। 2023 এর working paper এ প্রতি ঘণ্টায় সমাধান হওয়া issue গড়ে 14% বেড়েছিল (পরের journal ভার্সনে প্রায় 15%), আর নতুন ও কম দক্ষ agent দের বেলায় লাভ ছিল অনেক বেশি (working paper এ 34%)। এটাই ওপরের তুলনার দলের design, বড় আকারে। দেখো <a href="../../bn/real-world.html#3-a-real-baseline-5000-support-agents">সত্যি ঘটনা #3</a></li>
 <li>MIT NANDA এর 2025 এর study তে বেশিরভাগ integrated AI pilot এ মাপার মতো কোনো business impact দেখা যায়নি, আর লেখকরা আঙুল তুলেছেন workflow আর integration এর দিকে, model এর দিকে না। Use case qualify করাই এর বিরুদ্ধে ঢাল। দেখো <a href="../../bn/real-world.html#2-most-ai-pilots-go-nowhere">#2</a></li>
 <li>Klarna এর বড় বড় সংখ্যা দারুণ দেখাচ্ছিল, তারপর CEO বললেন খরচের দিকে ঝোঁক মানের ক্ষতি করেছে। Primary metric এর সাথে সবসময় guardrail জুড়ে দাও। দেখো <a href="../../bn/real-world.html#5-klarna-big-numbers-then-a-rethink">#5</a></li>
 <li>McDonald's তাদের AI drive thru টেস্ট চালিয়েছিল আসল restaurant এ, তারপর একটা নির্দিষ্ট তারিখে শেষ করে আর পথ খোলা রাখে। Decision rule এর "stop and review" একটা বৈধ ফলাফল, আর এটা কাজ করে শুধু তখনই যখন rule টা pilot শুরুর আগে লেখা থাকে। দেখো <a href="../../bn/real-world.html#10-mcdonalds-ends-its-ai-drive-thru-test">#10</a></li>
 <li>প্রতিটা ডকুমেন্ট পূরণ করা পুরো একটা pilot এর উদাহরণ: <a href="../../bn/case-study/index.html">case study</a></li>
 </ul>
-<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" aria-label="এই অংশের লিংক" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/10-delivery-methodology.html#f752f801" ><span>একটা আসল বা বাস্তবের মতো use case এর জন্য পুরো pilot plan লিখেছ, baseline এর পদ্ধতি আর আগে ঠিক করা সাফল্যের মাপকাঠি সহ</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/10-delivery-methodology.html#11eba06e" ><span>সাফল্যের মাপকাঠি কেন বানানোর আগেই ঠিক করা হয়, বোঝাতে পারো</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/10-delivery-methodology.html#828ce3da" ><span>তোমার plan এ তিন লাইনের একটা decision rule আছে, যা যেকোনো ফলাফলের জন্য একটা উত্তর দেবে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/10-delivery-methodology.html#979e4137" ><span>তোমার plan এ একটা তুলনার দলের নাম আছে, অথবা কেন নেই সেটা সোজাসুজি লেখা</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/10-delivery-methodology.html#73c8d104" ><span>নমুনা থেকে মাপা কোনো guardrail এর margin তার নিজের noise এর চেয়ে চওড়া কি না, হিসাব করে বের করতে পারো</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/10-delivery-methodology.html#aa8e6fbf" ><span>এখানকার পাঁচটা stage মডিউল 17 এর ছয়টা phase এর সাথে কীভাবে মেলে, বলতে পারো</li>
 </ul>
       <nav class="prev-next"><a class="pn prev" href="../../bn/guide/20-workflow-automation.html"><small>আগের</small><span>20 · Workflow automation</span></a><a class="pn next" href="../../bn/guide/15-engagement-playbook.html"><small>পরের</small><span>15 · Engagement playbook</span></a></nav>
@@ -383,10 +447,14 @@
 <li><a href="#1-qualify-the-use-case">1. Use case টা qualify করো</a></li>
 <li><a href="#2-design-the-pilot">2. Pilot টা design করো</a><ul>
 <li><a href="#good-success-measures">ভালো সাফল্যের মাপকাঠি</a></li>
+<li><a href="#guardrail-noise">Guardrail এর noise</a></li>
 <li><a href="#the-decision-rule">Decision rule</a></li>
 </ul>
 </li>
-<li><a href="#3-capture-the-baseline">3. Baseline ধরো</a></li>
+<li><a href="#3-capture-the-baseline">3. Baseline ধরো</a><ul>
+<li><a href="#a-comparison-group">একটা তুলনার দল</a></li>
+</ul>
+</li>
 <li><a href="#4-build-and-run">4. বানাও আর চালাও</a></li>
 <li><a href="#5-decide">5. সিদ্ধান্ত নাও</a></li>
 <li><a href="#managing-risk">রিস্ক সামলানো</a></li>
@@ -402,12 +470,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

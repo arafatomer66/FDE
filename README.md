@@ -14,9 +14,9 @@ Pick the right problem. Prove it with numbers. Leave something the customer can 
 [![Run the labs](https://img.shields.io/badge/run-the%20labs-2B3140?style=for-the-badge)](labs/)
 
 ![modules](https://img.shields.io/badge/modules-26-1f2430?style=flat-square)
-![labs](https://img.shields.io/badge/runnable%20labs-10-1f2430?style=flat-square)
-![tests](https://img.shields.io/badge/lab%20tests-99%20passing-1f2430?style=flat-square)
-![templates](https://img.shields.io/badge/templates-24-1f2430?style=flat-square)
+![labs](https://img.shields.io/badge/runnable%20labs-13-1f2430?style=flat-square)
+![tests](https://img.shields.io/badge/lab%20tests-203%20passing-1f2430?style=flat-square)
+![templates](https://img.shields.io/badge/templates-27-1f2430?style=flat-square)
 ![cases](https://img.shields.io/badge/real%20cases-10-1f2430?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-1f2430?style=flat-square)
 
@@ -45,7 +45,7 @@ It's vendor neutral where it can be. Code samples use the Claude API because tha
 | You are | Path | Time |
 |---------|------|------|
 | **An experienced engineer** | [Fast track](ROADMAP.md): modules 17, 10, 15, 09, the [case study](case-study/), 22, then the labs | About 2 weeks |
-| **A working engineer who wants the whole thing** | [12 week roadmap](ROADMAP.md): every module, every lab, five projects, a real pilot as the capstone | 10 to 15 hours a week |
+| **A working engineer who wants the whole thing** | [24 week roadmap](ROADMAP.md): every module, every lab, five projects, a real pilot as the capstone. There's an 18 week core plan too | 10 to 15 hours a week |
 | **New to coding** | [Start from zero](PREREQUISITES.md): a free week by week path to your first deployed app, then the roadmap | About 16 weeks first |
 
 Not sure where you stand? Rate yourself with the [skills matrix](SKILLS-MATRIX.md) in ten minutes.
@@ -66,15 +66,15 @@ Role, building with LLM APIs, evals, MCP, coding agents, full stack delivery, ru
 </td>
 <td width="33%" valign="top">
 
-### 🧪 10 runnable labs
-One support team story from first API call to a red team suite. 99 tests run without an API key, and every lab shows its expected output.
+### 🧪 13 runnable labs
+One support team story from first API call to hybrid retrieval, end to end evals, tracing and a red team suite. 203 tests run without an API key.
 
 [Open the labs →](labs/)
 
 </td>
 <td width="33%" valign="top">
 
-### 📄 24 templates
+### 📄 27 templates
 Stakeholder map, kickoff, pilot plan, solution spec, security one pager, exec readout, change request, handoff, an email pack and more.
 
 [Get the templates →](templates/)
@@ -85,7 +85,7 @@ Stakeholder map, kickoff, pilot plan, solution spec, security one pager, exec re
 <td width="33%" valign="top">
 
 ### 🧭 A full worked pilot
-One engagement from a vague ask to a signed scale decision, with every template filled in and the ROI worked out with sensitivity.
+One engagement from a vague ask to a signed scale decision, with 20 documents filled in and the ROI worked out with sensitivity.
 
 [Walk the case study →](case-study/)
 
@@ -173,7 +173,7 @@ Module numbers are names, not the reading order. Follow the tracks below or the 
 ```bash
 git clone https://github.com/arafatomer66/FDE.git && cd FDE/labs
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-python -m pytest -q        # 99 tests, no API key needed
+python -m pytest -q        # 203 tests, no API key needed
 export ANTHROPIC_API_KEY=...   # or sign in with the ant CLI: ant auth login
 python 03_agent_loop.py    # an agent that asks a human before issuing a refund
 ```
@@ -199,14 +199,14 @@ The full checklist lives in the [skills matrix](SKILLS-MATRIX.md). The short ver
 ```
 FDE/
 ├── guide/            26 modules, 00 to 25
-├── labs/             10 runnable Python labs, sample data, 99 offline tests
-├── templates/        24 fill in templates for every phase of an engagement
-├── case-study/       one full fictional pilot, with every template filled in
+├── labs/             13 runnable Python labs, sample data, 203 offline tests
+├── templates/        27 fill in templates for every phase of an engagement
+├── case-study/       one full fictional pilot, with 20 documents filled in
 ├── projects/         5 portfolio projects with grading rubrics
 ├── REAL-WORLD.md     10 sourced real cases and their lessons
 ├── INTERVIEW.md      questions, full model answers, a take home
 ├── SKILLS-MATRIX.md  self assessment
-├── ROADMAP.md        fast track and the 12 week plan
+├── ROADMAP.md        fast track, the 24 week plan and an 18 week core plan
 ├── PREREQUISITES.md  a 16 week path for people starting from zero
 ├── RESOURCES.md      courses, docs and reading, links checked
 ├── GLOSSARY.md

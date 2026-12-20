@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/guide/24-inside-your-own-company.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link active" aria-current="page" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link active" aria-current="page" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -99,13 +99,13 @@
   </aside>
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
-      <div class="eyebrow">Role</div>
-      <h1 id="24-inside-your-own-company">24. Inside your own company<a class="anchor" href="#24-inside-your-own-company" title="Permanent link">#</a></h1>
+      <div class="eyebrow">Deliver</div>
+      <h1 id="24-inside-your-own-company">24. Inside your own company<a class="anchor" aria-label="Link to this section" href="#24-inside-your-own-company">#</a></h1>
 <blockquote>
 <p><strong>Time:</strong> about 2 hours · <strong>Before this:</strong> modules 00, 15, 17 · <strong>You'll be able to:</strong> work well with your account and product teams, write product feedback that gets acted on, track your time sensibly, behave well on site, stay out of pricing trouble, and leave a case study behind</p>
 </blockquote>
 <p>Half of an FDE's stakeholders are inside their own company. Nobody trains you for this half. If you handle it badly, you become the engineer who "went native" at the customer, or the one whose feedback nobody reads. If you handle it well, the product gets better and your next engagement starts ahead.</p>
-<h2 id="who-owns-what">Who owns what<a class="anchor" href="#who-owns-what" title="Permanent link">#</a></h2>
+<h2 id="who-owns-what">Who owns what<a class="anchor" aria-label="Link to this section" href="#who-owns-what">#</a></h2>
 <p>Names for these roles differ between companies. The split of ownership is fairly constant.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -180,7 +180,7 @@
 <li><strong>Product owns the roadmap.</strong> You never promise a feature or a date on its behalf</li>
 </ul>
 <p>When you're unsure whose call something is, ask "does this change what was sold, what it costs, or what the product does?" If yes, it's not yours alone.</p>
-<h2 id="the-weekly-internal-sync">The weekly internal sync<a class="anchor" href="#the-weekly-internal-sync" title="Permanent link">#</a></h2>
+<h2 id="the-weekly-internal-sync">The weekly internal sync<a class="anchor" aria-label="Link to this section" href="#the-weekly-internal-sync">#</a></h2>
 <p>Thirty minutes, same time every week, you and the account team, with customer success and a product contact joining when relevant. Send three lines beforehand so the meeting is for decisions.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -224,7 +224,7 @@
 </tbody>
 </table></div>
 <p>Rules for this meeting: the account team hears bad news here before the customer says it to them. You hear what's happening commercially (renewal dates, other deals in the account) so you don't walk into it blind. And anything the customer asks about price or contract goes on this agenda, not into your reply.</p>
-<h2 id="product-feedback-that-gets-acted-on">Product feedback that gets acted on<a class="anchor" href="#product-feedback-that-gets-acted-on" title="Permanent link">#</a></h2>
+<h2 id="product-feedback-that-gets-acted-on">Product feedback that gets acted on<a class="anchor" aria-label="Link to this section" href="#product-feedback-that-gets-acted-on">#</a></h2>
 <p>You see things nobody at headquarters sees. Most field feedback still gets ignored, because it arrives as "the customer wants X" with no evidence and no sense of how much it matters. Product managers get dozens of those a week.</p>
 <p>What makes feedback actionable:</p>
 <ul>
@@ -237,26 +237,26 @@
 <li><strong>Urgency, honestly.</strong> If everything is urgent, nothing is</li>
 </ul>
 <p>Use <a href="../templates/product-feedback.html">templates/product-feedback.md</a>.</p>
-<h3 id="a-weak-version">A weak version<a class="anchor" href="#a-weak-version" title="Permanent link">#</a></h3>
+<h3 id="a-weak-version">A weak version<a class="anchor" aria-label="Link to this section" href="#a-weak-version">#</a></h3>
 <blockquote>
 <p>"Harbor Freight really needs better retrieval. The current one keeps picking up old documents. This is blocking the pilot. Can we prioritise?"</p>
 </blockquote>
 <p>Nobody can act on that. Which retrieval? How often? Blocking how?</p>
-<h3 id="a-strong-version">A strong version<a class="anchor" href="#a-strong-version" title="Permanent link">#</a></h3>
+<h3 id="a-strong-version">A strong version<a class="anchor" aria-label="Link to this section" href="#a-strong-version">#</a></h3>
 <p>Fictional example. The product behaviour described is made up for illustration.</p>
 <blockquote>
-<p><strong>Title.</strong> No way to restrict retrieval by document status, so archived policy versions get cited</p>
-<p><strong>Customer and context.</strong> Harbor Freight Co., support drafting pilot, 15 agents, week 4 of 6. Policies live in Confluence, where old versions stay in the same space with "(old)" in the title.</p>
+<p><strong>Title.</strong> No way to restrict retrieval by document status, so superseded policy versions get cited</p>
+<p><strong>Customer and context.</strong> Harbor Freight Co., support drafting pilot, 15 agents, week 4 of 6. Policies live in Confluence. The current ones are in a "Support Policies: Current" space. An older space with superseded versions was never archived, and our index was pointed at both.</p>
 <p><strong>What they were trying to do.</strong> Draft replies that cite the current damage policy only.</p>
-<p><strong>What happened.</strong> In week 4 a draft cited the superseded 24 hour damage window. The current policy says 48 hours. An agent caught it in review. Reproduction: the attached ticket and the two attached policy pages, with our standard retrieval settings.</p>
-<p><strong>Impact.</strong> A wrong policy sent to a customer is a guardrail in this pilot (target: zero). One near miss so far. The same pattern exists in about 30 of their policy pages. The risk blocks the scale decision to 60 agents.</p>
-<p><strong>Workaround.</strong> We moved current policies into a separate space and pointed retrieval only at that. It took the customer's support lead about half a day and depends on them keeping the two spaces tidy by hand.</p>
+<p><strong>What happened.</strong> In week 4 a draft cited the superseded 24 hour damage window. The current policy says 48 hours. An agent caught it in review. In discovery we were told there was one current version of each policy, and we didn't check. Reproduction: the attached ticket and the two attached policy pages, with our standard retrieval settings.</p>
+<p><strong>Impact.</strong> A wrong policy sent to a customer is a guardrail in this pilot (target: zero). One near miss so far. The old space holds about 30 superseded pages. The risk blocks the scale decision to 60 agents.</p>
+<p><strong>Workaround.</strong> We limited the index to the current space. It took a day including a new eval case, and it depends on the customer's support team keeping old versions out of that space by hand.</p>
 <p><strong>How common.</strong> Likely any customer whose knowledge base keeps old versions next to new ones. I've seen the same thing at one other customer.</p>
 <p><strong>Suggestion.</strong> A filter on document metadata (status, label or last updated date) at retrieval time.</p>
 <p><strong>Urgency.</strong> Not blocking today because of the workaround. Would remove a manual step for every knowledge base deployment.</p>
 </blockquote>
 <p>After you file it: say where it went and what you expect, follow up once, and tell the customer the truth about what happens next. "I've raised it with our product team. I can't promise a date. The workaround holds meanwhile." Never "it's on the roadmap" unless product told you so in writing.</p>
-<h2 id="time-tracking-and-utilisation-in-plain-terms">Time tracking and utilisation, in plain terms<a class="anchor" href="#time-tracking-and-utilisation-in-plain-terms" title="Permanent link">#</a></h2>
+<h2 id="time-tracking-and-utilisation-in-plain-terms">Time tracking and utilisation, in plain terms<a class="anchor" aria-label="Link to this section" href="#time-tracking-and-utilisation-in-plain-terms">#</a></h2>
 <p>Many FDE and services teams ask you to log your hours against projects. It feels like bureaucracy. It's how the company knows what an engagement really costs, how it bills when the contract is time based, and how it decides who's free for the next one.</p>
 <p>The words you'll hear:</p>
 <ul>
@@ -274,7 +274,7 @@
 <li>If you're burning hours faster than the plan, tell your lead and the account team now, with the reason</li>
 <li>Ask your manager how reusable tooling, product feedback and case studies are counted. If the answer is "they aren't", that's worth a conversation, because those are the things that make the next engagement faster</li>
 </ul>
-<h2 id="on-site-and-travel">On site and travel<a class="anchor" href="#on-site-and-travel" title="Permanent link">#</a></h2>
+<h2 id="on-site-and-travel">On site and travel<a class="anchor" aria-label="Link to this section" href="#on-site-and-travel">#</a></h2>
 <p>You're a guest in someone's workplace and you represent your company the whole time, including at lunch.</p>
 <p><strong>Before you go.</strong> Confirm with the champion: building access, a desk, network access for your laptop, who you're meeting and when. Read the customer's visitor and security rules. Check your own company's travel and expense policy before you book anything, and check the SOW for what the customer has agreed to cover.</p>
 <p><strong>While you're there.</strong></p>
@@ -290,9 +290,9 @@
 <li>Gifts and hospitality: know your company's policy and theirs before you accept or offer anything. Regulated and public sector customers can be strict</li>
 </ul>
 <p><strong>After.</strong> Send your notes and actions the same day. File expenses promptly and honestly. Thank the person who organised your visit.</p>
-<h2 id="pricing-awareness">Pricing awareness<a class="anchor" href="#pricing-awareness" title="Permanent link">#</a></h2>
+<h2 id="pricing-awareness">Pricing awareness<a class="anchor" aria-label="Link to this section" href="#pricing-awareness">#</a></h2>
 <p>You don't set prices and you don't quote them. But your design decisions drive what the customer ends up paying, so you need to know how pricing works.</p>
-<h3 id="how-ai-products-are-usually-priced">How AI products are usually priced<a class="anchor" href="#how-ai-products-are-usually-priced" title="Permanent link">#</a></h3>
+<h3 id="how-ai-products-are-usually-priced">How AI products are usually priced<a class="anchor" aria-label="Link to this section" href="#how-ai-products-are-usually-priced">#</a></h3>
 <ul>
 <li><strong>Usage based.</strong> Model APIs are typically billed by the token, with input and output tokens priced separately, and prices differ a lot between model tiers. The more text you send and generate, the more it costs</li>
 <li><strong>Per seat.</strong> Assistant style products for employees are often a subscription per user per month</li>
@@ -301,7 +301,7 @@
 <li><strong>Services.</strong> Your own time may be sold separately (fixed price or time and materials) or bundled into the deal</li>
 </ul>
 <p>Real contracts often mix these. Ask your account team which model this customer is on before you design anything.</p>
-<h3 id="why-cost-per-task-matters">Why cost per task matters<a class="anchor" href="#why-cost-per-task-matters" title="Permanent link">#</a></h3>
+<h3 id="why-cost-per-task-matters">Why cost per task matters<a class="anchor" aria-label="Link to this section" href="#why-cost-per-task-matters">#</a></h3>
 <p>A pilot can hit every target and still fail at scale if each task costs more than it saves. Work out cost per task early and track it weekly:</p>
 <div class="codehilite"><pre><span></span><code>Cost per task = (input tokens × input price + output tokens × output price) × model calls per task
                 + any tool, search or hosting cost per task
@@ -310,14 +310,14 @@
 <p>Then compare it with the value per task from your ROI model (<a href="../guide/15-engagement-playbook.html">module 15</a>). In the fictional Harbor Freight example, about $400 a month of model cost across 14,560 drafts is under 3 cents a draft, against several minutes of agent time saved. That's a comfortable margin. A long agent loop that makes forty calls on a top tier model to save two minutes of work is a different story.</p>
 <p>What moves cost per task, and it's all in your hands: which model tier you use, how much context you send on every call, how many calls a task takes, whether you cache repeated context, and whether work that isn't urgent can run in batch. <a href="../guide/05-platform-decisions.html">Module 05</a> covers those decisions. Use current prices from the provider's official pricing page, never from memory, because they change.</p>
 <p>Give the account team your measured cost per task and expected volume. That's what lets them size the deal correctly.</p>
-<h3 id="never-quote-prices-yourself">Never quote prices yourself<a class="anchor" href="#never-quote-prices-yourself" title="Permanent link">#</a></h3>
+<h3 id="never-quote-prices-yourself">Never quote prices yourself<a class="anchor" aria-label="Link to this section" href="#never-quote-prices-yourself">#</a></h3>
 <p>Customers will ask you, because you're the person they trust. "Roughly what would this cost for all 60 agents?" It feels helpful to answer. Don't. Discounts, commitments and contract terms you don't know about make your number wrong, and a wrong number from the trusted engineer becomes the anchor for the whole negotiation.</p>
 <p>What to say:</p>
 <blockquote>
 <p>"Pricing is one for [account executive's name], and I don't want to give you a wrong number. What I can give you is the usage we measured in the pilot: about how many tickets, and how much model usage each one takes. I'll send that to [name] today so the quote is based on real data."</p>
 </blockquote>
 <p>Then do exactly that. The same rule covers discounts, contract terms, free extensions and "we'll throw that in". Not yours to give.</p>
-<h2 id="internal-case-studies">Internal case studies<a class="anchor" href="#internal-case-studies" title="Permanent link">#</a></h2>
+<h2 id="internal-case-studies">Internal case studies<a class="anchor" aria-label="Link to this section" href="#internal-case-studies">#</a></h2>
 <p>When the engagement ends, you know things that would save the next FDE weeks. If you don't write them down within a fortnight, they're gone. One or two pages, for colleagues, honest (<a href="../templates/internal-case-study.html">templates/internal-case-study.md</a>).</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -375,7 +375,7 @@
 </table></div>
 <p>Internal and external are different documents. The internal one is candid and may contain confidential detail, so it stays internal and respects the NDA. A public case study, a logo on a slide or a quote from the customer needs the customer's written approval, and that goes through marketing and the account team, not through you.</p>
 <p>For Harbor Freight, the "what didn't" section would say: orders database access took six days against two planned, so ask in week 0 and have a sample ready. Two policy versions in Confluence caused the only serious incident, so check for duplicate sources in discovery. First drafts were too formal, so collect real "great reply" examples before writing the prompt.</p>
-<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Draw the ownership table for your own company (or one you'd like to join, from its job adverts): who owns the contract, the roadmap, security answers, support. Mark the two relationships you'd need to build first.</li>
 <li>Write the three line pre read and the agenda for a weekly internal sync on a real or realistic engagement, including one commercial signal you'd report.</li>
@@ -384,7 +384,7 @@
 <li>For one of your LLM projects, measure tokens in and out per task and work out cost per task from the provider's current official pricing page. Then find one change that would halve it.</li>
 <li>Write a two page internal case study for a project you've finished, including an honest "what didn't work" section.</li>
 </ol>
-<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
 <li>On site, the customer's VP asks you over coffee, "Between us, what would this cost to roll out to everyone?" What do you say?</li>
 <li>A user asks whether a feature they need is coming. You saw it mentioned in an internal planning doc last month. What do you tell them?</li>
@@ -402,13 +402,13 @@
 <li>No. Public use of a customer's name, numbers or quotes needs written approval from someone at the customer authorised to give it, usually through their communications or legal team, arranged by your marketing and account teams. Pass the request to them and tell the champion the formal ask is coming.</li>
 </ol>
 </details>
-<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">Real world<a class="anchor" aria-label="Link to this section" href="#real-world">#</a></h2>
 <ul>
 <li>Palantir's model pairs engineers who build for one customer with a separate group building the core product for everyone. The feedback loop between the two is the point of the role. See <a href="../real-world.html#1-palantir-invents-the-role">Real world #1</a></li>
 <li>Klarna's first public numbers were about volume and cost, and the later correction was about quality. Cost per task matters, and it's one measure among several. See <a href="../real-world.html#5-klarna-big-numbers-then-a-rethink">#5</a></li>
 <li>The Morgan Stanley adoption figure in this guide comes from the vendor's own case study. Remember that when you write yours: label whose numbers they are, and keep the internal version honest. See <a href="../real-world.html#4-morgan-stanley-builds-evals-before-shipping">#4</a></li>
 </ul>
-<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">You're done when<a class="anchor" aria-label="Link to this section" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/24-inside-your-own-company.html#b1d79573" ><span>You can say who owns the contract, the price, the roadmap and security answers at your company</li>
 <li class="task"><label><input type="checkbox" data-key="guide/24-inside-your-own-company.html#062896e7" ><span>You've written an agenda for a weekly internal sync</li>
@@ -418,7 +418,7 @@
 <li class="task"><label><input type="checkbox" data-key="guide/24-inside-your-own-company.html#6457aa4d" ><span>You know what to say when a customer asks you for a price</li>
 <li class="task"><label><input type="checkbox" data-key="guide/24-inside-your-own-company.html#8df127a6" ><span>You've written an internal case study with an honest "what didn't work" section</li>
 </ul>
-      <nav class="prev-next"><a class="pn prev" href="../guide/13-customer-skills.html"><small>Previous</small><span>13 · Customer skills</span></a><a class="pn next" href="../guide/02-engineering-foundations.html"><small>Next</small><span>02 · Engineering foundations</span></a></nav>
+      <nav class="prev-next"><a class="pn prev" href="../guide/23-security-procurement-legal.html"><small>Previous</small><span>23 · Security, procurement, legal</span></a><a class="pn next" href="../guide/16-regulated-industries.html"><small>Next</small><span>16 · Regulated industries</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/guide/24-inside-your-own-company.md">Edit this page on GitHub</a>
         <span>MIT · FDE Field Guide</span>
@@ -457,12 +457,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

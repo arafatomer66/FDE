@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../../guide/05-platform-decisions.html" lang="en" hreflang="en">English</a>
     <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
-<a class="nav-link" href="../../bn/roadmap.html">১২ সপ্তাহের প্ল্যান</a>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
 <a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
 <a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
 <a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
 <a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
-<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 </div>
 <div class="nav-section"><div class="nav-title">বিল্ড</div>
 <a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
 <a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
 <a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
 <a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
 </div>
 <div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
@@ -100,12 +100,12 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">বিল্ড</div>
-      <h1 id="05-the-four-early-decisions-and-picking-a-model">05. শুরুর চারটা সিদ্ধান্ত (আর model বাছাই)<a class="anchor" href="#05-the-four-early-decisions-and-picking-a-model" title="Permanent link">#</a></h1>
+      <h1 id="05-the-four-early-decisions-and-picking-a-model">05. শুরুর চারটা সিদ্ধান্ত (আর model বাছাই)<a class="anchor" aria-label="এই অংশের লিংক" href="#05-the-four-early-decisions-and-picking-a-model">#</a></h1>
 <blockquote>
 <p><strong>সময়:</strong> প্রায় 4 ঘণ্টা (পড়া 1, হাতে কলমে 3) · <strong>আগে পড়ো:</strong> মডিউল 03, 04 · <strong>শেষে পারবে:</strong> entry point, ফিচার, model আর context নিয়ে এক পাতার এমন একটা decision record লিখতে, যাতে কাস্টমারের architect সই করবেন</p>
 </blockquote>
 <p>কাস্টমারের জন্য একটা prompt লেখারও আগে চারটা সিদ্ধান্ত নাও। প্রতিটা কারণ সহ pilot plan এ লিখে রাখো। সপ্তাহ এক এ যে সিদ্ধান্তগুলো না ভেবে এমনি এমনি হয়ে যায়, সপ্তাহ ছয়ে গিয়ে তার দামই দিতে হয়।</p>
-<h2 id="1-entry-point">1. Entry point<a class="anchor" href="#1-entry-point" title="Permanent link">#</a></h2>
+<h2 id="1-entry-point">1. Entry point<a class="anchor" aria-label="এই অংশের লিংক" href="#1-entry-point">#</a></h2>
 <p>কাস্টমার model এর কাছে পৌঁছাবে কোন পথে?</p>
 <ul>
 <li><strong>Chat app</strong> (vendor এর নিজের app, team বা enterprise plan): সবচেয়ে দ্রুত, কোড লাগে না, knowledge work এর pilot এ ভালো</li>
@@ -115,7 +115,7 @@
 <li><strong>ওরা আগে থেকেই যে tool ব্যবহার করে তার ভেতরে বসানো</strong> (Slack, CRM, ticketing), integration দিয়ে</li>
 </ul>
 <p>মোটা দাগের নিয়ম: যে option এ সবচেয়ে কম custom কাজ লাগে অথচ সমস্যাটা মেটে, সেটাই নাও। Chat product আর একটা connector দিয়ে কাজ হয়ে গেলে app বানাতে যেও না।</p>
-<h3 id="ways-to-reach-claude-through-an-api">API দিয়ে Claude এ পৌঁছানোর পথগুলো<a class="anchor" href="#ways-to-reach-claude-through-an-api" title="Permanent link">#</a></h3>
+<h3 id="ways-to-reach-claude-through-an-api">API দিয়ে Claude এ পৌঁছানোর পথগুলো<a class="anchor" aria-label="এই অংশের লিংক" href="#ways-to-reach-claude-through-an-api">#</a></h3>
 <p>"আমরা AWS দিয়ে কিনি" বা "আমরা Microsoft এর লোক" বললেই ব্যাপারটা মিটে যায় না, কারণ কিছু cloud এ দরজা একটার বেশি। December 2026 এ Claude platform docs এ অবস্থাটা ছিল এরকম:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -161,14 +161,14 @@
 </table></div>
 <p>এখান থেকে যা মাথায় রাখবে:</p>
 <ul>
-<li><strong>Platform এর নিজের client class ব্যবহার করো.</strong> এরপর <code>client.messages.create(...)</code> সবখানে একই রকম দেখায়</li>
-<li><strong>Model ID এক জায়গা থেকে আরেক জায়গায় চলে না.</strong> Model ID রাখো config এ, কোডে না</li>
+<li><strong>Platform এর নিজের client class ব্যবহার করো।</strong> এরপর <code>client.messages.create(...)</code> সবখানে একই রকম দেখায়</li>
+<li><strong>Model ID এক জায়গা থেকে আরেক জায়গায় চলে না।</strong> Model ID রাখো config এ, কোডে না</li>
 <li><strong>"Bedrock" আর "Claude Platform on AWS" আলাদা product.</strong> Google Cloud এর দুটো offering ও তাই (একটা Google চালায় Vertex AI নামে, আরেকটা চালায় Anthropic)। কাস্টমারকে জিজ্ঞেস করো ওদের contract এ কোনটা পড়ে। "Azure" মানে Microsoft Foundry, আর ওখানে প্রতিটা deployment এর জন্য একটা hosting option বাছতে হয়, যার উপর নির্ভর করে কোন ফিচার চলবে</li>
-<li><strong>Route ভেদে ফিচার আলাদা, আর সেটা বদলায়.</strong> নতুন আর beta ফিচার (batch, hosted agent, server side tool, কিছু model) প্রায়ই সব route এ থাকে না। আমি তোমাকে কোনো parity matrix দিচ্ছি না, কারণ এক মাসের মধ্যেই সেটা ভুল হয়ে যেত। সিদ্ধান্ত 2 এ তোমার তালিকার প্রতিটা ফিচারের জন্য platform docs এ সেই ফিচারের page খোলো আর তোমার route এর availability অংশটা পড়ো</li>
-<li><strong>ডেটা সামলানোর নিয়মও আলাদা.</strong> Anthropic যে route গুলো চালায় সেখানে Anthropic এর data terms খাটে। Bedrock আর Vertex AI তে cloud provider ই data processor, তাই পড়তে হবে ওদের terms। বিস্তারিত মডিউল 12 তে</li>
+<li><strong>Route ভেদে ফিচার আলাদা, আর সেটা বদলায়।</strong> নতুন আর beta ফিচার (batch, hosted agent, server side tool, কিছু model) প্রায়ই সব route এ থাকে না। আমি তোমাকে কোনো parity matrix দিচ্ছি না, কারণ এক মাসের মধ্যেই সেটা ভুল হয়ে যেত। সিদ্ধান্ত 2 এ তোমার তালিকার প্রতিটা ফিচারের জন্য platform docs এ সেই ফিচারের page খোলো আর তোমার route এর availability অংশটা পড়ো</li>
+<li><strong>ডেটা সামলানোর নিয়মও আলাদা।</strong> Anthropic যে route গুলো চালায় সেখানে Anthropic এর data terms খাটে। Bedrock আর Vertex AI তে cloud provider ই data processor, তাই পড়তে হবে ওদের terms। বিস্তারিত মডিউল 12 তে</li>
 </ul>
 <p>এই check টা pilot plan এ সই হওয়ার আগেই করো। সপ্তাহ 3 এ গিয়ে জানলে যে কাস্টমারের route এ batch নেই, দিনটা খারাপ যাবে।</p>
-<h2 id="2-capability-features">2. কোন কোন ফিচার লাগবে<a class="anchor" href="#2-capability-features" title="Permanent link">#</a></h2>
+<h2 id="2-capability-features">2. কোন কোন ফিচার লাগবে<a class="anchor" aria-label="এই অংশের লিংক" href="#2-capability-features">#</a></h2>
 <p>Use case এ কোন ফিচারগুলো দরকার?</p>
 <ul>
 <li>Tool use, web search, code execution, file handling</li>
@@ -182,7 +182,55 @@
 <li>Hosted agent, computer use</li>
 </ul>
 <p>তালিকা করো, প্রতিটার পাশে লেখো must have নাকি nice to have, তারপর প্রতিটা must have তোমার বাছা entry point এর সাথে মিলিয়ে দেখো।</p>
-<h2 id="3-model">3. Model<a class="anchor" href="#3-model" title="Permanent link">#</a></h2>
+<p><strong>যেকোনো provider এর জন্য একই তালিকা।</strong> এই কোর্সের উদাহরণগুলো Claude দিয়ে, কিন্তু কাস্টমারের হয়তো আগে থেকেই অন্য কারও সাথে contract আছে। ধারণাগুলো সবখানেই খাটে। Parameter এর নাম খাটে না, তাই অন্য vendor দের নাম আমি এখানে লিখছি না। প্রতিটা ওই provider এর docs এ খুঁজে নাও। কী খুঁজবে সেটা এই:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ধারণা</th>
+<th>যেকোনো provider এর docs এ কী খুঁজবে</th>
+<th>যে প্রশ্নে মানুষ ধরা খায়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structured output</td>
+<td>একটা JSON schema দেওয়ার উপায়, আর এমন output যা সেই schema অনুযায়ী parse হবেই, তার guarantee</td>
+<td>এটা কি API নিজে enforce করে, নাকি শুধু "দয়া করে JSON এ উত্তর দাও"? JSON schema এর কোন কোন অংশ চলে না?</td>
+</tr>
+<tr>
+<td>Tool use</td>
+<td>নাম, description আর input schema সহ tool definition, আর এমন response যা বলে দেয় model কোন tool চাইছে আর কোন argument দিয়ে</td>
+<td>এক turn এ কি কয়েকটা tool চাইতে পারে? Error হলে সেটা tool result হিসেবে ফেরত পাঠাও কীভাবে?</td>
+</tr>
+<tr>
+<td>Prompt caching</td>
+<td>আগের কোনো request এর মতো একই prefix দিয়ে request শুরু হলে input token এ ছাড়</td>
+<td>এটা কি নিজে থেকেই হয়, নাকি prefix টা তোমাকে চিহ্ন দিয়ে দিতে হয়? সবচেয়ে কম কত বড় হতে হবে, কতক্ষণ টেকে, আর cache এ লিখতে কি বাড়তি খরচ? কোন usage field দেখে প্রমাণ হয় যে cache থেকে read হয়েছে?</td>
+</tr>
+<tr>
+<td>Batch</td>
+<td>কম দামে অনেক request এর জন্য একটা asynchronous endpoint</td>
+<td>ছাড় কত, সবচেয়ে বেশি কত সময় লাগতে পারে, result কীভাবে request এর সাথে মেলানো হয়, আর কাস্টমারের cloud route এ এটা আছে কিনা</td>
+</tr>
+<tr>
+<td>Citation</td>
+<td>তোমার দেওয়া ডকুমেন্টের ঠিক কোন অংশ থেকে উত্তর এসেছে, সেটা দেখিয়ে দেওয়া উত্তর</td>
+<td>API কি quote করা অংশটা নিজেই ফেরত দেয়, নাকি prompt এ quote চেয়ে তোমাকেই মিলিয়ে দেখতে হয়?</td>
+</tr>
+<tr>
+<td>Effort বা reasoning control</td>
+<td>উত্তর দেওয়ার আগে model কতটা ভাববে তার একটা setting</td>
+<td>এই model এ কি এটা বন্ধ করা যায় বা একটা সীমা বেঁধে দেওয়া যায়? Reasoning token এর কি বিল হয়, আর সেগুলো কি output limit এর মধ্যে গোনা হয়? Default কী?</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>Provider এর API বা agent tooling MCP server এর সাথে জুড়তে পারে কিনা: local, remote নাকি দুটোই</td>
+<td>Connection টা চালায় কে, তোমার কোড নাকি provider এর server? এটাই ঠিক করে কার network থেকে কাস্টমারের সিস্টেমে পৌঁছাতে হবে</td>
+</tr>
+</tbody>
+</table></div>
+<p>দুটো অভ্যাস থাকলে পরে provider বদলানো সস্তা পড়ে। Provider এর নিজস্ব যা কিছু আছে সব একটা পাতলা মডিউলে রাখো (client, model ID, parameter এর নাম, usage কীভাবে পড়া হয়)। আর eval set টা রাখো provider নিরপেক্ষ, কারণ কাস্টমারের নিজের কাজের উপর দুই vendor কে সৎভাবে তুলনা করার একটাই উপায়: ওটা আবার চালানো।</p>
+<h2 id="3-model">3. Model<a class="anchor" aria-label="এই অংশের লিংক" href="#3-model">#</a></h2>
 <p>বেশিরভাগ provider এর একটা tier এর সিঁড়ি থাকে: একটা দ্রুত সস্তা model, মাঝখানে একটা ভারসাম্যের model, আর সবচেয়ে কঠিন কাজের জন্য একটা সেরা model। Claude এ আজকের দিনে সেটা Haiku, Sonnet আর Opus (সাথে একদম উপরে Fable)। নাম কয়েক মাস পরপর বদলায়, নিচের পদ্ধতিটা বদলায় না।</p>
 <p>কীভাবে বাছবে:</p>
 <ol>
@@ -193,9 +241,9 @@
 <li>শুধু model না, effort ও ঘুরিয়ে ঘুরিয়ে দেখো</li>
 </ol>
 <p>ধাপ 5 নিয়ে: এখনকার Claude model গুলো adaptive ভাবে চিন্তা করে, আর thinking চালু বা বন্ধ করার বদলে তুমি গভীরতা ঠিক করো একটা <strong>effort</strong> setting দিয়ে (<code>low</code> থেকে <code>max</code>)। Opus 5.5 এ thinking বন্ধই করা যায় না। তাই তুমি যে grid টেস্ট করবে সেটা model × effort, শুধু model না। <code>low</code> effort এ একটা শক্তিশালী model প্রায়ই দুই model এর cascade এর চেয়ে ভালো সওদা, আর একটা model চালানোও সহজ। Model ভেদে default আলাদা, তাই eval এ আর production এ সবসময় effort স্পষ্ট করে সেট করো।</p>
-<p>Lab <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py"><code>05_eval_harness.py</code></a> model এর অংশটা করে: <code>MODEL=claude-haiku-5-5 python 05_eval_harness.py</code>।</p>
+<p>ল্যাব <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py"><code>05_eval_harness.py</code></a> দুটোই করে: <code>MODEL=claude-haiku-5-5 python 05_eval_harness.py --effort low</code>।</p>
 <p>আরও যা দেখে নেবে: কাস্টমারের plan এ rate limit, প্রতিটা model সেই limit থেকে কতটা খায়, ইউজারের সামনে থাকা path গুলোতে latency, ওদের route আর region এ model টা আছে কিনা, আর model এর সাথে data retention এর কোনো শর্ত জোড়া আছে কিনা। এটা লেখার সময় সবচেয়ে উপরের tier এর Fable model গুলোতে 30 দিনের retention লাগে। তাই যে কাস্টমারের zero retention agreement আছে, সে Anthropic এর sign off ছাড়া ওগুলো ব্যবহার করতে পারবে না।</p>
-<h2 id="4-context">4. Context<a class="anchor" href="#4-context" title="Permanent link">#</a></h2>
+<h2 id="4-context">4. Context<a class="anchor" aria-label="এই অংশের লিংক" href="#4-context">#</a></h2>
 <p>Model এর কী কী জানা দরকার, আর সেটা ও পাবে কীভাবে?</p>
 <ul>
 <li>স্থির নির্দেশ: system prompt</li>
@@ -204,7 +252,7 @@
 <li>Live সিস্টেম: tool বা MCP</li>
 <li>ইউজার ভেদে আলাদা ডেটা: প্রতি request এ আনা হয়, ইউজারের permission দিয়ে</li>
 </ul>
-<h2 id="decision-record-template">Decision record এর টেমপ্লেট<a class="anchor" href="#decision-record-template" title="Permanent link">#</a></h2>
+<h2 id="decision-record-template">Decision record এর টেমপ্লেট<a class="anchor" aria-label="এই অংশের লিংক" href="#decision-record-template">#</a></h2>
 <div class="codehilite"><pre><span></span><code>Entry point:   ___   because ___
 Features:      ___   (checked available on entry point: yes / no, date checked)
 Model:         ___   effort ___   because it scored ___ on the eval vs ___ for the next option
@@ -212,8 +260,8 @@ Context:       ___   (sources, how fetched, permissions model)
 Revisit when:  ___
 </code></pre></div>
 
-<h2 id="worked-example-harbor-freight-co">হাতে ধরে একটা উদাহরণ: Harbor Freight Co.<a class="anchor" href="#worked-example-harbor-freight-co" title="Permanent link">#</a></h2>
-<p>Harbor Freight Co. এই কোর্সের উদাহরণ কাস্টমার: একটা logistics কোম্পানি, 60 জন সাপোর্ট agent, Zendesk এ মাসে প্রায় 40,000 টিকেট, order আছে Postgres এ, policy আছে Confluence এ। Slice one হলো "আমার order কোথায়" (WISMO) আর damaged item টিকেটের reply ড্রাফট, Team B এর 15 জন agent এর জন্য। নিচের সব নাম আর সংখ্যা উদাহরণের জন্য বানানো, আর <a href="../../bn/case-study/index.html">case study</a> এর সাথে মেলে।</p>
+<h2 id="worked-example-harbor-freight-co">হাতে ধরে একটা উদাহরণ: Harbor Freight Co.<a class="anchor" aria-label="এই অংশের লিংক" href="#worked-example-harbor-freight-co">#</a></h2>
+<p>Harbor Freight Co. এই কোর্সের উদাহরণ কাস্টমার: একটা logistics কোম্পানি, 60 জন সাপোর্ট agent, Zendesk এ মাসে প্রায় 40,000 টিকেট, order আছে Postgres এ, policy আছে Confluence এ। Slice one হলো "আমার order কোথায়" (WISMO) আর damaged item টিকেটের reply ড্রাফট, Team B এর 15 জন agent এর জন্য। নিচের সব নাম আর সংখ্যা উদাহরণের জন্য বানানো, আর <a href="../../bn/case-study/index.html">কেস স্টাডি</a> এর সাথে মেলে।</p>
 <div class="codehilite"><pre><span></span><code>DECISION RECORD  ·  Harbor Freight reply drafts  ·  v1, pilot week 1
 
 Entry point:   Claude through Amazon Bedrock, called from a small draft service
@@ -260,14 +308,14 @@ champion), Priya Nair (platform engineer, technical owner).
 </code></pre></div>
 
 <p>ওই record থেকে যা যা টুকে নেওয়ার মতো: বড় সিদ্ধান্তগুলোর পাশে একটা বাতিল করা বিকল্প আছে, ফিচার check এ তারিখ আছে, না থাকা ফিচারের জন্য নাম ধরে একটা workaround আর খরচের নোট আছে, আর "revisit when" হলো একটা trigger, calendar এর reminder না। ওই trigger গুলোর একটা সপ্তাহ 4 এ সত্যিই বেজেছিল: একটা ড্রাফট পুরনো একটা policy page cite করেছিল, তখন retrieval কে শুধু চলতি policy space এ সীমিত করা হয়।</p>
-<h2 id="practice">হাতে কলমে<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
 <ol>
 <li>তোমার চেনা একটা use case এর জন্য decision record টা পূরণ করো: একটা internal HR policy assistant, 2,000 কর্মীর জন্য, এমন কোম্পানিতে যারা সবকিছু Google Cloud দিয়ে কেনে। জমা দেবে: record টা, এক পাতায়, চার সিদ্ধান্তের প্রতিটার জন্য একটা বাতিল করা বিকল্প সহ</li>
 <li>তোমার use case এ লাগে এমন তিনটা ফিচার বাছো। প্রতিটার জন্য provider এর docs এ তার page খুঁজে বের করো, আর লিখে রাখো কোন কোন route এ সেটা আছে আর কোন তারিখে তুমি দেখেছ। জমা দেবে: link সহ 3 সারির একটা টেবিল</li>
-<li>তিনটা model এ lab 05 চালাও। তারপর classifier call এ একটা effort setting যোগ করো আর একটা model দুই effort level এ চালাও। জমা দেবে: accuracy, p50 latency আর প্রতি টিকেটে খরচের একটা grid, তোমার পছন্দটা গোল দাগ দেওয়া, সাথে এক বাক্যে কেন</li>
+<li>তিনটা model এ ল্যাব 05 চালাও। তারপর effort ঘুরিয়ে দেখো। Harness টা <code>--effort</code> আর <code>--save</code> নেয়। তাই যে সবচেয়ে সস্তা model টা চলার মতো মনে হয়েছে, সেটাকে একই টিকেটের উপর <code>low</code>, <code>medium</code> আর <code>high</code> এ চালাও, প্রতিটা run save করো, আর জোড়ায় জোড়ায় <code>--compare</code> চালিয়ে দেখো কোন পার্থক্যগুলো noise এর চেয়ে বেশি। জমা দেবে: model আর effort এর একটা grid, যাতে আছে interval সহ accuracy, p50 latency আর প্রতি টিকেটে খরচ, তোমার পছন্দটা গোল দাগ দেওয়া, সাথে দুই বাক্য: ওই ঘরটাই কেন, আর বেশি দামি কোন ঘরগুলো এমন কিছু দেয়নি যা noise থেকে আলাদা করা যায়</li>
 <li>কাজ 1 এর record টা নাও আর "revisit when" trigger গুলো এমনভাবে লেখো যেন সত্যিই ধরা যায় (একটা metric, একটা event)। জমা দেবে: trigger গুলো, প্রতিটার পাশে কে সেটা খেয়াল করবে</li>
 </ol>
-<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" aria-label="এই অংশের লিংক" href="#check-yourself">#</a></h2>
 <ol>
 <li>কাস্টমারের architect বললেন "আমরা তো Azure এ, তাহলে Claude এর জন্য Azure OpenAI ধাঁচের endpoint ই ব্যবহার করবেন, তাই না?" কী দেখে নেবে আর ওদের কী বলবে?</li>
 <li>তোমার eval এ সেরা model 95%, mid tier 92%, আর bar 90%। Sponsor চান "সবচেয়ে ভালোটা"। তুমি কোনটা সুপারিশ করবে আর কীভাবে বলবে?</li>
@@ -283,13 +331,13 @@ champion), Priya Nair (platform engineer, technical owner).
 <li>কারণ বিকল্প ছাড়া সিদ্ধান্ত আসলে একটা default। কী বাতিল করলে আর কেন, সেটা লিখে রাখলে বোঝা যায় তুমি সত্যিই তুলনা করেছ। আর সপ্তাহ 5 এ নতুন কেউ এসে যখন জিজ্ঞেস করে "আমরা সোজা X ব্যবহার করলাম না কেন?", তখন তর্কটা বেঁচে যায়।</li>
 </ol>
 </details>
-<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" aria-label="এই অংশের লিংক" href="#real-world">#</a></h2>
 <ul>
 <li>Morgan Stanley প্রতিটা use case deploy করার আগেই তার evaluation দাঁড় করিয়েছিল। "যেটা পাস করে তার মধ্যে সবচেয়ে সস্তা model" ধরনের সিদ্ধান্ত নেওয়া সম্ভবই হয় এই কারণে। দেখো <a href="../../bn/real-world.html#4-morgan-stanley-builds-evals-before-shipping">সত্যি ঘটনা #4</a></li>
 <li>Klarna পরে বলেছে, নিজেদের assistant কে বিচার করার সময় খরচকে ওরা বেশি বড় করে দেখেছিল। সস্তা model বাছলে লিখে রাখো মানের কোন bar টা ওকে পার করে যেতেই হবে। দেখো <a href="../../bn/real-world.html#5-klarna-big-numbers-then-a-rethink">#5</a></li>
 <li>যে pilot গুলো আটকে যায়, তার বেশিরভাগ আটকায় integration এ, model এর মানে না। Entry point এর সিদ্ধান্ত আসলে একটা integration এর সিদ্ধান্ত। দেখো <a href="../../bn/real-world.html#2-most-ai-pilots-go-nowhere">#2</a></li>
 </ul>
-<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" aria-label="এই অংশের লিংক" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/05-platform-decisions.html#c0563885" ><span>যেকোনো use case এর জন্য 15 মিনিটে ওই decision record পূরণ করতে পারো</li>
 <li class="task"><label><input type="checkbox" data-key="bn/guide/05-platform-decisions.html#298a6af8" ><span>নিজের একটা প্রজেক্টে "যে model আর effort পাস করে তার মধ্যে সবচেয়ে সস্তা" টেস্টটা চালিয়েছ</li>
@@ -328,12 +376,13 @@ champion), Priya Nair (platform engineer, technical owner).
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

@@ -29,7 +29,7 @@ SITE_URL = "https://arafatomer66.github.io/FDE/"
 # Sidebar and reading order: (section, [(source md, short label)]). Prev/next follows this order.
 NAV = [
     ("Start", [
-        ("ROADMAP.md", "12 week roadmap"),
+        ("ROADMAP.md", "Roadmap"),
         ("SKILLS-MATRIX.md", "Skills matrix"),
         ("PREREQUISITES.md", "Starting from zero"),
     ]),
@@ -38,7 +38,6 @@ NAV = [
         ("guide/01-mindset.md", "01 · Mindset"),
         ("guide/17-completing-a-project.md", "17 · Completing a project"),
         ("guide/13-customer-skills.md", "13 · Customer skills"),
-        ("guide/24-inside-your-own-company.md", "24 · Inside your own company"),
     ]),
     ("Build", [
         ("guide/02-engineering-foundations.md", "02 · Engineering foundations"),
@@ -60,6 +59,7 @@ NAV = [
         ("guide/12-production-readiness.md", "12 · Production readiness"),
         ("guide/22-when-it-goes-wrong.md", "22 · When it goes wrong"),
         ("guide/23-security-procurement-legal.md", "23 · Security, procurement, legal"),
+        ("guide/24-inside-your-own-company.md", "24 · Inside your own company"),
         ("guide/16-regulated-industries.md", "16 · Regulated industries"),
     ]),
     ("Career", [
@@ -92,7 +92,7 @@ LANGS = {
                "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide",
                "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist",
                "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied",
-               "none": "No matches", "skip": "Skip to content", "menu": "Open navigation",
+               "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation",
                "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"},
         "labels": {},
     },
@@ -103,12 +103,12 @@ LANGS = {
                "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড",
                "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট",
                "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে",
-               "none": "কিছু পাওয়া যায়নি", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো",
+               "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো",
                "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"},
         "labels": {
             "Start": "শুরু", "Role": "রোল", "Build": "বিল্ড", "Deliver": "ডেলিভারি", "Career": "ক্যারিয়ার",
             "Practice": "প্র্যাকটিস", "Reference": "রেফারেন্স",
-            "12 week roadmap": "১২ সপ্তাহের প্ল্যান", "Skills matrix": "স্কিলস ম্যাট্রিক্স",
+            "Roadmap": "রোডম্যাপ", "Skills matrix": "স্কিলস ম্যাট্রিক্স",
             "Starting from zero": "একদম শূন্য থেকে শুরু",
             "00 · What an FDE is": "00 · FDE কী", "01 · Mindset": "01 · মাইন্ডসেট",
             "17 · Completing a project": "17 · প্রজেক্ট শেষ করা", "13 · Customer skills": "13 · কাস্টমার স্কিল",
@@ -239,6 +239,9 @@ def checkboxes(body: str, page_out: str) -> str:
         return f'<li class="task"><label><input type="checkbox" data-key="{key}" {checked}><span>'
 
     return re.sub(r"<li>\[( |x|X)\]\s*", box, body)
+
+
+NO_FENCE = re.compile(r"^```.*?^```[ \t]*$", re.S | re.M)
 
 
 def plain_text(md_text: str) -> str:
@@ -396,7 +399,9 @@ def build() -> None:
                 ui_skip=ui["skip"], ui_menu=ui["menu"], ui_theme=ui["theme"],
                 nav=nav_html(po, nav_current, lang, have),
                 section=html.escape(tr(lang, section)),
-                content=body, toc=toc, prevnext=prev_next,
+                content=body.replace('<a class="anchor"', f'<a class="anchor" aria-label="{ui["anchor"]}"')
+                           .replace(' title="Permanent link"', ""),
+                toc=toc, prevnext=prev_next,
                 edit=f"{REPO}/blob/main/{src}",
             )
             dest = OUT / po
@@ -404,8 +409,8 @@ def build() -> None:
             dest.write_text(html_out)
             search.append({
                 "t": title, "e": en_title if en_title != title else "", "u": po, "s": tr(lang, section),
-                "h": [h.strip("# ").strip() for h in re.findall(r"^#{2,3} .+$", md_text, re.M)][:40],
-                "b": unicodedata.normalize("NFC", plain_text(md_text))[:6000],
+                "h": [h.strip("# ").strip() for h in re.findall(r"^#{2,3} .+$", NO_FENCE.sub("", md_text), re.M)],
+                "b": unicodedata.normalize("NFC", plain_text(md_text)),
             })
             urls.append(SITE_URL + po)
             total += 1

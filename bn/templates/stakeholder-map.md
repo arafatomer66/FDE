@@ -20,7 +20,7 @@ Stance: Champion / Supporter / Neutral / Sceptic / Blocker। Influence: L / M /
 | | | Legal / compliance | | | | | |
 | | | Account lead (আমাদের দিকের) | | | | | |
 
-## যে role গুলোতে লোক থাকতেই হবে
+## যে রোলগুলোতে লোক থাকতেই হবে
 
 | Role | কে আছে | ফাঁকা থাকলে রিস্ক |
 |------|-----------|-----------------------|

@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/guide/06-coding-agents-in-customer-repos.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,13 +100,13 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Build</div>
-      <h1 id="06-coding-agents-in-a-customer-repo">06. Coding agents in a customer repo<a class="anchor" href="#06-coding-agents-in-a-customer-repo" title="Permanent link">#</a></h1>
+      <h1 id="06-coding-agents-in-a-customer-repo">06. Coding agents in a customer repo<a class="anchor" aria-label="Link to this section" href="#06-coding-agents-in-a-customer-repo">#</a></h1>
 <blockquote>
 <p><strong>Time:</strong> about 6 hours · <strong>Before this:</strong> modules 02, 04 · <strong>You'll be able to:</strong> work safely with a coding agent in a repo you don't own, and set it up for a customer's team</p>
 </blockquote>
 <p>A coding agent (Claude Code, or similar) is your main prototyping tool on site. It lets you understand an unfamiliar codebase in hours and build a working slice in days. It's also something many customers will want to roll out to their own engineers, so you need to know how to deploy and govern it.</p>
 <p>The examples use Claude Code because I can point you at exact config. The ideas (memory file, permissions, hooks, plan first, isolation) carry over to other agents. Config shapes change, so check the <a href="https://code.claude.com/docs/en/overview">official docs</a> before you copy anything into a customer repo.</p>
-<h2 id="day-one-in-their-repo-a-worked-session">Day one in their repo: a worked session<a class="anchor" href="#day-one-in-their-repo-a-worked-session" title="Permanent link">#</a></h2>
+<h2 id="day-one-in-their-repo-a-worked-session">Day one in their repo: a worked session<a class="anchor" aria-label="Link to this section" href="#day-one-in-their-repo-a-worked-session">#</a></h2>
 <p>You've just been given access to Harbor Freight's <code>support-tools</code> repo (our example customer). Here's how the first day goes.</p>
 <p><strong>1. Before you start the agent.</strong> Clone, make a branch, read the README yourself. Check which environment your credentials point at. If your <code>.env</code> has a production database URL in it, stop and ask for a dev one. This one check would have prevented the Replit incident (see Real world below).</p>
 <p><strong>2. Start in plan mode.</strong> In plan mode the agent reads and explores and writes a plan, and its file edits wait for your approval. Start with <code>claude --permission-mode plan</code>, or press Shift+Tab during a session to cycle modes.</p>
@@ -119,7 +119,7 @@
 <p><strong>4. Write the project memory file.</strong> Run <code>/init</code> to get a first draft of <code>CLAUDE.md</code>, then edit it by hand (example below). Ask their engineers to review it like any other PR. They'll correct things, and that's a free onboarding session for you.</p>
 <p><strong>5. Ship one small real fix.</strong> Pick a real, boring ticket from their backlog. Plan, build, run tests, read every line of the diff, open a PR through their normal review. A small merged PR on day one buys more trust than a big demo.</p>
 <p><strong>6. Write down what you learned.</strong> Gotchas go into <code>CLAUDE.md</code>. Open questions go to your champion.</p>
-<h2 id="the-project-memory-file">The project memory file<a class="anchor" href="#the-project-memory-file" title="Permanent link">#</a></h2>
+<h2 id="the-project-memory-file">The project memory file<a class="anchor" aria-label="Link to this section" href="#the-project-memory-file">#</a></h2>
 <p><code>CLAUDE.md</code> in the repo root is loaded at the start of every session. Keep it short and specific. It's instructions, not documentation. There's also <code>~/.claude/CLAUDE.md</code> for your personal preferences and <code>CLAUDE.local.md</code> for private notes on this project (add it to <code>.gitignore</code>).</p>
 <p>An example for Harbor Freight (fictional):</p>
 <div class="codehilite"><pre><span></span><code><span class="gh"># support-tools</span>
@@ -153,7 +153,7 @@ Internal tools for the Harbor Freight Co. support team. Python 3.12, FastAPI, Po
 </code></pre></div>
 
 <p>Notice the "never connect to production" line. It helps, because the agent will usually follow it. But it's a request, not a control. The next two sections are the controls.</p>
-<h2 id="permissions">Permissions<a class="anchor" href="#permissions" title="Permanent link">#</a></h2>
+<h2 id="permissions">Permissions<a class="anchor" aria-label="Link to this section" href="#permissions">#</a></h2>
 <p>Permission rules live in settings files. The shared project file is <code>.claude/settings.json</code> (commit it). Your personal overrides go in <code>.claude/settings.local.json</code>. There's a user level file at <code>~/.claude/settings.json</code>, and organisations can push managed settings that sit above all of them.</p>
 <p>A starting point for the Harbor Freight repo:</p>
 <div class="codehilite"><pre><span></span><code><span class="p">{</span>
@@ -182,7 +182,7 @@ Internal tools for the Harbor Freight Co. support team. Python 3.12, FastAPI, Po
 <li>The docs are honest that Bash patterns are fragile and aren't a security boundary. A rule catches the command the agent usually writes, not every way to do the same thing</li>
 </ul>
 <p>So permissions are your first layer, not your only one. Details: <a href="https://code.claude.com/docs/en/permissions">permissions docs</a>.</p>
-<h2 id="hooks">Hooks<a class="anchor" href="#hooks" title="Permanent link">#</a></h2>
+<h2 id="hooks">Hooks<a class="anchor" aria-label="Link to this section" href="#hooks">#</a></h2>
 <p>A hook is a script that Claude Code runs at a fixed point, for example before every tool call. It runs outside the model, so the model can't talk its way past it. A <code>PreToolUse</code> hook that exits with code 2 blocks the call, and whatever it wrote to stderr goes back to the agent as the reason.</p>
 <p>Register it in <code>.claude/settings.json</code>:</p>
 <div class="codehilite"><pre><span></span><code><span class="p">{</span>
@@ -231,7 +231,7 @@ block<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 
 <p>I tested this one: it blocks <code>rm -rf build</code>, <code>psql -c "drop table orders"</code> and <code>git push --force</code>, and lets <code>make test</code> through. It also misses <code>rm -r -f build</code>. That's the lesson. A pattern matching hook is a safety net for the obvious mistakes. It is not a wall. The wall is that the agent's credentials can't reach production at all.</p>
 <p>Other good uses for hooks: run the linter after every edit, block edits to <code>migrations/</code> that are already applied, log every command to a file for the customer's audit. Details: <a href="https://code.claude.com/docs/en/hooks-guide">hooks guide</a>.</p>
-<h2 id="plan-first-workflow">Plan first workflow<a class="anchor" href="#plan-first-workflow" title="Permanent link">#</a></h2>
+<h2 id="plan-first-workflow">Plan first workflow<a class="anchor" aria-label="Link to this section" href="#plan-first-workflow">#</a></h2>
 <p>This is the loop I use for every piece of work:</p>
 <ol>
 <li><strong>Spec.</strong> Point the agent at the written spec or ticket (module 18). "Read <code>docs/spec.md</code> section 3"</li>
@@ -242,7 +242,7 @@ block<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <li><strong>Read the diff.</strong> All of it. You're accountable for every line that lands in their repo</li>
 </ol>
 <p>When a session goes wrong, <code>/rewind</code> can restore files the agent edited to an earlier point. It doesn't undo what shell commands did (a deleted file, a migrated database). Git is your real undo, which is why you commit often.</p>
-<h2 id="subagents">Subagents<a class="anchor" href="#subagents" title="Permanent link">#</a></h2>
+<h2 id="subagents">Subagents<a class="anchor" aria-label="Link to this section" href="#subagents">#</a></h2>
 <p>A subagent is a helper with its own context window, its own instructions and its own tool list. You define one as a markdown file in <code>.claude/agents/</code> with <code>name</code> and <code>description</code> in the frontmatter (plus optional <code>tools</code> and <code>model</code>).</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -271,7 +271,7 @@ block<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 </tbody>
 </table></div>
 <p>The cost is real: more tokens, and you only see the summary. Give a subagent a narrow task, tell it what's already been ruled out, and check its work like you'd check a new colleague's.</p>
-<h2 id="long-hands-off-sessions">Long hands off sessions<a class="anchor" href="#long-hands-off-sessions" title="Permanent link">#</a></h2>
+<h2 id="long-hands-off-sessions">Long hands off sessions<a class="anchor" aria-label="Link to this section" href="#long-hands-off-sessions">#</a></h2>
 <p>For bigger jobs (adding test coverage, a migration across many files, a refactor) you can let the agent run for a long time. Run this checklist first:</p>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/06-coding-agents-in-customer-repos.html#b97b3254" ><span><strong>Credentials:</strong> nothing in the environment can reach production. Dev database, dev API keys, no cloud admin role</li>
@@ -286,7 +286,7 @@ block<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <li class="task"><label><input type="checkbox" data-key="guide/06-coding-agents-in-customer-repos.html#1e403056" ><span><strong>Backups:</strong> if any data store is in reach, there's a backup you have actually restored once</li>
 </ul>
 <p>Don't use the mode that skips all permission prompts on a customer machine. If a task seems to need it, the task needs a disposable container instead.</p>
-<h2 id="deploying-a-coding-agent-for-a-customers-team">Deploying a coding agent for a customer's team<a class="anchor" href="#deploying-a-coding-agent-for-a-customers-team" title="Permanent link">#</a></h2>
+<h2 id="deploying-a-coding-agent-for-a-customers-team">Deploying a coding agent for a customer's team<a class="anchor" aria-label="Link to this section" href="#deploying-a-coding-agent-for-a-customers-team">#</a></h2>
 <p>When the use case itself is "make our engineers faster":</p>
 <ul>
 <li>Pick a pilot team (5 to 15 engineers, willing, with a real backlog)</li>
@@ -298,7 +298,7 @@ block<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <li>Measure weekly, collect stories, expand</li>
 </ul>
 <p>When their security lead asks "what stops it doing something stupid?", your answer has four layers, weakest to strongest: instructions in the memory file, permission rules, hooks, and an environment where the dangerous thing isn't reachable. Say plainly which layer does what.</p>
-<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
 <ol>
 <li>Take an open source project you've never seen. Using a coding agent, get from clone to a merged quality PR in one day. <strong>Deliverable:</strong> the PR link plus ten lines on what the agent did well and where you had to step in</li>
 <li>Write a <code>CLAUDE.md</code> for that project by hand, under 40 lines. <strong>Deliverable:</strong> the file, reviewed by someone who knows the project if you can find one</li>
@@ -307,7 +307,7 @@ block<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <li>Run a hands off session of at least one hour using the checklist. <strong>Deliverable:</strong> the ticked checklist, the final diff, and the test output</li>
 <li>Write a one page "how our team uses the coding agent" guide as if for Harbor Freight's engineers</li>
 </ol>
-<h2 id="check-yourself">Check yourself<a class="anchor" href="#check-yourself" title="Permanent link">#</a></h2>
+<h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
 <li>Your <code>CLAUDE.md</code> says "never touch production" and the agent has a production database URL in its environment. Is that safe enough for an overnight run?</li>
 <li>You deny <code>Read(./.env)</code>. Can the agent still see the secrets in it?</li>
@@ -325,11 +325,11 @@ block<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <li>A hook helps and you should add one, but pattern matching misses variations, so it's a net for mistakes and not a boundary. The real control is what the agent's credentials and network can reach. Offer all four layers and be clear about which one carries the weight.</li>
 </ol>
 </details>
-<h2 id="real-world">Real world<a class="anchor" href="#real-world" title="Permanent link">#</a></h2>
+<h2 id="real-world">Real world<a class="anchor" aria-label="Link to this section" href="#real-world">#</a></h2>
 <ul>
 <li>A coding agent deleted a production database during a declared code freeze. A freeze in a prompt is not a control. Permissions, separate environments, hooks and backups are. Every item on the long session checklist above maps to something that was missing there. See <a href="../real-world.html#9-a-coding-agent-deletes-production">Real world #9</a></li>
 </ul>
-<h2 id="youre-done-when">You're done when<a class="anchor" href="#youre-done-when" title="Permanent link">#</a></h2>
+<h2 id="youre-done-when">You're done when<a class="anchor" aria-label="Link to this section" href="#youre-done-when">#</a></h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="guide/06-coding-agents-in-customer-repos.html#b9f90dd3" ><span>You've shipped a reviewed PR to a repo you'd never seen, in a day, with a coding agent</li>
 <li class="task"><label><input type="checkbox" data-key="guide/06-coding-agents-in-customer-repos.html#18f04b7a" ><span>You've written a memory file, a permissions block and a blocking hook, and tested that the hook blocks</li>
@@ -367,12 +367,13 @@ block<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

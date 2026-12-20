@@ -6,7 +6,7 @@ This is the core technical module. Do all the exercises with real code. The exam
 
 API details change fast. Everything below was checked against the Claude platform docs in December 2026. When something here disagrees with the docs, the docs win.
 
-> **Hands on:** every section here has a runnable lab in [`labs/`](../labs/). Do them as you read.
+> **Hands on:** the sections with code to run link a lab in [`labs/`](../labs/): sections 1, 3, 4, 5, 7, 8, 9 and 13 here, and MCP in module 07. Do them as you read. Sections 6, 10, 11 and 12 are design choices with no lab of their own. You practise those inside the labs above and in the practice tasks at the end.
 
 ## 1. The first API call
 
@@ -16,11 +16,18 @@ import anthropic
 client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY or an `ant auth login` profile
 response = client.messages.create(
     model="claude-opus-5-5",
-    max_tokens=1024,
+    max_tokens=4096,                      # thinking counts toward this, so leave room
+    output_config={"effort": "low"},      # how hard it thinks, see section 6
     system="You help a support team. If unsure, say so.",
     messages=[{"role": "user", "content": "A customer was charged twice. What should we check first?"}],
 )
 print(response.stop_reason, response.usage.input_tokens, response.usage.output_tokens)
+
+if response.stop_reason == "refusal":
+    raise RuntimeError("The model declined. Route this to a human.")
+if response.stop_reason == "max_tokens":
+    raise RuntimeError("Cut off. Raise max_tokens or lower effort, don't use this text.")
+print("".join(block.text for block in response.content if block.type == "text"))
 ```
 
 Lab: [`01_first_call.py`](../labs/01_first_call.py)
@@ -31,6 +38,7 @@ Things to get right early:
 
 - Keep API keys in env vars or a secrets manager, never in code
 - Always read `stop_reason` before you trust the content. `max_tokens` means the output was cut off. `refusal` means the model declined. `tool_use` means it wants you to run a tool
+- Don't set `max_tokens` tight. On current Claude models the thinking is always on and its tokens count toward the limit, so a small limit like 1024 can be used up before the answer starts. You get back half an answer, or none, with a 200 status. You only pay for tokens actually produced, so a roomy limit costs nothing by itself
 - Log token usage per request from day one. You'll need it for cost later
 - Stream responses for anything a user waits on (section 8)
 
@@ -109,9 +117,13 @@ class Triage(BaseModel):
     urgency: Literal["low", "medium", "high"]
     needs_human: bool
 
-result = client.messages.parse(model=MODEL, max_tokens=1024,
-                               messages=[{"role": "user", "content": ticket}],
-                               output_format=Triage).parsed_output
+response = client.messages.parse(model=MODEL, max_tokens=4096,
+                                 output_config={"effort": "low"},
+                                 messages=[{"role": "user", "content": ticket}],
+                                 output_format=Triage)
+if response.stop_reason != "end_turn":      # cut off or refused: there is no object to trust
+    raise RuntimeError(f"no result, stop_reason={response.stop_reason}")
+result = response.parsed_output
 ```
 
 Lab: [`02_structured_output.py`](../labs/02_structured_output.py)
@@ -174,7 +186,51 @@ loop:
 
 Add: a max step limit, a cost budget, logging of every step, and approval gates for risky tools. Lab [`03_agent_loop.py`](../labs/03_agent_loop.py) has all four, including a refund tool that waits for a human yes.
 
-Build it by hand once so you understand it, then use a runner. In the Python SDK that's the `@beta_tool` decorator plus `client.beta.messages.tool_runner(...)` (still marked beta). Keep the hand written loop when you need approval steps or custom logging in the middle of it.
+Build it by hand once so you understand it, then let the SDK run the loop for the simple cases. In the Python SDK that's the `@beta_tool` decorator plus `client.beta.messages.tool_runner(...)`. Both are still marked beta, so check the SDK docs for your version. I checked this against version 2.23 of the `anthropic` package.
+
+```python
+import json
+
+import anthropic
+from anthropic import beta_tool
+
+client = anthropic.Anthropic()
+
+
+@beta_tool
+def get_order_status(order_number: str) -> str:
+    """Look up one Harbor Freight order and return status, carrier and promised date.
+
+    Args:
+        order_number: 5 digit order number, for example 88213. Not the invoice number.
+    """
+    return json.dumps(lookup_order(order_number))   # lookup_order is your own code
+
+
+runner = client.beta.messages.tool_runner(
+    model="claude-opus-5-5",
+    max_tokens=16000,
+    output_config={"effort": "medium"},
+    tools=[get_order_status],
+    max_iterations=8,                      # the step limit
+    messages=[{"role": "user", "content": "Where is order 88213?"}],
+)
+
+output_tokens = 0
+for message in runner:                     # one message per model turn
+    output_tokens += message.usage.output_tokens
+    print(message.stop_reason, [block.type for block in message.content])
+
+if message.stop_reason != "end_turn":      # cut off, refused, or out of steps
+    raise RuntimeError(f"hand off to a human, stop_reason={message.stop_reason}")
+print("".join(block.text for block in message.content if block.type == "text"))
+```
+
+What the decorator does: it builds the tool definition from the function. The first part of the docstring becomes the description, the `Args:` lines become the parameter descriptions, and the type hints become the JSON schema. So everything in section 4 about writing good descriptions now applies to your docstrings. The tool returns a string, which is why the dict goes through `json.dumps`.
+
+What the runner does: it calls the model, runs any tool the model asks for, sends the results back, and repeats until the model stops asking. Iterating over it gives you each assistant message, so you can still log steps and add up usage. If you only want the last message, `runner.until_done()` returns it.
+
+What it doesn't do for you: decide what a bad stop reason means, cap the spend, or pause for a human before a risky tool runs. The stop reason check above is yours to write. Keep the hand written loop when you need an approval step or custom logic between a tool request and its execution, like the refund tool in lab 03.
 
 ## 6. Thinking and effort
 
@@ -223,7 +279,7 @@ How it works:
 ```python
 response = client.messages.create(
     model="claude-opus-5-5",
-    max_tokens=2000,
+    max_tokens=4096,
     system=[{
         "type": "text",
         "text": INSTRUCTIONS_AND_POLICIES,          # big, identical on every request
@@ -281,7 +337,8 @@ from anthropic.types.messages.batch_create_params import Request
 batch = client.messages.batches.create(requests=[
     Request(custom_id=t["id"],     # your own ID, this is how you match results back
             params=MessageCreateParamsNonStreaming(
-                model="claude-haiku-5-5", max_tokens=300,
+                model="claude-haiku-5-5", max_tokens=2000,
+                output_config={"effort": "low"},
                 messages=[{"role": "user", "content": t["text"]}]))
     for t in tickets
 ])
@@ -291,9 +348,9 @@ while client.messages.batches.retrieve(batch.id).processing_status != "ended":
     time.sleep(60)
 
 for item in client.messages.batches.results(batch.id):
-    if item.result.type == "succeeded":
+    if item.result.type == "succeeded" and item.result.message.stop_reason == "end_turn":
         save(item.custom_id, item.result.message)
-    else:                           # errored, canceled or expired
+    else:                           # errored, canceled, expired, or a cut off or refused reply
         requeue(item.custom_id, item.result.type)
 ```
 
@@ -360,6 +417,38 @@ Common failure: the retrieval is bad, and people blame the model. Always evaluat
 
 And before you build any of it: if the documents fit comfortably in the context window and rarely change, just put them in the prompt with caching. No index to maintain.
 
+That works for PDFs too. You send the file as a `document` content block and the model reads the pages itself, so there's no text extraction step to write. Turn citations on and each part of the answer comes back with the passage it rests on:
+
+```python
+import base64
+
+pdf = base64.standard_b64encode(open("delivery-policy.pdf", "rb").read()).decode()
+
+response = client.messages.create(
+    model="claude-opus-5-5",
+    max_tokens=8000,
+    output_config={"effort": "medium"},
+    messages=[{"role": "user", "content": [
+        {"type": "document",
+         "source": {"type": "base64", "media_type": "application/pdf", "data": pdf},
+         "title": "Delivery policy",
+         "citations": {"enabled": True}},
+        {"type": "text", "text": "How long does a customer have to report a damaged parcel?"},
+    ]}],
+)
+if response.stop_reason != "end_turn":
+    raise RuntimeError(f"no answer, stop_reason={response.stop_reason}")
+
+for block in response.content:
+    if block.type != "text":
+        continue
+    print(block.text)
+    for c in block.citations or []:        # empty means this text is not backed by the file
+        print(f"   [{c.document_title} p.{c.start_page_number}] {c.cited_text[:80]!r}")
+```
+
+Three things to know. Put the document before the question, and put a `cache_control` marker on the document block if you'll ask several questions about the same file. A PDF costs tokens for every page, so check `usage.input_tokens` on the first call before you loop over a folder. And there are limits on request size and page count, so read the PDF support page in the docs before promising "any PDF". Once the folder is too big to send whole, you're back to the five steps above, with lab [`11_hybrid_retrieval.py`](../labs/11_hybrid_retrieval.py) showing chunking, hybrid search and reranking measured before and after, and lab [`12_end_to_end_eval.py`](../labs/12_end_to_end_eval.py) grading the answers.
+
 ## 14. Skills, MCP, managed agents and computer use
 
 - **MCP (Model Context Protocol):** an open standard for connecting models to tools and data. Build one MCP server for a system and any MCP client can use it. Covered in module 07, with labs [`06_mcp_server.py`](../labs/06_mcp_server.py) and [`10_remote_mcp_auth.py`](../labs/10_remote_mcp_auth.py)
@@ -367,7 +456,7 @@ And before you build any of it: if the documents fit comfortably in the context 
 - **Managed / hosted agents:** the provider runs the agent loop and a sandbox for you. With Claude Managed Agents (beta as I write this) you store a versioned agent config, start a session per task, and read a stream of events. Less code to own. In exchange: less control over the loop, the session history is stored by the provider until you delete it (which matters for data retention agreements, see module 12), and it isn't on every cloud. Good for pilots where speed matters and the data rules allow it
 - **Computer use:** the model looks at screenshots and drives a mouse and keyboard. It's the option for systems with no API (an old desktop app, a vendor portal). It's slower, costs more per task and breaks more easily than an API call, so use it last. Run it in a sandbox with a low privilege account, and treat everything on screen as untrusted content
 
-Eval harness: [`05_eval_harness.py`](../labs/05_eval_harness.py). Red team cases for your tools and prompts: [`09_red_team.py`](../labs/09_red_team.py).
+Skills, managed agents and computer use have no lab in this course. Two more labs that belong with this module: the eval harness [`05_eval_harness.py`](../labs/05_eval_harness.py), and red team cases for your tools and prompts in [`09_red_team.py`](../labs/09_red_team.py). Tracing the agent loop is lab [`13_tracing.py`](../labs/13_tracing.py), covered in module 12.
 
 ## 15. Cost and latency basics
 
@@ -383,12 +472,13 @@ Module 12 has a full worked cost model.
 
 Build all of these. Each has a deliverable you can show.
 
-1. A CLI that answers questions about a folder of PDFs with citations. Deliverable: the tool plus 10 questions with the cited passage for each
+1. A CLI that answers questions about a small folder of PDFs with citations, using the document block from section 13. If you have no PDFs to hand, print the six policy pages in `labs/data/docs/` to PDF. Send the files whole, no index. Deliverable: the tool plus 10 questions with the cited passage and page for each, and the input tokens of one call
 2. An agent with three tools (search, read file, write file) that does a small research task end to end. Deliverable: the transcript with step count and total cost printed at the end
-3. A ticket classifier that returns strict JSON, validated, with 95%+ accuracy on 100 labelled examples. Deliverable: the eval output
+3. A ticket classifier that returns strict JSON, validated, with 95%+ accuracy on 100 labelled examples. The labs ship 66 labelled tickets in `labs/data/tickets.jsonl`. You write and label the other 34 yourself: follow the rubric in the prompt of lab 02, keep roughly the same mix of categories, make about half of them hard on purpose (two labels could fit, or the urgent bit is buried), add a one line note saying why each hard one is hard, and label them before you run the model so its answer can't sway you. Deliverable: the eval output and your 34 cases
 4. The same classifier with a cached prefix, then as a batch job. Deliverable: a three row table (plain, cached, batch) of cost per 1,000 tickets from real `usage` numbers
-5. Rewrite one tool description from project 2 the way section 4 shows. Deliverable: before and after, plus whether the agent's tool choice changed on 10 test tasks
-6. Run project 3 at `low`, `medium` and `high` effort. Deliverable: accuracy, p50 latency and cost per ticket for each
+5. Rewrite one tool description from practice task 2 the way section 4 shows. Deliverable: before and after, plus whether the agent's tool choice changed on 10 test tasks
+6. Run the classifier from practice task 3 at `low`, `medium` and `high` effort (lab 05 takes `--effort`). Deliverable: accuracy, p50 latency and cost per ticket for each
+7. Redo the agent from practice task 2 with `@beta_tool` and the tool runner from section 5. Deliverable: both versions, and three lines on what you had to give up or rebuild (step log, cost budget, approval)
 
 ## Check yourself
 
@@ -421,4 +511,4 @@ Build all of these. Each has a deliverable you can show.
 - [ ] You can explain when to use RAG vs tools vs just putting the doc in context
 - [ ] You've seen `cache_read_input_tokens` go above zero on your own code, and broken it on purpose once
 - [ ] You've run a batch job and matched results by `custom_id`
-- [ ] You know your cost per task on project 3 at two effort levels
+- [ ] You know your cost per task on the classifier from practice task 3 at two effort levels

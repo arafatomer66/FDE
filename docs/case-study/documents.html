@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/code.css">
-<script>try{const t=localStorage.getItem('fde-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="doc">
 <a class="skip-link" href="#article">Skip to content</a>
@@ -32,7 +32,7 @@
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
   <div class="topbar-right">
-    <button class="search-btn" id="searchBtn" aria-label="Search"><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
     <a class="lang-btn" href="../bn/case-study/documents.html" lang="bn" hreflang="bn">বাংলা</a>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
     <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
@@ -45,7 +45,7 @@
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
-<a class="nav-link" href="../roadmap.html">12 week roadmap</a>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
 <a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
 <a class="nav-link" href="../prerequisites.html">Starting from zero</a>
 </div>
@@ -54,7 +54,6 @@
 <a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
 <a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
 <a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
-<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 </div>
 <div class="nav-section"><div class="nav-title">Build</div>
 <a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
@@ -76,6 +75,7 @@
 <a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
 <a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
 <a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
 <a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
 </div>
 <div class="nav-section"><div class="nav-title">Career</div>
@@ -100,7 +100,7 @@
   <main class="main">
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Practice</div>
-      <h1 id="harbor-freight-co-every-document-filled-in">Harbor Freight Co.: every document, filled in<a class="anchor" href="#harbor-freight-co-every-document-filled-in" title="Permanent link">#</a></h1>
+      <h1 id="harbor-freight-co-every-document-filled-in">Harbor Freight Co.: every document, filled in<a class="anchor" aria-label="Link to this section" href="#harbor-freight-co-every-document-filled-in">#</a></h1>
 <blockquote>
 <p><strong>Fictional example.</strong> Harbor Freight Co., every person named here, every number, every price and every contract term is made up for teaching. No real company, product or person is described. What's real is the shape: these are the documents an FDE writes on a six week pilot, in the order they get written.</p>
 </blockquote>
@@ -198,10 +198,10 @@
 </tr>
 </tbody>
 </table></div>
-<p>Dates are written as "week N, day" so the example doesn't go stale. Week 0 is discovery. The pilot runs weeks 1 to 6.</p>
+<p>Dates are written as "week N, day" so the example doesn't go stale. Week 0 is the kickoff and discovery. The pilot runs weeks 1 to 6.</p>
 <hr />
-<h2 id="1-stakeholder-map">1. Stakeholder map<a class="anchor" href="#1-stakeholder-map" title="Permanent link">#</a></h2>
-<p>Template: <a href="../templates/stakeholder-map.html">stakeholder-map.md</a>. Private to the FDE. Last updated: week 2, Friday.</p>
+<h2 id="1-stakeholder-map">1. Stakeholder map<a class="anchor" aria-label="Link to this section" href="#1-stakeholder-map">#</a></h2>
+<p>Template: <a href="../templates/stakeholder-map.html">stakeholder-map.md</a>. Private to the FDE. Last updated: week 3, Friday.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -263,7 +263,7 @@
 <td>Customer data leaving the company, audit trail</td>
 <td>Sceptic</td>
 <td>H</td>
-<td>The one pager early, straight answers, no surprises</td>
+<td>To be asked how his review works before anything is built, straight answers, no surprises</td>
 <td>Email, one review meeting</td>
 </tr>
 <tr>
@@ -411,7 +411,7 @@
 <td>"Customer data going to a third party"</td>
 <td>Being blamed for an incident he approved</td>
 <td>Read only tools, no auto send, masked logs, a kill switch</td>
-<td>One pager sent week 0. Review meeting week 1</td>
+<td>Questionnaire answered in week 0. One pager sent week 0, Friday. Architecture call week 1</td>
 </tr>
 <tr>
 <td>Elena Ruiz</td>
@@ -430,8 +430,8 @@
 </tbody>
 </table></div>
 <hr />
-<h2 id="2-kickoff-agenda">2. Kickoff agenda<a class="anchor" href="#2-kickoff-agenda" title="Permanent link">#</a></h2>
-<p>Template: <a href="../templates/kickoff.html">kickoff.md</a>. Held week 0, Monday, 10:00 to 11:00, at Harbor Freight's office. Run by Alex Rivera. Notes by Nina Brandt.</p>
+<h2 id="2-kickoff-agenda">2. Kickoff agenda<a class="anchor" aria-label="Link to this section" href="#2-kickoff-agenda">#</a></h2>
+<p>Template: <a href="../templates/kickoff.html">kickoff.md</a>. Held week 0, Monday, 10:00 to 11:00, at Harbor Freight's office. Run by Alex Rivera. Notes by Nina Brandt. It was the first meeting of week 0. The use case hadn't been chosen yet, so the agenda is about where to look and how to choose, not about a workflow.</p>
 <p><strong>There:</strong> Dana Whitfield, Marcus Oyelaran, Priya Nair, Tom Becker, Nina Brandt, Alex Rivera.</p>
 <p><strong>The email that set it up</strong> (sent the week before):</p>
 <blockquote>
@@ -446,7 +446,7 @@
 <li>The access and security steps, with a name and a date on each</li>
 </ol>
 <p>A two page pre read is attached. If anything in it is wrong, tell me before Monday.</p>
-<p>Two things I need before we meet. Priya: which systems hold tickets, orders and policies, and who owns each? Tom: a one page data flow summary is attached. Are you the right reviewer?</p>
+<p>Two things I need before we meet. Priya: which systems hold tickets, orders and policies, and who owns each? Tom: I've attached one page on where the model would run (inside your own AWS account, through Amazon Bedrock). It isn't a data flow yet, because we haven't picked the workflow. Are you the right reviewer, and what steps does a review like this go through here?</p>
 <p>Thanks, Alex</p>
 </blockquote>
 <p><strong>Agenda as run.</strong></p>
@@ -494,7 +494,7 @@
 <td>10</td>
 <td>Access, data and security</td>
 <td>Priya, Tom</td>
-<td>Systems named: Zendesk, orders DB (Postgres), carrier tracking API, Confluence. Tom will review the one pager this week</td>
+<td>Systems named: Zendesk, orders DB (Postgres), carrier tracking API, Confluence. Tom's review has three steps: his questionnaire, an architecture call, his sign off. The one pager follows on Friday, once the use case is chosen</td>
 </tr>
 <tr>
 <td>10:45</td>
@@ -571,9 +571,9 @@
 </tr>
 <tr>
 <td>3</td>
-<td>First comments on the security one pager</td>
+<td>Send the security questionnaire</td>
 <td>Tom</td>
-<td>Week 0, Fri</td>
+<td>Week 0, Wed</td>
 </tr>
 <tr>
 <td>4</td>
@@ -583,15 +583,93 @@
 </tr>
 <tr>
 <td>5</td>
-<td>Confirm the pilot order form covers six weeks</td>
+<td>Draft the pilot order form, to be signed with the pilot plan</td>
 <td>Nina</td>
 <td>Week 0, Wed</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Security one pager v0.1, once the use case is chosen</td>
+<td>Alex</td>
+<td>Week 0, Fri</td>
 </tr>
 </tbody>
 </table></div>
 <p>Notes went out at 11:40 the same morning.</p>
+<p><strong>The paperwork behind the kickoff.</strong> None of this is on the agenda, and all of it had to be moving before I could touch real data. Nina started it a month before I arrived. The tracker format is from <a href="../guide/23-security-procurement-legal.html">module 23</a>.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Track</th>
+<th>Started</th>
+<th>Done</th>
+<th>How long</th>
+<th>Owners</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mutual NDA</td>
+<td>5 weeks before week 0</td>
+<td>4 weeks before week 0</td>
+<td>1 week</td>
+<td>Nina, Harbor Freight legal</td>
+</tr>
+<tr>
+<td>Vendor onboarding (supplier form, tax and bank details, risk tier)</td>
+<td>4 weeks before week 0</td>
+<td>Week 0, Tue</td>
+<td>4 weeks</td>
+<td>Nina, Harbor Freight procurement</td>
+</tr>
+<tr>
+<td>Master services agreement</td>
+<td>4 weeks before week 0</td>
+<td>The Friday before week 0</td>
+<td>4 weeks, two rounds of comments</td>
+<td>Legal on both sides</td>
+</tr>
+<tr>
+<td>Pilot order form ($45,000 fixed, scope = the signed pilot plan)</td>
+<td>Week 0, Wed</td>
+<td>Week 1, Mon, signed with the plan</td>
+<td>4 working days, only because the master agreement was done</td>
+<td>Nina, Dana, Li</td>
+</tr>
+<tr>
+<td>Security review, pilot scope (15 agents, read only)</td>
+<td>Questionnaire week 0, Wed</td>
+<td>Week 1, Fri, with two conditions</td>
+<td>About 2 weeks from my first email to Tom</td>
+<td>Tom, Alex</td>
+</tr>
+<tr>
+<td>Is a new data processing agreement needed?</td>
+<td>Week 0, Thu</td>
+<td>Week 1, Wed. Answer: no</td>
+<td>1 week</td>
+<td>Legal on both sides, Nina</td>
+</tr>
+<tr>
+<td>Orders DB access (read only, one view, on the replica)</td>
+<td>Week 0, Fri</td>
+<td>Week 2, Mon</td>
+<td>6 working days against a promised 2</td>
+<td>Sam, Alex</td>
+</tr>
+<tr>
+<td>Security review, production scope (60 agents)</td>
+<td>Week 4</td>
+<td>Week 6, Thu</td>
+<td>3 weeks, waiting on the load test plan</td>
+<td>Tom, Priya, Alex</td>
+</tr>
+</tbody>
+</table></div>
+<p>Week 0 (the kickoff and discovery) ran under the NDA and the master agreement and wasn't charged. The $45,000 pilot fee covers weeks 1 to 6.</p>
+<p><strong>What usually takes longer.</strong> This was quick, and not by luck. The model ran inside Harbor Freight's own AWS account under an agreement they already had, so there was no new company processing their data and no new data processing agreement. The pilot was read only, with a person sending every reply. Harbor Freight is mid sized: one security reviewer, no AI governance board. And the account lead had started the NDA and the master agreement a month early. Change any one of those and you add weeks. A vendor hosted model that sees personal data means a data processing agreement and often a privacy assessment. A bank or a hospital adds a model risk or AI review. A large company's supplier onboarding can outlast this whole pilot. How long each step takes differs a lot between companies, so ask at the kickoff and put the answers in the tracker.</p>
 <hr />
-<h2 id="3-discovery-summary">3. Discovery summary<a class="anchor" href="#3-discovery-summary" title="Permanent link">#</a></h2>
+<h2 id="3-discovery-summary">3. Discovery summary<a class="anchor" aria-label="Link to this section" href="#3-discovery-summary">#</a></h2>
 <p>Template: <a href="../templates/discovery-summary.html">discovery-summary.md</a>. Sent week 0, Thursday, to Dana, Marcus, Priya and Tom. "Here's what I heard. Tell me what's wrong by Friday noon."</p>
 <p><strong>Who I spoke to.</strong></p>
 <div class="table-wrap" tabindex="0"><table>
@@ -859,10 +937,10 @@
 </tr>
 </tbody>
 </table></div>
-<p>That second question was asked and answered "yes, as far as I know". It turned out to be wrong in week 4.</p>
+<p>That second question was asked and answered "yes, as far as I know". I wrote the answer down and didn't open Confluence to check it myself. It turned out to be wrong in week 4.</p>
 <p><strong>Next steps.</strong> Corrections by Friday noon. Baseline pulled Thursday and Friday. Draft pilot plan Monday of week 1.</p>
 <hr />
-<h2 id="4-process-map">4. Process map<a class="anchor" href="#4-process-map" title="Permanent link">#</a></h2>
+<h2 id="4-process-map">4. Process map<a class="anchor" aria-label="Link to this section" href="#4-process-map">#</a></h2>
 <p>Template: <a href="../templates/process-map.html">process-map.md</a>. Process: replying to a "where is my order" (WISMO) ticket, current state. Observed by Alex Rivera, week 0, Wednesday, sitting with six Team B agents. 14 WISMO tickets watched.</p>
 <ul>
 <li><strong>Trigger:</strong> a customer emails or chats to ask where their order is</li>
@@ -1043,7 +1121,7 @@
 <p>Expected time after: about 4.3 minutes (0.8 to read the ticket, then 0.5 + 2 + 1), an estimate. The pilot measured 4.6.</p>
 <p><strong>Checked with:</strong> Jo Park and two Team B agents, week 0, Thursday. One correction: step 2 is skipped on chat tickets where the customer is signed in.</p>
 <hr />
-<h2 id="5-use-case-scorecard">5. Use case scorecard<a class="anchor" href="#5-use-case-scorecard" title="Permanent link">#</a></h2>
+<h2 id="5-use-case-scorecard">5. Use case scorecard<a class="anchor" aria-label="Link to this section" href="#5-use-case-scorecard">#</a></h2>
 <p>Template: <a href="../templates/use-case-scorecard.html">use-case-scorecard.md</a>. Scored week 0, Thursday, by Alex Rivera with Marcus Oyelaran. Agreed by Dana Whitfield on Friday.</p>
 <p><strong>Compare candidates.</strong> Raw scores 1 to 5. Total = sum of score × weight.</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -1218,12 +1296,12 @@
 </table></div>
 <p><strong>Decision.</strong> Draft replies for WISMO and damaged item tickets. Runner up for phase 2: auto routing (72). Agreed by Dana Whitfield, week 0, Friday.</p>
 <hr />
-<h2 id="6-baseline-capture">6. Baseline capture<a class="anchor" href="#6-baseline-capture" title="Permanent link">#</a></h2>
+<h2 id="6-baseline-capture">6. Baseline capture<a class="anchor" aria-label="Link to this section" href="#6-baseline-capture">#</a></h2>
 <p>Template: <a href="../templates/baseline-capture.html">baseline-capture.md</a>. Captured week 0, Thursday and Friday, by Alex Rivera and Priya Nair.</p>
-<p><strong>Use case:</strong> draft replies, WISMO and damaged item. <strong>Group measured:</strong> Team B, 15 agents. <strong>Period:</strong> the 2 weeks before week 0. <strong>Method agreed by:</strong> Dana Whitfield, Marcus Oyelaran.</p>
+<p><strong>Use case:</strong> draft replies, WISMO and damaged item. <strong>Group measured:</strong> Team B, 15 agents (the pilot group), and Teams A, C and D, 45 agents (the comparison group, who don't get the tool during the pilot). <strong>Period:</strong> the 2 weeks before week 0. <strong>Method agreed by:</strong> Dana Whitfield, Marcus Oyelaran.</p>
 <p><strong>Method.</strong></p>
 <ul>
-<li class="task"><label><input type="checkbox" data-key="case-study/documents.html#26dc1602" checked><span>System data: 2 weeks of historical Zendesk timestamps for Team B</li>
+<li class="task"><label><input type="checkbox" data-key="case-study/documents.html#277ccada" checked><span>System data: 2 weeks of historical Zendesk timestamps, for Team B and for the comparison group</li>
 <li class="task"><label><input type="checkbox" data-key="case-study/documents.html#c48ff513" ><span>Time study (only the 14 tickets used for the process map, not part of the baseline)</li>
 <li class="task"><label><input type="checkbox" data-key="case-study/documents.html#610066c9" ><span>Self logging</li>
 <li class="task"><label><input type="checkbox" data-key="case-study/documents.html#2c0d9f7b" checked><span>Quality sample: existing QA scores for the same 2 weeks</li>
@@ -1285,8 +1363,10 @@
 <tr>
 <th>Metric</th>
 <th>Source</th>
-<th>Sample size</th>
-<th>Value</th>
+<th>Team B sample</th>
+<th>Team B value</th>
+<th>Comparison group sample</th>
+<th>Comparison group value</th>
 <th>Notes</th>
 </tr>
 </thead>
@@ -1296,6 +1376,8 @@
 <td>Zendesk</td>
 <td>about 1,750 tickets</td>
 <td>7.8 min</td>
+<td>about 5,250 tickets</td>
+<td>7.9 min</td>
 <td></td>
 </tr>
 <tr>
@@ -1303,6 +1385,8 @@
 <td>Zendesk</td>
 <td>about 650 tickets</td>
 <td>11.4 min</td>
+<td>about 1,950 tickets</td>
+<td>11.6 min</td>
 <td></td>
 </tr>
 <tr>
@@ -1310,12 +1394,16 @@
 <td>Calculated</td>
 <td>about 2,400 tickets</td>
 <td>8.8 min</td>
-<td>Weighted by the monthly mix: (15,200 × 7.8 + 5,600 × 11.4) ÷ 20,800 = 8.77</td>
+<td>about 7,200 tickets</td>
+<td>8.9 min</td>
+<td>Weighted by the monthly mix. Team B: (15,200 × 7.8 + 5,600 × 11.4) ÷ 20,800 = 8.77. Comparison: (15,200 × 7.9 + 5,600 × 11.6) ÷ 20,800 = 8.90</td>
 </tr>
 <tr>
 <td>Tickets per agent per day</td>
 <td>Zendesk</td>
 <td>15 agents</td>
+<td>about 32, all types</td>
+<td>45 agents</td>
 <td>about 32, all types</td>
 <td>40,000 ÷ 60 agents ÷ 21 working days</td>
 </tr>
@@ -1324,12 +1412,16 @@
 <td>QA tool</td>
 <td>about 120 scored tickets</td>
 <td>86 / 100</td>
-<td>5% sample of 2,400</td>
+<td>about 360 scored tickets</td>
+<td>86 / 100</td>
+<td>5% sample. Spread: the standard deviation of one ticket's score is 12 points</td>
 </tr>
 <tr>
 <td>Reopen rate within 7 days</td>
 <td>Zendesk</td>
 <td>about 2,400 tickets</td>
+<td>9%</td>
+<td>about 7,200 tickets</td>
 <td>9%</td>
 <td></td>
 </tr>
@@ -1338,6 +1430,8 @@
 <td>Calculated</td>
 <td></td>
 <td>about $4.09</td>
+<td></td>
+<td></td>
 <td>8.77 min ÷ 60 × $28</td>
 </tr>
 <tr>
@@ -1345,11 +1439,18 @@
 <td>Survey</td>
 <td>15 of 15</td>
 <td>3.9</td>
+<td>Not surveyed</td>
+<td></td>
 <td></td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Comparison plan.</strong> Same 15 people before and after. Final numbers from weeks 5 and 6, same saved report, same definitions, all in scope tickets whether the draft was used or not.</p>
+<p><strong>Comparison plan.</strong> Two comparisons, and the result needs both.</p>
+<ul>
+<li><strong>Team B before and after.</strong> The same 15 people. Final numbers from weeks 5 and 6, same saved report, same definitions, all in scope tickets whether the draft was used or not</li>
+<li><strong>A comparison group over the same weeks.</strong> Teams A, C and D do the same work and don't get the button until the rollout (a Zendesk group controls who sees it). Priya runs the same report for them over the same two windows. If their numbers move, something other than the tool moved them: a quiet fortnight, a carrier strike, a policy change</li>
+<li><strong>What I report.</strong> Team B's change minus the comparison group's change. A before and after on its own can't tell the tool from the calendar</li>
+</ul>
 <p><strong>Caveats.</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -1363,7 +1464,12 @@
 <tr>
 <td>Seasonality</td>
 <td>A little. Baseline and pilot are both outside peak</td>
-<td>Note it. The peak projection is labelled an estimate</td>
+<td>The comparison group covers the same weeks, so a seasonal shift shows up there too. The peak projection is labelled an estimate</td>
+</tr>
+<tr>
+<td>The comparison group isn't identical to Team B</td>
+<td>Yes. Team B volunteered, and its baseline is slightly lower (7.8 against 7.9 minutes)</td>
+<td>Compare changes, not levels</td>
 </tr>
 <tr>
 <td>Staffing changes</td>
@@ -1389,7 +1495,7 @@
 </table></div>
 <p><strong>Sign off.</strong> "We agree this is a fair baseline and the method above will be used for the final results." Dana Whitfield and Marcus Oyelaran, week 1, Monday (with the pilot plan).</p>
 <hr />
-<h2 id="7-business-case">7. Business case<a class="anchor" href="#7-business-case" title="Permanent link">#</a></h2>
+<h2 id="7-business-case">7. Business case<a class="anchor" aria-label="Link to this section" href="#7-business-case">#</a></h2>
 <p>Template: <a href="../templates/business-case.html">business-case.md</a>. Version: measured (redone in week 6 with pilot numbers). Rates confirmed by Li Chen. Every rate and price is fictional.</p>
 <p>The week 1 estimate version used the target instead of a result: a 30% cut on 8.77 minutes is 2.63 minutes, × 20,800 tickets ÷ 60 = 912 hours a month. The measured result came in higher.</p>
 <p><strong>The decision we're asking for.</strong> Approve rollout of draft replies to all 60 agents before November, at a one off cost of $90,000 and a run cost of $1,900 a month.</p>
@@ -1463,7 +1569,13 @@
 <td>Minutes per ticket after</td>
 <td>4.6 WISMO, 7.9 damaged</td>
 <td>M</td>
-<td>Weeks 5 and 6, all in scope tickets</td>
+<td>Weeks 5 and 6, all in scope tickets, Team B</td>
+</tr>
+<tr>
+<td>Drift in the comparison group over the same weeks</td>
+<td>−0.1 min WISMO, +0.2 min damaged</td>
+<td>M</td>
+<td>Teams A, C and D, same report. See the note under the benefit table</td>
 </tr>
 <tr>
 <td>Share of eligible tickets where the draft was used</td>
@@ -1550,6 +1662,7 @@
 </tbody>
 </table></div>
 <p>The use rate is already inside these numbers, because the "after" times cover every in scope ticket, drafted or not. Split out: 3.28 ÷ 0.70 = 4.69 minutes saved per drafted ticket, and 20,800 × 0.70 × 4.69 = 68,240 minutes, give or take rounding. I haven't applied the 70% a second time.</p>
+<p>These are Team B's before and after figures. The comparison group moved by −0.1 minutes on WISMO and +0.2 on damaged item over the same weeks. Netting that off gives (3.2 − 0.1) × 15,200 + (3.5 + 0.2) × 5,600 = 47,120 + 20,720 = 67,840 minutes, which is 400 minutes (0.6%) under the 68,240 above. Movements that small in the comparison group are noise, so I've kept the plain before and after figure here and said so. If the comparison group had moved by more than about a tenth of Team B's change, I'd have used the difference.</p>
 <p><strong>Capacity or cash?</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -1577,7 +1690,7 @@
 <td>Dana</td>
 </tr>
 <tr>
-<td>QA score up 2 points, effort survey 3.9 → 2.6</td>
+<td>QA score held (88 against 86), effort survey 3.9 → 2.6</td>
 <td>Not valued in money</td>
 <td></td>
 <td></td>
@@ -1662,18 +1775,18 @@
 </tr>
 <tr>
 <td>Year one cost</td>
-<td>$90,000 + 12 × $1,900</td>
-<td>$112,805</td>
+<td>$90,000 + 12 × $1,900 = $90,000 + $22,800</td>
+<td>$112,800</td>
 </tr>
 <tr>
 <td>Year one cash view</td>
-<td>$91,000 temp cost avoided − $112,805</td>
-<td>−$21,805</td>
+<td>$91,000 temp cost avoided − $112,800</td>
+<td>−$21,800</td>
 </tr>
 <tr>
 <td>Year two cash view</td>
-<td>$91,000 − 12 × $1,900</td>
-<td>+$68,195</td>
+<td>$91,000 − $22,800</td>
+<td>+$68,200</td>
 </tr>
 </tbody>
 </table></div>
@@ -1705,7 +1818,7 @@
 <td>569</td>
 <td>$15,923</td>
 <td>$1,900</td>
-<td>$14,022</td>
+<td>$14,023</td>
 <td>6.4</td>
 <td>4.1 / 6.5</td>
 </tr>
@@ -1714,7 +1827,7 @@
 <td>569</td>
 <td>$15,923</td>
 <td>$1,700</td>
-<td>$14,222</td>
+<td>$14,223</td>
 <td>6.3</td>
 <td>4.1 / 6.5</td>
 </tr>
@@ -1731,14 +1844,15 @@
 <td>Model cost doubles</td>
 <td>1,137</td>
 <td>$31,845</td>
-<td>$2,301</td>
+<td>$2,300</td>
 <td>$29,545</td>
 <td>3.0</td>
 <td>8.1 / 13.0</td>
 </tr>
 </tbody>
 </table></div>
-<p>On the capacity view the case holds in the first three rows (payback inside 7 months) and gets thin if both things go wrong at once (14.4 months). On the cash view it does not pay back in year one even as measured: $91,000 of temp hiring avoided against a $112,805 year one cost. It pays back in cash in year two, when the cost is only the $22,805 run cost. At half the saving (6 fewer temps, $42,000 a year) the cash case takes nearly five years ($42,000 − $22,805 = $19,195 a year against $90,000). Li Chen asked for exactly this split.</p>
+<p>How each row is worked: value = hours × $28, using the unrounded hours (1,137.33, 568.67, 284.33). Run cost = model usage + $300 + $1,200, where model usage is $400 at 70% draft use, $200 at 35% and $800 if the price doubles. Net = value − run cost. Payback = $90,000 ÷ net.</p>
+<p>On the capacity view the case holds in the first three rows (payback inside 7 months) and gets thin if both things go wrong at once (14.4 months). On the cash view it does not pay back in year one even as measured: $91,000 of temp hiring avoided against a $112,800 year one cost. It pays back in cash in year two, when the cost is only the $22,800 run cost. At half the saving (6 fewer temps, $42,000 a year) the cash case takes nearly five years ($42,000 − $22,800 = $19,200 a year against $90,000). Li Chen asked for exactly this split.</p>
 <p><strong>Risks to the numbers.</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -1774,7 +1888,7 @@
 <p><strong>Not in the numbers.</strong> Faster ramp for new agents and temps (newer agents gained the most in the pilot). Customer satisfaction. The cost of phase 2.</p>
 <p><strong>Recommendation.</strong> Option B. Decision needed from Dana Whitfield at the week 6 readout.</p>
 <hr />
-<h2 id="8-pilot-plan">8. Pilot plan<a class="anchor" href="#8-pilot-plan" title="Permanent link">#</a></h2>
+<h2 id="8-pilot-plan">8. Pilot plan<a class="anchor" aria-label="Link to this section" href="#8-pilot-plan">#</a></h2>
 <p>Template: <a href="../templates/pilot-plan.html">pilot-plan.md</a>.</p>
 <p><strong>Pilot plan: Harbor Freight Co. / Draft replies for WISMO and damaged item tickets</strong></p>
 <p><strong>Version:</strong> 1.0  <strong>Date:</strong> week 1, Monday  <strong>Owner (FDE):</strong> Alex Rivera  <strong>Status:</strong> signed</p>
@@ -1797,12 +1911,12 @@
 <tr>
 <td>1.0</td>
 <td>Week 1, Mon</td>
-<td>Reopen guardrail added at Marcus's request. Signed</td>
+<td>Reopen guardrail added at Marcus's request. Comparison group and the QA recheck rule added after Li Chen asked how we'd know it wasn't just a quiet fortnight. Signed</td>
 <td>Alex Rivera</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="1-problem">1. Problem<a class="anchor" href="#1-problem" title="Permanent link">#</a></h3>
+<h3 id="1-problem">1. Problem<a class="anchor" aria-label="Link to this section" href="#1-problem">#</a></h3>
 <ul>
 <li><strong>Task:</strong> writing replies to "where is my order" and damaged or wrong item tickets</li>
 <li><strong>Who does it today:</strong> 60 support agents in four teams of 15</li>
@@ -1810,9 +1924,9 @@
 <li><strong>Why it matters:</strong> these two types are 52% of 40,000 tickets a month</li>
 <li><strong>Why now:</strong> peak season is +60% volume. Last year that meant 20 temps</li>
 </ul>
-<h3 id="2-goal">2. Goal<a class="anchor" href="#2-goal" title="Permanent link">#</a></h3>
+<h3 id="2-goal">2. Goal<a class="anchor" aria-label="Link to this section" href="#2-goal">#</a></h3>
 <p>Cut average handle time on WISMO and damaged item tickets by at least 30%, with no drop in QA score, for the 15 agents of Team B, in 6 weeks.</p>
-<h3 id="3-scope">3. Scope<a class="anchor" href="#3-scope" title="Permanent link">#</a></h3>
+<h3 id="3-scope">3. Scope<a class="anchor" aria-label="Link to this section" href="#3-scope">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -1843,11 +1957,11 @@
 </tr>
 <tr>
 <td>Team B, 15 agents</td>
-<td>Teams A, C and D</td>
+<td>Teams A, C and D (they are the comparison group: measured, no button)</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="4-baseline">4. Baseline<a class="anchor" href="#4-baseline" title="Permanent link">#</a></h3>
+<h3 id="4-baseline">4. Baseline<a class="anchor" aria-label="Link to this section" href="#4-baseline">#</a></h3>
 <p>Captured in week 0 from 2 weeks of historical Zendesk timestamps and QA scores for Team B. Full method in the <a href="#6-baseline-capture">baseline capture</a>.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -1903,7 +2017,8 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="5-success-measures-agreed-before-building">5. Success measures (agreed before building)<a class="anchor" href="#5-success-measures-agreed-before-building" title="Permanent link">#</a></h3>
+<p>The comparison group (Teams A, C and D, 45 agents) is measured with the same report over the same 2 weeks: 7.9 minutes WISMO, 11.6 damaged item, QA 86, reopen rate 9%.</p>
+<h3 id="5-success-measures-agreed-before-building">5. Success measures (agreed before building)<a class="anchor" aria-label="Link to this section" href="#5-success-measures-agreed-before-building">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -1967,8 +2082,10 @@
 </ul>
 <p>For this pilot: "scale" means all 60 agents before November. "Adjust and extend" means 3 more weeks with fixes. "Stop and review" means the button is switched off and we write up why.</p>
 <p><strong>Measurement window:</strong> weeks 5 and 6, every in scope ticket Team B handles, whether the draft was used or not.</p>
+<p><strong>Comparison group:</strong> Teams A, C and D, same report, same two windows, no button. The readout shows Team B's change, the comparison group's change, and the difference.</p>
+<p><strong>Guardrail noise.</strong> The QA guardrail rests on a sample, about 120 scored tickets per window, and a sample wobbles. One ticket's score has a standard deviation of 12 points, so a window's average is good to about 12 ÷ √120 = 1.1 points, and the gap between two windows to about 1.1 × √2 = 1.5 points. The limit is 2 points under the baseline, which is only 2 ÷ 1.5 = 1.3 of those. With no real change in quality at all, a reading under 84 would turn up by chance about one time in ten. So for this guardrail only: a reading under 84 triggers a recheck before it triggers the stop. Elena's team scores 170 more in scope tickets from each window (290 each) within two working days. On 290 the gap is good to about 1.0 point, a 2 point drop is 2 of those, and chance alone gives that about one time in forty. Still under 84 on the larger sample means broken. The wrong info guardrail is a count of confirmed cases, not a sample, so one case breaks it and there is nothing to recheck. The reopen rate is counted on all 2,400 tickets, where a 1 point rise is about 1.2 times its own wobble (0.8 points), so it gets the same care as QA: a reading over 10% is checked against the next two weeks before it counts as broken.</p>
 <p><strong>Who decides, and when:</strong> Dana Whitfield, at the readout in week 6.</p>
-<h3 id="6-solution">6. Solution<a class="anchor" href="#6-solution" title="Permanent link">#</a></h3>
+<h3 id="6-solution">6. Solution<a class="anchor" aria-label="Link to this section" href="#6-solution">#</a></h3>
 <ul>
 <li><strong>Entry point:</strong> Claude through Amazon Bedrock inside Harbor Freight's own AWS account, embedded in Zendesk as a sidebar app. Agents live in Zendesk, so no extra window, and the model is reached from the cloud account security already governs</li>
 <li><strong>Features:</strong> tool use (orders DB, tracking API), retrieval over policies with citations, structured output for the draft and its confidence</li>
@@ -1977,14 +2094,14 @@
 <li><strong>Human in the loop:</strong> the agent reads, edits and sends every reply. The app cannot send</li>
 <li><strong>Detail:</strong> <a href="#9-solution-spec">solution spec</a>, <a href="#10-security-one-pager">security one pager</a></li>
 </ul>
-<h3 id="7-first-wave-users">7. First wave users<a class="anchor" href="#7-first-wave-users" title="Permanent link">#</a></h3>
+<h3 id="7-first-wave-users">7. First wave users<a class="anchor" aria-label="Link to this section" href="#7-first-wave-users">#</a></h3>
 <ul>
 <li>Team B, 15 agents, led by Jo Park. Picked because they volunteered and have a mix of new and experienced agents</li>
 <li>Onboarding: one hour hands on session, week 2, Wednesday (<a href="#15-training-plan">training plan</a>)</li>
 <li>Office hours Tuesday and Thursday 14:00. Feedback in a shared chat channel</li>
 <li>Marcus has agreed queue cover from Team C during the session</li>
 </ul>
-<h3 id="8-timeline">8. Timeline<a class="anchor" href="#8-timeline" title="Permanent link">#</a></h3>
+<h3 id="8-timeline">8. Timeline<a class="anchor" aria-label="Link to this section" href="#8-timeline">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2033,7 +2150,7 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="9-roles-and-time-commitment">9. Roles and time commitment<a class="anchor" href="#9-roles-and-time-commitment" title="Permanent link">#</a></h3>
+<h3 id="9-roles-and-time-commitment">9. Roles and time commitment<a class="anchor" aria-label="Link to this section" href="#9-roles-and-time-commitment">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2088,7 +2205,7 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="10-assumptions">10. Assumptions<a class="anchor" href="#10-assumptions" title="Permanent link">#</a></h3>
+<h3 id="10-assumptions">10. Assumptions<a class="anchor" aria-label="Link to this section" href="#10-assumptions">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2125,8 +2242,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>Assumption 3 turned out false in week 4.</p>
-<h3 id="11-dependencies">11. Dependencies<a class="anchor" href="#11-dependencies" title="Permanent link">#</a></h3>
+<p>Assumption 3 turned out false in week 4. Marcus confirmed it in good faith. I never opened Confluence to look, and an assumption that rests on one person's "as far as I know" should have been tested in week 1.</p>
+<h3 id="11-dependencies">11. Dependencies<a class="anchor" aria-label="Link to this section" href="#11-dependencies">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2181,7 +2298,7 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="12-commercial-terms">12. Commercial terms<a class="anchor" href="#12-commercial-terms" title="Permanent link">#</a></h3>
+<h3 id="12-commercial-terms">12. Commercial terms<a class="anchor" aria-label="Link to this section" href="#12-commercial-terms">#</a></h3>
 <p>Fictional terms. The account team owns the contract.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -2193,11 +2310,11 @@
 <tbody>
 <tr>
 <td>Order form</td>
-<td>Pilot order form signed by Dana Whitfield before week 0</td>
+<td>Pilot order form signed by Dana Whitfield and Li Chen in week 1, Monday, with this plan attached as the scope. It sits under the master services agreement signed the Friday before week 0</td>
 </tr>
 <tr>
 <td>Pilot fee</td>
-<td>$45,000 fixed, covering weeks 0 to 6</td>
+<td>$45,000 fixed, covering weeks 1 to 6. Week 0 (kickoff and discovery) was not charged</td>
 </tr>
 <tr>
 <td>Usage during the pilot</td>
@@ -2221,9 +2338,9 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="13-change-control">13. Change control<a class="anchor" href="#13-change-control" title="Permanent link">#</a></h3>
+<h3 id="13-change-control">13. Change control<a class="anchor" aria-label="Link to this section" href="#13-change-control">#</a></h3>
 <p>Requests outside section 3 go on a <a href="#14-change-request">change request</a>. Alex writes the impact within two working days. Dana decides. Decisions go in the <a href="#12-decision-log">decision log</a>.</p>
-<h3 id="14-risks">14. Risks<a class="anchor" href="#14-risks" title="Permanent link">#</a></h3>
+<h3 id="14-risks">14. Risks<a class="anchor" aria-label="Link to this section" href="#14-risks">#</a></h3>
 <p>Top three. The rest are in the <a href="#11-risk-register">risk register</a>.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -2251,9 +2368,9 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="15-communication">15. Communication<a class="anchor" href="#15-communication" title="Permanent link">#</a></h3>
+<h3 id="15-communication">15. Communication<a class="anchor" aria-label="Link to this section" href="#15-communication">#</a></h3>
 <p>Weekly update every Friday to Dana, Marcus, Priya, Tom and Nina. Working sessions Tuesday and Thursday 14:00. Bad news to Dana by phone the same day.</p>
-<h3 id="16-sign-off">16. Sign off<a class="anchor" href="#16-sign-off" title="Permanent link">#</a></h3>
+<h3 id="16-sign-off">16. Sign off<a class="anchor" aria-label="Link to this section" href="#16-sign-off">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2291,20 +2408,20 @@
 </tbody>
 </table></div>
 <hr />
-<h2 id="9-solution-spec">9. Solution spec<a class="anchor" href="#9-solution-spec" title="Permanent link">#</a></h2>
+<h2 id="9-solution-spec">9. Solution spec<a class="anchor" aria-label="Link to this section" href="#9-solution-spec">#</a></h2>
 <p>Template: <a href="../templates/solution-spec.html">solution-spec.md</a>.</p>
 <p><strong>Solution spec: Draft reply for WISMO and damaged item tickets</strong></p>
 <p><strong>Version:</strong> 1.2 (week 4)  <strong>Author:</strong> Alex Rivera  <strong>Reviewed by:</strong> Marcus Oyelaran (business), Priya Nair (engineering), Tom Becker (security)</p>
-<h3 id="1-problem-and-goal">1. Problem and goal<a class="anchor" href="#1-problem-and-goal" title="Permanent link">#</a></h3>
+<h3 id="1-problem-and-goal">1. Problem and goal<a class="anchor" aria-label="Link to this section" href="#1-problem-and-goal">#</a></h3>
 <p>Agents spend 7.8 minutes on a WISMO ticket and 11.4 on a damaged item ticket, mostly looking things up in three systems and rewriting policy text. The goal is a draft reply, with the facts and the policy already in it, that the agent edits and sends. See the <a href="#8-pilot-plan">pilot plan</a>.</p>
-<h3 id="2-users-and-stories">2. Users and stories<a class="anchor" href="#2-users-and-stories" title="Permanent link">#</a></h3>
+<h3 id="2-users-and-stories">2. Users and stories<a class="anchor" aria-label="Link to this section" href="#2-users-and-stories">#</a></h3>
 <ul>
 <li>As an agent, I want a draft reply with the order and tracking facts filled in, so that I don't copy them between windows</li>
 <li>As an agent, I want to see which policy the draft relied on, so that I can check it in seconds</li>
 <li>As a QA reviewer, I want to know which replies started as a draft, so that I can sample them</li>
 <li>As the Head of Support, I want to see who uses it and how often, so that I know whether it's helping</li>
 </ul>
-<h3 id="3-requirements">3. Requirements<a class="anchor" href="#3-requirements" title="Permanent link">#</a></h3>
+<h3 id="3-requirements">3. Requirements<a class="anchor" aria-label="Link to this section" href="#3-requirements">#</a></h3>
 <p><strong>Functional.</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -2395,7 +2512,7 @@
 </tbody>
 </table></div>
 <p><strong>Constraints.</strong> Runs in Harbor Freight's existing AWS account. The model is called through Amazon Bedrock in the same account. Orders data is read from a replica, never production. No customer data in the app's own database. Code in Harbor Freight's repository, through their review and CI.</p>
-<h3 id="4-acceptance-criteria">4. Acceptance criteria<a class="anchor" href="#4-acceptance-criteria" title="Permanent link">#</a></h3>
+<h3 id="4-acceptance-criteria">4. Acceptance criteria<a class="anchor" aria-label="Link to this section" href="#4-acceptance-criteria">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2458,12 +2575,12 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="5-architecture">5. Architecture<a class="anchor" href="#5-architecture" title="Permanent link">#</a></h3>
+<h3 id="5-architecture">5. Architecture<a class="anchor" aria-label="Link to this section" href="#5-architecture">#</a></h3>
 <ul>
 <li><strong>Sidebar app</strong> in Zendesk (their framework for sidebar apps). Shows the button, the facts and the draft</li>
 <li><strong>Draft service</strong>: a small backend in Harbor Freight's AWS account. Holds the prompt, calls the tools, calls the model, validates the output</li>
 <li><strong>Tools</strong> (all read only): <code>get_order</code>, <code>get_tracking</code>, <code>search_policies</code></li>
-<li><strong>Policy index</strong>: built nightly from the "Support Policies: Current" Confluence space only (changed in week 4)</li>
+<li><strong>Policy index</strong>: built nightly from the "Support Policies: Current" Confluence space only (changed in week 4. Before that it indexed every space with support policies in it, including an old one nobody had archived)</li>
 <li><strong>Model</strong>: the mid tier Claude model, called through Amazon Bedrock in Harbor Freight's AWS account</li>
 <li><strong>Business rules in code, not in the prompt</strong>: which ticket categories are eligible, the "can't send" rule, the row limit on order lookups, the confidence threshold for the banner</li>
 <li><strong>Human in the loop</strong>: every draft, always</li>
@@ -2516,7 +2633,7 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="6-data-flow">6. Data flow<a class="anchor" href="#6-data-flow" title="Permanent link">#</a></h3>
+<h3 id="6-data-flow">6. Data flow<a class="anchor" aria-label="Link to this section" href="#6-data-flow">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2571,7 +2688,7 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="7-interfaces">7. Interfaces<a class="anchor" href="#7-interfaces" title="Permanent link">#</a></h3>
+<h3 id="7-interfaces">7. Interfaces<a class="anchor" aria-label="Link to this section" href="#7-interfaces">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2607,7 +2724,7 @@
 </tbody>
 </table></div>
 <p>Draft output schema: <code>reply_text</code>, <code>citations[]</code> (page title, link), <code>facts_used[]</code>, <code>confidence</code> (high / medium / low), <code>needs_human_reason</code> (optional).</p>
-<h3 id="8-failure-modes">8. Failure modes<a class="anchor" href="#8-failure-modes" title="Permanent link">#</a></h3>
+<h3 id="8-failure-modes">8. Failure modes<a class="anchor" aria-label="Link to this section" href="#8-failure-modes">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2649,9 +2766,9 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="9-security-and-access">9. Security and access<a class="anchor" href="#9-security-and-access" title="Permanent link">#</a></h3>
+<h3 id="9-security-and-access">9. Security and access<a class="anchor" aria-label="Link to this section" href="#9-security-and-access">#</a></h3>
 <p>See the <a href="#10-security-one-pager">security one pager</a>. In short: read only tools, a scoped service account, no send permission, ticket text treated as data, masked logs, a kill switch in the app settings.</p>
-<h3 id="10-evaluation">10. Evaluation<a class="anchor" href="#10-evaluation" title="Permanent link">#</a></h3>
+<h3 id="10-evaluation">10. Evaluation<a class="anchor" aria-label="Link to this section" href="#10-evaluation">#</a></h3>
 <ul>
 <li>Eval set v1: 150 real Team B tickets (105 WISMO, 45 damaged item) with reference replies graded by Elena's QA team. 151 after the week 4 policy case was added</li>
 <li>A case passes if the facts match the order data, the right policy is cited, and the reply would score 85 or more on the QA rubric</li>
@@ -2700,11 +2817,11 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="11-observability">11. Observability<a class="anchor" href="#11-observability" title="Permanent link">#</a></h3>
+<h3 id="11-observability">11. Observability<a class="anchor" aria-label="Link to this section" href="#11-observability">#</a></h3>
 <p>Every draft is logged: ticket id, tools called, passages retrieved, model, tokens, cost, latency, confidence, inserted or not, thumbs down reason. Dashboard: drafts a day, draft use rate, latency, cost per draft, thumbs down rate. Alerts to Priya on error rate over 5% or the daily spend limit.</p>
-<h3 id="12-rollout-and-rollback">12. Rollout and rollback<a class="anchor" href="#12-rollout-and-rollback" title="Permanent link">#</a></h3>
+<h3 id="12-rollout-and-rollback">12. Rollout and rollback<a class="anchor" aria-label="Link to this section" href="#12-rollout-and-rollback">#</a></h3>
 <p>A Zendesk group controls who sees the button. Team B first. Rollback: remove the group, or flip <code>DRAFTS_ENABLED</code> to false in the service config. Either takes under a minute.</p>
-<h3 id="13-estimate">13. Estimate<a class="anchor" href="#13-estimate" title="Permanent link">#</a></h3>
+<h3 id="13-estimate">13. Estimate<a class="anchor" aria-label="Link to this section" href="#13-estimate">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2761,9 +2878,9 @@
 </tbody>
 </table></div>
 <p>Actual: 12 days.</p>
-<h3 id="14-out-of-scope">14. Out of scope<a class="anchor" href="#14-out-of-scope" title="Permanent link">#</a></h3>
+<h3 id="14-out-of-scope">14. Out of scope<a class="anchor" aria-label="Link to this section" href="#14-out-of-scope">#</a></h3>
 <p>Sending. Refunds or any write. Other ticket types. Phone. Routing. Languages other than English.</p>
-<h3 id="15-open-questions">15. Open questions<a class="anchor" href="#15-open-questions" title="Permanent link">#</a></h3>
+<h3 id="15-open-questions">15. Open questions<a class="anchor" aria-label="Link to this section" href="#15-open-questions">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2795,8 +2912,8 @@
 </tbody>
 </table></div>
 <hr />
-<h2 id="10-security-one-pager">10. Security one pager<a class="anchor" href="#10-security-one-pager" title="Permanent link">#</a></h2>
-<p>Template: <a href="../templates/security-one-pager.html">security-one-pager.md</a>. Version 1.1 (week 4). Author: Alex Rivera. Reviewer: Tom Becker. Status: approved for pilot, week 1, Friday. This is a fictional example, so the contract answers in the "Model and provider" table are left as pointers to where the real answer comes from. In a real one pager you quote the clause.</p>
+<h2 id="10-security-one-pager">10. Security one pager<a class="anchor" aria-label="Link to this section" href="#10-security-one-pager">#</a></h2>
+<p>Template: <a href="../templates/security-one-pager.html">security-one-pager.md</a>. Version 1.1 (week 4). Author: Alex Rivera. Reviewer: Tom Becker. First version (0.1) sent to Tom in week 0, Friday, the day the use case was chosen. Status: approved for pilot, week 1, Friday. This is a fictional example, so the contract answers in the "Model and provider" table are left as pointers to where the real answer comes from. In a real one pager you quote the clause.</p>
 <p><strong>What it does.</strong> Adds a "Draft reply" button to Zendesk for WISMO and damaged item tickets. It reads the order and its tracking status, finds the relevant support policy, and writes a draft. A support agent reads, edits and sends every reply. The app cannot send anything.</p>
 <p><strong>Architecture summary.</strong></p>
 <ul>
@@ -3153,7 +3270,7 @@
 </tbody>
 </table></div>
 <hr />
-<h2 id="11-risk-register">11. Risk register<a class="anchor" href="#11-risk-register" title="Permanent link">#</a></h2>
+<h2 id="11-risk-register">11. Risk register<a class="anchor" aria-label="Link to this section" href="#11-risk-register">#</a></h2>
 <p>Template: <a href="../templates/risk-register.html">risk-register.md</a>. Owner: Alex Rivera. State at the week 6 review.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -3189,11 +3306,11 @@
 <td>Wk 0, Mon</td>
 <td>M</td>
 <td>H</td>
-<td>No comments by week 0, Fri</td>
-<td>One pager sent at kickoff. Named reviewer</td>
+<td>No questionnaire by week 0, Wed</td>
+<td>Review steps asked for before the kickoff. Named reviewer. One pager sent week 0, Fri</td>
 <td>Alex, Tom</td>
-<td>Closed. Approved week 1</td>
-<td>Wk 2</td>
+<td>Closed. Pilot scope approved week 1. Production scope approved week 6</td>
+<td>Wk 6</td>
 </tr>
 <tr>
 <td>3</td>
@@ -3250,7 +3367,7 @@
 <td>L</td>
 <td>H</td>
 <td>A question about the method</td>
-<td>Method signed with the plan. Saved report</td>
+<td>Method signed with the plan. Saved report. Comparison group over the same weeks</td>
 <td>Alex, Priya</td>
 <td>Closed</td>
 <td>Wk 6</td>
@@ -3298,7 +3415,7 @@
 <td>M</td>
 <td>H</td>
 <td>A cited page is older than the live one</td>
-<td>Nightly rebuild. Current space only. Policy owners tell Priya</td>
+<td>Nightly rebuild. Current space only. The old space archived. Policy owners tell Priya</td>
 <td>Priya</td>
 <td>Open, handed over</td>
 <td>Wk 6</td>
@@ -3343,7 +3460,7 @@
 </tbody>
 </table></div>
 <hr />
-<h2 id="12-decision-log">12. Decision log<a class="anchor" href="#12-decision-log" title="Permanent link">#</a></h2>
+<h2 id="12-decision-log">12. Decision log<a class="anchor" aria-label="Link to this section" href="#12-decision-log">#</a></h2>
 <p>Template: <a href="../templates/decision-log.html">decision-log.md</a>. Kept by Alex Rivera in the shared project folder.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -3382,9 +3499,9 @@
 <tr>
 <td>D3</td>
 <td>Wk 1, Mon</td>
-<td>Baseline is 2 weeks of historical Zendesk timestamps and QA scores for Team B. Final numbers from weeks 5 and 6, all in scope tickets</td>
-<td>A fresh 2 week time study. Self logging</td>
-<td>Already exists, costs nothing, can't be changed by being watched</td>
+<td>Baseline is 2 weeks of historical Zendesk timestamps and QA scores for Team B. Final numbers from weeks 5 and 6, all in scope tickets. Teams A, C and D are measured over the same windows as a comparison group</td>
+<td>A fresh 2 week time study. Self logging. Team B before and after with no comparison group</td>
+<td>Already exists, costs nothing, can't be changed by being watched. The comparison group shows whether anything other than the tool moved the numbers</td>
 <td>Dana Whitfield, Marcus Oyelaran</td>
 <td>Elena, Priya</td>
 <td>Active</td>
@@ -3424,10 +3541,10 @@
 <td>Wk 4, Wed</td>
 <td>Limit retrieval to the "Support Policies: Current" space</td>
 <td>Index everything and rank by date. Current space only. A hand picked list</td>
-<td>Two versions of a policy existed. Limiting the source is simple and can be checked</td>
+<td>Two versions of the damage policy were in the index: the current one, and a superseded one in an old space nobody had archived. Limiting the source is simple and can be checked</td>
 <td>Alex Rivera</td>
 <td>Marcus, Tom, Dana (told the same day)</td>
-<td>Active. Policy owners must archive old pages</td>
+<td>Active. Marcus's team must archive the old space and keep old versions out of the current one</td>
 </tr>
 <tr>
 <td>D8</td>
@@ -3453,7 +3570,7 @@
 </table></div>
 <p>Day to day build choices are in the code reviews, not here.</p>
 <hr />
-<h2 id="13-weekly-update-week-4">13. Weekly update (week 4)<a class="anchor" href="#13-weekly-update-week-4" title="Permanent link">#</a></h2>
+<h2 id="13-weekly-update-week-4">13. Weekly update (week 4)<a class="anchor" aria-label="Link to this section" href="#13-weekly-update-week-4">#</a></h2>
 <p>Template: <a href="../templates/weekly-status.html">weekly-status.md</a>. The week of the policy error.</p>
 <p><strong>Weekly update: Draft replies, week 4 of 6</strong></p>
 <p><strong>Status:</strong> 🟡 at risk (quality issue found and fixed, watching)  <strong>Date:</strong> week 4, Friday  <strong>From:</strong> Alex Rivera  <strong>To:</strong> Dana, Marcus, Priya, Tom, Nina</p>
@@ -3470,7 +3587,7 @@
 </thead>
 <tbody>
 <tr>
-<td>Name one owner for archiving old policy pages in Confluence</td>
+<td>Name one owner for archiving the old policy space in Confluence, and for keeping old versions out of the current one</td>
 <td>Marcus</td>
 <td>Week 5, Wed</td>
 <td>The same kind of error can come back when the next policy changes</td>
@@ -3564,6 +3681,7 @@
 </tr>
 </tbody>
 </table></div>
+<p>Comparison group this week (Teams A, C and D, no button): WISMO 7.9 minutes, damaged item 11.7, QA 86. Nothing there that would explain Team B's change.</p>
 <p><strong>Done this week.</strong></p>
 <ul>
 <li>Found and fixed the policy version problem (below)</li>
@@ -3588,7 +3706,7 @@
 </thead>
 <tbody>
 <tr>
-<td>Old policy pages in Confluence</td>
+<td>An old policy space in Confluence that was never archived</td>
 <td>Wed</td>
 <td>Retrieval now reads the current space only</td>
 <td>An owner for archiving (see decisions)</td>
@@ -3601,14 +3719,14 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Bad news.</strong> On Wednesday morning a draft on a damaged item ticket told the customer they had 24 hours to report damage. The policy changed to 48 hours in the spring. The agent noticed, corrected it and flagged it in the channel. I phoned Dana at 11:30. Cause: Confluence held two versions of the damage policy and the index had both. By Thursday noon, retrieval was limited to the "Support Policies: Current" space, the ticket was added to the eval set as case 151, and Elena's team had checked every damaged item reply Team B sent since go live (about 650). None quoted 24 hours. Logged as issue 2 in the risk register.</p>
+<p><strong>Bad news.</strong> On Wednesday morning a draft on a damaged item ticket told the customer they had 24 hours to report damage. The policy changed to 48 hours in the spring. The agent noticed, corrected it and flagged it in the channel. I phoned Dana at 11:30. Cause: Confluence held two versions of the damage policy and the index had both. The current one is in the "Support Policies: Current" space. The old one sits in an earlier space that was never archived when the policies were rewritten. In discovery I asked whether there was one current version of each policy, was told yes, and didn't check. That part is on me. By Thursday noon, retrieval was limited to the "Support Policies: Current" space, the ticket was added to the eval set as case 151, and Elena's team had checked every damaged item reply Team B sent since go live (about 650). None quoted 24 hours. Logged as issue 2 in the risk register.</p>
 <p><strong>Scope.</strong> No new requests this week.</p>
 <p><strong>User quote of the week.</strong></p>
 <blockquote>
 <p>"It got the policy wrong and I caught it. That's fine, that's my job. Just make sure it shows me where it got it from." (Team B agent, with permission)</p>
 </blockquote>
 <hr />
-<h2 id="14-change-request">14. Change request<a class="anchor" href="#14-change-request" title="Permanent link">#</a></h2>
+<h2 id="14-change-request">14. Change request<a class="anchor" aria-label="Link to this section" href="#14-change-request">#</a></h2>
 <p>Template: <a href="../templates/change-request.html">change-request.md</a>.</p>
 <p><strong>CR number:</strong> CR-001  <strong>Date raised:</strong> week 5, Tuesday  <strong>Raised by:</strong> Marcus Oyelaran  <strong>Written up by:</strong> Alex Rivera  <strong>Status:</strong> Deferred to phase 2</p>
 <p><strong>The request.</strong></p>
@@ -3746,7 +3864,7 @@
 </table></div>
 <p><strong>After the decision.</strong> Marcus told on the Thursday call, with the reason. He agreed. Decision log D8. On the phase 2 list with its score. Mentioned in the week 5 update.</p>
 <hr />
-<h2 id="15-training-plan">15. Training plan<a class="anchor" href="#15-training-plan" title="Permanent link">#</a></h2>
+<h2 id="15-training-plan">15. Training plan<a class="anchor" aria-label="Link to this section" href="#15-training-plan">#</a></h2>
 <p>Template: <a href="../templates/training-plan.html">training-plan.md</a>. Owner: Marcus Oyelaran. Trainers: Alex Rivera, Jo Park, then Team B floor champions.</p>
 <p><strong>Who needs what.</strong></p>
 <div class="table-wrap" tabindex="0"><table>
@@ -3942,9 +4060,9 @@
 </table></div>
 <p><strong>What I'd change for the rollout waves.</strong> Show the wrong draft example earlier in the demo. Use the shorter draft style from day one. Have Team B champions run the hands on part.</p>
 <hr />
-<h2 id="16-exec-readout">16. Exec readout<a class="anchor" href="#16-exec-readout" title="Permanent link">#</a></h2>
+<h2 id="16-exec-readout">16. Exec readout<a class="anchor" aria-label="Link to this section" href="#16-exec-readout">#</a></h2>
 <p>Template: <a href="../templates/exec-readout.html">exec-readout.md</a>. Week 6, Thursday, 30 minutes. Presenter: Alex Rivera, with Marcus Oyelaran. Decision maker: Dana Whitfield. Also there: Li Chen, Tom Becker, Priya Nair, Jo Park, Nina Brandt. Pre read sent Wednesday. Dana walked through the numbers privately on Wednesday afternoon.</p>
-<h3 id="the-answer">The answer<a class="anchor" href="#the-answer" title="Permanent link">#</a></h3>
+<h3 id="the-answer">The answer<a class="anchor" aria-label="Link to this section" href="#the-answer">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -3959,7 +4077,7 @@
 </tr>
 <tr>
 <td><strong>Result</strong></td>
-<td>WISMO −41%, damaged item −31%. QA up 2 points. Every guardrail held</td>
+<td>WISMO −41%, damaged item −31%, while the other three teams stayed flat. QA held (88 against 86). Every guardrail held</td>
 </tr>
 <tr>
 <td><strong>Recommendation</strong></td>
@@ -3971,9 +4089,9 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="what-we-agreed-to-measure">What we agreed to measure<a class="anchor" href="#what-we-agreed-to-measure" title="Permanent link">#</a></h3>
+<h3 id="what-we-agreed-to-measure">What we agreed to measure<a class="anchor" aria-label="Link to this section" href="#what-we-agreed-to-measure">#</a></h3>
 <p>Signed by Dana and Marcus in week 1, before any build. Decision rule: target met and guardrails hold → scale. Between minimum and target → adjust and extend. Below minimum OR any guardrail broken → stop and review.</p>
-<h3 id="results">Results<a class="anchor" href="#results" title="Permanent link">#</a></h3>
+<h3 id="results">Results<a class="anchor" aria-label="Link to this section" href="#results">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -4048,7 +4166,69 @@
 <li><strong>Also:</strong> agents used the draft on 70% of eligible tickets. Effort survey went from 3.9 to 2.6</li>
 <li><strong>Decision rule says:</strong> scale</li>
 </ul>
-<h3 id="what-didnt-go-well">What didn't go well<a class="anchor" href="#what-didnt-go-well" title="Permanent link">#</a></h3>
+<p><strong>Was it the tool, or the fortnight?</strong> Teams A, C and D did the same work over the same weeks without the button. Same report, same definitions.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Team B before</th>
+<th>Team B weeks 5 and 6</th>
+<th>Team B change</th>
+<th>Teams A, C, D before</th>
+<th>Teams A, C, D weeks 5 and 6</th>
+<th>Their change</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Handle time, WISMO</td>
+<td>7.8 min</td>
+<td>4.6 min</td>
+<td>−3.2</td>
+<td>7.9 min</td>
+<td>7.8 min</td>
+<td>−0.1</td>
+<td>−3.1 min</td>
+</tr>
+<tr>
+<td>Handle time, damaged item</td>
+<td>11.4 min</td>
+<td>7.9 min</td>
+<td>−3.5</td>
+<td>11.6 min</td>
+<td>11.8 min</td>
+<td>+0.2</td>
+<td>−3.7 min</td>
+</tr>
+<tr>
+<td>QA score</td>
+<td>86</td>
+<td>88</td>
+<td>+2</td>
+<td>86</td>
+<td>86</td>
+<td>0</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>Reopen rate</td>
+<td>9%</td>
+<td>8%</td>
+<td>−1 point</td>
+<td>9%</td>
+<td>9%</td>
+<td>0</td>
+<td>−1 point</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Sample sizes:</strong> Team B about 2,400 in scope tickets and 120 QA scores per window. Comparison group about 7,200 tickets and 360 QA scores per window</li>
+<li><strong>What it shows:</strong> the comparison group barely moved, so the baseline didn't drift and the change is Team B's. Netting off their movement gives 3.1 and 3.7 minutes instead of 3.2 and 3.5, which is 67,840 minutes a month across all teams instead of 68,240. That 0.6% is noise, so the money below uses Team B's plain before and after</li>
+<li><strong>What it doesn't show:</strong> that QA improved. Plus 2 on about 120 scores is inside the sampling noise worked out in the <a href="#8-pilot-plan">pilot plan</a>, section 5. The honest reading is "quality held", which is all the guardrail asked for</li>
+</ul>
+<h3 id="what-didnt-go-well">What didn't go well<a class="anchor" aria-label="Link to this section" href="#what-didnt-go-well">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -4062,8 +4242,8 @@
 <tr>
 <td>Week 4: a draft quoted the old 24 hour damage window, not 48 hours</td>
 <td>One draft, caught by the agent. Nothing wrong sent</td>
-<td>Retrieval limited to current policies. Case added to the evals. About 650 sent replies checked</td>
-<td>Old pages still need an owner to archive them</td>
+<td>Retrieval limited to the current policy space. Case added to the evals. About 650 sent replies checked</td>
+<td>The old policy space still needs an owner to archive it</td>
 </tr>
 <tr>
 <td>Week 2: three agents ignored it, draft use 41%</td>
@@ -4085,13 +4265,13 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="what-users-said">What users said<a class="anchor" href="#what-users-said" title="Permanent link">#</a></h3>
+<h3 id="what-users-said">What users said<a class="anchor" aria-label="Link to this section" href="#what-users-said">#</a></h3>
 <blockquote>
 <p>"The tracking lookup alone saves me two windows." (Team B agent)</p>
 <p>"I still rewrite the first line. It never sounds like me." (Team B agent, under 60% use)</p>
 </blockquote>
 <p>Newer agents gained the most. The two agents under 60% are both among the most experienced, and are already fast.</p>
-<h3 id="the-money">The money<a class="anchor" href="#the-money" title="Permanent link">#</a></h3>
+<h3 id="the-money">The money<a class="anchor" aria-label="Link to this section" href="#the-money">#</a></h3>
 <p>Fictional rates, confirmed by Li Chen. Working in the <a href="#7-business-case">business case</a>.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -4107,7 +4287,7 @@
 </tr>
 <tr>
 <td>Average saving per in scope ticket</td>
-<td>3.28 min (at 70% draft use)</td>
+<td>3.28 min (at 70% draft use). Team B before and after. 3.26 net of the comparison group</td>
 </tr>
 <tr>
 <td>Hours saved a month</td>
@@ -4148,7 +4328,7 @@
 </tbody>
 </table></div>
 <p>It does not replace all 20 temps. On the measured numbers it covers about 13. My advice is to plan for 7 temps and hold an option on more until wave 1 shows that Teams A and C use it as much as Team B did.</p>
-<h3 id="recommendation-and-plan">Recommendation and plan<a class="anchor" href="#recommendation-and-plan" title="Permanent link">#</a></h3>
+<h3 id="recommendation-and-plan">Recommendation and plan<a class="anchor" aria-label="Link to this section" href="#recommendation-and-plan">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -4187,7 +4367,7 @@
 </table></div>
 <p>All of it finishes before the late October change freeze.</p>
 <p><strong>Risks at scale.</strong> Other teams adopt less (floor champions, wave 1 measured first). Policy pages go stale (an owner for archiving, a nightly rebuild). Peak load (load test before wave 1).</p>
-<h3 id="whats-next">What's next<a class="anchor" href="#whats-next" title="Permanent link">#</a></h3>
+<h3 id="whats-next">What's next<a class="anchor" aria-label="Link to this section" href="#whats-next">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -4212,7 +4392,7 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="the-decision">The decision<a class="anchor" href="#the-decision" title="Permanent link">#</a></h3>
+<h3 id="the-decision">The decision<a class="anchor" aria-label="Link to this section" href="#the-decision">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -4232,7 +4412,7 @@
 </tbody>
 </table></div>
 <hr />
-<h2 id="17-support-model">17. Support model<a class="anchor" href="#17-support-model" title="Permanent link">#</a></h2>
+<h2 id="17-support-model">17. Support model<a class="anchor" aria-label="Link to this section" href="#17-support-model">#</a></h2>
 <p>Template: <a href="../templates/support-model.html">support-model.md</a>. Service: Draft replies in Zendesk. Service owner: Priya Nair. Applies from the start of wave 1. The response times are fictional and were agreed by the people named.</p>
 <p><strong>Tiers.</strong></p>
 <div class="table-wrap" tabindex="0"><table>
@@ -4459,7 +4639,7 @@
 <p><strong>Review.</strong> Priya and Marcus look at tickets, usage, a QA sample and cost on the first Monday of each month. This document is reviewed after any severity 1 and before each peak season.</p>
 <p><strong>Agreed by.</strong> Priya Nair, Marcus Oyelaran, Tom Becker, Alex Rivera. Week 6, Friday.</p>
 <hr />
-<h2 id="18-handoff">18. Handoff<a class="anchor" href="#18-handoff" title="Permanent link">#</a></h2>
+<h2 id="18-handoff">18. Handoff<a class="anchor" aria-label="Link to this section" href="#18-handoff">#</a></h2>
 <p>Template: <a href="../templates/handoff.html">handoff.md</a>.</p>
 <p><strong>Handoff: Draft replies for WISMO and damaged item tickets</strong></p>
 <p><strong>Handed from:</strong> Alex Rivera  <strong>Handed to:</strong> Priya Nair  <strong>Backup owner:</strong> to be named before wave 2  <strong>Date:</strong> rollout week 5</p>
@@ -4705,7 +4885,7 @@
 </ul>
 <p><strong>Sign off.</strong> Priya Nair (accepts), Dana Whitfield, Alex Rivera. Rollout week 5.</p>
 <hr />
-<h2 id="19-product-feedback">19. Product feedback<a class="anchor" href="#19-product-feedback" title="Permanent link">#</a></h2>
+<h2 id="19-product-feedback">19. Product feedback<a class="anchor" aria-label="Link to this section" href="#19-product-feedback">#</a></h2>
 <p>Template: <a href="../templates/product-feedback.html">product-feedback.md</a>. Goes to the product and field tooling team at the FDE's own company, not to Harbor Freight. Entirely fictional: the "starter kit" below is an invented internal toolkit, and none of this describes a real product.</p>
 <p><strong>From:</strong> Alex Rivera  <strong>Customer:</strong> Harbor Freight Co. (can be named internally, ask me before contacting them)  <strong>Industry and size:</strong> logistics, 60 support agents  <strong>Use case:</strong> draft replies in the help desk</p>
 <p><strong>Summary.</strong> The build went well and the customer is scaling. The one thing I'd fix first: our internal retrieval starter kit indexes everything it's pointed at, with no step for choosing which documents count as current. That default led directly to the customer's only quality incident.</p>
@@ -4769,7 +4949,7 @@
 <p><strong>Detail for item 1.</strong></p>
 <ul>
 <li><strong>The customer was trying to:</strong> let drafts cite support policy</li>
-<li><strong>What happened:</strong> the index included an archived page with a 24 hour damage window. The current policy is 48 hours</li>
+<li><strong>What happened:</strong> the index included a superseded page with a 24 hour damage window, from an old space that nobody had archived. The current policy is 48 hours</li>
 <li><strong>What should happen:</strong> the starter kit should make you choose what counts as current, and the citation should show a date by default</li>
 <li><strong>Who else hits this:</strong> any customer with a wiki. I'd expect most of them</li>
 <li><strong>What I built:</strong> a source allow list and a "last updated" field on each citation. Both are generic</li>
@@ -4826,11 +5006,11 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>What I learned about this kind of customer.</strong> A mid sized operations company with a small IT team. The security review took one week because the one pager arrived before the reviewer asked. The database access took three times longer than promised, for no reason other than a queue.</p>
+<p><strong>What I learned about this kind of customer.</strong> A mid sized operations company with a small IT team. Approval for a limited, read only pilot took about two weeks from my first email, because I asked for the review steps before the kickoff and the one pager arrived the day the use case was chosen. Approval for production took until week 6. The database access took three times longer than promised, for no reason other than a queue.</p>
 <hr />
-<h2 id="20-internal-case-study">20. Internal case study<a class="anchor" href="#20-internal-case-study" title="Permanent link">#</a></h2>
+<h2 id="20-internal-case-study">20. Internal case study<a class="anchor" aria-label="Link to this section" href="#20-internal-case-study">#</a></h2>
 <p>Template: <a href="../templates/internal-case-study.html">internal-case-study.md</a>. For the vendor's own FDE team. Not shareable outside without Harbor Freight's approval.</p>
-<p><strong>In one paragraph.</strong> A logistics company with 60 support agents asked for "AI in customer support". In one week of discovery that became draft replies for two ticket types, with an agent sending every one. A six week pilot with 15 agents cut handle time by 41% and 31% with QA up 2 points. The sponsor decided to scale to all 60 before peak season.</p>
+<p><strong>In one paragraph.</strong> A logistics company with 60 support agents asked for "AI in customer support". In one week of discovery that became draft replies for two ticket types, with an agent sending every one. A six week pilot with 15 agents cut handle time by 41% and 31% while the other 45 agents stayed flat, with QA holding (86 to 88). The sponsor decided to scale to all 60 before peak season.</p>
 <p><strong>Facts.</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -4920,6 +5100,7 @@
 </tr>
 </tbody>
 </table></div>
+<p>Over the same weeks the comparison group (Teams A, C and D, no tool) went from 7.9 to 7.8 minutes on WISMO and from 11.6 to 11.8 on damaged item, with QA and reopen rate unchanged.</p>
 <p><strong>Business value.</strong> About 1,137 hours a month of capacity (8.1 full time equivalents, 13.0 at peak), worth $31,845 a month at their loaded rate. Payback 3.0 months on the capacity view, against a $90,000 one off cost and $1,900 a month to run. Cash only if they hire fewer temps: we advised 7 instead of 20.</p>
 <p><strong>What we built.</strong> A sidebar app, a small draft service in their AWS account, calling Claude through Amazon Bedrock, three read only tools, a policy index, and an eval set of 151 graded tickets. Mid tier model: it scored 136 of 150 against the top tier's 137, at about half the cost.</p>
 <p><strong>Timeline.</strong></p>
@@ -4933,11 +5114,11 @@
 <tbody>
 <tr>
 <td>0</td>
-<td>Kickoff, discovery, scorecard, baseline from history, security one pager sent</td>
+<td>Kickoff on Monday, then discovery, scorecard, baseline from history, security one pager sent on Friday</td>
 </tr>
 <tr>
 <td>1</td>
-<td>Plan signed. Eval set of 150. Security approved. DB access late, built on a sample</td>
+<td>Plan and order form signed. Eval set of 150. Security approved for the pilot scope. DB access late, built on a sample</td>
 </tr>
 <tr>
 <td>2</td>
@@ -4964,14 +5145,15 @@
 <p><strong>What worked.</strong></p>
 <ol>
 <li>Baseline from historical system data. Two days, not two weeks, and nobody could argue with it</li>
-<li>The security one pager went out at the kickoff. Approval took one week</li>
+<li>I asked Tom how his review works before the kickoff, and the security one pager went out the day the use case was chosen. Approval for the pilot scope came a week after that</li>
 <li>The technical owner was named at the kickoff and paired with me twice a week. By week 4 she was making changes herself</li>
 <li>Fixing the top user complaint within the week. That's what moved draft use from 41% to 67%</li>
 <li>Phoning the sponsor about the policy error before she heard it from anyone else</li>
+<li>A comparison group. Teams A, C and D were measured over the same weeks without the tool and stayed flat, so nobody at the readout could say it was just a quiet fortnight</li>
 </ol>
 <p><strong>What went wrong.</strong></p>
 <ol>
-<li>I accepted "there's one current version of each policy" without checking. There were two. Cost: one wrong draft, a day of rework, and some trust I had to earn back</li>
+<li>I accepted "there's one current version of each policy" without checking. For the damage policy there were two: the current page, and an old one in a space nobody had archived. Cost: one wrong draft, a day of rework, and some trust I had to earn back</li>
 <li>Database access took 6 working days against a promised 2. I'd asked on the Friday of week 0. I should have asked at the kickoff</li>
 </ol>
 <p><strong>What I'd do differently.</strong></p>
@@ -4985,11 +5167,71 @@
 <ul>
 <li><strong>Ask in the first week:</strong> "Show me two policies that changed this year. Where do the old versions live?"</li>
 <li><strong>Watch out for:</strong> the experienced agents. They're already fast, they adopt last, and they're right about tone</li>
-<li><strong>Their security review took:</strong> one week, with two conditions (a scoped database view, masked logs)</li>
+<li><strong>Their security review took:</strong> about two weeks from first contact for the pilot scope, with two conditions (a scoped database view, masked logs). The production scope took until week 6. The contract paperwork took a month and was started before I arrived</li>
 <li><strong>The moment adoption turned:</strong> when drafts started to sound like their own best agents</li>
 </ul>
 <p><strong>What's next for this account.</strong> Phase 2: auto routing (scored 72), then billing ticket drafts. Nina Brandt owns the relationship. Priya Nair owns the service.</p>
 <p><strong>People to talk to.</strong> Alex Rivera (the build, the evals), Nina Brandt (commercials).</p>
+<p><strong>Three months later (added in December).</strong> I went back to Priya and Marcus for the numbers, because a case study that stops at the decision hasn't said whether the decision was right. Fictional, like everything else here.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>What the readout said</th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Would the other teams use it like Team B?</td>
+<td>Unknown. The first thing to test</td>
+<td>No, a bit less. Wave 1 (Teams A and C, 30 agents) used the draft on 58% of eligible tickets in its two measured weeks, against Team B's 70%</td>
+</tr>
+<tr>
+<td>Wave 1 handle time</td>
+<td>Team B saved 3.2 and 3.5 minutes</td>
+<td>WISMO 7.9 to 5.3 minutes, damaged item 11.6 to 8.6. That's 2.6 and 3.0 minutes, a volume weighted 2.71, or 83% of Team B's 3.28</td>
+</tr>
+<tr>
+<td>Did the gate between waves hold?</td>
+<td>Same guardrails as the pilot</td>
+<td>Yes. QA 86, reopen rate 9%, no wrong info sent. Wave 2 (Team D) went ahead in rollout week 3</td>
+</tr>
+<tr>
+<td>All 60 agents, the four weeks before peak</td>
+<td>3.28 minutes, 1,137 hours a month</td>
+<td>2.85 minutes at 58% draft use. 20,800 × 2.85 ÷ 60 = 988 hours a month, 7.1 full time equivalents, 11.3 at peak volume</td>
+</tr>
+<tr>
+<td>Capacity value and payback</td>
+<td>$31,845 a month, 3.0 months</td>
+<td>988 × $28 = $27,664 a month. Run cost $1,832 (model usage fell to $332 with lower use). Net $25,832. Payback $90,000 ÷ $25,832 = 3.5 months</td>
+</tr>
+<tr>
+<td>Temps hired for peak</td>
+<td>Plan for 7, hold an option on more</td>
+<td>9. Dana set the number in rollout week 3, after the wave 1 measurement, as agreed. 11 fewer than last year</td>
+</tr>
+<tr>
+<td>Cash</td>
+<td>$91,000 a year if 13 fewer temps</td>
+<td>11 fewer × 2 months × $3,500 = $77,000. Year one: $77,000 − $112,800 = −$35,800. From year two: $77,000 − $22,800 = +$54,200 a year</td>
+</tr>
+<tr>
+<td>November, the first peak month</td>
+<td>Saving may be smaller at peak</td>
+<td>Volume up 57%. Saving 2.7 minutes per in scope ticket, about 10.5 full time equivalents against the 11 planned on. QA 85 on about 1,600 scored tickets, above the minimum of 84</td>
+</tr>
+</tbody>
+</table></div>
+<p>What I take from it:</p>
+<ul>
+<li>The measured result landed between "as measured" and "half the adoption" in the sensitivity table, much nearer the top. The table was there for exactly this, and nobody was surprised</li>
+<li>With all 60 agents on the tool there's no comparison group left. Everything after wave 2 is before and after against each team's own baseline, which is weaker evidence than the pilot's. I said so in the note to Dana and Li</li>
+<li>The cash only appeared because Dana made the hiring decision. Without it the 988 hours would have been real and invisible</li>
+<li>The policy problem came back once. In November someone copied a seasonal returns page into the current space without archiving the old one. An agent spotted the older date on the citation. Severity 2, fixed the same day, added to the evals as case 152. The "last updated" date on citations earned its place</li>
+<li>Still open: Team D's draft use is the lowest on the floor at 46%, and it's the team with the most experienced agents. Marcus named the backup owner in November, a month later than promised</li>
+</ul>
       <nav class="prev-next"><a class="pn prev" href="../case-study/index.html"><small>Previous</small><span>Worked case study</span></a><a class="pn next" href="../projects/index.html"><small>Next</small><span>Portfolio projects</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/case-study/documents.md">Edit this page on GitHub</a>
@@ -5075,12 +5317,13 @@
 
 <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off">
-    <ul id="searchResults"></ul>
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
     <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
   </div>
 </div>
-<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

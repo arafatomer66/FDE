@@ -23,10 +23,13 @@ What to notice:
   this judge yet" and read the disagreements one by one
 - 20 labelled answers is enough to learn the method and not enough to sign off a judge
 
-Run:
+Run offline:
   python 08_retrieval_eval_and_judge.py            retrieval metrics, no API call
+  python -m pytest tests/test_retrieval.py
+Run live:
   python 08_retrieval_eval_and_judge.py judge      judge vs human labels, calls the API
 Set JUDGE_MODEL to grade with a different model than MODEL.
+Lab 11 reuses these metrics on a bigger corpus, lab 12 uses the judge on generated answers.
 """
 
 import importlib
@@ -36,7 +39,7 @@ import sys
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from common import MODEL, client, cost_usd
 
@@ -135,7 +138,7 @@ def judge(question: str, answer: str):
     policies = "\n\n".join(body for _, body in lab04.load_docs())
     return client.messages.parse(
         model=JUDGE_MODEL,
-        max_tokens=4000,
+        max_tokens=8000,  # thinking counts toward this. A cut off judge returns no verdict
         system=JUDGE_SYSTEM,
         messages=[
             {
@@ -145,6 +148,23 @@ def judge(question: str, answer: str):
         ],
         output_format=Verdict,
     )
+
+
+def judge_verdict(question: str, answer: str) -> tuple[Verdict | None, float]:
+    """(verdict, cost). The verdict is None when the judge gave no usable one.
+
+    A judge reply that was cut off or refused has no verdict. parse() raises a
+    ValidationError on half a JSON object, so that is caught here. A missing verdict must
+    be counted by the caller, never skipped and never treated as a pass.
+    """
+    try:
+        response = judge(question, answer)
+    except ValidationError:
+        return None, 0.0  # the tokens were billed, but the usage is lost with the exception
+    cost = cost_usd(response.usage, JUDGE_MODEL)
+    if response.stop_reason != "end_turn":
+        return None, cost
+    return response.parsed_output, cost
 
 
 def cohen_kappa(a: list[bool], b: list[bool]) -> float:
@@ -172,11 +192,10 @@ def print_judge() -> None:
     cases = load("judge_labels.jsonl")
     human, model, cost = [], [], 0.0
     for case in cases:
-        response = judge(case["question"], case["answer"])
-        cost += cost_usd(response.usage, JUDGE_MODEL)
-        verdict = response.parsed_output
-        if verdict is None:  # cut off or refused: count it as a disagreement, never skip it
-            print(f"  {case['id']}: no verdict (stop_reason={response.stop_reason})")
+        verdict, call_cost = judge_verdict(case["question"], case["answer"])
+        cost += call_cost
+        if verdict is None:  # cut off or refused: counted as a disagreement, never skipped
+            print(f"  {case['id']}: no verdict (the judge reply was cut off or refused)")
             human.append(case["human_pass"])
             model.append(not case["human_pass"])
             continue
