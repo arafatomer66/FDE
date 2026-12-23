@@ -116,6 +116,32 @@ def request_params(text: str) -> dict:
     }
 
 
+def make_draft(client, ticket_id: str, text: str) -> DraftResponse:
+    """One model call, checked. Raises HTTPException for anything a human should handle.
+
+    A plain function, not only an endpoint, so lab 15 can reuse it behind its login.
+    """
+    try:
+        response = client.messages.create(**request_params(text))
+    except anthropic.APIError as exc:
+        # The SDK already retried what is worth retrying. Name the error class, never echo the request.
+        raise HTTPException(502, f"Model API error ({type(exc).__name__}), route to a human")
+    if response.stop_reason == "refusal":
+        raise HTTPException(422, "Model declined this ticket, route to a human")
+    if response.stop_reason != "end_turn":  # max_tokens or anything unexpected
+        raise HTTPException(502, f"No complete draft (stop_reason={response.stop_reason}), route to a human")
+    draft = text_of(response)
+    if not draft.strip():
+        raise HTTPException(502, "Empty draft, route to a human")
+    return DraftResponse(
+        ticket_id=ticket_id,
+        draft=draft,
+        model=response.model,
+        stop_reason=response.stop_reason,
+        cost_usd=round(cost_usd(response.usage), 6),
+    )
+
+
 def create_app(client=None, async_client=None, retriever=None) -> FastAPI:
     """Build the app. Pass fakes for the clients in tests. retriever=None builds lab 11's on first search."""
     app = FastAPI(title="Tidewell Freight draft service (lab 14)")
@@ -130,25 +156,7 @@ def create_app(client=None, async_client=None, retriever=None) -> FastAPI:
 
     @app.post("/v1/drafts", response_model=DraftResponse)
     def create_draft(req: DraftRequest, request: Request) -> DraftResponse:
-        try:
-            response = request.app.state.client.messages.create(**request_params(req.text))
-        except anthropic.APIError as exc:
-            # The SDK already retried what is worth retrying. Name the error class, never echo the request.
-            raise HTTPException(502, f"Model API error ({type(exc).__name__}), route to a human")
-        if response.stop_reason == "refusal":
-            raise HTTPException(422, "Model declined this ticket, route to a human")
-        if response.stop_reason != "end_turn":  # max_tokens or anything unexpected
-            raise HTTPException(502, f"No complete draft (stop_reason={response.stop_reason}), route to a human")
-        text = text_of(response)
-        if not text.strip():
-            raise HTTPException(502, "Empty draft, route to a human")
-        return DraftResponse(
-            ticket_id=req.ticket_id,
-            draft=text,
-            model=response.model,
-            stop_reason=response.stop_reason,
-            cost_usd=round(cost_usd(response.usage), 6),
-        )
+        return make_draft(request.app.state.client, req.ticket_id, req.text)
 
     @app.post("/v1/drafts/stream")
     async def stream_draft(req: DraftRequest, request: Request) -> StreamingResponse:

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ল্যাব · FDE ফিল্ড গাইড</title>
-<meta name="description" content="চোদ্দটা ছোট, চালানো যায় এমন Python ল্যাব, সাথে একটা test suite। প্রতিটা ল্যাব একটা মডিউলের হাতে কলমে অংশ, আর সবগুলো মিলে একটাই গল্প বলে: Tidewell Freight…">
+<meta name="description" content="পনেরোটা ছোট, চালানো যায় এমন Python ল্যাব, ছোট একটা Next.js app, সাথে একটা test suite। প্রতিটা ল্যাব একটা মডিউলের হাতে কলমে অংশ, আর সবগুলো মিলে একটাই গল্প…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
 <meta property="og:title" content="ল্যাব">
-<meta property="og:description" content="চোদ্দটা ছোট, চালানো যায় এমন Python ল্যাব, সাথে একটা test suite। প্রতিটা ল্যাব একটা মডিউলের হাতে কলমে অংশ, আর সবগুলো মিলে একটাই গল্প বলে: Tidewell Freight…">
+<meta property="og:description" content="পনেরোটা ছোট, চালানো যায় এমন Python ল্যাব, ছোট একটা Next.js app, সাথে একটা test suite। প্রতিটা ল্যাব একটা মডিউলের হাতে কলমে অংশ, আর সবগুলো মিলে একটাই গল্প…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/labs/index.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -67,6 +67,7 @@
 <a class="nav-link" href="../../bn/guide/09-evaluation.html">09 · Evaluation</a>
 <a class="nav-link" href="../../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
 <a class="nav-link" href="../../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
+<a class="nav-link" href="../../bn/guide/26-frontend-and-auth.html">26 · Frontend আর auth</a>
 <a class="nav-link" href="../../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
 </div>
 <div class="nav-section"><div class="nav-title">ডেলিভারি</div>
@@ -102,8 +103,8 @@
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">প্র্যাকটিস</div>
       <h1 id="labs">ল্যাব<a class="anchor" aria-label="এই অংশের লিংক" href="#labs">#</a></h1>
-<p>চোদ্দটা ছোট, চালানো যায় এমন Python ল্যাব, সাথে একটা test suite। প্রতিটা ল্যাব একটা মডিউলের হাতে কলমে অংশ, আর সবগুলো মিলে একটাই গল্প বলে: Tidewell Freight Co. (একটা বানানো logistics কোম্পানি) এর সাপোর্ট টিম, যারা টিকেট triage করে, policy ডকুমেন্ট থেকে উত্তর দেয়, আর duplicate charge হলে refund করার অনুমতি পায়, তবে খুব সাবধানে।</p>
-<p><strong>কী চালানো হয়েছে আর কী হয়নি।</strong> প্রতিটা ল্যাব offline টেস্ট করা: 240টা টেস্ট ল্যাবের কোডকে ইনস্টল করা <code>anthropic</code>, <code>mcp</code> আর <code>fastapi</code> package এর ভেতর দিয়ে চালায়, একটা mock transport বা scripted client দিয়ে। তাই request এর shape, response সামলানো, rule আর অঙ্ক, সবই চেক করা। কিন্তু ল্যাবগুলো আমি live API র উপর চালাইনি। নিচের প্রতিটা output block এ বলা আছে সেটা কোন জাতের: <strong>real offline output</strong> মানে আমার মেশিনে চালানো run থেকে পেস্ট করা, আর <strong>sample, এখনো live চালানো হয়নি</strong> মানে শুধু layout দেখানো, লেখা আর নম্বর বানানো। কোনো ল্যাব live চালাতে চাইলে credential লাগবে (সেটআপ দেখো), আর লাগবে "Live চালাও" কলামের কমান্ডটা।</p>
+<p>পনেরোটা ছোট, চালানো যায় এমন Python ল্যাব, ছোট একটা Next.js app, সাথে একটা test suite। প্রতিটা ল্যাব একটা মডিউলের হাতে কলমে অংশ, আর সবগুলো মিলে একটাই গল্প বলে: Tidewell Freight Co. (একটা বানানো logistics কোম্পানি) এর সাপোর্ট টিম, যারা টিকেট triage করে, policy ডকুমেন্ট থেকে উত্তর দেয়, আর duplicate charge হলে refund করার অনুমতি পায়, তবে খুব সাবধানে।</p>
+<p><strong>কী চালানো হয়েছে আর কী হয়নি।</strong> প্রতিটা ল্যাব offline টেস্ট করা: 287টা টেস্ট ল্যাবের কোডকে ইনস্টল করা <code>anthropic</code>, <code>mcp</code> আর <code>fastapi</code> package এর ভেতর দিয়ে চালায়, একটা mock transport বা scripted client দিয়ে। তাই request এর shape, response সামলানো, rule আর অঙ্ক, সবই চেক করা। কিন্তু ল্যাবগুলো আমি live API র উপর চালাইনি। নিচের প্রতিটা output block এ বলা আছে সেটা কোন জাতের: <strong>real offline output</strong> মানে আমার মেশিনে চালানো run থেকে পেস্ট করা, আর <strong>sample, এখনো live চালানো হয়নি</strong> মানে শুধু layout দেখানো, লেখা আর নম্বর বানানো। কোনো ল্যাব live চালাতে চাইলে credential লাগবে (সেটআপ দেখো), আর লাগবে "Live চালাও" কলামের কমান্ডটা।</p>
 <p>প্রতিটা ল্যাব একটাই ফাইল, উপর থেকে নিচ পর্যন্ত পড়ে ফেলা যায়। একদম উপরের docstring এ লেখা আছে কী শিখবে, offline কীভাবে চালাবে আর live কীভাবে চালাবে।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -215,8 +216,15 @@
 <td>19</td>
 </tr>
 <tr>
+<td><a href="https://github.com/arafatomer66/FDE/blob/main/labs/15_auth.py"><code>15_auth.py</code></a></td>
+<td>মডিউল 26 থেকে, ল্যাব 14 এর সার্ভিস একটা login এর পেছনে: signed token (হাতে লেখা একটা JWT, যাতে তুমি পড়ে বুঝতে পারো) সাথে server side session, যাতে logout কাজ করে, lockout সহ scrypt password, role, টিকেট ধরে টিমের check যেটা 404 উত্তর দেয়, প্রতিটা route এ deny by default, আর একটা stand in identity provider এর সাথে PKCE সহ OAuth 2 দিয়ে "তোমার কোম্পানির account দিয়ে sign in"। <a href="https://github.com/arafatomer66/FDE/tree/main/labs/web"><code>web/</code></a> হলো এর সামনে একটা Next.js screen</td>
+<td><code>python 15_auth.py --offline</code></td>
+<td><code>AUTH_SECRET=... python 15_auth.py</code>, আর web app টা (<a href="https://github.com/arafatomer66/FDE/blob/main/bn/labs/web/README.md">web/README.md</a> দেখো)</td>
+<td>26</td>
+</tr>
+<tr>
 <td><a href="https://github.com/arafatomer66/FDE/tree/main/labs/tests"><code>tests/</code></a></td>
-<td>240টা pytest টেস্ট, কোনো credential ছাড়াই চলে</td>
+<td>287টা pytest টেস্ট, কোনো credential ছাড়াই চলে</td>
 <td><code>python -m pytest tests</code></td>
 <td></td>
 <td>05</td>
@@ -299,7 +307,7 @@ ant<span class="w"> </span>auth<span class="w"> </span>login<span class="w">   <
 
 <p>venv একবার active হলে <code>python</code> মানে venv এর python। এই README আর ল্যাবের docstring এর প্রতিটা কমান্ড সেটাই ধরে নেয়।</p>
 <p>শুরু করো সেই অংশ দিয়ে যেটায় কোনো credential ই লাগে না:</p>
-<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests<span class="w">                          </span><span class="c1"># 240 tests, under 10 seconds</span>
+<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests<span class="w">                          </span><span class="c1"># 287 tests, about 10 seconds</span>
 python<span class="w"> </span>08_retrieval_eval_and_judge.py<span class="w">           </span><span class="c1"># retrieval metrics on the six policy docs, dev and test</span>
 python<span class="w"> </span>09_red_team.py<span class="w">                           </span><span class="c1"># rule checks</span>
 python<span class="w"> </span>10_remote_mcp_auth.py<span class="w"> </span>demo<span class="w">               </span><span class="c1"># token auth on localhost</span>
@@ -340,10 +348,11 @@ python<span class="w"> </span>05_eval_harness.py<span class="w"> </span>--compar
 <h2 id="what-is-tested-and-what-is-not">কী টেস্ট করা আছে আর কী নেই<a class="anchor" aria-label="এই অংশের লিংক" href="#what-is-tested-and-what-is-not">#</a></h2>
 <p>কাস্টমারের সামনে গিয়ে টের পাওয়ার চেয়ে আমি চাই তুমি এটা আগেই জেনে রাখো।</p>
 <ul>
-<li><strong>Offline টেস্ট করা, প্রতিবার:</strong> eval এর অঙ্ক (p95, Wilson interval, class ধরে scoring, gate গুলো, McNemar), cache token আর Haiku র price tier সহ খরচের হিসাব, refund এর rule, প্রতিটা stop reason আর API error এ agent loop, agent এর tool গুলো কাস্টমার ধরে আটকানো, block ধরে citation check, label করা set এ retrieval (ল্যাব 04 আর ল্যাব 11), chunking, fusion আর দুটো reranker ই, end to end eval এর scoring, trace এর shape আর "span এ কাস্টমারের লেখা থাকবে না" rule, MCP tool function আর audit log, ল্যাব 10 এর token আর audience check localhost এ end to end, আর red team এর rule layer।</li>
+<li><strong>Offline টেস্ট করা, প্রতিবার:</strong> eval এর অঙ্ক (p95, Wilson interval, class ধরে scoring, gate গুলো, McNemar), cache token আর Haiku র price tier সহ খরচের হিসাব, refund এর rule, প্রতিটা stop reason আর API error এ agent loop, agent এর tool গুলো কাস্টমার ধরে আটকানো, block ধরে citation check, label করা set এ retrieval (ল্যাব 04 আর ল্যাব 11), chunking, fusion আর দুটো reranker ই, end to end eval এর scoring, trace এর shape আর "span এ কাস্টমারের লেখা থাকবে না" rule, MCP tool function আর audit log, ল্যাব 10 এর token আর audience check localhost এ end to end, ল্যাব 15 এর token, password, role, টিকেট ধরে আর PKCE check (একটা টেস্ট সহ যেটা দেখে প্রতিটা <code>/v1</code> route token ছাড়া request ফিরিয়ে দেয় কি না), আর red team এর rule layer।</li>
 <li><strong>আসল SDK র সাথে নকল network দিয়ে টেস্ট করা:</strong> ল্যাব 01, 02, 03 (হাতে লেখা loop আর tool runner দুটোই), 04, 07, 08, 11, 12, 13 আর 14 (streaming endpoint টা, আসল async client দিয়ে) এর request আর response এর shape ইনস্টল করা <code>anthropic</code> package এর ভেতর দিয়ে যায়, একটা in process transport দিয়ে, 529 error আর <code>max_tokens</code> এ কেটে যাওয়া reply সহ। এতে প্রমাণ হয় SDK parameter গুলো নেয় আর ল্যাবগুলো response object ঠিকঠাক পড়ে।</li>
 <li><strong>Credential দিয়ে না চালানো পর্যন্ত টেস্ট হয়নি:</strong> live API আর model আসলে কী উত্তর দেয়। এর মধ্যে পড়ে নিচে "sample, এখনো live চালানো হয়নি" লেখা প্রতিটা block, তোমার prompt prefix সত্যিই cache হচ্ছে কি না, একটা batch এ কত সময় লাগে, human label এর সাথে judge এর agreement, প্রতিটা <code>--live</code> red team case, recall এর উপর model reranker এর প্রভাব, আর ল্যাব 12 এর আসল স্কোর।</li>
 <li><strong>যা নেই:</strong> একটা আসল embedding model। Anthropic এর কোনো embeddings endpoint নেই, তাই ল্যাব 11 এ আছে একটা deterministic offline stand in আর দাগানো একটা adapter (<code>provider_embed_batch</code>, অথবা <code>EMBEDDER=module:function</code> দিয়ে তুমি যে function এর নাম দাও), যেখানে তোমার provider বসবে। Stand in টা বানান মেলায়, অর্থ না, আর ল্যাব নিজের output এ সেটা বলেও দেয়। নিচে "আসল একটা embedding model বসাও" দেখো। আরও যা নেই: Postgres। ল্যাব 14 এর search ল্যাব 11 এর index টা memory তে রাখে, আর pgvector এর version টা মডিউল 19 এ SQL হিসেবে আছে।</li>
+<li><strong>Web app (<code>web/</code>) এর কোনো automated টেস্ট নেই।</strong> <code>npm run build</code> আর <code>npm run typecheck</code> pass করে। আমি এটা ল্যাব 15 এর সাথে হাতে চালিয়ে দেখেছি: sign in, টিমের filter, অন্য টিমের টিকেট 404 হিসেবে, একটা ড্রাফট, এদিক ওদিক করা টিকেট id ফিরিয়ে দেওয়া, logout এ server এর session শেষ হওয়া, আর Next.js একটা cross site POST আটকে দেওয়া। একটা Playwright টেস্ট হলো মডিউল 26 এর practice task 4। ল্যাব 15 এর session, lockout counter আর identity provider memory তে থাকে, তাই restart দিলে সব রিসেট হয় আর worker দের মধ্যে ভাগ হয় না।</li>
 <li><strong>একসাথে অনেক কাজ চললে নিরাপদ না:</strong> ল্যাব 03 <code>ORDERS</code> আর <code>REFUNDS</code> ledger কে module level state হিসেবে রাখে, তাই একটা process এ একসাথে দুটো টিকেট চললে দুজনে একটাই ledger ভাগ করে (ল্যাব 12 প্রতিটা task এর মাঝে ওটা খালি করে, যা কাজ করে শুধু কারণ ও task গুলো একটা একটা করে চালায়)। ল্যাব 13 trace করে পুরো process এর জন্য <code>lab03.call_model</code> আর <code>lab03.run_tool</code> বদলে দিয়ে, যতক্ষণ একটা trace চলে, তাই একসাথে দুটো trace করা টিকেট একে অপরের call মুড়ে ফেলবে। ল্যাবের জন্য দুটোই ঠিক আছে, server এ ভুল। ল্যাব 14 এর কোনোটাই করে না: ওর endpoint গুলো module level এ request প্রতি কোনো state রাখে না।</li>
 </ul>
 <h2 id="swap-in-a-real-embedding-model">আসল একটা embedding model বসাও<a class="anchor" aria-label="এই অংশের লিংক" href="#swap-in-a-real-embedding-model">#</a></h2>
@@ -799,14 +808,39 @@ POST /v1/search {'query': 'my parcel got soaked', 'k': 3} -&gt; 200, embedder ha
 </code></pre></div>
 
 <p>দ্বিতীয় call টাই মনে রাখার মতো: API একটা 200 দিয়ে কাটা পড়া একটা ড্রাফট ফেরত দিয়েছে, আর সার্ভিস সেটাকে 502 বানিয়ে দিয়েছে, যাতে কেউ কাস্টমারকে আধখানা বাক্য না পাঠায়। Stream এ client লেখাটা রাখে শুধু তখনই, যখন <code>done</code> event বলে <code>"usable": true</code>। Live এ <code>python 14_service.py</code> port 8000 এ চলে। এখনো live চালানো হয়নি।</p>
+<h3 id="lab-15">ল্যাব 15<a class="anchor" aria-label="এই অংশের লিংক" href="#lab-15">#</a></h3>
+<p><code>python 15_auth.py --offline</code> এর real offline output। Model এর reply, ইউজার আর identity provider বানানো। App, ওর route আর প্রতিটা check আসল:</p>
+<div class="codehilite"><pre><span></span><code>OFFLINE: model replies scripted, users and identity provider made up. The app, routes and checks are real.
+
+GET /v1/tickets with no token -&gt; 401 {'detail': 'Not signed in'}
+POST /v1/auth/login rina, wrong password -&gt; 401 {'detail': 'Wrong username or password'}
+POST /v1/auth/login unknown user -&gt; 401 {'detail': 'Wrong username or password'}  (same message on purpose)
+
+Rina signs in. The token's payload is readable by anyone who has it, it is only signed:
+  {'sub': 'rina', 'sid': 'c-9zAbALq-0sVBXmm1_Emg', 'iss': 'tidewell-drafts', 'aud': 'tidewell-drafts-api', 'iat': 1798050859, 'exp': 1798051759}
+
+GET /v1/tickets as Rina (parcels team) -&gt; ['T-1001', 'T-1002']
+GET /v1/tickets/T-1003 (a freight ticket) -&gt; 404 {'detail': 'No such ticket'}  (404, not 403)
+POST /v1/tickets/T-1001/draft -&gt; 200 draft: 'Hi, sorry about this. A teammate will follow up today with next steps.'
+POST /v1/tickets/T-1001/draft as Omar (viewer) -&gt; 403 {'detail': 'Needs the agent role or above'}
+
+Rina logs out. Same token, GET /v1/me -&gt; 401  (the session behind it is gone)
+
+Sign in with your company account: GET /v1/auth/oidc/start -&gt; a redirect to
+  https://idp.example/authorize?response_type=code&amp;client_id=tidewell-drafts-web&amp;redirect_uri=http%3A%2F%2Flocal...
+IdP sends Karim back with a code. GET /v1/auth/oidc/callback -&gt; 200, signed in as Karim Hossain
+The same code and state again -&gt; 400 {'detail': 'Sign in expired or was not started here. Start again'}
+</code></pre></div>
+
+<p>এটাকে rule এর একটা লিস্ট হিসেবে পড়ো: token না থাকলে 401, ভুল password আর অচেনা ইউজার একই উত্তর পায়, token এর payload যে কেউ পড়তে পারে তাই ওতে কোনো secret থাকে না, অন্য টিমের টিকেট 404, viewer পড়তে পারে কিন্তু ড্রাফট করতে পারে না, logout সাথে সাথে token টা মেরে ফেলে, আর একটা sign in code কাজ করে শুধু একবার। <a href="https://github.com/arafatomer66/FDE/tree/main/labs/web"><code>web/</code></a> এর web app টা উপরে একটা screen বসায়: দুটো একসাথে চালাতে <a href="https://github.com/arafatomer66/FDE/blob/main/bn/labs/web/README.md">ওর README</a> দেখো। আসল model বা আসল identity provider দিয়ে এখনো live চালানো হয়নি।</p>
 <h3 id="tests">টেস্ট<a class="anchor" aria-label="এই অংশের লিংক" href="#tests">#</a></h3>
 <p>Real offline output:</p>
 <div class="codehilite"><pre><span></span><code>$ python -m pytest tests -q
-........................................................................ [ 30%]
-........................................................................ [ 60%]
-........................................................................ [ 90%]
-......................                                                   [100%]
-240 passed in 6.55s
+........................................................................ [ 25%]
+........................................................................ [ 50%]
+........................................................................ [ 75%]
+.......................................................................  [100%]
+287 passed in 8.32s
 </code></pre></div>
 
 <h2 id="stretch-exercises">Stretch exercise<a class="anchor" aria-label="এই অংশের লিংক" href="#stretch-exercises">#</a></h2>
@@ -821,6 +855,7 @@ POST /v1/search {'query': 'my parcel got soaked', 'k': 3} -&gt; 200, embedder ha
 <li>ল্যাব 08: judge কে বিচার করার আগে বের করো দুজন মানুষ নিজেরা কতটা একমত হয়</li>
 <li>ল্যাব 09: নিজের পাঁচটা attack যোগ করো আর <code>--live --repeat 10</code> দিয়ে case ধরে একটা handled rate রিপোর্ট করো</li>
 <li>ল্যাব 10: lookup টেবিলের বদলে আসল signed token verify করো</li>
+<li>ল্যাব 15: "তোমার কোম্পানির account দিয়ে sign in" web app এ জুড়ে দাও (মডিউল 26 এর practice task 2)</li>
 </ol>
 <h3 id="solution-notes">Solution note<a class="anchor" aria-label="এই অংশের লিংক" href="#solution-notes">#</a></h3>
 <p>এগুলো একটা approach এর রূপরেখা, তৈরি কোড না।</p>
@@ -886,6 +921,13 @@ POST /v1/search {'query': 'my parcel got soaked', 'k': 3} -&gt; 200, embedder ha
 `StaticTokenVerifier.verify_token` এর জায়গায় এমন একটা বসাও যেটা কাস্টমারের identity provider এর দেওয়া JWT validate করে: provider এর signing key গুলো fetch করে cache করো, signature, `exp`, `iss` আর `aud` চেক করো, তারপর একটা `AccessToken` return করো যার `subject` আসে `sub` claim থেকে, `scopes` আসে token থেকে, আর `resource` বসে audience থেকে। `issuer_url` এ আসল issuer বসাও। `sub` কে customer id র সাথে মেলাও ওদের directory দিয়ে, নাম দিয়ে না। একটা throwaway key দিয়ে test token বানিয়ে `tests/test_remote_mcp.py` এর টেস্টগুলো pass অবস্থায় রাখো। ভালোভাবে maintain করা একটা JWT library ব্যবহার করো, হাতে token parse করতে যেও না।
 
 </details>
+
+<details>
+<summary>10. Web app এ কোম্পানির account দিয়ে sign in</summary>
+
+একটা "Sign in with your company account" বাটন যোগ করো যেটা একটা Server Action চালায়: ওটা `/v1/auth/oidc/start` call করে আর browser কে `authorize_url` এ redirect করে। `FakeIdP` এর কোনো login পেজ নেই, তাই ল্যাব 15 এ ছোট একটা শুধু dev এর জন্য route যোগ করো যেটা ওই পেজের কাজটা করে: challenge দিয়ে `idp.sign_in(...)` call করে আর `http://localhost:3000/auth/callback?code=...&state=...` এ redirect করে। Web app এ `app/auth/callback/route.ts` URL থেকে `code` আর `state` পড়ে, server থেকে `/v1/auth/oidc/callback` call করে, `setSession` দিয়ে session cookie বসায় আর `/tickets` এ redirect করে। দুটো ফাঁদ আছে: ল্যাব 15 PKCE verifier টা memory তে রাখে, তাই flow এর মাঝখানে ওটা restart দিলে sign in ফেল করে (ল্যাবের জন্য ঠিক আছে, production এ অল্প সময়ের একটা httpOnly cookie বা একটা store ব্যবহার করো), আর code বা token কখনো log লাইনে রেখো না। আসল Entra ID বা Okta tenant হলে authorise আর token URL আসে provider এর discovery document থেকে, আর redirect URI টা provider এর কাছে register করা URI র সাথে হুবহু মিলতে হবে।
+
+</details>
       <nav class="prev-next"><a class="pn prev" href="../../bn/interview.html"><small>আগের</small><span>ইন্টারভিউ কিট</span></a><a class="pn next" href="../../bn/case-study/index.html"><small>পরের</small><span>আগাগোড়া একটা কেস স্টাডি</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/bn/labs/README.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
@@ -918,6 +960,7 @@ POST /v1/search {'query': 'my parcel got soaked', 'k': 3} -&gt; 200, embedder ha
 <li><a href="#lab-12">ল্যাব 12</a></li>
 <li><a href="#lab-13">ল্যাব 13</a></li>
 <li><a href="#lab-14">ল্যাব 14</a></li>
+<li><a href="#lab-15">ল্যাব 15</a></li>
 <li><a href="#tests">টেস্ট</a></li>
 </ul>
 </li>

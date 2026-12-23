@@ -21,7 +21,7 @@ Best case: find a real small business, nonprofit, or team at work and do it for 
 
 "Part time" means about 8 to 10 hours a week, and the hours in the table are what the [roadmap](../ROADMAP.md) budgets. The capstone is different: it takes ten weeks on the calendar because a baseline and a pilot can't be hurried, but only about 7 hours a week of your time on average, with a heavier fortnight while you build.
 
-The fourteen labs are in [labs/](../labs/README.md). Each project starts from lab code you've already run, so you're extending something that works instead of starting from a blank file. The later ones: 07 is caching, batch and streaming, 08 is retrieval evaluation with a judge, 09 is red teaming, 10 is a remote MCP server with auth, 11 is hybrid retrieval (chunking, embeddings, keyword plus vector search, reranking), 12 is end to end evaluation (groundedness, correctness, agent task success), 13 is tracing with OpenTelemetry.
+The fifteen labs are in [labs/](../labs/README.md). Each project starts from lab code you've already run, so you're extending something that works instead of starting from a blank file. The later ones: 07 is caching, batch and streaming, 08 is retrieval evaluation with a judge, 09 is red teaming, 10 is a remote MCP server with auth, 11 is hybrid retrieval (chunking, embeddings, keyword plus vector search, reranking), 12 is end to end evaluation (groundedness, correctness, agent task success), 13 is tracing with OpenTelemetry, 14 is the FastAPI service, 15 puts a login, roles and a Next.js screen in front of it.
 
 ## What every project README must have
 

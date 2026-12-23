@@ -67,6 +67,7 @@
 <a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
 <a class="nav-link" href="../guide/18-requirements-and-solution-architecture.html">18 · Requirements and architecture</a>
 <a class="nav-link" href="../guide/19-full-stack-delivery.html">19 · Full stack delivery</a>
+<a class="nav-link" href="../guide/26-frontend-and-auth.html">26 · Frontend and auth</a>
 <a class="nav-link" href="../guide/20-workflow-automation.html">20 · Workflow automation</a>
 </div>
 <div class="nav-section"><div class="nav-title">Deliver</div>
@@ -103,7 +104,7 @@
       <div class="eyebrow">Career</div>
       <h1 id="21-gtm-engineering-the-sister-role">21. GTM engineering: the sister role<a class="anchor" aria-label="Link to this section" href="#21-gtm-engineering-the-sister-role">#</a></h1>
 <blockquote>
-<p><strong>Time:</strong> about 2 hours, plus 4 weeks part time if you run the starter project · <strong>Before this:</strong> modules 13 and 20 · <strong>You'll be able to:</strong> explain how GTM engineering differs from FDE work, and build one measured lead or content workflow with a human approval step</p>
+<p><strong>Time:</strong> about 3 hours, plus 4 weeks part time if you run the starter project · <strong>Before this:</strong> modules 13 and 20 · <strong>You'll be able to:</strong> explain how GTM engineering differs from FDE work, size a market from the bottom up, work out a product's unit economics, wire payments safely, and build one measured lead or content workflow with a human approval step</p>
 </blockquote>
 <p>GTM (go to market) engineering is the other new hybrid job next to FDE. An FDE builds AI into a <strong>customer's</strong> operations. A GTM engineer builds AI and automation into a company's <strong>own</strong> growth: finding customers, reaching them, converting them, launching products.</p>
 <p>Many FDEs end up doing some GTM work (demos, pilots that become case studies, helping sales qualify deals), and many GTM engineers came from engineering. This module is the map, so you can choose, or do both.</p>
@@ -190,6 +191,63 @@
 <li>Instrument every step and look at conversion between steps weekly</li>
 <li>One experiment at a time, with a written hypothesis and a stop date</li>
 </ul>
+<h2 id="the-business-numbers">The business numbers<a class="anchor" aria-label="Link to this section" href="#the-business-numbers">#</a></h2>
+<p>FDEs and GTM engineers both end up in rooms where someone says "the market is huge" or "the unit economics work". You don't need an MBA. You need four numbers you can work out yourself, and the habit of asking where each input came from. I'll use Relay, the made up vendor from the worked example below, all the way through. Every number here is invented to show the method.</p>
+<h3 id="market-size-from-the-bottom-up">Market size, from the bottom up<a class="anchor" aria-label="Link to this section" href="#market-size-from-the-bottom-up">#</a></h3>
+<p>TAM, SAM and SOM are three circles, biggest to smallest:</p>
+<ul>
+<li><strong>TAM</strong> (total addressable market): everyone who could ever buy this, if you had no limits</li>
+<li><strong>SAM</strong> (serviceable addressable market): the part you can actually reach and serve with the product you have now</li>
+<li><strong>SOM</strong> (serviceable obtainable market): the part you can realistically win in the next few years</li>
+</ul>
+<p>The only way to make these useful is to build them from things you can count. Relay sells a support copilot at $30 per agent per month, so $360 a year per seat:</p>
+<div class="codehilite"><pre><span></span><code>TAM  logistics and ecommerce companies with 20+ support agents, in the markets we'd sell to
+     4,000 companies × 60 agents on average × $360         = $86.4M a year
+
+SAM  the ones on a helpdesk we integrate with, where we can sell and support in English
+     1,200 companies × 60 × $360                           = $25.92M a year
+
+SOM  what we could win in 3 years: 3% of the SAM companies
+     36 companies × 60 × $360                              = $777,600 a year
+</code></pre></div>
+
+<p>The SOM is the number to plan on, and it's small. That's normal and healthy. The pitch deck habit of "the market is $10B, we only need 1%" tells you nothing, because nobody can say who that 1% is. When you see a top down number, ask for the count of companies behind it and where the count came from.</p>
+<h3 id="unit-economics-what-one-customer-is-worth">Unit economics: what one customer is worth<a class="anchor" aria-label="Link to this section" href="#unit-economics-what-one-customer-is-worth">#</a></h3>
+<p>Take one typical Relay customer: 60 seats.</p>
+<div class="codehilite"><pre><span></span><code>revenue           60 seats × $30                                   = $1,800 a month
+model cost        60 agents × 40 drafts a day × 22 days = 52,800 drafts
+                  52,800 × $0.004 a draft (module 04's cost per task) = $211.20 a month
+other cost        hosting, monitoring, support time                  = $150 a month
+gross profit      $1,800 − $211.20 − $150                            = $1,438.80 a month
+gross margin      $1,438.80 ÷ $1,800                                  = 80%
+</code></pre></div>
+
+<p>Then the three numbers investors and finance teams ask about:</p>
+<ul>
+<li><strong>CAC</strong> (customer acquisition cost): everything spent winning customers in a period, divided by new customers. Relay spent $36,000 on sales and marketing last quarter and won 6 customers: $6,000 each</li>
+<li><strong>Payback</strong>: CAC ÷ monthly gross profit. $6,000 ÷ $1,438.80 = 4.2 months. Under 12 months is the usual bar for selling to smaller businesses</li>
+<li><strong>LTV</strong> (lifetime value): monthly gross profit × how many months a customer stays. With 3% of customers leaving each month (churn), the average customer stays 1 ÷ 0.03 = 33.3 months. $1,438.80 × 33.3 = about $47,960. A common rule of thumb is LTV at least 3 times CAC</li>
+</ul>
+<p>Relay looks great: 4.2 month payback, LTV 8 times CAC. Now the part that matters for you. <strong>Every customer got a three week FDE pilot before they signed, and that time is part of CAC.</strong> Say three weeks of FDE time costs $9,000. CAC is really $15,000, payback is 10.4 months, and LTV is 3.2 times CAC. Still fine, but barely. The pilot is the best sales asset there is, and it's also the biggest line in acquisition cost. That's why the utilisation and pricing parts of module 24 matter to the business, not just to your timesheet.</p>
+<h3 id="the-ai-cost-line-can-eat-the-margin">The AI cost line can eat the margin<a class="anchor" aria-label="Link to this section" href="#the-ai-cost-line-can-eat-the-margin">#</a></h3>
+<p>Look at the model cost line again. At $0.004 a draft it's 12% of revenue. Switch to a model that costs $0.03 a draft, and the same 52,800 drafts cost $1,584 a month. Gross profit drops to $66, a 3.7% margin, and every number above falls apart.</p>
+<p>So before anyone sets a price:</p>
+<ul>
+<li>Know your cost per task (module 04), measured on real traffic, not guessed</li>
+<li>Price per seat only if usage per seat is predictable. Otherwise add a fair use limit, or price by usage or outcome</li>
+<li>Recheck the margin when you change model, effort level or prompt length. A prompt change is a pricing change</li>
+<li>Use caching and batch (module 04) where they fit. They are margin, not just speed</li>
+</ul>
+<h3 id="payments-without-getting-burned">Payments without getting burned<a class="anchor" aria-label="Link to this section" href="#payments-without-getting-burned">#</a></h3>
+<p>Once customers pay in the product, some engineer wires up payments, and it's often you. The provider depends on where the company is. Stripe and Paddle are common internationally, and in Bangladesh it's usually SSLCommerz or bKash (module 25 covers paying for services from Bangladesh, which is the other side of this). The rules are the same everywhere:</p>
+<ul>
+<li><strong>Use the provider's hosted checkout.</strong> Card numbers never touch your servers, which keeps you out of most of the card security rules (PCI DSS)</li>
+<li><strong>Only the server to server confirmation counts.</strong> The browser coming back to your "thank you" page proves nothing: people close tabs, and attackers can visit that URL directly. Mark an order paid only when the provider's webhook (or IPN) arrives and you've verified its signature, or called the provider's validation API</li>
+<li><strong>Handle every event idempotently.</strong> Providers resend webhooks. Store the provider's event id and ignore one you've already processed, or you'll credit a customer twice</li>
+<li><strong>Test mode first,</strong> with the provider's test cards and sandbox, including a failed payment and a refund</li>
+<li><strong>Plan for the unhappy paths:</strong> failed renewals (retry and email, often called dunning), refunds, disputes, and what the customer can still see after their plan lapses</li>
+<li><strong>Tax is real.</strong> A merchant of record service (Paddle and others) sells on your behalf and handles sales tax and VAT across countries. It costs a bigger cut, and for a small team selling abroad it's often worth it</li>
+</ul>
 <h2 id="worked-example-lead-scoring-you-can-defend">Worked example: lead scoring you can defend<a class="anchor" aria-label="Link to this section" href="#worked-example-lead-scoring-you-can-defend">#</a></h2>
 <p>Take a made up vendor, "Relay", that sells the support copilot from this course to logistics companies like Tidewell Freight Co. Sales complains that most inbound leads are a waste of time. Here's how I'd build scoring, in the same order as an FDE pilot.</p>
 <p><strong>Step 1. Baseline.</strong> Before touching anything, pull last quarter's leads from the CRM. How many, how many became a qualified meeting, how long until first contact. Example numbers: 400 leads, 28 qualified meetings (7%), median 19 hours to first reply.</p>
@@ -234,6 +292,8 @@
 <li>Adapt <code>rule_score</code> to that ICP and run it over 50 real or public leads. Deliverable: a sheet with score, reasons, and your own gut rating next to each. Note where they disagree and why</li>
 <li>Draw the funnel for one real business with a number at every step you can get. Deliverable: the funnel, with the weakest step marked and one experiment proposed (hypothesis, measure, stop date)</li>
 <li>Write the approval step for an outreach workflow. Deliverable: a short spec saying who approves, what they see, what gets logged, and what the workflow must never do without a person</li>
+<li>Size a market and work out the unit economics for a product you know (or your own freelance offer). Deliverable: a bottom up TAM, SAM and SOM with the source of every count, then gross margin, CAC, payback and LTV, with your FDE or pilot time included in CAC. Mark the one input you're least sure of and show what happens to payback if it's 50% worse</li>
+<li>Wire up a payment provider's test mode for a tiny product page. Deliverable: hosted checkout, a webhook handler that verifies the signature and ignores a repeated event id, and proof (logs or a test) that visiting the "thank you" URL directly does not mark anything paid</li>
 </ol>
 <h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
 <ol>
@@ -242,6 +302,9 @@
 <li>Reply rate doubled after you changed the subject line, the positioning and the sending time in the same week. What did you learn?</li>
 <li>A founder says "the content engine wrote 40 posts this month, great result". What's missing?</li>
 <li>When is GTM engineering the better fit for you than FDE work?</li>
+<li>A founder says "our market is $10B and we only need 1% of it". What do you ask?</li>
+<li>Your payback looks like 4 months. The CFO says it's really 10. What did you probably leave out?</li>
+<li>A developer marks orders paid when the customer lands on <code>/payment/success</code>. What's wrong?</li>
 </ol>
 <details>
 <summary>Answers</summary>
@@ -251,6 +314,9 @@
 <li>Almost nothing, because three things changed at once. Roll back to one change at a time with a written hypothesis and a stop date.</li>
 <li>An outcome. Posts published is activity. Ask what happened to qualified leads, sign ups or meetings from that content, what it cost per result, and whether a person fact checked each post.</li>
 <li>When you'd rather own one company's growth numbers over time than move between customers, and you like fast experiments on your own systems more than working inside someone else's environment and politics.</li>
+<li>Who exactly the 1% is: how many companies, which ones, how you'd reach them, and where the count came from. Then rebuild it bottom up from customers you can count. A top down percentage of a big number tells you nothing about whether you can win anyone.</li>
+<li>Costs of winning the customer that weren't in the sales and marketing budget, most often the pilot: FDE and engineering time spent before the contract was signed. Also check the model cost per task on real traffic, since a higher cost lowers gross profit and stretches payback.</li>
+<li>Anyone can visit that URL without paying, and a real payer may close the tab before it loads. Mark the order paid only on the provider's verified webhook or validation call, and make that handler idempotent so a resent event doesn't credit twice.</li>
 </ol>
 </details>
 <h2 id="real-world">Real world<a class="anchor" aria-label="Link to this section" href="#real-world">#</a></h2>
@@ -264,6 +330,8 @@
 <li class="task"><label><input type="checkbox" data-key="guide/21-gtm-engineering.html#2dad44b7" ><span>You can explain FDE vs GTM engineer and which one you're aiming for</li>
 <li class="task"><label><input type="checkbox" data-key="guide/21-gtm-engineering.html#faef8dca" ><span>You've built one lead or content workflow with a human approval step and measured its results</li>
 <li class="task"><label><input type="checkbox" data-key="guide/21-gtm-engineering.html#43cefed9" ><span>Your scoring or content system has a baseline, a guardrail and a way for a person to override it</li>
+<li class="task"><label><input type="checkbox" data-key="guide/21-gtm-engineering.html#467a783a" ><span>You can build a bottom up market size and a unit economics sheet, with pilot time inside CAC and the model cost per task inside gross margin</li>
+<li class="task"><label><input type="checkbox" data-key="guide/21-gtm-engineering.html#7079a61f" ><span>You know why a payment is confirmed by the provider's webhook, never by the browser</li>
 </ul>
       <nav class="prev-next"><a class="pn prev" href="../guide/25-remote-and-freelance-routes.html"><small>Previous</small><span>25 · Remote and freelance routes</span></a><a class="pn next" href="../interview.html"><small>Next</small><span>Interview kit</span></a></nav>
       <footer class="doc-foot">
@@ -278,6 +346,13 @@
 <ul>
 <li><a href="#fde-vs-gtm-engineer">FDE vs GTM engineer</a></li>
 <li><a href="#the-gtm-engineering-skill-map">The GTM engineering skill map</a></li>
+<li><a href="#the-business-numbers">The business numbers</a><ul>
+<li><a href="#market-size-from-the-bottom-up">Market size, from the bottom up</a></li>
+<li><a href="#unit-economics-what-one-customer-is-worth">Unit economics: what one customer is worth</a></li>
+<li><a href="#the-ai-cost-line-can-eat-the-margin">The AI cost line can eat the margin</a></li>
+<li><a href="#payments-without-getting-burned">Payments without getting burned</a></li>
+</ul>
+</li>
 <li><a href="#worked-example-lead-scoring-you-can-defend">Worked example: lead scoring you can defend</a></li>
 <li><a href="#a-starter-gtm-engineering-project">A starter GTM engineering project</a></li>
 <li><a href="#how-it-connects-back-to-fde">How it connects back to FDE</a></li>

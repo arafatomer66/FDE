@@ -13,9 +13,9 @@ Pick the right problem. Prove it with numbers. Leave something the customer can 
 [![বাংলায় পড়ুন](https://img.shields.io/badge/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE-read%20in%20Bangla-F5B971?style=for-the-badge)](https://arafatomer66.github.io/FDE/bn/)
 [![Run the labs](https://img.shields.io/badge/run-the%20labs-2B3140?style=for-the-badge)](labs/)
 
-![modules](https://img.shields.io/badge/modules-26-1f2430?style=flat-square)
+![modules](https://img.shields.io/badge/modules-27-1f2430?style=flat-square)
 ![labs](https://img.shields.io/badge/runnable%20labs-14-1f2430?style=flat-square)
-![tests](https://img.shields.io/badge/lab%20tests-240%20passing-1f2430?style=flat-square)
+![tests](https://img.shields.io/badge/lab%20tests-287%20passing-1f2430?style=flat-square)
 ![templates](https://img.shields.io/badge/templates-27-1f2430?style=flat-square)
 ![cases](https://img.shields.io/badge/real%20cases-10-1f2430?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-1f2430?style=flat-square)
@@ -46,7 +46,7 @@ It's vendor neutral where it can be. Code samples use the Claude API because tha
 |---------|------|------|
 | **An experienced engineer** | [Fast track](ROADMAP.md): modules 00, 01, 17, 10, 13, 15, 09, the [case study](case-study/), 22, then the labs | About 2 weeks |
 | **A working engineer who wants the whole thing** | [24 week roadmap](ROADMAP.md): every module, every lab, five projects, a real pilot as the capstone. There's an 18 week core plan too | 10 to 15 hours a week |
-| **New to coding** | [Start from zero](PREREQUISITES.md): a free week by week path to your first deployed app, then the roadmap | About 16 weeks first |
+| **New to coding** | [Start from zero](PREREQUISITES.md): a free week by week path to your first deployed app, then the roadmap | About 18 weeks first |
 
 Not sure where you stand? Rate yourself with the [skills matrix](SKILLS-MATRIX.md) in ten minutes.
 
@@ -58,16 +58,16 @@ Not sure where you stand? Rate yourself with the [skills matrix](SKILLS-MATRIX.m
 <tr>
 <td width="33%" valign="top">
 
-### 📘 26 modules
-Role, building with LLM APIs, evals, MCP, coding agents, full stack delivery, running a pilot, adoption, security and legal, what to do when it goes wrong, and getting hired.
+### 📘 27 modules
+Role, building with LLM APIs, evals, MCP, coding agents, full stack delivery, frontend and auth, running a pilot, adoption, security and legal, what to do when it goes wrong, and getting hired.
 
 [Browse the course →](#the-course)
 
 </td>
 <td width="33%" valign="top">
 
-### 🧪 14 runnable labs
-One support team story from first API call to hybrid retrieval, end to end evals, tracing, a red team suite and a small FastAPI service. 240 tests run without an API key.
+### 🧪 15 runnable labs
+One support team story from first API call to hybrid retrieval, end to end evals, tracing, a red team suite, a small FastAPI service, and a login with a Next.js screen in front of it. 287 tests run without an API key.
 
 [Open the labs →](labs/)
 
@@ -152,6 +152,7 @@ Module numbers are names, not the reading order. Follow the tracks below or the 
 | 09 | [Evaluation](guide/09-evaluation.md) | Prove quality with a number, calibrate a judge, gate releases |
 | 18 | [Requirements and solution architecture](guide/18-requirements-and-solution-architecture.md) | Write specs, design the architecture, estimate with ranges |
 | 19 | [Full stack delivery](guide/19-full-stack-delivery.md) | Ship an API, database, tests, CI/CD and a deployment |
+| 26 | [Frontend and auth](guide/26-frontend-and-auth.md) | Put a typed Next.js screen in front of users, with sign in, roles and per record access |
 | 20 | [Workflow automation](guide/20-workflow-automation.md) | Choose workflow, agent or code, and build one with approvals |
 | **Deliver** | | |
 | 10 | [Delivery methodology](guide/10-delivery-methodology.md) | Qualify a use case, design the pilot, capture a baseline, decide |
@@ -164,7 +165,7 @@ Module numbers are names, not the reading order. Follow the tracks below or the 
 | **Career** | | |
 | 14 | [Getting the job](guide/14-getting-the-job.md) | Read job specs, fix your CV and portfolio, plan your first 90 days |
 | 25 | [Remote, international and freelance routes](guide/25-remote-and-freelance-routes.md) | Find FDE work from outside the US, starting with a local pilot |
-| 21 | [GTM engineering](guide/21-gtm-engineering.md) | Understand the sister role and build a growth workflow |
+| 21 | [GTM engineering](guide/21-gtm-engineering.md) | Understand the sister role, size a market, work out unit economics, build a growth workflow |
 
 <br>
 
@@ -173,7 +174,7 @@ Module numbers are names, not the reading order. Follow the tracks below or the 
 ```bash
 git clone https://github.com/arafatomer66/FDE.git && cd FDE/labs
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-python -m pytest -q        # 240 tests, no API key needed
+python -m pytest -q        # 287 tests, no API key needed
 export ANTHROPIC_API_KEY=...   # or sign in with the ant CLI: ant auth login
 python 03_agent_loop.py    # an agent that asks a human before issuing a refund
 ```
@@ -198,8 +199,8 @@ The full checklist lives in the [skills matrix](SKILLS-MATRIX.md). The short ver
 
 ```
 FDE/
-├── guide/            26 modules, 00 to 25
-├── labs/             14 runnable Python labs, sample data, 240 offline tests
+├── guide/            27 modules, 00 to 26
+├── labs/             15 runnable Python labs, a Next.js app, sample data, 287 offline tests
 ├── templates/        27 fill in templates for every phase of an engagement
 ├── case-study/       one full fictional pilot, with 20 documents filled in
 ├── projects/         5 portfolio projects with grading rubrics
@@ -207,7 +208,7 @@ FDE/
 ├── INTERVIEW.md      questions, full model answers, a take home
 ├── SKILLS-MATRIX.md  self assessment
 ├── ROADMAP.md        fast track, the 24 week plan and an 18 week core plan
-├── PREREQUISITES.md  a 16 week path for people starting from zero
+├── PREREQUISITES.md  an 18 week path for people starting from zero
 ├── RESOURCES.md      courses, docs and reading, links checked
 ├── GLOSSARY.md
 ├── bn/               the whole course in Bangla

@@ -21,7 +21,7 @@
 
 "Part time" মানে সপ্তাহে মোটামুটি 8 থেকে 10 ঘণ্টা, আর টেবিলের ঘণ্টাগুলো [roadmap](../ROADMAP.md) এ যা ধরা আছে তাই। capstone এর হিসাব আলাদা: ক্যালেন্ডারে এটা দশ সপ্তাহ নেয়, কারণ baseline আর pilot তাড়াহুড়ো করে হয় না, কিন্তু তোমার নিজের সময় লাগে গড়ে সপ্তাহে মাত্র 7 ঘণ্টার মতো, তবে বানানোর দুই সপ্তাহ একটু বেশি চাপ যাবে।
 
-তেরোটা ল্যাব আছে [labs/](../labs/README.md) এ। প্রতিটা প্রজেক্ট শুরু হয় এমন ল্যাব কোড থেকে যেটা তুমি আগেই চালিয়েছ, মানে ফাঁকা ফাইল থেকে শুরু না করে চালু একটা জিনিসকে বাড়াচ্ছ। পরের দিকেরগুলো: 07 হলো caching, batch আর streaming, 08 হলো judge সহ retrieval evaluation, 09 হলো red teaming, 10 হলো auth সহ একটা remote MCP server, 11 হলো hybrid retrieval (chunking, embedding, keyword আর vector search মিলিয়ে, reranking), 12 হলো end to end evaluation (groundedness, correctness, agent এর task success), 13 হলো OpenTelemetry দিয়ে tracing।
+পনেরোটা ল্যাব আছে [labs/](../labs/README.md) এ। প্রতিটা প্রজেক্ট শুরু হয় এমন ল্যাব কোড থেকে যেটা তুমি আগেই চালিয়েছ, মানে ফাঁকা ফাইল থেকে শুরু না করে চালু একটা জিনিসকে বাড়াচ্ছ। পরের দিকেরগুলো: 07 হলো caching, batch আর streaming, 08 হলো judge সহ retrieval evaluation, 09 হলো red teaming, 10 হলো auth সহ একটা remote MCP server, 11 হলো hybrid retrieval (chunking, embedding, keyword আর vector search মিলিয়ে, reranking), 12 হলো end to end evaluation (groundedness, correctness, agent এর task success), 13 হলো OpenTelemetry দিয়ে tracing, 14 হলো FastAPI service, আর 15 সেটার সামনে একটা login, role আর একটা Next.js screen বসায়।
 
 ## প্রতিটা প্রজেক্টের README তে যা থাকতেই হবে
 

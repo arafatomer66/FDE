@@ -1,14 +1,14 @@
 # Prerequisites: if you're starting from zero
 
-The main guide assumes you can already build software. If you're switching careers or still learning to code, do this first. Every course linked here is free to study (some sites sell optional certificates, which you don't need). One thing is not free: in weeks 15 and 16 you call a live model API, and that's paid. It's a small amount, and I've put the sums in [what it costs](#what-it-costs) below so you know before you start.
+The main guide assumes you can already build software. If you're switching careers or still learning to code, do this first. Every course linked here is free to study (some sites sell optional certificates, which you don't need). One thing is not free: in weeks 17 and 18 you call a live model API, and that's paid. It's a small amount, and I've put the sums in [what it costs](#what-it-costs) below so you know before you start.
 
-The plan below is laid out as 16 weeks at 10 to 12 hours a week. That pace assumes you already have some footing: you've written a little code before, or you pick up new tools quickly, and you get those hours every single week. If you're starting from nothing, or your weeks are uneven, plan for it to take longer, even twice as long. That's fine, and a week lost to work or family isn't failure. Use the weeks as an order to do things in, not a deadline. Don't rush it. Every FDE skill later in the guide sits on top of this.
+The plan below is laid out as 18 weeks at 10 to 12 hours a week. That pace assumes you already have some footing: you've written a little code before, or you pick up new tools quickly, and you get those hours every single week. If you're starting from nothing, or your weeks are uneven, plan for it to take longer, even twice as long. That's fine, and a week lost to work or family isn't failure. Use the weeks as an order to do things in, not a deadline. Don't rush it. Every FDE skill later in the guide sits on top of this.
 
 ## What it costs
 
-- **The courses, the tools and hosting:** free. Use any host with a free tier in week 14
+- **The courses, the tools and hosting:** free. Use any host with a free tier in week 16
 - **The labs' offline parts:** free. The test suite and the retrieval, red team rule checks and MCP labs run with no API key
-- **Live API calls (weeks 15 and 16, and every lab marked "needs the API"):** paid, by the token. You buy API credit with a card and each call takes a little from it
+- **Live API calls (weeks 17 and 18, and every lab marked "needs the API"):** paid, by the token. You buy API credit with a card and each call takes a little from it
 
 How to work out what a run will cost, from the prices in the labs' own price table (per million tokens: Claude Opus 5.5 is $4 for input and $20 for output, Claude Haiku 5.5 is $0.10 and $0.50):
 
@@ -81,29 +81,33 @@ FDEs spend a lot of time in other people's messy data. Project 3 is closer to th
 | 10 | Storing data behind an API. Create, read, update, delete | FastAPI tutorial (SQL databases section) | Add a database to it |
 | 11 | Tests for an API. Basic login. Reading someone else's code | pytest docs. Read the source of one small open source project you use | **Project 4: a notes or expenses API** with a database, tests and a README that shows how to run it |
 
-### Weeks 12 to 13: enough frontend to demo
+### Weeks 12 to 15: enough frontend to demo
 
-You don't need to be a frontend expert. You need to put a usable screen in front of a customer.
+You don't need to be a frontend expert. You need to put a usable screen in front of a customer, and to read the TypeScript and React you'll find in their repos. Four weeks gets you there.
 
 | Week | Learn | From | Build |
 |------|-------|------|-------|
-| 12 | HTML, CSS, JavaScript basics, fetch | MDN Learn web development, [javascript.info](https://javascript.info/) | A single page that lists items from your project 4 API |
-| 13 | Components and state | [React: Learn](https://react.dev/learn) (the tutorial and "Thinking in React") | **Project 5: a small web front end** for project 4: list, add, delete |
+| 12 | HTML, CSS, layout with Flexbox and Grid, making a page work on a phone | [MDN: Learn web development](https://developer.mozilla.org/en-US/docs/Learn_web_development) (the HTML, CSS and layout sections), [Flexbox Froggy](https://flexboxfroggy.com/) and [Grid Garden](https://cssgridgarden.com/) for practice | A one page profile or product page that looks right on a laptop and a phone, with no framework |
+| 13 | JavaScript: variables, functions, arrays and objects, the DOM, `fetch`, `async` and `await`, handling a failed request | [javascript.info](https://javascript.info/) (part 1, and the promises and async chapters) | A single page that lists items from your project 4 API, with a loading state and an error message when the API is down |
+| 14 | TypeScript basics, then React: components, props, state, forms | The [TypeScript handbook](https://www.typescriptlang.org/docs/handbook/intro.html) (the basics and everyday types), [React: Learn](https://react.dev/learn) (the tutorial and "Thinking in React") | Rebuild week 13's page in React with TypeScript, typed API responses and a form that adds an item |
+| 15 | Next.js: Server and Client Components, routing, Server Actions. Styling with Tailwind, and shadcn/ui components | [Next.js: Learn](https://nextjs.org/learn) (the App Router course), [Tailwind docs](https://tailwindcss.com/docs), [shadcn/ui docs](https://ui.shadcn.com/docs) | **Project 5: a small web front end** for project 4 in Next.js: list, add, delete, styled with Tailwind, with a basic login in front |
+
+The login in project 5 can be simple. You'll do it properly in [module 26](guide/26-frontend-and-auth.md) and lab 15, which also give you a finished Next.js app to compare yours with.
 
 Want a full structured web curriculum instead? [The Odin Project](https://www.theodinproject.com/), [freeCodeCamp](https://www.freecodecamp.org/) and [Full Stack Open](https://fullstackopen.com/en/) are all free and good. Pick one and stick to it. Hopping between courses is the most common way people stall.
 
-### Week 14: put it online
+### Week 16: put it online
 
 | Learn | From | Build |
 |-------|------|-------|
 | Containers, environment config, deploying, reading logs | [Docker's get started guide](https://docs.docker.com/get-started/) and the docs of any host with a free tier | Projects 4 and 5 running at a public URL. Break it on purpose and find the error in the logs |
 
-### Weeks 15 to 16: AI native engineering
+### Weeks 17 to 18: AI native engineering
 
 | Week | Learn | From | Build |
 |------|-------|------|-------|
-| 15 | Calling an LLM API, reading tokens and cost, structured output | [Lab 01](labs/01_first_call.py) and [lab 02](labs/02_structured_output.py) in this repo, [module 03](guide/03-ai-capabilities-and-limits.md) | Run both labs. Change lab 02 to classify something of your own |
-| 16 | Working with a coding agent: asking for a plan, reviewing its changes, saying no | [Module 06](guide/06-coding-agents-in-customer-repos.md) | **Project 6: add one AI feature to project 4** (for example, auto categorise a note). Ten test examples, and a count of how many it gets right |
+| 17 | Calling an LLM API, reading tokens and cost, structured output | [Lab 01](labs/01_first_call.py) and [lab 02](labs/02_structured_output.py) in this repo, [module 03](guide/03-ai-capabilities-and-limits.md) | Run both labs. Change lab 02 to classify something of your own |
+| 18 | Working with a coding agent: asking for a plan, reviewing its changes, saying no | [Module 06](guide/06-coding-agents-in-customer-repos.md) | **Project 6: add one AI feature to project 4** (for example, auto categorise a note). Ten test examples, and a count of how many it gets right |
 
 Rule for these two weeks and forever after: if you can't explain the code, you don't ship it.
 
@@ -113,7 +117,7 @@ Rule for these two weeks and forever after: if you can't explain the code, you d
 2. Command line tool on a real API with error handling
 3. Data clean up script with a written report
 4. API with a database and tests
-5. Web front end for it
+5. Web front end for it, in Next.js and TypeScript, with a login
 6. One AI feature with ten test examples and a score
 
 All six on GitHub, each with a README that says what it does, how to run it and what you'd improve.

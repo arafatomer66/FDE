@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>26. Frontend আর auth: একটা pilot স্ক্রিন, যেটায় মানুষ sign in করতে পারে · FDE ফিল্ড গাইড</title>
+<meta name="description" content="মডিউল 19 বলে, অনেক সময় সবচেয়ে ভালো frontend হলো কোনো frontend ই না: একটা Slack bot, একটা helpdesk sidebar, CRM এ একটা বাটন। আমি এখনো তাই মনে করি। কিন্তু…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE ফিল্ড গাইড">
+<meta property="og:title" content="26. Frontend আর auth: একটা pilot স্ক্রিন, যেটায় মানুষ sign in করতে পারে">
+<meta property="og:description" content="মডিউল 19 বলে, অনেক সময় সবচেয়ে ভালো frontend হলো কোনো frontend ই না: একটা Slack bot, একটা helpdesk sidebar, CRM এ একটা বাটন। আমি এখনো তাই মনে করি। কিন্তু…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/guide/26-frontend-and-auth.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/bn/guide/26-frontend-and-auth.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/guide/26-frontend-and-auth.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/guide/26-frontend-and-auth.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/guide/26-frontend-and-auth.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<a class="skip-link" href="#article">সরাসরি লেখায় যাও</a>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু খোলো" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="brand" href="../../bn/index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>ফিল্ড গাইড</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-label="খোঁজো"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>খুঁজে দেখো</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../../guide/26-frontend-and-auth.html" lang="en" hreflang="en">English</a>
+    <button class="icon-btn" id="themeBtn" aria-label="লাইট বা ডার্ক থিম বদলাও">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="FDE ফিল্ড গাইড"><div class="nav-section"><div class="nav-title">শুরু</div>
+<a class="nav-link" href="../../bn/roadmap.html">রোডম্যাপ</a>
+<a class="nav-link" href="../../bn/skills-matrix.html">স্কিলস ম্যাট্রিক্স</a>
+<a class="nav-link" href="../../bn/prerequisites.html">একদম শূন্য থেকে শুরু</a>
+</div>
+<div class="nav-section"><div class="nav-title">রোল</div>
+<a class="nav-link" href="../../bn/guide/00-what-is-an-fde.html">00 · FDE কী</a>
+<a class="nav-link" href="../../bn/guide/01-mindset.html">01 · মাইন্ডসেট</a>
+<a class="nav-link" href="../../bn/guide/17-completing-a-project.html">17 · প্রজেক্ট শেষ করা</a>
+<a class="nav-link" href="../../bn/guide/13-customer-skills.html">13 · কাস্টমার স্কিল</a>
+</div>
+<div class="nav-section"><div class="nav-title">বিল্ড</div>
+<a class="nav-link" href="../../bn/guide/02-engineering-foundations.html">02 · ইঞ্জিনিয়ারিং ভিত্তি</a>
+<a class="nav-link" href="../../bn/guide/03-ai-capabilities-and-limits.html">03 · AI কী পারে, কী পারে না</a>
+<a class="nav-link" href="../../bn/guide/04-building-with-llm-apis.html">04 · LLM API দিয়ে বিল্ড</a>
+<a class="nav-link" href="../../bn/guide/05-platform-decisions.html">05 · প্ল্যাটফর্ম সিদ্ধান্ত</a>
+<a class="nav-link" href="../../bn/guide/06-coding-agents-in-customer-repos.html">06 · Coding agent</a>
+<a class="nav-link" href="../../bn/guide/07-connecting-customer-systems.html">07 · কাস্টমারের সিস্টেম</a>
+<a class="nav-link" href="../../bn/guide/08-packaging-reuse.html">08 · প্যাকেজিং</a>
+<a class="nav-link" href="../../bn/guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
+<a class="nav-link" href="../../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
+<a class="nav-link active" aria-current="page" href="../../bn/guide/26-frontend-and-auth.html">26 · Frontend আর auth</a>
+<a class="nav-link" href="../../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">ডেলিভারি</div>
+<a class="nav-link" href="../../bn/guide/10-delivery-methodology.html">10 · ডেলিভারি পদ্ধতি</a>
+<a class="nav-link" href="../../bn/guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../../bn/guide/11-adoption-and-scale.html">11 · Adoption ও scale</a>
+<a class="nav-link" href="../../bn/guide/12-production-readiness.html">12 · Production প্রস্তুতি</a>
+<a class="nav-link" href="../../bn/guide/22-when-it-goes-wrong.html">22 · যখন ঝামেলা বাধে</a>
+<a class="nav-link" href="../../bn/guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../../bn/guide/24-inside-your-own-company.html">24 · নিজের কোম্পানির ভেতরে</a>
+<a class="nav-link" href="../../bn/guide/16-regulated-industries.html">16 · Regulated ইন্ডাস্ট্রি</a>
+</div>
+<div class="nav-section"><div class="nav-title">ক্যারিয়ার</div>
+<a class="nav-link" href="../../bn/guide/14-getting-the-job.html">14 · চাকরি পাওয়া</a>
+<a class="nav-link" href="../../bn/guide/25-remote-and-freelance-routes.html">25 · রিমোট আর ফ্রিল্যান্স পথ</a>
+<a class="nav-link" href="../../bn/guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../../bn/interview.html">ইন্টারভিউ কিট</a>
+</div>
+<div class="nav-section"><div class="nav-title">প্র্যাকটিস</div>
+<a class="nav-link" href="../../bn/labs/index.html">ল্যাব</a>
+<a class="nav-link" href="../../bn/case-study/index.html">আগাগোড়া একটা কেস স্টাডি</a>
+<a class="nav-link" href="../../bn/case-study/documents.html">কেস স্টাডির সব ডকুমেন্ট</a>
+<a class="nav-link" href="../../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট</a>
+<a class="nav-link" href="../../bn/real-world.html">সত্যি ঘটনা থেকে শিক্ষা</a>
+</div>
+<div class="nav-section"><div class="nav-title">রেফারেন্স</div>
+<a class="nav-link" href="../../bn/templates/index.html">টেমপ্লেট</a>
+<a class="nav-link" href="../../bn/resources.html">রিসোর্স</a>
+<a class="nav-link" href="../../bn/glossary.html">শব্দকোষ</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article" tabindex="-1">
+      <div class="eyebrow">বিল্ড</div>
+      <h1 id="26-frontend-and-auth-a-pilot-screen-people-can-sign-in-to">26. Frontend আর auth: একটা pilot স্ক্রিন, যেটায় মানুষ sign in করতে পারে<a class="anchor" aria-label="এই অংশের লিংক" href="#26-frontend-and-auth-a-pilot-screen-people-can-sign-in-to">#</a></h1>
+<blockquote>
+<p><strong>সময়:</strong> প্রায় 6 ঘণ্টা, সাথে ল্যাব 15 আর ওর web app এর জন্য 4 ঘণ্টা · <strong>আগে পড়ো:</strong> মডিউল 02 আর 19, আর ল্যাব 14 · <strong>শেষে পারবে:</strong> কাস্টমার এর ইউজারদের সামনে একটা ছোট typed web স্ক্রিন বসাতে, ওদেরকে password বা কোম্পানির account দিয়ে sign in করাতে, আর নিশ্চিত করতে যে প্রত্যেকে শুধু ততটুকুই দেখে আর করে যতটুকু তার অনুমতি আছে</p>
+</blockquote>
+<p>মডিউল 19 বলে, অনেক সময় সবচেয়ে ভালো frontend হলো কোনো frontend ই না: একটা Slack bot, একটা helpdesk sidebar, CRM এ একটা বাটন। আমি এখনো তাই মনে করি। কিন্তু আগে হোক পরে হোক, একটা pilot এর নিজের একটা স্ক্রিন লাগেই। helpdesk এর কোনো sidebar API নেই, বা রিভিউয়ারদের একটা queue লাগবে, বা sponsor readout এ ক্লিক করার মতো কিছু চায়। আর যে মুহূর্তে তোমার একটা স্ক্রিন হলো, তখনই সেখানে মানুষ sign in করছে, আর কাস্টমার এর security টিমের কেউ জিজ্ঞেস করছে কীভাবে।</p>
+<p>এই মডিউলে দুটো অর্ধেকই আছে। এটা frontend কোর্স না। আমি শেখাচ্ছি সেই 20% যেটা দিয়ে এমন একটা pilot UI বানানো যায় যেটা কাস্টমার এর ইউজাররা ব্যবহার করতে পারে, আর সেই auth যেটা থাকলে UI টা একটা security রিভিউ পার হয়। frontend এ গভীরে যেতে চাইলে <a href="../../bn/prerequisites.html#weeks-12-to-15-enough-frontend-to-demo">prerequisites</a> এ পুরো কোর্সের তালিকা আছে।</p>
+<p>পুরোটা জুড়ে উদাহরণ হলো <a href="https://github.com/arafatomer66/FDE/blob/main/labs/15_auth.py">ল্যাব 15</a> আর <a href="https://github.com/arafatomer66/FDE/tree/main/labs/web"><code>labs/web/</code></a> এ ওর web app। ল্যাব 15 ল্যাব 14 এর draft সার্ভিসটাকে একটা login এর পেছনে বসায়। web app টা একটা Next.js স্ক্রিন, যেখানে Tidewell Freight এর একজন agent sign in করে, নিজের টিমের টিকেট দেখে আর একটা রিপ্লাই ড্রাফট করে।</p>
+<h2 id="the-frontend-you-actually-need">যতটুকু frontend আসলে লাগে<a class="anchor" aria-label="এই অংশের লিংক" href="#the-frontend-you-actually-need">#</a></h2>
+<h3 id="typescript-types-at-the-edges">TypeScript: কিনারায় type<a class="anchor" aria-label="এই অংশের লিংক" href="#typescript-types-at-the-edges">#</a></h3>
+<p>কাস্টমারদের কাছে যত frontend কোড দেখবে, তার বেশিরভাগই TypeScript। ওদের কোড পড়তে পারা আর নিজের সীমানাগুলোতে type দিতে পারার মতো জানলেই চলবে:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// What lab 15 sends back. Write the type once, use it everywhere.</span>
+<span class="k">export</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">User</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">username</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">role</span><span class="o">:</span><span class="w"> </span><span class="s2">"viewer"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"agent"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"lead"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">;</span><span class="w"> </span><span class="nx">team</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">};</span>
+<span class="k">export</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Ticket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">team</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">customer</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">subject</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">};</span>
+</code></pre></div>
+
+<p>ওই <code>role</code> type এর মানে হলো <code>"admn"</code> এর মতো একটা টাইপো build এর সময়েই ফেল করবে, sponsor এর সামনে না। <code>tsconfig.json</code> এ <code>"strict": true</code> চালু করো আর চালুই রাখো।</p>
+<p>একটা জিনিসে প্রত্যেক Python ডেভেলপার আটকায়: <strong>কোড চলার সময় TypeScript এর type গায়েব হয়ে যায়।</strong> <code>api&lt;Ticket&gt;("/v1/tickets/T-1")</code> compiler কে বলে কী আশা করতে হবে। সার্ভার আসলে কী পাঠাল, সেটা চেক করে না। তোমার কোডের বাইরে থেকে আসা যেকোনো কিছুর জন্য (যে API তোমার না, একটা form, একটা webhook, model এর output) runtime এও চেক করো, <a href="https://zod.dev">Zod</a> এর মতো একটা schema library দিয়ে। মডিউল 19 এর Pydantic এর মতো একই নিয়ম: যা ঢুকছে সব validate করো।</p>
+<h3 id="react-components-props-state">React: component, props, state<a class="anchor" aria-label="এই অংশের লিংক" href="#react-components-props-state">#</a></h3>
+<p>একটা React component হলো একটা function, যেটা props নেয় আর UI ফেরত দেয়। State হলো এমন ডেটা যেটা বদলায় আর বদলালে UI আবার আঁকা হয়। মোটামুটি এটুকুই। <a href="https://react.dev/learn">React: Learn</a> পড়ো, tic tac toe tutorial আর "Thinking in React" করো, শুরু করার মতো জানা হয়ে যাবে।</p>
+<p>দুটো অভ্যাস যেটা pilot এ ঝামেলা বাঁচায়:</p>
+<ul>
+<li><strong>Component ছোট আর বোকা রাখো।</strong> একটা component fetch করে, তার নিচেরগুলো শুধু দেখায়। <code>labs/web</code> এর টিকেট পেজটা সার্ভারে fetch করে আর নিচের অংশগুলোকে সাদামাটা ডেটা ধরিয়ে দেয়</li>
+<li><strong><code>useEffect</code> কে শেষ উপায় হিসেবে দেখো।</strong> বেশিরভাগ data fetching এর জায়গা সার্ভারে (পরের সেকশন) বা একটা form action এ, পেজ আঁকার পরে চলা কোনো effect এ না</li>
+</ul>
+<h3 id="nextjs-what-runs-where">Next.js: কোনটা কোথায় চলে<a class="anchor" aria-label="এই অংশের লিংক" href="#nextjs-what-runs-where">#</a></h3>
+<p>React অ্যাপ বানানোর সবচেয়ে প্রচলিত উপায় এখন Next.js, আর মডিউল 19 এর reference stack এ এটাই ডিফল্ট। সবচেয়ে জরুরি ধারণা হলো <strong>কিছু কোড চলে সার্ভারে আর কিছু browser এ</strong>, আর বেছে নাও তুমি:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Server Component (ডিফল্ট)</th>
+<th>Client Component (উপরে <code>"use client"</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>চলে</td>
+<td>সার্ভারে, প্রতিটা request এ</td>
+<td>browser এ</td>
+</tr>
+<tr>
+<td>পারে</td>
+<td>cookie পড়তে, secret দিয়ে তোমার API call করতে, database এ query করতে</td>
+<td>state রাখতে, ক্লিকে সাড়া দিতে, <code>useActionState</code> ব্যবহার করতে</td>
+</tr>
+<tr>
+<td>পারে না</td>
+<td>ক্লিকে সাড়া দিতে বা state রাখতে</td>
+<td>secret দেখতে। এর ভেতরের সবকিছুই public</td>
+</tr>
+<tr>
+<td><code>labs/web</code> এ</td>
+<td><code>app/tickets/page.tsx</code> ইউজার আর টিকেটগুলো fetch করে</td>
+<td><code>draft-panel.tsx</code>, বাটন আর ড্রাফটের বক্স</td>
+</tr>
+</tbody>
+</table></div>
+<p>তারপর আরও তিনটা জিনিস:</p>
+<ul>
+<li><strong>Server Actions</strong> (<code>"use server"</code>): এমন function যেটা browser call করতে পারে, যেমন একটা form এর submit। Login, logout আর "রিপ্লাই ড্রাফট করো" সবগুলোই <a href="https://github.com/arafatomer66/FDE/blob/main/labs/web/app/actions.ts"><code>app/actions.ts</code></a> এ Server Action। এগুলো আসলে সুন্দর syntax ওয়ালা public endpoint, তাই অন্য যেকোনো endpoint এর মতোই এদের input validate করো</li>
+<li><strong>Route মানে folder।</strong> <code>app/tickets/[id]/page.tsx</code> হলো <code>/tickets/T-1001</code></li>
+<li><strong><code>proxy.ts</code></strong> একটা পেজ render হওয়ার আগে চলে। Next.js 16 এটার নাম <code>middleware.ts</code> থেকে বদলেছে, তাই কাস্টমারদের repo তে দুটো নামই দেখবে। এটা দ্রুত redirect এর জন্য ব্যবহার করো, তোমার একমাত্র security চেক হিসেবে না (নিচে এ নিয়ে আরও আছে)</li>
+</ul>
+<h3 id="tailwind-and-shadcnui-looking-decent-fast">Tailwind আর shadcn/ui: তাড়াতাড়ি দেখতে ভদ্রস্থ<a class="anchor" aria-label="এই অংশের লিংক" href="#tailwind-and-shadcnui-looking-decent-fast">#</a></h3>
+<p>pilot এর সময় CSS এ খরচ করা কারো উচিত না। <strong>Tailwind</strong> দিয়ে markup এর ভেতরেই class দিয়ে style করা যায় (<code>rounded-md border px-4</code>), তাই মিলিয়ে রাখার মতো কোনো stylesheet থাকে না। <strong>shadcn/ui</strong> install করার মতো কোনো library না। এটা ভালো, accessible কিছু component এর একটা সেট, যেগুলো একটা CLI সাদামাটা ফাইল হিসেবে তোমার repo তে কপি করে দেয়। ওগুলোর মালিক তুমি, তাই কাস্টমার এর brand এর সাথে মেলানো মানে একটা ফাইল এডিট করা, কোনো theme API এর সাথে যুদ্ধ না।</p>
+<p><code>labs/web/components/ui/</code> এ এরকম তিনটা আছে (Button, Card, Input), একই স্টাইলে হাতে লেখা, যাতে দেখতে পাও এখানে কোনো জাদু নেই। আসল প্রজেক্টে <code>npx shadcn@latest init</code> আর তারপর <code>npx shadcn@latest add button</code> তোমার হয়ে কাজটা করে দেয়।</p>
+<h3 id="accessibility-the-minimum">Accessibility, একদম ন্যূনতম<a class="anchor" aria-label="এই অংশের লিংক" href="#accessibility-the-minimum">#</a></h3>
+<p>কাস্টমার এর ইউজারদের মধ্যে screen reader বা keyboard ব্যবহার করা মানুষ থাকতে পারে, আর কিছু কাস্টমার এটা চেক করে। ন্যূনতমটুকুর খরচ প্রায় শূন্য:</p>
+<ul>
+<li>প্রতিটা input এর একটা <code>&lt;label&gt;</code> আছে</li>
+<li>Error এ <code>role="alert"</code>, যাতে screen reader সেটা পড়ে শোনায়</li>
+<li>সবকিছু Tab আর Enter দিয়ে চলে, আর focus চোখে পড়ে (<code>focus-visible:</code> style)</li>
+<li>বাটন হলো <code>&lt;button&gt;</code>, লিংক হলো <code>&lt;a&gt;</code>। click handler লাগানো কোনো <code>&lt;div&gt;</code> না</li>
+</ul>
+<h2 id="where-the-token-lives">Token টা কোথায় থাকে<a class="anchor" aria-label="এই অংশের লিংক" href="#where-the-token-lives">#</a></h2>
+<p>frontend এর সিদ্ধান্তগুলোর মধ্যে security র দিক থেকে এটাই সবচেয়ে ভারী, আর এটাই আমি সবচেয়ে বেশি ভুলভাবে করা দেখি:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>কোথায়</th>
+<th>কী ভুল হয়</th>
+<th>ব্যবহার করবে?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>localStorage</code></td>
+<td>পেজের যেকোনো script এটা পড়তে পারে। একটা XSS বাগ, একটা compromised npm package, আর token টা হাওয়া</td>
+<td>না</td>
+</tr>
+<tr>
+<td>সাধারণ একটা cookie</td>
+<td>একই কথা: <code>document.cookie</code> এটা পড়তে পারে</td>
+<td>না</td>
+</tr>
+<tr>
+<td><strong>httpOnly cookie</strong></td>
+<td>JavaScript এটা পড়তে পারে না। browser নিজে থেকেই এটা পাঠায়, তাই SameSite আর CSRF নিয়ে সাবধান থাকতে হয় (নিচে)</td>
+<td>হ্যাঁ</td>
+</tr>
+<tr>
+<td><strong>httpOnly cookie + backend for frontend</strong></td>
+<td>browser শুধু তোমার Next.js সার্ভারের সাথে কথা বলে। cookie টা রাখে ওই সার্ভার, আর token দিয়ে API call করে</td>
+<td>হ্যাঁ, আর <code>labs/web</code> এটাই করে</td>
+</tr>
+</tbody>
+</table></div>
+<div class="codehilite"><pre><span></span><code>browser ──cookie──▶ Next.js server ──Bearer token──▶ lab 15 ──▶ model
+         (httpOnly)                                   (checks every call)
+</code></pre></div>
+
+<p><a href="https://github.com/arafatomer66/FDE/blob/main/labs/web/lib/session.ts"><code>lib/session.ts</code></a> এর cookie সেটিং, আর কেন:</p>
+<div class="codehilite"><pre><span></span><code><span class="nx">store</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="s2">"session"</span><span class="p">,</span><span class="w"> </span><span class="nx">token</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">httpOnly</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="p">,</span><span class="w">                                   </span><span class="c1">// document.cookie can't see it</span>
+<span class="w">  </span><span class="nx">secure</span><span class="o">:</span><span class="w"> </span><span class="kt">process.env.NODE_ENV</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"production"</span><span class="p">,</span><span class="w">    </span><span class="c1">// https only once deployed</span>
+<span class="w">  </span><span class="nx">sameSite</span><span class="o">:</span><span class="w"> </span><span class="s2">"lax"</span><span class="p">,</span><span class="w">                                  </span><span class="c1">// not sent on cross site POSTs</span>
+<span class="w">  </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="s2">"/"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">maxAge</span><span class="o">:</span><span class="w"> </span><span class="kt">maxAgeSeconds</span><span class="p">,</span><span class="w">                            </span><span class="c1">// dies with the token</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p>একটা বাড়তি সুবিধা: browser যেহেতু কখনো সরাসরি ল্যাব 15 কে call করে না, ল্যাব 15 এর কোনো CORS setup ই লাগে না, আর ওর URL পেজে কখনো দেখা যায় না।</p>
+<h2 id="three-checks-every-request">তিনটা চেক, প্রতিটা request এ<a class="anchor" aria-label="এই অংশের লিংক" href="#three-checks-every-request">#</a></h2>
+<p>মানুষ "auth" বলে তিনটা আলাদা প্রশ্ন বোঝায়। এগুলো আলাদা রাখো, কারণ প্রতিটা নিজের মতো করে ফেল করে:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>চেক</th>
+<th>প্রশ্ন</th>
+<th>ল্যাব 15 এ</th>
+<th>ফেল করলে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Authentication</strong></td>
+<td>তুমি কে?</td>
+<td>middleware token চেক করে</td>
+<td>401</td>
+</tr>
+<tr>
+<td><strong>Authorisation</strong></td>
+<td>তোমার role কী কী করতে পারে?</td>
+<td>draft route এ <code>require_role("agent")</code></td>
+<td>403</td>
+</tr>
+<tr>
+<td><strong>Object level</strong></td>
+<td>তুমি কি <em>এই</em> record টা ছুঁতে পারো?</td>
+<td><code>can_see(user, ticket)</code>, টিমের চেক</td>
+<td>404</td>
+</tr>
+</tbody>
+</table></div>
+<p>তিন নম্বরটাতেই আসল breach গুলো হয়। তোমার login নিখুঁত, role ঠিকঠাক, অথচ <code>/v1/tickets/T-1003</code> অন্য টিমের একটা টিকেট ফেরত দেয়, কারণ কোড id ধরে খুঁজেছে কিন্তু কখনো জিজ্ঞেস করেনি ওটা কার। OWASP তাদের <a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/">API security top 10</a> এ এটাকে এক নম্বরে রেখেছে, broken object level authorisation নামে। AI pilot এ এটা আরও খারাপ, কারণ একই চেক না থাকায় model এমন record পড়ে ফেলে যেটা ইউজার পারত না, তারপর ইউজারের জন্য সেটার সারাংশ বানিয়ে দেয়।</p>
+<p>ল্যাব 15 কীভাবে এটা ভুল করা কঠিন বানায়:</p>
+<ul>
+<li><strong>Deny by default।</strong> একটা middleware প্রতিটা <code>/v1</code> path পাহারা দেয়। একটা route public হয় শুধু তখনই, যদি <code>PUBLIC_PATHS</code> এ ওর নাম থাকে। আগামী মাসে যে নতুন route যোগ করবে, সে মনে করে চাওয়া ছাড়াই সুরক্ষা পেয়ে যাবে। <code>test_every_v1_route_needs_a_token_unless_listed_public</code> প্রতিটা route ঘুরে দেখে, আর কোনোটা token ছাড়া উত্তর দিলে ফেল করে</li>
+<li><strong>এক নিয়ম, এক জায়গা।</strong> কে একটা টিকেট দেখবে সেটা ঠিক করে শুধু <code>can_see()</code>। তালিকা দেখানো, পড়া আর ড্রাফট করা, সবাই এটাকেই call করে</li>
+<li><strong>403 না, 404</strong>, এমন টিকেটের জন্য যেটা তুমি দেখতে পারো না। 403 একজন attacker কে বলে দেয় "এই id আছে, চেষ্টা চালিয়ে যাও"</li>
+<li><strong>ডেটার সার্ভারের কপি।</strong> <code>POST /v1/tickets/{id}/draft</code> শুধু id নেয়। টিকেটের লেখা আসে সার্ভার থেকে, তাই কেউ নিজের টাইপ করা কথার ওপর ড্রাফট বানিয়ে সেটা একটা আসল টিকেটের নামে জমা দিতে পারে না</li>
+<li><strong>চেক চলে model call এর আগে।</strong> ফিরিয়ে দেওয়া request এর কোনো খরচ নেই। টেস্টগুলো প্রমাণ করে fake model কে কখনো call করা হয়নি</li>
+</ul>
+<p>আর browser এ: একজন viewer এর কাছ থেকে draft বাটন লুকানো ইউজারের সুবিধার জন্য, security র জন্য না। web app টা বাটন লুকায়, আর ল্যাব 15 তবুও viewer কে ফিরিয়ে দেয়। <code>proxy.ts</code> এর বেলাতেও একই: কোনো cookie ই না থাকলে ও তোমাকে redirect করে, কিন্তু একটা valid token আর একটা মরা token এর পার্থক্য ও বুঝতে পারে না, আর চেষ্টাও করে না। <strong>API প্রতিটা call চেক করে। ওর সামনের সবকিছু শুধু সুবিধার জন্য।</strong></p>
+<h2 id="sessions-tokens-and-jwts">Session, token আর JWT<a class="anchor" aria-label="এই অংশের লিংক" href="#sessions-tokens-and-jwts">#</a></h2>
+<p>কেউ sign in করার পর সে কে সেটা মনে রাখার দুটো প্রচলিত উপায়:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Server session</th>
+<th>Signed token (JWT)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>client এর কাছে কী থাকে</td>
+<td>একটা random id</td>
+<td>claim গুলো নিজেই, signed</td>
+</tr>
+<tr>
+<td>সার্ভার রাখে</td>
+<td>প্রতি session এ একটা row</td>
+<td>কিছুই না, তত্ত্বে</td>
+</tr>
+<tr>
+<td>Sign out, "Rina র সব session শেষ করো"</td>
+<td>row টা মুছে দাও, হয়ে গেল</td>
+<td>পারবে না, expire হওয়া পর্যন্ত, যদি না একটা তালিকা রাখো</td>
+</tr>
+<tr>
+<td>প্রতিটা request এ</td>
+<td>একটা lookup</td>
+<td>signature চেক</td>
+</tr>
+</tbody>
+</table></div>
+<p>ল্যাব 15 ইচ্ছা করেই দুটোই ব্যবহার করে, কারণ বেশিরভাগ আসল সিস্টেম শেষমেশ এটাতেই গিয়ে দাঁড়ায়। token টা একটা JWT, যাতে তুমি format টা দেখতে পাও, আর এর ভেতরে একটা session id (<code>sid</code>) থাকে যেটা সার্ভার প্রতিটা request এ চেক করে। এতে logout সত্যিকারের হয়: <code>test_logout_kills_the_token_at_once</code>।</p>
+<p>ল্যাব 15 এ <code>sign_jwt</code> আর <code>verify_jwt</code> খুলে একবার পড়ে নাও। একটা JWT হলো তিনটা base64url অংশ, <code>header.payload.signature</code>, আর যেগুলো জরুরি:</p>
+<ul>
+<li><strong>Payload signed, encrypted না।</strong> token যার হাতে আছে, সে-ই এটা পড়তে পারে। ল্যাব 15 এর offline demo একটা print করে দেখায়। তাই ওখানে কোনো secret বা ব্যক্তিগত ডেটা না</li>
+<li><strong>Algorithm নিজে ঠিক করো।</strong> token এর নিজের <code>alg</code> header কে কখনো বিশ্বাস কোরো না। <code>"alg": "none"</code> হলো ক্লাসিক attack, আর <code>test_alg_none_is_refused</code> সেটা ধরে</li>
+<li><strong><code>exp</code>, <code>iss</code> আর <code>aud</code> চেক করো।</strong> অন্য সার্ভিসের জন্য issue করা token এখানে ফেল করতেই হবে</li>
+<li><strong>ছোট রাখো।</strong> ল্যাব 15 এ 15 মিনিট। ওর পেছনের session টা পুরো একটা কর্মদিবস চলতে পারে</li>
+<li><strong>ভেতরে role রেখো না।</strong> ল্যাব 15 role টা প্রতিবার ইউজারের record থেকে নতুন করে পড়ে, তাই কারো পদ নামিয়ে দিলে সেটা সাথে সাথে কার্যকর হয়। <code>test_a_demotion_takes_effect_without_a_new_token</code></li>
+<li><strong>দুর্বল key ফিরিয়ে দাও।</strong> <code>AUTH_SECRET</code> 32 byte এর কম হলে ল্যাব 15 চালুই হয় না, কারণ ওই key যার হাতে আছে সে একটা admin token বানিয়ে ফেলতে পারে</li>
+</ul>
+<p>JWT এর কোড আমি হাতে লিখেছি যাতে তুমি পড়তে পারো। আসল প্রজেক্টে একটা maintained library ব্যবহার করো (PyJWT, joserfc, বা TypeScript এ <code>jose</code>), বা আরও ভালো, token issue করার কাজটা কাস্টমার এর identity provider কে করতে দাও।</p>
+<h2 id="passwords-if-you-must">Password, যদি লাগেই<a class="anchor" aria-label="এই অংশের লিংক" href="#passwords-if-you-must">#</a></h2>
+<p>সাধারণত তোমার password থাকারই কথা না (পরের সেকশন)। যখন একটা pilot এ সত্যিই লাগে, একটা demo environment এর জন্য বা identity provider নেই এমন ছোট একটা কাস্টমার এর জন্য, তখন ল্যাব 15 ন্যূনতমটুকু দেখায়:</p>
+<ul>
+<li><strong>ধীর, salted function দিয়ে hash করো:</strong> ল্যাব 15 এ scrypt, Argon2id ও ভালো। শুধু SHA 256 কখনো না, উল্টানো যায় এমন কিছু কখনো না। <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP password storage cheat sheet</a> এ এখনকার সেটিং আছে</li>
+<li><strong>অজানা ইউজার আর ভুল password এর জন্য একই মেসেজ।</strong> আর অজানা ইউজারের জন্যও কিছু একটা hash করো, যাতে উত্তর আসার সময় দেখেও ব্যাপারটা ধরা না যায়</li>
+<li><strong>বারবার ব্যর্থ হলে lock করো।</strong> ল্যাব 15 এ 15 মিনিটে পাঁচবার। username টা lock করো, আর production এ load balancer এ IP ধরে rate limit ও করো</li>
+<li><strong>Password কখনো log কোরো না,</strong> ব্যর্থ হওয়াটাও না। মানুষ হরদম username এর বক্সে নিজের password টাইপ করে ফেলে</li>
+</ul>
+<h2 id="sign-in-with-your-company-account">কোম্পানির account দিয়ে sign in<a class="anchor" aria-label="এই অংশের লিংক" href="#sign-in-with-your-company-account">#</a></h2>
+<p>কাস্টমাররা আসলে যা চায়: ওদের স্টাফ যে account আগে থেকে ব্যবহার করে সেটা দিয়েই ঢুকবে: Microsoft Entra ID, Okta, Google Workspace। এটা হলো OpenID Connect (OIDC), যেটা OAuth 2 এর ওপর বসে। ল্যাব 15 যেভাবে flow টা চালায়:</p>
+<ol>
+<li>ইউজার "Sign in with Tidewell" এ ক্লিক করে। তোমার সার্ভার একটা random <code>state</code> আর একটা PKCE জোড়া বানায়: একটা গোপন <code>code_verifier</code> আর তার SHA 256 <code>code_challenge</code>। দুটোই রেখে দেয়, আর challenge আর state দিয়ে ইউজারকে identity provider এর কাছে পাঠায়</li>
+<li>ইউজার identity provider এর নিজের পেজে sign in করে। তোমার অ্যাপ কখনো তার password দেখে না</li>
+<li>identity provider browser কে তোমার callback এ ফেরত পাঠায়, একবার ব্যবহারযোগ্য একটা <code>code</code> আর একই <code>state</code> সহ</li>
+<li>তোমার সার্ভার চেক করে <code>state</code> টা ওর নিজের issue করা কি না (এতে কেউ তোমার ইউজারের ওপর নিজের sign in বসিয়ে দিতে পারে না), তারপর code আর verifier দিয়ে ইউজারের পরিচয়টা নিয়ে নেয়</li>
+<li>তুমি <code>email_verified</code> চেক করো, মিলে যায় এমন সেই ইউজারকে খুঁজে বের করো <strong>যে আগে থেকেই তোমার অ্যাপে আছে</strong>, আর একটা session শুরু করো</li>
+</ol>
+<p>PKCE ই একটা চুরি যাওয়া code কে অকেজো বানায়: code যার হাতে, তার verifier ও লাগবে, আর সেটা কখনো তোমার সার্ভার ছেড়ে যায়নি। <code>test_a_stolen_code_without_the_verifier_is_useless</code> এটা দেখায়। <a href="https://datatracker.ietf.org/doc/html/rfc9700">RFC 9700</a>, এখনকার OAuth security পরামর্শ, mobile আর single page অ্যাপের মতো public client এর জন্য PKCE বাধ্যতামূলক করে, আর client secret ওয়ালা server side অ্যাপের জন্যও এটা recommend করে।</p>
+<p>একজন FDE এর জন্য 5 নম্বর ধাপটাই সবচেয়ে জরুরি: <strong>identity provider প্রমাণ করে কেউ কে। তোমার অ্যাপে সে কী করতে পারবে, সেটা ঠিক করে না।</strong> ল্যাব 15 এমন verified email ফিরিয়ে দেয় যার কোনো account নেই (<code>test_unknown_or_unverified_emails_get_no_account</code>)। আসল deployment এ তুমি কাস্টমার এর group গুলোকে তোমার role এর সাথে ম্যাপ করো ("Support Agents" group → agent), আর সেই ম্যাপিং ওদের IT টিমের সাথে লিখিতভাবে ঠিক করে নাও।</p>
+<p>বড় কাস্টমারদের কাছে যা সামনে পড়বে:</p>
+<ul>
+<li>পুরনো enterprise এ OIDC এর বদলে <strong>SAML</strong>। একই ধারণা, JSON এর বদলে XML। library বা সার্ভিস ব্যবহার করো, কখনো নিজে হাতে বানাতে যেও না</li>
+<li><strong>SCIM</strong>, যাতে কাস্টমার এর IT নিজেদের দিক থেকে তোমার অ্যাপে ইউজার যোগ করে আর সরায়। কেউ চলে গেলে সেদিনই তার access চলে যায়। security রিভিউয়াররা এটা নিয়ে প্রশ্ন করে</li>
+<li><strong>MFA</strong> হলো identity provider এর কাজ, ওদেরটা ব্যবহার করার এটা আরও একটা কারণ</li>
+</ul>
+<p>কোন library বা সার্ভিস: Next.js অ্যাপের জন্য <a href="https://authjs.dev">Auth.js</a> আর <a href="https://www.better-auth.com/docs">Better Auth</a> open source, আর OIDC, session আর cookie এর খুঁটিনাটি সামলায়। Hosted সার্ভিসগুলোতে (Auth0, Clerk, WorkOS আর অন্যরা) টাকা লাগে আর কয়েক সপ্তাহ বাঁচে, আর WorkOS আর Auth0 বানানোই হয়েছে enterprise SSO আর SCIM ঘিরে। কাস্টমার এর আগে থেকেই identity provider থাকলে প্রশ্ন শুধু এটুকু, তুমি ওটার সাথে কীভাবে জুড়বে। একটা pilot এর জন্য নিজের identity provider বানাতে যেও না।</p>
+<h2 id="csrf-cors-and-xss-in-one-table">CSRF, CORS আর XSS এক টেবিলে<a class="anchor" aria-label="এই অংশের লিংক" href="#csrf-cors-and-xss-in-one-table">#</a></h2>
+<p>তিনটা acronym যেগুলো সবসময় গুলিয়ে যায়:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>এটা কী</th>
+<th><code>labs/web</code> এ কী এটা থামায়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>XSS</strong></td>
+<td>কেউ তোমার পেজে নিজের script চালিয়ে ফেলে</td>
+<td>React ডিফল্টভাবে text escape করে। model এর output বা ইউজারের লেখা দিয়ে কখনো <code>dangerouslySetInnerHTML</code> ব্যবহার কোরো না। token টা httpOnly, তাই কাজ করা একটা XSS ও এটা পড়তে পারে না</td>
+</tr>
+<tr>
+<td><strong>CSRF</strong></td>
+<td>অন্য একটা সাইট ইউজারের browser কে দিয়ে তোমার সাইটে একটা request পাঠায়, cookie সহ</td>
+<td>cookie তে <code>SameSite=Lax</code>। Next.js ও সেই Server Action গুলো ফিরিয়ে দেয় যাদের <code>Origin</code> host এর সাথে মেলে না। আমি টেস্ট করেছি: <code>Origin: https://evil.example</code> দিয়ে একটা POST বাতিল হয়ে যায়</td>
+</tr>
+<tr>
+<td><strong>CORS</strong></td>
+<td>অন্য কোন সাইটের JavaScript তোমার API call করতে পারবে, তার browser এর নিয়ম</td>
+<td>কিছুই লাগে না: browser কখনো ল্যাব 15 কে call করে না। তোমার API কে যদি browser থেকে call করতেই হয়, ঠিক ঠিক origin গুলোর তালিকা দাও। credential সহ কখনো <code>*</code> না</td>
+</tr>
+</tbody>
+</table></div>
+<p>XSS এর মধ্যে model এর output এর কথা আলাদা করে বলা দরকার। একটা model কে কথা বলে <code>&lt;script&gt;</code> বা একজন attacker এর সাইটের markdown লিংক লেখানো যায় (মডিউল 12, prompt injection)। model এর লেখা text হিসেবে render করো। markdown render করলে এমন renderer ব্যবহার করো যেটা HTML ছেঁটে ফেলে, আর লিংক কোথায় যাচ্ছে চেক করো।</p>
+<h2 id="lab-15-and-the-web-app-step-by-step">ল্যাব 15 আর web app, ধাপে ধাপে<a class="anchor" aria-label="এই অংশের লিংক" href="#lab-15-and-the-web-app-step-by-step">#</a></h2>
+<ol>
+<li><code>python 15_auth.py --offline</code> চালাও আর output টা উপর থেকে নিচ পর্যন্ত পড়ো। প্রতিটা লাইন উপরের একটা নিয়ম</li>
+<li><code>python -m pytest tests/test_auth.py</code> চালাও। 47টা টেস্ট, offline। টেস্টের নামগুলো একটা checklist হিসেবে পড়ো</li>
+<li>ল্যাব 15 চালু করো <code>--serve-offline</code> দিয়ে আর web app চালু করো <code>npm run dev</code> দিয়ে (<a href="https://github.com/arafatomer66/FDE/blob/main/bn/labs/web/README.md">labs/web README</a>)। চারজন ইউজারের প্রত্যেকে হিসেবে sign in করো আর ওই README এর তালিকাটা চেষ্টা করো</li>
+<li>web app টা এই ক্রমে পড়ো: <code>lib/session.ts</code>, <code>lib/api.ts</code>, <code>app/actions.ts</code>, <code>app/tickets/page.tsx</code>, <code>app/tickets/[id]/draft-panel.tsx</code>। সব মিলিয়ে প্রায় 400 লাইন</li>
+<li>ইচ্ছা করে একটা জিনিস ভাঙো আর দেখো একটা টেস্ট সেটা ধরছে। <code>visible_ticket</code> থেকে <code>can_see</code> চেকটা মুছে দাও, টেস্টগুলো আবার চালাও, তারপর আবার বসিয়ে দাও</li>
+</ol>
+<h2 id="the-auth-part-of-a-security-review">security রিভিউয়ের auth অংশ<a class="anchor" aria-label="এই অংশের লিংক" href="#the-auth-part-of-a-security-review">#</a></h2>
+<p>কাস্টমার এর security টিম যখন তাদের questionnaire পাঠায় (মডিউল 23), এই auth প্রশ্নগুলোর উত্তর তোমার এক লাইনে দিতে পারা উচিত, পেছনে কোড সহ:</p>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/26-frontend-and-auth.html#a5ae2a52" ><span>ইউজাররা কীভাবে sign in করে? ওদের identity provider দিয়ে, OIDC বা SAML এর মাধ্যমে, MFA ওদের দিকে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/26-frontend-and-auth.html#4f6b7135" ><span>ইউজার কীভাবে যোগ হয় আর সরানো হয়? SCIM, বা একজন নির্দিষ্ট admin, আর সরানো কত দ্রুত কার্যকর হয়</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/26-frontend-and-auth.html#7df5095c" ><span>একজন ইউজার কী দেখতে পারবে, সেটা কী ঠিক করে? ওদের group থেকে ম্যাপ করা role, সাথে object level নিয়ম, লিখিত</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/26-frontend-and-auth.html#cfed3f9b" ><span>browser এ token কোথায় রাখা হয়? httpOnly, Secure, SameSite cookie তে। কখনো localStorage এ না</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/26-frontend-and-auth.html#d3826bc6" ><span>session কতক্ষণ চলে, আর একটা শেষ করা যায়? মেয়াদ, আর revocation এর রাস্তা</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/26-frontend-and-auth.html#f8628778" ><span>প্রতিটা endpoint কি authenticated? Deny by default, সাথে যে টেস্ট সেটা প্রমাণ করে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/26-frontend-and-auth.html#59c7d699" ><span>AI কি এমন ডেটা পড়তে পারে যেটা ইউজার পারে না? না: retrieval আর tool চলে ইউজার হিসেবেই, একই object level চেক সহ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/26-frontend-and-auth.html#733df4b6" ><span>secret গুলো কোথায়? একটা secret store এ, rotate করা, কখনো repo তে বা frontend bundle এ না</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/26-frontend-and-auth.html#9dc5a5b2" ><span>কী log হয়? sign in, ব্যর্থতা আর permission denial, log এ কোনো password বা token ছাড়া</li>
+</ul>
+<h2 id="practice">হাতে কলমে<a class="anchor" aria-label="এই অংশের লিংক" href="#practice">#</a></h2>
+<ol>
+<li>ল্যাব 15 এ একজন <code>lead</code> ইউজার যোগ করো, যে দুটো টিম দেখতে পারে। <strong>জমা দেবে:</strong> <code>can_see</code> এর বদলটা, তিনটা নতুন টেস্ট (দুটো টিমই দেখে, তৃতীয়টা এখনো দেখে না, দুটোতেই ড্রাফট করতে পারে), আর পুরো suite পাস</li>
+<li><code>labs/web</code> এ "কোম্পানির account দিয়ে sign in" জুড়ে দাও। একটা বাটন যোগ করো যেটা <code>/v1/auth/oidc/start</code> কে call করে, আর একটা <code>app/auth/callback/route.ts</code> যেটা <code>code</code> আর <code>state</code> ল্যাব 15 কে পাঠায় আর cookie সেট করে। identity provider এর পেজের বদলি হিসেবে <code>FakeIdP.sign_in</code> ব্যবহার করো। <strong>জমা দেবে:</strong> শুরু থেকে শেষ পর্যন্ত চলা flow টা, সাথে একটা নোট যে আসল Entra ID বা Okta tenant এ কী কী বদলায় (discovery URL, client registration, redirect URI)</li>
+<li><code>lib/api.ts</code> এ Zod validation যোগ করো, যাতে ল্যাব 15 এর একটা বিকৃত response কোনো component এর ভেতরে কোথাও crash না হয়ে একটা পরিষ্কার error হয়। <strong>জমা দেবে:</strong> schema টা, আর ল্যাব 15 কে দিয়ে <code>subject</code> ছাড়া একটা টিকেট ফেরত দেওয়ালে যে error আসে তার একটা স্ক্রিনশট</li>
+<li>একটা Playwright টেস্ট লেখো (দেখো <a href="https://playwright.dev/docs/intro">Playwright: getting started</a>): rina হিসেবে sign in করো, <code>/tickets/T-1003</code> খোলো, not found পেজ আশা করো। তারপর omar হিসেবে sign in করো আর আশা করো কোনো draft বাটন নেই। <strong>জমা দেবে:</strong> টেস্ট ফাইলটা আর একটা পাস করা run</li>
+<li>উপরের security রিভিউ checklist টা পূরণ করো এমন একটা আসল বা কাল্পনিক কাস্টমার এর জন্য, যারা Okta ব্যবহার করে আর যাদের তিনটা টিমে 300 জন support agent আছে। <strong>জমা দেবে:</strong> এক পেজ, প্রতিটা লাইনের উত্তর সহ, আর যে অংশগুলোর জন্য ওদের IT টিমকে লাগবে সেগুলো চিহ্ন দেওয়া</li>
+</ol>
+<h2 id="check-yourself">নিজেকে যাচাই করো<a class="anchor" aria-label="এই অংশের লিংক" href="#check-yourself">#</a></h2>
+<ol>
+<li>একজন ডেভেলপার access token রাখে <code>localStorage</code> এ, "কারণ CORS নিয়ে cookie টা ঝামেলা করছিল"। ঝুঁকিটা কী, আর তুমি কী পরামর্শ দেবে?</li>
+<li>তোমার login চলে, role চলে, তবুও একজন pen tester অন্য এক কাস্টমার এর invoice পড়ে ফেলে। সম্ভবত কী বাদ পড়েছে, আর এটা যাতে আবার না হয় তার জন্য কী করবে?</li>
+<li>অন্য টিমের টিকেটের জন্য ল্যাব 15 কেন 403 না দিয়ে 404 দেয়?</li>
+<li>কাস্টমার তোমাকে logout বন্ধ করে দিতে বলে, "কারণ JWT তো এমনিতেও revoke করা যায় না"। তোমার উত্তর কী?</li>
+<li>sponsor চায় verified কোম্পানি email আছে এমন যে কেউ নিজে থেকেই sign in করতে পারুক। এতে সমস্যা কী, আর তুমি কী প্রস্তাব দেবে?</li>
+<li>তোমার Next.js <code>proxy.ts</code> session cookie আছে কি না চেক করে। এক সহকর্মী বলে access control তো এতেই হয়ে গেল। কেন হয়নি?</li>
+<li>pilot এর জন্য কখন Auth.js বা Better Auth এর বদলে একটা hosted auth সার্ভিস বেছে নেবে?</li>
+</ol>
+<details>
+<summary>উত্তর দেখো</summary>
+<ol>
+<li>পেজের যেকোনো script <code>localStorage</code> পড়তে পারে: একটা XSS বাগ বা একটা খারাপ npm dependency, আর প্রত্যেক ইউজারের token চুরি হয়ে যেতে পারে। token টা একটা httpOnly, Secure, SameSite cookie তে সরাও, আর সম্ভব হলে মাঝখানে একটা backend for frontend বসাও, যাতে browser কখনো সরাসরি API call না করে আর CORS এর সমস্যাটাই না থাকে।</li>
+<li>object level চেক: কোড id ধরে invoice টা এনেছে, কিন্তু জিজ্ঞেস করেনি ওটা caller এর কি না। এক জায়গায় ঠিক করো (একটাই "এই ইউজার কি এই record দেখতে পারে" function, যেটার ভেতর দিয়ে প্রতিটা read যায়), আর একটা টেস্ট যোগ করো যেটা id নেয় এমন প্রতিটা endpoint এ অন্য কাস্টমার এর id দিয়ে চেষ্টা করে, যাতে পরের endpoint টা এটা এড়িয়ে যেতে না পারে।</li>
+<li>403 caller কে বলে দেয় টিকেটটা আছে, তাই সে চেষ্টা করে করে কোন id গুলো আসল তার একটা ম্যাপ বানাতে পারে। 404 "নেই" আর "তোমার না" দুটোর জন্য একই উত্তর দেয়। টেস্টটা চেক করে দুটো রিপ্লাই হুবহু এক কি না।</li>
+<li>শুধু একটা JWT কে revoke করা যায় না, আর ঠিক এজন্যই ল্যাব 15 এর ভেতরে একটা session id রাখে আর প্রতিটা request এ সেটা চেক করে। logout এ সত্যিই session শেষ হতে হবে, নইলে চুরি যাওয়া বা শেয়ার করা একটা ল্যাপটপ token expire হওয়া পর্যন্ত access রেখে দেয়। logout রাখো, token ছোট রাখো, আর কেউ চলে গেলে তার সব session শেষ করার একটা উপায় রাখো।</li>
+<li>কেউ কে সেটা প্রমাণ হওয়া মানে অনুমতি না। একটা verified email কোনো contractor এর হতে পারে, অন্য department এর কারো হতে পারে, বা এমন কারো যাকে offboard করে ফেলার কথা ছিল। ইউজারদের আগে থেকে provision করো (pilot এ হাতে, পরে SCIM দিয়ে), identity provider এর group গুলো role এর সাথে ম্যাপ করো, আর তালিকায় নেই এমন যে কাউকে ফিরিয়ে দাও।</li>
+<li>এটা শুধু চেক করে কোনো একটা cookie আছে কি না। একটা valid token আর একটা expired, revoke করা বা জাল token এর পার্থক্য এটা বুঝতে পারে না, আর ইউজার কোন record দেখতে পারবে সে ব্যাপারে কিছুই বলে না। আসল চেকগুলো (token, role, object) হতে হবে API তে, প্রতিটা call এ। proxy শুধু login পেজে একটা দ্রুত redirect।</li>
+<li>যখন কাস্টমার এর শিগগিরই enterprise SSO বা SCIM লাগবে, যখন তুমি চলে যাওয়ার পর টিমের কারোরই auth maintain করার কথা না, বা যখন বাঁচানো সপ্তাহগুলোর দাম মাসিক খরচের চেয়ে বেশি। কয়েকজন ইউজার আর কোনো identity provider ছাড়া একটা demo র জন্য একটা library ই যথেষ্ট। যেভাবেই করো, একটা pilot এর জন্য কখনো নিজের identity provider বানাতে যেও না।</li>
+</ol>
+</details>
+<h2 id="real-world">সত্যি ঘটনা থেকে<a class="anchor" aria-label="এই অংশের লিংক" href="#real-world">#</a></h2>
+<ul>
+<li>2019 এ KrebsOnSecurity <a href="https://krebsonsecurity.com/2019/05/first-american-financial-corp-leaked-hundreds-of-millions-of-title-insurance-records/">রিপোর্ট করেছিল</a> যে First American Financial এর website প্রায় 885 million ডকুমেন্ট খোলা রেখে দিয়েছিল, কিছুতে bank account নম্বর সহ। একটা ডকুমেন্টের লিংক যার কাছে ছিল, সে URL এর একটা অঙ্ক বদলে অন্যগুলো পড়তে পারত, আর কোনো sign in লাগত না। এটা একটা বাদ পড়া object level চেক, ঠিক যেটা আটকানোর জন্য <code>can_see</code> আছে</li>
+<li>একটা কোম্পানির AI কাস্টমারদের যা বলে তার দায় কোম্পানির, এর মধ্যে AI এমন কিছু দেখতে পেলে যেটা ইউজারের দেখার কথা না, সেটাও পড়ে। দেখো <a href="../../bn/real-world.html#6-air-canada-pays-for-its-chatbot">Real world #6</a></li>
+<li>একটা agent কে কাজের দরকারের চেয়ে বেশি access দিলে শেষটা খারাপ হয়। ইউজারদের বেলাতেও একই least privilege ধারণা খাটে। দেখো <a href="../../bn/real-world.html#9-a-coding-agent-deletes-production">Real world #9</a></li>
+</ul>
+<h2 id="youre-done-when">কখন বুঝবে শেষ<a class="anchor" aria-label="এই অংশের লিংক" href="#youre-done-when">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/26-frontend-and-auth.html#ea70ec5f" ><span>ল্যাব 15 আর ওর web app চালিয়েছ, চারজন ইউজারের প্রত্যেকে হিসেবে sign in করেছ, আর এই মডিউলের প্রতিটা নিয়ম ঘটতে দেখেছ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/26-frontend-and-auth.html#6785d703" ><span>authentication, authorisation আর object level চেক বোঝাতে পারো, প্রতিটার ফেল করার একটা উদাহরণ সহ</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/26-frontend-and-auth.html#a7929028" ><span>browser এ একটা token কোথায় থাকা উচিত আর কেন, না দেখেই বলতে পারো</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/26-frontend-and-auth.html#93add052" ><span>ল্যাব 15 বা web app এ টেস্ট সহ একটা ফিচার যোগ করেছ, আর deny by default টেস্ট এখনো পাস করে</li>
+<li class="task"><label><input type="checkbox" data-key="bn/guide/26-frontend-and-auth.html#9d37e9cb" ><span>security রিভিউয়ের auth অংশের উত্তর প্রতি প্রশ্নে এক লাইনে দিতে পারো</li>
+</ul>
+      <nav class="prev-next"><a class="pn prev" href="../../bn/guide/19-full-stack-delivery.html"><small>আগের</small><span>19 · Full stack ডেলিভারি</span></a><a class="pn next" href="../../bn/guide/20-workflow-automation.html"><small>পরের</small><span>20 · Workflow automation</span></a></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/bn/guide/26-frontend-and-auth.md">ভুল পেলে GitHub এ ঠিক করে দাও</a>
+        <span>MIT · FDE ফিল্ড গাইড</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc" aria-label="এই পেজে">
+    <div class="toc-title">এই পেজে</div>
+    <div class="toc">
+<ul>
+<li><a href="#the-frontend-you-actually-need">যতটুকু frontend আসলে লাগে</a><ul>
+<li><a href="#typescript-types-at-the-edges">TypeScript: কিনারায় type</a></li>
+<li><a href="#react-components-props-state">React: component, props, state</a></li>
+<li><a href="#nextjs-what-runs-where">Next.js: কোনটা কোথায় চলে</a></li>
+<li><a href="#tailwind-and-shadcnui-looking-decent-fast">Tailwind আর shadcn/ui: তাড়াতাড়ি দেখতে ভদ্রস্থ</a></li>
+<li><a href="#accessibility-the-minimum">Accessibility, একদম ন্যূনতম</a></li>
+</ul>
+</li>
+<li><a href="#where-the-token-lives">Token টা কোথায় থাকে</a></li>
+<li><a href="#three-checks-every-request">তিনটা চেক, প্রতিটা request এ</a></li>
+<li><a href="#sessions-tokens-and-jwts">Session, token আর JWT</a></li>
+<li><a href="#passwords-if-you-must">Password, যদি লাগেই</a></li>
+<li><a href="#sign-in-with-your-company-account">কোম্পানির account দিয়ে sign in</a></li>
+<li><a href="#csrf-cors-and-xss-in-one-table">CSRF, CORS আর XSS এক টেবিলে</a></li>
+<li><a href="#lab-15-and-the-web-app-step-by-step">ল্যাব 15 আর web app, ধাপে ধাপে</a></li>
+<li><a href="#the-auth-part-of-a-security-review">security রিভিউয়ের auth অংশ</a></li>
+<li><a href="#practice">হাতে কলমে</a></li>
+<li><a href="#check-yourself">নিজেকে যাচাই করো</a></li>
+<li><a href="#real-world">সত্যি ঘটনা থেকে</a></li>
+<li><a href="#youre-done-when">কখন বুঝবে শেষ</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="খোঁজো" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="মডিউল, ল্যাব, টেমপ্লেট খোঁজো…" aria-label="খোঁজো" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../../";window.FDE_SEARCH="assets/search.bn.json";window.FDE_I18N={"search": "খুঁজে দেখো", "search_ph": "মডিউল, ল্যাব, টেমপ্লেট খোঁজো…", "toc": "এই পেজে", "edit": "ভুল পেলে GitHub এ ঠিক করে দাও", "prev": "আগের", "next": "পরের", "brand": "ফিল্ড গাইড", "hint": "দিয়ে ওঠানামা · ↵ খুলতে · esc বন্ধ করতে", "real": "সত্যি ঘটনা", "done": "চেকলিস্ট", "quiz": "নিজেকে যাচাই", "practice": "হাতে কলমে", "copy": "কপি", "copied": "কপি হয়েছে", "none": "কিছু পাওয়া যায়নি", "anchor": "এই অংশের লিংক", "count": "টা ফলাফল", "skip": "সরাসরি লেখায় যাও", "menu": "মেনু খোলো", "theme": "লাইট বা ডার্ক থিম বদলাও", "searchlabel": "খোঁজো", "of": "এর মধ্যে"};</script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

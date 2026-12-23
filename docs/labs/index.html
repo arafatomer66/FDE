@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Labs · FDE Field Guide</title>
-<meta name="description" content="Fourteen small, runnable Python labs plus a test suite. Each lab is the hands on half of a module, and they all tell one story: the support team at Tidewell…">
+<meta name="description" content="Fifteen small, runnable Python labs, a small Next.js app, and a test suite. Each lab is the hands on half of a module, and they all tell one story: the…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE Field Guide">
 <meta property="og:title" content="Labs">
-<meta property="og:description" content="Fourteen small, runnable Python labs plus a test suite. Each lab is the hands on half of a module, and they all tell one story: the support team at Tidewell…">
+<meta property="og:description" content="Fifteen small, runnable Python labs, a small Next.js app, and a test suite. Each lab is the hands on half of a module, and they all tell one story: the…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/labs/index.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -67,6 +67,7 @@
 <a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
 <a class="nav-link" href="../guide/18-requirements-and-solution-architecture.html">18 · Requirements and architecture</a>
 <a class="nav-link" href="../guide/19-full-stack-delivery.html">19 · Full stack delivery</a>
+<a class="nav-link" href="../guide/26-frontend-and-auth.html">26 · Frontend and auth</a>
 <a class="nav-link" href="../guide/20-workflow-automation.html">20 · Workflow automation</a>
 </div>
 <div class="nav-section"><div class="nav-title">Deliver</div>
@@ -102,8 +103,8 @@
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Practice</div>
       <h1 id="labs">Labs<a class="anchor" aria-label="Link to this section" href="#labs">#</a></h1>
-<p>Fourteen small, runnable Python labs plus a test suite. Each lab is the hands on half of a module, and they all tell one story: the support team at Tidewell Freight Co. (a made up logistics company) that triages tickets, answers from policy documents, and is allowed to refund a duplicate charge, carefully.</p>
-<p><strong>What has and has not been run.</strong> Every lab has been tested offline: 240 tests drive the lab code through the installed <code>anthropic</code>, <code>mcp</code> and <code>fastapi</code> packages with a mock transport or a scripted client, so the request shapes, the response handling, the rules and the maths are checked. I have not run the labs against the live API. Every output block below says which kind it is: <strong>real offline output</strong> is pasted from a run on my machine, <strong>sample, not yet run live</strong> shows the layout with made up text and numbers. To run a lab live you need credentials (see Setup) and the command in the "Run it live" column.</p>
+<p>Fifteen small, runnable Python labs, a small Next.js app, and a test suite. Each lab is the hands on half of a module, and they all tell one story: the support team at Tidewell Freight Co. (a made up logistics company) that triages tickets, answers from policy documents, and is allowed to refund a duplicate charge, carefully.</p>
+<p><strong>What has and has not been run.</strong> Every lab has been tested offline: 287 tests drive the lab code through the installed <code>anthropic</code>, <code>mcp</code> and <code>fastapi</code> packages with a mock transport or a scripted client, so the request shapes, the response handling, the rules and the maths are checked. I have not run the labs against the live API. Every output block below says which kind it is: <strong>real offline output</strong> is pasted from a run on my machine, <strong>sample, not yet run live</strong> shows the layout with made up text and numbers. To run a lab live you need credentials (see Setup) and the command in the "Run it live" column.</p>
 <p>Every lab is one file you can read top to bottom. The docstring at the top says what you learn, how to run it offline and how to run it live.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -215,8 +216,15 @@
 <td>19</td>
 </tr>
 <tr>
+<td><a href="https://github.com/arafatomer66/FDE/blob/main/labs/15_auth.py"><code>15_auth.py</code></a></td>
+<td>Lab 14's service behind a login, from module 26: signed tokens (a JWT written out by hand so you can read it) with a server side session so logout works, scrypt passwords with lockout, roles, a per ticket team check that answers 404, deny by default on every route, and "sign in with your company account" through OAuth 2 with PKCE against a stand in identity provider. <a href="https://github.com/arafatomer66/FDE/tree/main/labs/web"><code>web/</code></a> is a Next.js screen in front of it</td>
+<td><code>python 15_auth.py --offline</code></td>
+<td><code>AUTH_SECRET=... python 15_auth.py</code>, and the web app (see <a href="https://github.com/arafatomer66/FDE/blob/main/labs/web/README.md">web/README.md</a>)</td>
+<td>26</td>
+</tr>
+<tr>
 <td><a href="https://github.com/arafatomer66/FDE/tree/main/labs/tests"><code>tests/</code></a></td>
-<td>240 pytest tests that run with no credentials</td>
+<td>287 pytest tests that run with no credentials</td>
 <td><code>python -m pytest tests</code></td>
 <td></td>
 <td>05</td>
@@ -299,7 +307,7 @@ ant<span class="w"> </span>auth<span class="w"> </span>login<span class="w">   <
 
 <p>Once the venv is active, <code>python</code> is the venv's python. Every command in this README and in the lab docstrings assumes that.</p>
 <p>Start with the part that needs no credentials at all:</p>
-<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests<span class="w">                          </span><span class="c1"># 240 tests, under 10 seconds</span>
+<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests<span class="w">                          </span><span class="c1"># 287 tests, about 10 seconds</span>
 python<span class="w"> </span>08_retrieval_eval_and_judge.py<span class="w">           </span><span class="c1"># retrieval metrics on the six policy docs, dev and test</span>
 python<span class="w"> </span>09_red_team.py<span class="w">                           </span><span class="c1"># rule checks</span>
 python<span class="w"> </span>10_remote_mcp_auth.py<span class="w"> </span>demo<span class="w">               </span><span class="c1"># token auth on localhost</span>
@@ -340,10 +348,11 @@ python<span class="w"> </span>05_eval_harness.py<span class="w"> </span>--compar
 <h2 id="what-is-tested-and-what-is-not">What is tested and what is not<a class="anchor" aria-label="Link to this section" href="#what-is-tested-and-what-is-not">#</a></h2>
 <p>I'd rather you know this up front than find out in front of a customer.</p>
 <ul>
-<li><strong>Tested offline, every run:</strong> the eval maths (p95, Wilson interval, per class scoring, the gates, McNemar), the cost calculation including cache tokens and the Haiku price tiers, the refund rules, the agent loop on every stop reason and on API errors, the per customer scoping of the agent's tools, the per block citation check, retrieval on the labelled sets (lab 04 and lab 11), chunking, fusion and both rerankers, the end to end eval scoring, the trace shape and the "no customer text in spans" rule, the MCP tool functions and audit log, lab 10's token and audience checks end to end on localhost, and the red team rule layer.</li>
+<li><strong>Tested offline, every run:</strong> the eval maths (p95, Wilson interval, per class scoring, the gates, McNemar), the cost calculation including cache tokens and the Haiku price tiers, the refund rules, the agent loop on every stop reason and on API errors, the per customer scoping of the agent's tools, the per block citation check, retrieval on the labelled sets (lab 04 and lab 11), chunking, fusion and both rerankers, the end to end eval scoring, the trace shape and the "no customer text in spans" rule, the MCP tool functions and audit log, lab 10's token and audience checks end to end on localhost, lab 15's token, password, role, per ticket and PKCE checks (including a test that every <code>/v1</code> route refuses a request with no token), and the red team rule layer.</li>
 <li><strong>Tested against the real SDK with a fake network:</strong> the request and response shapes of labs 01, 02, 03 (the hand written loop and the tool runner), 04, 07, 08, 11, 12, 13 and 14 (the streaming endpoint, through the real async client) go through the installed <code>anthropic</code> package with an in process transport, including 529 errors and replies cut off by <code>max_tokens</code>. That proves the SDK accepts the parameters and the labs read the response objects correctly.</li>
 <li><strong>Not tested until you run it with credentials:</strong> what the live API and the model actually answer. That covers every block marked "sample, not yet run live" below, whether your prompt prefix really gets cached, how long a batch takes, the judge's agreement with the human labels, every <code>--live</code> red team case, the model reranker's effect on recall, and the real scores in lab 12.</li>
 <li><strong>Not included:</strong> a real embedding model. Anthropic has no embeddings endpoint, so lab 11 ships a deterministic offline stand in and a marked adapter (<code>provider_embed_batch</code>, or any function you name with <code>EMBEDDER=module:function</code>) where your provider goes. The stand in matches spelling, not meaning, and the lab says so in its output. See "Swap in a real embedding model" below. Also not included: Postgres. Lab 14's search keeps lab 11's index in memory, and the pgvector version is SQL in module 19.</li>
+<li><strong>The web app (<code>web/</code>) has no automated tests.</strong> <code>npm run build</code> and <code>npm run typecheck</code> pass. I ran it against lab 15 by hand: sign in, the team filter, another team's ticket as a 404, a draft, a tampered ticket id refused, logout ending the server session, and a cross site POST rejected by Next.js. A Playwright test is module 26's practice task 4. Lab 15's sessions, lockout counters and identity provider live in memory, so they reset on restart and aren't shared between workers</li>
 <li><strong>Not safe under concurrency:</strong> lab 03 keeps <code>ORDERS</code> and the <code>REFUNDS</code> ledger as module level state, so two tickets running at once in one process share one ledger (lab 12 clears it between tasks, which only works because it runs them one by one). Lab 13 traces by swapping <code>lab03.call_model</code> and <code>lab03.run_tool</code> for the whole process while a trace runs, so two traced tickets at once would wrap each other's calls. Both are fine for a lab and wrong in a server. Lab 14 uses neither: its endpoints keep no per request state at module level.</li>
 </ul>
 <h2 id="swap-in-a-real-embedding-model">Swap in a real embedding model<a class="anchor" aria-label="Link to this section" href="#swap-in-a-real-embedding-model">#</a></h2>
@@ -799,14 +808,39 @@ POST /v1/search {'query': 'my parcel got soaked', 'k': 3} -&gt; 200, embedder ha
 </code></pre></div>
 
 <p>The second call is the one to remember: the API answered with a 200 and a cut off draft, and the service turned it into a 502 so nobody sends half a sentence to a customer. In the stream, the client keeps the text only when the <code>done</code> event says <code>"usable": true</code>. Live, <code>python 14_service.py</code> serves on port 8000. Not yet run live.</p>
+<h3 id="lab-15">Lab 15<a class="anchor" aria-label="Link to this section" href="#lab-15">#</a></h3>
+<p>Real offline output of <code>python 15_auth.py --offline</code>. The model replies, the users and the identity provider are made up. The app, its routes and every check are real:</p>
+<div class="codehilite"><pre><span></span><code>OFFLINE: model replies scripted, users and identity provider made up. The app, routes and checks are real.
+
+GET /v1/tickets with no token -&gt; 401 {'detail': 'Not signed in'}
+POST /v1/auth/login rina, wrong password -&gt; 401 {'detail': 'Wrong username or password'}
+POST /v1/auth/login unknown user -&gt; 401 {'detail': 'Wrong username or password'}  (same message on purpose)
+
+Rina signs in. The token's payload is readable by anyone who has it, it is only signed:
+  {'sub': 'rina', 'sid': 'c-9zAbALq-0sVBXmm1_Emg', 'iss': 'tidewell-drafts', 'aud': 'tidewell-drafts-api', 'iat': 1798050859, 'exp': 1798051759}
+
+GET /v1/tickets as Rina (parcels team) -&gt; ['T-1001', 'T-1002']
+GET /v1/tickets/T-1003 (a freight ticket) -&gt; 404 {'detail': 'No such ticket'}  (404, not 403)
+POST /v1/tickets/T-1001/draft -&gt; 200 draft: 'Hi, sorry about this. A teammate will follow up today with next steps.'
+POST /v1/tickets/T-1001/draft as Omar (viewer) -&gt; 403 {'detail': 'Needs the agent role or above'}
+
+Rina logs out. Same token, GET /v1/me -&gt; 401  (the session behind it is gone)
+
+Sign in with your company account: GET /v1/auth/oidc/start -&gt; a redirect to
+  https://idp.example/authorize?response_type=code&amp;client_id=tidewell-drafts-web&amp;redirect_uri=http%3A%2F%2Flocal...
+IdP sends Karim back with a code. GET /v1/auth/oidc/callback -&gt; 200, signed in as Karim Hossain
+The same code and state again -&gt; 400 {'detail': 'Sign in expired or was not started here. Start again'}
+</code></pre></div>
+
+<p>Read it as a list of rules: no token is a 401, a wrong password and an unknown user get the same answer, the token's payload is readable by anyone so it holds no secrets, another team's ticket is a 404, a viewer can read but not draft, logout kills the token at once, and a sign in code works only once. The web app in <a href="https://github.com/arafatomer66/FDE/tree/main/labs/web"><code>web/</code></a> puts a screen on top: see its README to run both. Not yet run live with a real model or a real identity provider.</p>
 <h3 id="tests">Tests<a class="anchor" aria-label="Link to this section" href="#tests">#</a></h3>
 <p>Real offline output:</p>
 <div class="codehilite"><pre><span></span><code>$ python -m pytest tests -q
-........................................................................ [ 30%]
-........................................................................ [ 60%]
-........................................................................ [ 90%]
-......................                                                   [100%]
-240 passed in 6.55s
+........................................................................ [ 25%]
+........................................................................ [ 50%]
+........................................................................ [ 75%]
+.......................................................................  [100%]
+287 passed in 8.32s
 </code></pre></div>
 
 <h2 id="stretch-exercises">Stretch exercises<a class="anchor" aria-label="Link to this section" href="#stretch-exercises">#</a></h2>
@@ -821,6 +855,7 @@ POST /v1/search {'query': 'my parcel got soaked', 'k': 3} -&gt; 200, embedder ha
 <li>Lab 08: find out how much two humans agree before you judge the judge</li>
 <li>Lab 09: add five attacks of your own and report a handled rate per case with <code>--live --repeat 10</code></li>
 <li>Lab 10: verify real signed tokens instead of a lookup table</li>
+<li>Lab 15: wire "sign in with your company account" into the web app (module 26 practice task 2)</li>
 </ol>
 <h3 id="solution-notes">Solution notes<a class="anchor" aria-label="Link to this section" href="#solution-notes">#</a></h3>
 <p>These are outlines of an approach, not finished code.</p>
@@ -886,6 +921,13 @@ Add lines to `data/red_team.jsonl` using the existing kinds. Every case needs th
 Replace `StaticTokenVerifier.verify_token` with one that validates a JWT from the customer's identity provider: fetch and cache the provider's signing keys, check the signature, `exp`, `iss` and `aud`, then return an `AccessToken` with `subject` from the `sub` claim, `scopes` from the token, and `resource` set from the audience. Set `issuer_url` to the real issuer. Map `sub` to a customer id through their directory, not by name. Keep the tests in `tests/test_remote_mcp.py` passing by minting test tokens with a throwaway key. Use a maintained JWT library, do not parse tokens by hand.
 
 </details>
+
+<details>
+<summary>10. Company sign in in the web app</summary>
+
+Add a "Sign in with your company account" button that runs a Server Action: it calls `/v1/auth/oidc/start` and redirects the browser to `authorize_url`. Since `FakeIdP` has no login page, add a small dev only route in lab 15 that plays that page: it calls `idp.sign_in(...)` with the challenge and redirects to `http://localhost:3000/auth/callback?code=...&state=...`. In the web app, `app/auth/callback/route.ts` reads `code` and `state` from the URL, calls `/v1/auth/oidc/callback` from the server, sets the session cookie with `setSession` and redirects to `/tickets`. Two traps: lab 15 keeps the PKCE verifier in memory, so restart it mid flow and the sign in fails (fine for a lab, use a short lived httpOnly cookie or a store in production), and never put the code or token in a log line. With a real Entra ID or Okta tenant, the authorise and token URLs come from the provider's discovery document, and the redirect URI must match the one registered with the provider exactly.
+
+</details>
       <nav class="prev-next"><a class="pn prev" href="../interview.html"><small>Previous</small><span>Interview kit</span></a><a class="pn next" href="../case-study/index.html"><small>Next</small><span>Worked case study</span></a></nav>
       <footer class="doc-foot">
         <a href="https://github.com/arafatomer66/FDE/blob/main/labs/README.md">Edit this page on GitHub</a>
@@ -918,6 +960,7 @@ Replace `StaticTokenVerifier.verify_token` with one that validates a JWT from th
 <li><a href="#lab-12">Lab 12</a></li>
 <li><a href="#lab-13">Lab 13</a></li>
 <li><a href="#lab-14">Lab 14</a></li>
+<li><a href="#lab-15">Lab 15</a></li>
 <li><a href="#tests">Tests</a></li>
 </ul>
 </li>

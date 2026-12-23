@@ -56,14 +56,21 @@ Plain definitions for the terms used across the guide. Where a term has a home m
 
 ## Production and security terms
 
+- **CSRF (cross site request forgery):** another site making a signed in user's browser send a request to yours, cookie and all. Stopped by SameSite cookies and origin checks (26)
 - **Egress control:** limiting where a system can send data (which hosts, which channels), enforced at the network or in code (12)
 - **Feature flag:** a runtime switch that decides which version of something (a prompt, a model) each user gets, so you can roll out gradually and roll back without a deploy (12)
 - **Guardrail:** a check around the model (on input, tools, output or by a human) that keeps behaviour safe and on policy (12)
+- **httpOnly cookie:** a cookie the page's JavaScript can't read, so an injected script can't steal the session in it. Where a token belongs in the browser, never localStorage (26)
 - **Idempotency:** the property that running the same operation twice has the same effect as running it once. Needed for anything that can be retried (02, 12)
+- **JWT (JSON web token):** a signed token in three parts, header, payload and signature. The payload is readable by anyone who holds it, and a JWT can't be revoked unless the server also checks something, like a session id (26)
+- **Object level authorisation:** checking that this user may touch this particular record, not just that they're signed in. Missing it (also called IDOR or BOLA) is the most common API breach (26)
+- **OIDC (OpenID Connect):** the sign in layer on top of OAuth 2 that lets users sign in with an account they already have, like Entra ID, Okta or Google Workspace (26)
 - **OpenTelemetry:** an open standard for traces, metrics and logs. A trace is one task's journey, a span is one step in it, such as a model call or a tool call (12)
 - **OWASP Top 10 for LLM Applications:** a published list of the main security risks for LLM systems, useful as a shared checklist with security teams (12)
+- **PKCE:** a one time secret and its hash used in the OAuth code flow, so a stolen code is useless without the secret, which never leaves your server (26)
 - **Rate limit:** a cap on how much you can call an API in a period, usually counted in requests and in input and output tokens per minute (12)
 - **Rollback:** returning to the previous known good version of a prompt, model or release (12)
+- **SCIM:** a standard that lets a customer's IT add and remove users in your app from their side, so leavers lose access the same day (26)
 - **Semantic conventions:** OpenTelemetry's agreed attribute names, so any backend can read your spans. The generative AI ones start with `gen_ai.`, for example `gen_ai.request.model` and `gen_ai.usage.input_tokens` (12)
 - **Span:** one timed step inside a trace, such as a model call or a tool call, with attributes like model, token counts and stop reason. Keep raw customer text out of span attributes (12)
 - **Trace:** the record of one task from start to finish, made of spans arranged as a tree. It answers "what happened to this ticket?" (12)
@@ -73,18 +80,23 @@ Plain definitions for the terms used across the guide. Where a term has a home m
 
 - **ADKAR:** a change management model: Awareness, Desire, Knowledge, Ability, Reinforcement. A way to check what each group of users still needs before they'll adopt something
 - **Baseline:** how the work performs today, measured before the pilot
+- **CAC (customer acquisition cost):** everything spent winning customers in a period, divided by new customers. Include the pilot's FDE time (21)
 - **Champion:** the person on the customer side who drives the pilot day to day
 - **Change request:** a written, agreed change to the scope, timeline or cost of a project after the plan is signed
 - **DPA (data processing agreement):** the contract that sets out how a vendor may handle the customer's personal data
 - **FDE:** Forward Deployed Engineer
 - **First wave:** the first group of real users in a pilot
+- **Gross margin:** revenue minus the cost of serving it (model calls, hosting, support), as a share of revenue. For AI products the model cost line can swing it a lot (21)
 - **Guardrail metric:** a number that must not get worse while you improve the primary metric
 - **Human in the loop:** a person reviews or approves AI output at a defined step
 - **Hypercare:** the short period right after go live when the delivery team gives extra close support before handing over to normal operations
+- **LTV (lifetime value):** monthly gross profit per customer times how many months a customer stays. Usually compared with CAC (21)
+- **Payback:** CAC divided by monthly gross profit: how many months a customer takes to pay back what it cost to win them (21)
 - **Pilot:** a time boxed, measured trial of a use case with real users
 - **Readout:** the meeting (and document) where you present results to the sponsor and ask for a decision
 - **Slice one:** the smallest part of a use case shipped first to prove value
 - **SOW (statement of work):** the contract document that defines what will be delivered, by when, and for how much
 - **Sponsor:** the exec who owns the business goal
 - **Stakeholder map:** a list of everyone who can help or block the project, with what each one cares about and how much influence they have
+- **TAM, SAM, SOM:** total, serviceable and obtainable market. Build them bottom up from customers you can count, and plan on the SOM (21)
 - **WISMO:** "where is my order", the most common kind of ticket in retail and logistics support, and the main ticket type in this guide's Tidewell Freight example

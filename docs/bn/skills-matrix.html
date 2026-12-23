@@ -67,6 +67,7 @@
 <a class="nav-link" href="../bn/guide/09-evaluation.html">09 · Evaluation</a>
 <a class="nav-link" href="../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
 <a class="nav-link" href="../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
+<a class="nav-link" href="../bn/guide/26-frontend-and-auth.html">26 · Frontend আর auth</a>
 <a class="nav-link" href="../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
 </div>
 <div class="nav-section"><div class="nav-title">ডেলিভারি</div>
@@ -143,12 +144,12 @@
 <td>02</td>
 </tr>
 <tr>
-<td>OAuth / SSO integration</td>
+<td>OAuth / SSO integration, PKCE সহ code flow আর identity provider এর group কে role এ map করা সহ</td>
 <td></td>
 <td></td>
 <td></td>
 <td></td>
-<td>02, 07</td>
+<td>02, 07, 26, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/15_auth.py">ল্যাব 15</a></td>
 </tr>
 <tr>
 <td>Observability: log, metric, dashboard, আর এমন trace যা ধরে একটা request শুরু থেকে শেষ পর্যন্ত দেখা যায়</td>
@@ -181,6 +182,22 @@
 <td></td>
 <td></td>
 <td>19</td>
+</tr>
+<tr>
+<td>তোমার API এর সামনে ছোট একটা typed UI বানানো (TypeScript, React, Next.js, Tailwind)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>26, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/15_auth.py">ল্যাব 15</a></td>
+</tr>
+<tr>
+<td>এটাকে তালা দেওয়া: session বা token নিরাপদে রাখা, deny by default, role check, আর প্রতিটা record এ check</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>26, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/15_auth.py">ল্যাব 15</a></td>
 </tr>
 <tr>
 <td>Hybrid search: chunking, embedding, keyword আর vector এর fusion, reranking (scale করতে হলে Postgres এ pgvector দিয়ে)</td>
@@ -397,6 +414,14 @@
 <td>15</td>
 </tr>
 <tr>
+<td>Bottom up হিসাবে একটা market এর সাইজ মাপা আর unit economics বের করা (model খরচ সহ gross margin, pilot এর সময় সহ CAC, payback, LTV)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>21</td>
+</tr>
+<tr>
 <td>ব্যবসার বোধ: কী বিক্রি হয়েছে, একটা বদলের খরচ কত, আর কখন account টিমকে ডাকতে হবে তা জানা</td>
 <td></td>
 <td></td>
@@ -468,8 +493,8 @@
 <tbody>
 <tr>
 <td>Engineering</td>
-<td>10</td>
-<td>30</td>
+<td>12</td>
+<td>36</td>
 <td></td>
 </tr>
 <tr>
@@ -480,23 +505,23 @@
 </tr>
 <tr>
 <td>Engineering + AI দিয়ে বানানো</td>
-<td>23</td>
-<td>69</td>
-<td><strong>46 বা তার বেশি</strong></td>
+<td>25</td>
+<td>75</td>
+<td><strong>50 বা তার বেশি</strong></td>
 </tr>
 <tr>
 <td>Delivery</td>
-<td>15</td>
-<td>45</td>
-<td><strong>30 বা তার বেশি</strong></td>
+<td>16</td>
+<td>48</td>
+<td><strong>32 বা তার বেশি</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>হিসাবটা: মানদণ্ড হলো সর্বোচ্চ নম্বরের তিন ভাগের দুই ভাগ, মানে প্রতিটা সারিতে গড়ে 2 ("একাই পারি") পাওয়ার সমান। 69 এর তিন ভাগের দুই ভাগ 46। 45 এর তিন ভাগের দুই ভাগ 30।</p>
+<p>হিসাবটা: মানদণ্ড হলো সর্বোচ্চ নম্বরের তিন ভাগের দুই ভাগ, মানে প্রতিটা সারিতে গড়ে 2 ("একাই পারি") পাওয়ার সমান। 75 এর তিন ভাগের দুই ভাগ 50। 48 এর তিন ভাগের দুই ভাগ 32।</p>
 <ul>
-<li><strong>Engineering + AI দিয়ে বানানো ≥ 69 এ 46</strong> আর <strong>Delivery ≥ 45 এ 30</strong> → তুমি apply করার জন্য তৈরি</li>
+<li><strong>Engineering + AI দিয়ে বানানো ≥ 75 এ 50</strong> আর <strong>Delivery ≥ 48 এ 32</strong> → তুমি apply করার জন্য তৈরি</li>
 <li>কোথাও 0 থাকলে → পরের ইন্টারভিউয়ের আগে ওই মডিউলের হাতে কলমে অংশটা করো। মোট নম্বর বেশি হলেও discovery, baseline, eval বা handover এ 0 ঢাকা পড়ে না, কারণ ইন্টারভিউয়াররা ঠিক ওগুলো নিয়েই জিজ্ঞেস করেন</li>
-<li>Engineering এ ভালো নম্বর কিন্তু Delivery 30 এর নিচে, এই চেহারাটাই সবচেয়ে বেশি দেখা যায়। এর সমাধান <a href="../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট 5</a>, আরও ল্যাব না</li>
+<li>Engineering এ ভালো নম্বর কিন্তু Delivery 32 এর নিচে, এই চেহারাটাই সবচেয়ে বেশি দেখা যায়। এর সমাধান <a href="../bn/projects/index.html">পোর্টফোলিও প্রজেক্ট 5</a>, আরও ল্যাব না</li>
 </ul>
       <nav class="prev-next"><a class="pn prev" href="../bn/roadmap.html"><small>আগের</small><span>রোডম্যাপ</span></a><a class="pn next" href="../bn/prerequisites.html"><small>পরের</small><span>একদম শূন্য থেকে শুরু</span></a></nav>
       <footer class="doc-foot">

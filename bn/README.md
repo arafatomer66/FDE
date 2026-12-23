@@ -39,7 +39,7 @@ Model এখন যথেষ্ট ভালো। ঝামেলাটা mode
 |---------|-----|------|
 | **অভিজ্ঞ ইঞ্জিনিয়ার** | [ফাস্ট ট্র্যাক](ROADMAP.md): মডিউল 00, 01, 17, 10, 13, 15, 09, [কেস স্টাডি](case-study/README.md), 22, তারপর ল্যাব | প্রায় 2 সপ্তাহ |
 | **চাকরির পাশাপাশি পুরোটা করতে চাও** | [24 সপ্তাহের প্ল্যান](ROADMAP.md): সব মডিউল, সব ল্যাব, পাঁচটা প্রজেক্ট, শেষে একটা আসল pilot। সময় কম থাকলে 18 সপ্তাহের core প্ল্যানও আছে | সপ্তাহে 10 থেকে 15 ঘণ্টা |
-| **কোডিং এ নতুন** | [শূন্য থেকে শুরু](PREREQUISITES.md): ফ্রি রিসোর্স দিয়ে প্রথম deploy করা app পর্যন্ত, তারপর প্ল্যান | আগে প্রায় 16 সপ্তাহ |
+| **কোডিং এ নতুন** | [শূন্য থেকে শুরু](PREREQUISITES.md): ফ্রি রিসোর্স দিয়ে প্রথম deploy করা app পর্যন্ত, তারপর প্ল্যান | আগে প্রায় 18 সপ্তাহ |
 
 কোথায় আছো বুঝতে পারছ না? [স্কিলস ম্যাট্রিক্স](SKILLS-MATRIX.md) দিয়ে দশ মিনিটে নিজেকে মেপে নাও।
 
@@ -49,8 +49,8 @@ Model এখন যথেষ্ট ভালো। ঝামেলাটা mode
 
 | | কী | কোথায় |
 |:-:|----|--------|
-| 📘 | **26 মডিউল**: রোল, LLM API দিয়ে বিল্ড, eval, MCP, coding agent, full stack ডেলিভারি, pilot চালানো, adoption, security আর legal, ঝামেলা বাধলে কী করবে, চাকরি পাওয়া | [কোর্স](#কোর্স) |
-| 🧪 | **14টা ল্যাব**: একটা সাপোর্ট টিমের গল্প ধরে প্রথম API call থেকে hybrid retrieval, end to end eval, tracing, red team আর একটা ছোট FastAPI service পর্যন্ত। 240টা টেস্ট API key ছাড়াই চলে | [ল্যাব](labs/README.md) |
+| 📘 | **27 মডিউল**: রোল, LLM API দিয়ে বিল্ড, eval, MCP, coding agent, full stack ডেলিভারি, frontend আর auth, pilot চালানো, adoption, security আর legal, ঝামেলা বাধলে কী করবে, চাকরি পাওয়া | [কোর্স](#কোর্স) |
+| 🧪 | **15টা ল্যাব**: একটা সাপোর্ট টিমের গল্প ধরে প্রথম API call থেকে hybrid retrieval, end to end eval, tracing, red team, একটা ছোট FastAPI service, আর তার সামনে একটা Next.js screen সহ login পর্যন্ত। 287টা টেস্ট API key ছাড়াই চলে | [ল্যাব](labs/README.md) |
 | 📄 | **27টা টেমপ্লেট**: stakeholder map, kickoff, pilot plan, solution spec, security one pager, exec readout, change request, handoff, রেডি ইমেইল | [টেমপ্লেট](templates/README.md) |
 | 🧭 | **আগাগোড়া একটা pilot**: ঝাপসা চাওয়া থেকে সই করা scale সিদ্ধান্ত, 20টা ডকুমেন্ট পূরণ করা, ROI এর পুরো হিসাব | [কেস স্টাডি](case-study/README.md) |
 | 🌍 | **10টা সত্যি ঘটনা**: Klarna, Air Canada, Morgan Stanley, McDonald's, $1 এর Tahoe, মুছে যাওয়া production database। সোর্সসহ | [সত্যি ঘটনা](REAL-WORLD.md) |
@@ -99,6 +99,7 @@ flowchart LR
 | 09 | [Evaluation](guide/09-evaluation.md) | সংখ্যা দিয়ে মান প্রমাণ করতে, judge calibrate করতে |
 | 18 | [Requirements ও solution architecture](guide/18-requirements-and-solution-architecture.md) | Spec লিখতে, architecture ডিজাইন করতে, range দিয়ে estimate দিতে |
 | 19 | [Full stack ডেলিভারি](guide/19-full-stack-delivery.md) | API, database, টেস্ট, CI/CD আর deployment ship করতে |
+| 26 | [Frontend আর auth](guide/26-frontend-and-auth.md) | ইউজারের সামনে একটা typed Next.js screen দিতে, sign in, role আর প্রতিটা record এ access check সহ |
 | 20 | [Workflow automation](guide/20-workflow-automation.md) | Workflow, agent না কোড, সেটা ঠিক করতে আর একটা বানাতে |
 | **ডেলিভারি** | | |
 | 10 | [ডেলিভারি পদ্ধতি](guide/10-delivery-methodology.md) | Use case বাছতে, pilot ডিজাইন করতে, baseline নিতে |
@@ -111,7 +112,7 @@ flowchart LR
 | **ক্যারিয়ার** | | |
 | 14 | [চাকরি পাওয়া](guide/14-getting-the-job.md) | Job spec পড়তে, CV আর পোর্টফোলিও ঠিক করতে |
 | 25 | [রিমোট আর ফ্রিল্যান্স পথ](guide/25-remote-and-freelance-routes.md) | US এর বাইরে বসে FDE এর কাজ পেতে, লোকাল pilot দিয়ে শুরু করে |
-| 21 | [GTM engineering](guide/21-gtm-engineering.md) | পাশের রোলটা বুঝতে আর একটা growth workflow বানাতে |
+| 21 | [GTM engineering](guide/21-gtm-engineering.md) | পাশের রোলটা বুঝতে, একটা market এর সাইজ মাপতে, unit economics হিসাব করতে, একটা growth workflow বানাতে |
 
 <br>
 
@@ -120,7 +121,7 @@ flowchart LR
 ```bash
 git clone https://github.com/arafatomer66/FDE.git && cd FDE/labs
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-python -m pytest -q        # 240টা টেস্ট, API key লাগে না
+python -m pytest -q        # 287টা টেস্ট, API key লাগে না
 export ANTHROPIC_API_KEY=...   # অথবা ant CLI দিয়ে: ant auth login
 python 03_agent_loop.py    # refund দেওয়ার আগে মানুষকে জিজ্ঞেস করে এমন agent
 ```

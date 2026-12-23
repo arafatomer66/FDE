@@ -67,6 +67,7 @@
 <a class="nav-link" href="guide/09-evaluation.html">09 · Evaluation</a>
 <a class="nav-link" href="guide/18-requirements-and-solution-architecture.html">18 · Requirements and architecture</a>
 <a class="nav-link" href="guide/19-full-stack-delivery.html">19 · Full stack delivery</a>
+<a class="nav-link" href="guide/26-frontend-and-auth.html">26 · Frontend and auth</a>
 <a class="nav-link" href="guide/20-workflow-automation.html">20 · Workflow automation</a>
 </div>
 <div class="nav-section"><div class="nav-title">Deliver</div>
@@ -157,14 +158,21 @@
 </ul>
 <h2 id="production-and-security-terms">Production and security terms<a class="anchor" aria-label="Link to this section" href="#production-and-security-terms">#</a></h2>
 <ul>
+<li><strong>CSRF (cross site request forgery):</strong> another site making a signed in user's browser send a request to yours, cookie and all. Stopped by SameSite cookies and origin checks (26)</li>
 <li><strong>Egress control:</strong> limiting where a system can send data (which hosts, which channels), enforced at the network or in code (12)</li>
 <li><strong>Feature flag:</strong> a runtime switch that decides which version of something (a prompt, a model) each user gets, so you can roll out gradually and roll back without a deploy (12)</li>
 <li><strong>Guardrail:</strong> a check around the model (on input, tools, output or by a human) that keeps behaviour safe and on policy (12)</li>
+<li><strong>httpOnly cookie:</strong> a cookie the page's JavaScript can't read, so an injected script can't steal the session in it. Where a token belongs in the browser, never localStorage (26)</li>
 <li><strong>Idempotency:</strong> the property that running the same operation twice has the same effect as running it once. Needed for anything that can be retried (02, 12)</li>
+<li><strong>JWT (JSON web token):</strong> a signed token in three parts, header, payload and signature. The payload is readable by anyone who holds it, and a JWT can't be revoked unless the server also checks something, like a session id (26)</li>
+<li><strong>Object level authorisation:</strong> checking that this user may touch this particular record, not just that they're signed in. Missing it (also called IDOR or BOLA) is the most common API breach (26)</li>
+<li><strong>OIDC (OpenID Connect):</strong> the sign in layer on top of OAuth 2 that lets users sign in with an account they already have, like Entra ID, Okta or Google Workspace (26)</li>
 <li><strong>OpenTelemetry:</strong> an open standard for traces, metrics and logs. A trace is one task's journey, a span is one step in it, such as a model call or a tool call (12)</li>
 <li><strong>OWASP Top 10 for LLM Applications:</strong> a published list of the main security risks for LLM systems, useful as a shared checklist with security teams (12)</li>
+<li><strong>PKCE:</strong> a one time secret and its hash used in the OAuth code flow, so a stolen code is useless without the secret, which never leaves your server (26)</li>
 <li><strong>Rate limit:</strong> a cap on how much you can call an API in a period, usually counted in requests and in input and output tokens per minute (12)</li>
 <li><strong>Rollback:</strong> returning to the previous known good version of a prompt, model or release (12)</li>
+<li><strong>SCIM:</strong> a standard that lets a customer's IT add and remove users in your app from their side, so leavers lose access the same day (26)</li>
 <li><strong>Semantic conventions:</strong> OpenTelemetry's agreed attribute names, so any backend can read your spans. The generative AI ones start with <code>gen_ai.</code>, for example <code>gen_ai.request.model</code> and <code>gen_ai.usage.input_tokens</code> (12)</li>
 <li><strong>Span:</strong> one timed step inside a trace, such as a model call or a tool call, with attributes like model, token counts and stop reason. Keep raw customer text out of span attributes (12)</li>
 <li><strong>Trace:</strong> the record of one task from start to finish, made of spans arranged as a tree. It answers "what happened to this ticket?" (12)</li>
@@ -174,20 +182,25 @@
 <ul>
 <li><strong>ADKAR:</strong> a change management model: Awareness, Desire, Knowledge, Ability, Reinforcement. A way to check what each group of users still needs before they'll adopt something</li>
 <li><strong>Baseline:</strong> how the work performs today, measured before the pilot</li>
+<li><strong>CAC (customer acquisition cost):</strong> everything spent winning customers in a period, divided by new customers. Include the pilot's FDE time (21)</li>
 <li><strong>Champion:</strong> the person on the customer side who drives the pilot day to day</li>
 <li><strong>Change request:</strong> a written, agreed change to the scope, timeline or cost of a project after the plan is signed</li>
 <li><strong>DPA (data processing agreement):</strong> the contract that sets out how a vendor may handle the customer's personal data</li>
 <li><strong>FDE:</strong> Forward Deployed Engineer</li>
 <li><strong>First wave:</strong> the first group of real users in a pilot</li>
+<li><strong>Gross margin:</strong> revenue minus the cost of serving it (model calls, hosting, support), as a share of revenue. For AI products the model cost line can swing it a lot (21)</li>
 <li><strong>Guardrail metric:</strong> a number that must not get worse while you improve the primary metric</li>
 <li><strong>Human in the loop:</strong> a person reviews or approves AI output at a defined step</li>
 <li><strong>Hypercare:</strong> the short period right after go live when the delivery team gives extra close support before handing over to normal operations</li>
+<li><strong>LTV (lifetime value):</strong> monthly gross profit per customer times how many months a customer stays. Usually compared with CAC (21)</li>
+<li><strong>Payback:</strong> CAC divided by monthly gross profit: how many months a customer takes to pay back what it cost to win them (21)</li>
 <li><strong>Pilot:</strong> a time boxed, measured trial of a use case with real users</li>
 <li><strong>Readout:</strong> the meeting (and document) where you present results to the sponsor and ask for a decision</li>
 <li><strong>Slice one:</strong> the smallest part of a use case shipped first to prove value</li>
 <li><strong>SOW (statement of work):</strong> the contract document that defines what will be delivered, by when, and for how much</li>
 <li><strong>Sponsor:</strong> the exec who owns the business goal</li>
 <li><strong>Stakeholder map:</strong> a list of everyone who can help or block the project, with what each one cares about and how much influence they have</li>
+<li><strong>TAM, SAM, SOM:</strong> total, serviceable and obtainable market. Build them bottom up from customers you can count, and plan on the SOM (21)</li>
 <li><strong>WISMO:</strong> "where is my order", the most common kind of ticket in retail and logistics support, and the main ticket type in this guide's Tidewell Freight example</li>
 </ul>
       <nav class="prev-next"><a class="pn prev" href="resources.html"><small>Previous</small><span>Resources</span></a></nav>

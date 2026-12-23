@@ -50,6 +50,7 @@ NAV = [
         ("guide/09-evaluation.md", "09 · Evaluation"),
         ("guide/18-requirements-and-solution-architecture.md", "18 · Requirements and architecture"),
         ("guide/19-full-stack-delivery.md", "19 · Full stack delivery"),
+        ("guide/26-frontend-and-auth.md", "26 · Frontend and auth"),
         ("guide/20-workflow-automation.md", "20 · Workflow automation"),
     ]),
     ("Deliver", [
@@ -119,7 +120,7 @@ LANGS = {
             "06 · Coding agents": "06 · Coding agent", "07 · Customer systems": "07 · কাস্টমারের সিস্টেম",
             "08 · Packaging": "08 · প্যাকেজিং", "09 · Evaluation": "09 · Evaluation",
             "18 · Requirements and architecture": "18 · Requirements ও architecture",
-            "19 · Full stack delivery": "19 · Full stack ডেলিভারি", "20 · Workflow automation": "20 · Workflow automation",
+            "19 · Full stack delivery": "19 · Full stack ডেলিভারি", "26 · Frontend and auth": "26 · Frontend আর auth", "20 · Workflow automation": "20 · Workflow automation",
             "10 · Delivery methodology": "10 · ডেলিভারি পদ্ধতি", "15 · Engagement playbook": "15 · Engagement playbook",
             "11 · Adoption and scale": "11 · Adoption ও scale", "12 · Production readiness": "12 · Production প্রস্তুতি",
             "22 · When it goes wrong": "22 · যখন ঝামেলা বাধে",

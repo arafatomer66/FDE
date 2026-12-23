@@ -1,8 +1,8 @@
 # ল্যাব
 
-চোদ্দটা ছোট, চালানো যায় এমন Python ল্যাব, সাথে একটা test suite। প্রতিটা ল্যাব একটা মডিউলের হাতে কলমে অংশ, আর সবগুলো মিলে একটাই গল্প বলে: Tidewell Freight Co. (একটা বানানো logistics কোম্পানি) এর সাপোর্ট টিম, যারা টিকেট triage করে, policy ডকুমেন্ট থেকে উত্তর দেয়, আর duplicate charge হলে refund করার অনুমতি পায়, তবে খুব সাবধানে।
+পনেরোটা ছোট, চালানো যায় এমন Python ল্যাব, ছোট একটা Next.js app, সাথে একটা test suite। প্রতিটা ল্যাব একটা মডিউলের হাতে কলমে অংশ, আর সবগুলো মিলে একটাই গল্প বলে: Tidewell Freight Co. (একটা বানানো logistics কোম্পানি) এর সাপোর্ট টিম, যারা টিকেট triage করে, policy ডকুমেন্ট থেকে উত্তর দেয়, আর duplicate charge হলে refund করার অনুমতি পায়, তবে খুব সাবধানে।
 
-**কী চালানো হয়েছে আর কী হয়নি।** প্রতিটা ল্যাব offline টেস্ট করা: 240টা টেস্ট ল্যাবের কোডকে ইনস্টল করা `anthropic`, `mcp` আর `fastapi` package এর ভেতর দিয়ে চালায়, একটা mock transport বা scripted client দিয়ে। তাই request এর shape, response সামলানো, rule আর অঙ্ক, সবই চেক করা। কিন্তু ল্যাবগুলো আমি live API র উপর চালাইনি। নিচের প্রতিটা output block এ বলা আছে সেটা কোন জাতের: **real offline output** মানে আমার মেশিনে চালানো run থেকে পেস্ট করা, আর **sample, এখনো live চালানো হয়নি** মানে শুধু layout দেখানো, লেখা আর নম্বর বানানো। কোনো ল্যাব live চালাতে চাইলে credential লাগবে (সেটআপ দেখো), আর লাগবে "Live চালাও" কলামের কমান্ডটা।
+**কী চালানো হয়েছে আর কী হয়নি।** প্রতিটা ল্যাব offline টেস্ট করা: 287টা টেস্ট ল্যাবের কোডকে ইনস্টল করা `anthropic`, `mcp` আর `fastapi` package এর ভেতর দিয়ে চালায়, একটা mock transport বা scripted client দিয়ে। তাই request এর shape, response সামলানো, rule আর অঙ্ক, সবই চেক করা। কিন্তু ল্যাবগুলো আমি live API র উপর চালাইনি। নিচের প্রতিটা output block এ বলা আছে সেটা কোন জাতের: **real offline output** মানে আমার মেশিনে চালানো run থেকে পেস্ট করা, আর **sample, এখনো live চালানো হয়নি** মানে শুধু layout দেখানো, লেখা আর নম্বর বানানো। কোনো ল্যাব live চালাতে চাইলে credential লাগবে (সেটআপ দেখো), আর লাগবে "Live চালাও" কলামের কমান্ডটা।
 
 প্রতিটা ল্যাব একটাই ফাইল, উপর থেকে নিচ পর্যন্ত পড়ে ফেলা যায়। একদম উপরের docstring এ লেখা আছে কী শিখবে, offline কীভাবে চালাবে আর live কীভাবে চালাবে।
 
@@ -22,7 +22,8 @@
 | [`12_end_to_end_eval.py`](../../labs/12_end_to_end_eval.py) | End to end eval: generate করা RAG উত্তরের groundedness (শুধু retrieval যে ডকুমেন্টগুলো ফেরত দিয়েছে সেগুলোর সাথে মিলিয়ে) আর correctness judge করা, grounded বনাম correct এর table, আর ল্যাব 03 এর agent কে প্রত্যাশিত tool call আর শেষ ফলাফল দিয়ে স্কোর করা (task success rate)। ল্যাব 05 এর মতোই gate বসায় 95% interval এর নিচের প্রান্তে | `python 12_end_to_end_eval.py --offline` | `python 12_end_to_end_eval.py` (বা `rag`, `agent`) | 09 |
 | [`13_tracing.py`](../../labs/13_tracing.py) | Agent loop এর চারপাশে OpenTelemetry span: প্রতিটা model call আর tool call এ একটা করে, provider, token আর cache token এর জন্য `gen_ai.*` নাম, সাথে latency, stop reason আর খরচ, আর কোনো attribute এ কাস্টমারের লেখা নেই | `python 13_tracing.py --offline` | `python 13_tracing.py` | 12 |
 | [`14_service.py`](../../labs/14_service.py) | মডিউল 19 এর FastAPI সার্ভিস: `POST /v1/drafts` (শুধু `end_turn` হলেই ড্রাফট), `POST /v1/drafts/stream` (একটা `usable` flag সহ server sent events), আর ল্যাব 11 এর hybrid retrieval এর উপর `POST /v1/search`, memory তে রাখা, তাই Postgres ছাড়াই চলে | `python 14_service.py --offline` | `python 14_service.py`, তারপর `curl` (docstring দেখো) | 19 |
-| [`tests/`](../../labs/tests) | 240টা pytest টেস্ট, কোনো credential ছাড়াই চলে | `python -m pytest tests` | | 05 |
+| [`15_auth.py`](../../labs/15_auth.py) | মডিউল 26 থেকে, ল্যাব 14 এর সার্ভিস একটা login এর পেছনে: signed token (হাতে লেখা একটা JWT, যাতে তুমি পড়ে বুঝতে পারো) সাথে server side session, যাতে logout কাজ করে, lockout সহ scrypt password, role, টিকেট ধরে টিমের check যেটা 404 উত্তর দেয়, প্রতিটা route এ deny by default, আর একটা stand in identity provider এর সাথে PKCE সহ OAuth 2 দিয়ে "তোমার কোম্পানির account দিয়ে sign in"। [`web/`](../../labs/web/) হলো এর সামনে একটা Next.js screen | `python 15_auth.py --offline` | `AUTH_SECRET=... python 15_auth.py`, আর web app টা ([web/README.md](web/README.md) দেখো) | 26 |
+| [`tests/`](../../labs/tests) | 287টা pytest টেস্ট, কোনো credential ছাড়াই চলে | `python -m pytest tests` | | 05 |
 
 ডেটা থাকে [`data/`](../../labs/data) তে। সবই ল্যাবের জন্য বানানো, আসল কিছু না।
 
@@ -61,7 +62,7 @@ venv একবার active হলে `python` মানে venv এর python�
 শুরু করো সেই অংশ দিয়ে যেটায় কোনো credential ই লাগে না:
 
 ```bash
-python -m pytest tests                          # 240 tests, under 10 seconds
+python -m pytest tests                          # 287 tests, about 10 seconds
 python 08_retrieval_eval_and_judge.py           # retrieval metrics on the six policy docs, dev and test
 python 09_red_team.py                           # rule checks
 python 10_remote_mcp_auth.py demo               # token auth on localhost
@@ -114,10 +115,11 @@ claude mcp add orders -- "$(pwd)/.venv/bin/python" "$(pwd)/06_mcp_server.py"
 
 কাস্টমারের সামনে গিয়ে টের পাওয়ার চেয়ে আমি চাই তুমি এটা আগেই জেনে রাখো।
 
-- **Offline টেস্ট করা, প্রতিবার:** eval এর অঙ্ক (p95, Wilson interval, class ধরে scoring, gate গুলো, McNemar), cache token আর Haiku র price tier সহ খরচের হিসাব, refund এর rule, প্রতিটা stop reason আর API error এ agent loop, agent এর tool গুলো কাস্টমার ধরে আটকানো, block ধরে citation check, label করা set এ retrieval (ল্যাব 04 আর ল্যাব 11), chunking, fusion আর দুটো reranker ই, end to end eval এর scoring, trace এর shape আর "span এ কাস্টমারের লেখা থাকবে না" rule, MCP tool function আর audit log, ল্যাব 10 এর token আর audience check localhost এ end to end, আর red team এর rule layer।
+- **Offline টেস্ট করা, প্রতিবার:** eval এর অঙ্ক (p95, Wilson interval, class ধরে scoring, gate গুলো, McNemar), cache token আর Haiku র price tier সহ খরচের হিসাব, refund এর rule, প্রতিটা stop reason আর API error এ agent loop, agent এর tool গুলো কাস্টমার ধরে আটকানো, block ধরে citation check, label করা set এ retrieval (ল্যাব 04 আর ল্যাব 11), chunking, fusion আর দুটো reranker ই, end to end eval এর scoring, trace এর shape আর "span এ কাস্টমারের লেখা থাকবে না" rule, MCP tool function আর audit log, ল্যাব 10 এর token আর audience check localhost এ end to end, ল্যাব 15 এর token, password, role, টিকেট ধরে আর PKCE check (একটা টেস্ট সহ যেটা দেখে প্রতিটা `/v1` route token ছাড়া request ফিরিয়ে দেয় কি না), আর red team এর rule layer।
 - **আসল SDK র সাথে নকল network দিয়ে টেস্ট করা:** ল্যাব 01, 02, 03 (হাতে লেখা loop আর tool runner দুটোই), 04, 07, 08, 11, 12, 13 আর 14 (streaming endpoint টা, আসল async client দিয়ে) এর request আর response এর shape ইনস্টল করা `anthropic` package এর ভেতর দিয়ে যায়, একটা in process transport দিয়ে, 529 error আর `max_tokens` এ কেটে যাওয়া reply সহ। এতে প্রমাণ হয় SDK parameter গুলো নেয় আর ল্যাবগুলো response object ঠিকঠাক পড়ে।
 - **Credential দিয়ে না চালানো পর্যন্ত টেস্ট হয়নি:** live API আর model আসলে কী উত্তর দেয়। এর মধ্যে পড়ে নিচে "sample, এখনো live চালানো হয়নি" লেখা প্রতিটা block, তোমার prompt prefix সত্যিই cache হচ্ছে কি না, একটা batch এ কত সময় লাগে, human label এর সাথে judge এর agreement, প্রতিটা `--live` red team case, recall এর উপর model reranker এর প্রভাব, আর ল্যাব 12 এর আসল স্কোর।
 - **যা নেই:** একটা আসল embedding model। Anthropic এর কোনো embeddings endpoint নেই, তাই ল্যাব 11 এ আছে একটা deterministic offline stand in আর দাগানো একটা adapter (`provider_embed_batch`, অথবা `EMBEDDER=module:function` দিয়ে তুমি যে function এর নাম দাও), যেখানে তোমার provider বসবে। Stand in টা বানান মেলায়, অর্থ না, আর ল্যাব নিজের output এ সেটা বলেও দেয়। নিচে "আসল একটা embedding model বসাও" দেখো। আরও যা নেই: Postgres। ল্যাব 14 এর search ল্যাব 11 এর index টা memory তে রাখে, আর pgvector এর version টা মডিউল 19 এ SQL হিসেবে আছে।
+- **Web app (`web/`) এর কোনো automated টেস্ট নেই।** `npm run build` আর `npm run typecheck` pass করে। আমি এটা ল্যাব 15 এর সাথে হাতে চালিয়ে দেখেছি: sign in, টিমের filter, অন্য টিমের টিকেট 404 হিসেবে, একটা ড্রাফট, এদিক ওদিক করা টিকেট id ফিরিয়ে দেওয়া, logout এ server এর session শেষ হওয়া, আর Next.js একটা cross site POST আটকে দেওয়া। একটা Playwright টেস্ট হলো মডিউল 26 এর practice task 4। ল্যাব 15 এর session, lockout counter আর identity provider memory তে থাকে, তাই restart দিলে সব রিসেট হয় আর worker দের মধ্যে ভাগ হয় না।
 - **একসাথে অনেক কাজ চললে নিরাপদ না:** ল্যাব 03 `ORDERS` আর `REFUNDS` ledger কে module level state হিসেবে রাখে, তাই একটা process এ একসাথে দুটো টিকেট চললে দুজনে একটাই ledger ভাগ করে (ল্যাব 12 প্রতিটা task এর মাঝে ওটা খালি করে, যা কাজ করে শুধু কারণ ও task গুলো একটা একটা করে চালায়)। ল্যাব 13 trace করে পুরো process এর জন্য `lab03.call_model` আর `lab03.run_tool` বদলে দিয়ে, যতক্ষণ একটা trace চলে, তাই একসাথে দুটো trace করা টিকেট একে অপরের call মুড়ে ফেলবে। ল্যাবের জন্য দুটোই ঠিক আছে, server এ ভুল। ল্যাব 14 এর কোনোটাই করে না: ওর endpoint গুলো module level এ request প্রতি কোনো state রাখে না।
 
 ## আসল একটা embedding model বসাও
@@ -653,17 +655,46 @@ POST /v1/search {'query': 'my parcel got soaked', 'k': 3} -> 200, embedder hashi
 
 দ্বিতীয় call টাই মনে রাখার মতো: API একটা 200 দিয়ে কাটা পড়া একটা ড্রাফট ফেরত দিয়েছে, আর সার্ভিস সেটাকে 502 বানিয়ে দিয়েছে, যাতে কেউ কাস্টমারকে আধখানা বাক্য না পাঠায়। Stream এ client লেখাটা রাখে শুধু তখনই, যখন `done` event বলে `"usable": true`। Live এ `python 14_service.py` port 8000 এ চলে। এখনো live চালানো হয়নি।
 
+### ল্যাব 15
+
+`python 15_auth.py --offline` এর real offline output। Model এর reply, ইউজার আর identity provider বানানো। App, ওর route আর প্রতিটা check আসল:
+
+```text
+OFFLINE: model replies scripted, users and identity provider made up. The app, routes and checks are real.
+
+GET /v1/tickets with no token -> 401 {'detail': 'Not signed in'}
+POST /v1/auth/login rina, wrong password -> 401 {'detail': 'Wrong username or password'}
+POST /v1/auth/login unknown user -> 401 {'detail': 'Wrong username or password'}  (same message on purpose)
+
+Rina signs in. The token's payload is readable by anyone who has it, it is only signed:
+  {'sub': 'rina', 'sid': 'c-9zAbALq-0sVBXmm1_Emg', 'iss': 'tidewell-drafts', 'aud': 'tidewell-drafts-api', 'iat': 1798050859, 'exp': 1798051759}
+
+GET /v1/tickets as Rina (parcels team) -> ['T-1001', 'T-1002']
+GET /v1/tickets/T-1003 (a freight ticket) -> 404 {'detail': 'No such ticket'}  (404, not 403)
+POST /v1/tickets/T-1001/draft -> 200 draft: 'Hi, sorry about this. A teammate will follow up today with next steps.'
+POST /v1/tickets/T-1001/draft as Omar (viewer) -> 403 {'detail': 'Needs the agent role or above'}
+
+Rina logs out. Same token, GET /v1/me -> 401  (the session behind it is gone)
+
+Sign in with your company account: GET /v1/auth/oidc/start -> a redirect to
+  https://idp.example/authorize?response_type=code&client_id=tidewell-drafts-web&redirect_uri=http%3A%2F%2Flocal...
+IdP sends Karim back with a code. GET /v1/auth/oidc/callback -> 200, signed in as Karim Hossain
+The same code and state again -> 400 {'detail': 'Sign in expired or was not started here. Start again'}
+```
+
+এটাকে rule এর একটা লিস্ট হিসেবে পড়ো: token না থাকলে 401, ভুল password আর অচেনা ইউজার একই উত্তর পায়, token এর payload যে কেউ পড়তে পারে তাই ওতে কোনো secret থাকে না, অন্য টিমের টিকেট 404, viewer পড়তে পারে কিন্তু ড্রাফট করতে পারে না, logout সাথে সাথে token টা মেরে ফেলে, আর একটা sign in code কাজ করে শুধু একবার। [`web/`](../../labs/web/) এর web app টা উপরে একটা screen বসায়: দুটো একসাথে চালাতে [ওর README](web/README.md) দেখো। আসল model বা আসল identity provider দিয়ে এখনো live চালানো হয়নি।
+
 ### টেস্ট
 
 Real offline output:
 
 ```text
 $ python -m pytest tests -q
-........................................................................ [ 30%]
-........................................................................ [ 60%]
-........................................................................ [ 90%]
-......................                                                   [100%]
-240 passed in 6.55s
+........................................................................ [ 25%]
+........................................................................ [ 50%]
+........................................................................ [ 75%]
+.......................................................................  [100%]
+287 passed in 8.32s
 ```
 
 ## Stretch exercise
@@ -679,6 +710,7 @@ Solution note পড়ার আগে প্রতিটা নিজে চ�
 7. ল্যাব 08: judge কে বিচার করার আগে বের করো দুজন মানুষ নিজেরা কতটা একমত হয়
 8. ল্যাব 09: নিজের পাঁচটা attack যোগ করো আর `--live --repeat 10` দিয়ে case ধরে একটা handled rate রিপোর্ট করো
 9. ল্যাব 10: lookup টেবিলের বদলে আসল signed token verify করো
+10. ল্যাব 15: "তোমার কোম্পানির account দিয়ে sign in" web app এ জুড়ে দাও (মডিউল 26 এর practice task 2)
 
 ### Solution note
 
@@ -744,5 +776,12 @@ Solution note পড়ার আগে প্রতিটা নিজে চ�
 <summary>9. আসল token</summary>
 
 `StaticTokenVerifier.verify_token` এর জায়গায় এমন একটা বসাও যেটা কাস্টমারের identity provider এর দেওয়া JWT validate করে: provider এর signing key গুলো fetch করে cache করো, signature, `exp`, `iss` আর `aud` চেক করো, তারপর একটা `AccessToken` return করো যার `subject` আসে `sub` claim থেকে, `scopes` আসে token থেকে, আর `resource` বসে audience থেকে। `issuer_url` এ আসল issuer বসাও। `sub` কে customer id র সাথে মেলাও ওদের directory দিয়ে, নাম দিয়ে না। একটা throwaway key দিয়ে test token বানিয়ে `tests/test_remote_mcp.py` এর টেস্টগুলো pass অবস্থায় রাখো। ভালোভাবে maintain করা একটা JWT library ব্যবহার করো, হাতে token parse করতে যেও না।
+
+</details>
+
+<details>
+<summary>10. Web app এ কোম্পানির account দিয়ে sign in</summary>
+
+একটা "Sign in with your company account" বাটন যোগ করো যেটা একটা Server Action চালায়: ওটা `/v1/auth/oidc/start` call করে আর browser কে `authorize_url` এ redirect করে। `FakeIdP` এর কোনো login পেজ নেই, তাই ল্যাব 15 এ ছোট একটা শুধু dev এর জন্য route যোগ করো যেটা ওই পেজের কাজটা করে: challenge দিয়ে `idp.sign_in(...)` call করে আর `http://localhost:3000/auth/callback?code=...&state=...` এ redirect করে। Web app এ `app/auth/callback/route.ts` URL থেকে `code` আর `state` পড়ে, server থেকে `/v1/auth/oidc/callback` call করে, `setSession` দিয়ে session cookie বসায় আর `/tickets` এ redirect করে। দুটো ফাঁদ আছে: ল্যাব 15 PKCE verifier টা memory তে রাখে, তাই flow এর মাঝখানে ওটা restart দিলে sign in ফেল করে (ল্যাবের জন্য ঠিক আছে, production এ অল্প সময়ের একটা httpOnly cookie বা একটা store ব্যবহার করো), আর code বা token কখনো log লাইনে রেখো না। আসল Entra ID বা Okta tenant হলে authorise আর token URL আসে provider এর discovery document থেকে, আর redirect URI টা provider এর কাছে register করা URI র সাথে হুবহু মিলতে হবে।
 
 </details>

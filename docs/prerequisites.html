@@ -67,6 +67,7 @@
 <a class="nav-link" href="guide/09-evaluation.html">09 · Evaluation</a>
 <a class="nav-link" href="guide/18-requirements-and-solution-architecture.html">18 · Requirements and architecture</a>
 <a class="nav-link" href="guide/19-full-stack-delivery.html">19 · Full stack delivery</a>
+<a class="nav-link" href="guide/26-frontend-and-auth.html">26 · Frontend and auth</a>
 <a class="nav-link" href="guide/20-workflow-automation.html">20 · Workflow automation</a>
 </div>
 <div class="nav-section"><div class="nav-title">Deliver</div>
@@ -102,13 +103,13 @@
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">Start</div>
       <h1 id="prerequisites-if-youre-starting-from-zero">Prerequisites: if you're starting from zero<a class="anchor" aria-label="Link to this section" href="#prerequisites-if-youre-starting-from-zero">#</a></h1>
-<p>The main guide assumes you can already build software. If you're switching careers or still learning to code, do this first. Every course linked here is free to study (some sites sell optional certificates, which you don't need). One thing is not free: in weeks 15 and 16 you call a live model API, and that's paid. It's a small amount, and I've put the sums in <a href="#what-it-costs">what it costs</a> below so you know before you start.</p>
-<p>The plan below is laid out as 16 weeks at 10 to 12 hours a week. That pace assumes you already have some footing: you've written a little code before, or you pick up new tools quickly, and you get those hours every single week. If you're starting from nothing, or your weeks are uneven, plan for it to take longer, even twice as long. That's fine, and a week lost to work or family isn't failure. Use the weeks as an order to do things in, not a deadline. Don't rush it. Every FDE skill later in the guide sits on top of this.</p>
+<p>The main guide assumes you can already build software. If you're switching careers or still learning to code, do this first. Every course linked here is free to study (some sites sell optional certificates, which you don't need). One thing is not free: in weeks 17 and 18 you call a live model API, and that's paid. It's a small amount, and I've put the sums in <a href="#what-it-costs">what it costs</a> below so you know before you start.</p>
+<p>The plan below is laid out as 18 weeks at 10 to 12 hours a week. That pace assumes you already have some footing: you've written a little code before, or you pick up new tools quickly, and you get those hours every single week. If you're starting from nothing, or your weeks are uneven, plan for it to take longer, even twice as long. That's fine, and a week lost to work or family isn't failure. Use the weeks as an order to do things in, not a deadline. Don't rush it. Every FDE skill later in the guide sits on top of this.</p>
 <h2 id="what-it-costs">What it costs<a class="anchor" aria-label="Link to this section" href="#what-it-costs">#</a></h2>
 <ul>
-<li><strong>The courses, the tools and hosting:</strong> free. Use any host with a free tier in week 14</li>
+<li><strong>The courses, the tools and hosting:</strong> free. Use any host with a free tier in week 16</li>
 <li><strong>The labs' offline parts:</strong> free. The test suite and the retrieval, red team rule checks and MCP labs run with no API key</li>
-<li><strong>Live API calls (weeks 15 and 16, and every lab marked "needs the API"):</strong> paid, by the token. You buy API credit with a card and each call takes a little from it</li>
+<li><strong>Live API calls (weeks 17 and 18, and every lab marked "needs the API"):</strong> paid, by the token. You buy API credit with a card and each call takes a little from it</li>
 </ul>
 <p>How to work out what a run will cost, from the prices in the labs' own price table (per million tokens: Claude Opus 5.5 is $4 for input and $20 for output, Claude Haiku 5.5 is $0.10 and $0.50):</p>
 <div class="codehilite"><pre><span></span><code>one call with 1,000 input tokens and 500 output tokens
@@ -260,8 +261,8 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="weeks-12-to-13-enough-frontend-to-demo">Weeks 12 to 13: enough frontend to demo<a class="anchor" aria-label="Link to this section" href="#weeks-12-to-13-enough-frontend-to-demo">#</a></h3>
-<p>You don't need to be a frontend expert. You need to put a usable screen in front of a customer.</p>
+<h3 id="weeks-12-to-15-enough-frontend-to-demo">Weeks 12 to 15: enough frontend to demo<a class="anchor" aria-label="Link to this section" href="#weeks-12-to-15-enough-frontend-to-demo">#</a></h3>
+<p>You don't need to be a frontend expert. You need to put a usable screen in front of a customer, and to read the TypeScript and React you'll find in their repos. Four weeks gets you there.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -274,20 +275,33 @@
 <tbody>
 <tr>
 <td>12</td>
-<td>HTML, CSS, JavaScript basics, fetch</td>
-<td>MDN Learn web development, <a href="https://javascript.info/">javascript.info</a></td>
-<td>A single page that lists items from your project 4 API</td>
+<td>HTML, CSS, layout with Flexbox and Grid, making a page work on a phone</td>
+<td><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development">MDN: Learn web development</a> (the HTML, CSS and layout sections), <a href="https://flexboxfroggy.com/">Flexbox Froggy</a> and <a href="https://cssgridgarden.com/">Grid Garden</a> for practice</td>
+<td>A one page profile or product page that looks right on a laptop and a phone, with no framework</td>
 </tr>
 <tr>
 <td>13</td>
-<td>Components and state</td>
-<td><a href="https://react.dev/learn">React: Learn</a> (the tutorial and "Thinking in React")</td>
-<td><strong>Project 5: a small web front end</strong> for project 4: list, add, delete</td>
+<td>JavaScript: variables, functions, arrays and objects, the DOM, <code>fetch</code>, <code>async</code> and <code>await</code>, handling a failed request</td>
+<td><a href="https://javascript.info/">javascript.info</a> (part 1, and the promises and async chapters)</td>
+<td>A single page that lists items from your project 4 API, with a loading state and an error message when the API is down</td>
+</tr>
+<tr>
+<td>14</td>
+<td>TypeScript basics, then React: components, props, state, forms</td>
+<td>The <a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript handbook</a> (the basics and everyday types), <a href="https://react.dev/learn">React: Learn</a> (the tutorial and "Thinking in React")</td>
+<td>Rebuild week 13's page in React with TypeScript, typed API responses and a form that adds an item</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Next.js: Server and Client Components, routing, Server Actions. Styling with Tailwind, and shadcn/ui components</td>
+<td><a href="https://nextjs.org/learn">Next.js: Learn</a> (the App Router course), <a href="https://tailwindcss.com/docs">Tailwind docs</a>, <a href="https://ui.shadcn.com/docs">shadcn/ui docs</a></td>
+<td><strong>Project 5: a small web front end</strong> for project 4 in Next.js: list, add, delete, styled with Tailwind, with a basic login in front</td>
 </tr>
 </tbody>
 </table></div>
+<p>The login in project 5 can be simple. You'll do it properly in <a href="guide/26-frontend-and-auth.html">module 26</a> and lab 15, which also give you a finished Next.js app to compare yours with.</p>
 <p>Want a full structured web curriculum instead? <a href="https://www.theodinproject.com/">The Odin Project</a>, <a href="https://www.freecodecamp.org/">freeCodeCamp</a> and <a href="https://fullstackopen.com/en/">Full Stack Open</a> are all free and good. Pick one and stick to it. Hopping between courses is the most common way people stall.</p>
-<h3 id="week-14-put-it-online">Week 14: put it online<a class="anchor" aria-label="Link to this section" href="#week-14-put-it-online">#</a></h3>
+<h3 id="week-16-put-it-online">Week 16: put it online<a class="anchor" aria-label="Link to this section" href="#week-16-put-it-online">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -304,7 +318,7 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="weeks-15-to-16-ai-native-engineering">Weeks 15 to 16: AI native engineering<a class="anchor" aria-label="Link to this section" href="#weeks-15-to-16-ai-native-engineering">#</a></h3>
+<h3 id="weeks-17-to-18-ai-native-engineering">Weeks 17 to 18: AI native engineering<a class="anchor" aria-label="Link to this section" href="#weeks-17-to-18-ai-native-engineering">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -316,13 +330,13 @@
 </thead>
 <tbody>
 <tr>
-<td>15</td>
+<td>17</td>
 <td>Calling an LLM API, reading tokens and cost, structured output</td>
 <td><a href="https://github.com/arafatomer66/FDE/blob/main/labs/01_first_call.py">Lab 01</a> and <a href="https://github.com/arafatomer66/FDE/blob/main/labs/02_structured_output.py">lab 02</a> in this repo, <a href="guide/03-ai-capabilities-and-limits.html">module 03</a></td>
 <td>Run both labs. Change lab 02 to classify something of your own</td>
 </tr>
 <tr>
-<td>16</td>
+<td>18</td>
 <td>Working with a coding agent: asking for a plan, reviewing its changes, saying no</td>
 <td><a href="guide/06-coding-agents-in-customer-repos.html">Module 06</a></td>
 <td><strong>Project 6: add one AI feature to project 4</strong> (for example, auto categorise a note). Ten test examples, and a count of how many it gets right</td>
@@ -336,7 +350,7 @@
 <li>Command line tool on a real API with error handling</li>
 <li>Data clean up script with a written report</li>
 <li>API with a database and tests</li>
-<li>Web front end for it</li>
+<li>Web front end for it, in Next.js and TypeScript, with a login</li>
 <li>One AI feature with ten test examples and a score</li>
 </ol>
 <p>All six on GitHub, each with a README that says what it does, how to run it and what you'd improve.</p>
@@ -378,9 +392,9 @@
 <li><a href="#weeks-5-to-6-how-the-web-works-and-other-peoples-apis">Weeks 5 to 6: how the web works, and other people's APIs</a></li>
 <li><a href="#weeks-7-to-8-data-and-sql">Weeks 7 to 8: data and SQL</a></li>
 <li><a href="#weeks-9-to-11-a-backend-of-your-own">Weeks 9 to 11: a backend of your own</a></li>
-<li><a href="#weeks-12-to-13-enough-frontend-to-demo">Weeks 12 to 13: enough frontend to demo</a></li>
-<li><a href="#week-14-put-it-online">Week 14: put it online</a></li>
-<li><a href="#weeks-15-to-16-ai-native-engineering">Weeks 15 to 16: AI native engineering</a></li>
+<li><a href="#weeks-12-to-15-enough-frontend-to-demo">Weeks 12 to 15: enough frontend to demo</a></li>
+<li><a href="#week-16-put-it-online">Week 16: put it online</a></li>
+<li><a href="#weeks-17-to-18-ai-native-engineering">Weeks 17 to 18: AI native engineering</a></li>
 </ul>
 </li>
 <li><a href="#the-six-projects-in-one-list">The six projects, in one list</a></li>

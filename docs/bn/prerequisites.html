@@ -67,6 +67,7 @@
 <a class="nav-link" href="../bn/guide/09-evaluation.html">09 · Evaluation</a>
 <a class="nav-link" href="../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
 <a class="nav-link" href="../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
+<a class="nav-link" href="../bn/guide/26-frontend-and-auth.html">26 · Frontend আর auth</a>
 <a class="nav-link" href="../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
 </div>
 <div class="nav-section"><div class="nav-title">ডেলিভারি</div>
@@ -102,13 +103,13 @@
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">শুরু</div>
       <h1 id="prerequisites-if-youre-starting-from-zero">আগে যা জানা লাগবে: একদম শূন্য থেকে শুরু করলে<a class="anchor" aria-label="এই অংশের লিংক" href="#prerequisites-if-youre-starting-from-zero">#</a></h1>
-<p>মূল গাইড ধরে নেয় তুমি আগে থেকেই software বানাতে পারো। তুমি যদি ক্যারিয়ার বদলাচ্ছ বা এখনো কোড শিখছ, তাহলে আগে এটা করো। এখানে যত কোর্সের লিংক আছে সব ফ্রিতে পড়া যায় (কিছু সাইট বাড়তি সার্টিফিকেট বিক্রি করে, ওটা তোমার লাগবে না)। একটা জিনিস শুধু ফ্রি না: সপ্তাহ 15 আর 16 তে তুমি একটা live model API call করবে, আর ওটার জন্য টাকা লাগে। অঙ্কটা ছোট, আর শুরুর আগেই যাতে জানা থাকে, তাই হিসাবটা নিচে <a href="#what-it-costs">খরচ কত পড়বে</a> অংশে দিয়ে রেখেছি।</p>
-<p>নিচের প্ল্যানটা সাজানো হয়েছে সপ্তাহে 10 থেকে 12 ঘণ্টা ধরে, 16 সপ্তাহে। এই গতি ধরে নেয় যে তোমার আগে থেকে একটু ভিত আছে: আগে অল্পস্বল্প কোড লিখেছ, বা নতুন tool তাড়াতাড়ি ধরে ফেলো, আর প্রতি সপ্তাহেই ওই ঘণ্টাগুলো পাচ্ছ। একদম শূন্য থেকে শুরু করলে, বা তোমার সপ্তাহগুলো সমান না গেলে, ধরে রাখো বেশি সময় লাগবে, দ্বিগুণও লাগতে পারে। সেটা ঠিক আছে, আর অফিস বা পরিবারের জন্য একটা সপ্তাহ হারালে সেটা ব্যর্থতা না। সপ্তাহগুলোকে কাজের ক্রম হিসেবে দেখো, deadline হিসেবে না। তাড়াহুড়ো কোরো না। গাইডের পরের সব FDE skill এর ওপরেই দাঁড়িয়ে আছে।</p>
+<p>মূল গাইড ধরে নেয় তুমি আগে থেকেই software বানাতে পারো। তুমি যদি ক্যারিয়ার বদলাচ্ছ বা এখনো কোড শিখছ, তাহলে আগে এটা করো। এখানে যত কোর্সের লিংক আছে সব ফ্রিতে পড়া যায় (কিছু সাইট বাড়তি সার্টিফিকেট বিক্রি করে, ওটা তোমার লাগবে না)। একটা জিনিস শুধু ফ্রি না: সপ্তাহ 17 আর 18 তে তুমি একটা live model API call করবে, আর ওটার জন্য টাকা লাগে। অঙ্কটা ছোট, আর শুরুর আগেই যাতে জানা থাকে, তাই হিসাবটা নিচে <a href="#what-it-costs">খরচ কত পড়বে</a> অংশে দিয়ে রেখেছি।</p>
+<p>নিচের প্ল্যানটা সাজানো হয়েছে সপ্তাহে 10 থেকে 12 ঘণ্টা ধরে, 18 সপ্তাহে। এই গতি ধরে নেয় যে তোমার আগে থেকে একটু ভিত আছে: আগে অল্পস্বল্প কোড লিখেছ, বা নতুন tool তাড়াতাড়ি ধরে ফেলো, আর প্রতি সপ্তাহেই ওই ঘণ্টাগুলো পাচ্ছ। একদম শূন্য থেকে শুরু করলে, বা তোমার সপ্তাহগুলো সমান না গেলে, ধরে রাখো বেশি সময় লাগবে, দ্বিগুণও লাগতে পারে। সেটা ঠিক আছে, আর অফিস বা পরিবারের জন্য একটা সপ্তাহ হারালে সেটা ব্যর্থতা না। সপ্তাহগুলোকে কাজের ক্রম হিসেবে দেখো, deadline হিসেবে না। তাড়াহুড়ো কোরো না। গাইডের পরের সব FDE skill এর ওপরেই দাঁড়িয়ে আছে।</p>
 <h2 id="what-it-costs">খরচ কত পড়বে<a class="anchor" aria-label="এই অংশের লিংক" href="#what-it-costs">#</a></h2>
 <ul>
-<li><strong>কোর্স, tool আর hosting:</strong> ফ্রি। সপ্তাহ 14 তে free tier আছে এমন যেকোনো host নাও</li>
+<li><strong>কোর্স, tool আর hosting:</strong> ফ্রি। সপ্তাহ 16 তে free tier আছে এমন যেকোনো host নাও</li>
 <li><strong>ল্যাবের offline অংশ:</strong> ফ্রি। টেস্ট suite, আর retrieval, red team এর rule check ও MCP এর ল্যাবগুলো কোনো API key ছাড়াই চলে</li>
-<li><strong>Live API call (সপ্তাহ 15 আর 16, আর "needs the API" লেখা প্রতিটা ল্যাব):</strong> টাকা লাগে, token গুনে। কার্ড দিয়ে API credit কিনতে হয়, আর প্রতিটা call ওখান থেকে একটু একটু করে কাটে</li>
+<li><strong>Live API call (সপ্তাহ 17 আর 18, আর "needs the API" লেখা প্রতিটা ল্যাব):</strong> টাকা লাগে, token গুনে। কার্ড দিয়ে API credit কিনতে হয়, আর প্রতিটা call ওখান থেকে একটু একটু করে কাটে</li>
 </ul>
 <p>একটা run এ কত খরচ হবে সেটা বের করার উপায়, ল্যাবের নিজের price table এর দাম ধরে (প্রতি million token এ: Claude Opus 5.5 এর input $4 আর output $20, Claude Haiku 5.5 এর $0.10 আর $0.50):</p>
 <div class="codehilite"><pre><span></span><code>one call with 1,000 input tokens and 500 output tokens
@@ -260,8 +261,8 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="weeks-12-to-13-enough-frontend-to-demo">সপ্তাহ 12 থেকে 13: ডেমো দেখানোর মতো frontend<a class="anchor" aria-label="এই অংশের লিংক" href="#weeks-12-to-13-enough-frontend-to-demo">#</a></h3>
-<p>তোমাকে frontend এর ওস্তাদ হতে হবে না। কাস্টমারের সামনে ব্যবহার করার মতো একটা স্ক্রিন রাখতে পারলেই চলবে।</p>
+<h3 id="weeks-12-to-15-enough-frontend-to-demo">সপ্তাহ 12 থেকে 15: ডেমো দেখানোর মতো frontend<a class="anchor" aria-label="এই অংশের লিংক" href="#weeks-12-to-15-enough-frontend-to-demo">#</a></h3>
+<p>তোমাকে frontend এর ওস্তাদ হতে হবে না। কাস্টমারের সামনে ব্যবহার করার মতো একটা স্ক্রিন রাখতে পারলেই চলবে, আর ওদের repo তে যে TypeScript আর React পাবে সেটা পড়তে পারলেই চলবে। চার সপ্তাহেই সেখানে পৌঁছে যাবে।</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -274,20 +275,33 @@
 <tbody>
 <tr>
 <td>12</td>
-<td>HTML, CSS, JavaScript এর basics, fetch</td>
-<td>MDN Learn web development, <a href="https://javascript.info/">javascript.info</a></td>
-<td>একটাই পেজ, যা তোমার প্রজেক্ট 4 এর API থেকে item গুলোর তালিকা দেখায়</td>
+<td>HTML, CSS, Flexbox আর Grid দিয়ে layout, পেজটা ফোনে ঠিকঠাক চালানো</td>
+<td><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development">MDN: Learn web development</a> (HTML, CSS আর layout এর অংশ), অনুশীলনের জন্য <a href="https://flexboxfroggy.com/">Flexbox Froggy</a> আর <a href="https://cssgridgarden.com/">Grid Garden</a></td>
+<td>এক পাতার একটা profile বা product পেজ, যা laptop আর ফোন দুটোতেই ঠিক দেখায়, কোনো framework ছাড়া</td>
 </tr>
 <tr>
 <td>13</td>
-<td>Component আর state</td>
-<td><a href="https://react.dev/learn">React: Learn</a> (tutorial আর "Thinking in React")</td>
-<td><strong>প্রজেক্ট 5: প্রজেক্ট 4 এর জন্য ছোট একটা web front end</strong>: তালিকা, যোগ করা, মুছে ফেলা</td>
+<td>JavaScript: variable, function, array আর object, DOM, <code>fetch</code>, <code>async</code> আর <code>await</code>, fail করা request সামলানো</td>
+<td><a href="https://javascript.info/">javascript.info</a> (part 1, আর promises ও async এর chapter গুলো)</td>
+<td>একটাই পেজ, যা তোমার প্রজেক্ট 4 এর API থেকে item গুলোর তালিকা দেখায়, সাথে একটা loading state আর API বন্ধ থাকলে একটা error message</td>
+</tr>
+<tr>
+<td>14</td>
+<td>TypeScript এর basics, তারপর React: component, props, state, form</td>
+<td><a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript handbook</a> (basics আর everyday types), <a href="https://react.dev/learn">React: Learn</a> (tutorial আর "Thinking in React")</td>
+<td>সপ্তাহ 13 এর পেজটা React আর TypeScript এ আবার বানাও, typed API response আর item যোগ করার একটা form সহ</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Next.js: Server আর Client Component, routing, Server Action। Tailwind দিয়ে styling, আর shadcn/ui component</td>
+<td><a href="https://nextjs.org/learn">Next.js: Learn</a> (App Router কোর্স), <a href="https://tailwindcss.com/docs">Tailwind docs</a>, <a href="https://ui.shadcn.com/docs">shadcn/ui docs</a></td>
+<td><strong>প্রজেক্ট 5: প্রজেক্ট 4 এর জন্য ছোট একটা web front end</strong>, Next.js এ: তালিকা, যোগ করা, মুছে ফেলা, Tailwind দিয়ে সাজানো, সামনে একটা সাধারণ login সহ</td>
 </tr>
 </tbody>
 </table></div>
+<p>প্রজেক্ট 5 এর login সাধারণ হলেই চলবে। ঠিকঠাকভাবে ওটা করবে <a href="../bn/guide/26-frontend-and-auth.html">মডিউল 26</a> আর ল্যাব 15 এ, যেখানে তোমার অ্যাপের সাথে মিলিয়ে দেখার জন্য একটা তৈরি Next.js অ্যাপও পাবে।</p>
 <p>এর বদলে পুরো গোছানো একটা web curriculum চাও? <a href="https://www.theodinproject.com/">The Odin Project</a>, <a href="https://www.freecodecamp.org/">freeCodeCamp</a> আর <a href="https://fullstackopen.com/en/">Full Stack Open</a> তিনটাই ফ্রি আর ভালো। একটা বেছে নাও আর ওটাতেই লেগে থাকো। এক কোর্স থেকে আরেক কোর্সে লাফালাফি করতে গিয়েই সবচেয়ে বেশি মানুষ আটকে যায়।</p>
-<h3 id="week-14-put-it-online">সপ্তাহ 14: অনলাইনে তোলো<a class="anchor" aria-label="এই অংশের লিংক" href="#week-14-put-it-online">#</a></h3>
+<h3 id="week-16-put-it-online">সপ্তাহ 16: অনলাইনে তোলো<a class="anchor" aria-label="এই অংশের লিংক" href="#week-16-put-it-online">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -304,7 +318,7 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="weeks-15-to-16-ai-native-engineering">সপ্তাহ 15 থেকে 16: AI native engineering<a class="anchor" aria-label="এই অংশের লিংক" href="#weeks-15-to-16-ai-native-engineering">#</a></h3>
+<h3 id="weeks-17-to-18-ai-native-engineering">সপ্তাহ 17 থেকে 18: AI native engineering<a class="anchor" aria-label="এই অংশের লিংক" href="#weeks-17-to-18-ai-native-engineering">#</a></h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -316,13 +330,13 @@
 </thead>
 <tbody>
 <tr>
-<td>15</td>
+<td>17</td>
 <td>LLM API call করা, token আর খরচ পড়া, structured output</td>
 <td>এই repo এর <a href="https://github.com/arafatomer66/FDE/blob/main/labs/01_first_call.py">ল্যাব 01</a> আর <a href="https://github.com/arafatomer66/FDE/blob/main/labs/02_structured_output.py">ল্যাব 02</a>, <a href="../bn/guide/03-ai-capabilities-and-limits.html">মডিউল 03</a></td>
 <td>দুটো ল্যাবই চালাও। ল্যাব 02 বদলে নিজের কিছু একটা classify করাও</td>
 </tr>
 <tr>
-<td>16</td>
+<td>18</td>
 <td>Coding agent এর সাথে কাজ: প্ল্যান চাওয়া, ওর বদলগুলো রিভিউ করা, না বলা</td>
 <td><a href="../bn/guide/06-coding-agents-in-customer-repos.html">মডিউল 06</a></td>
 <td><strong>প্রজেক্ট 6: প্রজেক্ট 4 এ একটা AI ফিচার যোগ করো</strong> (যেমন, note নিজে থেকে category তে ফেলা)। দশটা টেস্ট উদাহরণ, আর কয়টা ঠিক হলো তার গোনা</td>
@@ -336,7 +350,7 @@
 <li>Error handling সহ আসল একটা API এর ওপর command line tool</li>
 <li>লেখা রিপোর্ট সহ ডেটা পরিষ্কার করার script</li>
 <li>Database আর টেস্ট সহ একটা API</li>
-<li>ওটার জন্য web front end</li>
+<li>ওটার জন্য web front end, Next.js আর TypeScript এ, login সহ</li>
 <li>দশটা টেস্ট উদাহরণ আর score সহ একটা AI ফিচার</li>
 </ol>
 <p>ছয়টাই GitHub এ, প্রতিটার সাথে একটা README যেখানে লেখা এটা কী করে, কীভাবে চালাতে হয় আর তুমি কী আরও ভালো করতে।</p>
@@ -378,9 +392,9 @@
 <li><a href="#weeks-5-to-6-how-the-web-works-and-other-peoples-apis">সপ্তাহ 5 থেকে 6: web কীভাবে চলে, আর অন্যদের API</a></li>
 <li><a href="#weeks-7-to-8-data-and-sql">সপ্তাহ 7 থেকে 8: ডেটা আর SQL</a></li>
 <li><a href="#weeks-9-to-11-a-backend-of-your-own">সপ্তাহ 9 থেকে 11: নিজের একটা backend</a></li>
-<li><a href="#weeks-12-to-13-enough-frontend-to-demo">সপ্তাহ 12 থেকে 13: ডেমো দেখানোর মতো frontend</a></li>
-<li><a href="#week-14-put-it-online">সপ্তাহ 14: অনলাইনে তোলো</a></li>
-<li><a href="#weeks-15-to-16-ai-native-engineering">সপ্তাহ 15 থেকে 16: AI native engineering</a></li>
+<li><a href="#weeks-12-to-15-enough-frontend-to-demo">সপ্তাহ 12 থেকে 15: ডেমো দেখানোর মতো frontend</a></li>
+<li><a href="#week-16-put-it-online">সপ্তাহ 16: অনলাইনে তোলো</a></li>
+<li><a href="#weeks-17-to-18-ai-native-engineering">সপ্তাহ 17 থেকে 18: AI native engineering</a></li>
 </ul>
 </li>
 <li><a href="#the-six-projects-in-one-list">ছয়টা প্রজেক্ট, এক তালিকায়</a></li>

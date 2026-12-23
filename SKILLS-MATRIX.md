@@ -13,11 +13,13 @@ Be strict. "I read about it" is a 0. "I did it once in a lab" is a 1.
 | Productive in an unfamiliar repo within a day | | | | | 02, 06 |
 | Stand up a service, DB and auth on a cloud | | | | | 02 |
 | SQL on messy real data | | | | | 02 |
-| OAuth / SSO integration | | | | | 02, 07 |
+| OAuth / SSO integration, including the code flow with PKCE and mapping identity provider groups to roles | | | | | 02, 07, 26, [lab 15](labs/15_auth.py) |
 | Observability: logs, metrics, dashboards, and traces you can follow one request through | | | | | 12, [lab 13](labs/13_tracing.py) |
 | Write a spec with acceptance criteria | | | | | 18 |
 | Design an architecture + data flow, estimate with ranges | | | | | 18 |
 | Ship API + DB + tests + Docker to staging | | | | | 19 |
+| Build a small typed UI (TypeScript, React, Next.js, Tailwind) in front of your API | | | | | 26, [lab 15](labs/15_auth.py) |
+| Lock it down: sessions or tokens kept safely, deny by default, role checks, and a check on every record | | | | | 26, [lab 15](labs/15_auth.py) |
 | Hybrid search: chunking, embeddings, keyword plus vector fusion, reranking (in Postgres with pgvector when it has to scale) | | | | | 19, [lab 11](labs/11_hybrid_retrieval.py) |
 | Build a workflow with LLM, rules and human approval | | | | | 20 |
 
@@ -51,6 +53,7 @@ Be strict. "I read about it" is a 0. "I did it once in a lab" is a 1.
 | Write a pilot plan with agreed success measures | | | | | 10 |
 | Onboard a first wave and drive adoption | | | | | 11 |
 | Build an ROI model with sensitivity | | | | | 15 |
+| Size a market from the bottom up and work out unit economics (gross margin with model cost, CAC with pilot time, payback, LTV) | | | | | 21 |
 | Commercial awareness: know what was sold, what a change costs, and when to bring in the account team | | | | | 15, 24 |
 | Get a pilot through security review, procurement and data access approval | | | | | 23 |
 | Work within a regulated customer's compliance rules | | | | | 16 |
@@ -65,13 +68,13 @@ Add up each section.
 
 | Section | Rows | Maximum (rows × 3) | Ready to apply at |
 |---------|------|--------------------|-------------------|
-| Engineering | 10 | 30 | |
+| Engineering | 12 | 36 | |
 | AI building | 13 | 39 | |
-| Engineering + AI building | 23 | 69 | **46 or more** |
-| Delivery | 15 | 45 | **30 or more** |
+| Engineering + AI building | 25 | 75 | **50 or more** |
+| Delivery | 16 | 48 | **32 or more** |
 
-The maths: the bar is two thirds of the maximum, which is the same as averaging 2 ("can do it alone") on every row. Two thirds of 69 is 46. Two thirds of 45 is 30.
+The maths: the bar is two thirds of the maximum, which is the same as averaging 2 ("can do it alone") on every row. Two thirds of 75 is 50. Two thirds of 48 is 32.
 
-- **Engineering + AI building ≥ 46 of 69** and **Delivery ≥ 30 of 45** → you're ready to apply
+- **Engineering + AI building ≥ 50 of 75** and **Delivery ≥ 32 of 48** → you're ready to apply
 - Anything at 0 → do that module's practice before your next interview. A high total doesn't cover a 0 in discovery, baseline, evals or handover, because interviewers ask about exactly those
-- Delivery below 30 with a strong engineering score is the most common profile. The fix is [portfolio project 5](projects/README.md), not more labs
+- Delivery below 32 with a strong engineering score is the most common profile. The fix is [portfolio project 5](projects/README.md), not more labs

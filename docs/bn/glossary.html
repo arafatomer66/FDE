@@ -67,6 +67,7 @@
 <a class="nav-link" href="../bn/guide/09-evaluation.html">09 · Evaluation</a>
 <a class="nav-link" href="../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
 <a class="nav-link" href="../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
+<a class="nav-link" href="../bn/guide/26-frontend-and-auth.html">26 · Frontend আর auth</a>
 <a class="nav-link" href="../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
 </div>
 <div class="nav-section"><div class="nav-title">ডেলিভারি</div>
@@ -157,14 +158,21 @@
 </ul>
 <h2 id="production-and-security-terms">Production আর security এর term<a class="anchor" aria-label="এই অংশের লিংক" href="#production-and-security-terms">#</a></h2>
 <ul>
+<li><strong>CSRF (cross site request forgery):</strong> অন্য একটা সাইট sign in করা একজন ইউজারের browser কে দিয়ে তোমার সাইটে request পাঠিয়ে দেওয়া, cookie সহ। SameSite cookie আর origin যাচাই দিয়ে এটা আটকানো যায় (26)</li>
 <li><strong>Egress control:</strong> একটা সিস্টেম কোথায় কোথায় ডেটা পাঠাতে পারবে (কোন host, কোন channel) তা সীমিত করা, network এ বা কোডে জোর করে বসানো (12)</li>
 <li><strong>Feature flag:</strong> চলন্ত অবস্থার একটা সুইচ, যা ঠিক করে কোন ইউজার কোন version পাবে (একটা prompt, একটা model)। এতে ধীরে ধীরে roll out করা যায় আর deploy ছাড়াই roll back করা যায় (12)</li>
 <li><strong>Guardrail:</strong> model এর চারপাশের একটা যাচাই (input এ, tool এ, output এ বা একজন মানুষের হাতে), যা আচরণ নিরাপদ আর পলিসির মধ্যে রাখে (12)</li>
+<li><strong>httpOnly cookie:</strong> এমন একটা cookie যা পেজের JavaScript পড়তে পারে না, তাই ঢুকিয়ে দেওয়া কোনো script এর ভেতরের session চুরি করতে পারে না। browser এ token রাখার জায়গা এটাই, localStorage কখনো না (26)</li>
 <li><strong>Idempotency:</strong> একই operation দুইবার চালালেও একবার চালানোর মতোই ফল হয়, এই গুণ। যা কিছু retry হতে পারে তার সবকিছুতে এটা লাগে (02, 12)</li>
+<li><strong>JWT (JSON web token):</strong> তিন ভাগের একটা signed token: header, payload আর signature। যার হাতে token আছে সেই payload পড়তে পারে, আর server যদি সাথে অন্য কিছু (যেমন একটা session id) যাচাই না করে, তাহলে JWT বাতিল করা যায় না (26)</li>
+<li><strong>Object level authorisation:</strong> এই ইউজার এই নির্দিষ্ট record টা ছুঁতে পারবে কি না সেটা যাচাই করা, শুধু sign in করা আছে কি না সেটা না। এটা না থাকা (যাকে IDOR বা BOLA ও বলে) API breach এর সবচেয়ে সাধারণ কারণ (26)</li>
+<li><strong>OIDC (OpenID Connect):</strong> OAuth 2 এর ওপরের sign in স্তর, যা দিয়ে ইউজাররা আগে থেকে থাকা একটা account দিয়ে sign in করতে পারে, যেমন Entra ID, Okta বা Google Workspace (26)</li>
 <li><strong>OpenTelemetry:</strong> trace, metric আর log এর একটা open standard। Trace হলো একটা কাজের পুরো যাত্রা, span হলো তার একটা ধাপ, যেমন একটা model call বা একটা tool call (12)</li>
 <li><strong>OWASP Top 10 for LLM Applications:</strong> LLM সিস্টেমের প্রধান security রিস্কগুলোর একটা প্রকাশিত তালিকা। Security টিমের সাথে মিলে ব্যবহার করার মতো checklist হিসেবে কাজে লাগে (12)</li>
+<li><strong>PKCE:</strong> OAuth এর code flow এ ব্যবহার হওয়া একবারের একটা secret আর তার hash, যাতে চুরি হওয়া code টা secret ছাড়া অকেজো হয়, আর secret টা কখনো তোমার server ছেড়ে যায় না (26)</li>
 <li><strong>Rate limit:</strong> একটা নির্দিষ্ট সময়ে একটা API কতটা call করা যাবে তার সীমা, সাধারণত প্রতি মিনিটে request আর input ও output token দিয়ে গোনা হয় (12)</li>
 <li><strong>Rollback:</strong> একটা prompt, model বা release এর আগের জানা ভালো version এ ফিরে যাওয়া (12)</li>
+<li><strong>SCIM:</strong> একটা standard, যা দিয়ে কাস্টমারের IT ওদের দিক থেকেই তোমার অ্যাপে ইউজার যোগ করতে আর সরাতে পারে, ফলে যে চাকরি ছাড়ে সে সেদিনই access হারায় (26)</li>
 <li><strong>Semantic conventions:</strong> OpenTelemetry র ঠিক করা attribute নাম, যাতে যেকোনো backend তোমার span পড়তে পারে। Generative AI এর গুলো শুরু হয় <code>gen_ai.</code> দিয়ে, যেমন <code>gen_ai.request.model</code> আর <code>gen_ai.usage.input_tokens</code> (12)</li>
 <li><strong>Span:</strong> একটা trace এর ভেতরে সময় মাপা একটা ধাপ, যেমন একটা model call বা একটা tool call, সাথে model, token এর সংখ্যা আর stop reason এর মতো attribute। কাস্টমারের কাঁচা লেখা span attribute এর বাইরে রাখো (12)</li>
 <li><strong>Trace:</strong> একটা কাজের শুরু থেকে শেষ পর্যন্ত record, যা tree আকারে সাজানো span দিয়ে তৈরি। এটা উত্তর দেয় "এই টিকেটের কী হয়েছিল?" (12)</li>
@@ -174,20 +182,25 @@
 <ul>
 <li><strong>ADKAR:</strong> change management এর একটা model: Awareness, Desire, Knowledge, Ability, Reinforcement। কোনো কিছু adopt করার আগে ইউজারদের প্রতিটা দলের এখনো কী দরকার, সেটা মিলিয়ে দেখার একটা উপায়</li>
 <li><strong>Baseline:</strong> কাজটা আজ কেমন চলছে, pilot এর আগে মাপা</li>
+<li><strong>CAC (customer acquisition cost):</strong> একটা সময়ে কাস্টমার জেতার পেছনে যা খরচ হয়েছে সব, নতুন কাস্টমারের সংখ্যা দিয়ে ভাগ। pilot এর FDE সময়ও এর মধ্যে ধরো (21)</li>
 <li><strong>Champion:</strong> কাস্টমারের দিকের সেই মানুষ যিনি রোজকার কাজে pilot টা এগিয়ে নেন</li>
 <li><strong>Change request:</strong> প্ল্যানে সই হওয়ার পর প্রজেক্টের scope, সময়সূচি বা খরচে লিখিত আর সবার মেনে নেওয়া একটা বদল</li>
 <li><strong>DPA (data processing agreement):</strong> যে চুক্তিতে লেখা থাকে vendor কাস্টমারের personal data কীভাবে নাড়াচাড়া করতে পারবে</li>
 <li><strong>FDE:</strong> Forward Deployed Engineer</li>
 <li><strong>First wave:</strong> pilot এ আসল ইউজারদের প্রথম দল</li>
+<li><strong>Gross margin:</strong> revenue থেকে সেটা সার্ভ করার খরচ (model call, hosting, সাপোর্ট) বাদ দিয়ে যা থাকে, revenue এর ভাগ হিসেবে। AI product এ model cost এর লাইনটা এটাকে অনেকখানি ওঠানামা করাতে পারে (21)</li>
 <li><strong>Guardrail metric:</strong> এমন একটা সংখ্যা যা primary metric ভালো করতে গিয়ে খারাপ হতে দেওয়া যাবে না</li>
 <li><strong>Human in the loop:</strong> নির্দিষ্ট একটা ধাপে একজন মানুষ AI এর output রিভিউ করেন বা অনুমোদন দেন</li>
 <li><strong>Hypercare:</strong> go live এর ঠিক পরের ছোট সময়টা, যখন delivery টিম স্বাভাবিক operations এর হাতে তুলে দেওয়ার আগে বাড়তি নিবিড় সাপোর্ট দেয়</li>
+<li><strong>LTV (lifetime value):</strong> কাস্টমার প্রতি মাসিক gross profit গুণ একজন কাস্টমার কত মাস থাকে। সাধারণত CAC এর সাথে তুলনা করা হয় (21)</li>
+<li><strong>Payback:</strong> CAC ভাগ মাসিক gross profit: একজন কাস্টমারকে জিততে যা খরচ হয়েছে, সেটা উঠে আসতে কত মাস লাগে (21)</li>
 <li><strong>Pilot:</strong> আসল ইউজারদের নিয়ে একটা use case এর নির্দিষ্ট সময়ের, মাপা একটা পরীক্ষা</li>
 <li><strong>Readout:</strong> সেই মিটিং (আর ডকুমেন্ট) যেখানে তুমি sponsor এর সামনে ফলাফল তুলে ধরো আর একটা সিদ্ধান্ত চাও</li>
 <li><strong>Slice one:</strong> একটা use case এর সবচেয়ে ছোট অংশ, যা value প্রমাণ করতে সবার আগে ship হয়</li>
 <li><strong>SOW (statement of work):</strong> যে চুক্তির ডকুমেন্টে লেখা থাকে কী দেওয়া হবে, কবের মধ্যে আর কত টাকায়</li>
 <li><strong>Sponsor:</strong> যে exec ব্যবসার লক্ষ্যটার মালিক</li>
 <li><strong>Stakeholder map:</strong> প্রজেক্টে যাঁরা সাহায্য করতে পারেন বা আটকে দিতে পারেন তাঁদের সবার তালিকা, সাথে কে কী নিয়ে ভাবেন আর কার প্রভাব কতটা</li>
+<li><strong>TAM, SAM, SOM:</strong> total, serviceable আর obtainable market। গোনা যায় এমন কাস্টমার থেকে নিচ থেকে বানাও, আর প্ল্যান করো SOM ধরে (21)</li>
 <li><strong>WISMO:</strong> "where is my order", retail আর logistics সাপোর্টে সবচেয়ে বেশি আসা টিকেটের ধরন, আর এই গাইডের Tidewell Freight উদাহরণের প্রধান টিকেটের ধরন</li>
 </ul>
       <nav class="prev-next"><a class="pn prev" href="../bn/resources.html"><small>আগের</small><span>রিসোর্স</span></a></nav>

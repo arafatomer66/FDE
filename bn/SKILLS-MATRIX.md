@@ -13,11 +13,13 @@
 | অচেনা repo তে এক দিনের মধ্যে কাজের মানুষ হয়ে ওঠা | | | | | 02, 06 |
 | Cloud এ একটা service, DB আর auth দাঁড় করানো | | | | | 02 |
 | এলোমেলো আসল ডেটায় SQL | | | | | 02 |
-| OAuth / SSO integration | | | | | 02, 07 |
+| OAuth / SSO integration, PKCE সহ code flow আর identity provider এর group কে role এ map করা সহ | | | | | 02, 07, 26, [ল্যাব 15](../labs/15_auth.py) |
 | Observability: log, metric, dashboard, আর এমন trace যা ধরে একটা request শুরু থেকে শেষ পর্যন্ত দেখা যায় | | | | | 12, [ল্যাব 13](../labs/13_tracing.py) |
 | Acceptance criteria সহ একটা spec লেখা | | | | | 18 |
 | Architecture আর data flow ডিজাইন করা, range দিয়ে estimate করা | | | | | 18 |
 | API + DB + টেস্ট + Docker staging এ ship করা | | | | | 19 |
+| তোমার API এর সামনে ছোট একটা typed UI বানানো (TypeScript, React, Next.js, Tailwind) | | | | | 26, [ল্যাব 15](../labs/15_auth.py) |
+| এটাকে তালা দেওয়া: session বা token নিরাপদে রাখা, deny by default, role check, আর প্রতিটা record এ check | | | | | 26, [ল্যাব 15](../labs/15_auth.py) |
 | Hybrid search: chunking, embedding, keyword আর vector এর fusion, reranking (scale করতে হলে Postgres এ pgvector দিয়ে) | | | | | 19, [ল্যাব 11](../labs/11_hybrid_retrieval.py) |
 | LLM, rule আর মানুষের অনুমোদন মিলিয়ে একটা workflow বানানো | | | | | 20 |
 
@@ -51,6 +53,7 @@
 | সবার মেনে নেওয়া সাফল্যের মাপ সহ pilot প্ল্যান লেখা | | | | | 10 |
 | First wave কে onboard করা আর adoption এগিয়ে নেওয়া | | | | | 11 |
 | Sensitivity সহ ROI model বানানো | | | | | 15 |
+| Bottom up হিসাবে একটা market এর সাইজ মাপা আর unit economics বের করা (model খরচ সহ gross margin, pilot এর সময় সহ CAC, payback, LTV) | | | | | 21 |
 | ব্যবসার বোধ: কী বিক্রি হয়েছে, একটা বদলের খরচ কত, আর কখন account টিমকে ডাকতে হবে তা জানা | | | | | 15, 24 |
 | Security রিভিউ, procurement আর ডেটা অ্যাক্সেস এর অনুমোদন পার করিয়ে pilot এগিয়ে নেওয়া | | | | | 23 |
 | Regulated কাস্টমারের compliance এর নিয়মের ভেতরে কাজ করা | | | | | 16 |
@@ -65,13 +68,13 @@
 
 | অংশ | সারি | সর্বোচ্চ (সারি × 3) | কত হলে apply করার জন্য তৈরি |
 |---------|------|--------------------|-------------------|
-| Engineering | 10 | 30 | |
+| Engineering | 12 | 36 | |
 | AI দিয়ে বানানো | 13 | 39 | |
-| Engineering + AI দিয়ে বানানো | 23 | 69 | **46 বা তার বেশি** |
-| Delivery | 15 | 45 | **30 বা তার বেশি** |
+| Engineering + AI দিয়ে বানানো | 25 | 75 | **50 বা তার বেশি** |
+| Delivery | 16 | 48 | **32 বা তার বেশি** |
 
-হিসাবটা: মানদণ্ড হলো সর্বোচ্চ নম্বরের তিন ভাগের দুই ভাগ, মানে প্রতিটা সারিতে গড়ে 2 ("একাই পারি") পাওয়ার সমান। 69 এর তিন ভাগের দুই ভাগ 46। 45 এর তিন ভাগের দুই ভাগ 30।
+হিসাবটা: মানদণ্ড হলো সর্বোচ্চ নম্বরের তিন ভাগের দুই ভাগ, মানে প্রতিটা সারিতে গড়ে 2 ("একাই পারি") পাওয়ার সমান। 75 এর তিন ভাগের দুই ভাগ 50। 48 এর তিন ভাগের দুই ভাগ 32।
 
-- **Engineering + AI দিয়ে বানানো ≥ 69 এ 46** আর **Delivery ≥ 45 এ 30** → তুমি apply করার জন্য তৈরি
+- **Engineering + AI দিয়ে বানানো ≥ 75 এ 50** আর **Delivery ≥ 48 এ 32** → তুমি apply করার জন্য তৈরি
 - কোথাও 0 থাকলে → পরের ইন্টারভিউয়ের আগে ওই মডিউলের হাতে কলমে অংশটা করো। মোট নম্বর বেশি হলেও discovery, baseline, eval বা handover এ 0 ঢাকা পড়ে না, কারণ ইন্টারভিউয়াররা ঠিক ওগুলো নিয়েই জিজ্ঞেস করেন
-- Engineering এ ভালো নম্বর কিন্তু Delivery 30 এর নিচে, এই চেহারাটাই সবচেয়ে বেশি দেখা যায়। এর সমাধান [পোর্টফোলিও প্রজেক্ট 5](projects/README.md), আরও ল্যাব না
+- Engineering এ ভালো নম্বর কিন্তু Delivery 32 এর নিচে, এই চেহারাটাই সবচেয়ে বেশি দেখা যায়। এর সমাধান [পোর্টফোলিও প্রজেক্ট 5](projects/README.md), আরও ল্যাব না

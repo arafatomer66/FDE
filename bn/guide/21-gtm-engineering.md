@@ -1,6 +1,6 @@
 # 21. GTM engineering: FDE এর জ্ঞাতি ভাই
 
-> **সময়:** প্রায় 2 ঘণ্টা, আর starter প্রজেক্টটা করলে সাথে 4 সপ্তাহ part time · **আগে পড়ো:** মডিউল 13 আর 20 · **শেষে পারবে:** GTM engineering কোথায় FDE এর কাজ থেকে আলাদা সেটা বোঝাতে, আর মানুষের অনুমোদনের step সহ একটা মাপা lead বা content workflow বানাতে
+> **সময়:** প্রায় 3 ঘণ্টা, আর starter প্রজেক্টটা করলে সাথে 4 সপ্তাহ part time · **আগে পড়ো:** মডিউল 13 আর 20 · **শেষে পারবে:** GTM engineering কোথায় FDE এর কাজ থেকে আলাদা সেটা বোঝাতে, নিচ থেকে গুনে একটা market এর সাইজ বের করতে, একটা product এর unit economics হিসাব করতে, নিরাপদে payment জুড়তে, আর মানুষের অনুমোদনের step সহ একটা মাপা lead বা content workflow বানাতে
 
 FDE এর পাশে আরেকটা নতুন hybrid চাকরি হলো GTM (go to market) engineering। একজন FDE AI বসায় **কাস্টমার এর** কাজকর্মের ভেতরে। একজন GTM ইঞ্জিনিয়ার AI আর automation বসায় কোম্পানির **নিজের** growth এ: কাস্টমার খোঁজা, তাদের কাছে পৌঁছানো, তাদের convert করা, product লঞ্চ করা।
 
@@ -57,6 +57,76 @@ FDE এর পাশে আরেকটা নতুন hybrid চাকরি �
 - প্রতিটা ধাপ instrument করো, আর প্রতি সপ্তাহে ধাপ থেকে ধাপে conversion দেখো
 - একবারে একটা experiment, সাথে লিখে রাখা hypothesis আর একটা stop date
 
+## ব্যবসার সংখ্যাগুলো
+
+FDE আর GTM ইঞ্জিনিয়ার, দুজনকেই একসময় এমন রুমে বসতে হয় যেখানে কেউ বলে "market টা বিশাল" বা "unit economics মিলে যাচ্ছে"। এর জন্য MBA লাগে না। লাগে চারটা সংখ্যা যেগুলো তুমি নিজে হিসাব করতে পারো, আর প্রতিটা input কোথা থেকে এল সেটা জিজ্ঞেস করার অভ্যাস। পুরোটা জুড়ে আমি Relay কে ধরব, নিচের হাতে করা উদাহরণের সেই বানানো vendor। এখানের প্রতিটা সংখ্যা বানানো, শুধু পদ্ধতিটা দেখানোর জন্য।
+
+### Market এর সাইজ, নিচ থেকে গুনে
+
+TAM, SAM আর SOM হলো তিনটা বৃত্ত, বড় থেকে ছোট:
+
+- **TAM** (total addressable market): যারা কখনো এটা কিনতে পারে তারা সবাই, যদি তোমার কোনো সীমা না থাকত
+- **SAM** (serviceable addressable market): এর যে অংশে তুমি এখনকার product দিয়ে সত্যিই পৌঁছাতে আর সার্ভিস দিতে পারো
+- **SOM** (serviceable obtainable market): এর যে অংশ তুমি সামনের কয়েক বছরে বাস্তবে জিততে পারো
+
+এগুলোকে কাজের বানানোর একটাই উপায়: এমন জিনিস থেকে বানাও যেটা গোনা যায়। Relay একটা সাপোর্ট copilot বিক্রি করে প্রতি agent মাসে $30 এ, মানে প্রতি seat বছরে $360:
+
+```
+TAM  logistics and ecommerce companies with 20+ support agents, in the markets we'd sell to
+     4,000 companies × 60 agents on average × $360         = $86.4M a year
+
+SAM  the ones on a helpdesk we integrate with, where we can sell and support in English
+     1,200 companies × 60 × $360                           = $25.92M a year
+
+SOM  what we could win in 3 years: 3% of the SAM companies
+     36 companies × 60 × $360                              = $777,600 a year
+```
+
+প্ল্যান করার সংখ্যা হলো SOM, আর সেটা ছোট। এটা স্বাভাবিক, আর সুস্থও। pitch deck এর সেই অভ্যাস, "market টা $10B, আমাদের শুধু 1% দরকার", কিছুই বলে না, কারণ ওই 1% কারা সেটা কেউ বলতে পারে না। ওপর থেকে নামানো কোনো সংখ্যা দেখলে জিজ্ঞেস করো তার পেছনে কয়টা কোম্পানি আছে আর সেই গোনাটা কোথা থেকে এল।
+
+### Unit economics: একজন কাস্টমারের দাম কত
+
+Relay এর একজন সাধারণ কাস্টমার ধরো: 60 টা seat।
+
+```
+revenue           60 seats × $30                                   = $1,800 a month
+model cost        60 agents × 40 drafts a day × 22 days = 52,800 drafts
+                  52,800 × $0.004 a draft (module 04's cost per task) = $211.20 a month
+other cost        hosting, monitoring, support time                  = $150 a month
+gross profit      $1,800 − $211.20 − $150                            = $1,438.80 a month
+gross margin      $1,438.80 ÷ $1,800                                  = 80%
+```
+
+তারপর সেই তিনটা সংখ্যা যেগুলো investor আর finance টিম জিজ্ঞেস করে:
+
+- **CAC** (customer acquisition cost): একটা সময়ে কাস্টমার জেতার পেছনে যা খরচ হয়েছে সব, নতুন কাস্টমারের সংখ্যা দিয়ে ভাগ। Relay গত quarter এ sales আর marketing এ $36,000 খরচ করে 6 জন কাস্টমার জিতেছে: প্রতিজন $6,000
+- **Payback**: CAC ÷ মাসিক gross profit। $6,000 ÷ $1,438.80 = 4.2 মাস। ছোট ব্যবসার কাছে বিক্রি করলে সাধারণ মাপকাঠি হলো 12 মাসের নিচে
+- **LTV** (lifetime value): মাসিক gross profit × একজন কাস্টমার কত মাস থাকে। প্রতি মাসে 3% কাস্টমার চলে গেলে (churn), গড় কাস্টমার থাকে 1 ÷ 0.03 = 33.3 মাস। $1,438.80 × 33.3 = প্রায় $47,960। একটা প্রচলিত rule of thumb হলো LTV অন্তত CAC এর 3 গুণ
+
+Relay কে দারুণ দেখাচ্ছে: 4.2 মাসের payback, LTV হলো CAC এর 8 গুণ। এবার তোমার জন্য আসল অংশটা। **প্রতিটা কাস্টমার সাইন করার আগে তিন সপ্তাহের একটা FDE pilot পেয়েছে, আর সেই সময়টাও CAC এর অংশ।** ধরো তিন সপ্তাহের FDE সময়ের খরচ $9,000। তাহলে CAC আসলে $15,000, payback 10.4 মাস, আর LTV হলো CAC এর 3.2 গুণ। এখনো ঠিক আছে, কিন্তু টেনেটুনে। pilot হলো সবচেয়ে ভালো sales asset, আবার acquisition cost এর সবচেয়ে বড় লাইনও। এজন্যই মডিউল 24 এর utilisation আর pricing এর অংশগুলো ব্যবসার জন্য জরুরি, শুধু তোমার timesheet এর জন্য না।
+
+### AI এর খরচের লাইন margin খেয়ে ফেলতে পারে
+
+model cost এর লাইনটা আবার দেখো। draft প্রতি $0.004 এ এটা revenue এর 12%। draft প্রতি $0.03 খরচের একটা model এ গেলে সেই একই 52,800 টা draft এর খরচ দাঁড়ায় মাসে $1,584। gross profit নেমে যায় $66 এ, মানে 3.7% margin, আর ওপরের সব সংখ্যা ভেঙে পড়ে।
+
+তাই কেউ দাম বসানোর আগে:
+
+- তোমার cost per task জানো (মডিউল 04), আসল traffic এ মেপে, আন্দাজে না
+- seat প্রতি দাম নাও শুধু তখন, যখন seat প্রতি ব্যবহার আগে থেকে বোঝা যায়। না হলে একটা fair use সীমা দাও, বা ব্যবহার বা outcome ধরে দাম নাও
+- model, effort level বা prompt এর দৈর্ঘ্য বদলালে margin আবার মিলিয়ে দেখো। prompt বদলানো মানে দাম বদলানো
+- যেখানে খাপ খায় সেখানে caching আর batch ব্যবহার করো (মডিউল 04)। এগুলো শুধু speed না, এগুলো margin
+
+### ধরা না খেয়ে payment
+
+কাস্টমার product এর ভেতরে টাকা দেওয়া শুরু করলে কোনো একজন ইঞ্জিনিয়ারকে payment জুড়তে হয়, আর প্রায়ই সেটা তুমি। provider নির্ভর করে কোম্পানি কোথায় তার ওপর। আন্তর্জাতিকভাবে Stripe আর Paddle বেশি চলে, আর বাংলাদেশে সাধারণত SSLCommerz বা bKash (বাংলাদেশ থেকে সার্ভিসের টাকা দেওয়া নিয়ে বলা আছে মডিউল 25 এ, যেটা এর উল্টো দিক)। নিয়ম সব জায়গায় এক:
+
+- **provider এর hosted checkout ব্যবহার করো।** কার্ডের নম্বর কখনো তোমার server ছোঁয় না, ফলে কার্ড security এর বেশিরভাগ নিয়ম (PCI DSS) থেকে তুমি বাইরে থাকো
+- **শুধু server to server confirmation টাই গোনা হয়।** browser তোমার "thank you" পেজে ফিরে আসা কিছুই প্রমাণ করে না: লোকে tab বন্ধ করে দেয়, আর attacker সরাসরি ওই URL এ চলে যেতে পারে। order কে paid করো শুধু তখন, যখন provider এর webhook (বা IPN) এসেছে আর তুমি তার signature যাচাই করেছ, বা provider এর validation API call করেছ
+- **প্রতিটা event idempotent ভাবে সামলাও।** provider রা webhook আবার পাঠায়। provider এর event id রেখে দাও আর আগে process করা event এলে বাদ দাও, নাহলে একজন কাস্টমারকে দুবার credit দিয়ে ফেলবে
+- **আগে test mode,** provider এর test card আর sandbox দিয়ে, একটা fail করা payment আর একটা refund সহ
+- **খারাপ পথগুলোর প্ল্যান রাখো:** fail করা renewal (আবার চেষ্টা আর ইমেইল, যাকে প্রায়ই dunning বলে), refund, dispute, আর plan শেষ হয়ে গেলে কাস্টমার তখনো কী দেখতে পায়
+- **Tax সত্যিকারের জিনিস।** একটা merchant of record সার্ভিস (Paddle আর অন্যরা) তোমার হয়ে বিক্রি করে আর বিভিন্ন দেশের sales tax আর VAT সামলায়। এতে ভাগ বেশি যায়, কিন্তু বিদেশে বিক্রি করা ছোট টিমের জন্য প্রায়ই সেটা পোষায়
+
 ## হাতে করা উদাহরণ: এমন lead scoring যেটার পক্ষে দাঁড়ানো যায়
 
 ধরো একটা বানানো vendor, "Relay", যে এই কোর্সের সাপোর্ট copilot টা Tidewell Freight Co. এর মতো logistics কোম্পানির কাছে বিক্রি করে। sales এর অভিযোগ, বেশিরভাগ inbound lead ই সময় নষ্ট। আমি scoring টা কীভাবে বানাতাম সেটা নিচে, FDE pilot এর সেই একই ক্রমে।
@@ -111,6 +181,8 @@ def rule_score(lead: dict) -> tuple[int, list[str]]:
 2. `rule_score` কে ওই ICP অনুযায়ী বদলে নাও আর 50 টা আসল বা public lead এর ওপর চালাও। জমা দেবে: একটা sheet, যেখানে প্রতিটার পাশে score, কারণ আর তোমার নিজের মনের রেটিং আছে। কোথায় দুটো মিলছে না আর কেন, লিখে রাখো
 3. একটা আসল ব্যবসার funnel আঁকো, যে যে ধাপের সংখ্যা জোগাড় করতে পারো সেখানে সংখ্যা বসিয়ে। জমা দেবে: funnel টা, যেখানে সবচেয়ে দুর্বল ধাপে দাগ দেওয়া আর একটা experiment এর প্রস্তাব আছে (hypothesis, মাপ, stop date)
 4. একটা outreach workflow এর অনুমোদনের step লেখো। জমা দেবে: একটা ছোট spec যাতে লেখা কে অনুমোদন দেয়, সে কী দেখে, কী log হয়, আর মানুষ ছাড়া workflow টা কখনোই কী করবে না
+5. তোমার চেনা একটা product এর (বা তোমার নিজের freelance offer এর) market এর সাইজ আর unit economics বের করো। জমা দেবে: নিচ থেকে গোনা TAM, SAM আর SOM, প্রতিটা গোনার উৎস সহ, তারপর gross margin, CAC, payback আর LTV, যেখানে তোমার FDE বা pilot এর সময় CAC এর ভেতরে ধরা। যে input নিয়ে তুমি সবচেয়ে কম নিশ্চিত সেটায় দাগ দাও, আর সেটা 50% খারাপ হলে payback এর কী হয় দেখাও
+6. ছোট্ট একটা product পেজের জন্য কোনো payment provider এর test mode জুড়ে দাও। জমা দেবে: hosted checkout, এমন একটা webhook handler যেটা signature যাচাই করে আর আগে দেখা event id এলে বাদ দেয়, আর প্রমাণ (log বা একটা টেস্ট) যে সরাসরি "thank you" URL এ গেলে কিছুই paid হয় না
 
 ## নিজেকে যাচাই করো
 
@@ -119,6 +191,9 @@ def rule_score(lead: dict) -> tuple[int, list[str]]:
 3. একই সপ্তাহে subject line, positioning আর পাঠানোর সময় বদলানোর পর reply rate দ্বিগুণ হয়ে গেল। কী শিখলে?
 4. একজন founder বলল "content engine এই মাসে 40 টা পোস্ট লিখেছে, দারুণ ফল"। কী বাদ পড়ছে?
 5. কখন FDE এর কাজের চেয়ে GTM engineering তোমার জন্য বেশি মানানসই?
+6. একজন founder বলল "আমাদের market $10B, আর আমাদের শুধু এর 1% দরকার"। তুমি কী জিজ্ঞেস করবে?
+7. তোমার payback দেখাচ্ছে 4 মাস। CFO বলছেন আসলে 10। খুব সম্ভব কী বাদ দিয়েছিলে?
+8. একজন developer order কে paid করে দেয় যখন কাস্টমার `/payment/success` এ পৌঁছায়। সমস্যা কী?
 
 <details markdown="1">
 <summary>উত্তর দেখো</summary>
@@ -128,6 +203,9 @@ def rule_score(lead: dict) -> tuple[int, list[str]]:
 3. প্রায় কিছুই না, কারণ তিনটা জিনিস একসাথে বদলেছে। ফিরে যাও একবারে একটা বদলে, সাথে লিখে রাখা hypothesis আর একটা stop date।
 4. একটা outcome। পোস্ট publish হওয়া হলো activity। জিজ্ঞেস করো ওই content থেকে qualified lead, sign up বা মিটিংয়ের কী হলো, ফল প্রতি খরচ কত পড়ল, আর প্রতিটা পোস্ট কোনো মানুষ fact check করেছে কি না।
 5. যখন এক কাস্টমার থেকে আরেক কাস্টমারে ঘোরার চেয়ে লম্বা সময় ধরে একটা কোম্পানির growth এর সংখ্যার দায়িত্ব নিতেই তোমার বেশি ভালো লাগে, আর অন্যের environment আর রাজনীতির ভেতরে কাজ করার চেয়ে নিজের সিস্টেমে চটজলদি experiment করা বেশি পছন্দ।
+6. ওই 1% ঠিক কারা: কয়টা কোম্পানি, কোনগুলো, তুমি তাদের কাছে কীভাবে পৌঁছাবে, আর গোনাটা কোথা থেকে এল। তারপর গোনা যায় এমন কাস্টমার থেকে নিচ থেকে আবার বানাও। একটা বড় সংখ্যার ওপর থেকে নামানো percentage তোমাকে কিছুই বলে না যে তুমি আদৌ কাউকে জিততে পারবে কি না।
+7. কাস্টমার জেতার এমন খরচ যেগুলো sales আর marketing এর budget এ ছিল না, সবচেয়ে বেশি যেটা হয় সেটা pilot: contract সাইন হওয়ার আগে খরচ হওয়া FDE আর ইঞ্জিনিয়ারিংয়ের সময়। আসল traffic এ model এর cost per task ও দেখে নাও, কারণ খরচ বেশি হলে gross profit কমে আর payback লম্বা হয়।
+8. টাকা না দিয়েও যে কেউ ওই URL এ যেতে পারে, আর সত্যিকারের কেউ টাকা দিয়েও পেজ লোড হওয়ার আগে tab বন্ধ করে দিতে পারে। order কে paid করো শুধু provider এর যাচাই করা webhook বা validation call এ, আর সেই handler টা idempotent রাখো যাতে আবার পাঠানো event এ দুবার credit না হয়।
 
 </details>
 
@@ -142,3 +220,5 @@ def rule_score(lead: dict) -> tuple[int, list[str]]:
 - [ ] FDE বনাম GTM ইঞ্জিনিয়ার বুঝিয়ে বলতে পারো, আর তুমি নিজে কোনটার দিকে যাচ্ছ সেটাও
 - [ ] মানুষের অনুমোদনের step সহ একটা lead বা content workflow বানিয়েছ আর তার ফল মেপেছ
 - [ ] তোমার scoring বা content সিস্টেমে একটা baseline, একটা guardrail, আর মানুষের override করার একটা উপায় আছে
+- [ ] নিচ থেকে গোনা একটা market সাইজ আর একটা unit economics sheet বানাতে পারো, যেখানে pilot এর সময় CAC এর ভেতরে আর model এর cost per task gross margin এর ভেতরে ধরা
+- [ ] তুমি জানো কেন payment নিশ্চিত হয় provider এর webhook দিয়ে, কখনো browser দিয়ে না

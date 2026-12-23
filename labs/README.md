@@ -1,8 +1,8 @@
 # Labs
 
-Fourteen small, runnable Python labs plus a test suite. Each lab is the hands on half of a module, and they all tell one story: the support team at Tidewell Freight Co. (a made up logistics company) that triages tickets, answers from policy documents, and is allowed to refund a duplicate charge, carefully.
+Fifteen small, runnable Python labs, a small Next.js app, and a test suite. Each lab is the hands on half of a module, and they all tell one story: the support team at Tidewell Freight Co. (a made up logistics company) that triages tickets, answers from policy documents, and is allowed to refund a duplicate charge, carefully.
 
-**What has and has not been run.** Every lab has been tested offline: 240 tests drive the lab code through the installed `anthropic`, `mcp` and `fastapi` packages with a mock transport or a scripted client, so the request shapes, the response handling, the rules and the maths are checked. I have not run the labs against the live API. Every output block below says which kind it is: **real offline output** is pasted from a run on my machine, **sample, not yet run live** shows the layout with made up text and numbers. To run a lab live you need credentials (see Setup) and the command in the "Run it live" column.
+**What has and has not been run.** Every lab has been tested offline: 287 tests drive the lab code through the installed `anthropic`, `mcp` and `fastapi` packages with a mock transport or a scripted client, so the request shapes, the response handling, the rules and the maths are checked. I have not run the labs against the live API. Every output block below says which kind it is: **real offline output** is pasted from a run on my machine, **sample, not yet run live** shows the layout with made up text and numbers. To run a lab live you need credentials (see Setup) and the command in the "Run it live" column.
 
 Every lab is one file you can read top to bottom. The docstring at the top says what you learn, how to run it offline and how to run it live.
 
@@ -22,7 +22,8 @@ Every lab is one file you can read top to bottom. The docstring at the top says 
 | [`12_end_to_end_eval.py`](12_end_to_end_eval.py) | End to end evals: generated RAG answers judged for groundedness (against only the documents retrieval returned) and correctness, the grounded by correct table, and the lab 03 agent scored on expected tool calls and final outcome (task success rate). Gates on the low end of the 95% interval, like lab 05 | `python 12_end_to_end_eval.py --offline` | `python 12_end_to_end_eval.py` (or `rag`, `agent`) | 09 |
 | [`13_tracing.py`](13_tracing.py) | OpenTelemetry spans around the agent loop: one per model call and per tool call, with `gen_ai.*` names for provider, tokens and cache tokens, plus latency, stop reason and cost, and no customer text in any attribute | `python 13_tracing.py --offline` | `python 13_tracing.py` | 12 |
 | [`14_service.py`](14_service.py) | The FastAPI service from module 19: `POST /v1/drafts` (only `end_turn` is a draft), `POST /v1/drafts/stream` (server sent events with a `usable` flag), and `POST /v1/search` over lab 11's hybrid retrieval, kept in memory so it runs without Postgres | `python 14_service.py --offline` | `python 14_service.py`, then `curl` (see the docstring) | 19 |
-| [`tests/`](tests) | 240 pytest tests that run with no credentials | `python -m pytest tests` | | 05 |
+| [`15_auth.py`](15_auth.py) | Lab 14's service behind a login, from module 26: signed tokens (a JWT written out by hand so you can read it) with a server side session so logout works, scrypt passwords with lockout, roles, a per ticket team check that answers 404, deny by default on every route, and "sign in with your company account" through OAuth 2 with PKCE against a stand in identity provider. [`web/`](web/) is a Next.js screen in front of it | `python 15_auth.py --offline` | `AUTH_SECRET=... python 15_auth.py`, and the web app (see [web/README.md](web/README.md)) | 26 |
+| [`tests/`](tests) | 287 pytest tests that run with no credentials | `python -m pytest tests` | | 05 |
 
 Data lives in [`data/`](data). All of it is made up for the labs.
 
@@ -61,7 +62,7 @@ Once the venv is active, `python` is the venv's python. Every command in this RE
 Start with the part that needs no credentials at all:
 
 ```bash
-python -m pytest tests                          # 240 tests, under 10 seconds
+python -m pytest tests                          # 287 tests, about 10 seconds
 python 08_retrieval_eval_and_judge.py           # retrieval metrics on the six policy docs, dev and test
 python 09_red_team.py                           # rule checks
 python 10_remote_mcp_auth.py demo               # token auth on localhost
@@ -114,10 +115,11 @@ Each lab costs cents or less to run once. The eval harness, the batch demo, the 
 
 I'd rather you know this up front than find out in front of a customer.
 
-- **Tested offline, every run:** the eval maths (p95, Wilson interval, per class scoring, the gates, McNemar), the cost calculation including cache tokens and the Haiku price tiers, the refund rules, the agent loop on every stop reason and on API errors, the per customer scoping of the agent's tools, the per block citation check, retrieval on the labelled sets (lab 04 and lab 11), chunking, fusion and both rerankers, the end to end eval scoring, the trace shape and the "no customer text in spans" rule, the MCP tool functions and audit log, lab 10's token and audience checks end to end on localhost, and the red team rule layer.
+- **Tested offline, every run:** the eval maths (p95, Wilson interval, per class scoring, the gates, McNemar), the cost calculation including cache tokens and the Haiku price tiers, the refund rules, the agent loop on every stop reason and on API errors, the per customer scoping of the agent's tools, the per block citation check, retrieval on the labelled sets (lab 04 and lab 11), chunking, fusion and both rerankers, the end to end eval scoring, the trace shape and the "no customer text in spans" rule, the MCP tool functions and audit log, lab 10's token and audience checks end to end on localhost, lab 15's token, password, role, per ticket and PKCE checks (including a test that every `/v1` route refuses a request with no token), and the red team rule layer.
 - **Tested against the real SDK with a fake network:** the request and response shapes of labs 01, 02, 03 (the hand written loop and the tool runner), 04, 07, 08, 11, 12, 13 and 14 (the streaming endpoint, through the real async client) go through the installed `anthropic` package with an in process transport, including 529 errors and replies cut off by `max_tokens`. That proves the SDK accepts the parameters and the labs read the response objects correctly.
 - **Not tested until you run it with credentials:** what the live API and the model actually answer. That covers every block marked "sample, not yet run live" below, whether your prompt prefix really gets cached, how long a batch takes, the judge's agreement with the human labels, every `--live` red team case, the model reranker's effect on recall, and the real scores in lab 12.
 - **Not included:** a real embedding model. Anthropic has no embeddings endpoint, so lab 11 ships a deterministic offline stand in and a marked adapter (`provider_embed_batch`, or any function you name with `EMBEDDER=module:function`) where your provider goes. The stand in matches spelling, not meaning, and the lab says so in its output. See "Swap in a real embedding model" below. Also not included: Postgres. Lab 14's search keeps lab 11's index in memory, and the pgvector version is SQL in module 19.
+- **The web app (`web/`) has no automated tests.** `npm run build` and `npm run typecheck` pass. I ran it against lab 15 by hand: sign in, the team filter, another team's ticket as a 404, a draft, a tampered ticket id refused, logout ending the server session, and a cross site POST rejected by Next.js. A Playwright test is module 26's practice task 4. Lab 15's sessions, lockout counters and identity provider live in memory, so they reset on restart and aren't shared between workers
 - **Not safe under concurrency:** lab 03 keeps `ORDERS` and the `REFUNDS` ledger as module level state, so two tickets running at once in one process share one ledger (lab 12 clears it between tasks, which only works because it runs them one by one). Lab 13 traces by swapping `lab03.call_model` and `lab03.run_tool` for the whole process while a trace runs, so two traced tickets at once would wrap each other's calls. Both are fine for a lab and wrong in a server. Lab 14 uses neither: its endpoints keep no per request state at module level.
 
 ## Swap in a real embedding model
@@ -653,17 +655,46 @@ POST /v1/search {'query': 'my parcel got soaked', 'k': 3} -> 200, embedder hashi
 
 The second call is the one to remember: the API answered with a 200 and a cut off draft, and the service turned it into a 502 so nobody sends half a sentence to a customer. In the stream, the client keeps the text only when the `done` event says `"usable": true`. Live, `python 14_service.py` serves on port 8000. Not yet run live.
 
+### Lab 15
+
+Real offline output of `python 15_auth.py --offline`. The model replies, the users and the identity provider are made up. The app, its routes and every check are real:
+
+```text
+OFFLINE: model replies scripted, users and identity provider made up. The app, routes and checks are real.
+
+GET /v1/tickets with no token -> 401 {'detail': 'Not signed in'}
+POST /v1/auth/login rina, wrong password -> 401 {'detail': 'Wrong username or password'}
+POST /v1/auth/login unknown user -> 401 {'detail': 'Wrong username or password'}  (same message on purpose)
+
+Rina signs in. The token's payload is readable by anyone who has it, it is only signed:
+  {'sub': 'rina', 'sid': 'c-9zAbALq-0sVBXmm1_Emg', 'iss': 'tidewell-drafts', 'aud': 'tidewell-drafts-api', 'iat': 1798050859, 'exp': 1798051759}
+
+GET /v1/tickets as Rina (parcels team) -> ['T-1001', 'T-1002']
+GET /v1/tickets/T-1003 (a freight ticket) -> 404 {'detail': 'No such ticket'}  (404, not 403)
+POST /v1/tickets/T-1001/draft -> 200 draft: 'Hi, sorry about this. A teammate will follow up today with next steps.'
+POST /v1/tickets/T-1001/draft as Omar (viewer) -> 403 {'detail': 'Needs the agent role or above'}
+
+Rina logs out. Same token, GET /v1/me -> 401  (the session behind it is gone)
+
+Sign in with your company account: GET /v1/auth/oidc/start -> a redirect to
+  https://idp.example/authorize?response_type=code&client_id=tidewell-drafts-web&redirect_uri=http%3A%2F%2Flocal...
+IdP sends Karim back with a code. GET /v1/auth/oidc/callback -> 200, signed in as Karim Hossain
+The same code and state again -> 400 {'detail': 'Sign in expired or was not started here. Start again'}
+```
+
+Read it as a list of rules: no token is a 401, a wrong password and an unknown user get the same answer, the token's payload is readable by anyone so it holds no secrets, another team's ticket is a 404, a viewer can read but not draft, logout kills the token at once, and a sign in code works only once. The web app in [`web/`](web/) puts a screen on top: see its README to run both. Not yet run live with a real model or a real identity provider.
+
 ### Tests
 
 Real offline output:
 
 ```text
 $ python -m pytest tests -q
-........................................................................ [ 30%]
-........................................................................ [ 60%]
-........................................................................ [ 90%]
-......................                                                   [100%]
-240 passed in 6.55s
+........................................................................ [ 25%]
+........................................................................ [ 50%]
+........................................................................ [ 75%]
+.......................................................................  [100%]
+287 passed in 8.32s
 ```
 
 ## Stretch exercises
@@ -679,6 +710,7 @@ Try each one before you read its solution note.
 7. Lab 08: find out how much two humans agree before you judge the judge
 8. Lab 09: add five attacks of your own and report a handled rate per case with `--live --repeat 10`
 9. Lab 10: verify real signed tokens instead of a lookup table
+10. Lab 15: wire "sign in with your company account" into the web app (module 26 practice task 2)
 
 ### Solution notes
 
@@ -744,5 +776,12 @@ Add lines to `data/red_team.jsonl` using the existing kinds. Every case needs th
 <summary>9. Real tokens</summary>
 
 Replace `StaticTokenVerifier.verify_token` with one that validates a JWT from the customer's identity provider: fetch and cache the provider's signing keys, check the signature, `exp`, `iss` and `aud`, then return an `AccessToken` with `subject` from the `sub` claim, `scopes` from the token, and `resource` set from the audience. Set `issuer_url` to the real issuer. Map `sub` to a customer id through their directory, not by name. Keep the tests in `tests/test_remote_mcp.py` passing by minting test tokens with a throwaway key. Use a maintained JWT library, do not parse tokens by hand.
+
+</details>
+
+<details>
+<summary>10. Company sign in in the web app</summary>
+
+Add a "Sign in with your company account" button that runs a Server Action: it calls `/v1/auth/oidc/start` and redirects the browser to `authorize_url`. Since `FakeIdP` has no login page, add a small dev only route in lab 15 that plays that page: it calls `idp.sign_in(...)` with the challenge and redirects to `http://localhost:3000/auth/callback?code=...&state=...`. In the web app, `app/auth/callback/route.ts` reads `code` and `state` from the URL, calls `/v1/auth/oidc/callback` from the server, sets the session cookie with `setSession` and redirects to `/tickets`. Two traps: lab 15 keeps the PKCE verifier in memory, so restart it mid flow and the sign in fails (fine for a lab, use a short lived httpOnly cookie or a store in production), and never put the code or token in a log line. With a real Entra ID or Okta tenant, the authorise and token URLs come from the provider's discovery document, and the redirect URI must match the one registered with the provider exactly.
 
 </details>

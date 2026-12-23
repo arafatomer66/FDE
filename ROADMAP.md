@@ -1,6 +1,6 @@
 # 24 week roadmap
 
-About 10 to 15 hours a week alongside a full time job, for 24 weeks. That's about 300 hours in total. Each week ends with something you can show, and each week's hours are in the table so you can check my sums.
+About 10 to 15 hours a week alongside a full time job, for 24 weeks. That's about 315 hours in total. Each week ends with something you can show, and each week's hours are in the table so you can check my sums.
 
 An earlier version of this page said 12 weeks. That was wrong by about half: the modules' own time estimates plus the projects never fitted. This version is built from the real numbers.
 
@@ -8,8 +8,8 @@ An earlier version of this page said 12 weeks. That was wrong by about half: the
 
 | You are | Do this | Honest size |
 |---------|---------|-------------|
-| New to coding, or can't yet build and deploy a small web app | Do the [prerequisites](PREREQUISITES.md) first, then come back to week 1 | About 16 weeks before you start here |
-| A working software engineer new to AI and customer work, who wants the full portfolio | [The 24 week plan](#the-24-week-plan) | 24 weeks, about 300 hours |
+| New to coding, or can't yet build and deploy a small web app | Do the [prerequisites](PREREQUISITES.md) first, then come back to week 1 | About 18 weeks before you start here |
+| A working software engineer new to AI and customer work, who wants the full portfolio | [The 24 week plan](#the-24-week-plan) | 24 weeks, about 315 hours |
 | The same engineer with less time, who wants the capstone and one build project | [The core plan](#the-core-plan-18-weeks) | 18 weeks, about 220 hours |
 | An experienced engineer who already ships LLM features | The [fast track](#fast-track-for-experienced-engineers-about-2-weeks), then the capstone | 2 weeks (about 32 hours), then 10 weeks (about 70 hours) |
 
@@ -23,13 +23,13 @@ So you can check the plan instead of trusting it:
 
 | Part | Hours | Where the number comes from |
 |------|-------|-----------------------------|
-| All 26 modules | 136.5 | The "Time" line at the top of each module adds up to 156.5. That includes 30 hours for [module 02](guide/02-engineering-foundations.md) "if you're filling gaps". For a working engineer I budget 10 for it (the reading plus your two weakest items), which gives 136.5. If you need the full 30, add two weeks |
+| All 27 modules | 143.5 | The "Time" line at the top of each module adds up to 163.5. That includes 30 hours for [module 02](guide/02-engineering-foundations.md) "if you're filling gaps". For a working engineer I budget 10 for it (the reading plus your two weakest items), which gives 143.5. If you need the full 30, add two weeks |
 | Labs 01 to 10 | 0 extra | Already inside the hours of modules 04, 07, 09 and 12 |
-| Labs 11, 12 and 13 | 6 | 2 hours each, budgeted on their own |
+| Labs 11, 12, 13 and 15 | 10 | 2 hours each for 11 to 13, and 4 for lab 15 with its web app, budgeted on their own |
 | Projects 1 to 4 | 78 | 18 hours each for projects 1 to 3 (2 weeks at 9 hours), 24 for project 4 (3 weeks at 8 hours). See [projects](projects/README.md) |
 | Capstone (project 5) | 75 | 5 hours finding an organisation and practising, then 70 hours across 10 calendar weeks |
 | Mock interviews and the skills matrix | 7 | Three 2 hour mock sessions, and 1 hour for the first matrix. Redoing the matrix at the end takes minutes |
-| **Total** | **302.5** | 24 weeks at an average of about 12.6 hours |
+| **Total** | **313.5** | 24 weeks at an average of about 13.1 hours |
 
 No week in the main plan is over 15 hours except week 12, which is 16. That's capstone week 4, the build, and the capstone alone takes 16 hours that week, so there's nothing else in it. Clear your diary for it. The lightest weeks are 10.
 
@@ -49,7 +49,7 @@ This path skips modules 02 to 08 because you tested out of them. If the skills m
 | 7 to 9 | [09 Evaluation](guide/09-evaluation.md): the reading, then labs [05](labs/05_eval_harness.py), [08](labs/08_retrieval_eval_and_judge.py) and [12](labs/12_end_to_end_eval.py) with your own numbers | 7 | An eval plan for that use case: cases, graders, the bar |
 | 10 | The [worked case study](case-study/README.md), start to finish | 2 | Notes on what you'd have done differently |
 | 11 | [22 When it goes wrong](guide/22-when-it-goes-wrong.md) | 3 | A written bad news message for a pilot that's missing its target |
-| 12 to 14 | The rest of the [labs](labs/README.md). Do [09](labs/09_red_team.py), [11](labs/11_hybrid_retrieval.py) and [13](labs/13_tracing.py) properly. Skim the ones you could have written | 6 | All fourteen run. Labs 05, 08, 09, 11 and 12 done properly, with your own numbers |
+| 12 to 14 | The rest of the [labs](labs/README.md). Do [09](labs/09_red_team.py), [11](labs/11_hybrid_retrieval.py) and [13](labs/13_tracing.py) properly. Skim the ones you could have written | 6 | All fifteen run. Labs 05, 08, 09, 11 and 12 done properly, with your own numbers |
 
 Then do [portfolio project 5](projects/README.md#5-a-full-mock-engagement-capstone) with a real organisation: 10 calendar weeks, about 70 hours. It's the capstone column of weeks 9 to 18 below, and it's the part no amount of engineering experience replaces. Fill gaps from the matrix with single modules: most engineers need 11, 18 and 23 (23 needs 07 first).
 
@@ -81,17 +81,17 @@ Hours are in brackets. Labs 01 to 10 are counted inside their module's hours.
 | 16 | Project 2, week 2 | | Project 2: timing study, cost comparison, write up (9) | Capstone week 8: pilot week 4, collect the final numbers (4) | 13 | Project 2 README with numbers. Fourth update |
 | 17 | Packaging. Your own company | 08 (5), 24 (2) | | Capstone week 9: business case with measured values, readout, written decision. Handover starts (6) | 13 | Results table against the baseline. The sponsor's decision in writing |
 | 18 | Workflow automation. Regulated customers | 20 (5), 16 (2) | | Capstone week 10: handover, the owner makes a change without you, case study write up (6) | 13 | The case study. A handoff doc someone else has used. A model card for your slice |
-| 19 | Full stack delivery. The GTM view | 19 (10), 21 (2) | [Lab 14](labs/14_service.py), as part of module 19's hours | | 12 | A small service on staging with tests and an eval gate |
+| 19 | Full stack delivery. The GTM view | 19 (10), 21 (3) | [Lab 14](labs/14_service.py), as part of module 19's hours | | 13 | A small service on staging with tests and an eval gate. A bottom up market size and unit economics sheet |
 | 20 | Project 3, week 1. Getting hired | 14 first half (3) | Project 3: read only tools, auth, audit log (9) | | 12 | Project 3 answering from two clients. CV rewritten around the case study |
 | 21 | Project 3, week 2 | 14 second half (2) | Project 3: the write action, the red team, the one pager (9) | | 11 | Project 3 with a security one pager and a red team report. Profile updated |
-| 22 | Project 4, week 1 | | Project 4: the job end to end, ugly (8). Mock interview 1 from [INTERVIEW.md](INTERVIEW.md) (2) | | 10 | Project 4 finishing its job once |
-| 23 | Project 4, week 2 | | Project 4: limits, logging, traces, evals (8). Mock interview 2 (2) | | 10 | Project 4 with step limits and a log of every step |
+| 22 | Project 4, week 1. Frontend and auth | 26 (5) | Project 4: the job end to end, ugly (8). Mock interview 1 from [INTERVIEW.md](INTERVIEW.md) (2) | | 15 | Project 4 finishing its job once. The three auth checks explained in your own words |
+| 23 | Project 4, week 2. A screen with a login | 26 end (1) | [Lab 15](labs/15_auth.py) and its web app (4). Project 4: limits, logging, traces, evals (8). Mock interview 2 (2) | | 15 | Project 4 with step limits and a log of every step. Lab 15's web app running, signed in as all four users |
 | 24 | Project 4, week 3. Interview | | Project 4: 20 runs, fix the top failures, write up (8). Mock interview 3, including the sample take home (2) | | 10 | Project 4 README with numbers. Skills matrix redone. Three mock interviews done |
 
 ### What goes where, as a checklist
 
-- **Modules:** 00, 01, 17, 03 (week 1) · 02 (week 2) · 04 (weeks 2 to 4) · 13 (week 3) · 10, 22 (week 4) · 05, 15, 25 (week 5) · 09 (week 6) · 11 (week 8) · 18 (week 9) · 07 (week 10) · 23 (week 11) · 12 (weeks 13 and 14) · 06 (week 14) · 08, 24 (week 17) · 20, 16 (week 18) · 19, 21 (week 19) · 14 (weeks 20 and 21)
-- **Labs:** [01](labs/01_first_call.py), [02](labs/02_structured_output.py) (week 2) · [03](labs/03_agent_loop.py), [04](labs/04_rag_citations.py) (week 3) · [07](labs/07_caching_batch_streaming.py) (week 4) · [05](labs/05_eval_harness.py), [08](labs/08_retrieval_eval_and_judge.py) (week 6) · [11](labs/11_hybrid_retrieval.py) (week 7) · [12](labs/12_end_to_end_eval.py) (week 8) · [06](labs/06_mcp_server.py), [10](labs/10_remote_mcp_auth.py) (week 10) · [09](labs/09_red_team.py), [13](labs/13_tracing.py) (week 13)
+- **Modules:** 00, 01, 17, 03 (week 1) · 02 (week 2) · 04 (weeks 2 to 4) · 13 (week 3) · 10, 22 (week 4) · 05, 15, 25 (week 5) · 09 (week 6) · 11 (week 8) · 18 (week 9) · 07 (week 10) · 23 (week 11) · 12 (weeks 13 and 14) · 06 (week 14) · 08, 24 (week 17) · 20, 16 (week 18) · 19, 21 (week 19) · 14 (weeks 20 and 21) · 26 (weeks 22 and 23)
+- **Labs:** [01](labs/01_first_call.py), [02](labs/02_structured_output.py) (week 2) · [03](labs/03_agent_loop.py), [04](labs/04_rag_citations.py) (week 3) · [07](labs/07_caching_batch_streaming.py) (week 4) · [05](labs/05_eval_harness.py), [08](labs/08_retrieval_eval_and_judge.py) (week 6) · [11](labs/11_hybrid_retrieval.py) (week 7) · [12](labs/12_end_to_end_eval.py) (week 8) · [06](labs/06_mcp_server.py), [10](labs/10_remote_mcp_auth.py) (week 10) · [09](labs/09_red_team.py), [13](labs/13_tracing.py) (week 13) · [14](labs/14_service.py) (week 19) · [15](labs/15_auth.py) (week 23)
 - **Projects:** 1 (weeks 7 and 8) · 5, the capstone (weeks 9 to 18) · 2 (weeks 15 and 16) · 3 (weeks 20 and 21) · 4 (weeks 22 to 24)
 
 ### Why it's in this order
@@ -104,6 +104,7 @@ Hours are in brackets. Labs 01 to 10 are counted inside their module's hours.
 - Week 12 is the capstone build and takes 16 hours on its own, so nothing else goes in it. Module 06 moves to week 14, after module 07 (which says so) and before module 08 in week 17, which needs it. Module 16 moves to week 18, after module 12
 - The pilot runs for four weeks (13 to 16). Those are light capstone weeks, about 4 hours each, so project 2 fits beside them
 - Module 19 comes after the capstone build, because most capstone slices are a small tool with a person approving every output. If yours has to be deployed as a proper service, add a week between weeks 10 and 11 and do module 19 there, before the build starts. The plan becomes 25 weeks and the old week 19 becomes a light one
+- Module 26 comes after module 19 and project 3, so you've built a service and its auth from the API side before you put a screen and a login in front of it. If your capstone needs its own screen for users, read module 26 before capstone week 3 instead
 - If your capstone use case is a support copilot or a multi step agent, let slice one double as project 2 or 4. Don't build the same thing twice, and take the weeks back
 
 ### If you fall behind
@@ -117,8 +118,8 @@ About 220 hours. It gets you the capstone, one build project and the modules the
 **What you skip, and what that costs you:**
 
 - Projects 2, 3 and 4. Your portfolio is project 1 plus the capstone. That's enough to apply with, but you have less proof for integration and agent questions
-- Modules 16 (regulated industries), 19 (full stack delivery), 20 (workflow automation), 21 (GTM engineering) and 24 (inside your own company). Read 16 before you interview with a bank or a hospital, and 24 in your first week in a job
-- Lab 13 (tracing). Do it when you take something to production
+- Modules 16 (regulated industries), 19 (full stack delivery), 20 (workflow automation), 21 (GTM engineering), 24 (inside your own company) and 26 (frontend and auth, which needs 19). Read 16 before you interview with a bank or a hospital, and 24 in your first week in a job
+- Labs 13 (tracing) and 15 (login and a web screen). Do 13 when you take something to production, and 15 with module 26 when a pilot needs its own screen
 
 **Weeks 1 to 12:** exactly as in the main plan. Module 06 isn't in those weeks any more, so it comes in week 15 here, before module 08.
 

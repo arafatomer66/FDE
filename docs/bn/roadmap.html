@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>24 সপ্তাহের roadmap · FDE ফিল্ড গাইড</title>
-<meta name="description" content="ফুল টাইম চাকরির পাশাপাশি সপ্তাহে মোটামুটি 10 থেকে 15 ঘণ্টা, 24 সপ্তাহ ধরে। সব মিলিয়ে প্রায় 300 ঘণ্টা। প্রতি সপ্তাহের শেষে হাতে এমন কিছু থাকবে যেটা কাউকে…">
+<meta name="description" content="ফুল টাইম চাকরির পাশাপাশি সপ্তাহে মোটামুটি 10 থেকে 15 ঘণ্টা, 24 সপ্তাহ ধরে। সব মিলিয়ে প্রায় 315 ঘণ্টা। প্রতি সপ্তাহের শেষে হাতে এমন কিছু থাকবে যেটা কাউকে…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FDE ফিল্ড গাইড">
 <meta property="og:title" content="24 সপ্তাহের roadmap">
-<meta property="og:description" content="ফুল টাইম চাকরির পাশাপাশি সপ্তাহে মোটামুটি 10 থেকে 15 ঘণ্টা, 24 সপ্তাহ ধরে। সব মিলিয়ে প্রায় 300 ঘণ্টা। প্রতি সপ্তাহের শেষে হাতে এমন কিছু থাকবে যেটা কাউকে…">
+<meta property="og:description" content="ফুল টাইম চাকরির পাশাপাশি সপ্তাহে মোটামুটি 10 থেকে 15 ঘণ্টা, 24 সপ্তাহ ধরে। সব মিলিয়ে প্রায় 315 ঘণ্টা। প্রতি সপ্তাহের শেষে হাতে এমন কিছু থাকবে যেটা কাউকে…">
 <meta property="og:url" content="https://arafatomer66.github.io/FDE/bn/roadmap.html">
 <meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -67,6 +67,7 @@
 <a class="nav-link" href="../bn/guide/09-evaluation.html">09 · Evaluation</a>
 <a class="nav-link" href="../bn/guide/18-requirements-and-solution-architecture.html">18 · Requirements ও architecture</a>
 <a class="nav-link" href="../bn/guide/19-full-stack-delivery.html">19 · Full stack ডেলিভারি</a>
+<a class="nav-link" href="../bn/guide/26-frontend-and-auth.html">26 · Frontend আর auth</a>
 <a class="nav-link" href="../bn/guide/20-workflow-automation.html">20 · Workflow automation</a>
 </div>
 <div class="nav-section"><div class="nav-title">ডেলিভারি</div>
@@ -102,7 +103,7 @@
     <article class="prose" id="article" tabindex="-1">
       <div class="eyebrow">শুরু</div>
       <h1 id="24-week-roadmap">24 সপ্তাহের roadmap<a class="anchor" aria-label="এই অংশের লিংক" href="#24-week-roadmap">#</a></h1>
-<p>ফুল টাইম চাকরির পাশাপাশি সপ্তাহে মোটামুটি 10 থেকে 15 ঘণ্টা, 24 সপ্তাহ ধরে। সব মিলিয়ে প্রায় 300 ঘণ্টা। প্রতি সপ্তাহের শেষে হাতে এমন কিছু থাকবে যেটা কাউকে দেখানো যায়, আর প্রতি সপ্তাহের ঘণ্টা টেবিলেই লেখা আছে, যাতে আমার যোগফল তুমি নিজে মিলিয়ে দেখতে পারো।</p>
+<p>ফুল টাইম চাকরির পাশাপাশি সপ্তাহে মোটামুটি 10 থেকে 15 ঘণ্টা, 24 সপ্তাহ ধরে। সব মিলিয়ে প্রায় 315 ঘণ্টা। প্রতি সপ্তাহের শেষে হাতে এমন কিছু থাকবে যেটা কাউকে দেখানো যায়, আর প্রতি সপ্তাহের ঘণ্টা টেবিলেই লেখা আছে, যাতে আমার যোগফল তুমি নিজে মিলিয়ে দেখতে পারো।</p>
 <p>এই পেজের আগের ভার্সনে লেখা ছিল 12 সপ্তাহ। ওটা প্রায় অর্ধেক ভুল ছিল: মডিউলগুলোর নিজের সময়ের হিসাব আর প্রজেক্ট মিলিয়ে ওটুকুতে কখনোই আঁটত না। এই ভার্সন আসল সংখ্যা থেকে বানানো।</p>
 <h2 id="pick-your-path">তোমার রাস্তা বেছে নাও<a class="anchor" aria-label="এই অংশের লিংক" href="#pick-your-path">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -117,12 +118,12 @@
 <tr>
 <td>কোডিং এ নতুন, বা এখনো ছোট একটা ওয়েব অ্যাপ বানিয়ে deploy করতে পারো না</td>
 <td>আগে <a href="../bn/prerequisites.html">prerequisites</a> শেষ করো, তারপর সপ্তাহ 1 এ ফিরে এসো</td>
-<td>এখানে শুরু করার আগে প্রায় 16 সপ্তাহ</td>
+<td>এখানে শুরু করার আগে প্রায় 18 সপ্তাহ</td>
 </tr>
 <tr>
 <td>কাজ করা software ইঞ্জিনিয়ার, AI আর কাস্টমারের সাথে কাজে নতুন, আর পুরো পোর্টফোলিওটাই চাও</td>
 <td><a href="#the-24-week-plan">24 সপ্তাহের প্ল্যান</a></td>
-<td>24 সপ্তাহ, প্রায় 300 ঘণ্টা</td>
+<td>24 সপ্তাহ, প্রায় 315 ঘণ্টা</td>
 </tr>
 <tr>
 <td>একই ইঞ্জিনিয়ার, হাতে সময় কম, চাও capstone আর একটা build প্রজেক্ট</td>
@@ -150,9 +151,9 @@
 </thead>
 <tbody>
 <tr>
-<td>26টা মডিউলের সবগুলো</td>
-<td>136.5</td>
-<td>প্রতিটা মডিউলের ওপরের "সময়" লাইন যোগ করলে হয় 156.5। এর মধ্যে <a href="../bn/guide/02-engineering-foundations.html">মডিউল 02</a> এর "ফাঁক ভরতে হলে" 30 ঘণ্টা ধরা আছে। কাজ করা ইঞ্জিনিয়ারের জন্য আমি ওটায় 10 ঘণ্টা ধরি (পড়া আর তোমার সবচেয়ে দুর্বল দুটো জিনিস), তাতে দাঁড়ায় 136.5। তোমার পুরো 30 ই লাগলে দুই সপ্তাহ যোগ করে নাও</td>
+<td>27টা মডিউলের সবগুলো</td>
+<td>143.5</td>
+<td>প্রতিটা মডিউলের ওপরের "সময়" লাইন যোগ করলে হয় 163.5। এর মধ্যে <a href="../bn/guide/02-engineering-foundations.html">মডিউল 02</a> এর "ফাঁক ভরতে হলে" 30 ঘণ্টা ধরা আছে। কাজ করা ইঞ্জিনিয়ারের জন্য আমি ওটায় 10 ঘণ্টা ধরি (পড়া আর তোমার সবচেয়ে দুর্বল দুটো জিনিস), তাতে দাঁড়ায় 143.5। তোমার পুরো 30 ই লাগলে দুই সপ্তাহ যোগ করে নাও</td>
 </tr>
 <tr>
 <td>ল্যাব 01 থেকে 10</td>
@@ -160,9 +161,9 @@
 <td>মডিউল 04, 07, 09 আর 12 এর ঘণ্টার ভেতরেই ধরা আছে</td>
 </tr>
 <tr>
-<td>ল্যাব 11, 12 আর 13</td>
-<td>6</td>
-<td>প্রতিটা 2 ঘণ্টা, আলাদা করে ধরা</td>
+<td>ল্যাব 11, 12, 13 আর 15</td>
+<td>10</td>
+<td>11 থেকে 13 প্রতিটা 2 ঘণ্টা, আর web app সহ ল্যাব 15 এর জন্য 4, আলাদা করে ধরা</td>
 </tr>
 <tr>
 <td>প্রজেক্ট 1 থেকে 4</td>
@@ -181,8 +182,8 @@
 </tr>
 <tr>
 <td><strong>মোট</strong></td>
-<td><strong>302.5</strong></td>
-<td>24 সপ্তাহ, গড়ে সপ্তাহে প্রায় 12.6 ঘণ্টা</td>
+<td><strong>313.5</strong></td>
+<td>24 সপ্তাহ, গড়ে সপ্তাহে প্রায় 13.1 ঘণ্টা</td>
 </tr>
 </tbody>
 </table></div>
@@ -252,7 +253,7 @@
 <td>12 থেকে 14</td>
 <td>বাকি <a href="../bn/labs/index.html">ল্যাব</a> গুলো। <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">09</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py">11</a> আর <a href="https://github.com/arafatomer66/FDE/blob/main/labs/13_tracing.py">13</a> ঠিকঠাক করো। যেগুলো তুমি নিজেই লিখতে পারতে সেগুলোতে চোখ বুলিয়ে যাও</td>
 <td>6</td>
-<td>তেরোটাই চলছে। ল্যাব 05, 08, 09, 11 আর 12 ঠিকঠাক করা, তোমার নিজের নম্বর দিয়ে</td>
+<td>পনেরোটাই চলছে। ল্যাব 05, 08, 09, 11 আর 12 ঠিকঠাক করা, তোমার নিজের নম্বর দিয়ে</td>
 </tr>
 </tbody>
 </table></div>
@@ -439,11 +440,11 @@
 <tr>
 <td>19</td>
 <td>Full stack delivery। GTM এর চোখে দেখা</td>
-<td>19 (10), 21 (2)</td>
+<td>19 (10), 21 (3)</td>
 <td><a href="https://github.com/arafatomer66/FDE/blob/main/labs/14_service.py">ল্যাব 14</a>, মডিউল 19 এর সময়ের ভেতরেই</td>
 <td></td>
-<td>12</td>
-<td>টেস্ট আর eval gate সহ staging এ ছোট একটা service</td>
+<td>13</td>
+<td>টেস্ট আর eval gate সহ staging এ ছোট একটা service। bottom up হিসাবে একটা market size আর unit economics এর শিট</td>
 </tr>
 <tr>
 <td>20</td>
@@ -465,21 +466,21 @@
 </tr>
 <tr>
 <td>22</td>
-<td>প্রজেক্ট 4, সপ্তাহ 1</td>
-<td></td>
+<td>প্রজেক্ট 4, সপ্তাহ 1। Frontend আর auth</td>
+<td>26 (5)</td>
 <td>প্রজেক্ট 4: কাজটা end to end, দেখতে যত বিশ্রীই হোক (8)। <a href="../bn/interview.html">INTERVIEW.md</a> থেকে mock ইন্টারভিউ 1 (2)</td>
 <td></td>
-<td>10</td>
-<td>প্রজেক্ট 4 তার কাজটা একবার শেষ করছে</td>
+<td>15</td>
+<td>প্রজেক্ট 4 তার কাজটা একবার শেষ করছে। তিনটা auth check নিজের ভাষায় বুঝিয়ে লেখা</td>
 </tr>
 <tr>
 <td>23</td>
-<td>প্রজেক্ট 4, সপ্তাহ 2</td>
+<td>প্রজেক্ট 4, সপ্তাহ 2। login সহ একটা screen</td>
+<td>26 শেষ অংশ (1)</td>
+<td><a href="https://github.com/arafatomer66/FDE/blob/main/labs/15_auth.py">ল্যাব 15</a> আর তার web app (4)। প্রজেক্ট 4: limit, logging, trace, eval (8)। Mock ইন্টারভিউ 2 (2)</td>
 <td></td>
-<td>প্রজেক্ট 4: limit, logging, trace, eval (8)। Mock ইন্টারভিউ 2 (2)</td>
-<td></td>
-<td>10</td>
-<td>প্রজেক্ট 4, step limit আর প্রতিটা ধাপের log সহ</td>
+<td>15</td>
+<td>প্রজেক্ট 4, step limit আর প্রতিটা ধাপের log সহ। ল্যাব 15 এর web app চলছে, চারজন ইউজার দিয়েই sign in করে দেখা</td>
 </tr>
 <tr>
 <td>24</td>
@@ -494,8 +495,8 @@
 </table></div>
 <h3 id="what-goes-where-as-a-checklist">কোনটা কোথায় যায়, চেকলিস্ট আকারে<a class="anchor" aria-label="এই অংশের লিংক" href="#what-goes-where-as-a-checklist">#</a></h3>
 <ul>
-<li><strong>মডিউল:</strong> 00, 01, 17, 03 (সপ্তাহ 1) · 02 (সপ্তাহ 2) · 04 (সপ্তাহ 2 থেকে 4) · 13 (সপ্তাহ 3) · 10, 22 (সপ্তাহ 4) · 05, 15, 25 (সপ্তাহ 5) · 09 (সপ্তাহ 6) · 11 (সপ্তাহ 8) · 18 (সপ্তাহ 9) · 07 (সপ্তাহ 10) · 23 (সপ্তাহ 11) · 12 (সপ্তাহ 13 আর 14) · 06 (সপ্তাহ 14) · 08, 24 (সপ্তাহ 17) · 20, 16 (সপ্তাহ 18) · 19, 21 (সপ্তাহ 19) · 14 (সপ্তাহ 20 আর 21)</li>
-<li><strong>ল্যাব:</strong> <a href="https://github.com/arafatomer66/FDE/blob/main/labs/01_first_call.py">01</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/02_structured_output.py">02</a> (সপ্তাহ 2) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/03_agent_loop.py">03</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/04_rag_citations.py">04</a> (সপ্তাহ 3) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/07_caching_batch_streaming.py">07</a> (সপ্তাহ 4) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py">05</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py">08</a> (সপ্তাহ 6) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py">11</a> (সপ্তাহ 7) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py">12</a> (সপ্তাহ 8) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/06_mcp_server.py">06</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/10_remote_mcp_auth.py">10</a> (সপ্তাহ 10) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">09</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/13_tracing.py">13</a> (সপ্তাহ 13)</li>
+<li><strong>মডিউল:</strong> 00, 01, 17, 03 (সপ্তাহ 1) · 02 (সপ্তাহ 2) · 04 (সপ্তাহ 2 থেকে 4) · 13 (সপ্তাহ 3) · 10, 22 (সপ্তাহ 4) · 05, 15, 25 (সপ্তাহ 5) · 09 (সপ্তাহ 6) · 11 (সপ্তাহ 8) · 18 (সপ্তাহ 9) · 07 (সপ্তাহ 10) · 23 (সপ্তাহ 11) · 12 (সপ্তাহ 13 আর 14) · 06 (সপ্তাহ 14) · 08, 24 (সপ্তাহ 17) · 20, 16 (সপ্তাহ 18) · 19, 21 (সপ্তাহ 19) · 14 (সপ্তাহ 20 আর 21) · 26 (সপ্তাহ 22 আর 23)</li>
+<li><strong>ল্যাব:</strong> <a href="https://github.com/arafatomer66/FDE/blob/main/labs/01_first_call.py">01</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/02_structured_output.py">02</a> (সপ্তাহ 2) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/03_agent_loop.py">03</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/04_rag_citations.py">04</a> (সপ্তাহ 3) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/07_caching_batch_streaming.py">07</a> (সপ্তাহ 4) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/05_eval_harness.py">05</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/08_retrieval_eval_and_judge.py">08</a> (সপ্তাহ 6) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/11_hybrid_retrieval.py">11</a> (সপ্তাহ 7) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/12_end_to_end_eval.py">12</a> (সপ্তাহ 8) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/06_mcp_server.py">06</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/10_remote_mcp_auth.py">10</a> (সপ্তাহ 10) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/09_red_team.py">09</a>, <a href="https://github.com/arafatomer66/FDE/blob/main/labs/13_tracing.py">13</a> (সপ্তাহ 13) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/14_service.py">14</a> (সপ্তাহ 19) · <a href="https://github.com/arafatomer66/FDE/blob/main/labs/15_auth.py">15</a> (সপ্তাহ 23)</li>
 <li><strong>প্রজেক্ট:</strong> 1 (সপ্তাহ 7 আর 8) · 5, মানে capstone (সপ্তাহ 9 থেকে 18) · 2 (সপ্তাহ 15 আর 16) · 3 (সপ্তাহ 20 আর 21) · 4 (সপ্তাহ 22 থেকে 24)</li>
 </ul>
 <h3 id="why-its-in-this-order">এই সিরিয়ালে কেন<a class="anchor" aria-label="এই অংশের লিংক" href="#why-its-in-this-order">#</a></h3>
@@ -508,6 +509,7 @@
 <li>সপ্তাহ 12 হলো capstone এর build, ওটা একাই 16 ঘণ্টা নেয়, তাই ওখানে আর কিছু নেই। মডিউল 06 চলে গেছে সপ্তাহ 14 এ, মডিউল 07 এর পরে (07 নিজেই সেটা বলে) আর সপ্তাহ 17 এর মডিউল 08 এর আগে, কারণ 08 এর ওটা লাগে। মডিউল 16 চলে গেছে সপ্তাহ 18 এ, মডিউল 12 এর পরে</li>
 <li>pilot চলে চার সপ্তাহ (13 থেকে 16)। ওগুলো capstone এর হালকা সপ্তাহ, প্রতিটায় প্রায় 4 ঘণ্টা, তাই পাশে প্রজেক্ট 2 এঁটে যায়</li>
 <li>মডিউল 19 আসে capstone এর build এর পরে, কারণ বেশিরভাগ capstone slice হয় ছোট একটা tool, যেখানে প্রতিটা output একজন মানুষ approve করে। তোমারটা যদি পুরোদস্তুর একটা service হিসেবে deploy করতে হয়, সপ্তাহ 10 আর 11 এর মাঝে, build শুরুর আগে, একটা সপ্তাহ যোগ করো আর মডিউল 19 ওখানে করো। তখন প্ল্যান হয়ে যায় 25 সপ্তাহের, আর পুরোনো সপ্তাহ 19 হয়ে যায় একটা হালকা সপ্তাহ</li>
+<li>মডিউল 26 আসে মডিউল 19 আর প্রজেক্ট 3 এর পরে, যাতে সামনে screen আর login বসানোর আগে তুমি API এর দিক থেকে একটা service আর তার auth বানিয়ে ফেলো। তোমার capstone এ ইউজারদের জন্য নিজস্ব screen লাগলে, মডিউল 26 বরং capstone সপ্তাহ 3 এর আগে পড়ে নিও</li>
 <li>তোমার capstone এর use case যদি সাপোর্ট copilot বা multi step agent হয়, তাহলে slice one কেই প্রজেক্ট 2 বা 4 হিসেবে চালিয়ে দাও। একই জিনিস দুইবার বানিও না, আর বেঁচে যাওয়া সপ্তাহগুলো ফেরত নাও</li>
 </ul>
 <h3 id="if-you-fall-behind">পিছিয়ে পড়লে<a class="anchor" aria-label="এই অংশের লিংক" href="#if-you-fall-behind">#</a></h3>
@@ -517,8 +519,8 @@
 <p><strong>কী বাদ যাচ্ছে, আর তার দাম কী:</strong></p>
 <ul>
 <li>প্রজেক্ট 2, 3 আর 4। তোমার পোর্টফোলিও তখন প্রজেক্ট 1 আর capstone। apply করার জন্য এটুকু যথেষ্ট, কিন্তু integration আর agent নিয়ে প্রশ্নে তোমার হাতে প্রমাণ কম থাকবে</li>
-<li>মডিউল 16 (regulated industries), 19 (full stack delivery), 20 (workflow automation), 21 (GTM engineering) আর 24 (নিজের কোম্পানির ভেতরে)। ব্যাংক বা হাসপাতালে ইন্টারভিউ দেওয়ার আগে 16 পড়ে নিও, আর চাকরির প্রথম সপ্তাহে 24</li>
-<li>ল্যাব 13 (tracing)। কিছু একটা production এ নেওয়ার সময় করে নিও</li>
+<li>মডিউল 16 (regulated industries), 19 (full stack delivery), 20 (workflow automation), 21 (GTM engineering), 24 (নিজের কোম্পানির ভেতরে) আর 26 (frontend আর auth, এটার জন্য 19 লাগে)। ব্যাংক বা হাসপাতালে ইন্টারভিউ দেওয়ার আগে 16 পড়ে নিও, আর চাকরির প্রথম সপ্তাহে 24</li>
+<li>ল্যাব 13 (tracing) আর 15 (login আর একটা web screen)। 13 করে নিও কিছু একটা production এ নেওয়ার সময়, আর 15 মডিউল 26 এর সাথে, যখন কোনো pilot এ নিজস্ব screen লাগবে</li>
 </ul>
 <p><strong>সপ্তাহ 1 থেকে 12:</strong> হুবহু মূল প্ল্যানের মতো। মডিউল 06 এখন আর ওই সপ্তাহগুলোতে নেই, তাই এখানে ওটা আসে সপ্তাহ 15 এ, মডিউল 08 এর আগে।</p>
 <div class="table-wrap" tabindex="0"><table>

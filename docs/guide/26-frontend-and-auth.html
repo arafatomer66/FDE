@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>26. Frontend and auth: a pilot screen people can sign in to · FDE Field Guide</title>
+<meta name="description" content="Module 19 says the best frontend is often no frontend: a Slack bot, a helpdesk sidebar, a CRM button. I still think that. But sooner or later a pilot needs…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FDE Field Guide">
+<meta property="og:title" content="26. Frontend and auth: a pilot screen people can sign in to">
+<meta property="og:description" content="Module 19 says the best frontend is often no frontend: a Slack bot, a helpdesk sidebar, a CRM button. I still think that. But sooner or later a pilot needs…">
+<meta property="og:url" content="https://arafatomer66.github.io/FDE/guide/26-frontend-and-auth.html">
+<meta property="og:image" content="https://arafatomer66.github.io/FDE/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arafatomer66.github.io/FDE/guide/26-frontend-and-auth.html">
+<link rel="alternate" hreflang="en" href="https://arafatomer66.github.io/FDE/guide/26-frontend-and-auth.html">
+<link rel="alternate" hreflang="bn" href="https://arafatomer66.github.io/FDE/bn/guide/26-frontend-and-auth.html">
+<link rel="alternate" hreflang="x-default" href="https://arafatomer66.github.io/FDE/guide/26-frontend-and-auth.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0D12'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F5B971'>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/code.css">
+<script>try{const t=localStorage.getItem('fde-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="doc">
+<a class="skip-link" href="#article">Skip to content</a>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">F</span><span class="brand-name">FDE <em>Field Guide</em></span></a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-label="Search"><svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search the guide</span><kbd>⌘K</kbd></button>
+    <a class="lang-btn" href="../bn/guide/26-frontend-and-auth.html" lang="bn" hreflang="bn">বাংলা</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
+    <a class="icon-btn" href="https://github.com/arafatomer66/FDE" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+<noscript><style>.menu-btn{display:none!important}@media (max-width:900px){.sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;box-shadow:none!important;border-right:0!important;border-bottom:1px solid var(--border)}}</style></noscript>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="FDE Field Guide"><div class="nav-section"><div class="nav-title">Start</div>
+<a class="nav-link" href="../roadmap.html">Roadmap</a>
+<a class="nav-link" href="../skills-matrix.html">Skills matrix</a>
+<a class="nav-link" href="../prerequisites.html">Starting from zero</a>
+</div>
+<div class="nav-section"><div class="nav-title">Role</div>
+<a class="nav-link" href="../guide/00-what-is-an-fde.html">00 · What an FDE is</a>
+<a class="nav-link" href="../guide/01-mindset.html">01 · Mindset</a>
+<a class="nav-link" href="../guide/17-completing-a-project.html">17 · Completing a project</a>
+<a class="nav-link" href="../guide/13-customer-skills.html">13 · Customer skills</a>
+</div>
+<div class="nav-section"><div class="nav-title">Build</div>
+<a class="nav-link" href="../guide/02-engineering-foundations.html">02 · Engineering foundations</a>
+<a class="nav-link" href="../guide/03-ai-capabilities-and-limits.html">03 · Capabilities and limits</a>
+<a class="nav-link" href="../guide/04-building-with-llm-apis.html">04 · Building with LLM APIs</a>
+<a class="nav-link" href="../guide/05-platform-decisions.html">05 · Platform decisions</a>
+<a class="nav-link" href="../guide/06-coding-agents-in-customer-repos.html">06 · Coding agents</a>
+<a class="nav-link" href="../guide/07-connecting-customer-systems.html">07 · Customer systems</a>
+<a class="nav-link" href="../guide/08-packaging-reuse.html">08 · Packaging</a>
+<a class="nav-link" href="../guide/09-evaluation.html">09 · Evaluation</a>
+<a class="nav-link" href="../guide/18-requirements-and-solution-architecture.html">18 · Requirements and architecture</a>
+<a class="nav-link" href="../guide/19-full-stack-delivery.html">19 · Full stack delivery</a>
+<a class="nav-link active" aria-current="page" href="../guide/26-frontend-and-auth.html">26 · Frontend and auth</a>
+<a class="nav-link" href="../guide/20-workflow-automation.html">20 · Workflow automation</a>
+</div>
+<div class="nav-section"><div class="nav-title">Deliver</div>
+<a class="nav-link" href="../guide/10-delivery-methodology.html">10 · Delivery methodology</a>
+<a class="nav-link" href="../guide/15-engagement-playbook.html">15 · Engagement playbook</a>
+<a class="nav-link" href="../guide/11-adoption-and-scale.html">11 · Adoption and scale</a>
+<a class="nav-link" href="../guide/12-production-readiness.html">12 · Production readiness</a>
+<a class="nav-link" href="../guide/22-when-it-goes-wrong.html">22 · When it goes wrong</a>
+<a class="nav-link" href="../guide/23-security-procurement-legal.html">23 · Security, procurement, legal</a>
+<a class="nav-link" href="../guide/24-inside-your-own-company.html">24 · Inside your own company</a>
+<a class="nav-link" href="../guide/16-regulated-industries.html">16 · Regulated industries</a>
+</div>
+<div class="nav-section"><div class="nav-title">Career</div>
+<a class="nav-link" href="../guide/14-getting-the-job.html">14 · Getting the job</a>
+<a class="nav-link" href="../guide/25-remote-and-freelance-routes.html">25 · Remote and freelance routes</a>
+<a class="nav-link" href="../guide/21-gtm-engineering.html">21 · GTM engineering</a>
+<a class="nav-link" href="../interview.html">Interview kit</a>
+</div>
+<div class="nav-section"><div class="nav-title">Practice</div>
+<a class="nav-link" href="../labs/index.html">Labs</a>
+<a class="nav-link" href="../case-study/index.html">Worked case study</a>
+<a class="nav-link" href="../case-study/documents.html">Case study documents</a>
+<a class="nav-link" href="../projects/index.html">Portfolio projects</a>
+<a class="nav-link" href="../real-world.html">Real world lessons</a>
+</div>
+<div class="nav-section"><div class="nav-title">Reference</div>
+<a class="nav-link" href="../templates/index.html">Templates</a>
+<a class="nav-link" href="../resources.html">Resources</a>
+<a class="nav-link" href="../glossary.html">Glossary</a>
+</div></nav>
+  </aside>
+  <main class="main">
+    <article class="prose" id="article" tabindex="-1">
+      <div class="eyebrow">Build</div>
+      <h1 id="26-frontend-and-auth-a-pilot-screen-people-can-sign-in-to">26. Frontend and auth: a pilot screen people can sign in to<a class="anchor" aria-label="Link to this section" href="#26-frontend-and-auth-a-pilot-screen-people-can-sign-in-to">#</a></h1>
+<blockquote>
+<p><strong>Time:</strong> about 6 hours, plus 4 hours for lab 15 and its web app · <strong>Before this:</strong> modules 02 and 19, and lab 14 · <strong>You'll be able to:</strong> put a small typed web screen in front of a customer's users, have them sign in with a password or their company account, and make sure each person sees and does only what they're allowed to</p>
+</blockquote>
+<p>Module 19 says the best frontend is often no frontend: a Slack bot, a helpdesk sidebar, a CRM button. I still think that. But sooner or later a pilot needs its own screen. The helpdesk has no sidebar API, or the reviewers need a queue, or the sponsor wants something to click in the readout. And the moment you have a screen, you have people signing in to it, and someone in the customer's security team asking how.</p>
+<p>This module covers both halves. It's not a frontend course. I'm teaching the 20% you need to build a pilot UI that a customer's users can use, and the auth you need for that UI to pass a security review. If you want to go deep on frontend, the <a href="../prerequisites.html#weeks-12-to-15-enough-frontend-to-demo">prerequisites</a> list full courses.</p>
+<p>The worked example all the way through is <a href="https://github.com/arafatomer66/FDE/blob/main/labs/15_auth.py">lab 15</a> and its web app in <a href="https://github.com/arafatomer66/FDE/tree/main/labs/web"><code>labs/web/</code></a>. Lab 15 puts lab 14's draft service behind a login. The web app is a Next.js screen where a Tidewell Freight agent signs in, sees their team's tickets and drafts a reply.</p>
+<h2 id="the-frontend-you-actually-need">The frontend you actually need<a class="anchor" aria-label="Link to this section" href="#the-frontend-you-actually-need">#</a></h2>
+<h3 id="typescript-types-at-the-edges">TypeScript: types at the edges<a class="anchor" aria-label="Link to this section" href="#typescript-types-at-the-edges">#</a></h3>
+<p>Most of the frontend code you'll meet at customers is TypeScript. You need enough of it to read their code and to type your own boundaries:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// What lab 15 sends back. Write the type once, use it everywhere.</span>
+<span class="k">export</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">User</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">username</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">role</span><span class="o">:</span><span class="w"> </span><span class="s2">"viewer"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"agent"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"lead"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">;</span><span class="w"> </span><span class="nx">team</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">};</span>
+<span class="k">export</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Ticket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">team</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">customer</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">subject</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">};</span>
+</code></pre></div>
+
+<p>That <code>role</code> type means a typo like <code>"admn"</code> fails at build time instead of in front of the sponsor. Turn on <code>"strict": true</code> in <code>tsconfig.json</code> and leave it on.</p>
+<p>One thing catches every Python developer: <strong>TypeScript types disappear when the code runs.</strong> <code>api&lt;Ticket&gt;("/v1/tickets/T-1")</code> tells the compiler what to expect. It doesn't check what the server really sent. For anything from outside your code (an API you don't own, a form, a webhook, model output), check it at runtime too, with a schema library like <a href="https://zod.dev">Zod</a>. Same rule as Pydantic in module 19: validate everything that comes in.</p>
+<h3 id="react-components-props-state">React: components, props, state<a class="anchor" aria-label="Link to this section" href="#react-components-props-state">#</a></h3>
+<p>A React component is a function that takes props and returns UI. State is data that changes and makes the UI redraw. That's most of it. Read <a href="https://react.dev/learn">React: Learn</a>, do the tic tac toe tutorial and "Thinking in React", and you know enough to start.</p>
+<p>Two habits that save trouble in a pilot:</p>
+<ul>
+<li><strong>Keep components small and dumb.</strong> One component fetches, the ones under it just display. The ticket page in <code>labs/web</code> fetches on the server and hands plain data to the parts below</li>
+<li><strong>Treat <code>useEffect</code> as a last resort.</strong> Most data fetching belongs on the server (next section) or in a form action, not in an effect that runs after the page draws</li>
+</ul>
+<h3 id="nextjs-what-runs-where">Next.js: what runs where<a class="anchor" aria-label="Link to this section" href="#nextjs-what-runs-where">#</a></h3>
+<p>Next.js is the most common way to build a React app now, and it's the default in module 19's reference stack. The idea that matters most is that <strong>some code runs on the server and some in the browser</strong>, and you choose:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Server Component (the default)</th>
+<th>Client Component (<code>"use client"</code> at the top)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs</td>
+<td>On the server, for each request</td>
+<td>In the browser</td>
+</tr>
+<tr>
+<td>Can</td>
+<td>Read cookies, call your API with a secret, query a database</td>
+<td>Use state, respond to clicks, use <code>useActionState</code></td>
+</tr>
+<tr>
+<td>Can't</td>
+<td>Respond to clicks or hold state</td>
+<td>See secrets. Anything in it is public</td>
+</tr>
+<tr>
+<td>In <code>labs/web</code></td>
+<td><code>app/tickets/page.tsx</code> fetches the user and tickets</td>
+<td><code>draft-panel.tsx</code>, the button and the draft box</td>
+</tr>
+</tbody>
+</table></div>
+<p>Then three more pieces:</p>
+<ul>
+<li><strong>Server Actions</strong> (<code>"use server"</code>): functions the browser can call, like a form's submit. Login, logout and "draft a reply" are all Server Actions in <a href="https://github.com/arafatomer66/FDE/blob/main/labs/web/app/actions.ts"><code>app/actions.ts</code></a>. They're public endpoints with a nicer syntax, so validate their inputs like any other endpoint</li>
+<li><strong>Routes are folders.</strong> <code>app/tickets/[id]/page.tsx</code> is <code>/tickets/T-1001</code></li>
+<li><strong><code>proxy.ts</code></strong> runs before a page renders. Next.js 16 renamed it from <code>middleware.ts</code>, so you'll see both names in customer repos. Use it for quick redirects, not as your only security check (more on that below)</li>
+</ul>
+<h3 id="tailwind-and-shadcnui-looking-decent-fast">Tailwind and shadcn/ui: looking decent fast<a class="anchor" aria-label="Link to this section" href="#tailwind-and-shadcnui-looking-decent-fast">#</a></h3>
+<p>Nobody should spend pilot time on CSS. <strong>Tailwind</strong> lets you style with classes in the markup (<code>rounded-md border px-4</code>), so there's no stylesheet to keep in sync. <strong>shadcn/ui</strong> isn't a library you install. It's a set of good, accessible components that a CLI copies into your repo as plain files. You own them, so matching a customer's brand is editing a file, not fighting a theme API.</p>
+<p><code>labs/web/components/ui/</code> has three of them (Button, Card, Input), written out by hand in the same style so you can see there's no magic. In a real project, <code>npx shadcn@latest init</code> and then <code>npx shadcn@latest add button</code> does it for you.</p>
+<h3 id="accessibility-the-minimum">Accessibility, the minimum<a class="anchor" aria-label="Link to this section" href="#accessibility-the-minimum">#</a></h3>
+<p>The customer's users may include people on screen readers or keyboards, and some customers check. The minimum costs almost nothing:</p>
+<ul>
+<li>Every input has a <code>&lt;label&gt;</code></li>
+<li>Errors use <code>role="alert"</code> so screen readers announce them</li>
+<li>Everything works with Tab and Enter, and focus is visible (<code>focus-visible:</code> styles)</li>
+<li>Buttons are <code>&lt;button&gt;</code>, links are <code>&lt;a&gt;</code>. Not a <code>&lt;div&gt;</code> with a click handler</li>
+</ul>
+<h2 id="where-the-token-lives">Where the token lives<a class="anchor" aria-label="Link to this section" href="#where-the-token-lives">#</a></h2>
+<p>This is the frontend decision with the most security weight, and the one I see done wrong most often:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What goes wrong</th>
+<th>Use it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>localStorage</code></td>
+<td>Any script on the page can read it. One XSS bug, one compromised npm package, and the token is gone</td>
+<td>No</td>
+</tr>
+<tr>
+<td>A normal cookie</td>
+<td>Same: <code>document.cookie</code> can read it</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>httpOnly cookie</strong></td>
+<td>JavaScript can't read it. The browser sends it automatically, so you need SameSite and CSRF care (below)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>httpOnly cookie + backend for frontend</strong></td>
+<td>The browser only talks to your Next.js server. That server holds the cookie and calls the API with the token</td>
+<td>Yes, and it's what <code>labs/web</code> does</td>
+</tr>
+</tbody>
+</table></div>
+<div class="codehilite"><pre><span></span><code>browser ──cookie──▶ Next.js server ──Bearer token──▶ lab 15 ──▶ model
+         (httpOnly)                                   (checks every call)
+</code></pre></div>
+
+<p>The cookie settings in <a href="https://github.com/arafatomer66/FDE/blob/main/labs/web/lib/session.ts"><code>lib/session.ts</code></a>, and why:</p>
+<div class="codehilite"><pre><span></span><code><span class="nx">store</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="s2">"session"</span><span class="p">,</span><span class="w"> </span><span class="nx">token</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">httpOnly</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="p">,</span><span class="w">                                   </span><span class="c1">// document.cookie can't see it</span>
+<span class="w">  </span><span class="nx">secure</span><span class="o">:</span><span class="w"> </span><span class="kt">process.env.NODE_ENV</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"production"</span><span class="p">,</span><span class="w">    </span><span class="c1">// https only once deployed</span>
+<span class="w">  </span><span class="nx">sameSite</span><span class="o">:</span><span class="w"> </span><span class="s2">"lax"</span><span class="p">,</span><span class="w">                                  </span><span class="c1">// not sent on cross site POSTs</span>
+<span class="w">  </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="s2">"/"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">maxAge</span><span class="o">:</span><span class="w"> </span><span class="kt">maxAgeSeconds</span><span class="p">,</span><span class="w">                            </span><span class="c1">// dies with the token</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p>A nice side effect: since the browser never calls lab 15 directly, lab 15 needs no CORS setup at all, and its URL never appears in the page.</p>
+<h2 id="three-checks-every-request">Three checks, every request<a class="anchor" aria-label="Link to this section" href="#three-checks-every-request">#</a></h2>
+<p>People say "auth" for three different questions. Keep them apart, because each one fails in its own way:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Question</th>
+<th>In lab 15</th>
+<th>Fails as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Authentication</strong></td>
+<td>Who are you?</td>
+<td>The middleware checks the token</td>
+<td>401</td>
+</tr>
+<tr>
+<td><strong>Authorisation</strong></td>
+<td>What may your role do?</td>
+<td><code>require_role("agent")</code> on the draft route</td>
+<td>403</td>
+</tr>
+<tr>
+<td><strong>Object level</strong></td>
+<td>May you touch <em>this</em> record?</td>
+<td><code>can_see(user, ticket)</code>, the team check</td>
+<td>404</td>
+</tr>
+</tbody>
+</table></div>
+<p>The third one is where real breaches happen. Your login is perfect, your roles are right, and then <code>/v1/tickets/T-1003</code> returns a ticket from another team because the code looked up the id and never asked whose it was. OWASP puts this first on its <a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/">API security top 10</a> as broken object level authorisation. In an AI pilot it's worse, because the same missing check lets the model read records the user couldn't, then summarise them for the user.</p>
+<p>How lab 15 makes it hard to get wrong:</p>
+<ul>
+<li><strong>Deny by default.</strong> One middleware guards every <code>/v1</code> path. A route is public only if it's named in <code>PUBLIC_PATHS</code>. Whoever adds a route next month gets protection without remembering to ask for it. <code>test_every_v1_route_needs_a_token_unless_listed_public</code> walks every route and fails if one answers without a token</li>
+<li><strong>One rule, one place.</strong> <code>can_see()</code> is the only code that decides who sees a ticket. Listing, reading and drafting all call it</li>
+<li><strong>404, not 403</strong>, for a ticket you may not see. A 403 tells an attacker "this id exists, keep trying"</li>
+<li><strong>The server's copy of the data.</strong> <code>POST /v1/tickets/{id}/draft</code> takes only the id. The ticket text comes from the server, so nobody can draft against words they typed and file it under a real ticket</li>
+<li><strong>The check runs before the model call.</strong> A refused request costs nothing. The tests prove the fake model was never called</li>
+</ul>
+<p>And in the browser: hiding the draft button from a viewer is for the user's sake, not security. The web app hides it, and lab 15 refuses a viewer anyway. Same for <code>proxy.ts</code>: it redirects you if there's no cookie at all, but it can't tell a valid token from a dead one, and it doesn't try. <strong>The API checks every call. Everything in front of it is convenience.</strong></p>
+<h2 id="sessions-tokens-and-jwts">Sessions, tokens and JWTs<a class="anchor" aria-label="Link to this section" href="#sessions-tokens-and-jwts">#</a></h2>
+<p>Two common ways to remember who someone is after they sign in:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Server session</th>
+<th>Signed token (JWT)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What the client holds</td>
+<td>A random id</td>
+<td>The claims themselves, signed</td>
+</tr>
+<tr>
+<td>Server keeps</td>
+<td>A row per session</td>
+<td>Nothing, in theory</td>
+</tr>
+<tr>
+<td>Sign out, "kill all sessions for Rina"</td>
+<td>Delete the row, done</td>
+<td>Can't, until it expires, unless you keep a list</td>
+</tr>
+<tr>
+<td>Every request</td>
+<td>One lookup</td>
+<td>Check the signature</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lab 15 uses both on purpose, because that's what most real systems end up with. The token is a JWT, so you can see the format, and it carries a session id (<code>sid</code>) that the server checks on every request. That makes logout real: <code>test_logout_kills_the_token_at_once</code>.</p>
+<p>Open <code>sign_jwt</code> and <code>verify_jwt</code> in lab 15 and read them once. A JWT is three base64url parts, <code>header.payload.signature</code>, and what matters:</p>
+<ul>
+<li><strong>The payload is signed, not encrypted.</strong> Anyone holding the token can read it. Lab 15's offline demo prints one. So no secrets and no personal data in there</li>
+<li><strong>Decide the algorithm yourself.</strong> Never trust the token's own <code>alg</code> header. <code>"alg": "none"</code> is the classic attack, and <code>test_alg_none_is_refused</code> covers it</li>
+<li><strong>Check <code>exp</code>, <code>iss</code> and <code>aud</code>.</strong> A token issued for another service must fail here</li>
+<li><strong>Keep it short.</strong> 15 minutes in lab 15. The session behind it can last a working day</li>
+<li><strong>Don't put the role in it.</strong> Lab 15 reads the role fresh from the user record, so a demotion takes effect at once. <code>test_a_demotion_takes_effect_without_a_new_token</code></li>
+<li><strong>Refuse a weak key.</strong> Lab 15 won't start if <code>AUTH_SECRET</code> is under 32 bytes, because anyone with that key can mint an admin token</li>
+</ul>
+<p>I wrote the JWT code by hand so you can read it. In a real project use a maintained library (PyJWT, joserfc, or <code>jose</code> in TypeScript), or better, let the customer's identity provider issue the tokens.</p>
+<h2 id="passwords-if-you-must">Passwords, if you must<a class="anchor" aria-label="Link to this section" href="#passwords-if-you-must">#</a></h2>
+<p>Usually you shouldn't have passwords at all (next section). When a pilot genuinely needs them, for a demo environment or a small customer with no identity provider, lab 15 shows the minimum:</p>
+<ul>
+<li><strong>Hash with a slow, salted function:</strong> scrypt in lab 15, Argon2id is also good. Never SHA 256 on its own, never anything you can reverse. The <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP password storage cheat sheet</a> has current settings</li>
+<li><strong>Same message for unknown user and wrong password.</strong> And hash something even for an unknown user, so the reply time doesn't give it away either</li>
+<li><strong>Lock out after repeated failures.</strong> Five in 15 minutes in lab 15. Lock the username, and in production also rate limit by IP at the load balancer</li>
+<li><strong>Never log a password,</strong> not even a failed one. People type their password into the username box all the time</li>
+</ul>
+<h2 id="sign-in-with-your-company-account">Sign in with your company account<a class="anchor" aria-label="Link to this section" href="#sign-in-with-your-company-account">#</a></h2>
+<p>What customers actually want is for their staff to use the account they already have: Microsoft Entra ID, Okta, Google Workspace. That's OpenID Connect (OIDC), which sits on top of OAuth 2. The flow, as lab 15 runs it:</p>
+<ol>
+<li>The user clicks "Sign in with Tidewell". Your server makes a random <code>state</code> and a PKCE pair: a secret <code>code_verifier</code> and its SHA 256 <code>code_challenge</code>. It keeps both and sends the user to the identity provider with the challenge and the state</li>
+<li>The user signs in on the identity provider's own page. Your app never sees their password</li>
+<li>The identity provider sends the browser back to your callback with a one time <code>code</code> and the same <code>state</code></li>
+<li>Your server checks the <code>state</code> is one it issued (this stops someone planting their own sign in on your user), then swaps the code plus the verifier for the user's identity</li>
+<li>You check <code>email_verified</code>, find the matching user <strong>who already exists in your app</strong>, and start a session</li>
+</ol>
+<p>PKCE is what makes a stolen code useless: whoever has the code also needs the verifier, which never left your server. <code>test_a_stolen_code_without_the_verifier_is_useless</code> shows it. <a href="https://datatracker.ietf.org/doc/html/rfc9700">RFC 9700</a>, the current OAuth security advice, requires PKCE for public clients like mobile and single page apps, and recommends it for server side apps with a client secret too.</p>
+<p>Step 5 matters most for an FDE: <strong>the identity provider proves who someone is. It doesn't decide what they can do in your app.</strong> Lab 15 refuses a verified email that has no account (<code>test_unknown_or_unverified_emails_get_no_account</code>). In a real deployment you map the customer's groups to your roles ("Support Agents" group → agent) and agree that mapping in writing with their IT team.</p>
+<p>What you'll meet at bigger customers:</p>
+<ul>
+<li><strong>SAML</strong> instead of OIDC at older enterprises. Same idea, XML instead of JSON. Use a library or a service, never hand roll it</li>
+<li><strong>SCIM</strong>, so the customer's IT adds and removes users in your app from their side. When someone leaves, their access goes the same day. Security reviewers ask about this</li>
+<li><strong>MFA</strong> is the identity provider's job, which is one more reason to use theirs</li>
+</ul>
+<p>Which library or service: for a Next.js app, <a href="https://authjs.dev">Auth.js</a> and <a href="https://www.better-auth.com/docs">Better Auth</a> are open source and handle OIDC, sessions and the cookie details. Hosted services (Auth0, Clerk, WorkOS and others) cost money and save weeks, and WorkOS and Auth0 are built around enterprise SSO and SCIM. If the customer already has an identity provider, the question is only how you connect to it. Don't build your own identity provider for a pilot.</p>
+<h2 id="csrf-cors-and-xss-in-one-table">CSRF, CORS and XSS in one table<a class="anchor" aria-label="Link to this section" href="#csrf-cors-and-xss-in-one-table">#</a></h2>
+<p>Three acronyms that get mixed up all the time:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>What it is</th>
+<th>What stops it in <code>labs/web</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>XSS</strong></td>
+<td>Someone gets their script running in your page</td>
+<td>React escapes text by default. Never use <code>dangerouslySetInnerHTML</code> with model output or user text. The token is httpOnly, so even a working XSS can't read it</td>
+</tr>
+<tr>
+<td><strong>CSRF</strong></td>
+<td>Another site makes the user's browser send a request to yours, cookie and all</td>
+<td><code>SameSite=Lax</code> on the cookie. Next.js also refuses Server Actions whose <code>Origin</code> doesn't match the host. I tested it: a POST with <code>Origin: https://evil.example</code> is aborted</td>
+</tr>
+<tr>
+<td><strong>CORS</strong></td>
+<td>Browser rules for which other sites' JavaScript may call your API</td>
+<td>Nothing needed: the browser never calls lab 15. If your API must be called from a browser, list the exact origins. Never <code>*</code> with credentials</td>
+</tr>
+</tbody>
+</table></div>
+<p>Model output deserves a special mention under XSS. A model can be talked into writing <code>&lt;script&gt;</code> or a markdown link to an attacker's site (module 12, prompt injection). Render model text as text. If you render markdown, use a renderer that strips HTML and check where links point.</p>
+<h2 id="lab-15-and-the-web-app-step-by-step">Lab 15 and the web app, step by step<a class="anchor" aria-label="Link to this section" href="#lab-15-and-the-web-app-step-by-step">#</a></h2>
+<ol>
+<li>Run <code>python 15_auth.py --offline</code> and read the output top to bottom. Each line is one of the rules above</li>
+<li>Run <code>python -m pytest tests/test_auth.py</code>. 47 tests, offline. Read the test names as a checklist</li>
+<li>Start lab 15 with <code>--serve-offline</code> and the web app with <code>npm run dev</code> (<a href="https://github.com/arafatomer66/FDE/blob/main/labs/web/README.md">labs/web README</a>). Sign in as each of the four users and try the list in that README</li>
+<li>Read the web app in this order: <code>lib/session.ts</code>, <code>lib/api.ts</code>, <code>app/actions.ts</code>, <code>app/tickets/page.tsx</code>, <code>app/tickets/[id]/draft-panel.tsx</code>. It's about 400 lines in total</li>
+<li>Break one thing on purpose and watch a test catch it. Delete the <code>can_see</code> check from <code>visible_ticket</code>, rerun the tests, then put it back</li>
+</ol>
+<h2 id="the-auth-part-of-a-security-review">The auth part of a security review<a class="anchor" aria-label="Link to this section" href="#the-auth-part-of-a-security-review">#</a></h2>
+<p>When the customer's security team sends their questionnaire (module 23), these are the auth questions you should be able to answer in one line each, with the code to back it:</p>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="guide/26-frontend-and-auth.html#5a696c4b" ><span>How do users sign in? Their identity provider through OIDC or SAML, with MFA on their side</li>
+<li class="task"><label><input type="checkbox" data-key="guide/26-frontend-and-auth.html#c3f4f33e" ><span>How are users added and removed? SCIM, or a named admin, and how fast removal takes effect</li>
+<li class="task"><label><input type="checkbox" data-key="guide/26-frontend-and-auth.html#7c66ca9f" ><span>What decides what a user can see? Roles mapped from their groups, plus the object level rule, written down</li>
+<li class="task"><label><input type="checkbox" data-key="guide/26-frontend-and-auth.html#6905381c" ><span>Where are tokens kept in the browser? httpOnly, Secure, SameSite cookie. Never localStorage</li>
+<li class="task"><label><input type="checkbox" data-key="guide/26-frontend-and-auth.html#0b7f1ffd" ><span>How long do sessions last, and can you end one? Lifetimes, and the revocation path</li>
+<li class="task"><label><input type="checkbox" data-key="guide/26-frontend-and-auth.html#e7c84a74" ><span>Is every endpoint authenticated? Deny by default, plus the test that proves it</li>
+<li class="task"><label><input type="checkbox" data-key="guide/26-frontend-and-auth.html#2442022a" ><span>Can the AI read data the user couldn't? No: retrieval and tools run as the user, with the same object level checks</li>
+<li class="task"><label><input type="checkbox" data-key="guide/26-frontend-and-auth.html#d2d58d70" ><span>Where are the secrets? A secret store, rotated, never in the repo or the frontend bundle</li>
+<li class="task"><label><input type="checkbox" data-key="guide/26-frontend-and-auth.html#db4e4c55" ><span>What's logged? Sign ins, failures and permission denials, with no passwords or tokens in the logs</li>
+</ul>
+<h2 id="practice">Practice<a class="anchor" aria-label="Link to this section" href="#practice">#</a></h2>
+<ol>
+<li>Add a <code>lead</code> user to lab 15 who can see two teams. <strong>Deliverable:</strong> the change to <code>can_see</code>, three new tests (sees both teams, still can't see a third, can draft on both), and the full suite passing</li>
+<li>Wire up "Sign in with your company account" in <code>labs/web</code>. Add a button that calls <code>/v1/auth/oidc/start</code>, and an <code>app/auth/callback/route.ts</code> that passes <code>code</code> and <code>state</code> to lab 15 and sets the cookie. Use <code>FakeIdP.sign_in</code> to stand in for the identity provider's page. <strong>Deliverable:</strong> the flow working end to end, plus a note on what changes with a real Entra ID or Okta tenant (discovery URL, client registration, redirect URI)</li>
+<li>Add Zod validation to <code>lib/api.ts</code> so a malformed response from lab 15 becomes a clear error instead of a crash somewhere in a component. <strong>Deliverable:</strong> the schema, and a screenshot of the error when you make lab 15 return a ticket with <code>subject</code> missing</li>
+<li>Write a Playwright test (see <a href="https://playwright.dev/docs/intro">Playwright: getting started</a>): sign in as rina, open <code>/tickets/T-1003</code>, expect the not found page. Then sign in as omar and expect no draft button. <strong>Deliverable:</strong> the test file and a passing run</li>
+<li>Fill in the security review checklist above for a real or imagined customer that uses Okta and has 300 support agents in three teams. <strong>Deliverable:</strong> one page, every line answered, with the parts you'd need their IT team for marked</li>
+</ol>
+<h2 id="check-yourself">Check yourself<a class="anchor" aria-label="Link to this section" href="#check-yourself">#</a></h2>
+<ol>
+<li>A developer stores the access token in <code>localStorage</code> "because the cookie was annoying with CORS". What's the risk, and what do you suggest?</li>
+<li>Your login works, roles work, and a pen tester still reads another customer's invoice. What did you most likely miss, and how do you stop it happening again?</li>
+<li>Why does lab 15 return 404 instead of 403 for another team's ticket?</li>
+<li>The customer asks you to turn off logout "because JWTs can't be revoked anyway". What's your answer?</li>
+<li>The sponsor wants anyone with a verified company email to be able to sign in automatically. What's wrong with that, and what do you propose?</li>
+<li>Your Next.js <code>proxy.ts</code> checks for the session cookie. A teammate says that's the access control done. Why isn't it?</li>
+<li>When would you choose a hosted auth service over Auth.js or Better Auth for a pilot?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>Any script on the page can read <code>localStorage</code>: one XSS bug or one bad npm dependency and every user's token can be stolen. Move the token to an httpOnly, Secure, SameSite cookie, and ideally put a backend for frontend in between, so the browser never calls the API directly and the CORS problem goes away.</li>
+<li>The object level check: the code fetched the invoice by id without asking whether it belongs to the caller. Fix it in one place (a single "may this user see this record" function that every read goes through), and add a test that tries another customer's id on every endpoint that takes one, so the next endpoint can't skip it.</li>
+<li>A 403 tells the caller the ticket exists, so they can map which ids are real by trying them. A 404 gives the same answer for "doesn't exist" and "not yours". The test checks that the two replies are identical.</li>
+<li>A JWT on its own can't be revoked, which is exactly why lab 15 keeps a session id in it and checks it on every request. Logout has to really end the session, or a stolen or shared laptop keeps access until the token expires. Keep logout, keep tokens short, and keep a way to end all of a user's sessions when they leave.</li>
+<li>Proving who someone is isn't permission. A verified email could belong to a contractor, someone in another department, or someone who should have been offboarded. Pre-provision users (by hand for a pilot, by SCIM later), map the identity provider's groups to roles, and refuse anyone who isn't on the list.</li>
+<li>It only checks that some cookie exists. It can't tell a valid token from an expired, revoked or forged one, and it says nothing about which records the user may see. The real checks (token, role, object) have to happen in the API, on every call. The proxy is only a fast redirect to the login page.</li>
+<li>When the customer needs enterprise SSO or SCIM soon, when nobody on the team should be maintaining auth after you leave, or when the weeks saved are worth more than the monthly cost. For a demo with a few users and no identity provider, a library is enough. Either way, never build your own identity provider for a pilot.</li>
+</ol>
+</details>
+<h2 id="real-world">Real world<a class="anchor" aria-label="Link to this section" href="#real-world">#</a></h2>
+<ul>
+<li>In 2019, KrebsOnSecurity <a href="https://krebsonsecurity.com/2019/05/first-american-financial-corp-leaked-hundreds-of-millions-of-title-insurance-records/">reported</a> that First American Financial's website exposed about 885 million documents, some with bank account numbers. Anyone with a link to one document could read others by changing a digit in the URL, and no sign in was needed. That's a missing object level check, the same one <code>can_see</code> is there to prevent</li>
+<li>A company owns what its AI tells customers, including anything the AI could see that the user shouldn't have. See <a href="../real-world.html#6-air-canada-pays-for-its-chatbot">Real world #6</a></li>
+<li>Giving an agent more access than the task needs ends badly. The same least privilege idea applies to users. See <a href="../real-world.html#9-a-coding-agent-deletes-production">Real world #9</a></li>
+</ul>
+<h2 id="youre-done-when">You're done when<a class="anchor" aria-label="Link to this section" href="#youre-done-when">#</a></h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="guide/26-frontend-and-auth.html#8c2e432c" ><span>You've run lab 15 and its web app, signed in as all four users, and seen each rule from this module happen</li>
+<li class="task"><label><input type="checkbox" data-key="guide/26-frontend-and-auth.html#b495d45b" ><span>You can explain authentication, authorisation and object level checks, with an example of each failing</li>
+<li class="task"><label><input type="checkbox" data-key="guide/26-frontend-and-auth.html#612cb735" ><span>You can say where a token should live in the browser and why, without looking it up</li>
+<li class="task"><label><input type="checkbox" data-key="guide/26-frontend-and-auth.html#c1a2c84e" ><span>You've added one feature to lab 15 or the web app with tests, and the deny by default test still passes</li>
+<li class="task"><label><input type="checkbox" data-key="guide/26-frontend-and-auth.html#a9a19a87" ><span>You can answer the auth part of a security review in one line per question</li>
+</ul>
+      <nav class="prev-next"><a class="pn prev" href="../guide/19-full-stack-delivery.html"><small>Previous</small><span>19 · Full stack delivery</span></a><a class="pn next" href="../guide/20-workflow-automation.html"><small>Next</small><span>20 · Workflow automation</span></a></nav>
+      <footer class="doc-foot">
+        <a href="https://github.com/arafatomer66/FDE/blob/main/guide/26-frontend-and-auth.md">Edit this page on GitHub</a>
+        <span>MIT · FDE Field Guide</span>
+      </footer>
+    </article>
+  </main>
+  <aside class="toc" id="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <div class="toc">
+<ul>
+<li><a href="#the-frontend-you-actually-need">The frontend you actually need</a><ul>
+<li><a href="#typescript-types-at-the-edges">TypeScript: types at the edges</a></li>
+<li><a href="#react-components-props-state">React: components, props, state</a></li>
+<li><a href="#nextjs-what-runs-where">Next.js: what runs where</a></li>
+<li><a href="#tailwind-and-shadcnui-looking-decent-fast">Tailwind and shadcn/ui: looking decent fast</a></li>
+<li><a href="#accessibility-the-minimum">Accessibility, the minimum</a></li>
+</ul>
+</li>
+<li><a href="#where-the-token-lives">Where the token lives</a></li>
+<li><a href="#three-checks-every-request">Three checks, every request</a></li>
+<li><a href="#sessions-tokens-and-jwts">Sessions, tokens and JWTs</a></li>
+<li><a href="#passwords-if-you-must">Passwords, if you must</a></li>
+<li><a href="#sign-in-with-your-company-account">Sign in with your company account</a></li>
+<li><a href="#csrf-cors-and-xss-in-one-table">CSRF, CORS and XSS in one table</a></li>
+<li><a href="#lab-15-and-the-web-app-step-by-step">Lab 15 and the web app, step by step</a></li>
+<li><a href="#the-auth-part-of-a-security-review">The auth part of a security review</a></li>
+<li><a href="#practice">Practice</a></li>
+<li><a href="#check-yourself">Check yourself</a></li>
+<li><a href="#real-world">Real world</a></li>
+<li><a href="#youre-done-when">You're done when</a></li>
+</ul>
+</div>
+
+  </aside>
+</div>
+
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="search-box">
+    <input id="searchInput" type="search" placeholder="Search modules, labs, templates…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list">
+    <ul id="searchResults" role="listbox"></ul>
+    <div class="sr-only" id="searchStatus" role="status" aria-live="polite"></div>
+    <div class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · ↵ to open · esc to close</div>
+  </div>
+</div>
+<script>window.FDE_ROOT="../";window.FDE_SEARCH="assets/search.en.json";window.FDE_I18N={"search": "Search the guide", "search_ph": "Search modules, labs, templates…", "toc": "On this page", "edit": "Edit this page on GitHub", "prev": "Previous", "next": "Next", "brand": "Field Guide", "hint": "to move · ↵ to open · esc to close", "real": "Real cases", "done": "Checklist", "quiz": "Self check", "practice": "Hands on", "copy": "Copy", "copied": "Copied", "none": "No matches", "anchor": "Link to this section", "count": "results", "skip": "Skip to content", "menu": "Open navigation", "theme": "Switch light or dark theme", "searchlabel": "Search", "of": "of"};</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
